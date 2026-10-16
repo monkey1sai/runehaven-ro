@@ -12,8 +12,9 @@
 - [x] 盤點美術：3 張 runtime PNG 約 5.15 MB，納入 Git LFS；QA 截圖以一般 Git 保存。
 - [x] 建立初始快照 `afb1786a1b454d605b5452384f6d73b47ad49889` 與隔離治理 worktree `.worktrees/github-bootstrap`。
 - [x] 完成規範、CI 與固定版本的 rAthena source 下載/雙雜湊換行驗證；24來源檔與3生成檔一致，25 Vitest＋3工具測試、build PASS。
-- [ ] 獨立審查、本地驗證、GitHub PR/CI/合併與設定讀回。
-- [ ] 乾淨 clone 還原檢查與交付。
+- [x] 獨立審查、本地驗證與GitHub PR/CI/設定讀回；修補head `ad011968b954e975dfb0f0cb842eb540ae698b54` 的三項CI PASS。保護為HELD_PLAN_LIMIT，未冒稱啟用。
+- [x] 乾淨clone＋獨立起初為空LFS storage還原三張圖，長度/SHA256全符，共5,147,205 bytes；clean npm ci/build PASS。
+- 最終正常合併、main同步與合併後CI由交付末段執行，結果以PR #1事件、GitHub Actions及本機 `.local/github-delivery-final.json` 完整SHA讀回為準；本提交不預填尚未發生的合併結果。
 
 ## 本次 Context / Handoff
 - 既有 sandbox launcher 啟動前失敗；窄 host fallback 可用，不變更 sandbox/ACL/ownership。

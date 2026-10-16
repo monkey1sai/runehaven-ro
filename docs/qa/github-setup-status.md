@@ -12,6 +12,8 @@
 - 正式build由Vite6 preview在loopback4173啟動，以可見Chrome確認Canvas/面板、商人切換、滿載車重250%及Lv5金錢攻擊5sp/500z；console捕捉error0/warning0，截圖 `github-build-smoke.jpg`。不宣稱完整通關、音效或FPS驗收。
 - 獨立security/governance審查與漏洞修補補審均accept/MERGE；advisory，不冒稱counted/human approval。
 - Repository設定讀回：private=true、squash=true、merge/rebase/auto-merge=false、自動刪branch=false。
+- 修補head `ad011968b954e975dfb0f0cb842eb540ae698b54` 的遠端三項CI均SUCCESS：[run 38875733647](https://github.com/monkey1sai/runehaven-ro/actions/runs/38875733647)。後續文件checkpoint與合併head仍需本次交付末段收齊其各自CI。
+- 獨立完整GitHub clone（起初不存在的專用LFS storage）已還原3個物件，總5,147,205 bytes，與 `git-assets-baseline.json` 的逐檔長度/SHA256一致；Git/LFS fsck、clean npm ci/build PASS。此驗證不共享原repo LFS cache。
 
 ## 主分支保護：HELD_PLAN_LIMIT（未啟用）
 
@@ -23,7 +25,7 @@
 
 ## 界線
 
-GitHub交付不是遊戲部署。先前FPS、人耳音效與完整MVP平衡仍未驗；未擴大宣稱產品完成。忽略檔案不是備份；獨立空LFS cache還原與最終main一致性需在交付末段完成並記錄。本機任務證據位於被忽略的 `.local/`，GitHub遠端CI/PR結果是可分享的交付證據。
+GitHub交付不是遊戲部署。先前FPS、人耳音效與完整MVP平衡仍未驗；未擴大宣稱產品完成。忽略檔案不是備份；最終main一致性需在交付末段完成並記錄。本機任務證據位於被忽略的 `.local/`，GitHub遠端CI/PR結果是可分享的交付證據。
 
 ![Vite6正式建置smoke](github-build-smoke.jpg)
 
