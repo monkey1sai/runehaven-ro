@@ -1,0 +1,10 @@
+{
+  "scope": "Initial Runehaven RO runtime artwork preserved from D:/agyGame",
+  "baselineCommit": "afb1786a1b454d605b5452384f6d73b47ad49889",
+  "files": [
+    {"path": "public/assets/illustrations/key_art/ro_prontera_keyart.png", "bytes": 1916970, "sha256": "2c8d7a9f3fbf4a6c5e847d06b0e186887b6789d83baff6eacf1d49153d020bf4"},
+    {"path": "public/assets/illustrations/portraits/baphomet_mvp.png", "bytes": 1915242, "sha256": "c254f7fcb6c6ad92a375611c57b0a2d4b9d437f4362e43ca386f73fd7a71bac7"},
+    {"path": "public/assets/illustrations/portraits/kafra_portrait.png", "bytes": 1314993, "sha256": "e448131a9835a6e2a4931ca396801075ef52c00928d96646ab740c4b6eca3b44"}
+  ],
+  "verificationRule": "A fresh GitHub clone using its own initially empty LFS storage must restore all files with matching byte lengths and SHA256; committed pointers alone are insufficient."
+}

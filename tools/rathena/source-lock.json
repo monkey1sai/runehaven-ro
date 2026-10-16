@@ -1,0 +1,20 @@
+{
+  "repository": "monkey1sai/rathena",
+  "commit": "e985006171d2eb320ee512a653f4c83aea3d81b6",
+  "manifest": "src/data/generated/rathena-source-manifest.json",
+  "verification": "Commit resolved via GitHub API. YAML matches upstream bytes. The original Windows working copy used CRLF for LICENSE/C++; verify upstream LF SHA256 below, explicitly materialize CRLF, then verify historical manifest SHA256.",
+  "workingCopyCrlf": {
+    "LICENSE": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "src/map/battle.cpp": "26b32fe653933cede710edf9e48d3fa8a85dc88f0936b93632d00a03ad572578",
+    "src/map/mob.cpp": "4a5691708b1774c129089237d8380c2bf5c689d68a78a03483bd751fdcf63aa7",
+    "src/map/mob.hpp": "7e931afe57d0e9436356d68c4f5a528ab57daa996f600d57f9a4a191175b1da4",
+    "src/map/pc.cpp": "d12704c1ef7f8321c255175b6f61aa396209b931e2b1687fbbd16963d1def652",
+    "src/map/skills/archer/arrowshower.cpp": "53e58e1428db1ad064e1cffff82642c9b4812f22d89ae4b48dc318767ad1d033",
+    "src/map/skills/archer/doublestrafe.cpp": "b41daf8464299cb370931cd2b73d0a37a3359bbc836d07f678de1184f35b418c",
+    "src/map/skills/merchant/cartrevolution.cpp": "a394f5f144191caa87e68f201a1ce84d977d0d7ff7061cb271628d0d9a3993f5",
+    "src/map/skills/merchant/mammonite.cpp": "3e24e46c8e7aa75b5142dbb42049d427f88e8875e0b4873b8811ace7559d14db",
+    "src/map/skills/swordman/bash.cpp": "d0f8a4ef7a820ba7d447542b1547c06fa0d545c1cf26d0c9c98b2a4ddffe0108",
+    "src/map/status.cpp": "4f940555e088eeed58933cd8bcb9b62822a5affa99465d1d48a496fdee600be1",
+    "src/map/status.hpp": "ba5bc4c34581995ba3a9e597e4995c8641497d8d6c0e226c209163716bbc187c"
+  }
+}

@@ -1,5 +1,16 @@
 # rAthena Pre-Renewal baseline import
 
+CI and fresh clones can obtain the exact public source without a machine-specific D drive:
+
+```powershell
+npm run fetch:rathena
+npm run check:rathena -- --source .cache/rathena-ref
+```
+
+`source-lock.json` pins the full upstream commit. `fetch-source.mjs` uses anonymous HTTPS to that public commit and verifies every file against the committed SHA256 manifest before caching. It refuses path traversal, linked cache paths, redirects, modified bytes, or a changed existing cache. It does not read credentials or modify `D:/rathena-ref`. The historical manifest's original Git-metadata disclaimer remains preserved; successful source fetching provides separate content-at-commit evidence.
+
+The historical Windows snapshot used CRLF for LICENSE and C++ files; YAML bytes already match upstream. `workingCopyCrlf` explicitly records the upstream LF hashes for those files. The downloader checks upstream bytes, materializes the documented CRLF representation, and checks the historical manifest again. No automatic hash-mismatch fallback is permitted. The distributed `LICENSE.rathena` output is canonical LF so `--check` is portable across fresh Linux/Windows clones.
+
 Run from the project root:
 
 ```powershell

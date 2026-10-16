@@ -143,7 +143,7 @@ export async function run(argv=process.argv.slice(2)) {
   while(args.length) { const arg=args.shift(); if(arg==='--source') source=args.shift(); else if(arg==='--check') check=true; else throw new Error(`Unknown argument ${arg}`); }
   assert(source,'Usage: node tools/rathena/import-pre-re.mjs --source D:/rathena-ref [--check]');
   const data=await buildData(source);
-  const outputs={ 'src/data/generated/rathenaPreRe.ts':render(data), 'src/data/generated/rathena-source-manifest.json':JSON.stringify(data.manifest,null,2)+'\n', 'tools/rathena/LICENSE.rathena':await readFile(resolve(source,'LICENSE'),'utf8') };
+  const outputs={ 'src/data/generated/rathenaPreRe.ts':render(data), 'src/data/generated/rathena-source-manifest.json':JSON.stringify(data.manifest,null,2)+'\n', 'tools/rathena/LICENSE.rathena':(await readFile(resolve(source,'LICENSE'),'utf8')).replace(/\r\n/g,'\n') };
   for(const [path,content] of Object.entries(outputs)) {
     const target=resolve(root,path);
     if(check) assert(await readFile(target,'utf8')===content,`Generated output differs: ${path}`);
