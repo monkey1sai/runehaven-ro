@@ -4,6 +4,9 @@
   "version": "1.0.0",
   "description": "Runehaven RO: browser single-player foundation with a source-traceable rAthena Pre-Renewal baseline",
   "type": "module",
+  "engines": {
+    "node": "^22.0.0 || >=24.0.0"
+  },
   "scripts": {
     "dev": "vite --port 5173",
     "build": "tsc --noEmit && vite build",
@@ -18,7 +21,7 @@
     "@types/js-yaml": "^4.0.9",
     "js-yaml": "^4.3.2",
     "typescript": "^5.6.3",
-    "vite": "^5.4.10",
-    "vitest": "^2.1.4"
+    "vite": "6.4.3",
+    "vitest": "4.1.11"
   }
 }

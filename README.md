@@ -22,7 +22,7 @@ npm run dev
 ## 驗證與來源
 
 ```powershell
-npm test -- --maxWorkers=2 --minWorkers=1
+npm test -- --maxWorkers=2
 npm run test:tools
 npm run build
 npm run fetch:rathena

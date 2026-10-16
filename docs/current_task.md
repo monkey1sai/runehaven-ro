@@ -21,6 +21,8 @@
 - 主控負責唯一 writer 與交付；必要風險審查使用獨立唯讀 reviewer。Jev 工具未在本 session 可用，採 native 靜態角色，不外傳任務給其他路由服務。
 - 來源診斷：YAML原始bytes符合manifest；LICENSE/C++在既有Windows來源為CRLF，公開commit為LF。source-lock明記12項upstream LF hashes，下載先驗LF再明示轉CRLF並驗舊manifest。交付LICENSE輸出統一LF；不變更歷史來源雜湊。
 - 外部操作的具體範圍見 `docs/agents/github-delivery-authorization.md`。本文件為候選準備checkpoint，後續遠端狀態須讀GitHub PR/Actions與本次最終交付證據，不能由未勾選步驟推定操作完成。
+- 新repo已private建立、bootstrap main已推送、治理PR為 `https://github.com/monkey1sai/runehaven-ro/pull/1`；初始CI三項PASS後發現既有依賴告警，已固定Vite6.4.3/Vitest4.1.11並本地重驗25+3/build PASS、audit0，待最後head的CI。
+- GitHub protection PUT實際回403（private需要Pro或公開）；保留private且不付費，遠端強制保護未啟用。詳見 `docs/qa/github-setup-status.md`，不可宣稱文件=protection。
 - 以下保留先前校準歷史；歷史 PASS 不替代本次 GitHub 交付驗收。
 
 ---

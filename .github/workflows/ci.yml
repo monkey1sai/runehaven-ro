@@ -33,8 +33,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm audit --audit-level=high
+        if: matrix.os == 'ubuntu-latest'
       - run: git lfs fsck
-      - run: npm test -- --maxWorkers=2 --minWorkers=1
+      - run: npm test -- --maxWorkers=2
       - run: npm run test:tools
       - run: npm run build
 

@@ -28,7 +28,7 @@ Node.js 22、npm 與 Git LFS 為目前基準。普通遊戲開發不需要安裝
 ## 驗證
 
 ```powershell
-npm test -- --maxWorkers=2 --minWorkers=1
+npm test -- --maxWorkers=2
 npm run test:tools
 npm run build
 npm run fetch:rathena
