@@ -1,4 +1,17 @@
-# AGY Game Studio — Multi-Agent 遊戲開發團隊規範 (AGENTS.md)
+# Runehaven RO — 專案 Agent 規範
+
+## Git 開發與授權
+
+- 開發前遵守 [CONTRIBUTING.md](CONTRIBUTING.md) 與 [Git 工作流](docs/agents/git-workflow.md)，以 `main`＋短期分支＋PR 交付。
+- governed/spec、dirty checkout、PR 修復與平行 writer 使用隔離 worktree，單一檔案只有一位 writer；保留所有既有變更。
+- 本 repo 採單人維護例外：GitHub required approving reviews=0；以適用獨立 review、必要 CI 與有效使用者 merge 授權交付，不要求不存在的第二位人類 reviewer，也不偽造 counted approval。現行遠端更嚴規則仍須遵守。
+- 公式、ETL、儲存格式、Actions 與安全/權限變更，交付前必須獨立唯讀審查；builder 不能自證獨立 review。API/配置/CI不能代替runtime證據。
+- 操作授權不由文件產生。push/PR/merge/公開切換/deploy/paid/destructive delete 依當次有效範圍，不改安全保護繞過失敗。
+- GitHub 保護是否生效以實際讀回為準；無法啟用不得以文件宣稱已保護。
+
+---
+
+# AGY Game Studio — Multi-Agent 遊戲開發團隊規範
 
 本專案採用 **Antigravity Multi-Agent 遊戲工作室架構**，以 Web 遊戲技術棧（TypeScript + Vite + Phaser 3 / PixiJS / Three.js）為核心，結合 7 位專業職能 Subagents 協同完成從概念立項、系統企劃、世界觀敘事、程式架構、視覺動作特效、UI/音效到 QA 實機驗收的完整開發週期。
 

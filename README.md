@@ -1,4 +1,45 @@
-# 🎮 AGY Game Studio — AI 遊戲開發創作團隊工作區
+# Runehaven RO — 盧恩棲地
+
+以 TypeScript、Vite 與 HTML5 Canvas 製作的瀏覽器單機 RO 遊戲底座，使用可追溯的 rAthena Pre-Renewal 資料與部分戰鬥規則，保留單機沙盒操作。
+
+Repository: [monkey1sai/runehaven-ro](https://github.com/monkey1sai/runehaven-ro)（初始交付採 private）。這是非官方原型；不是 Gravity 官方伺服器或 REA 逆向產物，也不宣稱完整 rAthena 引擎相容。
+
+## 啟動
+
+需要 Node.js 22、npm、Git 與 Git LFS。
+
+```powershell
+git clone https://github.com/monkey1sai/runehaven-ro.git
+cd runehaven-ro
+git lfs install --local
+git lfs pull
+npm ci
+npm run dev
+```
+
+開啟 http://localhost:5173 。目前支援六大一轉、素質面板、技能、裝備插卡與底座沙盒；畫面、美術、音效、60fps及通關須依實際情境分別驗收。
+
+## 驗證與來源
+
+```powershell
+npm test -- --maxWorkers=2 --minWorkers=1
+npm run test:tools
+npm run build
+npm run fetch:rathena
+npm run check:rathena -- --source .cache/rathena-ref
+```
+
+- [開發指南](CONTRIBUTING.md)／[Git 規範](docs/agents/git-workflow.md)／[Agent 規範](AGENTS.md)
+- [rAthena 匯入與限制](tools/rathena/README.md)／[來源與授權說明](THIRD_PARTY_NOTICES.md)
+- [Pre-RE 校準驗收](docs/qa/pre_re_calibration_report.md)／[本次任務交接](docs/current_task.md)
+
+`src/data/generated/` 隨 Git 保存，由 ETL 產生；本機 cache、依賴與 dist 可重建。美術依 `.gitattributes` 使用 LFS，單機掉落、贈裝、轉職與車重 adapter 有別於原始伺服器規則。
+
+CI 與主分支保護是不同層：只有 GitHub 設定讀回成功才稱保護已生效；方案/API 不支援時，仍遵循 PR 流程並明示 enforcement 缺口。
+
+---
+
+## AGY Game Studio — 工作室架構
 
 本專案為基於 **Google Antigravity Multi-Agent** 架構的遊戲開發創作團隊工作區，預設採用 **Web 遊戲技術棧（TypeScript + Vite + Phaser 3 / PixiJS / Three.js）**，實現快速原型迭代、60fps 動作特效合成與自動化實機 QA 驗收。
 

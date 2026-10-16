@@ -10,8 +10,8 @@
 ## 本次進度
 - [x] 確認尚未初始化 Git；gh 登入帳號為 monkey1sai；repo 名稱未存在。
 - [x] 盤點美術：3 張 runtime PNG 約 5.15 MB，納入 Git LFS；QA 截圖以一般 Git 保存。
-- [ ] 建立初始快照與隔離治理 worktree。
-- [ ] 完成規範、CI 與固定版本的 rAthena source 下載/雜湊驗證。
+- [x] 建立初始快照 `afb1786a1b454d605b5452384f6d73b47ad49889` 與隔離治理 worktree `.worktrees/github-bootstrap`。
+- [x] 完成規範、CI 與固定版本的 rAthena source 下載/雙雜湊換行驗證；24來源檔與3生成檔一致，25 Vitest＋3工具測試、build PASS。
 - [ ] 獨立審查、本地驗證、GitHub PR/CI/合併與設定讀回。
 - [ ] 乾淨 clone 還原檢查與交付。
 
@@ -19,6 +19,8 @@
 - 既有 sandbox launcher 啟動前失敗；窄 host fallback 可用，不變更 sandbox/ACL/ownership。
 - GitHub 已解析來源 e985006 為完整 SHA `e985006171d2eb320ee512a653f4c83aea3d81b6`；仍須逐檔與舊 manifest 比對，才可宣稱來源內容一致。
 - 主控負責唯一 writer 與交付；必要風險審查使用獨立唯讀 reviewer。Jev 工具未在本 session 可用，採 native 靜態角色，不外傳任務給其他路由服務。
+- 來源診斷：YAML原始bytes符合manifest；LICENSE/C++在既有Windows來源為CRLF，公開commit為LF。source-lock明記12項upstream LF hashes，下載先驗LF再明示轉CRLF並驗舊manifest。交付LICENSE輸出統一LF；不變更歷史來源雜湊。
+- 外部操作的具體範圍見 `docs/agents/github-delivery-authorization.md`。本文件為候選準備checkpoint，後續遠端狀態須讀GitHub PR/Actions與本次最終交付證據，不能由未勾選步驟推定操作完成。
 - 以下保留先前校準歷史；歷史 PASS 不替代本次 GitHub 交付驗收。
 
 ---

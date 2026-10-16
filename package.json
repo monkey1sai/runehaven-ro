@@ -1,14 +1,16 @@
 {
-  "name": "ro-singleplayer-foundation",
+  "name": "runehaven-ro",
   "private": true,
   "version": "1.0.0",
-  "description": "Ragnarok Online (RO) Single-Player Core Foundation Engine (Jobs, Skills, Cards, Stats Formula, Prontera/Payon/Maze, Baphomet MVP)",
+  "description": "Runehaven RO: browser single-player foundation with a source-traceable rAthena Pre-Renewal baseline",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5173",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "test": "vitest run",
+    "test:tools": "node --test tools/rathena/test-fetch-source.mjs",
+    "fetch:rathena": "node tools/rathena/fetch-source.mjs",
     "import:rathena": "node tools/rathena/import-pre-re.mjs",
     "check:rathena": "node tools/rathena/import-pre-re.mjs --check"
   },
