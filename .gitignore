@@ -1,0 +1,34 @@
+# Dependencies and reproducible build output
+node_modules/
+dist/
+.venv/
+coverage/
+*.tsbuildinfo
+
+# Machine-local state, task evidence and isolated worktrees
+.cache/
+.local/
+.worktrees/
+.tmp/
+tmp/
+.codex/
+.aws/
+.idea/
+.vscode/
+*.log
+Thumbs.db
+.DS_Store
+__pycache__/
+*.pyc
+
+# Secrets: examples may contain placeholders only
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Keep src/data/generated, public/assets, assets_raw and selected docs/qa evidence.
+# Ignored files are NOT backed up by Git.

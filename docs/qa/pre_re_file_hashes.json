@@ -1,0 +1,90 @@
+[
+  {
+    "path": "package.json",
+    "sha256": "3f17fe7d338ca78d81c0e1243cde23cc248baccee16ccc72a7b718ca2d0b5096"
+  },
+  {
+    "path": "src/data/stats/types.ts",
+    "sha256": "44f196984476dc15c89b2d64e8b36ec1a23fd37b3f8e331be82c94e86e0b3128"
+  },
+  {
+    "path": "src/data/stats/jobs.ts",
+    "sha256": "d6d06f04c0d69d74d72b48f1632ec5b9df32071656ae81f7a5ac425bb89543f8"
+  },
+  {
+    "path": "src/data/stats/monsters.ts",
+    "sha256": "a41577ccd0311d4f2c3005c27f530cf905d6d055aca63fca4e34a6fedebf0e38"
+  },
+  {
+    "path": "src/data/stats/skills.ts",
+    "sha256": "2fd4fc29ab76197d1358580d8a178b02a4a1cbba6d1c4dc8381f25b491332275"
+  },
+  {
+    "path": "src/data/generated/rathenaPreRe.ts",
+    "sha256": "dce9abc151c88fb5ca2599e131218a5977632aa8f251477c0a0f293a1fe809f5"
+  },
+  {
+    "path": "src/data/generated/rathena-source-manifest.json",
+    "sha256": "b0458fe2bc2d64465d0695359c99ec5c9a44f406b5ac7e8c418f8108e7144bb9"
+  },
+  {
+    "path": "src/systems/combat/roFormula.ts",
+    "sha256": "246f2394ad5bf959772911ce5207eafd6a632d071b3abfe609046831680e843e"
+  },
+  {
+    "path": "src/main.ts",
+    "sha256": "13fa323a9b936136b1e8ff4a4ab3dad9395169706f3c49b8f194122fd921f5c4"
+  },
+  {
+    "path": "src/ui/ro-theme.css",
+    "sha256": "7c58ae916e4fc835cc47b124cc3049b330b8f14cf3886215fcd6b5d539b3c1c8"
+  },
+  {
+    "path": "tools/rathena/import-pre-re.mjs",
+    "sha256": "adda519294f2301ad605012b13be29056ed728b27e80b91baffc5f3ea50b92bb"
+  },
+  {
+    "path": "tools/rathena/README.md",
+    "sha256": "ef79b105c37d7ef981ca2dae395d336bfaa3e0942747feecaec7a64082f39b98"
+  },
+  {
+    "path": "tools/rathena/LICENSE.rathena",
+    "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b"
+  },
+  {
+    "path": "tests/unit/roFormula.test.ts",
+    "sha256": "e981ef63b5785a064c2301f741a1abe2100d6fa48445e51b8c01e2315bbcc906"
+  },
+  {
+    "path": "tests/unit/rathenaImport.test.ts",
+    "sha256": "eb7a9b9c7fde6e0b75257eec4b9c115d41f08d670efa747dd2c1a18ff450f3d1"
+  },
+  {
+    "path": "docs/current_task.md",
+    "sha256": "f20adb9228391dad8eb51362c568e6e14b48c5208cb80df3d1d0010819cf1c6a"
+  },
+  {
+    "path": "docs/gdd/02_pre_re_calibration.md",
+    "sha256": "5612f0cc953df22c370f809d28a597e46bf93bb6b5b1628641b9e76fa5a9192c"
+  },
+  {
+    "path": "docs/qa/pre_re_calibration_report.md",
+    "sha256": "c40ffeb12dfd8d60b271eb9827567a20947eb1c7d89709f27e921740cd5cdf18"
+  },
+  {
+    "path": "docs/qa/pre_re_validation.json",
+    "sha256": "3347eb30aebbac811b4d5cc63403e29c72124d47aa91b11b32340a454afa8fcd"
+  },
+  {
+    "path": "docs/qa/pre_re_bash_lv6.jpg",
+    "sha256": "6b7333a78157a27a70c862467ccf1edad4012b0f90a2e792d9c09ac4584b5fb6"
+  },
+  {
+    "path": "dist/assets/index-CPUP3xbX.js",
+    "sha256": "353a66b94d6f2c6ac05c690655ef6c34403baad961e30e541d5db0bea2da340d"
+  },
+  {
+    "path": "dist/assets/index-DZBoPbpf.css",
+    "sha256": "be77c6f5bf03d1fd2cc91309ba76feca18e1358e8a40be84bdd11d65e3763eff"
+  }
+]

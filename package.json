@@ -1,0 +1,22 @@
+{
+  "name": "ro-singleplayer-foundation",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Ragnarok Online (RO) Single-Player Core Foundation Engine (Jobs, Skills, Cards, Stats Formula, Prontera/Payon/Maze, Baphomet MVP)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "import:rathena": "node tools/rathena/import-pre-re.mjs",
+    "check:rathena": "node tools/rathena/import-pre-re.mjs --check"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "js-yaml": "^4.3.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10",
+    "vitest": "^2.1.4"
+  }
+}

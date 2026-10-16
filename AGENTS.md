@@ -1,0 +1,107 @@
+# AGY Game Studio — Multi-Agent 遊戲開發團隊規範 (AGENTS.md)
+
+本專案採用 **Antigravity Multi-Agent 遊戲工作室架構**，以 Web 遊戲技術棧（TypeScript + Vite + Phaser 3 / PixiJS / Three.js）為核心，結合 7 位專業職能 Subagents 協同完成從概念立項、系統企劃、世界觀敘事、程式架構、視覺動作特效、UI/音效到 QA 實機驗收的完整開發週期。
+
+---
+
+## 1. 遊戲工作室 Agent 編制 (Studio Roster)
+
+當需要執行跨領域或專業遊戲開發任務時，主 Agent（或 `producer`）應透過 `invoke_subagent` 調度以下專職 Subagents（若當前 Session 尚未定義，請先依 `.agents/skills/game-studio-orchestrator/SKILL.md` 執行 `define_subagent`）：
+
+| Agent ID (`name`) | 角色職稱 (`Role`) | 核心職責與產出 | 關鍵工具與技能 |
+| :--- | :--- | :--- | :--- |
+| **`producer`** | 遊戲製作人 / 總監 (Producer & Director) | 願景把關、Milestone 拆解、跨 Agent 任務分派、維護 `docs/current_task.md` 與風險控管 | `invoke_subagent`, `send_message`, `ai-dev-guardrails` |
+| **`game-designer`** | 遊戲策劃 / 系統與數值設計師 (Game Designer) | 核心玩法迴圈 (Core Loop)、GDD 撰寫 (`docs/gdd/`)、關卡設計、數值平衡公式與配置表 (`src/config/`) | 讀寫工具、數學建模、JSON/TS 配置表設計 |
+| **`narrative-designer`** | 世界觀與敘事編劇 (Narrative Designer) | 世界觀設定、角色背景塑造、劇情節奏、對話分支結構 (`docs/narrative/` 與 `src/data/dialogues/`) | 讀寫工具、分支敘事結構設計 |
+| **`lead-programmer`** | 主程式 / 遊戲引擎工程師 (Lead Programmer) | TypeScript + Vite 架構、引擎整合 (Phaser/PixiJS/Three.js)、狀態機/ECS、物理碰撞、效能優化 | 讀寫工具、終端機指令、`codebase-memory-mcp` |
+| **`art-animator`** | 視覺美術與動作特效師 (Art & Action Animator) | 角色/場景資產生成、Sprite Sheet 切片、60fps 連續動作特效、打擊感視覺表現 (Hit-stop/Shake/Particles) | `image-generator` subagent, `action-sequence-animator` skill, Python (`.venv`) |
+| **`ui-audio-designer`** | UI/UX 與音效設計師 (UI/UX & Audio Designer) | HUD、選單互動、字體與響應式排版、視覺動效回饋、Web Audio API 程序化音效 (SFX) 與 BGM 系統 | 讀寫工具、Web Audio / Howler.js / Tone.js |
+| **`qa-playtester`** | QA 測試與體驗優化師 (QA & Playtester) | 自動化單元測試 (Vitest)、瀏覽器實機體驗測試、Console/FPS 監控、Bug 根因分析與打擊感/手感驗收 | `chrome-devtools` MCP、終端機測試指令 |
+
+---
+
+## 2. 標準開發流水線與協作協議 (Studio Pipeline & Handoff)
+
+所有功能與遊戲開發遵循 4 階段敏捷迭代（Vertical Slice 優先）：
+
+```
+[Phase 1: 立項與企劃]  producer ──► game-designer (GDD/數值) + narrative-designer (世界觀/劇本)
+                                          │
+[Phase 2: 核心原型]    lead-programmer ◄──┘ (建立 TS/Vite 架構、核心玩法迴圈與可玩 Greybox 原型)
+                              │
+[Phase 3: 視聽與包裝]  art-animator (Sprite/60fps特效) + ui-audio-designer (HUD/介面/WebAudio SFX)
+                              │
+[Phase 4: 實機驗收]    qa-playtester (Vitest + Chrome DevTools 實機遊玩驗證 + 手感調校回饋)
+```
+
+### 交接與單一事實來源 (Single Source of Truth)
+1. **任務追蹤**：任何多階段任務必須先更新 `docs/current_task.md`（Objective / Plan / Context / Handoff Note）。
+2. **設計先行**：在撰寫複雜遊戲邏輯前，必須先在 `docs/gdd/` 確認玩法規則與數值介面，避免程式碼硬編碼 (Hardcode) 魔術數字。
+3. **資料驅動 (Data-Driven)**：角色數值、關卡波次、技能參數、對話文本應統一抽離至 `src/data/` 或 `src/config/`（TypeScript 型別保護或 JSON Schema），方便 `game-designer` 與 `narrative-designer` 直接調整而不破壞核心引擎代碼。
+
+---
+
+## 3. 技術棧與工程規範 (Tech Stack & Standards)
+
+### 3.1 Web 遊戲前端技術棧
+- **語言與建置**：TypeScript (Strict Mode) + Vite
+- **渲染與遊戲引擎**（依遊戲類型選擇）：
+  - **2D 動作 / 平台 / RPG / 彈幕**：Phaser 3 或 PixiJS v8
+  - **3D / 偽 3D / 特殊視覺**：Three.js
+  - **輕量互動 / 策略卡牌**：HTML5 Canvas + 模組化狀態機
+- **音效系統**：優先提供基於 Web Audio API 的零依賴程序化合成音效（Procedural SFX，確保開箱即響），並支援載入外部 `.mp3` / `.ogg` / `.wav` 音檔。
+- **測試框架**：Vitest（核心邏輯與數值驗證）+ Chrome DevTools MCP（瀏覽器渲染、無報錯與 60fps 驗證）。
+
+### 3.2 Python 輔助工具環境（資產處理與動畫合成）
+- 所有影像去背、Sprite Sheet 裁切、60fps 動畫合成腳本一律使用專案虛擬環境：
+  - Windows 執行路徑：`.venv\Scripts\python.exe`
+  - 套件管理：一律使用 `uv`，禁止使用全域 `pip`。
+
+### 3.3 標準專案目錄結構
+```text
+D:\agyGame\
+├── AGENTS.md                        # 遊戲工作室團隊規範（本文件）
+├── .agents/
+│   └── skills/
+│       └── game-studio-orchestrator/ # 團隊角色定義與工作流技能
+├── docs/                            # 【企劃、劇本原稿與測試報告】
+│   ├── current_task.md              # AI 交接協議與當前任務進度
+│   ├── gdd/                         # 遊戲設計文件 (Core Loop, 系統規格, 數值表)
+│   ├── art_bible/                   # 美術視覺風格規範、調色盤與 Prompt 詞綴庫
+│   ├── narrative/                   # 【劇本與世界觀】
+│   │   ├── world/                   # 世界觀聖經、歷史年表、勢力設定
+│   │   ├── characters/              # 角色小傳、立繪表情差分規格清單
+│   │   └── scripts/                 # 劇本原稿 (main_story/, side_quests/, barks/)
+│   └── qa/                          # 測試報告、效能分析與手感調校紀錄
+├── public/
+│   └── assets/                      # 【執行期靜態資源】
+│       ├── illustrations/           # 【插圖】立繪(portraits/)、CG(cg/)、主視覺(key_art/)、概念圖(concept_art/)
+│       ├── animations/              # 【動畫】SpriteSheets(spritesheets/)、60fps序列(sequences/)、特效(vfx/)、設定(configs/)
+│       ├── sprites/                 # 【美術資產】角色(characters/)、敵人(enemies/)、道具(items/)、地圖(tilesets/)、背景(backgrounds/)、UI(ui/)
+│       ├── audio/                   # 【音訊】音樂(bgm/)、音效(sfx/)、語音(voice/)
+│       └── fonts/                   # 遊戲字型
+├── assets_raw/                      # 【原始美術工作檔】AI 生成母圖與未裁切關鍵幀 (illustrations/, keyframes/)
+├── tools/
+│   └── asset_pipeline/              # Python (.venv) 去背、切片與 60fps 動畫合成腳本
+├── src/                             # 【遊戲核心程式碼】
+│   ├── main.ts                      # 遊戲入口與引擎初始化
+│   ├── config/                      # 遊戲全域配置與常數
+│   ├── core/                        # 核心系統 (EventBus, StateMachine, AssetLoader, SaveManager, Input)
+│   ├── data/                        # 資料驅動層：數值(stats/)、關卡(levels/)、結構化劇本(scripts/)
+│   ├── scenes/                      # 遊戲場景 (Boot, Preload, MainMenu, Game, Cutscene, GameOver)
+│   ├── entities/                    # 遊戲實體 (characters/, enemies/, projectiles/, npcs/)
+│   ├── systems/                     # 玩法子系統 (combat/, dialogue/, animation/, vfx/)
+│   ├── ui/                          # 介面系統 (hud/, menus/, components/)
+│   └── audio/                       # 音效系統與 Web Audio API 合成器 (sfx/, bgm/)
+└── tests/                           # 自動化測試 (unit/, e2e/)
+```
+
+---
+
+## 4. 品質門檻 (Definition of Done)
+
+任何遊戲功能或里程碑宣告完成前，必須通過以下驗證：
+1. **編譯與型別檢查**：`npm run build` 或 `npx tsc --noEmit` 零錯誤。
+2. **自動化測試**：核心數值與狀態邏輯通過 Vitest 單元測試。
+3. **實機運行無報錯**：啟動開發伺服器後，透過瀏覽器確認畫面正常渲染、Console 無 `Uncaught Error`、互動控制與音效回饋正常運作。
+4. **Game Feel 檢核**：動作與介面具備明確的視覺/聽覺回饋（如受擊閃白、微震動、音效觸發、按鈕動態），杜絕呆板的靜態切換。

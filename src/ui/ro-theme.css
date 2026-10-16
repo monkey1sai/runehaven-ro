@@ -1,0 +1,601 @@
+/**
+ * 仙境傳說 (Ragnarok Online) 經典藍白半透明視窗與 HUD 主題樣式
+ * 遵循 docs/art_bible/01_ro_visual_style.md 色彩規範
+ */
+
+:root {
+  --ro-royal-blue: #2b4c7e;
+  --ro-light-blue: #4a74b5;
+  --ro-ice-white: rgba(244, 247, 251, 0.92);
+  --ro-slot-bg: #e2eaf4;
+  --ro-border-silver: #8fa8c8;
+  --ro-text-dark: #1d2b44;
+  --ro-text-muted: #526585;
+  --ro-hp-green: #2ecc71;
+  --ro-sp-blue: #3b82f6;
+  --ro-exp-gold: #f59e0b;
+  --ro-crit-red: #e6192e;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0d1522;
+  font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif;
+  color: var(--ro-text-dark);
+}
+
+#ro-app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* RO 經典藍白視窗外框 */
+.ro-window {
+  background: var(--ro-ice-white);
+  border: 2px solid var(--ro-border-silver);
+  border-radius: 7px;
+  box-shadow: 0 6px 20px rgba(10, 22, 46, 0.45), inset 0 1px 0 #ffffff;
+  backdrop-filter: blur(6px);
+}
+
+.ro-titlebar {
+  background: linear-gradient(90deg, var(--ro-royal-blue) 0%, var(--ro-light-blue) 65%, var(--ro-royal-blue) 100%);
+  color: #ffffff;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border-bottom: 1px solid #1e375c;
+  border-radius: 5px 5px 0 0;
+}
+
+.ro-titlebar.compact {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.ro-title-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #a5f3fc, #3b82f6);
+  border: 1px solid #ffffff;
+  display: inline-block;
+}
+
+.ro-title-text {
+  flex: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+.ro-badge {
+  background: rgba(15, 28, 52, 0.55);
+  padding: 2px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  font-size: 11px;
+  color: #fef08a;
+}
+
+.ro-close-btn {
+  background: #e11d48;
+  color: #fff;
+  border: 1px solid #fda4af;
+  border-radius: 4px;
+  width: 18px;
+  height: 18px;
+  line-height: 14px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  padding: 0;
+}
+
+/* 頂部 Basic Info 狀態列 */
+#ro-topbar {
+  margin: 6px 10px 0 10px;
+  z-index: 20;
+}
+
+.ro-topbar-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 6px 12px;
+  flex-wrap: wrap;
+}
+
+.ro-char-identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ro-job-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--ro-royal-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 900;
+  border: 2px solid #93c5fd;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.ro-char-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.ro-job-tag {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  border: 1px solid #93c5fd;
+}
+
+.ro-lv-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.ro-mini-bar {
+  width: 55px;
+  height: 7px;
+  background: #cbd5e1;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid #64748b;
+}
+
+.ro-bar-fill.exp {
+  height: 100%;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  width: 0%;
+}
+
+.ro-bar-fill.job {
+  height: 100%;
+  background: linear-gradient(90deg, #8b5cf6, #c084fc);
+  width: 0%;
+}
+
+.ro-bars-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.ro-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ro-bar-label {
+  width: 22px;
+  color: var(--ro-royal-blue);
+}
+
+.ro-progress {
+  flex: 1;
+  height: 12px;
+  background: #cbd5e1;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #64748b;
+}
+
+.ro-progress-fill.hp {
+  height: 100%;
+  background: linear-gradient(90deg, #16a34a, #4ade80);
+  width: 100%;
+  transition: width 0.15s ease;
+}
+
+.ro-progress-fill.sp {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  width: 100%;
+  transition: width 0.15s ease;
+}
+
+.ro-bar-val {
+  min-width: 72px;
+  text-align: right;
+  font-size: 11px;
+}
+
+.ro-quick-stats {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  background: var(--ro-slot-bg);
+  padding: 5px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ro-border-silver);
+}
+
+.ro-quick-stats span {
+  color: var(--ro-text-muted);
+}
+
+.ro-window-toggles {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.ro-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #dce7f5 100%);
+  border: 1px solid #6b8ab8;
+  color: #1e3a5f;
+  border-radius: 5px;
+  padding: 4px 9px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+
+.ro-btn:hover {
+  background: linear-gradient(180deg, #eff6ff 0%, #bfdbfe 100%);
+  transform: translateY(-1px);
+}
+
+.ro-btn.gold {
+  background: linear-gradient(180deg, #fef3c7 0%, #fcd34d 100%);
+  border-color: #d97706;
+  color: #78350f;
+}
+
+.ro-btn.primary {
+  background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+  border-color: #1e3a8a;
+  color: #ffffff;
+}
+
+/* 舞台與浮動面板 */
+#ro-stage {
+  position: relative;
+  flex: 1;
+  margin: 6px 10px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #3b5984;
+  background: #131c2e;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+}
+
+.ro-floating-panel {
+  position: absolute;
+  max-height: calc(100% - 28px);
+  display: flex;
+  flex-direction: column;
+  z-index: 15;
+}
+
+.ro-floating-panel.hidden,
+.ro-dialogue-box.hidden {
+  display: none !important;
+}
+
+/* Keep the calibration controls reachable in narrow browser windows. */
+@media (max-width: 850px) {
+  .ro-floating-panel {
+    left: 14px !important;
+    right: auto !important;
+    max-width: calc(100% - 28px);
+  }
+}
+
+.ro-panel-content {
+  padding: 8px 10px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.ro-stat-points-banner {
+  background: #dbeafe;
+  border: 1px solid #93c5fd;
+  padding: 4px 8px;
+  border-radius: 5px;
+  margin-bottom: 6px;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.ro-hint-text {
+  font-size: 11px;
+  font-weight: normal;
+  color: #475569;
+}
+
+.ro-stat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ro-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--ro-slot-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+  border: 1px solid #c3d4e8;
+}
+
+.ro-stat-key {
+  font-weight: 800;
+  width: 90px;
+  color: var(--ro-royal-blue);
+}
+
+.ro-stat-val {
+  font-weight: 700;
+  width: 75px;
+}
+
+.ro-derived-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 8px;
+  font-size: 11.5px;
+}
+
+.ro-derived-item {
+  background: #edf2f9;
+  padding: 3px 6px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ro-divider {
+  border: none;
+  border-top: 1px solid #cbd5e1;
+  margin: 7px 0;
+}
+
+.ro-sub-header {
+  font-weight: 800;
+  color: var(--ro-royal-blue);
+  margin-bottom: 4px;
+  font-size: 12px;
+}
+
+/* 技能樹與裝備插卡列表 */
+.ro-skill-list,
+.ro-equip-slots,
+.ro-inv-list,
+.ro-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.ro-item-card {
+  background: var(--ro-slot-bg);
+  border: 1px solid #b8cce4;
+  border-radius: 5px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ro-item-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.ro-item-desc {
+  font-size: 11px;
+  color: var(--ro-text-muted);
+  line-height: 1.35;
+}
+
+.ro-slot-pip {
+  display: inline-block;
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  background: #fef3c7;
+  border: 1px solid #f59e0b;
+  color: #92400e;
+  margin-right: 4px;
+}
+
+/* NPC 對話視窗 */
+.ro-dialogue-box {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  width: min(680px, 92%);
+  z-index: 30;
+}
+
+.ro-dialogue-body {
+  display: flex;
+  gap: 14px;
+  padding: 12px;
+  align-items: flex-start;
+}
+
+.ro-portrait-frame {
+  width: 115px;
+  height: 145px;
+  border-radius: 6px;
+  border: 2px solid var(--ro-border-silver);
+  background: linear-gradient(180deg, #dbeafe, #eff6ff);
+  overflow: hidden;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.ro-portrait-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ro-portrait-fallback {
+  font-weight: 900;
+  color: var(--ro-royal-blue);
+  font-size: 18px;
+}
+
+.ro-dialogue-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ro-speaker-name {
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--ro-royal-blue);
+}
+
+.ro-dialogue-text {
+  font-size: 13px;
+  line-height: 1.55;
+  color: #1e293b;
+  background: #ffffff;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+}
+
+.ro-dialogue-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* 底部快捷列與戰鬥訊息列 */
+#ro-bottombar {
+  display: flex;
+  gap: 8px;
+  margin: 0 10px 6px 10px;
+  height: 82px;
+}
+
+.ro-hotkey-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+}
+
+.ro-hotkey-slot {
+  width: 66px;
+  height: 64px;
+  background: var(--ro-slot-bg);
+  border: 2px solid #7c99c2;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px;
+  cursor: pointer;
+  text-align: center;
+  position: relative;
+}
+
+.ro-hotkey-slot:hover {
+  border-color: #2563eb;
+  background: #dbeafe;
+}
+
+.ro-hotkey-key {
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  color: #1e40af;
+}
+
+.ro-hotkey-name {
+  margin-top: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ro-hotkey-sp {
+  font-size: 10px;
+  color: #2563eb;
+}
+
+.ro-combat-log-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.ro-combat-log {
+  flex: 1;
+  padding: 4px 10px;
+  overflow-y: auto;
+  font-size: 11.5px;
+  line-height: 1.45;
+  background: rgba(15, 23, 42, 0.88);
+  color: #e2e8f0;
+  font-family: 'Consolas', 'Microsoft JhengHei', monospace;
+}
+
+.log-crit { color: #fca5a5; font-weight: bold; }
+.log-skill { color: #fde047; }
+.log-drop { color: #86efac; font-weight: bold; }
+.log-mvp { color: #e879f9; font-weight: bold; }
+.log-sys { color: #93c5fd; }

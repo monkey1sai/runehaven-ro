@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-16",
+  "scope": "Requested rAthena stock Pre-Renewal database/status/five-skill calibration",
+  "workspace": "D:/agyGame",
+  "workspaceGit": "NOT_APPLICABLE: directory is not a Git repository",
+  "sourceVersion": {
+    "path": "D:/rathena-ref",
+    "userSuppliedCommit": "e985006",
+    "commitVerification": "UNVERIFIED: Git dubious ownership protection preserved",
+    "contentIdentity": "src/data/generated/rathena-source-manifest.json SHA256 per consumed source"
+  },
+  "checks": [
+    {"command": "npm test -- --maxWorkers=2 --minWorkers=1", "status": "PASS", "files": 2, "tests": 25, "exitCode": 0, "execution": "narrow host fallback after sandbox launcher startup failure"},
+    {"command": "npm run build", "status": "PASS", "exitCode": 0, "execution": "narrow host fallback", "javascript": "dist/assets/index-CPUP3xbX.js", "css": "dist/assets/index-DZBoPbpf.css"},
+    {"command": "node tools/rathena/import-pre-re.mjs --source D:/rathena-ref --check", "status": "PASS", "exitCode": 0, "outputsCompared": 3},
+    {"name": "Independent QA", "status": "PASS_WITH_SCOPE_LIMIT", "detail": "Initial direct source/code review found missing Cart Neutral pass. Follow-up reviewed main-supplied actual corrected snippets; no new blocker. Reviewer command startup failed, so follow-up full-file reread and independent test rerun NOT_RUN."}
+  ],
+  "browser": {
+    "url": "http://127.0.0.1:5173/",
+    "browser": "Visible Chrome through cua_repl",
+    "viewport": [553, 645],
+    "visibility": "visible",
+    "focused": true,
+    "observations": [
+      {"status": "PASS", "name": "Canvas and classic UI render; panels remain reachable at narrow width"},
+      {"status": "PASS", "name": "Merchant Lv5 hotkey", "text": "5sp / 500z"},
+      {"status": "PASS", "name": "Cart slider", "empty": "0/8000 150%", "full": "8000/8000 250%"},
+      {"status": "PASS", "name": "Real keyboard Mammonite cast", "spBefore": "46/46", "spAfter": "41/46", "zenyBefore": 12500, "zenyAfter": 12022, "damageLog": "金錢攻擊 對 波利 造成 254 傷害 (1段)", "limit": "Net Zeny includes random kill reward; exact 500z cost independently covered by shared-cost unit tests"},
+      {"status": "PASS", "name": "Bash upgrade through visible skill UI", "before": "Lv.5 (8sp)", "after": "Lv.6 (15sp)", "skillPointsBefore": 41, "skillPointsAfter": 40},
+      {"status": "PASS", "name": "Console capture", "errors": 0, "warnings": 0},
+      {"status": "PASS", "name": "WebAudio domain reports existing realtime context", "contextState": "running", "sampleRate": 48000, "limit": "Engine state only; no human listening claim"},
+      {"status": "UNVERIFIED", "name": "FPS", "attempts": ["120-frame Runtime.evaluate timed out after 3000ms", "30-frame bounded fallback timed out after 10000ms"], "limit": "No frame-time result returned; timeouts are diagnostic transport evidence, not a measured FPS failure"},
+      {"status": "NOT_RUN", "name": "Human audio listening and full MVP balance/playthrough"}
+    ],
+    "screenshot": "docs/qa/pre_re_bash_lv6.jpg",
+    "service": "Task-owned Vite remains running on 127.0.0.1:5173"
+  },
+  "limits": [
+    "This source/database import is not REA reverse engineering or Gravity official server code.",
+    "Full magic/healing/refine/cards/buff/AI engine parity is not claimed; unchanged rules remain sandbox approximations.",
+    "Cart weight is an explicit sandbox adapter, not a cart inventory or State:Cart implementation.",
+    "Drop mappings, pixel ranges/speeds, progression, free job changes and skill grants remain explicit local game behavior.",
+    "Aggressive bit 0x4 is a documented compatibility assumption because the partial reference lacks its common declaration header."
+  ],
+  "environmentFailures": [
+    {"name": "orchestrator_helper_incomplete", "phase": "process startup before command execution", "resolution": "narrow approved host fallback for required validation; no global settings or protection changes"},
+    {"name": "initial browser connection refused", "resolution": "started task-owned Vite, then loaded 127.0.0.1:5173 successfully"},
+    {"name": "one locator command timeout during HMR", "resolution": "fresh AX state and visible native control input; upgrade verified afterwards"}
+  ]
+}
