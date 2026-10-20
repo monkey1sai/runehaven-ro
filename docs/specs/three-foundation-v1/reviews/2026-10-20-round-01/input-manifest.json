@@ -1,0 +1,156 @@
+{
+  "schema": "rh-spec-independent-review-input/1",
+  "at": "2026-10-20T04:22:03.174Z",
+  "repo": "D:/agyGame/.worktrees/three-foundation-spec",
+  "branch": "docs/three-foundation-spec-20261020",
+  "base": "82b1644f081dd23d993139a12084dfb1487d86f7",
+  "specVersion": "RH-FOUNDATION-SPEC/0.1.0",
+  "bundleDigest": "8b4e583276975a5ff82d646bf76a00ec1b63d11312dac04eefe89d725884d6d7",
+  "input": "D:\\agyGame\\.worktrees\\three-foundation-spec\\.local\\spec-review\\2026-10-20T04-22-03-143Z\\input",
+  "entries": [
+    {
+      "path": "spec/README.md",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\README.md",
+      "kind": "frozen-spec",
+      "bytes": 2700,
+      "lines": 39,
+      "sha256": "0a1725ef40fb2ed1dc23761f2f34138c24767e1399a749e0ee87e2934bf6536c"
+    },
+    {
+      "path": "spec/SPEC.md",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\SPEC.md",
+      "kind": "frozen-spec",
+      "bytes": 41962,
+      "lines": 449,
+      "sha256": "472a7b478dd6c0e000858b40f91110bdbc8274f9a383e76f76e94f7e5a15e1c0"
+    },
+    {
+      "path": "spec/CONTRACTS.md",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\CONTRACTS.md",
+      "kind": "frozen-spec",
+      "bytes": 14525,
+      "lines": 237,
+      "sha256": "a07056ff38d18fd4109014361bc9a63d55686b6ab006690c58425f6c5e237e3c"
+    },
+    {
+      "path": "spec/ACCEPTANCE.md",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\ACCEPTANCE.md",
+      "kind": "frozen-spec",
+      "bytes": 8981,
+      "lines": 67,
+      "sha256": "f54586c97704dc1ca422cc2f7309821aeee8058c3ebcccc869447f2acfc94101"
+    },
+    {
+      "path": "spec/ROADMAP.md",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\ROADMAP.md",
+      "kind": "frozen-spec",
+      "bytes": 10872,
+      "lines": 156,
+      "sha256": "9002bb62d2db996fc3eb563c2792ed00554743af99ff51f8d998fd847b86f128"
+    },
+    {
+      "path": "spec/SOURCES.md",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\SOURCES.md",
+      "kind": "frozen-spec",
+      "bytes": 5040,
+      "lines": 48,
+      "sha256": "5d401806dd7466fae4eccc3c62dc0e7c28aacc05efe234b61a9094ed0d87a083"
+    },
+    {
+      "path": "spec/candidate-config.json",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\candidate-config.json",
+      "kind": "frozen-spec",
+      "bytes": 10259,
+      "lines": 146,
+      "sha256": "9dfd4d7085fa4889442cd9ebf4d0025a962113179f5307e68705b8505e8ad708"
+    },
+    {
+      "path": "spec/validate-spec.mjs",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\validate-spec.mjs",
+      "kind": "frozen-spec",
+      "bytes": 8284,
+      "lines": 105,
+      "sha256": "5bba557cfb24abb6456bc4dd3a21abfe714d8871060b2e39afb7fd7ab7a380f6"
+    },
+    {
+      "path": "spec/validation.json",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\specs\\three-foundation-v1\\validation.json",
+      "kind": "frozen-spec",
+      "bytes": 4970,
+      "lines": 200,
+      "sha256": "ad2bef88fa81e7b65d2536dc740cfbfb116b98c99842dccb7de098dbaf0200f9"
+    },
+    {
+      "path": "standards/AGENTS.md",
+      "original": "D:/agyGame/AGENTS.md",
+      "kind": "effective-project-instructions",
+      "bytes": 14105,
+      "lines": 163,
+      "sha256": "606c36ca9d446969e5245a7f26f7c740747b2fa63a730ff04d1403de215c5139"
+    },
+    {
+      "path": "standards/CONTRIBUTING.md",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\CONTRIBUTING.md",
+      "kind": "standards",
+      "bytes": 3066,
+      "lines": 52,
+      "sha256": "6269b79ca9af4a2e139353548623c991947d9568dae66e6f4ed32fda1dc76e05"
+    },
+    {
+      "path": "standards/git-workflow.md",
+      "original": "D:\\agyGame\\.worktrees\\three-foundation-spec\\docs\\agents\\git-workflow.md",
+      "kind": "standards",
+      "bytes": 4300,
+      "lines": 51,
+      "sha256": "4ae403481d5ea1fc7226496f9705f3bebaf6e2daf6e4585e582a3e18f58a71b8"
+    },
+    {
+      "path": "prior/Q1-design.md",
+      "original": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\gdd\\05_ro_stats_pvp_mapping_design.md",
+      "kind": "previous-reviewed-design-not-new-approval",
+      "bytes": 37888,
+      "lines": 223,
+      "sha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71"
+    },
+    {
+      "path": "reference/src/systems/pvp/index.ts",
+      "original": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\pvp\\index.ts",
+      "kind": "read-only-source-reference",
+      "bytes": 13141,
+      "lines": 198,
+      "sha256": "ca84b809df3c687764ba61631cc76ac7da87f992b1a4b0fecf557f38ace61387"
+    },
+    {
+      "path": "reference/src/systems/pvp/dr.ts",
+      "original": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\pvp\\dr.ts",
+      "kind": "read-only-source-reference",
+      "bytes": 6633,
+      "lines": 130,
+      "sha256": "1af12e27dc2cf092c9a0a942a771092cba2ac860f7ef3c2d1d9dab10bedb7393"
+    },
+    {
+      "path": "reference/src/systems/pvp/profiles.ts",
+      "original": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\pvp\\profiles.ts",
+      "kind": "read-only-source-reference",
+      "bytes": 6336,
+      "lines": 78,
+      "sha256": "953867120fc5ddf6ff6f3bb2fc08a673e59bf02bf124fc3fdfd84ce9705e9bc5"
+    },
+    {
+      "path": "reference/src/data/pvp/catalog.ts",
+      "original": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\pvp\\catalog.ts",
+      "kind": "read-only-source-reference",
+      "bytes": 9594,
+      "lines": 123,
+      "sha256": "67c93b22208a9bcd654cc6a3436af627150e705844efb3d857f445bfe9acb005"
+    },
+    {
+      "path": "reference/src/systems/combat/roFormula.ts",
+      "original": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\combat\\roFormula.ts",
+      "kind": "read-only-source-reference",
+      "bytes": 20212,
+      "lines": 579,
+      "sha256": "246f2394ad5bf959772911ce5207eafd6a632d071b3abfe609046831680e843e"
+    }
+  ]
+}

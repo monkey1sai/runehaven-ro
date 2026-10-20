@@ -1,0 +1,199 @@
+{
+  "schema": "rh-spec-document-validation/1",
+  "at": "2026-10-20T03:43:15.036Z",
+  "specVersion": "RH-FOUNDATION-SPEC/0.1.0",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "candidate-not-release",
+      "status": "PASS"
+    },
+    {
+      "name": "unique-requirement-ids",
+      "status": "PASS"
+    },
+    {
+      "name": "all-requirements-covered",
+      "status": "PASS"
+    },
+    {
+      "name": "relative-markdown-links",
+      "status": "PASS",
+      "links": 13
+    },
+    {
+      "name": "mapping-domain-max-health",
+      "status": "PASS"
+    },
+    {
+      "name": "mapping-domain-max-mana",
+      "status": "PASS"
+    },
+    {
+      "name": "mapping-domain-max-physical",
+      "status": "PASS"
+    },
+    {
+      "name": "mapping-domain-max-magical",
+      "status": "PASS"
+    },
+    {
+      "name": "example-M",
+      "status": "PASS"
+    },
+    {
+      "name": "example-C",
+      "status": "PASS"
+    },
+    {
+      "name": "terminal-round-once",
+      "status": "PASS"
+    },
+    {
+      "name": "skill-summary-namespace-and-count",
+      "status": "PASS"
+    },
+    {
+      "name": "rng-golden-vectors",
+      "status": "PASS"
+    },
+    {
+      "name": "rare-drop-median-example",
+      "status": "PASS"
+    },
+    {
+      "name": "regular-30-minute-income-example",
+      "status": "PASS"
+    },
+    {
+      "name": "safety-and-approval-boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "world-encounter-continuity-candidate",
+      "status": "PASS"
+    },
+    {
+      "name": "f1-haste-math-domain-not-profile-reachability",
+      "status": "PASS"
+    },
+    {
+      "name": "candidate-xp-monotonic-and-safe",
+      "status": "PASS"
+    },
+    {
+      "name": "skill-unlock-point-budget",
+      "status": "PASS"
+    }
+  ],
+  "requirementCount": 56,
+  "acceptanceScenarioCount": 34,
+  "configSha256": "9dfd4d7085fa4889442cd9ebf4d0025a962113179f5307e68705b8505e8ad708",
+  "examples": [
+    {
+      "id": "M",
+      "spent": 1059,
+      "budget": 1292,
+      "hp": 3748,
+      "mana": 17134,
+      "physicalUnit": 244,
+      "magicalUnit": 213,
+      "magicBurst": 320,
+      "magicBurstGuard": 160
+    },
+    {
+      "id": "C",
+      "spent": 1059,
+      "budget": 1292,
+      "hp": 3704,
+      "mana": 17890,
+      "physicalUnit": 219,
+      "magicalUnit": 257,
+      "magicBurst": 386,
+      "magicBurstGuard": 193
+    }
+  ],
+  "dropDistributions": [
+    {
+      "category": "equipment",
+      "numerator": 1,
+      "denominator": 50,
+      "p": 0.02,
+      "P50": 35,
+      "P90": 114,
+      "P99": 228,
+      "noDropAfter40hAt90PerHour": 2.5934178338533827e-32,
+      "medianHoursAt90KillsPerHour": 0.3888888888888889
+    },
+    {
+      "category": "card",
+      "numerator": 1,
+      "denominator": 500,
+      "p": 0.002,
+      "P50": 347,
+      "P90": 1151,
+      "P99": 2301,
+      "noDropAfter40hAt90PerHour": 0.0007412225692387537,
+      "medianHoursAt90KillsPerHour": 3.8555555555555556
+    },
+    {
+      "category": "namedRare",
+      "numerator": 1,
+      "denominator": 5000,
+      "p": 0.0002,
+      "P50": 3466,
+      "P90": 11512,
+      "P99": 23024,
+      "noDropAfter40hAt90PerHour": 0.4867172063859879,
+      "medianHoursAt90KillsPerHour": 38.51111111111111
+    }
+  ],
+  "sourceReadback": {
+    "status": "PASS",
+    "sourceRoot": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame",
+    "manifestSha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da",
+    "verifiedProductFiles": 52,
+    "q1DesignSha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71",
+    "claim": "Read-only bytes/hash check, not rerun of product tests or original-game REA"
+  },
+  "fileDigests": {
+    "README.md": {
+      "bytes": 2700,
+      "sha256": "0a1725ef40fb2ed1dc23761f2f34138c24767e1399a749e0ee87e2934bf6536c"
+    },
+    "SPEC.md": {
+      "bytes": 41962,
+      "sha256": "472a7b478dd6c0e000858b40f91110bdbc8274f9a383e76f76e94f7e5a15e1c0"
+    },
+    "CONTRACTS.md": {
+      "bytes": 14525,
+      "sha256": "a07056ff38d18fd4109014361bc9a63d55686b6ab006690c58425f6c5e237e3c"
+    },
+    "ACCEPTANCE.md": {
+      "bytes": 8981,
+      "sha256": "f54586c97704dc1ca422cc2f7309821aeee8058c3ebcccc869447f2acfc94101"
+    },
+    "ROADMAP.md": {
+      "bytes": 10872,
+      "sha256": "9002bb62d2db996fc3eb563c2792ed00554743af99ff51f8d998fd847b86f128"
+    },
+    "SOURCES.md": {
+      "bytes": 5040,
+      "sha256": "5d401806dd7466fae4eccc3c62dc0e7c28aacc05efe234b61a9094ed0d87a083"
+    },
+    "candidate-config.json": {
+      "bytes": 10259,
+      "sha256": "9dfd4d7085fa4889442cd9ebf4d0025a962113179f5307e68705b8505e8ad708"
+    },
+    "validate-spec.mjs": {
+      "bytes": 8284,
+      "sha256": "5bba557cfb24abb6456bc4dd3a21abfe714d8871060b2e39afb7fd7ab7a380f6"
+    }
+  },
+  "independentReview": "NOT_RUN",
+  "ownerApproval": "PENDING",
+  "productImplementation": "NOT_RUN",
+  "productTestsBuild": "NOT_RUN",
+  "originalGameArtifactREA": "NOT_RUN",
+  "gameRuntimeFPSAudio": "NOT_RUN"
+}
