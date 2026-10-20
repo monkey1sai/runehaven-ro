@@ -1,0 +1,478 @@
+{
+  "schema": "rh-ab-pr-precommit-checks/1",
+  "at": "2026-10-20T07:37:51.073Z",
+  "authorization": "commit/push/PR only, user ok; no merge or M1",
+  "base": "696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd",
+  "priorReviewBundle": "251861f4a4e10d8c4ba508a49195dd9d8a11b1a247f3f215cff7e53c388b6905",
+  "freshChecks": {
+    "node": 33,
+    "design": 15,
+    "verifier": 12,
+    "delivery": 6,
+    "mainVitest": 25,
+    "mainTools": 3,
+    "mainBuild": "PASS",
+    "candidateVitest": 136,
+    "candidateTools": 23,
+    "candidateSourceBlobs": 6,
+    "candidateSourceSpans": 8,
+    "candidateBuild": "PASS"
+  },
+  "archive": {
+    "path": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\candidate.tar.gz",
+    "bytes": 3037979,
+    "sha256": "c309573535cc6427908bffe9e094ac07b41a750f9f50c7521a7045f618e62a89"
+  },
+  "restore": {
+    "status": "PASS",
+    "root": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\restore",
+    "payloadFiles": 199,
+    "payloadBytes": 6407408,
+    "metadataFiles": 9,
+    "archiveRegularFiles": 208,
+    "manifestSha256": "b28490916ddebbd4af85c84dd00172abe617b14409de6e07980e75afb8acb494",
+    "scope": "Exact pristine restore file set, bytes/SHA256 and declared Git blob identities; no dependencies/runtime/LFS object or original-game claim"
+  },
+  "afterTests": {
+    "files": 199,
+    "bytes": 6407408,
+    "drift": []
+  },
+  "replayCommands": [
+    {
+      "label": "archive-list",
+      "executable": "tar",
+      "args": [
+        "-tzf",
+        "candidate.tar.gz"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886",
+      "startedAt": "2026-10-20T07:35:37.889Z",
+      "finishedAt": "2026-10-20T07:35:37.966Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-archive-list.stdout.txt",
+          "bytes": 9112,
+          "sha256": "e922b713510bd0aee3c2bf73f9ff21d0ad2da89078291e3d019aca2d44a3d321"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-archive-list.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "archive-types",
+      "executable": "tar",
+      "args": [
+        "-tvzf",
+        "candidate.tar.gz"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886",
+      "startedAt": "2026-10-20T07:35:37.967Z",
+      "finishedAt": "2026-10-20T07:35:38.035Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-archive-types.stdout.txt",
+          "bytes": 19096,
+          "sha256": "a1c4c45255e62e2ce3f8e9ce25f6c4d9ad412f3af7faa9ac970fc2e477d4c114"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-archive-types.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "extract",
+      "executable": "tar",
+      "args": [
+        "-xzf",
+        "candidate.tar.gz",
+        "--no-same-owner",
+        "-C",
+        "restore"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886",
+      "startedAt": "2026-10-20T07:35:38.035Z",
+      "finishedAt": "2026-10-20T07:35:38.153Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-extract.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-extract.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "pristine-verify",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\restore/metadata/verify-restored.mjs",
+        "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\restore"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886",
+      "startedAt": "2026-10-20T07:35:38.154Z",
+      "finishedAt": "2026-10-20T07:35:38.309Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-pristine-verify.stdout.txt",
+          "bytes": 488,
+          "sha256": "e83dbdf8dc5314d43b4c5e7eef99a76e53a9f52a23e66338f206ed6fd98d157f"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-pristine-verify.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "test-extract",
+      "executable": "tar",
+      "args": [
+        "-xzf",
+        "candidate.tar.gz",
+        "--no-same-owner",
+        "-C",
+        "test-restore"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886",
+      "startedAt": "2026-10-20T07:35:38.309Z",
+      "finishedAt": "2026-10-20T07:35:38.511Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-test-extract.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-test-extract.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "test-pristine",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\test-restore/metadata/verify-restored.mjs",
+        "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\test-restore"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886",
+      "startedAt": "2026-10-20T07:35:38.511Z",
+      "finishedAt": "2026-10-20T07:35:38.661Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-test-pristine.stdout.txt",
+          "bytes": 493,
+          "sha256": "7038c6f887aac65e99eea17ee268e4ca280c41ae54f6994b9b51d01b3207b5b7"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-test-pristine.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "npm-ci",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:35:38.661Z",
+      "finishedAt": "2026-10-20T07:35:42.526Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-npm-ci.stdout.txt",
+          "bytes": 25,
+          "sha256": "e321616d6b536df8f3fef05294f4c73a61c7bd92a8ada39759a889bbf3ea7da1"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-npm-ci.stderr.txt",
+          "bytes": 208,
+          "sha256": "7402a47041137a8c9dd4553698d55255fd0371f36d9aae3536855454931e917d"
+        }
+      ]
+    },
+    {
+      "label": "vitest",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "test",
+        "--",
+        "--maxWorkers=2"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:35:42.526Z",
+      "finishedAt": "2026-10-20T07:35:45.555Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-vitest.stdout.txt",
+          "bytes": 362,
+          "sha256": "8669d77bc057e17a54b44ccd75171436f20ef46d31ee53803e0bf2b272aad8f9"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-vitest.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "full-tools",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "test:tools"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:35:45.555Z",
+      "finishedAt": "2026-10-20T07:35:47.003Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-full-tools.stdout.txt",
+          "bytes": 5322,
+          "sha256": "a2a22ecc5793e44c1145dbd8fd986709f2402b4f28782a1af8f1f7b3e2655d79"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-full-tools.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "source",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "check:pvp-source"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:35:47.003Z",
+      "finishedAt": "2026-10-20T07:35:47.265Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-source.stdout.txt",
+          "bytes": 160,
+          "sha256": "7c75b44e34e94c15e2a78498bb0a3159565e3124e536ec9bfd0da66537877c89"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-source.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "build",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:35:47.265Z",
+      "finishedAt": "2026-10-20T07:35:49.970Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792481737886-build.stdout.txt",
+          "bytes": 1951,
+          "sha256": "b3cadbd8e6ba406f260a08fbe92c10f53fa708a7657a4913914460bafd91ca7a"
+        },
+        {
+          "path": "logs/replay-replay-1792481737886-build.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "logs": [
+    {
+      "path": "logs/candidate-replay-driver.txt",
+      "bytes": 287,
+      "sha256": "aa8dde8cb42813f6d81225695740386759931536d25027dce70b6f2904f50ab7"
+    },
+    {
+      "path": "logs/main-build.txt",
+      "bytes": 576,
+      "sha256": "4bd4a65f6d3c39843648cdaeec08406613cf289e9990ce695e9f383474e4af5d"
+    },
+    {
+      "path": "logs/main-tests.txt",
+      "bytes": 310,
+      "sha256": "3e457af8f4d05c09ca387719c5ed76152c89b847e359c8724900948518fb4493"
+    },
+    {
+      "path": "logs/main-tools.txt",
+      "bytes": 829,
+      "sha256": "fb78ebf1aba8c7865e940f9798c6069a4ba59f2684498d6e62927d14f06af53a"
+    },
+    {
+      "path": "logs/node-33.txt",
+      "bytes": 6898,
+      "sha256": "16685a5933519e28dcc5f1b921f82629a8d6e417830ee0011394b4faa64f3c13"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-archive-list.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-archive-list.stdout.txt",
+      "bytes": 9112,
+      "sha256": "e922b713510bd0aee3c2bf73f9ff21d0ad2da89078291e3d019aca2d44a3d321"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-archive-types.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-archive-types.stdout.txt",
+      "bytes": 19096,
+      "sha256": "a1c4c45255e62e2ce3f8e9ce25f6c4d9ad412f3af7faa9ac970fc2e477d4c114"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-build.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-build.stdout.txt",
+      "bytes": 1951,
+      "sha256": "b3cadbd8e6ba406f260a08fbe92c10f53fa708a7657a4913914460bafd91ca7a"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-extract.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-extract.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-full-tools.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-full-tools.stdout.txt",
+      "bytes": 5322,
+      "sha256": "a2a22ecc5793e44c1145dbd8fd986709f2402b4f28782a1af8f1f7b3e2655d79"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-npm-ci.stderr.txt",
+      "bytes": 208,
+      "sha256": "7402a47041137a8c9dd4553698d55255fd0371f36d9aae3536855454931e917d"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-npm-ci.stdout.txt",
+      "bytes": 25,
+      "sha256": "e321616d6b536df8f3fef05294f4c73a61c7bd92a8ada39759a889bbf3ea7da1"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-pristine-verify.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-pristine-verify.stdout.txt",
+      "bytes": 488,
+      "sha256": "e83dbdf8dc5314d43b4c5e7eef99a76e53a9f52a23e66338f206ed6fd98d157f"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-source.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-source.stdout.txt",
+      "bytes": 160,
+      "sha256": "7c75b44e34e94c15e2a78498bb0a3159565e3124e536ec9bfd0da66537877c89"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-test-extract.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-test-extract.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-test-pristine.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-test-pristine.stdout.txt",
+      "bytes": 493,
+      "sha256": "7038c6f887aac65e99eea17ee268e4ca280c41ae54f6994b9b51d01b3207b5b7"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-vitest.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "logs/replay-replay-1792481737886-vitest.stdout.txt",
+      "bytes": 362,
+      "sha256": "8669d77bc057e17a54b44ccd75171436f20ef46d31ee53803e0bf2b272aad8f9"
+    }
+  ],
+  "BOriginalProcess": "HELD",
+  "ownerApproval": "PENDING",
+  "M0": "PARTIAL",
+  "M1": "NOT_STARTED",
+  "commit": "NOT_RUN_AT_SEAL",
+  "push": "NOT_RUN_AT_SEAL",
+  "PR": "NOT_RUN_AT_SEAL",
+  "CI": "NOT_RUN_AT_SEAL",
+  "merge": "NOT_AUTHORIZED"
+}

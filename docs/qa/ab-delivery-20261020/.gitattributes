@@ -1,0 +1,2 @@
+# Raw hash-addressed evidence: keep original bytes on every checkout.
+logs/*.txt -text

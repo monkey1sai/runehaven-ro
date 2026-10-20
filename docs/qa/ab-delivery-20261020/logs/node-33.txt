@@ -1,0 +1,208 @@
+TAP version 13
+# Subtest: delivery includes a parseable convergence receipt without erasing worker timeout
+ok 1 - delivery includes a parseable convergence receipt without erasing worker timeout
+  ---
+  duration_ms: 0.6718
+  type: 'test'
+  ...
+# Subtest: archive identity is pinned to frozen original receipt and listed manifest
+ok 2 - archive identity is pinned to frozen original receipt and listed manifest
+  ---
+  duration_ms: 2.6925
+  type: 'test'
+  ...
+# Subtest: all historical command stdout and stderr bytes are tracked-portable text artifacts
+ok 3 - all historical command stdout and stderr bytes are tracked-portable text artifacts
+  ---
+  duration_ms: 5.8615
+  type: 'test'
+  ...
+# Subtest: new replay commands have exact hash-addressed logs and do not replace original 16-tool claim
+ok 4 - new replay commands have exact hash-addressed logs and do not replace original 16-tool claim
+  ---
+  duration_ms: 7.2098
+  type: 'test'
+  ...
+# Subtest: bundled QA verifier still matches immutable archive metadata
+ok 5 - bundled QA verifier still matches immutable archive metadata
+  ---
+  duration_ms: 1.369
+  type: 'test'
+  ...
+# Subtest: human-facing QA Markdown links resolve inside the converged evidence tree
+ok 6 - human-facing QA Markdown links resolve inside the converged evidence tree
+  ---
+  duration_ms: 1.6568
+  type: 'test'
+  ...
+# Subtest: valid pristine restore passes and verifier leaves bytes untouched
+ok 7 - valid pristine restore passes and verifier leaves bytes untouched
+  ---
+  duration_ms: 53.0871
+  type: 'test'
+  ...
+# Subtest: same-length corrupted payload is rejected by content digest
+ok 8 - same-length corrupted payload is rejected by content digest
+  ---
+  duration_ms: 46.1084
+  type: 'test'
+  ...
+# Subtest: extra undeclared file cannot be hidden by valid payload hashes
+ok 9 - extra undeclared file cannot be hidden by valid payload hashes
+  ---
+  duration_ms: 47.3559
+  type: 'test'
+  ...
+# Subtest: relative traversal is rejected before opening an outside path
+ok 10 - relative traversal is rejected before opening an outside path
+  ---
+  duration_ms: 43.7342
+  type: 'test'
+  ...
+# Subtest: POSIX absolute manifest path is rejected
+ok 11 - POSIX absolute manifest path is rejected
+  ---
+  duration_ms: 45.6414
+  type: 'test'
+  ...
+# Subtest: Windows absolute manifest path is rejected on all hosts
+ok 12 - Windows absolute manifest path is rejected on all hosts
+  ---
+  duration_ms: 44.7193
+  type: 'test'
+  ...
+# Subtest: duplicate declared path is rejected despite matching bytes
+ok 13 - duplicate declared path is rejected despite matching bytes
+  ---
+  duration_ms: 42.7665
+  type: 'test'
+  ...
+# Subtest: hard-linked payload is rejected, including link outside restore tree
+ok 14 - hard-linked payload is rejected, including link outside restore tree
+  ---
+  duration_ms: 43.6711
+  type: 'test'
+  ...
+# Subtest: symlinked ancestor or Windows junction cannot redirect declared payload
+ok 15 - symlinked ancestor or Windows junction cannot redirect declared payload
+  ---
+  duration_ms: 45.8715
+  type: 'test'
+  ...
+# Subtest: Git blob identity is checked separately from SHA256 and byte length
+ok 16 - Git blob identity is checked separately from SHA256 and byte length
+  ---
+  duration_ms: 44.744
+  type: 'test'
+  ...
+# Subtest: declared payload totals cannot disagree with actual verified entries
+ok 17 - declared payload totals cannot disagree with actual verified entries
+  ---
+  duration_ms: 82.7964
+  type: 'test'
+  ...
+# Subtest: unknown manifest schema is rejected
+ok 18 - unknown manifest schema is rejected
+  ---
+  duration_ms: 44.3029
+  type: 'test'
+  ...
+# Subtest: revised candidate stays unapproved and identifies its predecessor
+ok 19 - revised candidate stays unapproved and identifies its predecessor
+  ---
+  duration_ms: 6.6017
+  type: 'test'
+  ...
+# Subtest: F1 suite covers complete kits and independent counterplay without reward
+ok 20 - F1 suite covers complete kits and independent counterplay without reward
+  ---
+  duration_ms: 0.254
+  type: 'test'
+  ...
+# Subtest: same-reward retry recovers receipt despite old expectedRevision
+ok 21 - same-reward retry recovers receipt despite old expectedRevision
+  ---
+  duration_ms: 0.1429
+  type: 'test'
+  ...
+# Subtest: receipt cannot bypass owner, lease or conflicting payload checks
+ok 22 - receipt cannot bypass owner, lease or conflicting payload checks
+  ---
+  duration_ms: 0.092
+  type: 'test'
+  ...
+# Subtest: latest reward-bound carry replaces old checkpoint costs and caps without healing
+ok 23 - latest reward-bound carry replaces old checkpoint costs and caps without healing
+  ---
+  duration_ms: 0.4859
+  type: 'test'
+  ...
+# Subtest: all authoritative F1 event categories have a unique phase
+ok 24 - all authoritative F1 event categories have a unique phase
+  ---
+  duration_ms: 0.1419
+  type: 'test'
+  ...
+# Subtest: configured mana regen phase precedes launch in the paper counterexample
+ok 25 - configured mana regen phase precedes launch in the paper counterexample
+  ---
+  duration_ms: 0.2075
+  type: 'test'
+  ...
+# Subtest: boundedInt uses the actual nonzero generator domain and a real rejection
+ok 26 - boundedInt uses the actual nonzero generator domain and a real rejection
+  ---
+  duration_ms: 0.3385
+  type: 'test'
+  ...
+# Subtest: category and named target probabilities differ, with literal tail expectations
+ok 27 - category and named target probabilities differ, with literal tail expectations
+  ---
+  duration_ms: 0.8323
+  type: 'test'
+  ...
+# Subtest: same ruleset profile can reward PvE but never frozen training mode
+ok 28 - same ruleset profile can reward PvE but never frozen training mode
+  ---
+  duration_ms: 0.3333
+  type: 'test'
+  ...
+# Subtest: death is durable before publication and reload retains zero HP without other rewards
+ok 29 - death is durable before publication and reload retains zero HP without other rewards
+  ---
+  duration_ms: 0.173
+  type: 'test'
+  ...
+# Subtest: F1 world active permits safe out-of-combat rebind without relaxing source studies
+ok 30 - F1 world active permits safe out-of-combat rebind without relaxing source studies
+  ---
+  duration_ms: 0.1391
+  type: 'test'
+  ...
+# Subtest: pending durable batch locks otherwise safe F1 rebind (GD-T1)
+ok 31 - pending durable batch locks otherwise safe F1 rebind (GD-T1)
+  ---
+  duration_ms: 0.0692
+  type: 'test'
+  ...
+# Subtest: F1 stun fixes exact reset boundary and explicitly separates creature policy
+ok 32 - F1 stun fixes exact reset boundary and explicitly separates creature policy
+  ---
+  duration_ms: 0.1004
+  type: 'test'
+  ...
+# Subtest: long-tail net-income scenarios include costs and disclose the power-growth cap
+ok 33 - long-tail net-income scenarios include costs and disclose the power-growth cap
+  ---
+  duration_ms: 0.2231
+  type: 'test'
+  ...
+1..33
+# tests 33
+# suites 0
+# pass 33
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 657.0533

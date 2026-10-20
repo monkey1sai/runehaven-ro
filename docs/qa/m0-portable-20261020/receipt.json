@@ -1,0 +1,513 @@
+{
+  "schema": "rh-m0-convergence-receipt/1",
+  "at": "2026-10-20T07:07:10.305Z",
+  "base": "696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd",
+  "worktree": "D:/agyGame/.worktrees/ab-convergence-20261020",
+  "originalWorkerProcess": {
+    "status": "HELD",
+    "timedOut": true,
+    "exitCode": null,
+    "sessionId": "663a4df8-19b4-4f05-bc7e-d692b8fb3e56",
+    "finalResponseReceived": false,
+    "rawReceipt": {
+      "path": "raw/worker-process-receipt.json",
+      "bytes": 981,
+      "sha256": "0e56c7f4c088cf88777c29ec6beeea34807b7a70f21e6551719da69bf282e963"
+    }
+  },
+  "convergence": {
+    "status": "SCOPED_EVIDENCE_COMPLETE_PENDING_REVIEW",
+    "scope": "LOCAL_LISTED_BYTES_AND_DOCUMENTS_ONLY",
+    "sourceWorkerStateRewritten": false,
+    "rawSourcesUnchanged": true
+  },
+  "archive": {
+    "path": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\candidate.tar.gz",
+    "bytes": 3037979,
+    "sha256": "c309573535cc6427908bffe9e094ac07b41a750f9f50c7521a7045f618e62a89",
+    "format": "POSIX pax tar + gzip",
+    "originalPath": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/candidate-82b1644-m0.tar.gz",
+    "manifestSha256": "b28490916ddebbd4af85c84dd00172abe617b14409de6e07980e75afb8acb494",
+    "payloadFiles": 199,
+    "payloadBytes": 6407408,
+    "regularMembers": 208,
+    "offsite": false,
+    "completeOriginalWorktree": false,
+    "LfsObjectsIncluded": false
+  },
+  "rawEvidence": {
+    "archiveReceipt": {
+      "path": "raw/archive-receipt.json",
+      "bytes": 5992,
+      "sha256": "ed36d5d09855ffa0a740d29b90b90d236947794da689806b995f588b0644bdc6"
+    },
+    "validationReceipt": {
+      "path": "raw/validation-receipt.json",
+      "bytes": 9025,
+      "sha256": "749101968173233d0fdacb8fea961a5cc98dcb349d5c073810b9aed22d14cbcc"
+    },
+    "workerProcessReceipt": {
+      "path": "raw/worker-process-receipt.json",
+      "bytes": 981,
+      "sha256": "0e56c7f4c088cf88777c29ec6beeea34807b7a70f21e6551719da69bf282e963"
+    }
+  },
+  "historicalChecks": {
+    "vitest": 136,
+    "toolsReadOnly": 16,
+    "fullTools": "HELD_NOT_RUN",
+    "build": "PASS",
+    "sourceBlobs": 6,
+    "sourceSpans": 8,
+    "scope": "Original Agent B records, not a completed worker process"
+  },
+  "replayChecks": {
+    "vitest": 136,
+    "tools": 23,
+    "sourceBlobs": 6,
+    "sourceSpans": 8,
+    "build": "PASS"
+  },
+  "replayCommands": [
+    {
+      "label": "archive-list",
+      "executable": "tar",
+      "args": [
+        "-tzf",
+        "candidate.tar.gz"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393",
+      "startedAt": "2026-10-20T07:04:13.396Z",
+      "finishedAt": "2026-10-20T07:04:13.471Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-archive-list.stdout.txt",
+          "bytes": 9112,
+          "sha256": "e922b713510bd0aee3c2bf73f9ff21d0ad2da89078291e3d019aca2d44a3d321"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-archive-list.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "archive-types",
+      "executable": "tar",
+      "args": [
+        "-tvzf",
+        "candidate.tar.gz"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393",
+      "startedAt": "2026-10-20T07:04:13.471Z",
+      "finishedAt": "2026-10-20T07:04:13.560Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-archive-types.stdout.txt",
+          "bytes": 19096,
+          "sha256": "a1c4c45255e62e2ce3f8e9ce25f6c4d9ad412f3af7faa9ac970fc2e477d4c114"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-archive-types.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "extract",
+      "executable": "tar",
+      "args": [
+        "-xzf",
+        "candidate.tar.gz",
+        "--no-same-owner",
+        "-C",
+        "restore"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393",
+      "startedAt": "2026-10-20T07:04:13.561Z",
+      "finishedAt": "2026-10-20T07:04:14.021Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-extract.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-extract.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "pristine-verify",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\restore/metadata/verify-restored.mjs",
+        "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\restore"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393",
+      "startedAt": "2026-10-20T07:04:14.023Z",
+      "finishedAt": "2026-10-20T07:04:14.181Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-pristine-verify.stdout.txt",
+          "bytes": 482,
+          "sha256": "c2278659eeee85d4aa85651d173a987bbc95d89437e019f171433304ef0c93a7"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-pristine-verify.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "test-extract",
+      "executable": "tar",
+      "args": [
+        "-xzf",
+        "candidate.tar.gz",
+        "--no-same-owner",
+        "-C",
+        "test-restore"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393",
+      "startedAt": "2026-10-20T07:04:14.182Z",
+      "finishedAt": "2026-10-20T07:04:14.472Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-test-extract.stdout.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-test-extract.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "test-pristine",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\test-restore/metadata/verify-restored.mjs",
+        "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\test-restore"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393",
+      "startedAt": "2026-10-20T07:04:14.472Z",
+      "finishedAt": "2026-10-20T07:04:14.627Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-test-pristine.stdout.txt",
+          "bytes": 487,
+          "sha256": "da0186c598d6a3e544e64db66e17ff9d9f0dea93ec30bcaeea5f8035c6e06c18"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-test-pristine.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "npm-ci",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "ci",
+        "--ignore-scripts",
+        "--no-audit",
+        "--no-fund"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:04:14.627Z",
+      "finishedAt": "2026-10-20T07:04:20.495Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-npm-ci.stdout.txt",
+          "bytes": 25,
+          "sha256": "ab288615e190345e40bbdf07daeeff5866411b30bd87c83c8c5ff8cca0f5c2f3"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-npm-ci.stderr.txt",
+          "bytes": 208,
+          "sha256": "7402a47041137a8c9dd4553698d55255fd0371f36d9aae3536855454931e917d"
+        }
+      ]
+    },
+    {
+      "label": "vitest",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "test",
+        "--",
+        "--maxWorkers=2"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:04:20.495Z",
+      "finishedAt": "2026-10-20T07:04:23.187Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-vitest.stdout.txt",
+          "bytes": 356,
+          "sha256": "c29ffae81d1ea49754c765b30d1faa78794cf333b24ff441bb0d363cc5352b42"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-vitest.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "full-tools",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "test:tools"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:04:23.187Z",
+      "finishedAt": "2026-10-20T07:04:24.699Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-full-tools.stdout.txt",
+          "bytes": 5317,
+          "sha256": "714a635a38ee59a132a89bce190185df83066f953993450b714747fc9f9a97ef"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-full-tools.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "source",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "check:pvp-source"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:04:24.700Z",
+      "finishedAt": "2026-10-20T07:04:25.083Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-source.stdout.txt",
+          "bytes": 160,
+          "sha256": "7c75b44e34e94c15e2a78498bb0a3159565e3124e536ec9bfd0da66537877c89"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-source.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "build",
+      "executable": "C:\\Program Files\\nodejs\\node.exe",
+      "args": [
+        "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+        "run",
+        "build"
+      ],
+      "cwd": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\test-restore\\candidate",
+      "startedAt": "2026-10-20T07:04:25.083Z",
+      "finishedAt": "2026-10-20T07:04:28.061Z",
+      "exitCode": 0,
+      "error": null,
+      "logs": [
+        {
+          "path": "logs/replay-replay-1792479853393-build.stdout.txt",
+          "bytes": 1951,
+          "sha256": "6ea7c7afa3ccd69d458a1e7c44b251a476ecc35f7d5ff011b99951cc5dce55db"
+        },
+        {
+          "path": "logs/replay-replay-1792479853393-build.stderr.txt",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "pristineVerification": {
+    "status": "PASS",
+    "root": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-convergence\\replay-1792479853393\\restore",
+    "payloadFiles": 199,
+    "payloadBytes": 6407408,
+    "metadataFiles": 9,
+    "archiveRegularFiles": 208,
+    "manifestSha256": "b28490916ddebbd4af85c84dd00172abe617b14409de6e07980e75afb8acb494",
+    "scope": "Exact pristine restore file set, bytes/SHA256 and declared Git blob identities; no dependencies/runtime/LFS object or original-game claim"
+  },
+  "payloadAfterTests": {
+    "files": 199,
+    "bytes": 6407408,
+    "drift": []
+  },
+  "verifierSha256": "58372cdec7a304f5ea3f0cc47a87cbc31919c2fd6035f35c68ee1fbe5825f4cd",
+  "evidenceLogs": {
+    "historical": [
+      {
+        "path": "logs/historical-test-restore-extract.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/test-restore-extract.stdout.log"
+      },
+      {
+        "path": "logs/historical-test-restore-extract.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/test-restore-extract.stderr.log"
+      },
+      {
+        "path": "logs/historical-test-restore-verify.stdout.txt",
+        "bytes": 463,
+        "sha256": "7e09bc1262e729e0140d6dfd1c51744da79845d1f352daa6407d3de08c64b8b5",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/test-restore-verify.stdout.log"
+      },
+      {
+        "path": "logs/historical-test-restore-verify.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/test-restore-verify.stderr.log"
+      },
+      {
+        "path": "logs/historical-npm-ci.stdout.txt",
+        "bytes": 25,
+        "sha256": "e321616d6b536df8f3fef05294f4c73a61c7bd92a8ada39759a889bbf3ea7da1",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/npm-ci.stdout.log"
+      },
+      {
+        "path": "logs/historical-npm-ci.stderr.txt",
+        "bytes": 211,
+        "sha256": "4ab1022c9b2ce6080aaf57e0b7dba69d7ac0e4bfa9159c9de35963a6d72cbfb6",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/npm-ci.stderr.log"
+      },
+      {
+        "path": "logs/historical-vitest.stdout.txt",
+        "bytes": 344,
+        "sha256": "123f76677076314d5d9c5e810ae239bf1b62a45548e5f50520a60762febf0107",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/vitest.stdout.log"
+      },
+      {
+        "path": "logs/historical-vitest.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/vitest.stderr.log"
+      },
+      {
+        "path": "logs/historical-tools-readonly.stdout.txt",
+        "bytes": 3481,
+        "sha256": "54b01dbbd80f09fb44a8c7d84efa5911eec90bb26be243e9daca13f0dc7352e0",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/tools-readonly.stdout.log"
+      },
+      {
+        "path": "logs/historical-tools-readonly.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/tools-readonly.stderr.log"
+      },
+      {
+        "path": "logs/historical-pvp-source.stdout.txt",
+        "bytes": 160,
+        "sha256": "7c75b44e34e94c15e2a78498bb0a3159565e3124e536ec9bfd0da66537877c89",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/pvp-source.stdout.log"
+      },
+      {
+        "path": "logs/historical-pvp-source.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/pvp-source.stderr.log"
+      },
+      {
+        "path": "logs/historical-build.stdout.txt",
+        "bytes": 1361,
+        "sha256": "a184ffa46a1b75253eddb067fbb718ff40553a603acc663cf3af1d675c2fd13f",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/build.stdout.log"
+      },
+      {
+        "path": "logs/historical-build.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "originalRelativePath": "docs/qa/m0-portable-20261020/logs/build.stderr.log"
+      }
+    ],
+    "convergence": [
+      {
+        "path": "logs/convergence-verifier-tests.txt",
+        "bytes": 2380,
+        "sha256": "bc053bd8bd414abb5dd5068b4d5c998748697889bb572747ff2b923b5672f053"
+      },
+      {
+        "path": "logs/convergence-a-design-tests.txt",
+        "bytes": 3290,
+        "sha256": "9c315487f7bfd0f04015148d0fe89b1729210eec50a102051e684320a204b78f"
+      },
+      {
+        "path": "logs/convergence-main-tests.txt",
+        "bytes": 310,
+        "sha256": "e5b478332be77cec772a8887c66343edfb728469f3ed19be829a8de0dceb423d"
+      },
+      {
+        "path": "logs/convergence-main-tools.txt",
+        "bytes": 829,
+        "sha256": "1a011c78233d47e7725257727419908d4f88c5f924efd11f79968caae65d9d6b"
+      },
+      {
+        "path": "logs/convergence-main-build.txt",
+        "bytes": 576,
+        "sha256": "9b9d7b33b0b9a5aa465261b11630e13bfd8a3cb61ef8654f69f87cb1bfc8351a"
+      }
+    ]
+  },
+  "failedAttempts": [
+    {
+      "status": "FAILED_BEFORE_REPLAY_CORRECTED",
+      "reason": "GNU tar interpreted Windows absolute D:/ archive name as a remote host; corrected to task-local relative filename",
+      "log": {
+        "path": "logs/replay-first-attempt-driver.txt",
+        "bytes": 917,
+        "sha256": "24ccbb3a2c7c79636decb9536952d877a6d35b11cff70a96a4d72edf18c3eff9"
+      },
+      "sourceFilesChanged": false
+    }
+  ],
+  "independentReview": {
+    "status": "SEPARATE_ADVISORY_EVIDENCE",
+    "report": "../ab-convergence-20261020/FINAL-REVIEW.md"
+  },
+  "ownerApproval": "PENDING",
+  "M0": "PARTIAL",
+  "productRuntime": "NOT_RUN",
+  "offsiteBackup": "NOT_RUN"
+}

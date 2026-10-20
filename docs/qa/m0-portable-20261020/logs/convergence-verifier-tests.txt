@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: valid pristine restore passes and verifier leaves bytes untouched
+ok 1 - valid pristine restore passes and verifier leaves bytes untouched
+  ---
+  duration_ms: 76.6778
+  type: 'test'
+  ...
+# Subtest: same-length corrupted payload is rejected by content digest
+ok 2 - same-length corrupted payload is rejected by content digest
+  ---
+  duration_ms: 50.4998
+  type: 'test'
+  ...
+# Subtest: extra undeclared file cannot be hidden by valid payload hashes
+ok 3 - extra undeclared file cannot be hidden by valid payload hashes
+  ---
+  duration_ms: 44.0531
+  type: 'test'
+  ...
+# Subtest: relative traversal is rejected before opening an outside path
+ok 4 - relative traversal is rejected before opening an outside path
+  ---
+  duration_ms: 44.3743
+  type: 'test'
+  ...
+# Subtest: POSIX absolute manifest path is rejected
+ok 5 - POSIX absolute manifest path is rejected
+  ---
+  duration_ms: 42.8809
+  type: 'test'
+  ...
+# Subtest: Windows absolute manifest path is rejected on all hosts
+ok 6 - Windows absolute manifest path is rejected on all hosts
+  ---
+  duration_ms: 44.1441
+  type: 'test'
+  ...
+# Subtest: duplicate declared path is rejected despite matching bytes
+ok 7 - duplicate declared path is rejected despite matching bytes
+  ---
+  duration_ms: 43.3996
+  type: 'test'
+  ...
+# Subtest: hard-linked payload is rejected, including link outside restore tree
+ok 8 - hard-linked payload is rejected, including link outside restore tree
+  ---
+  duration_ms: 45.257
+  type: 'test'
+  ...
+# Subtest: symlinked ancestor or Windows junction cannot redirect declared payload
+ok 9 - symlinked ancestor or Windows junction cannot redirect declared payload
+  ---
+  duration_ms: 44.3432
+  type: 'test'
+  ...
+# Subtest: Git blob identity is checked separately from SHA256 and byte length
+ok 10 - Git blob identity is checked separately from SHA256 and byte length
+  ---
+  duration_ms: 44.0222
+  type: 'test'
+  ...
+# Subtest: declared payload totals cannot disagree with actual verified entries
+ok 11 - declared payload totals cannot disagree with actual verified entries
+  ---
+  duration_ms: 44.2056
+  type: 'test'
+  ...
+# Subtest: unknown manifest schema is rejected
+ok 12 - unknown manifest schema is rejected
+  ---
+  duration_ms: 42.3378
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 628.4742

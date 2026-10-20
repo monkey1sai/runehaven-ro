@@ -1,0 +1,236 @@
+{
+  "schema": "rh-m0-portable-validation/1",
+  "startedAt": "2026-10-20T06:40:18.853Z",
+  "status": "PASS_EXECUTED_CHECKS_FULL_TOOLS_HELD",
+  "commands": [
+    {
+      "label": "test-restore-extract",
+      "command": "tar -xzf candidate-82b1644-m0.tar.gz --no-same-owner -C restore-tests-01",
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable",
+      "startedAt": "2026-10-20T06:40:18.858Z",
+      "finishedAt": "2026-10-20T06:40:19.495Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "logs": [
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/test-restore-extract.stdout.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/test-restore-extract.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "test-restore-verify",
+      "command": "node metadata/verify-restored.mjs .",
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-tests-01",
+      "startedAt": "2026-10-20T06:40:19.496Z",
+      "finishedAt": "2026-10-20T06:40:19.877Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "logs": [
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/test-restore-verify.stdout.log",
+          "bytes": 463,
+          "sha256": "7e09bc1262e729e0140d6dfd1c51744da79845d1f352daa6407d3de08c64b8b5"
+        },
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/test-restore-verify.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "npm-ci",
+      "command": "npm ci --ignore-scripts --no-audit --no-fund",
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-tests-01/candidate",
+      "startedAt": "2026-10-20T06:40:19.878Z",
+      "finishedAt": "2026-10-20T06:40:23.941Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "logs": [
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/npm-ci.stdout.log",
+          "bytes": 25,
+          "sha256": "e321616d6b536df8f3fef05294f4c73a61c7bd92a8ada39759a889bbf3ea7da1"
+        },
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/npm-ci.stderr.log",
+          "bytes": 211,
+          "sha256": "4ab1022c9b2ce6080aaf57e0b7dba69d7ac0e4bfa9159c9de35963a6d72cbfb6"
+        }
+      ]
+    },
+    {
+      "label": "vitest",
+      "command": "npm test -- --maxWorkers=2 tests/unit",
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-tests-01/candidate",
+      "startedAt": "2026-10-20T06:40:23.941Z",
+      "finishedAt": "2026-10-20T06:40:27.247Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "logs": [
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/vitest.stdout.log",
+          "bytes": 344,
+          "sha256": "123f76677076314d5d9c5e810ae239bf1b62a45548e5f50520a60762febf0107"
+        },
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/vitest.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "tools-readonly",
+      "command": "node --test --test-name-pattern='^(canonical JSON|hashes match|input validation|lock validation|fixed dependency|audit identity|projection binds|source paths|source digests|explicit CRLF|verifies the complete|rejects a changed|refuses repository|refuses traversal|rejects duplicate)' tools/rathena/test-fetch-source.mjs tools/azerothcore/test-check-source.mjs tools/azerothcore/test-generate-catalog.mjs",
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-tests-01/candidate",
+      "startedAt": "2026-10-20T06:40:27.247Z",
+      "finishedAt": "2026-10-20T06:40:27.745Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "logs": [
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/tools-readonly.stdout.log",
+          "bytes": 3481,
+          "sha256": "54b01dbbd80f09fb44a8c7d84efa5911eec90bb26be243e9daca13f0dc7352e0"
+        },
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/tools-readonly.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "pvp-source",
+      "command": "npm run check:pvp-source",
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-tests-01/candidate",
+      "startedAt": "2026-10-20T06:40:27.745Z",
+      "finishedAt": "2026-10-20T06:40:28.534Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "logs": [
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/pvp-source.stdout.log",
+          "bytes": 160,
+          "sha256": "7c75b44e34e94c15e2a78498bb0a3159565e3124e536ec9bfd0da66537877c89"
+        },
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/pvp-source.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "label": "build",
+      "command": "npm run build",
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-tests-01/candidate",
+      "startedAt": "2026-10-20T06:40:28.534Z",
+      "finishedAt": "2026-10-20T06:40:31.546Z",
+      "exitCode": 0,
+      "signal": null,
+      "error": null,
+      "logs": [
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/build.stdout.log",
+          "bytes": 1361,
+          "sha256": "a184ffa46a1b75253eddb067fbb718ff40553a603acc663cf3af1d675c2fd13f"
+        },
+        {
+          "path": "docs/qa/m0-portable-20261020/logs/build.stderr.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    }
+  ],
+  "fullTools": {
+    "command": "npm run test:tools",
+    "status": "HELD_NOT_RUN",
+    "reason": "Task explicitly forbids deletion/cleanup. tools/azerothcore/test-generate-catalog.mjs has rm teardown and active deletion of synthetic cache/input fixtures; only read-only test names are selected. No task artifact was deleted."
+  },
+  "environment": {
+    "node": "v22.22.0",
+    "npm": "11.6.2",
+    "tar": "GNU tar 1.34",
+    "platform": "win32",
+    "architecture": "x64",
+    "temp": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/tmp",
+    "npmCache": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/npm-cache",
+    "npmUserConfig": "empty task-local file",
+    "npmGlobalConfig": "empty task-local file",
+    "noGlobalSettingsChanged": true
+  },
+  "pristineTestRestore": {
+    "status": "PASS",
+    "root": "D:\\agyGame\\.worktrees\\m0-portable-20261020\\.local\\m0-portable\\restore-tests-01",
+    "payloadFiles": 199,
+    "payloadBytes": 6407408,
+    "metadataFiles": 9,
+    "archiveRegularFiles": 208,
+    "manifestSha256": "b28490916ddebbd4af85c84dd00172abe617b14409de6e07980e75afb8acb494",
+    "scope": "Exact pristine restore file set, bytes/SHA256 and declared Git blob identities; no dependencies/runtime/LFS object or original-game claim"
+  },
+  "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-tests-01/candidate",
+  "lockfile": {
+    "path": "package-lock.json",
+    "beforeSha256": "f72cb19cb3740dfa2ec1ae2b9eb2c7cbbf2988a3a34df62ec20156748efa54a8",
+    "afterSha256": "f72cb19cb3740dfa2ec1ae2b9eb2c7cbbf2988a3a34df62ec20156748efa54a8"
+  },
+  "results": {
+    "vitest": {
+      "status": "PASS",
+      "files": 8,
+      "tests": 136,
+      "scope": "Restored candidate tests/unit only; not outer worktree/staging"
+    },
+    "toolsReadOnly": {
+      "status": "PASS",
+      "reportedTests": 16,
+      "passed": 16,
+      "skipped": 0,
+      "scope": "Existing test-name selection only; full 23-test suite HELD, not claimed PASS"
+    },
+    "source": {
+      "status": "PASS",
+      "blobs": 6,
+      "spans": 8,
+      "scope": "Pinned emulator source only; no fetch"
+    },
+    "build": {
+      "status": "PASS",
+      "scope": "data/code/lock/digest + tsc + Vite; cached effective sources NOT verified; LFS images not validated"
+    }
+  },
+  "payloadReadback": {
+    "status": "PASS",
+    "files": 199,
+    "bytes": 6407408,
+    "drift": []
+  },
+  "notRun": [
+    "Full npm run test:tools (deletion/cleanup boundary)",
+    "Python importer tests",
+    "RO ETL source-check (raw inputs not included/authorized)",
+    "check:pvp-data -- --verify-sources (607 effective cache inputs outside allowlist)",
+    "browser/dev server/FPS/audio",
+    "original-game artifact/native/runtime REA",
+    "owner approval",
+    "offsite transfer/fresh machine restore"
+  ],
+  "finishedAt": "2026-10-20T06:40:31.594Z"
+}

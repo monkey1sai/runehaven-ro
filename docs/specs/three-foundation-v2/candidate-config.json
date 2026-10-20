@@ -1,6 +1,6 @@
 {
   "schema": "rh-foundation-candidate/1",
-  "specVersion": "RH-FOUNDATION-SPEC/0.2.1",
+  "specVersion": "RH-FOUNDATION-SPEC/0.2.2",
   "status": "PROPOSED_NOT_APPROVED",
   "releaseEnabled": false,
   "selectedProductProfile": null,
@@ -137,13 +137,13 @@
     {"id": "rh:enemy/sample-protector", "hp": 2200, "cooldownMs": 12000, "rangeMm": 10000, "guardDurationMs": 3000, "defenseMultiplierBp": 5000}
   ],
   "contentBudget": {"safeHubs": 1, "combatZones": 3, "normalEnemyTypes": 12, "eliteTypes": 4, "bossTypes": 2, "mvpJobs": ["swordsman", "magician"], "equipmentDefinitions": 24, "cardDefinitions": 12, "shortDialogueThreads": 8, "worldEventTemplates": 3},
-  "revision": {"predecessorVersion": "RH-FOUNDATION-SPEC/0.1.0", "reviewedDraftVersion": "RH-FOUNDATION-SPEC/0.2.0", "reviewedDraftBundleDigest": "91fb9c8822a5a656ee8a8caa911ac4004c7db2a5e4a50a6d08a0275ccc592da3", "ownerApproval": "PENDING", "findings": ["GD-01", "GD-02", "GD-03", "RD-01", "RD-02", "RD-03", "RD-04"], "productImplementation": "NOT_RUN"},
+  "revision": {"predecessorVersion": "RH-FOUNDATION-SPEC/0.1.0", "previousCandidateVersion": "RH-FOUNDATION-SPEC/0.2.1", "authorFixStatus": "FIXED_BY_AUTHOR_PENDING_REVIEW", "authorFixedFindings": ["round03-GD-T1"], "independentReview": "PENDING_FOR_0.2.2", "reviewedDraftVersion": "RH-FOUNDATION-SPEC/0.2.0", "reviewedDraftBundleDigest": "91fb9c8822a5a656ee8a8caa911ac4004c7db2a5e4a50a6d08a0275ccc592da3", "ownerApproval": "PENDING", "findings": ["GD-01", "GD-02", "GD-03", "RD-01", "RD-02", "RD-03", "RD-04"], "productImplementation": "NOT_RUN"},
   "sessionModes": {"training": {"id": "rh:mode/f1-training/v1", "rewardsEligible": false}, "pve": {"id": "rh:mode/f1-pve/v1", "rewardsEligible": true}},
   "drPolicies": {
     "player": {"id": "rh:f1-player-stun/v1", "category": "rh:dr/stun", "factors": [1, 0.5, 0.25, 0], "resetAfterInactiveMs": 15000, "resetComparison": "strict-greater", "reapplication": "replace-live-only-after-nonimmune-hit", "cleanseStartsInactiveTimerOnlyAfterLastLiveAura": true},
     "creature": {"id": "rh:f1-creature-stun/v1", "category": "rh:dr/stun", "factors": [1, 0.5, 0.25, 0], "resetAfterInactiveMs": 15000, "resetComparison": "strict-greater", "bossImmunityRequiresEnemyDef": true, "bossInterruptMustRemainAvailable": true}
   },
-  "profileRebind": {"policy": "rh-f1-safe-world-boundary-v1", "sessionActiveAloneLocksF1": false, "requiresOutOfCombat": true, "requiresNoCastOrPendingEffect": true, "sourceStudiesActiveRemainLocked": true},
+  "profileRebind": {"policy": "rh-f1-safe-world-boundary-v1", "sessionActiveAloneLocksF1": false, "requiresOutOfCombat": true, "requiresNoCastOrPendingEffect": true, "requiresNoPendingDurableBatch": true, "sourceStudiesActiveRemainLocked": true},
   "rewardTransaction": {"policy": "identity-lease-receipt-before-revision-v2", "existingReceiptRequiresSameOwnerAndPayloadDigest": true, "payloadDigestExcludesExpectedRevision": true, "firstGrantChecksRevision": true, "allPersistentGainsAndConsumptionsIncludeRecoveryCarry": true},
   "recovery": {"policy": "durable-cost-carry-abandon-unfinished-v2", "carryRequiredAtLatestDurableRevision": true, "restoreCostsFromOlderCheckpoint": false, "missingCarry": "RECOVERY_CARRY_MISSING", "clockAdvancesOnReload": false, "beneficialAurasOnAbandon": "discard-without-cooldown-refund", "negativeAurasAndDrCarry": true, "autoResurrectOnReload": false, "subsequentUncommittedCombat": "discard-no-reward-no-spawn-reuse", "requiresOwnerAcceptance": true, "requiredDurableMutations": ["creation", "checkpoint", "reward", "event", "purchase", "salvage", "consumable", "death", "revive"], "authoritativeDeathPublishedOnlyAfterCommit": true},
   "eventOrdering": {

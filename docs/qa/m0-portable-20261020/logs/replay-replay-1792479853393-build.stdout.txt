@@ -1,0 +1,26 @@
+
+> runehaven-ro@1.0.0 build
+> npm run check:pvp-data && tsc --noEmit && vite build
+
+
+> runehaven-ro@1.0.0 check:pvp-data
+> node --experimental-strip-types tools/azerothcore/generate-catalog.mjs --check
+
+CHECK PASS: data/code/lock/digest verified; cached sources NOT verified (use --verify-sources) b92bdc889dca91f0d3a2649623187f4b3c6ec71013fd8c8d8a40d73be5bbdef0 49081
+[36mvite v6.4.3 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 27 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mpvp-data.html                              [39m[1m[2m  0.57 kB[22m[1m[22m[2m │ gzip:  0.38 kB[22m
+[2mdist/[22m[32mpvp.html                                   [39m[1m[2m  0.65 kB[22m[1m[22m[2m │ gzip:  0.39 kB[22m
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  9.52 kB[22m[1m[22m[2m │ gzip:  2.81 kB[22m
+[2mdist/[22m[35massets/pvpData-D2Y7pJhD.css                [39m[1m[2m  3.93 kB[22m[1m[22m[2m │ gzip:  1.53 kB[22m
+[2mdist/[22m[35massets/pvp-ZkYTziV4.css                    [39m[1m[2m  7.13 kB[22m[1m[22m[2m │ gzip:  2.43 kB[22m
+[2mdist/[22m[35massets/main-Bsa_IRRp.css                   [39m[1m[2m  8.10 kB[22m[1m[22m[2m │ gzip:  2.43 kB[22m
+[2mdist/[22m[36massets/modulepreload-polyfill-B5Qt9EMX.js  [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:  0.40 kB[22m
+[2mdist/[22m[36massets/pvp-clock-B-xRph_J.js               [39m[1m[2m  7.45 kB[22m[1m[22m[2m │ gzip:  2.63 kB[22m
+[2mdist/[22m[36massets/pvp-CIa58Dm6.js                     [39m[1m[2m 13.36 kB[22m[1m[22m[2m │ gzip:  5.90 kB[22m
+[2mdist/[22m[36massets/main-DdPqZz80.js                    [39m[1m[2m116.12 kB[22m[1m[22m[2m │ gzip: 36.49 kB[22m
+[2mdist/[22m[36massets/pvpData-CB8jhbaG.js                 [39m[1m[2m119.32 kB[22m[1m[22m[2m │ gzip: 19.40 kB[22m
+[32m✓ built in 336ms[39m

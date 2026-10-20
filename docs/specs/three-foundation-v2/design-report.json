@@ -1,6 +1,6 @@
 {
   "schema": "rh-design-arithmetic/2",
-  "specVersion": "RH-FOUNDATION-SPEC/0.2.1",
+  "specVersion": "RH-FOUNDATION-SPEC/0.2.2",
   "scope": "Author reference calculations, NOT product/runtime/100000-player simulation",
   "targetDrops": [
     {

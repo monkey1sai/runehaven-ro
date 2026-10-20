@@ -9,7 +9,7 @@ export function deathCommit(previous,committed){
  return committed?{carry:{...previous,revision:previous.revision+1,hp:0,state:'dead'},publishedDeath:true}:{carry:previous,publishedDeath:false};
 }
 export function canRebind(profile,context){
- if(context.inCombat||context.casting||context.pendingEffect)return false;
+ if(context.inCombat||context.casting||context.pendingEffect||context.pendingDurableBatch)return false;
  return context.sessionState==='created'||(context.sessionState==='active'&&profile==='RH-F1-candidate');
 }
 // The fixture has no live aura at now; lastEnd is the last control removal time.

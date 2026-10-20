@@ -1,0 +1,13 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/ab-convergence-20261020/.local/ab-delivery-20261020/replay-1792481737886/test-restore/candidate
+
+
+ Test Files  8 passed (8)
+      Tests  136 passed (136)
+   Start at  15:35:44
+   Duration  1.28s (transform 285ms, setup 0ms, import 433ms, tests 198ms, environment 1ms)
+

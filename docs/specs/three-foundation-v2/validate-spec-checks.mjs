@@ -6,10 +6,25 @@ const cfg=JSON.parse(fs.readFileSync(new URL('./candidate-config.json',import.me
 const model=await import('./design-checks.mjs');
 
 test('revised candidate stays unapproved and identifies its predecessor',()=>{
- assert.equal(cfg.specVersion,'RH-FOUNDATION-SPEC/0.2.1');
+ assert.equal(cfg.specVersion,'RH-FOUNDATION-SPEC/0.2.2');
  assert.equal(cfg.releaseEnabled,false);
  assert.equal(cfg.selectedProductProfile,null);
  assert.equal(cfg.revision.predecessorVersion,'RH-FOUNDATION-SPEC/0.1.0');
+ assert.equal(cfg.revision.previousCandidateVersion,'RH-FOUNDATION-SPEC/0.2.1');
+ assert.equal(cfg.revision.ownerApproval,'PENDING');
+ assert.equal(cfg.revision.authorFixStatus,'FIXED_BY_AUTHOR_PENDING_REVIEW');
+ assert.equal(cfg.revision.independentReview,'PENDING_FOR_0.2.2');
+ assert.deepEqual(cfg.revision.authorFixedFindings,['round03-GD-T1']);
+ assert.equal(cfg.profileRebind.requiresNoPendingDurableBatch,true);
+ for(const name of ['README.md','SPEC.md','CONTRACTS.md','ROADMAP.md','SOURCES.md','F1-ACCEPTANCE.md','REVIEW-STATUS.md','CHANGES.md']){
+  const text=fs.readFileSync(new URL('./'+name,import.meta.url),'utf8');
+  assert(text.includes('0.2.2'),name+' identifies current candidate');
+ }
+ for(const name of ['delivery-evidence.json','m0-evidence.json']){
+  const evidence=JSON.parse(fs.readFileSync(new URL('./'+name,import.meta.url)));
+  assert.equal(evidence.evidenceRole,'HISTORICAL_BASELINE_NOT_0.2.2_REVIEW',name);
+  assert.equal(evidence.appliesAsCurrentReview,false,name);
+ }
 });
 test('F1 suite covers complete kits and independent counterplay without reward',()=>{
  assert.equal(cfg.f1Acceptance.rewardsEnabled,false);
@@ -88,11 +103,21 @@ test('death is durable before publication and reload retains zero HP without oth
 });
 test('F1 world active permits safe out-of-combat rebind without relaxing source studies',()=>{
  assert.equal(typeof model.canRebind,'function');
- const c={sessionState:'active',inCombat:false,casting:false,pendingEffect:false};
+ const c={sessionState:'active',inCombat:false,casting:false,pendingEffect:false,pendingDurableBatch:false};
  assert.equal(model.canRebind('RH-F1-candidate',c),true);
  assert.equal(model.canRebind('RH-F1-candidate',{...c,inCombat:true}),false);
+ assert.equal(model.canRebind('RH-F1-candidate',{...c,casting:true}),false);
  assert.equal(model.canRebind('RH-F1-candidate',{...c,pendingEffect:true}),false);
- assert.equal(model.canRebind('AC-P1B',c),false);
+ for(const profile of ['RO-LEGACY','AC-P1B','RO-PVP-Q1/v1']){
+  assert.equal(model.canRebind(profile,c),false,profile+' active stays locked');
+  assert.equal(model.canRebind(profile,{...c,sessionState:'created'}),true,profile+' safe created');
+ }
+ assert.equal(model.canRebind('RH-F1-candidate',{...c,sessionState:'created'}),true);
+ for(const sessionState of ['finished','closed'])assert.equal(model.canRebind('RH-F1-candidate',{...c,sessionState}),false);
+});
+test('pending durable batch locks otherwise safe F1 rebind (GD-T1)',()=>{
+ const c={inCombat:false,casting:false,pendingEffect:false,pendingDurableBatch:true};
+ for(const sessionState of ['active','created'])assert.equal(model.canRebind('RH-F1-candidate',{...c,sessionState}),false,sessionState+' pendingDurableBatch must lock');
 });
 test('F1 stun fixes exact reset boundary and explicitly separates creature policy',()=>{
  assert.equal(typeof model.stunDuration,'function');

@@ -1,4 +1,39 @@
-# Current Task: v0.2.1 未核定文件存檔交付，merge後兩個並行writer（2026-10-20）
+# Current Task: A／B 收斂成果 commit／push／PR 交付（2026-10-20）
+
+## Objective / Authorization
+使用者回覆「ok」，同意前一則具名提議：commit、push並建立PR；**不包含merge、auto-merge或M1**。沿用隔離分支fix/ab-review-convergence-20261020與base 696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd。保留原A/B、所有原receipt／reviews、main dirty AGENTS與交接.html，不改產品、套件／lock、Actions、安全設定或規格核定。
+
+## Plan / Handoff
+- [ ] 重新執行33項Node檢查、main25／3工具／build；新restore重跑199payload、候選136／23工具／source／build，不覆寫原證據。
+- [ ] 核對原23個review inputs的SHA不變、原始34 source records／14 logs／16 protected main檔／185 candidate檔；只stage具名docs，讀完整staged diff後commit。
+- [ ] 綁定既有雙軸review到完整commit SHA，做有界唯讀交付覆核；不把作者測試當reviewer獨立重跑。
+- [ ] 正常push任務分支，開往main的PR；以同head必要CI與實際API讀回報告，另以空LFS cache clone核對資產及可攜檢查。
+- [ ] 回報PR／完整head／checks與未完成項，停在PR OPEN，等待另行merge授權。
+
+此段為提交前固定交接；commit後的實際PR URL、head、CI與clone結果以該PR說明／comment及本輪.local/ab-delivery-20261020收據為準。以下收斂文件中的「未commit/push／本地／PENDING_REVIEW」是各自封存當時的狀態，不為了交付改寫已審bytes。owner核定仍PENDING、M0仍PARTIAL、M1未開始。
+
+---
+
+# Previous Task: A／B 本地收斂已完成／雙軸ACCEPT_SCOPE（2026-10-20）
+
+## Objective / Authorization
+使用者要求「你對A,B做審查與收斂」。以main `696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd`為固定基線，唯讀凍結A/B實際dirty檔與證據，在本隔離worktree整合／補漏／測試；本輪不自動commit/push/PR/merge、產品實作、來源下載、部署或刪除既有資料。原A/B與B的timeout HELD receipt不改寫。
+
+## Plan
+- [x] 建立writer `.worktrees/ab-convergence-20261020` / `fix/ab-review-convergence-20261020`，固定base與具名task-a/task-b。
+- [x] 唯讀初審與hash凍結：A核心gate符合GD-T1；B缺receipt／ignored logs為交付阻斷，共用入口是主控整合缺口，原16工具披露正確但留完整套件缺口。詳細Standards／Spec分軸見docs/qa/ab-convergence-20261020/INITIAL-REVIEW.md。
+- [x] 本地匯入非重疊A/B檔，補B新receipt、原14個stdout/stderr的非ignored文字副本／原SHA映射，原B的HELD/no-final仍保留。交付檢查先RED 6/6失敗、補完後GREEN 6/6；新verifier正常／負面12/12、A設計15/15，合計33 Node tests PASS。
+- [x] 新建自有archive副本與兩個restore，SHA仍c309573535cc6427908bffe9e094ac07b41a750f9f50c7521a7045f618e62a89；199payload／6407408bytes、208members核對。新候選136 Vitest、完整23 tools、6blob8span source check與build PASS；main25／3／build PASS，原資料不動。
+- [x] 最終Standards／Spec兩個新唯讀context並行：bundle `251861f4a4e10d8c4ba508a49195dd9d8a11b1a247f3f215cff7e53c388b6905`，兩軸ACCEPT_SCOPE、最終各0 finding；gpt-6.1-sol/xhigh均完整回覆退出0、無逾時／fallback、輸入無漂移。不是整份SPEC或owner核定，也不是reviewer獨立重跑tests。
+- [x] 統一入口docs/specs/README.md；完整收斂報告docs/qa/ab-convergence-20261020/FINAL-REVIEW.md、B收據docs/qa/m0-portable-20261020/receipt.json。所有結果只在此worktree，未commit/push/merge；A/B原工作樹與B timeout receipt不改寫。
+- [ ] owner D01–D06、天堂版本／合法來源與素材權利、異地目的地／新機restore、F1/DB/rebind runtime仍待；M0仍PARTIAL，M1未開工。
+
+## Ownership / Handoff
+本worktree為唯一收斂writer；原A=`spec-rebind-p2-20261020`、B=`m0-portable-20261020`、舊coordinator與其.raw/logs只讀。docs/specs/three-foundation-v1、原reviews bytes、src/tests/tools/package/lock/AGENTS/Actions不改。允許在本輪ignored scratch建立新的測試fixture並使用既有suite對其自行產生的temp fixture做正常teardown；這不授權刪除任何原檔／既有archive／worktree。
+
+---
+
+# Previous Task: v0.2.1 未核定文件存檔交付，merge後兩個並行writer（2026-10-20）
 
 ## Objective / Authorization
 使用者本chat明確要求「commit push merge之後，開兩個agents並行work」。本輪先交付既有docs候選／審查／M0紀錄：經短期分支PR、同head必要CI、適用獨立唯讀交付審查及正常squash merge至main。不是產品／規格核准，不關GD-T1，也不把CI當runtime。沒有force/admin/auto-merge、公開／付費／部署／刪分支／刪worktree授權。主checkout的AGENTS dirty與交接.html、原候選保留。

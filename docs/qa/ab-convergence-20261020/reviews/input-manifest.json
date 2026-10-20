@@ -1,0 +1,123 @@
+{
+  "base": "696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd",
+  "bundleDigest": "251861f4a4e10d8c4ba508a49195dd9d8a11b1a247f3f215cff7e53c388b6905",
+  "files": [
+    {
+      "path": "docs/specs/three-foundation-v2/design-checks.mjs",
+      "bytes": 4911,
+      "sha256": "eabb74540cec749c4df6135c80ba61af4cfefa92f29784cfb7d9e0eb0cd58027"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/validate-spec-checks.mjs",
+      "bytes": 8974,
+      "sha256": "d8b478bc85bfb30e328c7063055e9cf11eabdfd0d2140fbb5020c5f4375d361d"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/validate-spec.mjs",
+      "bytes": 9738,
+      "sha256": "5dfcf90c8cca6a0e4d88841d8122252b2f35a4f8401ee8e854828d568bd39f99"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/P2-FIX.md",
+      "bytes": 4807,
+      "sha256": "36b1194b55fe2a7cadc168548061f5e1b6b49887eff517045878c884bf711840"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/README.md",
+      "bytes": 3583,
+      "sha256": "924c4bffa148a9818e5ccc1364877a37d05243dca4d091562cbd96e6b8ea125b"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/REVIEW-STATUS.md",
+      "bytes": 4257,
+      "sha256": "57331e4d74de1729a6ade82410be4662f444504575a931ce30c53347d3852d1b"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/verify-restored.mjs",
+      "bytes": 3347,
+      "sha256": "58372cdec7a304f5ea3f0cc47a87cbc31919c2fd6035f35c68ee1fbe5825f4cd"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/verifier-checks.mjs",
+      "bytes": 4545,
+      "sha256": "d39df11ec525f7b7060e9d64c142787060d027eda01a32c3116187b172dcf4f8"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/delivery-checks.mjs",
+      "bytes": 4156,
+      "sha256": "1bf8b5e8327f0f0c3309f787f8ce9b2cc76281f161e1512db28d856545ca1c18"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/README.md",
+      "bytes": 5628,
+      "sha256": "a39ce89f731475793b0ddfe99fceead40746bc8175441a8cacddc00ecc93d4a0"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/receipt.json",
+      "bytes": 18937,
+      "sha256": "8f61c39e70d13c1b46ef49e5374ece546a8d6b758344f3f4580cf3fa686db131"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/source-gap.md",
+      "bytes": 7862,
+      "sha256": "4be3cfc7e2c4df6e4f78c8460f23eaeb7dccbb6360edfaccc85e1df510343812"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/raw/worker-process-receipt.json",
+      "bytes": 981,
+      "sha256": "0e56c7f4c088cf88777c29ec6beeea34807b7a70f21e6551719da69bf282e963"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/raw/archive-receipt.json",
+      "bytes": 5992,
+      "sha256": "ed36d5d09855ffa0a740d29b90b90d236947794da689806b995f588b0644bdc6"
+    },
+    {
+      "path": "docs/qa/m0-portable-20261020/raw/validation-receipt.json",
+      "bytes": 9025,
+      "sha256": "749101968173233d0fdacb8fea961a5cc98dcb349d5c073810b9aed22d14cbcc"
+    },
+    {
+      "path": "docs/specs/README.md",
+      "bytes": 3461,
+      "sha256": "a13bf3c77774fd14a236994881dbb43f78429a082bf36024a5ffd5988b11cb5f"
+    },
+    {
+      "path": "docs/qa/ab-convergence-20261020/INITIAL-REVIEW.md",
+      "bytes": 2592,
+      "sha256": "6110a46c87ccc7d22f3c9d146a820687d8dd8a04524fa0eeed6089d08bbbe125"
+    },
+    {
+      "path": "docs/qa/ab-convergence-20261020/raw/task-a.md",
+      "bytes": 3653,
+      "sha256": "2871b22ec013b6e9a26720e70f3cd0afbd006f4ba7d7d4faf2c13ee33d122513"
+    },
+    {
+      "path": "docs/qa/ab-convergence-20261020/raw/task-b.md",
+      "bytes": 3858,
+      "sha256": "3f299fd52dba8779ee0eb6d9e2ca323678e75e72c973ee2ef518d3175f8efbf8"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 3066,
+      "sha256": "6269b79ca9af4a2e139353548623c991947d9568dae66e6f4ed32fda1dc76e05"
+    },
+    {
+      "path": "docs/agents/git-workflow.md",
+      "bytes": 4300,
+      "sha256": "4ae403481d5ea1fc7226496f9705f3bebaf6e2daf6e4585e582a3e18f58a71b8"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/candidate-config.json",
+      "bytes": 16679,
+      "sha256": "b78b4f125e4dc3548aae860059a24de32368d8be4ccca7ec7c9e4628bb82b6d6"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/CONTRACTS.md",
+      "bytes": 22177,
+      "sha256": "5bf7334fecb8a56ba73037f67e2c8393398dc7fd097e31ed4b243f05db23af56",
+      "reviewedRanges": "Only selected normative rebind lines inline; remaining clauses unchanged except version from base"
+    }
+  ],
+  "scope": "Exact uncommitted A/B convergence, not full game-design approval"
+}

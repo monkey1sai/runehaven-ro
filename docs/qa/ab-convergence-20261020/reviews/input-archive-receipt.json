@@ -1,0 +1,8 @@
+{
+  "uncompressedBytes": 131082,
+  "uncompressedSha256": "2c18e197d12701bfbf70f7230e939ad1bc5402e2131b67c81e36c6aace88d71d",
+  "archiveBytes": 47720,
+  "archiveSha256": "bb031552ee01f25788d79372c45d1a7837ab9eb0fc515ca778501606d4e68320",
+  "roundtrip": "PASS",
+  "scope": "Exact line-numbered review input, no session history or credentials"
+}

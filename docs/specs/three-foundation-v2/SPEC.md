@@ -1,8 +1,8 @@
 # Runehaven：三系複合遊戲基底完整 SPEC
 
-版本：`RH-FOUNDATION-SPEC/0.2.1`　日期：2026-10-20　狀態：**退修候選／待新版獨立覆核與 owner 核定，不授權產品開工**。
+版本：`RH-FOUNDATION-SPEC/0.2.2`　日期：2026-10-20　狀態：**GD-T1 作者修正候選／FIXED_BY_AUTHOR_PENDING_REVIEW；獨立覆核與 owner 核定 PENDING，不授權產品開工**。
 
-前版與原始 findings 完整保留於 [v0.1.0](../three-foundation-v1/README.md)。修訂對照見 [CHANGES.md](CHANGES.md)，本輪來源／接口盤點見 [M0-INVENTORY.md](M0-INVENTORY.md)。
+前版與原始 findings 完整保留於 [v0.1.0](../three-foundation-v1/README.md)。修訂對照見 [CHANGES.md](CHANGES.md)，舊輪來源／接口盤點 baseline 見 [M0-INVENTORY.md](M0-INVENTORY.md)。
 
 本文件定義「要建造什麼、規則如何相接、如何驗收」，不宣稱已實作、已完成原作 REA 或已平衡。`MUST` 為核定後必要條件；`SHOULD` 為可記錄理由偏離的建議。全部新係數、世界內容與正式玩法選擇都是本作提案，不自動視為 owner 已批准。
 
