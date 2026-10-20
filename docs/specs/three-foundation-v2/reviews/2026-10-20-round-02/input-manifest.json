@@ -1,0 +1,65 @@
+{
+  "bundleDigest": "91fb9c8822a5a656ee8a8caa911ac4004c7db2a5e4a50a6d08a0275ccc592da3",
+  "files": [
+    {
+      "file": "SPEC.md",
+      "bytes": 45130,
+      "sha256": "e8bdff598e0f116ad69cc5816e4e4accb12cc3206ba5e82121baa20ae2fa4af1"
+    },
+    {
+      "file": "CONTRACTS.md",
+      "bytes": 20965,
+      "sha256": "c935855f07e6c872c5ea7ea5d4785411c6750c961dd4084f978a174b2a75d255"
+    },
+    {
+      "file": "candidate-config.json",
+      "bytes": 15093,
+      "sha256": "c0d3becf21ede98fb93d4f843363af41a11fd651fb1d15c837d5a9a041f6beb5"
+    },
+    {
+      "file": "ACCEPTANCE.md",
+      "bytes": 11250,
+      "sha256": "552c56d33cdf8c5804718d36b3f19306ee0c4cc3f8d1efbdc9984afdffc000a9"
+    },
+    {
+      "file": "F1-ACCEPTANCE.md",
+      "bytes": 6404,
+      "sha256": "750ac4fe50863cd72255f69475cc693980fa5ffb864754d28dd7b16fd41feefe"
+    },
+    {
+      "file": "ECONOMY-TAIL.md",
+      "bytes": 4423,
+      "sha256": "5e237f512ad9a099ffc4d169f224396889152ed7fe4fffa4a0f12294d6008e8e"
+    },
+    {
+      "file": "CHANGES.md",
+      "bytes": 3462,
+      "sha256": "72441f02b41f958829f281e40177cffff6ce1e7204ee9f2db3e9b79681a1ec3e"
+    },
+    {
+      "file": "M0-INVENTORY.md",
+      "bytes": 6456,
+      "sha256": "29eceffcb600c57dc20a643588438ffd6aeb4c6bc866d474a7afe627595daa8a"
+    },
+    {
+      "file": "ROADMAP.md",
+      "bytes": 11583,
+      "sha256": "90b7afa80b801118059a0eb401679eef8b7ba54c91c6b11fd8eb3de0452c671e"
+    },
+    {
+      "file": "design-checks.mjs",
+      "bytes": 3917,
+      "sha256": "b78b001977272c0e6f9c79bafafea5a2060f349d99b9f432d26d952bb2653af9"
+    },
+    {
+      "file": "validate-spec-checks.mjs",
+      "bytes": 5049,
+      "sha256": "afcdc1c7223be820044ebcc7dcb1fa588a50761a424e299ee57d9a6099acd33b"
+    },
+    {
+      "file": "prior/round-01-SUMMARY.md",
+      "bytes": 4842,
+      "sha256": "0063139d2c22038e368b87222505d66013aff796d7183ae85f52f85a906544b5"
+    }
+  ]
+}

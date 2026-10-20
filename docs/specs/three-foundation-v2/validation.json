@@ -1,0 +1,237 @@
+{
+  "schema": "rh-spec-document-validation/1",
+  "at": "2026-10-20T06:11:06.598Z",
+  "specVersion": "RH-FOUNDATION-SPEC/0.2.1",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "candidate-not-release",
+      "status": "PASS"
+    },
+    {
+      "name": "unique-requirement-ids",
+      "status": "PASS"
+    },
+    {
+      "name": "all-requirements-covered",
+      "status": "PASS"
+    },
+    {
+      "name": "relative-markdown-links",
+      "status": "PASS",
+      "links": 32
+    },
+    {
+      "name": "mapping-domain-max-health",
+      "status": "PASS"
+    },
+    {
+      "name": "mapping-domain-max-mana",
+      "status": "PASS"
+    },
+    {
+      "name": "mapping-domain-max-physical",
+      "status": "PASS"
+    },
+    {
+      "name": "mapping-domain-max-magical",
+      "status": "PASS"
+    },
+    {
+      "name": "example-M",
+      "status": "PASS"
+    },
+    {
+      "name": "example-C",
+      "status": "PASS"
+    },
+    {
+      "name": "terminal-round-once",
+      "status": "PASS"
+    },
+    {
+      "name": "skill-summary-namespace-and-count",
+      "status": "PASS"
+    },
+    {
+      "name": "rng-golden-vectors",
+      "status": "PASS"
+    },
+    {
+      "name": "rare-drop-median-example",
+      "status": "PASS"
+    },
+    {
+      "name": "regular-30-minute-income-example",
+      "status": "PASS"
+    },
+    {
+      "name": "safety-and-approval-boundaries",
+      "status": "PASS"
+    },
+    {
+      "name": "world-encounter-continuity-candidate",
+      "status": "PASS"
+    },
+    {
+      "name": "f1-haste-math-domain-not-profile-reachability",
+      "status": "PASS"
+    },
+    {
+      "name": "candidate-xp-monotonic-and-safe",
+      "status": "PASS"
+    },
+    {
+      "name": "skill-unlock-point-budget",
+      "status": "PASS"
+    },
+    {
+      "name": "revision-design-regressions",
+      "status": "PASS",
+      "scope": "Node design reference tests, not product tests",
+      "output": "TAP version 13\n# Subtest: revised candidate stays unapproved and identifies its predecessor\nok 1 - revised candidate stays unapproved and identifies its predecessor\n  ---\n  duration_ms: 0.7506\n  type: 'test'\n  ...\n# Subtest: F1 suite covers complete kits and independent counterplay without reward\nok 2 - F1 suite covers complete kits and independent counterplay without reward\n  ---\n  duration_ms: 0.1986\n  type: 'test'\n  ...\n# Subtest: same-reward retry recovers receipt despite old expectedRevision\nok 3 - same-reward retry recovers receipt despite old expectedRevision\n  ---\n  duration_ms: 0.6114\n  type: 'test'\n  ...\n# Subtest: receipt cannot bypass owner, lease or conflicting payload checks\nok 4 - receipt cannot bypass owner, lease or conflicting payload checks\n  ---\n  duration_ms: 0.1141\n  type: 'test'\n  ...\n# Subtest: latest reward-bound carry replaces old checkpoint costs and caps without healing\nok 5 - latest reward-bound carry replaces old checkpoint costs and caps without healing\n  ---\n  duration_ms: 0.3851\n  type: 'test'\n  ...\n# Subtest: all authoritative F1 event categories have a unique phase\nok 6 - all authoritative F1 event categories have a unique phase\n  ---\n  duration_ms: 0.1406\n  type: 'test'\n  ...\n# Subtest: configured mana regen phase precedes launch in the paper counterexample\nok 7 - configured mana regen phase precedes launch in the paper counterexample\n  ---\n  duration_ms: 0.2185\n  type: 'test'\n  ...\n# Subtest: boundedInt uses the actual nonzero generator domain and a real rejection\nok 8 - boundedInt uses the actual nonzero generator domain and a real rejection\n  ---\n  duration_ms: 0.4032\n  type: 'test'\n  ...\n# Subtest: category and named target probabilities differ, with literal tail expectations\nok 9 - category and named target probabilities differ, with literal tail expectations\n  ---\n  duration_ms: 1.451\n  type: 'test'\n  ...\n# Subtest: same ruleset profile can reward PvE but never frozen training mode\nok 10 - same ruleset profile can reward PvE but never frozen training mode\n  ---\n  duration_ms: 0.3166\n  type: 'test'\n  ...\n# Subtest: death is durable before publication and reload retains zero HP without other rewards\nok 11 - death is durable before publication and reload retains zero HP without other rewards\n  ---\n  duration_ms: 0.1909\n  type: 'test'\n  ...\n# Subtest: F1 world active permits safe out-of-combat rebind without relaxing source studies\nok 12 - F1 world active permits safe out-of-combat rebind without relaxing source studies\n  ---\n  duration_ms: 0.0929\n  type: 'test'\n  ...\n# Subtest: F1 stun fixes exact reset boundary and explicitly separates creature policy\nok 13 - F1 stun fixes exact reset boundary and explicitly separates creature policy\n  ---\n  duration_ms: 0.0984\n  type: 'test'\n  ...\n# Subtest: long-tail net-income scenarios include costs and disclose the power-growth cap\nok 14 - long-tail net-income scenarios include costs and disclose the power-growth cap\n  ---\n  duration_ms: 0.2177\n  type: 'test'\n  ...\n1..14\n# tests 14\n# suites 0\n# pass 14\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 70.5734\n"
+    }
+  ],
+  "requirementCount": 56,
+  "acceptanceScenarioCount": 44,
+  "configSha256": "8c2fdfade91857f2697baea926e6a258cf9fa0619d1c36d5841e93c8f59cf061",
+  "examples": [
+    {
+      "id": "M",
+      "spent": 1059,
+      "budget": 1292,
+      "hp": 3748,
+      "mana": 17134,
+      "physicalUnit": 244,
+      "magicalUnit": 213,
+      "magicBurst": 320,
+      "magicBurstGuard": 160
+    },
+    {
+      "id": "C",
+      "spent": 1059,
+      "budget": 1292,
+      "hp": 3704,
+      "mana": 17890,
+      "physicalUnit": 219,
+      "magicalUnit": 257,
+      "magicBurst": 386,
+      "magicBurstGuard": 193
+    }
+  ],
+  "dropDistributions": [
+    {
+      "category": "equipment",
+      "numerator": 1,
+      "denominator": 50,
+      "p": 0.02,
+      "P50": 35,
+      "P90": 114,
+      "P99": 228,
+      "noDropAfter40hAt90PerHour": 2.5934178338533827e-32,
+      "medianHoursAt90KillsPerHour": 0.3888888888888889
+    },
+    {
+      "category": "card",
+      "numerator": 1,
+      "denominator": 500,
+      "p": 0.002,
+      "P50": 347,
+      "P90": 1151,
+      "P99": 2301,
+      "noDropAfter40hAt90PerHour": 0.0007412225692387537,
+      "medianHoursAt90KillsPerHour": 3.8555555555555556
+    },
+    {
+      "category": "namedRare",
+      "numerator": 1,
+      "denominator": 5000,
+      "p": 0.0002,
+      "P50": 3466,
+      "P90": 11512,
+      "P99": 23024,
+      "noDropAfter40hAt90PerHour": 0.4867172063859879,
+      "medianHoursAt90KillsPerHour": 38.51111111111111
+    }
+  ],
+  "sourceReadback": {
+    "status": "PASS",
+    "sourceRoot": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame",
+    "manifestSha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da",
+    "verifiedProductFiles": 52,
+    "q1DesignSha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71",
+    "claim": "Read-only bytes/hash check, not rerun of product tests or original-game REA"
+  },
+  "fileDigests": {
+    "README.md": {
+      "bytes": 3121,
+      "sha256": "08d20de553ed1f7efc05a8521a981be8357c77643514ca74e777eed33b02d49c"
+    },
+    "SPEC.md": {
+      "bytes": 46611,
+      "sha256": "cf8f7bf209c0ae70c1bc570d94b2f68f2587da4b33dd7f1776044aa3635cca9d"
+    },
+    "CONTRACTS.md": {
+      "bytes": 22177,
+      "sha256": "0a6cabd8d6a1e03680e82380562cbcab708c0cf1c090d267963705c238986cb6"
+    },
+    "ACCEPTANCE.md": {
+      "bytes": 12467,
+      "sha256": "58b04f85e4312002649993fcd29f901ef6cf524c02a1a0cb6876c66b40f7b0aa"
+    },
+    "ROADMAP.md": {
+      "bytes": 11608,
+      "sha256": "a38249b0edfa208d4eec3d3e3b2ca1dfc445ac55b3af165ae33fbd2003bb0369"
+    },
+    "SOURCES.md": {
+      "bytes": 3365,
+      "sha256": "ef0178cf7c133e765f058d4ccfda1c565f1b002ee3361de9f40f344f7a01c631"
+    },
+    "CHANGES.md": {
+      "bytes": 4842,
+      "sha256": "1664a0aa3cebbb25ebd330c180dcb80ffb60f761e256931d8c9a8046e8c363f0"
+    },
+    "F1-ACCEPTANCE.md": {
+      "bytes": 6789,
+      "sha256": "c9a3d10d8cfa8de5744d9337fadd1fc329654921a55bcfdffbc682016cce216b"
+    },
+    "ECONOMY-TAIL.md": {
+      "bytes": 4423,
+      "sha256": "5e237f512ad9a099ffc4d169f224396889152ed7fe4fffa4a0f12294d6008e8e"
+    },
+    "M0-INVENTORY.md": {
+      "bytes": 6520,
+      "sha256": "64476ba27ab2abc1dd1e7a7df65c19e0b4dbc6013479bb5e0f338346c15af222"
+    },
+    "candidate-config.json": {
+      "bytes": 16447,
+      "sha256": "8c2fdfade91857f2697baea926e6a258cf9fa0619d1c36d5841e93c8f59cf061"
+    },
+    "validate-spec.mjs": {
+      "bytes": 9475,
+      "sha256": "e306ad2f494fa743cff82d6ba4e1ddbd78eff4ac51d1fe203251b601487c8cbb"
+    },
+    "design-checks.mjs": {
+      "bytes": 4882,
+      "sha256": "3797f405ff02f893d37de6f29464cf16729d675db3644c44297de9d821fd9e5b"
+    },
+    "validate-spec-checks.mjs": {
+      "bytes": 7131,
+      "sha256": "ad1c77725ef970f0983f0484b43aa5d1a585999c8e2ca44185d136ac6d846c71"
+    },
+    "design-report.json": {
+      "bytes": 42824,
+      "sha256": "b3ed9c871c262270852d775429ee1c851a6c3c95e7fca132060dc931d2956d4c"
+    },
+    "m0-evidence.json": {
+      "bytes": 7756,
+      "sha256": "d7df6fd22320fa8fe0eaffec9508b252dcadf3c8130cfb2f12acb8eb0aa2fe7e"
+    }
+  },
+  "independentReview": "SEE_REVIEWS_RECEIPT_NOT_AUTHOR_APPROVAL",
+  "ownerApproval": "PENDING",
+  "productImplementation": "NOT_RUN",
+  "productTestsBuild": "F1_NOT_RUN_M0_BASELINES_SEPARATE",
+  "originalGameArtifactREA": "NOT_RUN",
+  "gameRuntimeFPSAudio": "NOT_RUN"
+}
