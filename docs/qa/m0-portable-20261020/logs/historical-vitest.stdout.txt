@@ -1,0 +1,13 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run --maxWorkers=2 tests/unit
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-tests-01/candidate
+
+
+ Test Files  8 passed (8)
+      Tests  136 passed (136)
+   Start at  14:40:26
+   Duration  1.04s (transform 270ms, setup 0ms, import 386ms, tests 193ms, environment 1ms)
+

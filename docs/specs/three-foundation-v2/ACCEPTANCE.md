@@ -73,6 +73,6 @@
 4. 候選來源manifest hash與引用核對；不冒稱重新執行歷史產品tests或原作runtime。
 5. `git diff --check`及原main dirty不被修改。
 
-作者檢查另執行 `node --test docs/specs/three-foundation-v2/validate-spec-checks.mjs`：檢查配置與設計參考算例，包括舊revision receipt、成本carry、regen/launch、RNG拒絕路徑與指定物尾部。這不是IndexedDB／CombatCore實作或遊戲內重載測試。
+作者檢查另執行 `node --test docs/specs/three-foundation-v2/validate-spec-checks.mjs`：檢查配置與設計參考算例，包括舊revision receipt、成本carry、regen/launch、RNG拒絕路徑與指定物尾部。v0.2.2 另補 GD-T1 的 pendingDurableBatch 反例：active 且其餘安全時仍拒絕 rebind，安全 active 可行、source/Q1 active 仍鎖；RED 14/15、GREEN 15/15 僅為作者設計模型證據，見 [P2-FIX.md](P2-FIX.md)。這不是IndexedDB／CombatCore實作或遊戲內重載測試。
 
-上述文件／算例不是獨立review。v0.2 新版覆核以 reviews/ 實際receipt為準，owner仍PENDING；本輪main與還原候選的Vitest/build屬M0 baseline，不能填成本表F1/M4的PASS。瀏覽器實玩／FPS／人耳、原作artifact REA與聯網保留NOT_RUN，直到對應版本實際取證。
+上述文件／算例不是獨立review。v0.2.1 的 reviews/ receipt 僅屬歷史；v0.2.2 獨立覆核與 owner 仍 PENDING。main 與還原候選的 Vitest/build 屬舊輪 M0 baseline，非本輪重跑，不能填成本表 F1/M4 的 PASS。瀏覽器實玩／FPS／人耳、原作artifact REA與聯網保留NOT_RUN，直到對應版本實際取證。

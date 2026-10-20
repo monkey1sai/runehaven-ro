@@ -1,0 +1,13 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run --maxWorkers=2 --exclude **/.local/**
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/ab-convergence-20261020
+
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  15:03:21
+   Duration  701ms (transform 184ms, setup 0ms, import 243ms, tests 23ms, environment 0ms)
+

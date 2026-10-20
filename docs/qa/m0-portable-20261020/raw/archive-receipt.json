@@ -1,0 +1,176 @@
+{
+  "schema": "rh-m0-portable-archive/1",
+  "startedAt": "2026-10-20T06:39:09.467Z",
+  "status": "PASS_LOCAL_ARCHIVE_AND_PRISTINE_RESTORE",
+  "writer": {
+    "root": "D:/agyGame/.worktrees/m0-portable-20261020",
+    "head": "696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd",
+    "branch": "docs/m0-portable-20261020"
+  },
+  "commands": [
+    {
+      "label": "tar-create",
+      "command": [
+        "tar",
+        "--format=pax",
+        "--mtime=@0",
+        "--owner=0",
+        "--group=0",
+        "--numeric-owner",
+        "--pax-option=delete=atime,delete=ctime",
+        "-czf",
+        "../candidate-82b1644-m0.tar.gz",
+        "--null",
+        "--no-recursion",
+        "-T",
+        "../archive-members.nul"
+      ],
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/staging",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "label": "tar-list",
+      "command": [
+        "tar",
+        "-tzf",
+        "candidate-82b1644-m0.tar.gz"
+      ],
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "label": "tar-list-verbose",
+      "command": [
+        "tar",
+        "-tvzf",
+        "candidate-82b1644-m0.tar.gz"
+      ],
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable",
+      "exitCode": 0,
+      "error": null
+    },
+    {
+      "label": "tar-extract",
+      "command": [
+        "tar",
+        "-xzf",
+        "candidate-82b1644-m0.tar.gz",
+        "--no-same-owner",
+        "-C",
+        "restore-01"
+      ],
+      "cwd": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable",
+      "exitCode": 0,
+      "error": null
+    }
+  ],
+  "archive": {
+    "path": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/candidate-82b1644-m0.tar.gz",
+    "bytes": 3037979,
+    "sha256": "c309573535cc6427908bffe9e094ac07b41a750f9f50c7521a7045f618e62a89",
+    "format": "POSIX pax tar + gzip",
+    "regularFiles": 208,
+    "payloadFiles": 199,
+    "payloadBytes": 6407408,
+    "metadataFiles": 9
+  },
+  "listing": {
+    "status": "PASS",
+    "relativePaths": true,
+    "traversal": false,
+    "symlinks": false,
+    "hardlinks": false,
+    "devices": false,
+    "regularFiles": 208
+  },
+  "restore": {
+    "path": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-01",
+    "candidatePath": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/restore-01/candidate",
+    "status": "PASS",
+    "root": "D:\\agyGame\\.worktrees\\m0-portable-20261020\\.local\\m0-portable\\restore-01",
+    "payloadFiles": 199,
+    "payloadBytes": 6407408,
+    "metadataFiles": 9,
+    "archiveRegularFiles": 208,
+    "manifestSha256": "b28490916ddebbd4af85c84dd00172abe617b14409de6e07980e75afb8acb494",
+    "scope": "Exact pristine restore file set, bytes/SHA256 and declared Git blob identities; no dependencies/runtime/LFS object or original-game claim"
+  },
+  "inputReadback": {
+    "status": "PASS",
+    "files": [
+      {
+        "path": "D:/agyGame/.worktrees/parallel-coordinator-20261020/.local/parallel-run/task-b.md",
+        "bytes": 3858,
+        "sha256": "3f299fd52dba8779ee0eb6d9e2ca323678e75e72c973ee2ef518d3175f8efbf8"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/m0-portable-20261020/AGENTS.md",
+        "bytes": 9847,
+        "sha256": "cff8811b648b236b0e6a87995ee1ae8bc3d1622efcf40d5f806c9f5ff3c0e627"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/m0-portable-20261020/CONTRIBUTING.md",
+        "bytes": 3066,
+        "sha256": "6269b79ca9af4a2e139353548623c991947d9568dae66e6f4ed32fda1dc76e05"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/m0-portable-20261020/docs/agents/git-workflow.md",
+        "bytes": 4300,
+        "sha256": "4ae403481d5ea1fc7226496f9705f3bebaf6e2daf6e4585e582a3e18f58a71b8"
+      },
+      {
+        "path": "D:/agyGame/AGENTS.md",
+        "bytes": 14105,
+        "sha256": "606c36ca9d446969e5245a7f26f7c740747b2fa63a730ff04d1403de215c5139"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/m0-portable-20261020/docs/specs/three-foundation-v2/M0-INVENTORY.md",
+        "bytes": 6520,
+        "sha256": "64476ba27ab2abc1dd1e7a7df65c19e0b4dbc6013479bb5e0f338346c15af222"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/m0-portable-20261020/docs/specs/three-foundation-v2/m0-evidence.json",
+        "bytes": 7756,
+        "sha256": "d7df6fd22320fa8fe0eaffec9508b252dcadf3c8130cfb2f12acb8eb0aa2fe7e"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/m0-portable-20261020/docs/specs/three-foundation-v2/SOURCES.md",
+        "bytes": 3365,
+        "sha256": "ef0178cf7c133e765f058d4ccfda1c565f1b002ee3361de9f40f344f7a01c631"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/m0-portable-20261020/docs/specs/three-foundation-v2/REVIEW-STATUS.md",
+        "bytes": 3967,
+        "sha256": "07551db62c96614106b3717cf914092babaf51475fe05cd996e18d8e6707e387"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/spec-revision-m0-20261020/.local/m0/snapshot-manifest.json",
+        "bytes": 31000,
+        "sha256": "46527e0bc010d5b27765114102e19dfda303781e4542679442d62dfe7898c20e"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/spec-revision-m0-20261020/.local/m0/protected-files.json",
+        "bytes": 2785,
+        "sha256": "c5943ffc0254ae07f8af142e0f506e94042aeae96a81be77bf562e73d12106e2"
+      },
+      {
+        "path": "D:/agyGame/.worktrees/spec-revision-m0-20261020/.local/m0/backup/tools/azerothcore/source-lock.json",
+        "bytes": 4632,
+        "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580"
+      }
+    ],
+    "drift": []
+  },
+  "sourceReadback": {
+    "status": "PASS",
+    "files": 199,
+    "drift": []
+  },
+  "manifest": {
+    "path": "D:/agyGame/.worktrees/m0-portable-20261020/docs/qa/m0-portable-20261020/manifest.json",
+    "sha256": "b28490916ddebbd4af85c84dd00172abe617b14409de6e07980e75afb8acb494"
+  },
+  "finishedAt": "2026-10-20T06:39:11.416Z"
+}

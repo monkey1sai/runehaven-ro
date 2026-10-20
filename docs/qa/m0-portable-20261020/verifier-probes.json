@@ -1,0 +1,48 @@
+{
+  "schema": "rh-m0-portable-verifier-probes/1",
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "valid",
+      "expected": "PASS",
+      "exitCode": 0,
+      "status": "PASS",
+      "logs": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/verifier-probes/valid/{stdout,stderr}.log"
+    },
+    {
+      "case": "traversal",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "status": "PASS",
+      "logs": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/verifier-probes/traversal/{stdout,stderr}.log"
+    },
+    {
+      "case": "absolute",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "status": "PASS",
+      "logs": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/verifier-probes/absolute/{stdout,stderr}.log"
+    },
+    {
+      "case": "tampered",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "status": "PASS",
+      "logs": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/verifier-probes/tampered/{stdout,stderr}.log"
+    },
+    {
+      "case": "extra",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "status": "PASS",
+      "logs": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/verifier-probes/extra/{stdout,stderr}.log"
+    },
+    {
+      "case": "hardlink",
+      "expected": "REJECT",
+      "exitCode": 1,
+      "status": "PASS",
+      "logs": "D:/agyGame/.worktrees/m0-portable-20261020/.local/m0-portable/verifier-probes/hardlink/{stdout,stderr}.log"
+    }
+  ]
+}

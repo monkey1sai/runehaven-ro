@@ -1,0 +1,67 @@
+{
+  "schema": "rh-ab-two-axis-review/1",
+  "at": "2026-10-20T07:14:59.951Z",
+  "base": "696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd",
+  "bundleDigest": "251861f4a4e10d8c4ba508a49195dd9d8a11b1a247f3f215cff7e53c388b6905",
+  "scope": "Exact uncommitted A/B convergence, not full game-design approval",
+  "method": "Two fresh Pi read-only contexts, inherited model/thinking, fixed inline inputs, no tools/extensions/MCP/context files or fallback",
+  "inputReadback": {
+    "drift": []
+  },
+  "results": [
+    {
+      "axis": "standards",
+      "bundleDigest": "251861f4a4e10d8c4ba508a49195dd9d8a11b1a247f3f215cff7e53c388b6905",
+      "startedAt": "2026-10-20T07:13:12.301Z",
+      "endedAt": "2026-10-20T07:14:59.944Z",
+      "requested": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "thinking": "xhigh",
+        "sessionId": "5540dbc4-5a7b-4988-a16c-c2c0f070d969"
+      },
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "stopReason": "stop",
+        "sessionId": "5540dbc4-5a7b-4988-a16c-c2c0f070d969"
+      },
+      "exitCode": 0,
+      "timedOut": false,
+      "processStatus": "COMPLETED",
+      "verdict": "ACCEPT_SCOPE",
+      "report": "standards.md",
+      "reportSha256": "f0992d1b65181249d21a93c1d6cce0b99010f812ee001550790008e43afa3f5a",
+      "stderrTail": "Warning: No project session found with id '5540dbc4-5a7b-4988-a16c-c2c0f070d969'; creating a new session with that id.\nWarning: No models match pattern \"openai-codex/gpt-5.4\"\nWarning: No models match pattern \"openai-codex/gpt-5.4-mini\"\n"
+    },
+    {
+      "axis": "spec",
+      "bundleDigest": "251861f4a4e10d8c4ba508a49195dd9d8a11b1a247f3f215cff7e53c388b6905",
+      "startedAt": "2026-10-20T07:13:12.310Z",
+      "endedAt": "2026-10-20T07:14:36.040Z",
+      "requested": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "thinking": "xhigh",
+        "sessionId": "c1b038e8-9998-4377-925e-9d6d1824ed4c"
+      },
+      "observed": {
+        "provider": "openai-codex",
+        "model": "gpt-6.1-sol",
+        "stopReason": "stop",
+        "sessionId": "c1b038e8-9998-4377-925e-9d6d1824ed4c"
+      },
+      "exitCode": 0,
+      "timedOut": false,
+      "processStatus": "COMPLETED",
+      "verdict": "ACCEPT_SCOPE",
+      "report": "spec.md",
+      "reportSha256": "ee062e68256bf6b1cf5adc90e6ecd8f1db4f15edcc92a9bae3029591bf692bb4",
+      "stderrTail": "Warning: No project session found with id 'c1b038e8-9998-4377-925e-9d6d1824ed4c'; creating a new session with that id.\nWarning: No models match pattern \"openai-codex/gpt-5.4\"\nWarning: No models match pattern \"openai-codex/gpt-5.4-mini\"\n"
+    }
+  ],
+  "ownerApproval": "PENDING",
+  "M0": "PARTIAL",
+  "productImplementation": "NOT_RUN",
+  "remoteOperations": "NOT_AUTHORIZED_THIS_TASK"
+}

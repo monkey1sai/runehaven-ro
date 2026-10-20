@@ -1,4 +1,10 @@
-# v0.1.0 → v0.2.1 退修對照
+# v0.1.0 → v0.2.2 退修對照
+
+## v0.2.2／GD-T1 P2 作者修正，尚待獨立覆核
+
+歷史 v0.2.1 round-03 總監為 CHANGES_REQUESTED；新候選不沿用其 bundle 或研發的有限設計接受。`canRebind` 補 `pendingDurableBatch` gate；反例先 RED（14 PASS／1 FAIL），只加 gate 即 GREEN（15 PASS）。安全 active／created、casting／combat／pending effect、source/Q1 active 與終局邊界一併涵蓋。candidate-config 新增相同明示條件，係數未改，releaseEnabled=false／owner PENDING。
+
+狀態：**FIXED_BY_AUTHOR_PENDING_REVIEW**，不是獨立 CLOSED。命令、實際證據與新 digest 見 [P2-FIX.md](P2-FIX.md)。以下保留 v0.2.0 → v0.2.1 的歷史修訂敘述。
 
 **v0.2.0雙獨立覆核已收到CHANGES_REQUESTED；以下v0.2.1修正不沿用舊digest的批准，非作者自證CLOSED。**
 

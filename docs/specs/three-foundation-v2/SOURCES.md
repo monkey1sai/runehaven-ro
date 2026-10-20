@@ -1,6 +1,6 @@
-# 來源、原創與證據邊界（v0.2.1）
+# 來源、原創與證據邊界（v0.2.2）
 
-日期2026-10-20。本輪是文件修訂與M0 source-level盤點，不是新原作artifact REA。實際檔案／基線見 [M0-INVENTORY.md](M0-INVENTORY.md) 及 [m0-evidence.json](m0-evidence.json)。
+日期2026-10-20。v0.2.2 只做 GD-T1 文件修正；本頁以下 main SHA、M0 盤點、restore／tests／ETL 均為 v0.2.1 舊輪歷史，非本輪重跑。當前 writer 固定點及具名 source-root hash 讀回見 [P2-FIX.md](P2-FIX.md)，不是新原作 artifact REA。實際檔案／基線見 [M0-INVENTORY.md](M0-INVENTORY.md) 及 [m0-evidence.json](m0-evidence.json)。
 
 ## 使用者方向／產品基線
 - WoW限定WotLK3.3.5a／AzerothCore，優先PvP的操作、反制與攻防交換；RO負責六素質／職業／配裝；天堂負責長期常規累積與稀有期待。

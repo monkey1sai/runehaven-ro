@@ -1,5 +1,8 @@
 {
   "schema": "rh-spec-local-delivery-evidence/1",
+  "evidenceRole": "HISTORICAL_BASELINE_NOT_0.2.2_REVIEW",
+  "appliesAsCurrentReview": false,
+  "historicalNotice": "All remaining fields describe the prior v0.2.1 delivery, paths and findings at its recorded timestamp; not current Git status, a new review, or approval of v0.2.2. Original bytes remain in Git history. See P2-FIX.md for the author fix.",
   "at": "2026-10-20T06:11:48.732Z",
   "worktree": "D:/agyGame/.worktrees/spec-revision-m0-20261020",
   "branch": "docs/spec-revision-m0-20261020",

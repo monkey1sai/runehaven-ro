@@ -1,6 +1,8 @@
-# M0 現況盤點與開工缺口（2026-10-20）
+# M0 舊輪盤點與開工缺口（2026-10-20）
 
-**狀態：PARTIAL／owner核定與來源／持久保全閘門仍未完成。** 本輪只做文件與既有候選驗證，不開始M1。機器證據見 [m0-evidence.json](m0-evidence.json)。
+> 以下固定點、所有權、操作與 PASS 全屬 v0.2.1 舊輪 baseline，非 v0.2.2 本輪新保全／產品測試／審查；原主 checkout dirty、main SHA 與 scratch 路徑也不作當前狀態宣稱。本輪僅 GD-T1 文件修正，見 [P2-FIX.md](P2-FIX.md)。
+
+**歷史狀態：PARTIAL／owner核定與來源／持久保全閘門仍未完成。** 本輪只做文件與既有候選驗證，不開始M1。機器證據見 [m0-evidence.json](m0-evidence.json)。
 
 ## 1. 固定點與所有權
 

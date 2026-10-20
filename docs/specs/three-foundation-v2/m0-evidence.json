@@ -1,5 +1,8 @@
 {
   "schema": "rh-m0-evidence/1",
+  "evidenceRole": "HISTORICAL_BASELINE_NOT_0.2.2_REVIEW",
+  "appliesAsCurrentReview": false,
+  "historicalNotice": "All remaining fields are prior-round v0.2.1 M0 source/preservation/test baselines, not rerun by the v0.2.2 writer and not new review or owner approval. Original bytes remain in Git history. See P2-FIX.md.",
   "at": "2026-10-20T05:39:51.632Z",
   "mainHead": "2e78892d8da58ee8dfb0caaf37cae4729045f335",
   "candidateHead": "82b1644f081dd23d993139a12084dfb1487d86f7",

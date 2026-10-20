@@ -1,0 +1,5 @@
+
+> runehaven-ro@1.0.0 check:pvp-source
+> node tools/azerothcore/check-source.mjs
+
+PASS 6 Git blobs / 8 SHA256 spans at 1b4717c9310a1e686064e63ebed1e80f1c61ced7

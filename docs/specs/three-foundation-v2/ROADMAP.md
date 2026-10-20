@@ -1,6 +1,6 @@
 # 工程路線、工作包與交付閘門
 
-這是 RH-FOUNDATION-SPEC/0.2.1 的候選實作計畫，不是本輪已授權的產品工程或完成紀錄。新版先回應 [舊版 findings](../three-foundation-v1/reviews/2026-10-20-round-01/SUMMARY.md)，需獨立覆核與 owner 核定；現有 M0 證據見 [盤點](M0-INVENTORY.md)。以依賴與驗收排期，不先承諾日期、人力或「一次做完三款遊戲」。
+這是 RH-FOUNDATION-SPEC/0.2.2 的候選實作計畫，不是本輪已授權的產品工程或完成紀錄。新版先回應 [舊版 findings](../three-foundation-v1/reviews/2026-10-20-round-01/SUMMARY.md)，需獨立覆核與 owner 核定；現有 M0 證據見 [盤點](M0-INVENTORY.md)。以依賴與驗收排期，不先承諾日期、人力或「一次做完三款遊戲」。
 
 ## 1. 現況到目標的差距
 
@@ -152,4 +152,4 @@ M6之後：正式PvP模式、其他四職業、進階元素/卡片、聯網另�
 
 ## 6. 本輪交付的精確範圍
 
-本次只修訂SPEC／候選資料／驗收／文件算例並做M0來源及接口盤點、在隔離還原副本重跑既有baseline。沒有修改產品程式、既有package/lock、其他writer或主checkout dirty；沒有commit、push、PR、merge或deploy。新版finding只在有效獨立覆核後標相應結果，owner核定仍PENDING；不直接標可實作／可發布。
+v0.2.1 舊輪曾做 SPEC 修訂、M0 來源／接口盤點與隔離還原副本 baseline；相關報告只屬歷史。v0.2.2 本輪只修 GD-T1 文件算例、候選身份與作者文件驗證，未重跑產品 baseline；詳見 [P2-FIX.md](P2-FIX.md)。沒有修改產品程式、既有package/lock、其他writer或主checkout dirty；沒有commit、push、PR、merge或deploy。新版finding只在有效獨立覆核後標相應結果，owner核定仍PENDING；不直接標可實作／可發布。

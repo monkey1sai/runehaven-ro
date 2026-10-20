@@ -1,44 +1,41 @@
-# 本輪交付狀態：v0.2.1／仍待修正與核定
+# 候選狀態：v0.2.2／作者修正待審
 
-**整體：CHANGES_REQUESTED。** 修訂與M0盤點已產出，不能宣稱SPEC全部通過；本輪不開始M1／產品程式，也無commit/push/PR/merge/deploy。
+**以下保留Agent A交付時狀態：GD-T1為FIXED_BY_AUTHOR_PENDING_REVIEW，owner PENDING；不是產品CLOSED、設計核准或開工。**
 
-## 兩輪固定輸入覆核
+後續本地A／B變更範圍的Standards／Spec獨立審查，以 [收斂審查報告](../../qa/ab-convergence-20261020/FINAL-REVIEW.md) 與其精確bundle／receipt為準。該範圍不等於重審全部0.2.2產品規格；配置保留的PENDING不沿用舊設計批准，也不抹除後續針對修正的審查證據。
 
-| 輪次 | 版本／bundleDigest | 遊戲總監 | 研發主管 | 程序 |
-|---|---|---|---|---|
-| 初輪 | v0.2.0 / `91fb9c8822a5a656ee8a8caa911ac4004c7db2a5e4a50a6d08a0275ccc592da3` | CHANGES_REQUESTED | CHANGES_REQUESTED | 兩者完整回覆、退出0、未逾時 |
-| 唯一最終針對性覆核 | v0.2.1 / `38be60c41e35d7c0970c1256ab3dcc921e4a7de6173522a5575b59a289729e4f` | CHANGES_REQUESTED（T1 P2） | ACCEPT_DESIGN_REVISION（僅四缺口與直接回歸） | 兩者完整回覆、退出0、未逾時 |
+## 歷史固定輸入覆核（不批准 v0.2.2）
 
-原始報告／精確輸入manifest／實際session與模型／退出狀態在：
+| 輪次 | 版本／bundleDigest | 遊戲總監 | 研發主管 |
+|---|---|---|---|
+| round-02 | v0.2.0 / `91fb9c8822a5a656ee8a8caa911ac4004c7db2a5e4a50a6d08a0275ccc592da3` | CHANGES_REQUESTED | CHANGES_REQUESTED |
+| round-03 targeted | v0.2.1 / `38be60c41e35d7c0970c1256ab3dcc921e4a7de6173522a5575b59a289729e4f` | CHANGES_REQUESTED（GD-T1 P2） | ACCEPT_DESIGN_REVISION（僅四缺口與直接回歸） |
+| 本候選作者修正 | v0.2.2 / config SHA256 見 [P2-FIX.md](P2-FIX.md) | PENDING，未安排新覆核 | PENDING，未安排新覆核 |
+
+原始報告、manifest、receipt、archive 完整保留且未修改：
 - [round-02 receipt](reviews/2026-10-20-round-02/receipt.json)、[總監](reviews/2026-10-20-round-02/game-director.md)、[研發](reviews/2026-10-20-round-02/rd-lead.md)。
-- [round-03 targeted receipt](reviews/2026-10-20-round-03-targeted/receipt.json)、[總監](reviews/2026-10-20-round-03-targeted/game-director.md)、[研發](reviews/2026-10-20-round-03-targeted/rd-lead.md)。
+- [round-03 receipt](reviews/2026-10-20-round-03-targeted/receipt.json)、[總監](reviews/2026-10-20-round-03-targeted/game-director.md)、[研發](reviews/2026-10-20-round-03-targeted/rd-lead.md)。
 
-方法為Pi官方文件的新子程序隔離context；兩角色沿用openai-codex/gpt-6.1-sol、xhigh，全工具／擴充／MCP／技能／context檔關閉，只收完整固定文字。無安裝代理框架、無聯絡／resume既有sessions、無模型fallback。是context／職能獨立，不是不同模型或第二位人類approval。兩輪凍結期間各自inputReadback drift=[]。
+兩輪歷史報告均為固定文字輸入的隔離職能 context、同模型、正常退出無逾時，inputReadback drift=[]；屬 AI advisory，不是第二位人類／GitHub counted approval，也沒有 reviewer 獨立重跑產品測試。精確程序以原 receipt 為準。本 writer 未呼叫模型／reviewer，不能把自測或第二次閱讀稱獨立 review。v0.2.1 原版報告與配置可由 Git 歷史還原，不改舊 receipt 的版本或 digest。
 
-## 未關閉 finding
+## GD-T1／P2 處置
 
-**round-03 GD-T1／P2：`design-checks.mjs` 的 canRebind 少檢查 pendingDurableBatch。**
+- 根因：CONTRACTS 的 PROFILE_LOCKED 已包含待提交 durable batch，參考模型只檢 inCombat／casting／pendingEffect，令安全 active F1＋pendingDurableBatch=true 錯回 true。
+- 作者修正：先補反例跑 RED（15 項：14 PASS／1 FAIL，僅上述反例），再最小補 gate 跑 GREEN（15 PASS）；同步配置明示條件及 v0.2.2 身份。
+- 邊界：安全 active／created 可行；combat／casting／pendingEffect／pendingDurableBatch 拒絕；source/Q1 active 仍鎖；finished／closed 拒絕。這不是 CombatCore／IndexedDB runtime 測試。
+- 狀態仍為 **FIXED_BY_AUTHOR_PENDING_REVIEW**；獨立審查是否接受及產品層 CLOSED 均未作結論。新候選不得沿用舊 bundle 的研發有限接受。命令、hash、實際結果見 [P2-FIX.md](P2-FIX.md)。
 
-- 合約已要求F1待提交durable batch時PROFILE_LOCKED，但參考函式只檢inCombat／casting／pendingEffect；在batch pending而其他皆false時仍回true。
-- 這是文件算例模型與規範不一致，不是已存在產品runtime bug，也不是已關閉項。
-- 下一個有界工作包：先補該反例測試，觀察RED，再補拒絕條件、GREEN；新候選版本／digest需明確標識，不能沿用本輪精確輸入的批准。
-- 本輪達預定一輪修正與最終覆核額度，**不偷偷第三次派工或以作者自檢抹掉總監退修**。
+原 v0.1 七 finding 與四個後續缺口回應見 [CHANGES.md](CHANGES.md)；本輪不重開完整設計、不自證其產品結論。
 
-原v0.1七finding的候選回應與四個新缺口修正見 [CHANGES.md](CHANGES.md)。審查認為舊反例及四缺口已有設計回應，但不代表全部產品finding CLOSED，尤其本次仍有T1。
+## 證據與限制
 
-## 實際驗證與限制
-
-- 作者文件／配置／算例：21組檢查、14項Node設計參考測試PASS；56個需求追溯44組AT。14測試沒有涵蓋T1的pendingDurableBatch分支，不能以綠燈否定finding。
-- 本輪main基線：25 Vitest＋3 Node tools＋build PASS；原候選185檔還原副本：136 Vitest＋23 Node tools＋build PASS。
-- 52產品檔／Q1核對、185檔4,357,138bytes backup／restore、AC6完整blob／8excerpt、RO ETL來源重現PASS。這些是作者實測，reviewer沒有獨立重跑hash／restore／tests。
-- 原v0.1、主checkout AGENTS／交接.html、原候選檔保留；本輪backup僅本機ignored scratch、未異地備份。
-- F1／M4產品實作及AT-35～44的runtime、瀏覽器／FPS／人耳、Python候選測試、原作artifact REA／聯網／十萬玩家模擬均NOT_RUN。
+- 本輪：15 項作者 Node 設計參考測試；既有 validate-spec 文件／算例與具名 source-root 唯讀 hash 檢查，實際數量見 P2-FIX。releaseEnabled=false，owner PENDING。
+- [delivery-evidence.json](delivery-evidence.json)、[m0-evidence.json](m0-evidence.json) 與 [M0-INVENTORY.md](M0-INVENTORY.md) 保留為 **v0.2.1 舊輪 baseline**。其中 25/136 Vitest、3/23 tools、build、185 檔 restore、RO ETL／AC blobs 均非本 writer 重跑；舊路徑、dirty 狀態不當成本輪 Git 狀態。
+- 本輪純文件算例，未安裝依賴或執行產品 test/build；F1／M4、AT-35～44 runtime、真 DB 故障／重載、rebind 狀態保留、瀏覽器／FPS／人耳、原作 artifact REA／聯網／十萬玩家模擬均 NOT_RUN。
 
 ## 下一閘門
 
-1. 修GD-T1並以新固定候選明示覆核狀態。
-2. owner指定版本／config digest核定D01–D06；尤其D03有限常規戰力cap、D06放棄未完成遭遇／丟棄正面aura的取捨。
-3. 完成M0尚缺的天堂版本／合法目標與owner指定的持久保全安排；來源缺失限制對應復刻宣稱，不可冒充已REA。
-4. 另獲M1明確範圍與授權後，才寫最小戰鬥／Gateway工程計畫與測試；正式PvP／F1／存檔／經濟不由本輪自動開工。
-
-所有AI意見均advisory，非owner核定或GitHub counted approval，不產生外部操作授權。
+1. 對 v0.2.2 新固定候選安排獨立唯讀覆核；本 writer 不自證 CLOSED。
+2. owner 以 SPEC 版本／config digest 核定 D01–D06；尤其 D03 有限常規戰力 cap、D06 保守恢復代價。
+3. M0 天堂版本／合法目標與持久保全仍待有效安排；不能冒充已 REA 或已異地備份。
+4. 另有明確 M1 範圍與授權後才啟動產品工程。本輪無 commit／push／PR／merge／deploy，不產生外部操作授權。

@@ -1,0 +1,152 @@
+
+> runehaven-ro@1.0.0 test:tools
+> node --test tools/rathena/test-fetch-source.mjs tools/azerothcore/test-check-source.mjs tools/azerothcore/test-generate-catalog.mjs
+
+TAP version 13
+# Subtest: verifies the complete Git object before normalized inclusive line extraction
+ok 1 - verifies the complete Git object before normalized inclusive line extraction
+  ---
+  duration_ms: 0.9388
+  type: 'test'
+  ...
+# Subtest: rejects a changed excerpt digest and missing line range
+ok 2 - rejects a changed excerpt digest and missing line range
+  ---
+  duration_ms: 0.2214
+  type: 'test'
+  ...
+# Subtest: refuses repository substitution and moving/non-commit refs
+ok 3 - refuses repository substitution and moving/non-commit refs
+  ---
+  duration_ms: 0.2171
+  type: 'test'
+  ...
+# Subtest: refuses traversal and malformed line spans before network or writes
+ok 4 - refuses traversal and malformed line spans before network or writes
+  ---
+  duration_ms: 0.4146
+  type: 'test'
+  ...
+# Subtest: rejects duplicate evidence ids
+ok 5 - rejects duplicate evidence ids
+  ---
+  duration_ms: 0.3815
+  type: 'test'
+  ...
+# Subtest: canonical JSON sorts object keys while preserving array order
+ok 6 - canonical JSON sorts object keys while preserving array order
+  ---
+  duration_ms: 0.8789
+  type: 'test'
+  ...
+# Subtest: canonical JSON refuses numbers and values JSON would silently corrupt
+ok 7 - canonical JSON refuses numbers and values JSON would silently corrupt
+  ---
+  duration_ms: 0.4278
+  type: 'test'
+  ...
+# Subtest: hashes match published SHA256 empty input and Git hello blob identities
+ok 8 - hashes match published SHA256 empty input and Git hello blob identities
+  ---
+  duration_ms: 0.5404
+  type: 'test'
+  ...
+# Subtest: input validation binds raw bytes, canonical digest, commit, ids and executable coverage
+ok 9 - input validation binds raw bytes, canonical digest, commit, ids and executable coverage
+  ---
+  duration_ms: 33.5689
+  type: 'test'
+  ...
+# Subtest: lock validation rejects hostile paths, duplicates and oversized source receipts
+ok 10 - lock validation rejects hostile paths, duplicates and oversized source receipts
+  ---
+  duration_ms: 8.2382
+  type: 'test'
+  ...
+# Subtest: fixed dependency coverage refuses removing base spell data or any required receipt
+ok 11 - fixed dependency coverage refuses removing base spell data or any required receipt
+  ---
+  duration_ms: 21.9011
+  type: 'test'
+  ...
+# Subtest: audit identity and complete 949-file coverage are mandatory independently of source cache checks
+ok 12 - audit identity and complete 949-file coverage are mandatory independently of source cache checks
+  ---
+  duration_ms: 47.1832
+  type: 'test'
+  ...
+# Subtest: offline source verification checks bytes, SHA256 and Git blob and refuses missing files
+ok 13 - offline source verification checks bytes, SHA256 and Git blob and refuses missing files
+  ---
+  duration_ms: 20.9701
+  type: 'test'
+  ...
+# Subtest: source verification refuses symlinked ancestors and cache root
+ok 14 - source verification refuses symlinked ancestors and cache root
+  ---
+  duration_ms: 10.2461
+  type: 'test'
+  ...
+# Subtest: projection binds code/lock/raw identity and produces deterministic canonical bytes
+ok 15 - projection binds code/lock/raw identity and produces deterministic canonical bytes
+  ---
+  duration_ms: 19.6819
+  type: 'test'
+  ...
+# Subtest: output check is read-only, reports mismatch and never creates missing directories
+ok 16 - output check is read-only, reports mismatch and never creates missing directories
+  ---
+  duration_ms: 144.9446
+  type: 'test'
+  ...
+# Subtest: offline CLI generates then checks without cache, with distinct source verification claims
+ok 17 - offline CLI generates then checks without cache, with distinct source verification claims
+  ---
+  duration_ms: 511.8121
+  type: 'test'
+  ...
+# Subtest: CLI rejects unknown arguments, missing inputs and invalid sources before touching output
+ok 18 - CLI rejects unknown arguments, missing inputs and invalid sources before touching output
+  ---
+  duration_ms: 67.8299
+  type: 'test'
+  ...
+# Subtest: CLI supports explicit cache/output paths and a missing --check output stays absent
+ok 19 - CLI supports explicit cache/output paths and a missing --check output stays absent
+  ---
+  duration_ms: 172.0042
+  type: 'test'
+  ...
+# Subtest: CLI refuses missing or changed audit artifact in generation and --check without replacing output
+ok 20 - CLI refuses missing or changed audit artifact in generation and --check without replacing output
+  ---
+  duration_ms: 80.5382
+  type: 'test'
+  ...
+# Subtest: source paths cannot traverse, use Windows separators, or target unrelated files
+ok 21 - source paths cannot traverse, use Windows separators, or target unrelated files
+  ---
+  duration_ms: 1.3386
+  type: 'test'
+  ...
+# Subtest: source digests reject malformed metadata and tampered bytes
+ok 22 - source digests reject malformed metadata and tampered bytes
+  ---
+  duration_ms: 0.8346
+  type: 'test'
+  ...
+# Subtest: explicit CRLF materialization verifies both upstream and historical bytes
+ok 23 - explicit CRLF materialization verifies both upstream and historical bytes
+  ---
+  duration_ms: 0.5102
+  type: 'test'
+  ...
+1..23
+# tests 23
+# suites 0
+# pass 23
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1219.0509

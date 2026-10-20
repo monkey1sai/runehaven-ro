@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "root": "D:\\agyGame\\.worktrees\\ab-convergence-20261020\\.local\\ab-delivery-20261020\\replay-1792481737886\\restore",
+  "payloadFiles": 199,
+  "payloadBytes": 6407408,
+  "metadataFiles": 9,
+  "archiveRegularFiles": 208,
+  "manifestSha256": "b28490916ddebbd4af85c84dd00172abe617b14409de6e07980e75afb8acb494",
+  "scope": "Exact pristine restore file set, bytes/SHA256 and declared Git blob identities; no dependencies/runtime/LFS object or original-game claim"
+}
