@@ -1,0 +1,55 @@
+{
+  "bundleDigest": "38be60c41e35d7c0970c1256ab3dcc921e4a7de6173522a5575b59a289729e4f",
+  "files": [
+    {
+      "file": "SPEC.md",
+      "bytes": 46611,
+      "sha256": "cf8f7bf209c0ae70c1bc570d94b2f68f2587da4b33dd7f1776044aa3635cca9d"
+    },
+    {
+      "file": "CONTRACTS.md",
+      "bytes": 22177,
+      "sha256": "0a6cabd8d6a1e03680e82380562cbcab708c0cf1c090d267963705c238986cb6"
+    },
+    {
+      "file": "candidate-config.json",
+      "bytes": 16447,
+      "sha256": "8c2fdfade91857f2697baea926e6a258cf9fa0619d1c36d5841e93c8f59cf061"
+    },
+    {
+      "file": "ACCEPTANCE.md",
+      "bytes": 12467,
+      "sha256": "58b04f85e4312002649993fcd29f901ef6cf524c02a1a0cb6876c66b40f7b0aa"
+    },
+    {
+      "file": "F1-ACCEPTANCE.md",
+      "bytes": 6789,
+      "sha256": "c9a3d10d8cfa8de5744d9337fadd1fc329654921a55bcfdffbc682016cce216b"
+    },
+    {
+      "file": "CHANGES.md",
+      "bytes": 4842,
+      "sha256": "1664a0aa3cebbb25ebd330c180dcb80ffb60f761e256931d8c9a8046e8c363f0"
+    },
+    {
+      "file": "design-checks.mjs",
+      "bytes": 4882,
+      "sha256": "3797f405ff02f893d37de6f29464cf16729d675db3644c44297de9d821fd9e5b"
+    },
+    {
+      "file": "validate-spec-checks.mjs",
+      "bytes": 7131,
+      "sha256": "ad1c77725ef970f0983f0484b43aa5d1a585999c8e2ca44185d136ac6d846c71"
+    },
+    {
+      "file": "prior/round-02-game-director.md",
+      "bytes": 3626,
+      "sha256": "72331e3049a176104a452fdee3e3206331a9e06e435206668f57ccee3e38fe61"
+    },
+    {
+      "file": "prior/round-02-rd-lead.md",
+      "bytes": 3432,
+      "sha256": "66b1d308f28877f7a5e75fd694fcbbf570a0dfbb0e12cb2dafaa63e94d0cdebf"
+    }
+  ]
+}

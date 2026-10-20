@@ -1,0 +1,174 @@
+{
+  "schema": "rh-spec-local-delivery-evidence/1",
+  "at": "2026-10-20T06:11:48.732Z",
+  "worktree": "D:/agyGame/.worktrees/spec-revision-m0-20261020",
+  "branch": "docs/spec-revision-m0-20261020",
+  "base": "2e78892d8da58ee8dfb0caaf37cae4729045f335",
+  "specVersion": "RH-FOUNDATION-SPEC/0.2.1",
+  "configSha256": "8c2fdfade91857f2697baea926e6a258cf9fa0619d1c36d5841e93c8f59cf061",
+  "status": "CHANGES_REQUESTED",
+  "openFindings": [
+    {
+      "id": "round03-GD-T1",
+      "severity": "P2",
+      "status": "OPEN_DEFERRED",
+      "reason": "Reference canRebind omits pendingDurableBatch"
+    }
+  ],
+  "reviewedBundleDigest": "38be60c41e35d7c0970c1256ab3dcc921e4a7de6173522a5575b59a289729e4f",
+  "reviewedInputsFinalDrift": [],
+  "protectedMainAndV1Files": 16,
+  "candidateOriginalBackupRestoreVerifiedFiles": 185,
+  "onlyDocsChanged": true,
+  "changedTracked": [
+    "docs/current_task.md",
+    "docs/specs/README.md"
+  ],
+  "newFiles": [
+    "docs/specs/three-foundation-v2/ACCEPTANCE.md",
+    "docs/specs/three-foundation-v2/CHANGES.md",
+    "docs/specs/three-foundation-v2/CONTRACTS.md",
+    "docs/specs/three-foundation-v2/ECONOMY-TAIL.md",
+    "docs/specs/three-foundation-v2/F1-ACCEPTANCE.md",
+    "docs/specs/three-foundation-v2/M0-INVENTORY.md",
+    "docs/specs/three-foundation-v2/README.md",
+    "docs/specs/three-foundation-v2/REVIEW-STATUS.md",
+    "docs/specs/three-foundation-v2/ROADMAP.md",
+    "docs/specs/three-foundation-v2/SOURCES.md",
+    "docs/specs/three-foundation-v2/SPEC.md",
+    "docs/specs/three-foundation-v2/candidate-config.json",
+    "docs/specs/three-foundation-v2/design-checks.mjs",
+    "docs/specs/three-foundation-v2/design-report.json",
+    "docs/specs/three-foundation-v2/m0-evidence.json",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-02/game-director.md",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-02/input-archive-receipt.json",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-02/input-manifest.json",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-02/input.txt.gz",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-02/rd-lead.md",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-02/receipt.json",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-03-targeted/game-director.md",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-03-targeted/input-archive-receipt.json",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-03-targeted/input-manifest.json",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-03-targeted/input.txt.gz",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-03-targeted/rd-lead.md",
+    "docs/specs/three-foundation-v2/reviews/2026-10-20-round-03-targeted/receipt.json",
+    "docs/specs/three-foundation-v2/validate-spec-checks.mjs",
+    "docs/specs/three-foundation-v2/validate-spec.mjs",
+    "docs/specs/three-foundation-v2/validation.json",
+    "docs/superpowers/plans/2026-10-20-spec-revision-m0.md"
+  ],
+  "relativeLinksVerified": 51,
+  "whitespace": "PASS_AUTHORED_DOCS_RAW_REVIEW_HARDBREAKS_PRESERVED",
+  "rawMarkdownHardbreaks": [
+    {
+      "path": "docs/specs/three-foundation-v2/reviews/2026-10-20-round-02/game-director.md",
+      "lines": [
+        3
+      ],
+      "reason": "Original independent report bytes preserved; Markdown two-space hard breaks"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/reviews/2026-10-20-round-02/rd-lead.md",
+      "lines": [
+        21,
+        22,
+        23,
+        26,
+        27,
+        28,
+        31,
+        32,
+        33
+      ],
+      "reason": "Original independent report bytes preserved; Markdown two-space hard breaks"
+    },
+    {
+      "path": "docs/specs/three-foundation-v2/reviews/2026-10-20-round-03-targeted/rd-lead.md",
+      "lines": [
+        3
+      ],
+      "reason": "Original independent report bytes preserved; Markdown two-space hard breaks"
+    }
+  ],
+  "archives": [
+    {
+      "round": "2026-10-20-round-02",
+      "scope": "Exact line-numbered model input, no credentials or session history",
+      "uncompressedBytes": 145734,
+      "uncompressedSha256": "d2f8f86dd3eb6d2f9269cff3ce02a6a5968d409fa72062d5d000c82ff59e45ba",
+      "archive": "input.txt.gz",
+      "archiveBytes": 68816,
+      "archiveSha256": "0ede8e9e8ff3b03eb203fa03c7203584af6cbfc086d64be5944f36c318ae98ba",
+      "roundtrip": "PASS"
+    },
+    {
+      "round": "2026-10-20-round-03-targeted",
+      "scope": "Exact line-numbered model input, no credentials or session history",
+      "uncompressedBytes": 134910,
+      "uncompressedSha256": "fee544bf1e6bbf8fc71a50c71ac982dee1fe28195669733d70e62dfca69fb764",
+      "archive": "input.txt.gz",
+      "archiveBytes": 61941,
+      "archiveSha256": "e17e28cba36d0cf2f7576723aa5489cc34ae8029c56ccf07d86af07df4a45a4f",
+      "roundtrip": "PASS"
+    }
+  ],
+  "logs": {
+    "main-tests-final.log": {
+      "bytes": 312,
+      "sha256": "fecfceed70e5c0b1df4ed85e15b10536eabd037881c67806e1250db8839b4b66"
+    },
+    "main-tools-final.log": {
+      "bytes": 829,
+      "sha256": "f005a69e0a0cddb2fb61e8815be6928c46ea8210afbdb3a1bb3daa59359778b4"
+    },
+    "main-build-final.log": {
+      "bytes": 576,
+      "sha256": "bdf6859cabb171e3be7b623491c901210b82b3a30d02b31a0bd243567cc2828b"
+    },
+    "candidate-tests.log": {
+      "bytes": 310,
+      "sha256": "933503d5fc672106f9d24774f25640720d6e2c59b134a9cf0278e2ca42997f63"
+    },
+    "candidate-tools.log": {
+      "bytes": 5314,
+      "sha256": "4dbf420d93a11bd2af6be98ab43d943a4f4d448814312ca743ef6b69b45f2505"
+    },
+    "candidate-build.log": {
+      "bytes": 1951,
+      "sha256": "612d6d35f4bc23cba1b8b675763b7126e9058442ed878ba4d7a7b79006ae7a73"
+    },
+    "ro-source-check.log": {
+      "bytes": 171,
+      "sha256": "679342a62fd14a76ff1d4d93863b5d877c7ce055c02137b18b5d76980057092e"
+    },
+    "wow-source-check.log": {
+      "bytes": 160,
+      "sha256": "7c75b44e34e94c15e2a78498bb0a3159565e3124e536ec9bfd0da66537877c89"
+    },
+    "spec-checks-final.log": {
+      "bytes": 3100,
+      "sha256": "18dc352d1df882a3b29e457136c534fc2913044ee3e0a9f588e90d6baceb2437"
+    },
+    "spec-validation-final.log": {
+      "bytes": 1565,
+      "sha256": "e4cadbdeafdb9a42d270119b27a14ac706c920f81e6066ab76e7d15c49246c1d"
+    },
+    "spec-red.log": {
+      "bytes": 11327,
+      "sha256": "ea3e16949ebbd663262cc69edafa0a5416d935ff7446f98f86499e5c6ab81a2a"
+    },
+    "post-review-red.log": {
+      "bytes": 7734,
+      "sha256": "5263792c66ce642be3cd6ea9ef469e49b72b3315a7449f32981bd6c7cfdcbe31"
+    }
+  },
+  "ownerApproval": "PENDING",
+  "M0": "PARTIAL",
+  "M1": "NOT_STARTED",
+  "productImplementation": "NOT_RUN",
+  "commit": "NOT_RUN",
+  "push": "NOT_RUN",
+  "merge": "NOT_RUN",
+  "browserFPSAudio": "NOT_RUN",
+  "offsiteBackup": "NOT_RUN"
+}

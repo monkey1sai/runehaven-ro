@@ -1,5 +1,16 @@
 # 遊戲開發規格索引
 
+## 最新修訂候選 v0.2.1 — CHANGES_REQUESTED／未核定
+
+- [新版入口](three-foundation-v2/README.md)／[精確審查狀態與剩餘項](three-foundation-v2/REVIEW-STATUS.md)
+- [七項原finding及覆核修正對照](three-foundation-v2/CHANGES.md)
+- [M0基線與缺口](three-foundation-v2/M0-INVENTORY.md)
+- [F1獨立對抗驗收](three-foundation-v2/F1-ACCEPTANCE.md)／[指定物尾部與常規cap](three-foundation-v2/ECONOMY-TAIL.md)
+
+v0.2.0雙職能覆核後修至v0.2.1；最終針對性覆核為研發ACCEPT、總監CHANGES_REQUESTED，仍有GD-T1 P2：canRebind參考模型漏檢pendingDurableBatch。不得合併成「兩者皆通過」或以14個作者設計測試PASS關finding。owner D01–D06、M0天堂來源與持久保全安排仍有待辦；本輪無M1／產品實作或遠端操作授權。
+
+v0.1.0與原始退修證據完整保留如下。
+
 ## 三系複合基底 v0.1.0 — CHANGES_REQUESTED／未核定
 
 - [完整SPEC與配套文件入口](three-foundation-v1/README.md)

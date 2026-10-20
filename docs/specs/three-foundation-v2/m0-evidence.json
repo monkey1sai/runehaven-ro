@@ -1,0 +1,202 @@
+{
+  "schema": "rh-m0-evidence/1",
+  "at": "2026-10-20T05:39:51.632Z",
+  "mainHead": "2e78892d8da58ee8dfb0caaf37cae4729045f335",
+  "candidateHead": "82b1644f081dd23d993139a12084dfb1487d86f7",
+  "candidateRoot": "C:/Users/IOT/.codex/worktrees/wotlk-pvp-core/agyGame",
+  "candidateStatus": "DETACHED_DIRTY_READ_ONLY",
+  "productManifestSha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da",
+  "productFilesVerified": 52,
+  "q1DesignSha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71",
+  "candidateNonignoredFiles": 185,
+  "candidateBytes": 4357138,
+  "snapshotManifestSha256": "46527e0bc010d5b27765114102e19dfda303781e4542679442d62dfe7898c20e",
+  "preservation": {
+    "backup": "D:\\agyGame\\.worktrees\\spec-revision-m0-20261020\\.local\\m0\\backup",
+    "restore": "D:\\agyGame\\.worktrees\\spec-revision-m0-20261020\\.local\\m0\\restore",
+    "verifiedFiles": 185,
+    "drift": [],
+    "durability": "LOCAL_IGNORED_ONLY_NOT_OFFSITE_BACKED_UP",
+    "excludes": [
+      ".git",
+      "ignored cache/dependencies/runtime evidence",
+      "original-game artifacts"
+    ]
+  },
+  "protectedFiles": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 14105,
+      "sha256": "606c36ca9d446969e5245a7f26f7c740747b2fa63a730ff04d1403de215c5139"
+    },
+    {
+      "path": "交接.html",
+      "bytes": 4603792,
+      "sha256": "846c72533cc81ea3d505fe737f60dd3696a912ed123a141cc43460491986918a"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/ACCEPTANCE.md",
+      "bytes": 8981,
+      "sha256": "f54586c97704dc1ca422cc2f7309821aeee8058c3ebcccc869447f2acfc94101"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/CONTRACTS.md",
+      "bytes": 14525,
+      "sha256": "a07056ff38d18fd4109014361bc9a63d55686b6ab006690c58425f6c5e237e3c"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/README.md",
+      "bytes": 2700,
+      "sha256": "0a1725ef40fb2ed1dc23761f2f34138c24767e1399a749e0ee87e2934bf6536c"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/ROADMAP.md",
+      "bytes": 10872,
+      "sha256": "9002bb62d2db996fc3eb563c2792ed00554743af99ff51f8d998fd847b86f128"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/SOURCES.md",
+      "bytes": 5040,
+      "sha256": "5d401806dd7466fae4eccc3c62dc0e7c28aacc05efe234b61a9094ed0d87a083"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/SPEC.md",
+      "bytes": 41962,
+      "sha256": "472a7b478dd6c0e000858b40f91110bdbc8274f9a383e76f76e94f7e5a15e1c0"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/candidate-config.json",
+      "bytes": 10259,
+      "sha256": "9dfd4d7085fa4889442cd9ebf4d0025a962113179f5307e68705b8505e8ad708"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/reviews/2026-10-20-round-01/SUMMARY.md",
+      "bytes": 4842,
+      "sha256": "0063139d2c22038e368b87222505d66013aff796d7183ae85f52f85a906544b5"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/reviews/2026-10-20-round-01/game-director.md",
+      "bytes": 5000,
+      "sha256": "0229dabf07e849f992202399ecb1c078345c0851c77883b30cd95836087a2e7a"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/reviews/2026-10-20-round-01/input-manifest.json",
+      "bytes": 6324,
+      "sha256": "31d5c207bd707d0190b7373d3ccf9afb2c1cfad4e16701ac1d73908541728d1d"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/reviews/2026-10-20-round-01/rd-lead.md",
+      "bytes": 4730,
+      "sha256": "2fe018e858f9c2f9ab304113aedd90e17cfcc6f98cc545eb49463690a5e6d4c8"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/reviews/2026-10-20-round-01/receipt.json",
+      "bytes": 3528,
+      "sha256": "2fb569ff0b594adfd3df7470d1feae84c42d5e040f2df120bf60367dff322101"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/validate-spec.mjs",
+      "bytes": 8284,
+      "sha256": "5bba557cfb24abb6456bc4dd3a21abfe714d8871060b2e39afb7fd7ab7a380f6"
+    },
+    {
+      "path": "docs/specs/three-foundation-v1/validation.json",
+      "bytes": 4970,
+      "sha256": "ad2bef88fa81e7b65d2536dc740cfbfb116b98c99842dccb7de098dbaf0200f9"
+    }
+  ],
+  "sourceClaims": {
+    "wow": "Pinned emulator source and candidate bytes verified; original client/runtime NOT_RUN",
+    "ro": "PASS local D:/rathena-ref checked against generated ETL/source manifest; not artifact/runtime",
+    "lineage": "VERSION_AND_ARTIFACT_PENDING"
+  },
+  "ownerApproval": "PENDING",
+  "implementationAuthorized": false,
+  "sourceReadback": {
+    "wow": {
+      "status": "PASS",
+      "blobs": 6,
+      "excerpts": 8,
+      "entries": [
+        {
+          "id": "dr",
+          "path": "src/server/game/Entities/Unit/Unit.cpp",
+          "excerptSha256": "85b70ba5fb440e98b96631365097dbd0a254efa5813034f228079067b97a1817",
+          "blobSha256": "cac5fd1cff8e69f906a8a3f26f1d8b339d99a357fea4263ab9cf317061d5c3df"
+        },
+        {
+          "id": "aura",
+          "path": "src/server/game/Spells/Auras/SpellAuras.cpp",
+          "excerptSha256": "4075793810e361bb50f282e47028c4117f97b8c69a9aa64ff80f63abe4fe3737",
+          "blobSha256": "be9e719eaf3b682daebc1526d30b21f993b083b17616b0de57aabff3dee8596b"
+        },
+        {
+          "id": "interrupt",
+          "path": "src/server/game/Spells/SpellEffects.cpp",
+          "excerptSha256": "b6fa78495412f8cdf43c026cd53ca93b87f74f406f95c9f11bcf61a2920ebc65",
+          "blobSha256": "cc835e61c1207292ab91bb1592a9a2b197fdd36a43988145d8d40dc401c39669"
+        },
+        {
+          "id": "school",
+          "path": "src/server/game/Entities/Player/Player.cpp",
+          "excerptSha256": "84b21d57cf6bf78505948498d3ccc07cc0f9dced5dd8551ce9d5191fce640442",
+          "blobSha256": "b22b8df54e6d11cfd43a49834b240ac1a237a6f88da070ca4f243e2b9770803a"
+        },
+        {
+          "id": "prepare",
+          "path": "src/server/game/Spells/Spell.cpp",
+          "excerptSha256": "b476e365852fb19f3327ac10895c0281bc7c00e0e37463f1808b5486adb887b7",
+          "blobSha256": "3001879aac9ecae2552a9f327540d44da5b7fe1abcdbe13dd780cf58fec27260"
+        },
+        {
+          "id": "gcd",
+          "path": "src/server/game/Spells/Spell.cpp",
+          "excerptSha256": "73734761c9853f7bef2720da10d06cd86d0583c852ce7f2b92d1a711ddf95b3d",
+          "blobSha256": "3001879aac9ecae2552a9f327540d44da5b7fe1abcdbe13dd780cf58fec27260"
+        },
+        {
+          "id": "cooldown",
+          "path": "src/server/game/Entities/Player/Player.cpp",
+          "excerptSha256": "d77f044b80f930197961fcb56bff288dcfe737eae3fcf47c73e1d500b9f36291",
+          "blobSha256": "b22b8df54e6d11cfd43a49834b240ac1a237a6f88da070ca4f243e2b9770803a"
+        },
+        {
+          "id": "license",
+          "path": "LICENSE",
+          "excerptSha256": "dc45658bce5bf63e884f9279601ec95140add8028da128f4f8514d003c640658",
+          "blobSha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+        }
+      ],
+      "scope": "Only pinned emulator source blobs and excerpts; not original-game REA/runtime"
+    },
+    "ro": {
+      "status": "PASS",
+      "command": "npm run check:rathena -- --source D:/rathena-ref",
+      "generatedFiles": 3,
+      "attributeLevels": 4,
+      "monsters": 11,
+      "jobs": 7
+    },
+    "lineage": {
+      "status": "HELD",
+      "reason": "Owner has not fixed version/artifact; no new download"
+    }
+  },
+  "baselines": {
+    "main": {
+      "vitest": 25,
+      "tools": 3,
+      "build": "PASS",
+      "scope": "main code in isolated worktree; .local excluded"
+    },
+    "restoredCandidate": {
+      "vitest": 136,
+      "tools": 23,
+      "build": "PASS",
+      "python": "NOT_RUN",
+      "scope": "byte-verified 185-file restore; inherited declared dependencies, no source worktree writes"
+    },
+    "browser": "NOT_RUN",
+    "F1Product": "NOT_RUN"
+  }
+}

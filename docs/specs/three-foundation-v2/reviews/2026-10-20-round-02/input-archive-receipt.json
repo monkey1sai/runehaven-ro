@@ -1,0 +1,9 @@
+{
+  "scope": "Exact line-numbered model input, no credentials or session history",
+  "uncompressedBytes": 145734,
+  "uncompressedSha256": "d2f8f86dd3eb6d2f9269cff3ce02a6a5968d409fa72062d5d000c82ff59e45ba",
+  "archive": "input.txt.gz",
+  "archiveBytes": 68816,
+  "archiveSha256": "0ede8e9e8ff3b03eb203fa03c7203584af6cbfc086d64be5944f36c318ae98ba",
+  "roundtrip": "PASS"
+}

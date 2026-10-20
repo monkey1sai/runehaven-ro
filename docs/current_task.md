@@ -1,4 +1,43 @@
-# Current Task: SPEC／退修報告提交與 origin/main 文件存檔（2026-10-20）
+# Current Task: v0.2.1 未核定文件存檔交付，merge後兩個並行writer（2026-10-20）
+
+## Objective / Authorization
+使用者本chat明確要求「commit push merge之後，開兩個agents並行work」。本輪先交付既有docs候選／審查／M0紀錄：經短期分支PR、同head必要CI、適用獨立唯讀交付審查及正常squash merge至main。不是產品／規格核准，不關GD-T1，也不把CI當runtime。沒有force/admin/auto-merge、公開／付費／部署／刪分支／刪worktree授權。主checkout的AGENTS dirty與交接.html、原候選保留。
+
+## Plan / Handoff
+- [ ] 明確stage docs路徑，重新執行文件14測試、main25／3工具與build，讀完整staged diff；commit/push任務分支、建立文件存檔PR。
+- [ ] 獨立唯讀exact-head交付審查只判斷「可否保存未核定文件與finding」，不改寫兩職能設計退修；必要CI、threads及遠端實際保護以讀回為準。
+- [ ] 條件齊全才正常squash merge，確認PR=MERGED、merge SHA可由origin/main到達；不預填未發生結果。
+- [ ] merge確認後才啟動兩個新隔離writer：A修GD-T1（pendingDurableBatch）及新候選身份；B補M0可攜還原證據／來源缺口，檔案ownership不交疊。
+
+## Constraints
+兩個writer分開worktree、沿用目前模型／thinking、只收各自具名上下文，不聯絡／resume既有session，不擅自push/merge或修改產品。A只寫新版SPEC文件工作包，B只寫獨立M0保全工作包；主控維護交接並整合。M1產品實作與D01–D06核定仍不在本輪範圍。所有舊檢查與review receipts保留其精確版本與歷史狀態。
+
+---
+
+# Previous Task: SPEC v0.2.1 修訂與 M0 盤點／仍待一項 P2（2026-10-20）
+
+## Objective / Authorization
+使用者於本chat同意「SPEC修訂＋M0盤點」。本輪只寫隔離worktree的docs與其ignored scratch；保留v0.1.0與原始findings。沒有產品、package/lock、generated、AGENTS或其他writer修改，沒有commit/push/PR/merge/deploy；沒有核准F1或開始M1。
+
+## Plan / Actual
+- [x] 固定main/origin/main `2e78892d8da58ee8dfb0caaf37cae4729045f335`；writer `.worktrees/spec-revision-m0-20261020` / `docs/spec-revision-m0-20261020`。
+- [x] 文件計畫與RED→GREEN記錄：初修10項缺口檢查，覆核後增加4項；最終14個設計參考測試PASS、21組文件檢查、56需求／44組AT。它們不是F1／IndexedDB產品測試，且未覆蓋剩餘GD-T1。
+- [x] 保留原v0.1七finding，建立v0.2.0；雙職能退修後一次針對性修至v0.2.1，補mode、death、rebind、DR。
+- [x] M0作者實測：52檔產品與Q1讀回；185檔4,357,138bytes raw backup＋restore；AC6完整blob／8excerpt；RO ETL本機重現。main 25 Vitest＋3 tools＋build PASS，還原候選136 Vitest＋23 tools＋build PASS；原候選沒跑測試／安裝。
+- [x] 兩輪獨立新Pi context沿用gpt-6.1-sol/xhigh，四份完整最終報告、退出0且未逾時。最後精確bundle `38be60c41e35d7c0970c1256ab3dcc921e4a7de6173522a5575b59a289729e4f`：研發ACCEPT_DESIGN_REVISION（針對四缺口），總監CHANGES_REQUESTED。
+- [ ] **GD-T1 P2未關閉**：design-checks.mjs的canRebind漏檢pendingDurableBatch，與CONTRACTS要求不一致。已達有界修審額度，本輪不繼續第三回合，也不自證CLOSED。
+- [ ] owner指定版本／digest核定D01–D06；天堂來源版本／合法artifact、持久異地保全與M1授權仍待。
+
+## Context / Handoff Note
+入口 `docs/specs/three-foundation-v2/README.md`；精確狀態 `REVIEW-STATUS.md`；原報告／session／模型／hash／退出在reviews/round-02及round-03-targeted，receipt為準。作者main/v1／候選hash保全與底座tests不能替代reviewer獨立重跑或runtime。
+
+主checkout AGENTS.md dirty與交接.html、v0.1全14tracked檔及原候選185檔已核對保留；最新產品定位不因新worktree的較舊AGENTS而撤回。本輪backup只在本機ignored .local/m0，未異地備份，無刪除／搬移。瀏覽器、FPS、人耳、候選Python、原作artifact REA、F1/M4 runtime與十萬玩家模擬NOT_RUN。
+
+下一個小工作包先針對GD-T1補RED→GREEN、標新candidate身份，再處理owner核定；不能直接開始M1。規格仍CHANGES_REQUESTED，以下保留歷史紀錄。
+
+---
+
+# Previous Task: SPEC／退修報告提交與 origin/main 文件存檔（2026-10-20）
 
 ## Objective / Authorization
 Owner在本chat明確要求「commit push to origin main」。本次範圍只包含docs/specs/的完整草案、作者自檢、兩職能退修報告與本交接；不混入主checkout的AGENTS.md或其他writer的產品候選。依既有main＋短期分支＋PR流程交付，不直接push main、不force/admin bypass、不刪分支或worktree、不部署。
