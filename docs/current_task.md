@@ -1,4 +1,59 @@
-# Current Task: Runehaven RO — Git 規範、初始化與 GitHub 交付
+# Current Task: SPEC／退修報告提交與 origin/main 文件存檔（2026-10-20）
+
+## Objective / Authorization
+Owner在本chat明確要求「commit push to origin main」。本次範圍只包含docs/specs/的完整草案、作者自檢、兩職能退修報告與本交接；不混入主checkout的AGENTS.md或其他writer的產品候選。依既有main＋短期分支＋PR流程交付，不直接push main、不force/admin bypass、不刪分支或worktree、不部署。
+
+這是保存**未核定、CHANGES_REQUESTED**文件，不是修正或核准F1／獎勵／存檔契約；既有P1 finding仍阻擋相應產品實作。只有文件存檔範圍適用審查、必要CI及實際遠端規則均滿足，才正常PR合入main；失敗則保留已push分支與PR並回報，不能藉「存檔」冒充核准規格或略過失敗檢查。
+
+## Plan / Handoff
+- [x] 新增docs/specs/入口，明示草案退修狀態與歷史validation的範圍；9個凍結檔及兩份原始報告hash無漂移。
+- [x] 明確stage並讀完整diff；15個spec檔的連結／JSON／草案關閉旗標／憑證型態掃描與whitespace PASS。本工作樹npm ci、25 Vitest、3 tools及build PASS；沒有產品或依賴版本變更。
+- [ ] 建立docs commit、推任務分支、建立文件存檔PR；同head文件交付審查／CI／threads結果以實際PR和.local/delivery/讀回為準，本提交不預填尚未發生的結果。
+- [ ] 條件滿足才正常squash merge至main並讀回；否則具體列HELD。main保護本次GET實際403（private方案限制），branch讀回protected=false；不改public/方案/保護以繞過。主工作區AGENTS dirty保留，沒有實作／規格批准或遠端刪除授權。
+
+---
+
+# Previous Task: 遊戲總監＋研發主管獨立 SPEC 審批（2026-10-20）
+
+## Objective / Plan
+使用者明確要求指派兩職能審批前一輪SPEC。凍結 `docs/specs/three-foundation-v1/` 的固定輸入，兩個全新Pi唯讀獨立context並行審查：遊戲總監（producer）檢視產品/三系/PvP決策/長期體驗；研發主管（lead-programmer）檢視狀態/公式/儲存/接口/測試與開發順序。
+
+- [x] 凍結18輸入及授權封套，bundleDigest=8b4e583276975a5ff82d646bf76a00ec1b63d11312dac04eefe89d725884d6d7；期間不修SPEC，結束讀回無漂移。
+- [x] 依Pi官方獨立子程序方式並行派發，繼承openai-codex/gpt-6.1-sol及max；首輪read-only讀取逾300秒未出結論，保留HELD。一次有界重審提供同18份完整逐行輸入並禁全部工具，不改模型/範圍；未安裝框架、不改全域設定/憑證、不聯繫既有threads。
+- [x] 兩份完整內容均CHANGES_REQUESTED：總監GD-01/02為P1、GD-03為P2；研發RD-01/02/03為P1、RD-04為P2。總監正常退出；研發最終stop及全文已收到，但程序收尾逾420秒，原HELD與退出1完整保留，不冒稱正常完成。
+- [x] 原始報告、輸入manifest、receipt與彙整保存docs/specs/three-foundation-v1/reviews/2026-10-20-round-01/。主控另核對反例定位/紙面數值，非新增獨立審查；owner approval仍PENDING，無修稿/實作/遠端授權。
+
+## Context / Handoff
+原生define_subagent/invoke_subagent工具未暴露，但本機Pi0.85.1官方subagent示例支持新Pi子程序隔離context；本次使用者已明確授權兩個角色審查。這不是繞過缺少原生跨session傳訊的CLI resume／SDK代送。原遊戲程式與主checkout dirty保留，工具配置前任務仍保留其暫停交接。已收到兩份退修內容；完整摘要見reviews/2026-10-20-round-01/SUMMARY.md。下一步若獲修訂範圍，先關閉跨戰重載成本、reward receipt重試順序、同刻phase與F1對抗驗收等P1，再以新version/digest覆核；不把本次指派審查當作已授權修稿或產品開工。
+
+---
+
+# Previous Task: 三系複合基底完整開發 SPEC（2026-10-20）
+
+## Objective
+依本次使用者明確需求，設計可用於後續遊戲開發的完整 SPEC：WotLK 3.3.5a/AzerothCore 負責戰鬥決策與反制；RO 負責六素質、職業/技能/裝備/卡片成長；天堂負責長期練功、常規收益與稀有掉落期待。AI 同時涵蓋開發創新與遊戲內角色/事件。
+
+## Plan
+- [x] 讀取 AGENTS、CONTRIBUTING、Git workflow、目前來源與 P2 審查設計，核對遠端 main 與本機固定點。
+- [x] 建立唯一文件 writer 隔離工作樹 `.worktrees/three-foundation-spec` / `docs/three-foundation-spec-20261020`，base `82b1644f081dd23d993139a12084dfb1487d86f7`。
+- [x] 交付總 SPEC、資料/模組契約、可計算候選配置、驗收矩陣與分期工程計畫：docs/specs/three-foundation-v1/。
+- [x] 作者自檢20項PASS：56需求唯一且全部覆蓋34組AT、相對連結、JSON、兩build成本/量值、一次取整、掉落分位、RNG golden、F1時序數學域與跨戰狀態邊界。52產品檔與Q1設計hash只讀核對未漂移；node語法與diff whitespace PASS。
+
+## Context
+- 只設計文件；不改 src、tests、package/lockfile、generated、AGENTS、看板或其他 writer 檔案，不做 push/PR/merge/deploy。
+- 主 checkout 的 AGENTS.md dirty 修改保留；最新方向以本次 user 與已載入 AGENTS 為準，不因隔離工作樹中的較舊 AGENTS 缺節而捨棄。
+- WoW/RO/天堂三系不是全量 REA 已完成；REA 安裝與自製測試檔反編譯通過不代表原遊戲規則已逆向。來源閱讀、資料匯入、artifact REA、runtime、原創映射分列。
+- 現有 PvP/P1b/P2 候選在另一個 detached dirty worktree，未進 main。只能引用核對過的文件/manifest，不覆蓋或搬移該候選。
+- P2 Q1 仍待核定，不能把本次「要求完整 SPEC」當作既有 Q1 量值、正式 PvP 模式或新係數已批准。
+- 此 session 無可用 define/invoke_subagent 或獨立 reviewer 工具；不偽稱多職能代理/獨立審查完成。新公式/存檔契約交實作前仍需獨立唯讀 review。
+- Windows 工具配置已完成的測試與剩餘待辦保存在 `C:/Users/IOT/.local/share/pi-workbench/current-task.md`；本次優先切換至使用者新 SPEC 要求，沒有宣稱工具配置全部完成。
+
+## Handoff
+本節與 docs/specs/three-foundation-v1/ 為本次唯一 writer 範圍。已完成完整設計草案與自檢；入口README.md，主檔SPEC.md。候選配置SHA256=9dfd4d7085fa4889442cd9ebf4d0025a962113179f5307e68705b8505e8ad708。新增F1/經濟/存檔為未核定原創；下一步是D01–D05核定與適用獨立唯讀review，再依M0–M6拆工，不自動開工程。此設計交付不宣稱產品已實作、全系已平衡、原作REA、multiplayer/runtime/FPS/人耳已驗收。未commit或遠端操作；原main與其他writer未改。
+
+---
+
+# Previous Task: Runehaven RO — Git 規範、初始化與 GitHub 交付
 
 ## 本次目標與完成條件（2026-10-16，來源：使用者本次明確授權）
 - 名稱：Runehaven RO（盧恩棲地）；GitHub repo：`monkey1sai/runehaven-ro`，預設 private。
