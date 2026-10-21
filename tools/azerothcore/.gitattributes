@@ -1,0 +1,2 @@
+# Preserve the archived source-lock bytes used by the adoption manifest.
+source-lock.json -text

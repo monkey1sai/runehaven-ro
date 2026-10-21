@@ -6,6 +6,10 @@
 
 rAthena 來源包含 Copyright (C) rAthena Development Team 與 GNU GPL version 3 or (at your option) any later version 聲明；原始完整授權保存於 [LICENSE.rathena](tools/rathena/LICENSE.rathena)。本次命名與 GitHub 初始化不重新授權這些來源或衍生內容。
 
+## AzerothCore／封存PvP研究候選
+
+A0採用既有封存候選的PvpCombat、SourceDuel、DR分類、catalog、frame clock及其回歸；本輪未下載新來源。研究pin為 `monkey1sai/azerothcore-wotlk@1b4717c9310a1e686064e63ebed1e80f1c61ced7`，原lock與license保存在 `tools/azerothcore/`；完整文字見 [LICENSE.azerothcore](tools/azerothcore/LICENSE.azerothcore)。逐檔採用SHA見 `docs/qa/early-validation-20261021/input-manifest.json`。新RO→研究量值映射、幾何與S0保存不是原WoW技能／官方伺服器證據；公開散布／衍生相容性仍未核定。
+
 ## 圖像、名稱與既有工作室文件
 
 本 repo 保存現有原型的 PNG 與工作室文件。現有圖像的完整生成/取得紀錄尚未核實；private 保存不代表其已通過公開散布或商用授權審核。新增素材須記錄來源、工具、版本與可用授權。

@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "repository": "monkey1sai/azerothcore-wotlk",
+  "commit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+  "clientTarget": "WotLK 3.3.5a (12340); actual client/data not supplied",
+  "sourceKind": "pinned public emulator source",
+  "fetchedVia": "GitHub connector, read-only",
+  "entries": [
+    {
+      "id": "dr",
+      "path": "src/server/game/Entities/Unit/Unit.cpp",
+      "firstLine": 11353,
+      "lastLine": 11500,
+      "gitBlobSha1": "58da7ed49704766e6e652e68a2ca73ec860d2af7",
+      "url": "https://github.com/monkey1sai/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Entities/Unit/Unit.cpp#L11353",
+      "localEvidence": ".local/source-evidence/dr.txt",
+      "excerptSha256": "85b70ba5fb440e98b96631365097dbd0a254efa5813034f228079067b97a1817"
+    },
+    {
+      "id": "aura",
+      "path": "src/server/game/Spells/Auras/SpellAuras.cpp",
+      "firstLine": 2875,
+      "lastLine": 2905,
+      "gitBlobSha1": "ce8a262a97b6e492a22c29cfa2189cafd53dc6c0",
+      "url": "https://github.com/monkey1sai/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Spells/Auras/SpellAuras.cpp#L2875",
+      "localEvidence": ".local/source-evidence/aura.txt",
+      "excerptSha256": "4075793810e361bb50f282e47028c4117f97b8c69a9aa64ff80f63abe4fe3737"
+    },
+    {
+      "id": "interrupt",
+      "path": "src/server/game/Spells/SpellEffects.cpp",
+      "firstLine": 3910,
+      "lastLine": 3965,
+      "gitBlobSha1": "cfb69c5d266a23f3a120278f2131a7260b72d7ba",
+      "url": "https://github.com/monkey1sai/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Spells/SpellEffects.cpp#L3910",
+      "localEvidence": ".local/source-evidence/interrupt.txt",
+      "excerptSha256": "b6fa78495412f8cdf43c026cd53ca93b87f74f406f95c9f11bcf61a2920ebc65"
+    },
+    {
+      "id": "school",
+      "path": "src/server/game/Entities/Player/Player.cpp",
+      "firstLine": 10720,
+      "lastLine": 10765,
+      "gitBlobSha1": "138e7eab4905ec366338a54cc18e6cfe749a3670",
+      "url": "https://github.com/monkey1sai/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Entities/Player/Player.cpp#L10720",
+      "localEvidence": ".local/source-evidence/school.txt",
+      "excerptSha256": "84b21d57cf6bf78505948498d3ccc07cc0f9dced5dd8551ce9d5191fce640442"
+    },
+    {
+      "id": "prepare",
+      "path": "src/server/game/Spells/Spell.cpp",
+      "firstLine": 3768,
+      "lastLine": 3840,
+      "gitBlobSha1": "4a25b63440b57b769b7817137b00dfe6b1af6cb1",
+      "url": "https://github.com/monkey1sai/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Spells/Spell.cpp#L3768",
+      "localEvidence": ".local/source-evidence/prepare.txt",
+      "excerptSha256": "b476e365852fb19f3327ac10895c0281bc7c00e0e37463f1808b5486adb887b7"
+    },
+    {
+      "id": "gcd",
+      "path": "src/server/game/Spells/Spell.cpp",
+      "firstLine": 9228,
+      "lastLine": 9277,
+      "gitBlobSha1": "4a25b63440b57b769b7817137b00dfe6b1af6cb1",
+      "url": "https://github.com/monkey1sai/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Spells/Spell.cpp#L9228",
+      "localEvidence": ".local/source-evidence/gcd.txt",
+      "excerptSha256": "73734761c9853f7bef2720da10d06cd86d0583c852ce7f2b92d1a711ddf95b3d"
+    },
+    {
+      "id": "cooldown",
+      "path": "src/server/game/Entities/Player/Player.cpp",
+      "firstLine": 11097,
+      "lastLine": 11177,
+      "gitBlobSha1": "138e7eab4905ec366338a54cc18e6cfe749a3670",
+      "url": "https://github.com/monkey1sai/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Entities/Player/Player.cpp#L11097",
+      "localEvidence": ".local/source-evidence/cooldown.txt",
+      "excerptSha256": "d77f044b80f930197961fcb56bff288dcfe737eae3fcf47c73e1d500b9f36291"
+    },
+    {
+      "id": "license",
+      "path": "LICENSE",
+      "firstLine": 1,
+      "lastLine": 25,
+      "gitBlobSha1": "ecbc0593737be657aef92e3adcf3bcbd6fdb812e",
+      "url": "https://github.com/monkey1sai/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/LICENSE#L1",
+      "localEvidence": ".local/source-evidence/license.txt",
+      "excerptSha256": "dc45658bce5bf63e884f9279601ec95140add8028da128f4f8514d003c640658"
+    }
+  ],
+  "missing": [
+    "Complete DBC/database/configuration version bundle",
+    "Original client or selected native AzerothCore binary identity",
+    "Native REA analysis and original runtime comparison"
+  ]
+}
