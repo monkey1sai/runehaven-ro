@@ -1,2 +1,4 @@
 # Preserve the archived source-lock bytes used by the adoption manifest.
 source-lock.json -text
+# Keep the frozen license bytes identical after Windows checkout.
+LICENSE.azerothcore -text
