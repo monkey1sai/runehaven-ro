@@ -1,3 +1,20 @@
+# Current Task: A0／S0獨立審查與已授權分支推送（2026-10-21，Codex接手）
+
+## Objective / Authorization
+依使用者指定的 Runehaven handoff 接續：以 base `248031de62c35cafa3611e9de612903ae9e2b3be`、候選 `cf374d97f0a39ac084fe315c2b4e705c33344156` 完成 Standards／Spec 兩路原生唯讀獨審，核實並修正本次範圍內問題，再普通推送 `origin` 的 `feat/early-validation-20261021`。沿用已授權工程、commit／push 與最新 subagent 獨審要求；不含 PR、merge、deploy、C0 或 D01–D06 核定。
+
+## Plan / Context
+- [x] writer 分支、exact HEAD、乾淨 index／工作樹與 origin 目的地已核對；保留 main 及其他 worktree。
+- [x] fresh-context、唯讀、無 fanout 的 Standards／Spec 初審；由 Codex 原生 collaboration 工具執行，兩軸初判 reject，各自報告保留。
+- [x] 主控單一 writer 核實並修正 recovery 競態與 job 型別問題，補事件 ruleRefs／最早合法反制證據；172 Vitest／3 tools／build／實際 headless Chrome storage 檢查 PASS。
+- [x] 本輪 disposition 與原始紀錄保全結果另存 `docs/qa/early-review-codex-20261021/`。
+- 最終 exact-head 複核、普通 non-force push、遠端 SHA／獨立空 LFS cache 還原及 CI 狀態，依本次對話與 `.local/early-review-codex/delivery.json` 的後續交付收據核對；此提交前記錄不預先宣稱完成。
+
+## Handoff Note / 歷史狀態更正
+下方與既有 QA 收據保留原樣。其中 no-new-review 已由使用者最新獨審指示取代；先獨審再推送是最新工作順序，不是額外建立所有 feature branch push 的門檻。先前 Pi 的 native-tool exposure 問題不表示本次 Codex 缺少原生 subagent。本對話已實際呼叫 REA `binary_session`：6.4.0、170 tools／6 prompts、client/catalog aligned；無分析目標，亦不把連線當成 A0/S0 的 REA 分析或 runtime parity。初審後目前為第一批修正；其他候選的歷史失敗／UNKNOWN 預算不重設也不挪用。原作者 tests/runtime 與獨審判定分開；CI 未觸發維持 NOT_RUN。
+
+---
+
 # Current Task: A0／S0本機checkpoint提交；push受獨審門檻暫停（2026-10-21）
 
 ## Objective / Authorization

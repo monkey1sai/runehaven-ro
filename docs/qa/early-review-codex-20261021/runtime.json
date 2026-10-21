@@ -1,0 +1,4025 @@
+{
+  "schema": "rh-early-review-runtime/1",
+  "timestamp": "2026-10-21T07:37:34.045Z",
+  "status": "PASS_BOUNDED_A0_S0_RUNTIME",
+  "originalCandidate": "cf374d97f0a39ac084fe315c2b4e705c33344156",
+  "policy": "source-core-cancel-owned-gcd/original-study-quantity",
+  "sourceHashes": [
+    {
+      "path": "src/config/archStudy.ts",
+      "sha256": "926dabe1b3e86050aa8045f67a9be297b4a5dea4ccd9fed4745f91b2de17bcb9"
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "sha256": "bfc4072d0663121bf63506de04ec42abfd4210d6e10d160c97499087fd9bbfdf"
+    },
+    {
+      "path": "src/systems/archStudy/events.ts",
+      "sha256": "56401c8c1f00dd31a576e39747d2177e061b99c11da6d142a6b07c0561ad2ca0"
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "sha256": "74dadf9e80f037c796d8b7aacf6cdc97694cef63fab64c222fb2dedbd6d51efe"
+    },
+    {
+      "path": "src/systems/archStudy/companion.ts",
+      "sha256": "59519ee1818f52953984213eb5cb8ec2bda9f535b5bf124576e40bee80875976"
+    },
+    {
+      "path": "src/systems/archStudy/space.ts",
+      "sha256": "6e96aee3431c4d064fd94886829bc05cbbbbdfef5a87b015da0f9c3e7cbd7e89"
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "sha256": "5752d3da95d5dbec2ce7a3d61d60313a55b68c6c8d87db6f8f6ae4d188e59bab"
+    },
+    {
+      "path": "src/ui/pvp-clock.ts",
+      "sha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239"
+    },
+    {
+      "path": "src/systems/saveStudy/coordinator.ts",
+      "sha256": "48205bc1bc4bb839497e245925517db84a90d4c5947ec5cffa1db5d0ac135aae"
+    },
+    {
+      "path": "src/systems/saveStudy/repository.ts",
+      "sha256": "d307898eeffc87a60c8292ecf6a2a1870ed4f869d97874ff9eadd3cba88ecb7f"
+    },
+    {
+      "path": "src/systems/saveStudy/indexedDb.ts",
+      "sha256": "e4c3ed83dcf5576dbda993b2e69615a009ce4590a2d3bb2c749b16c48f481ca7"
+    },
+    {
+      "path": "src/systems/saveStudy/lease.ts",
+      "sha256": "e8816e91217d6d05f09d0996053ffd58e65b798b63c0d188df51baf974b3c276"
+    },
+    {
+      "path": "tests/browser/saveStudy.ts",
+      "sha256": "c1914173da53597e2972898bb3f4565bcc75269f9b7f49c8c797b68d55855e1c"
+    },
+    {
+      "path": "tools/azerothcore/source-lock.json",
+      "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580"
+    },
+    {
+      "path": "tools/azerothcore/effective-source-lock.json",
+      "sha256": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b"
+    },
+    {
+      "path": "tools/rathena/source-lock.json",
+      "sha256": "841438a761412998dbef41a34adad0b746c8a390cfb26bfc98edd44aca93b218"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/verify-runtime.mjs",
+      "sha256": "9d872053d8b52f5b5cc59e43841702079d04ad5192b2a64ae627463fdcc65858"
+    }
+  ],
+  "responseCases": [
+    {
+      "kind": "open",
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        }
+      ],
+      "visibleThreat": {
+        "id": "mage",
+        "hostile": true,
+        "alive": true,
+        "cast": {
+          "endsAt": 2000,
+          "interruptible": true
+        }
+      },
+      "prefix": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 0,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": {
+                "skillId": "mage/frost",
+                "targetId": "sword",
+                "startedAt": 0,
+                "endsAt": 2000,
+                "gcdToken": 1
+              },
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 1,
+        "nextStep": 20,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "prefixDamage": 0,
+      "earliestLegalResponse": null,
+      "oracle": {
+        "hp": 2294,
+        "resource": 1000
+      },
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 2000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 15908,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "mage/frost": 2000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2294,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "cast-launched",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "damage",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "214"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 1,
+            "kind": "cast-launched",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 2,
+            "kind": "damage",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": "214"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 1,
+        "nextStep": 2020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    },
+    {
+      "kind": "interrupt",
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "sword",
+          "skillId": "sword/interrupt",
+          "targetId": "mage"
+        }
+      ],
+      "visibleThreat": {
+        "id": "mage",
+        "hostile": true,
+        "alive": true,
+        "cast": {
+          "endsAt": 2000,
+          "interruptible": true
+        }
+      },
+      "prefix": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 0,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": {
+                "skillId": "mage/frost",
+                "targetId": "sword",
+                "startedAt": 0,
+                "endsAt": 2000,
+                "gcdToken": 1
+              },
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 1,
+        "nextStep": 20,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "prefixDamage": 0,
+      "earliestLegalResponse": {
+        "atMs": 0,
+        "afterThreatOrdinal": 0,
+        "responseOrdinal": 1,
+        "proof": "Integer simulation starts at0; threat accepted at seq1; response accepted at seq2 at0; negative time rejected. This is command legality, not human reaction latency."
+      },
+      "oracle": {
+        "hp": 2508,
+        "resource": 900
+      },
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 2000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {
+                "frost": 4000
+              },
+              "gcdUntil": 0,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 900,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "sword/interrupt": 10000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "sword",
+              "skillId": "sword/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 0,
+              "type": "cast-launched",
+              "actorId": "sword",
+              "skillId": "sword/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 0,
+              "type": "cast-cancelled",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "interrupt"
+            },
+            {
+              "at": 0,
+              "type": "interrupted",
+              "actorId": "sword",
+              "skillId": "sword/interrupt",
+              "targetId": "mage",
+              "detail": "frost"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 1,
+            "kind": "cast-started",
+            "actor": "sword",
+            "target": "mage",
+            "payload": {
+              "skillId": "sword/interrupt",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 2,
+            "kind": "cast-launched",
+            "actor": "sword",
+            "target": "mage",
+            "payload": {
+              "skillId": "sword/interrupt",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 3,
+            "kind": "cast-cancelled",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": "interrupt"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.cancel",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 4,
+            "kind": "interrupted",
+            "actor": "sword",
+            "target": "mage",
+            "payload": {
+              "skillId": "sword/interrupt",
+              "detail": "frost"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 2020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    },
+    {
+      "kind": "guard",
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "sword",
+          "skillId": "sword/guard"
+        }
+      ],
+      "visibleThreat": {
+        "id": "mage",
+        "hostile": true,
+        "alive": true,
+        "cast": {
+          "endsAt": 2000,
+          "interruptible": true
+        }
+      },
+      "prefix": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 0,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": {
+                "skillId": "mage/frost",
+                "targetId": "sword",
+                "startedAt": 0,
+                "endsAt": 2000,
+                "gcdToken": 1
+              },
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 1,
+        "nextStep": 20,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "prefixDamage": 0,
+      "earliestLegalResponse": {
+        "atMs": 0,
+        "afterThreatOrdinal": 0,
+        "responseOrdinal": 1,
+        "proof": "Integer simulation starts at0; threat accepted at seq1; response accepted at seq2 at0; negative time rejected. This is command legality, not human reaction latency."
+      },
+      "oracle": {
+        "hp": 2401,
+        "resource": 1000
+      },
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 2000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 15908,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "mage/frost": 2000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2401,
+              "resource": 1000,
+              "cast": null,
+              "auras": [
+                {
+                  "id": 3,
+                  "skillId": "sword/guard",
+                  "sourceId": "sword",
+                  "expiresAt": 3000,
+                  "kind": "defense",
+                  "multiplier": 0.5
+                }
+              ],
+              "cooldowns": {
+                "sword/guard": 30000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-launched",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "modifier-applied",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "defense:0.5"
+            },
+            {
+              "at": 2000,
+              "type": "cast-launched",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "damage",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "107"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 1,
+            "kind": "cast-started",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 2,
+            "kind": "cast-launched",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 3,
+            "kind": "modifier-applied",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "defense:0.5"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 4,
+            "kind": "cast-launched",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 5,
+            "kind": "damage",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": "107"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 2020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    }
+  ],
+  "replay": [
+    {
+      "hz": null,
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "sword",
+          "skillId": "sword/guard"
+        }
+      ],
+      "acceptedElapsedMs": 10000,
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 10000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 15908,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "mage/frost": 2000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2401,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "sword/guard": 30000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-launched",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "modifier-applied",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "defense:0.5"
+            },
+            {
+              "at": 2000,
+              "type": "cast-launched",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "damage",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "107"
+            },
+            {
+              "at": 3000,
+              "type": "aura-removed",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "expired:defense:"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 1,
+            "kind": "cast-started",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 2,
+            "kind": "cast-launched",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 3,
+            "kind": "modifier-applied",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "defense:0.5"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 4,
+            "kind": "cast-launched",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 5,
+            "kind": "damage",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": "107"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 3000,
+            "ordinal": 6,
+            "kind": "aura-removed",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "expired:defense:"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.removeAura",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 10020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "firstDivergence": null
+    },
+    {
+      "hz": 30,
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "sword",
+          "skillId": "sword/guard"
+        }
+      ],
+      "acceptedElapsedMs": 10000,
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 10000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 15908,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "mage/frost": 2000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2401,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "sword/guard": 30000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-launched",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "modifier-applied",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "defense:0.5"
+            },
+            {
+              "at": 2000,
+              "type": "cast-launched",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "damage",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "107"
+            },
+            {
+              "at": 3000,
+              "type": "aura-removed",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "expired:defense:"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 1,
+            "kind": "cast-started",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 2,
+            "kind": "cast-launched",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 3,
+            "kind": "modifier-applied",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "defense:0.5"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 4,
+            "kind": "cast-launched",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 5,
+            "kind": "damage",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": "107"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 3000,
+            "ordinal": 6,
+            "kind": "aura-removed",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "expired:defense:"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.removeAura",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 10020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "firstDivergence": null
+    },
+    {
+      "hz": 60,
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "sword",
+          "skillId": "sword/guard"
+        }
+      ],
+      "acceptedElapsedMs": 10000,
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 10000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 15908,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "mage/frost": 2000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2401,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "sword/guard": 30000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-launched",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "modifier-applied",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "defense:0.5"
+            },
+            {
+              "at": 2000,
+              "type": "cast-launched",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "damage",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "107"
+            },
+            {
+              "at": 3000,
+              "type": "aura-removed",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "expired:defense:"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 1,
+            "kind": "cast-started",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 2,
+            "kind": "cast-launched",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 3,
+            "kind": "modifier-applied",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "defense:0.5"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 4,
+            "kind": "cast-launched",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 5,
+            "kind": "damage",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": "107"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 3000,
+            "ordinal": 6,
+            "kind": "aura-removed",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "expired:defense:"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.removeAura",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 10020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "firstDivergence": null
+    },
+    {
+      "hz": 144,
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "sword",
+          "skillId": "sword/guard"
+        }
+      ],
+      "acceptedElapsedMs": 10000,
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 10000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 15908,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "mage/frost": 2000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2401,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "sword/guard": 30000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "cast-launched",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 0,
+              "type": "modifier-applied",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "defense:0.5"
+            },
+            {
+              "at": 2000,
+              "type": "cast-launched",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "damage",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "107"
+            },
+            {
+              "at": 3000,
+              "type": "aura-removed",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "expired:defense:"
+            }
+          ]
+        },
+        "events": [
+          {
+            "atMs": 0,
+            "ordinal": 0,
+            "kind": "cast-started",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 1,
+            "kind": "cast-started",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.execute",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 2,
+            "kind": "cast-launched",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 0,
+            "ordinal": 3,
+            "kind": "modifier-applied",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "defense:0.5"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 4,
+            "kind": "cast-launched",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": null
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 2000,
+            "ordinal": 5,
+            "kind": "damage",
+            "actor": "mage",
+            "target": "sword",
+            "payload": {
+              "skillId": "mage/frost",
+              "detail": "107"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.launch",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          },
+          {
+            "atMs": 3000,
+            "ordinal": 6,
+            "kind": "aura-removed",
+            "actor": "sword",
+            "target": "sword",
+            "payload": {
+              "skillId": "sword/guard",
+              "detail": "expired:defense:"
+            },
+            "ruleRefs": [
+              "src/systems/pvp/index.ts::PvpCombat.removeAura",
+              "src/systems/archStudy/profile.ts::skillsFor",
+              "src/config/archStudy.ts::STUDY_SKILLS"
+            ]
+          }
+        ],
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 10020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "firstDivergence": null
+    }
+  ],
+  "platform": {
+    "browser": "155.0.8059.80",
+    "headless": true,
+    "origin": "http://127.0.0.1:5173",
+    "name": "rh:save-study/v1/browser-review-1792568253338",
+    "first": {
+      "writer": true,
+      "locks": true,
+      "indexedDB": true
+    },
+    "denied": {
+      "writer": false,
+      "locks": true,
+      "indexedDB": true
+    },
+    "recoveryBarrier": {
+      "rejected": true,
+      "latest": {
+        "schema": "rh:save-study/v1",
+        "saveId": "rh:save-study/v1/browser-review-1792568253338",
+        "state": {
+          "revision": 0,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 0,
+            "currency": "0",
+            "potions": 1,
+            "items": [],
+            "tombstones": []
+          },
+          "carry": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500,
+            "guardRemainingMs": 0,
+            "itemRemainingMs": 0,
+            "dead": false
+          }
+        },
+        "receipts": []
+      },
+      "published": {
+        "state": {
+          "revision": 0,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 0,
+            "currency": "0",
+            "potions": 1,
+            "items": [],
+            "tombstones": []
+          },
+          "carry": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500,
+            "guardRemainingMs": 0,
+            "itemRemainingMs": 0,
+            "dead": false
+          }
+        },
+        "pending": false,
+        "recoveryRequired": false,
+        "generation": 2,
+        "publications": 0,
+        "events": []
+      }
+    },
+    "committed": {
+      "schema": "rh:save-study/v1",
+      "saveId": "rh:save-study/v1/browser-review-1792568253338",
+      "state": {
+        "revision": 2,
+        "checkpoint": {
+          "revision": 0,
+          "hp": 1000,
+          "mana": 500
+        },
+        "assets": {
+          "xp": 5,
+          "currency": "10",
+          "potions": 0,
+          "items": [
+            "reward/0"
+          ],
+          "tombstones": [
+            "enemy/1"
+          ]
+        },
+        "carry": {
+          "revision": 2,
+          "hp": 900,
+          "mana": 450,
+          "guardRemainingMs": 28000,
+          "itemRemainingMs": 30000,
+          "dead": false
+        }
+      },
+      "receipts": [
+        {
+          "mutationId": "kill",
+          "rootId": "kill/1",
+          "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":1,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":700,\"itemRemainingMs\":0,\"mana\":450,\"revision\":1},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":1},\"rootId\":\"kill/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+          "post": {
+            "revision": 1,
+            "checkpoint": {
+              "revision": 0,
+              "hp": 1000,
+              "mana": 500
+            },
+            "assets": {
+              "xp": 5,
+              "currency": "10",
+              "potions": 1,
+              "items": [
+                "reward/0"
+              ],
+              "tombstones": [
+                "enemy/1"
+              ]
+            },
+            "carry": {
+              "revision": 1,
+              "hp": 700,
+              "mana": 450,
+              "guardRemainingMs": 28000,
+              "itemRemainingMs": 0,
+              "dead": false
+            }
+          }
+        },
+        {
+          "mutationId": "potion",
+          "rootId": "potion/1",
+          "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":900,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":2},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":2},\"rootId\":\"potion/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+          "post": {
+            "revision": 2,
+            "checkpoint": {
+              "revision": 0,
+              "hp": 1000,
+              "mana": 500
+            },
+            "assets": {
+              "xp": 5,
+              "currency": "10",
+              "potions": 0,
+              "items": [
+                "reward/0"
+              ],
+              "tombstones": [
+                "enemy/1"
+              ]
+            },
+            "carry": {
+              "revision": 2,
+              "hp": 900,
+              "mana": 450,
+              "guardRemainingMs": 28000,
+              "itemRemainingMs": 30000,
+              "dead": false
+            }
+          }
+        }
+      ]
+    },
+    "aborted": {
+      "result": {
+        "kind": "rejected",
+        "code": "STORE_ABORT"
+      },
+      "published": {
+        "state": {
+          "revision": 2,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 0,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 2,
+            "hp": 900,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 30000,
+            "dead": false
+          }
+        },
+        "pending": true,
+        "recoveryRequired": false,
+        "generation": 2,
+        "publications": 2,
+        "events": [
+          "Committed",
+          "Committed"
+        ]
+      }
+    },
+    "reopened": {
+      "schema": "rh:save-study/v1",
+      "saveId": "rh:save-study/v1/browser-review-1792568253338",
+      "state": {
+        "revision": 2,
+        "checkpoint": {
+          "revision": 0,
+          "hp": 1000,
+          "mana": 500
+        },
+        "assets": {
+          "xp": 5,
+          "currency": "10",
+          "potions": 0,
+          "items": [
+            "reward/0"
+          ],
+          "tombstones": [
+            "enemy/1"
+          ]
+        },
+        "carry": {
+          "revision": 2,
+          "hp": 900,
+          "mana": 450,
+          "guardRemainingMs": 28000,
+          "itemRemainingMs": 30000,
+          "dead": false
+        }
+      },
+      "receipts": [
+        {
+          "mutationId": "kill",
+          "rootId": "kill/1",
+          "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":1,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":700,\"itemRemainingMs\":0,\"mana\":450,\"revision\":1},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":1},\"rootId\":\"kill/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+          "post": {
+            "revision": 1,
+            "checkpoint": {
+              "revision": 0,
+              "hp": 1000,
+              "mana": 500
+            },
+            "assets": {
+              "xp": 5,
+              "currency": "10",
+              "potions": 1,
+              "items": [
+                "reward/0"
+              ],
+              "tombstones": [
+                "enemy/1"
+              ]
+            },
+            "carry": {
+              "revision": 1,
+              "hp": 700,
+              "mana": 450,
+              "guardRemainingMs": 28000,
+              "itemRemainingMs": 0,
+              "dead": false
+            }
+          }
+        },
+        {
+          "mutationId": "potion",
+          "rootId": "potion/1",
+          "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":900,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":2},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":2},\"rootId\":\"potion/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+          "post": {
+            "revision": 2,
+            "checkpoint": {
+              "revision": 0,
+              "hp": 1000,
+              "mana": 500
+            },
+            "assets": {
+              "xp": 5,
+              "currency": "10",
+              "potions": 0,
+              "items": [
+                "reward/0"
+              ],
+              "tombstones": [
+                "enemy/1"
+              ]
+            },
+            "carry": {
+              "revision": 2,
+              "hp": 900,
+              "mana": 450,
+              "guardRemainingMs": 28000,
+              "itemRemainingMs": 30000,
+              "dead": false
+            }
+          }
+        }
+      ]
+    },
+    "replayed": {
+      "kind": "replayed",
+      "receipt": {
+        "mutationId": "potion",
+        "rootId": "potion/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":900,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":2},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":2},\"rootId\":\"potion/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 2,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 0,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 2,
+            "hp": 900,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 30000,
+            "dead": false
+          }
+        }
+      }
+    },
+    "dead": {
+      "result": {
+        "kind": "committed",
+        "receipt": {
+          "mutationId": "death",
+          "rootId": "death/1",
+          "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":true,\"guardRemainingMs\":28000,\"hp\":0,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":3},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":3},\"rootId\":\"death/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+          "post": {
+            "revision": 3,
+            "checkpoint": {
+              "revision": 0,
+              "hp": 1000,
+              "mana": 500
+            },
+            "assets": {
+              "xp": 5,
+              "currency": "10",
+              "potions": 0,
+              "items": [
+                "reward/0"
+              ],
+              "tombstones": [
+                "enemy/1"
+              ]
+            },
+            "carry": {
+              "revision": 3,
+              "hp": 0,
+              "mana": 450,
+              "guardRemainingMs": 28000,
+              "itemRemainingMs": 30000,
+              "dead": true
+            }
+          }
+        }
+      },
+      "restored": {
+        "revision": 3,
+        "checkpoint": {
+          "revision": 0,
+          "hp": 1000,
+          "mana": 500
+        },
+        "assets": {
+          "xp": 5,
+          "currency": "10",
+          "potions": 0,
+          "items": [
+            "reward/0"
+          ],
+          "tombstones": [
+            "enemy/1"
+          ]
+        },
+        "carry": {
+          "revision": 3,
+          "hp": 0,
+          "mana": 450,
+          "guardRemainingMs": 28000,
+          "itemRemainingMs": 30000,
+          "dead": true
+        }
+      }
+    },
+    "handed": {
+      "writer": true,
+      "locks": true,
+      "indexedDB": true
+    },
+    "stale": {
+      "kind": "rejected",
+      "code": "LEASE"
+    },
+    "secondRead": {
+      "schema": "rh:save-study/v1",
+      "saveId": "rh:save-study/v1/browser-review-1792568253338",
+      "state": {
+        "revision": 3,
+        "checkpoint": {
+          "revision": 0,
+          "hp": 1000,
+          "mana": 500
+        },
+        "assets": {
+          "xp": 5,
+          "currency": "10",
+          "potions": 0,
+          "items": [
+            "reward/0"
+          ],
+          "tombstones": [
+            "enemy/1"
+          ]
+        },
+        "carry": {
+          "revision": 3,
+          "hp": 0,
+          "mana": 450,
+          "guardRemainingMs": 28000,
+          "itemRemainingMs": 30000,
+          "dead": true
+        }
+      },
+      "receipts": [
+        {
+          "mutationId": "kill",
+          "rootId": "kill/1",
+          "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":1,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":700,\"itemRemainingMs\":0,\"mana\":450,\"revision\":1},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":1},\"rootId\":\"kill/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+          "post": {
+            "revision": 1,
+            "checkpoint": {
+              "revision": 0,
+              "hp": 1000,
+              "mana": 500
+            },
+            "assets": {
+              "xp": 5,
+              "currency": "10",
+              "potions": 1,
+              "items": [
+                "reward/0"
+              ],
+              "tombstones": [
+                "enemy/1"
+              ]
+            },
+            "carry": {
+              "revision": 1,
+              "hp": 700,
+              "mana": 450,
+              "guardRemainingMs": 28000,
+              "itemRemainingMs": 0,
+              "dead": false
+            }
+          }
+        },
+        {
+          "mutationId": "potion",
+          "rootId": "potion/1",
+          "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":900,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":2},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":2},\"rootId\":\"potion/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+          "post": {
+            "revision": 2,
+            "checkpoint": {
+              "revision": 0,
+              "hp": 1000,
+              "mana": 500
+            },
+            "assets": {
+              "xp": 5,
+              "currency": "10",
+              "potions": 0,
+              "items": [
+                "reward/0"
+              ],
+              "tombstones": [
+                "enemy/1"
+              ]
+            },
+            "carry": {
+              "revision": 2,
+              "hp": 900,
+              "mana": 450,
+              "guardRemainingMs": 28000,
+              "itemRemainingMs": 30000,
+              "dead": false
+            }
+          }
+        },
+        {
+          "mutationId": "death",
+          "rootId": "death/1",
+          "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":true,\"guardRemainingMs\":28000,\"hp\":0,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":3},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":3},\"rootId\":\"death/1\",\"saveId\":\"rh:save-study/v1/browser-review-1792568253338\",\"schema\":\"rh:save-study/v1\"}",
+          "post": {
+            "revision": 3,
+            "checkpoint": {
+              "revision": 0,
+              "hp": 1000,
+              "mana": 500
+            },
+            "assets": {
+              "xp": 5,
+              "currency": "10",
+              "potions": 0,
+              "items": [
+                "reward/0"
+              ],
+              "tombstones": [
+                "enemy/1"
+              ]
+            },
+            "carry": {
+              "revision": 3,
+              "hp": 0,
+              "mana": 450,
+              "guardRemainingMs": 28000,
+              "itemRemainingMs": 30000,
+              "dead": true
+            }
+          }
+        }
+      ]
+    },
+    "missing": {
+      "writer": false
+    },
+    "pageErrors": [],
+    "visualAcceptance": "NOT_RUN"
+  },
+  "limitations": [
+    "A0 earliest response is simulation command legality, not measured human reaction time.",
+    "ruleRefs identify this adopted implementation and original study config; no official-server parity claim.",
+    "Real headless Chrome storage/locking test; not visible gameplay, audio or FPS acceptance.",
+    "C0, full F1, product approval D01-D06, formal save schema and migration are outside this result."
+  ]
+}
