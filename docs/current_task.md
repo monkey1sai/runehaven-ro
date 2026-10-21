@@ -1,4 +1,19 @@
-# Current Task: A0／S0獨立審查與已授權分支推送（2026-10-21，Codex接手）
+# Current Task: A0／S0 PR、CI 與 main 合併（2026-10-21）
+
+## Objective / Authorization
+使用者明確要求將 `feat/early-validation-20261021` 建立 PR，確認 CI 通過且無阻斷問題後合併到 `main`。目的地限 `monkey1sai/runehaven-ro`；普通 push／PR／squash merge 已授權。保留其他 worktree 與 main 既有修改；不含部署、分支刪除、權限變更或 C0／D01–D06 核定。
+
+## Plan / Context / Handoff
+- [x] 重新核對 origin/main `248031de62c35cafa3611e9de612903ae9e2b3be` 與已推送候選 `cb423d9b02e8a427075ec1e56d746b182a93199f`，writer 乾淨、無同分支既存 PR。
+- [x] 沿用同一產品版本的雙軸 ACCEPT、172 Vitest／3 tools／build、Chrome storage 實驗與全新空 LFS cache 還原 PASS；不將技術實驗當成完整遊戲驗收。
+- [ ] 本次只新增交接入口及其舊 bytes 快照；確認精確 PR head 的獨立審查、全部 CI、討論、遠端規則及 mergeability。
+- [ ] 以綁定完整 head 的普通 squash merge 合入 main，讀回 MERGED／base main／merge commit，fetch 後驗證 ancestry。
+
+前輪補充 validation.json 中 `docs/current_task.md` 的歷史 hash 對應 `docs/qa/early-merge-20261021/current-task-before.md`；舊收據不改。最終 PR／CI／合併結果保存在本次對話、PR 及 `.local/early-merge-20261021/`，此提交前入口不預宣稱成功。下方「PR／merge 未授權」為當時歷史，已由本次使用者明確指示取代。
+
+---
+
+# Previous Task: A0／S0獨立審查與已授權分支推送（2026-10-21，Codex接手）
 
 ## Objective / Authorization
 依使用者指定的 Runehaven handoff 接續：以 base `248031de62c35cafa3611e9de612903ae9e2b3be`、候選 `cf374d97f0a39ac084fe315c2b4e705c33344156` 完成 Standards／Spec 兩路原生唯讀獨審，核實並修正本次範圍內問題，再普通推送 `origin` 的 `feat/early-validation-20261021`。沿用已授權工程、commit／push 與最新 subagent 獨審要求；不含 PR、merge、deploy、C0 或 D01–D06 核定。
