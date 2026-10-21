@@ -6,7 +6,8 @@
 ## Plan / Context / Handoff
 - [x] 重新核對 origin/main `248031de62c35cafa3611e9de612903ae9e2b3be` 與已推送候選 `cb423d9b02e8a427075ec1e56d746b182a93199f`，writer 乾淨、無同分支既存 PR。
 - [x] 沿用同一產品版本的雙軸 ACCEPT、172 Vitest／3 tools／build、Chrome storage 實驗與全新空 LFS cache 還原 PASS；不將技術實驗當成完整遊戲驗收。
-- [ ] 本次只新增交接入口及其舊 bytes 快照；確認精確 PR head 的獨立審查、全部 CI、討論、遠端規則及 mergeability。
+- [x] PR #5 已建立；第一輪 Windows／data-repro PASS，Linux 因 Vite 6.4.3 高風險 advisory 在 audit gate 失敗。Vite 固定升至 6.4.5，隔離安裝後 audit 0／172 tests／3 tools／build／Chrome storage PASS，詳見 `docs/qa/early-merge-20261021/README.md`。
+- [ ] 修復後精確 PR head 的獨立審查、全部 CI、討論、遠端規則及 mergeability；沿用原始失敗與重試計數，未降低 CI 門檻。
 - [ ] 以綁定完整 head 的普通 squash merge 合入 main，讀回 MERGED／base main／merge commit，fetch 後驗證 ancestry。
 
 前輪補充 validation.json 中 `docs/current_task.md` 的歷史 hash 對應 `docs/qa/early-merge-20261021/current-task-before.md`；舊收據不改。最終 PR／CI／合併結果保存在本次對話、PR 及 `.local/early-merge-20261021/`，此提交前入口不預宣稱成功。下方「PR／merge 未授權」為當時歷史，已由本次使用者明確指示取代。

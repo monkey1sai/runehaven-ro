@@ -1,0 +1,201 @@
+{
+  "schema": "rh-pr5-ci-repair-validation/1",
+  "at": "2026-10-21T08:18:00.485Z",
+  "base": "248031de62c35cafa3611e9de612903ae9e2b3be",
+  "firstPrHead": "e5400569f655c67d75dfb27fc15cf0385d1fce67",
+  "pr": "https://github.com/monkey1sai/runehaven-ro/pull/5",
+  "failedRun": "https://github.com/monkey1sai/runehaven-ro/actions/runs/39566991790",
+  "status": "LOCAL_PATCH_CHECKS_PASS_REMOTE_CI_PENDING",
+  "repair": {
+    "ciCycle": 1,
+    "viteFrom": "6.4.3",
+    "viteTo": "6.4.5",
+    "registryIntegrity": "sha512-4enwjFfi4IwtEh0w+jPzpLVOFQiPHmmzPxcHXQOyEur47o6u0jE573DmGpjA+7irXoMLYRZD5ZaFUEneS3abPg==",
+    "otherDependenciesChanged": 0,
+    "securityGate": "unchanged"
+  },
+  "checks": {
+    "auditVulnerabilities": 0,
+    "vitest": 172,
+    "tools": 3,
+    "build": "PASS",
+    "runtime": "PASS_BOUNDED_A0_S0_RUNTIME"
+  },
+  "verification": {
+    "isolatedDependencies": true,
+    "install": "npm ci --ignore-scripts",
+    "writerJunctionPreserved": true,
+    "writerInstalledVite": "6.4.3",
+    "sourceHashes": [
+      {
+        "path": "src/config/archStudy.ts",
+        "sha256": "926dabe1b3e86050aa8045f67a9be297b4a5dea4ccd9fed4745f91b2de17bcb9"
+      },
+      {
+        "path": "src/systems/archStudy/profile.ts",
+        "sha256": "bfc4072d0663121bf63506de04ec42abfd4210d6e10d160c97499087fd9bbfdf"
+      },
+      {
+        "path": "src/systems/archStudy/events.ts",
+        "sha256": "56401c8c1f00dd31a576e39747d2177e061b99c11da6d142a6b07c0561ad2ca0"
+      },
+      {
+        "path": "src/systems/archStudy/world.ts",
+        "sha256": "74dadf9e80f037c796d8b7aacf6cdc97694cef63fab64c222fb2dedbd6d51efe"
+      },
+      {
+        "path": "src/systems/archStudy/companion.ts",
+        "sha256": "59519ee1818f52953984213eb5cb8ec2bda9f535b5bf124576e40bee80875976"
+      },
+      {
+        "path": "src/systems/archStudy/space.ts",
+        "sha256": "6e96aee3431c4d064fd94886829bc05cbbbbdfef5a87b015da0f9c3e7cbd7e89"
+      },
+      {
+        "path": "src/systems/pvp/index.ts",
+        "sha256": "5752d3da95d5dbec2ce7a3d61d60313a55b68c6c8d87db6f8f6ae4d188e59bab"
+      },
+      {
+        "path": "src/ui/pvp-clock.ts",
+        "sha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239"
+      },
+      {
+        "path": "src/systems/saveStudy/coordinator.ts",
+        "sha256": "48205bc1bc4bb839497e245925517db84a90d4c5947ec5cffa1db5d0ac135aae"
+      },
+      {
+        "path": "src/systems/saveStudy/repository.ts",
+        "sha256": "d307898eeffc87a60c8292ecf6a2a1870ed4f869d97874ff9eadd3cba88ecb7f"
+      },
+      {
+        "path": "src/systems/saveStudy/indexedDb.ts",
+        "sha256": "e4c3ed83dcf5576dbda993b2e69615a009ce4590a2d3bb2c749b16c48f481ca7"
+      },
+      {
+        "path": "src/systems/saveStudy/lease.ts",
+        "sha256": "e8816e91217d6d05f09d0996053ffd58e65b798b63c0d188df51baf974b3c276"
+      },
+      {
+        "path": "tests/browser/saveStudy.ts",
+        "sha256": "c1914173da53597e2972898bb3f4565bcc75269f9b7f49c8c797b68d55855e1c"
+      },
+      {
+        "path": "tools/azerothcore/source-lock.json",
+        "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580"
+      },
+      {
+        "path": "tools/azerothcore/effective-source-lock.json",
+        "sha256": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b"
+      },
+      {
+        "path": "tools/rathena/source-lock.json",
+        "sha256": "841438a761412998dbef41a34adad0b746c8a390cfb26bfc98edd44aca93b218"
+      },
+      {
+        "path": "docs/qa/early-merge-20261021/verify-runtime.mjs",
+        "sha256": "b6ecad85cb2dfd7a7f564c517616a8e43cb20ce496ec6fbc6533f822fc8f4fa1"
+      }
+    ]
+  },
+  "preservation": {
+    "protectedCount": 327,
+    "protectedDrift": 0,
+    "previousSupplementCount": 21,
+    "snapshotOverrides": {
+      "docs/current_task.md": "docs/qa/early-merge-20261021/current-task-before.md"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "package.json",
+      "sha256": "f6d23ee010eca0cb8ebbaf38080d4a59b7f1e876abd071eed793e2abb0a96a5b",
+      "bytes": 843
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "f255efdf8d2c6a9664eceeed4dc292f9217c8fc5152b875c0c2766a0a4807b54",
+      "bytes": 50426
+    },
+    {
+      "path": "docs/current_task.md",
+      "sha256": "afdcf78243e07b159c579943dff07e75a961be9f1c8a1cfe88ae3e6a01ed8b17",
+      "bytes": 30028
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/.gitattributes",
+      "sha256": "41ac01e0af44f82e7ff2bc8642b67a0593a9592020e925d21652ad1f90615893",
+      "bytes": 14
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/audit-after.json",
+      "sha256": "d89bdbaa05efeb552bd9b2f6af99c2ecb03e88d62dc6fe315e40195809ffc3b7",
+      "bytes": 383
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/audit-before.json",
+      "sha256": "0da6a770c5463f8c2af2057df73797cb65eaf39a017811418282f3ea73501f2c",
+      "bytes": 2234
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/current-task-before.md",
+      "sha256": "9400e18690a9d02dca95293824176f95f86f9f23492e7568601447f24b82ad4b",
+      "bytes": 28254
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/platform-summary.png",
+      "sha256": "bb2b638e4bab9f41cd36218ce8499b003579afe11d0f52d9b376236dd13863a9",
+      "bytes": 633171
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/README.md",
+      "sha256": "8799c4684a854b97fbe54a5191d4250793dffb5c32d5edf438f05a1bd0c30046",
+      "bytes": 4624
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/runtime.json",
+      "sha256": "c824649022db99c8a3ec2b8e8f3e135aea6d6298d30f0badab699a7a294eaecb",
+      "bytes": 113862
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/verify-runtime.mjs",
+      "sha256": "b6ecad85cb2dfd7a7f564c517616a8e43cb20ce496ec6fbc6533f822fc8f4fa1",
+      "bytes": 8153
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/logs/build.txt",
+      "sha256": "d2df56b823ed4e00f59061ebaf59a5023ef0a49639b55e577d831ec6475f99c5",
+      "bytes": 1039
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/logs/install.txt",
+      "sha256": "236db263e90cd21fa0629d9e6c7d0806da13f4cf637e796da07518790be2fe9c",
+      "bytes": 538
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/logs/runtime-port-conflict.txt",
+      "sha256": "253b9a26b9453be7eee4fc6497a2d6a51b849ce07d00e5bac76c45ea4870e257",
+      "bytes": 822
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/logs/runtime.txt",
+      "sha256": "853207365b4417dabd0cbc263005e2cfcd2ddb1f294f202d9726d0b997ba46e6",
+      "bytes": 416
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/logs/tools.txt",
+      "sha256": "6e1e01c63006453d3c1609803036ffb944367e702c5cee4ae444005a09875593",
+      "bytes": 1685
+    },
+    {
+      "path": "docs/qa/early-merge-20261021/logs/vitest.txt",
+      "sha256": "0bfc71f5e88cc8773c364670d451f9bff66be418347af1359eb4259c3bf464cd",
+      "bytes": 2788
+    }
+  ],
+  "limitations": [
+    "A0 earliest response is simulation command legality, not measured human reaction time.",
+    "ruleRefs identify this adopted implementation and original study config; no official-server parity claim.",
+    "Real headless Chrome storage/locking test; not visible gameplay, audio or FPS acceptance.",
+    "C0, full F1, product approval D01-D06, formal save schema and migration are outside this result."
+  ]
+}
