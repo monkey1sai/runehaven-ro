@@ -1,1 +1,3 @@
 logs/** -text
+audit-before.json -text
+audit-after.json -text

@@ -27,6 +27,8 @@ The first runtime retry failed before the assertions because another service own
 
 `validation.json` binds the exact package/lock, installed Vite identity, driver, source hashes and raw evidence. The reused runtime's `originalCandidate` field retains the study's historical origin; this supplement's package/source bindings identify this executed environment. This is headless technical verification, not visible gameplay, audio, FPS, power-loss durability, formal saves or official-server parity.
 
+The pre-push Git-byte check caught LF normalization of the two raw audit JSON reports. Exact-file `-text` attributes preserve those original bytes; all manifest entries are checked against the staged blobs before delivery. The first packaging mismatch and pre-correction manifest are retained task-locally. This correction does not change the dependency or executed-test result.
+
 ## Review, history and remote gates
 
 `current-task-before.md` preserves the previous supplement's bound current_task bytes (`9400e18690a9d02dca95293824176f95f86f9f23492e7568601447f24b82ad4b`). Older original author receipt snapshots remain unchanged. Prior dual-axis ACCEPTs are retained; the new dependency/harness diff receives exact-head follow-up before merge.

@@ -1,6 +1,6 @@
 {
   "schema": "rh-pr5-ci-repair-validation/1",
-  "at": "2026-10-21T08:18:00.485Z",
+  "at": "2026-10-21T08:19:11.235Z",
   "base": "248031de62c35cafa3611e9de612903ae9e2b3be",
   "firstPrHead": "e5400569f655c67d75dfb27fc15cf0385d1fce67",
   "pr": "https://github.com/monkey1sai/runehaven-ro/pull/5",
@@ -123,8 +123,8 @@
     },
     {
       "path": "docs/qa/early-merge-20261021/.gitattributes",
-      "sha256": "41ac01e0af44f82e7ff2bc8642b67a0593a9592020e925d21652ad1f90615893",
-      "bytes": 14
+      "sha256": "8079f34a923825c8d9e07cec7a79966fdb92583344e883399b51d360ce5ca2e8",
+      "bytes": 61
     },
     {
       "path": "docs/qa/early-merge-20261021/audit-after.json",
@@ -148,8 +148,8 @@
     },
     {
       "path": "docs/qa/early-merge-20261021/README.md",
-      "sha256": "8799c4684a854b97fbe54a5191d4250793dffb5c32d5edf438f05a1bd0c30046",
-      "bytes": 4624
+      "sha256": "bc36efca875d6067e7b9543dac40289ac94bce71e5cc4d4ee56a65b24de16595",
+      "bytes": 5004
     },
     {
       "path": "docs/qa/early-merge-20261021/runtime.json",
