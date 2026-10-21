@@ -1,0 +1,17 @@
+{
+  "tool": "lsp_diagnostics",
+  "route": "typescript",
+  "files": 17,
+  "errors": 0,
+  "warnings": 0,
+  "hints": [
+    {
+      "path": "src/systems/saveStudy/lease.ts",
+      "line": 18,
+      "column": 56,
+      "code": 80006,
+      "message": "This may be converted to an async function."
+    }
+  ],
+  "independentReview": false
+}

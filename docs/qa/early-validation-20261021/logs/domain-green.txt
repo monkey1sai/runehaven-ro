@@ -1,0 +1,13 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+
+ Test Files  10 passed (10)
+      Tests  163 passed (163)
+   Start at  13:47:17
+   Duration  1.32s (transform 357ms, setup 0ms, import 543ms, tests 654ms, environment 1ms)
+

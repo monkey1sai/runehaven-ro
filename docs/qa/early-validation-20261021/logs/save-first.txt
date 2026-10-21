@@ -1,0 +1,13 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/saveStudy.test.ts
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  13:43:58
+   Duration  255ms (transform 87ms, setup 0ms, import 107ms, tests 19ms, environment 0ms)
+

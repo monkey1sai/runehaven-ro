@@ -1,0 +1,30 @@
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021/.local/early/mutant-receipt-order-DNLSbG
+
+ ❯ tests/unit/saveStudy.test.ts (8 tests | 1 failed | 7 skipped) 9ms
+     × receipt precedes revision check but never rolls store3 back to2; payload conflicts and invalid lease reject 8ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  13:51:01
+   Duration  226ms (transform 64ms, setup 0ms, import 83ms, tests 9ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > receipt precedes revision check but never rolls store3 back to2; payload conflicts and invalid lease reject
+AssertionError: expected 'rejected' to be 'replayed' // Object.is equality
+
+Expected: "replayed"
+Received: "rejected"
+
+ ❯ tests/unit/saveStudy.test.ts:26:70
+     24|  it('receipt precedes revision check but never rolls store3 back to2; …
+     25|   const {repo,c,lease,store}=await setup();await c.commit(killBatch())…
+     26|   expect((await repo.commitDurableBatch(consumeBatch(),lease)).kind).t…
+       |                                                                      ^
+     27|   const bad=structuredClone(consumeBatch());bad.post.carry.hp=901;
+     28|   expect((await repo.commitDurableBatch(prepareBatch(bad),lease)).code…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

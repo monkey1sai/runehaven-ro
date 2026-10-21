@@ -1,0 +1,101 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/saveStudy.test.ts
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+ ❯ tests/unit/saveStudy.test.ts (7 tests | 7 failed) 9ms
+     × S0-01/03 commits kill and consume once, reloads newest carry not old checkpoint 4ms
+     × S0-02 commit2 response loss keeps pending; same batch replay installs900 exactly once 1ms
+     × receipt precedes revision check but never rolls store3 back to2; payload conflicts and invalid lease reject 1ms
+     × S0-04 death abort publishes no Death, retry commits HP0 and reload remains dead 0ms
+     × missing carry / unknown schema is refused, never falls back to checkpoint or overwrites old bytes 0ms
+     × pending coordinator blocks another root; stale session response cannot publish into recovered state 1ms
+     × root/UID conflicts and unissued batches cannot silently create a second award 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > S0-01/03 commits kill and consume once, reloads newest carry not old checkpoint
+Error: NOT_IMPLEMENTED
+ ❯ new MemoryStudyStore src/systems/saveStudy/memory.ts:1:52
+      1| export class MemoryStudyStore {constructor(){throw new Error('NOT_IMPL…
+       |                                                    ^
+      2|
+ ❯ setup tests/unit/saveStudy.test.ts:6:40
+ ❯ tests/unit/saveStudy.test.ts:9:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > S0-02 commit2 response loss keeps pending; same batch replay installs900 exactly once
+Error: NOT_IMPLEMENTED
+ ❯ new MemoryStudyStore src/systems/saveStudy/memory.ts:1:52
+      1| export class MemoryStudyStore {constructor(){throw new Error('NOT_IMPL…
+       |                                                    ^
+      2|
+ ❯ setup tests/unit/saveStudy.test.ts:6:40
+ ❯ tests/unit/saveStudy.test.ts:17:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > receipt precedes revision check but never rolls store3 back to2; payload conflicts and invalid lease reject
+Error: NOT_IMPLEMENTED
+ ❯ new MemoryStudyStore src/systems/saveStudy/memory.ts:1:52
+      1| export class MemoryStudyStore {constructor(){throw new Error('NOT_IMPL…
+       |                                                    ^
+      2|
+ ❯ setup tests/unit/saveStudy.test.ts:6:40
+ ❯ tests/unit/saveStudy.test.ts:25:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > S0-04 death abort publishes no Death, retry commits HP0 and reload remains dead
+Error: NOT_IMPLEMENTED
+ ❯ new MemoryStudyStore src/systems/saveStudy/memory.ts:1:52
+      1| export class MemoryStudyStore {constructor(){throw new Error('NOT_IMPL…
+       |                                                    ^
+      2|
+ ❯ setup tests/unit/saveStudy.test.ts:6:40
+ ❯ tests/unit/saveStudy.test.ts:34:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > missing carry / unknown schema is refused, never falls back to checkpoint or overwrites old bytes
+Error: NOT_IMPLEMENTED
+ ❯ new MemoryStudyStore src/systems/saveStudy/memory.ts:1:52
+      1| export class MemoryStudyStore {constructor(){throw new Error('NOT_IMPL…
+       |                                                    ^
+      2|
+ ❯ setup tests/unit/saveStudy.test.ts:6:40
+ ❯ tests/unit/saveStudy.test.ts:41:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > pending coordinator blocks another root; stale session response cannot publish into recovered state
+Error: NOT_IMPLEMENTED
+ ❯ new MemoryStudyStore src/systems/saveStudy/memory.ts:1:52
+      1| export class MemoryStudyStore {constructor(){throw new Error('NOT_IMPL…
+       |                                                    ^
+      2|
+ ❯ setup tests/unit/saveStudy.test.ts:6:40
+ ❯ tests/unit/saveStudy.test.ts:46:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > root/UID conflicts and unissued batches cannot silently create a second award
+Error: NOT_IMPLEMENTED
+ ❯ new MemoryStudyStore src/systems/saveStudy/memory.ts:1:52
+      1| export class MemoryStudyStore {constructor(){throw new Error('NOT_IMPL…
+       |                                                    ^
+      2|
+ ❯ setup tests/unit/saveStudy.test.ts:6:40
+ ❯ tests/unit/saveStudy.test.ts:54:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  13:42:21
+   Duration  232ms (transform 51ms, setup 0ms, import 68ms, tests 9ms, environment 0ms)
+

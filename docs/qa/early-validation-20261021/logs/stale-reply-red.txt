@@ -1,0 +1,43 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/saveStudy.test.ts -t old reply
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+ ❯ tests/unit/saveStudy.test.ts (8 tests | 1 failed | 7 skipped) 11ms
+     × old reply must remain paused when another legal root has advanced the store 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > old reply must remain paused when another legal root has advanced the store
+AssertionError: expected { state: { revision: 1, …(3) }, …(4) } to match object { pending: true, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "pending": true,
++   "pending": false,
+    "state": {
+      "revision": 1,
+    },
+  }
+
+ ❯ tests/unit/saveStudy.test.ts:56:24
+     54|   const {store,repo,c,lease}=await setup();await c.commit(killBatch())…
+     55|   await repo.commitDurableBatch(deathBatch(),lease);resume();await pen…
+     56|   expect(c.snapshot()).toMatchObject({pending:true,state:{revision:1}}…
+       |                        ^
+     57|   await c.recover();expect(c.snapshot()).toMatchObject({pending:false,…
+     58|  });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 skipped (8)
+   Start at  13:44:52
+   Duration  223ms (transform 66ms, setup 0ms, import 85ms, tests 11ms, environment 0ms)
+

@@ -1,0 +1,869 @@
+{
+  "schema": "rh-foundation-candidate/1",
+  "specVersion": "RH-FOUNDATION-SPEC/0.3.1-draft",
+  "status": "PROPOSED_NOT_APPROVED",
+  "releaseEnabled": false,
+  "selectedProductProfile": null,
+  "units": {
+    "time": "integer-ms",
+    "distance": "integer-mm",
+    "probability": "rational-integer",
+    "multiplier": "basis-points",
+    "currencyStorage": "decimal-string"
+  },
+  "simulation": {
+    "movementStepMs": 20,
+    "maxPositionAbsMm": 1000000000,
+    "aiPlanningIntervalMs": 100,
+    "gcdMs": 1500,
+    "moveSpeedMmPerSecond": 5000,
+    "collisionRadiusMm": 350
+  },
+  "character": {
+    "creationPolicy": "rh-all1-plus48-v1",
+    "initialBaseStats": {
+      "str": 1,
+      "agi": 1,
+      "vit": 1,
+      "int": 1,
+      "dex": 1,
+      "luk": 1
+    },
+    "initialStatPoints": 48,
+    "baseStatMin": 1,
+    "baseStatMax": 99,
+    "totalStatMax": 1000,
+    "baseLevelMax": 99,
+    "noviceJobLevelMax": 10,
+    "otherJobLevelMax": 50,
+    "statCostFormula": "floor((currentVal - 1) / 10) + 2, currentVal in 1..98",
+    "statGrantFormula": "floor(newBaseLevel / 5) + 3, newBaseLevel in 2..99"
+  },
+  "quantityMapping": {
+    "origin": "original-design; same candidate quantities as unapproved Q1",
+    "health": {
+      "base": 2000,
+      "addedMax": 2000,
+      "k": 1000,
+      "sourceMin": 1,
+      "sourceMax": 10000000,
+      "expectedMax": 3999
+    },
+    "mana": {
+      "base": 10000,
+      "addedMax": 10000,
+      "k": 100,
+      "sourceMin": 0,
+      "sourceMax": 1000000,
+      "expectedMax": 19999
+    },
+    "physical": {
+      "base": 200,
+      "addedMax": 100,
+      "k": 200,
+      "sourceMin": 0,
+      "sourceMax": 1000000,
+      "expectedMax": 299
+    },
+    "magical": {
+      "base": 200,
+      "addedMax": 100,
+      "k": 200,
+      "sourceMin": 0,
+      "sourceMax": 1000000,
+      "expectedMax": 299
+    }
+  },
+  "q1Research": {
+    "approval": "PENDING",
+    "castMs": 2000,
+    "gcdMs": 1500,
+    "burstBp": 15000,
+    "guardBp": 5000,
+    "earliestLegalResponseMs": 0,
+    "assumedResponseBudgetMs": 1000,
+    "inputGateMs": 0,
+    "timeLimitMs": 120000,
+    "rewardsEnabled": false,
+    "hasteEnabled": false,
+    "hitCritEnabled": false
+  },
+  "f1ProductCandidate": {
+    "approval": "REVISION_AWAITING_REVIEW",
+    "cancelGcdPolicy": "retain-started-gcd",
+    "autoAttackBaseMs": 1500,
+    "autoAttackMinMs": 1000,
+    "eligibleCastFloorMs": 800,
+    "agiHaste": {
+      "maxAddedBp": 1000,
+      "k": 100
+    },
+    "dexHaste": {
+      "maxAddedBp": 1500,
+      "k": 100
+    },
+    "mitigation": {
+      "maxReductionBp": 2000,
+      "k": 200
+    },
+    "autoHit": {
+      "baseBp": 9000,
+      "bpPerRatingDifference": 20,
+      "minBp": 7500,
+      "maxBp": 9900
+    },
+    "critical": {
+      "maxChanceBp": 1500,
+      "damageBp": 15000,
+      "bypassesDefense": false
+    },
+    "burst": {
+      "multiplierBp": 15000,
+      "durationMs": 4000,
+      "cooldownMs": 30000,
+      "sameBucketStackLimit": 1
+    },
+    "guard": {
+      "multiplierBp": 5000,
+      "durationMs": 3000,
+      "cooldownMs": 30000,
+      "sameBucketStackLimit": 1
+    },
+    "resources": {
+      "mana": {
+        "baseMana": 10000,
+        "outOfCombatTickMs": 1000,
+        "outOfCombatMaxPoolRecoveryBp": 200,
+        "inCombatTickMs": 5000,
+        "inCombatBasePoolRecoveryBp": 100
+      },
+      "battleRage": {
+        "rawMax": 1000,
+        "rawInitial": 0,
+        "displayDivisor": 10,
+        "onAutoHit": 100,
+        "onHostileDamage": 50,
+        "damageGainThrottleMs": 1000,
+        "decayStartAfterCombatMs": 10000,
+        "decayRawPerSecond": 100
+      },
+      "futureEnergy": {
+        "rawMax": 100,
+        "rawInitial": 100,
+        "regenRawPerSecond": 10,
+        "contentEnabled": false
+      }
+    },
+    "rngEnabled": true,
+    "perfectDodgeEnabled": false,
+    "sourceImmunityCardsEnabled": false,
+    "worldSession": {
+      "encounterEndResetsCore": false,
+      "profileRebindOutOfCombatOnly": true,
+      "maxPoolIncreaseHeals": false,
+      "cooldownsDrLocksCarryAcrossEncounters": true,
+      "inCombatGrowthApplication": "pending-until-out-of-combat"
+    },
+    "healthRegen": {
+      "outOfCombatStartAfterMs": 5000,
+      "tickMs": 1000,
+      "maxPoolRecoveryBp": 200,
+      "inCombatEnabled": false
+    },
+    "consumables": {
+      "sharedCooldownMs": 30000,
+      "stackMax": 20,
+      "hpPotionRecoveryBp": 2000,
+      "manaPotionRecoveryBp": 1000,
+      "priceEach": 10,
+      "usableWhileCasting": false,
+      "usableWhileHardControlled": false
+    },
+    "defaultMonsterRespawnMs": 30000,
+    "deathPenalty": {
+      "xpLoss": false,
+      "equipmentLoss": false,
+      "currencyLoss": false,
+      "destination": "rh:zone/haven"
+    }
+  },
+  "inputAndPause": {
+    "autoAttackToggleKey": "T",
+    "skillInputBufferMs": 0,
+    "repeatKeyStartsSkill": false,
+    "singlePlayerBlurPolicy": "pause-entire-simulation",
+    "offlineProgression": false
+  },
+  "skillDefaults": {
+    "hostileTargetRequires": [
+      "alive",
+      "hostile",
+      "line-of-sight"
+    ],
+    "meleeRangeMm": 3000,
+    "mageHostileRangeMm": 30000,
+    "nonHostileTarget": "self",
+    "usableWhileCastingDefault": false,
+    "usableWhileCastingExceptions": [
+      "guard",
+      "burst"
+    ],
+    "usableWhileHardControlledDefault": false,
+    "usableWhileHardControlledExceptions": [
+      "cleanse"
+    ],
+    "paidSkillPointCost": 1,
+    "freeOnJobChange": {
+      "swordsman": "rh:skill/sword/break",
+      "magician": "rh:skill/mage/frost"
+    },
+    "unlockAtJobLevel": {
+      "interrupt": 2,
+      "guard": 3,
+      "mageFire": 4,
+      "burst": 5,
+      "stunOrCleanse": 8
+    }
+  },
+  "skills": [
+    {
+      "id": "rh:skill/auto",
+      "job": "all",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cdMs": 0,
+      "rawCost": 0,
+      "power": "physical",
+      "coefficientBp": 5000,
+      "hit": "f1-auto",
+      "crit": true
+    },
+    {
+      "id": "rh:skill/sword/break",
+      "job": "swordsman",
+      "castMs": 0,
+      "gcdMs": 1500,
+      "cdMs": 6000,
+      "rawCost": 200,
+      "resource": "battleRage",
+      "power": "physical",
+      "coefficientBp": 10000,
+      "hit": "qualified",
+      "crit": false
+    },
+    {
+      "id": "rh:skill/sword/interrupt",
+      "job": "swordsman",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cdMs": 10000,
+      "rawCost": 100,
+      "resource": "battleRage",
+      "lockMs": 4000
+    },
+    {
+      "id": "rh:skill/sword/guard",
+      "job": "swordsman",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cdMs": 30000,
+      "rawCost": 0,
+      "resource": "battleRage",
+      "durationMs": 3000,
+      "defenseMultiplierBp": 5000
+    },
+    {
+      "id": "rh:skill/sword/burst",
+      "job": "swordsman",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cdMs": 30000,
+      "rawCost": 0,
+      "resource": "battleRage",
+      "durationMs": 4000,
+      "attackMultiplierBp": 15000
+    },
+    {
+      "id": "rh:skill/sword/stun",
+      "job": "swordsman",
+      "castMs": 0,
+      "gcdMs": 1500,
+      "cdMs": 45000,
+      "rawCost": 300,
+      "resource": "battleRage",
+      "durationMs": 3000,
+      "drCategory": "rh:dr/stun"
+    },
+    {
+      "id": "rh:skill/mage/frost",
+      "job": "magician",
+      "castMs": 2000,
+      "gcdMs": 1500,
+      "cdMs": 0,
+      "rawCost": 200,
+      "resource": "mana",
+      "school": "frost",
+      "interruptible": true,
+      "power": "magical",
+      "coefficientBp": 10000,
+      "hit": "qualified",
+      "crit": false
+    },
+    {
+      "id": "rh:skill/mage/fire",
+      "job": "magician",
+      "castMs": 1500,
+      "gcdMs": 1500,
+      "cdMs": 0,
+      "rawCost": 250,
+      "resource": "mana",
+      "school": "fire",
+      "interruptible": true,
+      "power": "magical",
+      "coefficientBp": 8000,
+      "hit": "qualified",
+      "crit": false
+    },
+    {
+      "id": "rh:skill/mage/guard",
+      "job": "magician",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cdMs": 30000,
+      "rawCost": 300,
+      "resource": "mana",
+      "durationMs": 3000,
+      "defenseMultiplierBp": 5000
+    },
+    {
+      "id": "rh:skill/mage/cleanse",
+      "job": "magician",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cdMs": 60000,
+      "rawCost": 300,
+      "resource": "mana",
+      "removes": [
+        "root",
+        "stun"
+      ],
+      "usableWhileControlled": true,
+      "removesSchoolLock": false
+    },
+    {
+      "id": "rh:skill/mage/interrupt",
+      "job": "magician",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cdMs": 15000,
+      "rawCost": 250,
+      "resource": "mana",
+      "lockMs": 3000
+    },
+    {
+      "id": "rh:skill/mage/burst",
+      "job": "magician",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cdMs": 30000,
+      "rawCost": 0,
+      "resource": "mana",
+      "durationMs": 4000,
+      "attackMultiplierBp": 15000
+    }
+  ],
+  "progression": {
+    "origin": "original-design, not RO/Lineage native XP table",
+    "baseXp": {
+      "constant": 50,
+      "linear": 25,
+      "quadratic": 10
+    },
+    "noviceJobXp": {
+      "linear": 5
+    },
+    "otherJobXp": {
+      "constant": 30,
+      "linear": 15,
+      "quadratic": 5
+    },
+    "monsterBaseXp": {
+      "constant": 20,
+      "levelFactor": 4,
+      "eliteFactor": 3,
+      "bossFactor": 10
+    },
+    "jobXpReward": {
+      "numerator": 3,
+      "denominator": 5,
+      "round": "ceil"
+    },
+    "lowLevelXpPenalty": {
+      "gapExclusive": 10,
+      "numerator": 1,
+      "denominator": 4
+    },
+    "mvpPlayableBaseLevelMax": 20
+  },
+  "economy": {
+    "origin": "original-design",
+    "normalCurrency": {
+      "min": 6,
+      "max": 10,
+      "distribution": "uniform-integer"
+    },
+    "normalMaterialCount": 1,
+    "independentRolls": [
+      {
+        "category": "equipment",
+        "numerator": 1,
+        "denominator": 50
+      },
+      {
+        "category": "card",
+        "numerator": 1,
+        "denominator": 500
+      },
+      {
+        "category": "namedRare",
+        "numerator": 1,
+        "denominator": 5000
+      }
+    ],
+    "basicEquipmentPrice": 300,
+    "materialUpgradeCost": 40,
+    "duplicateEquipmentMaterials": 1,
+    "duplicateCardCollectionShards": 10,
+    "shardsRedeemRareItem": false,
+    "pityEnabled": false,
+    "dailyRewardsEnabled": false,
+    "playerTradingEnabled": false,
+    "luckAffectsLoot": false,
+    "inventoryNonStackSlots": 60,
+    "materialStackMax": 999,
+    "overflowPolicy": "persistent-pending-chest",
+    "simulationKillsPerHour": [
+      45,
+      90,
+      180
+    ],
+    "simulationSessionsMinutes": [
+      15,
+      30,
+      60,
+      120
+    ],
+    "simulationPlayers": 100000
+  },
+  "enemyBehaviorSamples": [
+    {
+      "id": "rh:enemy/sample-melee",
+      "hp": 1800,
+      "moveSpeedMmPerSecond": 4000,
+      "autoAttackMs": 2000,
+      "physicalCoefficientBp": 3000
+    },
+    {
+      "id": "rh:enemy/sample-caster",
+      "hp": 1600,
+      "castMs": 2500,
+      "cooldownMs": 4000,
+      "rangeMm": 20000,
+      "magicCoefficientBp": 4500
+    },
+    {
+      "id": "rh:enemy/sample-ranged",
+      "hp": 1500,
+      "autoAttackMs": 2500,
+      "rangeMm": 18000,
+      "keepDistanceMm": 8000,
+      "physicalCoefficientBp": 2500
+    },
+    {
+      "id": "rh:enemy/sample-protector",
+      "hp": 2200,
+      "cooldownMs": 12000,
+      "rangeMm": 10000,
+      "guardDurationMs": 3000,
+      "defenseMultiplierBp": 5000
+    }
+  ],
+  "contentBudget": {
+    "safeHubs": 1,
+    "combatZones": 3,
+    "normalEnemyTypes": 12,
+    "eliteTypes": 4,
+    "bossTypes": 2,
+    "mvpJobs": [
+      "swordsman",
+      "magician"
+    ],
+    "equipmentDefinitions": 24,
+    "cardDefinitions": 12,
+    "shortDialogueThreads": 8,
+    "worldEventTemplates": 3
+  },
+  "revision": {
+    "predecessorVersion": "RH-FOUNDATION-SPEC/0.2.2",
+    "sourceCandidateSha256": "b78b4f125e4dc3548aae860059a24de32368d8be4ccca7ec7c9e4628bb82b6d6",
+    "independentReview": "NOT_RUN",
+    "ownerApproval": "PENDING",
+    "productImplementation": "CLASSIC_LOCAL_STUDY_ONLY_NOT_F1",
+    "authorStatus": "EARLY_VALIDATION_EXITS_ADDED",
+    "previousCandidateVersion": "RH-FOUNDATION-SPEC/0.3.0-draft"
+  },
+  "sessionModes": {
+    "training": {
+      "id": "rh:mode/f1-training/v1",
+      "rewardsEligible": false
+    },
+    "pve": {
+      "id": "rh:mode/f1-pve/v1",
+      "rewardsEligible": true
+    }
+  },
+  "drPolicies": {
+    "player": {
+      "id": "rh:f1-player-stun/v1",
+      "category": "rh:dr/stun",
+      "factors": [
+        1,
+        0.5,
+        0.25,
+        0
+      ],
+      "resetAfterInactiveMs": 15000,
+      "resetComparison": "strict-greater",
+      "reapplication": "replace-live-only-after-nonimmune-hit",
+      "cleanseStartsInactiveTimerOnlyAfterLastLiveAura": true
+    },
+    "creature": {
+      "id": "rh:f1-creature-stun/v1",
+      "category": "rh:dr/stun",
+      "factors": [
+        1,
+        0.5,
+        0.25,
+        0
+      ],
+      "resetAfterInactiveMs": 15000,
+      "resetComparison": "strict-greater",
+      "bossImmunityRequiresEnemyDef": true,
+      "bossInterruptMustRemainAvailable": true
+    }
+  },
+  "profileRebind": {
+    "policy": "rh-f1-safe-world-boundary-v1",
+    "sessionActiveAloneLocksF1": false,
+    "requiresOutOfCombat": true,
+    "requiresNoCastOrPendingEffect": true,
+    "requiresNoPendingDurableBatch": true,
+    "sourceStudiesActiveRemainLocked": true
+  },
+  "rewardTransaction": {
+    "policy": "identity-lease-receipt-before-revision-v2",
+    "existingReceiptRequiresSameOwnerAndPayloadDigest": true,
+    "payloadDigestExcludesExpectedRevision": true,
+    "firstGrantChecksRevision": true,
+    "allPersistentGainsAndConsumptionsIncludeRecoveryCarry": true
+  },
+  "recovery": {
+    "policy": "durable-cost-carry-abandon-unfinished-v2",
+    "carryRequiredAtLatestDurableRevision": true,
+    "restoreCostsFromOlderCheckpoint": false,
+    "missingCarry": "RECOVERY_CARRY_MISSING",
+    "clockAdvancesOnReload": false,
+    "beneficialAurasOnAbandon": "discard-without-cooldown-refund",
+    "negativeAurasAndDrCarry": true,
+    "autoResurrectOnReload": false,
+    "subsequentUncommittedCombat": "discard-no-reward-no-spawn-reuse",
+    "requiresOwnerAcceptance": true,
+    "requiredDurableMutations": [
+      "creation",
+      "checkpoint",
+      "reward",
+      "event",
+      "purchase",
+      "salvage",
+      "consumable",
+      "death",
+      "revive"
+    ],
+    "authoritativeDeathPublishedOnlyAfterCommit": true
+  },
+  "eventOrdering": {
+    "policy": "rh-f1-total-order-v2",
+    "sameTimestampBackScheduling": "REJECT_PHASE_REGRESSION",
+    "tieBreak": [
+      "scheduledAtMs",
+      "phase",
+      "gatewaySequenceOrActorOrdinal",
+      "effectOrdinal",
+      "eventSerial"
+    ],
+    "phases": [
+      {
+        "order": 0,
+        "kinds": [
+          "expire"
+        ]
+      },
+      {
+        "order": 1,
+        "kinds": [
+          "regen",
+          "decay"
+        ]
+      },
+      {
+        "order": 2,
+        "kinds": [
+          "movement"
+        ]
+      },
+      {
+        "order": 3,
+        "kinds": [
+          "launch",
+          "autoAttack",
+          "impact"
+        ]
+      },
+      {
+        "order": 4,
+        "kinds": [
+          "respawn"
+        ]
+      },
+      {
+        "order": 5,
+        "kinds": [
+          "aiCommand"
+        ]
+      },
+      {
+        "order": 6,
+        "kinds": [
+          "externalCommand"
+        ]
+      }
+    ],
+    "manaTickLaunchExample": {
+      "manaBefore": 100,
+      "regen": 100,
+      "cost": 200,
+      "launched": true,
+      "manaAfter": 0
+    }
+  },
+  "f1Acceptance": {
+    "profile": "RH-F1-candidate",
+    "mode": "training",
+    "modeId": "rh:mode/f1-training/v1",
+    "description": "local-opposition-fixture-not-formal-pvp",
+    "modeFrozenAtSessionCreation": true,
+    "rewardsEnabled": false,
+    "requiresLegalBuildLedgersInProductTests": true,
+    "kitSkillIds": [
+      "rh:skill/auto",
+      "rh:skill/sword/break",
+      "rh:skill/sword/interrupt",
+      "rh:skill/sword/guard",
+      "rh:skill/sword/burst",
+      "rh:skill/sword/stun",
+      "rh:skill/mage/frost",
+      "rh:skill/mage/fire",
+      "rh:skill/mage/guard",
+      "rh:skill/mage/cleanse",
+      "rh:skill/mage/interrupt",
+      "rh:skill/mage/burst"
+    ],
+    "cases": [
+      {
+        "id": "F1-01",
+        "coverage": [
+          "fake-cast",
+          "empty-interrupt"
+        ],
+        "when": "mage cancels frost at 500ms; opponent interrupts at 501ms",
+        "then": "empty interrupt pays cost/cd; no school lock; started gcd retained"
+      },
+      {
+        "id": "F1-02",
+        "coverage": [
+          "school-switch"
+        ],
+        "when": "frost interrupted at 500ms; fire tried at 1499 then 1500ms",
+        "then": "1499 gcd reject; 1500 fire legal; frost remains locked until 4500ms"
+      },
+      {
+        "id": "F1-03",
+        "coverage": [
+          "control-burst",
+          "guard",
+          "cleanse"
+        ],
+        "when": "sword stuns and bursts; mage compares no response, guard-only, cleanse-then-guard",
+        "then": "guard-only controlled reject; cleanse retains school locks; legal guard halves subsequent qualified damage"
+      },
+      {
+        "id": "F1-04",
+        "coverage": [
+          "line-of-sight",
+          "range"
+        ],
+        "when": "frost starts with LOS; target behind pillar before launch; repeat without pillar",
+        "then": "blocked launch consumes no mana/spellCD but retains started gcd; control run impacts"
+      },
+      {
+        "id": "F1-05",
+        "coverage": [
+          "companion-rescue",
+          "control-burst"
+        ],
+        "when": "controlled mage; owned swordsman companion with ready interrupt/guard and >=100 rage responds to visible enemy frost",
+        "then": "companion interrupts before launch; no invented cleanse/shield; compare without companion"
+      },
+      {
+        "id": "F1-06",
+        "coverage": [
+          "guard",
+          "burst",
+          "full-kit",
+          "extreme-builds"
+        ],
+        "when": "six equal-cost legal builds and every kit skill, both action directions, boundary responses before/at/after impact",
+        "then": "report earliest legal response and prefix damage per fixture; no universal reaction/TTK claim"
+      }
+    ]
+  },
+  "lootPools": [
+    {
+      "category": "equipment",
+      "itemPrefix": "rh:gear/",
+      "itemCount": 24,
+      "weightEach": 1
+    },
+    {
+      "category": "card",
+      "itemPrefix": "rh:card/",
+      "itemCount": 12,
+      "weightEach": 1
+    },
+    {
+      "category": "namedRare",
+      "itemPrefix": "rh:rare/",
+      "itemCount": 1,
+      "weightEach": 1
+    }
+  ],
+  "longTail": {
+    "hours": [
+      0,
+      10,
+      40,
+      100
+    ],
+    "killRatesIncludeDeathDowntime": true,
+    "efficiencies": [
+      {
+        "killsPerHour": 45,
+        "potionsPerHour": 21,
+        "deathsPerHour": 2,
+        "secondsPerDeath": 60
+      },
+      {
+        "killsPerHour": 90,
+        "potionsPerHour": 36,
+        "deathsPerHour": 1,
+        "secondsPerDeath": 60
+      },
+      {
+        "killsPerHour": 180,
+        "potionsPerHour": 60,
+        "deathsPerHour": 0.5,
+        "secondsPerDeath": 60
+      }
+    ],
+    "regularEquipmentCatalogCount": 24,
+    "regularUpgradeCountPerEquipment": 1,
+    "powerGrowthAfterCatalogCap": false,
+    "capDisclosure": "currency/materials continue; no endless power progression promised; owner must accept or redesign before economic sign-off"
+  },
+  "rng": {
+    "algorithm": "xorshift32-v1",
+    "nonzeroSeedRequired": true,
+    "boundedInt": "raw-minus-one-rejection-R4294967295",
+    "boundedDomainMax": 4294967295,
+    "seed1Golden": [
+      270369,
+      67634689,
+      2647435461,
+      307599695,
+      2398689233
+    ],
+    "rejectionVector": {
+      "bound": 2,
+      "raw": [
+        4294967295,
+        1
+      ],
+      "expected": 0,
+      "consumed": 2
+    }
+  },
+  "examples": [
+    {
+      "id": "M",
+      "baseStats": [
+        80,
+        30,
+        70,
+        20,
+        40,
+        10
+      ],
+      "baseLevel": 99,
+      "expectedStatSpent": 1059,
+      "expectedBudget": 1292,
+      "roHp": 6958,
+      "roSp": 249,
+      "physicalPower": 161,
+      "magicalPower": 30,
+      "expected": {
+        "hp": 3748,
+        "mana": 17134,
+        "physicalUnit": 244,
+        "magicalUnit": 213,
+        "magicBurst": 320,
+        "magicBurstGuard": 160
+      }
+    },
+    {
+      "id": "C",
+      "baseStats": [
+        20,
+        30,
+        40,
+        80,
+        70,
+        10
+      ],
+      "baseLevel": 99,
+      "expectedStatSpent": 1059,
+      "expectedBudget": 1292,
+      "roHp": 5758,
+      "roSp": 374,
+      "physicalPower": 47,
+      "magicalPower": 268,
+      "expected": {
+        "hp": 3704,
+        "mana": 17890,
+        "physicalUnit": 219,
+        "magicalUnit": 257,
+        "magicBurst": 386,
+        "magicBurstGuard": 193
+      }
+    }
+  ]
+}

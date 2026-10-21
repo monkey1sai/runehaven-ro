@@ -1,0 +1,106 @@
+{
+  "reason": "Default Vitest discovered task-owned counterexample copies; preserve bytes under non-test suffix, no product config change",
+  "originalFailure": ".local/early/logs/final-vitest.txt",
+  "moved": [
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\archProfile.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\archProfile.test.ts.evidence",
+      "sha256": "12e2d7ab0b99ad3029990bf35530fe3fb0ee9373589d4b9b5bc630e73f83761a"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\archWorld.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\archWorld.test.ts.evidence",
+      "sha256": "13151328cdc3710faf5492cab0e7dfa743ab46b8c00675e8eb862b0ed13a29bc"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpCatalog.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpCatalog.test.ts.evidence",
+      "sha256": "54597227cf3a649983fd868304e7f9d9bf42ad63ed4e2dd4d7d37810a7a92361"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpClock.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpClock.test.ts.evidence",
+      "sha256": "0acee42125d7678db6e41c34be6210032dcf8721e823c0766c58bb568ce973a4"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpCore.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpCore.test.ts.evidence",
+      "sha256": "97ef349a03db96129dc48b761a72c44ac44174f7d297bb56689299c401e0dd85"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpMapping.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpMapping.test.ts.evidence",
+      "sha256": "d1ce2cb22693762aa66fed2b961dcf82e62889e9ba6f4fab0f0f5706773f3a10"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpProfiles.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\pvpProfiles.test.ts.evidence",
+      "sha256": "4b3bce41b97fd726050c4670276e8c60a505f1ef0c1391d07ef799a808968eee"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\rathenaImport.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\rathenaImport.test.ts.evidence",
+      "sha256": "eb7a9b9c7fde6e0b75257eec4b9c115d41f08d670efa747dd2c1a18ff450f3d1"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\roFormula.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\roFormula.test.ts.evidence",
+      "sha256": "e981ef63b5785a064c2301f741a1abe2100d6fa48445e51b8c01e2315bbcc906"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\saveStudy.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-launch-los-hqUo2M\\tests\\unit\\saveStudy.test.ts.evidence",
+      "sha256": "4c9795e299fa02f70919b87e373744259318ab71e86048354293f8b483516c9d"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\archProfile.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\archProfile.test.ts.evidence",
+      "sha256": "12e2d7ab0b99ad3029990bf35530fe3fb0ee9373589d4b9b5bc630e73f83761a"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\archWorld.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\archWorld.test.ts.evidence",
+      "sha256": "13151328cdc3710faf5492cab0e7dfa743ab46b8c00675e8eb862b0ed13a29bc"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpCatalog.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpCatalog.test.ts.evidence",
+      "sha256": "54597227cf3a649983fd868304e7f9d9bf42ad63ed4e2dd4d7d37810a7a92361"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpClock.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpClock.test.ts.evidence",
+      "sha256": "0acee42125d7678db6e41c34be6210032dcf8721e823c0766c58bb568ce973a4"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpCore.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpCore.test.ts.evidence",
+      "sha256": "97ef349a03db96129dc48b761a72c44ac44174f7d297bb56689299c401e0dd85"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpMapping.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpMapping.test.ts.evidence",
+      "sha256": "d1ce2cb22693762aa66fed2b961dcf82e62889e9ba6f4fab0f0f5706773f3a10"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpProfiles.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\pvpProfiles.test.ts.evidence",
+      "sha256": "4b3bce41b97fd726050c4670276e8c60a505f1ef0c1391d07ef799a808968eee"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\rathenaImport.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\rathenaImport.test.ts.evidence",
+      "sha256": "eb7a9b9c7fde6e0b75257eec4b9c115d41f08d670efa747dd2c1a18ff450f3d1"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\roFormula.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\roFormula.test.ts.evidence",
+      "sha256": "e981ef63b5785a064c2301f741a1abe2100d6fa48445e51b8c01e2315bbcc906"
+    },
+    {
+      "from": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\saveStudy.test.ts",
+      "to": "D:\\agyGame\\.worktrees\\early-validation-20261021\\.local\\early\\mutant-receipt-order-DNLSbG\\tests\\unit\\saveStudy.test.ts.evidence",
+      "sha256": "4c9795e299fa02f70919b87e373744259318ab71e86048354293f8b483516c9d"
+    }
+  ]
+}

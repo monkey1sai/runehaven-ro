@@ -1,0 +1,13 @@
+### Browser `rh-early-20261021` opened with pid 63284.
+### Ran Playwright code
+```js
+await page.goto('http://127.0.0.1:5191/tests/browser/saveStudy.html');
+```
+### Page
+- Page URL: http://127.0.0.1:5191/tests/browser/saveStudy.html
+- Page Title: S0 isolated persistence experiment
+- Console: 1 errors, 0 warnings
+### Snapshot
+- [Snapshot](output\page-2026-10-21T05-46-30-820Z.yml)
+### Events
+- New console entries: output\console-2026-10-21T05-46-30-694Z.log#L1

@@ -1,0 +1,77 @@
+{
+  "schema": "rh-v03-gap-ledger/1",
+  "gaps": [
+    {
+      "id": "G03-01",
+      "scope": "版本與來源狀態統一",
+      "designState": "CANDIDATE_SPECIFIED",
+      "document": "CHANGELOG.md",
+      "approval": "PENDING",
+      "runtime": "NOT_RUN",
+      "independentReview": "NOT_RUN"
+    },
+    {
+      "id": "G03-02",
+      "scope": "逐欄映射與API缺口",
+      "designState": "CANDIDATE_SPECIFIED",
+      "document": "MAPPING.md",
+      "approval": "PENDING",
+      "runtime": "NOT_RUN",
+      "independentReview": "NOT_RUN"
+    },
+    {
+      "id": "G03-03",
+      "scope": "六套等成本可查輸入",
+      "designState": "CANDIDATE_SPECIFIED",
+      "document": "MAPPING.md",
+      "approval": "PENDING",
+      "runtime": "NOT_RUN",
+      "independentReview": "NOT_RUN"
+    },
+    {
+      "id": "G03-04",
+      "scope": "首片內容定義",
+      "designState": "CANDIDATE_SPECIFIED",
+      "document": "CONTENT.md",
+      "approval": "PENDING",
+      "runtime": "NOT_RUN",
+      "independentReview": "NOT_RUN"
+    },
+    {
+      "id": "G03-05",
+      "scope": "AI指令／事件／有限參數",
+      "designState": "CANDIDATE_SPECIFIED",
+      "document": "DATA-SCHEMAS.md",
+      "approval": "PENDING",
+      "runtime": "NOT_RUN",
+      "independentReview": "NOT_RUN"
+    },
+    {
+      "id": "G03-06",
+      "scope": "保存資料域與故障交接",
+      "designState": "CANDIDATE_SPECIFIED",
+      "document": "DATA-SCHEMAS.md",
+      "approval": "PENDING",
+      "runtime": "NOT_RUN",
+      "independentReview": "NOT_RUN"
+    },
+    {
+      "id": "G03-07",
+      "scope": "產品取捨D01–D06",
+      "designState": "PENDING_OWNER",
+      "document": "DECISIONS.md",
+      "approval": "PENDING",
+      "runtime": "NOT_RUN",
+      "independentReview": "NOT_RUN"
+    },
+    {
+      "id": "G03-08",
+      "scope": "實作、獨審及產品驗收",
+      "designState": "NOT_RUN_OR_HELD",
+      "document": "STATUS.md",
+      "approval": "PENDING",
+      "runtime": "NOT_RUN",
+      "independentReview": "NOT_RUN"
+    }
+  ]
+}

@@ -1,4 +1,34 @@
-# Current Task: A／B 收斂成果 commit／push／PR 交付（2026-10-20）
+# Current Task: A0／S0本機checkpoint提交；push受獨審門檻暫停（2026-10-21）
+
+## Objective / Authorization
+使用者「提交,推送」授權目前feat/early-validation-20261021的本機提交與對origin同名分支推送；不含其他worktree、PR／merge／部署或新review。依現行必要獨審門檻，先形成可回復的本機checkpoint；push仍HELD，不以草稿／備份改名繞過。
+
+## Plan / Context / Handoff
+A0、S0程式與QA證據拆開提交；精確結果見docs/qa/early-validation-checkpoint-20261021/README.md與Git歷史。原105個artifact與receipt已核對零漂移、327受保護檔不變，重新164 Vitest／3 tools／build PASS。原作者receipt不改，原current_task bytes另存checkpoint inputs並以preflight記錄對應；下方保留當時未授權commit的歷史敘述。
+
+下一步push缺適用獨立review；既有no-new-review限制與native工具未暴露仍成立，不啟動fallback模型、不重設預算、不要求不存在run的receipt。沒有remote mutation／CI；本機commit不是產品核定或merge-ready。
+
+---
+
+# Previous Task: A0架構／S0保存技術實驗（2026-10-21）
+
+## Objective / Authorization
+使用者「依照spec 開工」授權v0.3.1 A0/S0本機實作與驗證；C0及D01–D06不因此核定。新worktree feat/early-validation-20261021，base248031d。不stage/commit/外部Git/deploy/安裝/新review。保存僅study namespace。
+
+## Plan / Context
+見docs/superpowers/plans/2026-10-21-early-validation.md；固定輸入docs/qa/early-validation-20261021/inputs/v031。採用15個封存source/tests/lock bytes，原source與main保全327檔；基線134 Vitest/build PASS。
+- [x] A0真RO profile/私有book → core/geometry/clock/BT，五案作者證據；direct/30/60/144Hz full snapshot一致。
+- [x] S0領域真repository/coordinator、fault/recover/death，四案及stale generation/revision反例。
+- [x] S0真IndexedDB/雙頁Web Locks互斥，Chrome155實驗PASS；不代表正式保存採用。
+- [x] 164 Vitest／3 tools／build PASS；真LOS及receipt mutation被assertion抓到。原始失敗保留。
+- [ ] 必要獨審HELD（新review未授權，native tools未暴露），不能自證整體A0或產品完成。
+
+## Handoff Note
+目前實作及本機實驗見docs/qa/early-validation-20261021/README.md及validation.json；所有新檔未提交，產品main入口未接study。下一必要交付步驟是適用獨立唯讀審查，受既有no-new-review／tool exposure限制而HELD；不藉此擴C0。舊classic review HELD/NOT_STARTED與未知budget不重設。不等待完整內容，也不修改來源取消GCD語義。本次local logs與rulings在.local/early/progress.md。以下保留歷史交接，不沿用其已失效外部授權。
+
+---
+
+# Previous Task: A／B 收斂成果 commit／push／PR 交付（2026-10-20）
 
 ## Objective / Authorization
 使用者回覆「ok」，同意前一則具名提議：commit、push並建立PR；**不包含merge、auto-merge或M1**。沿用隔離分支fix/ab-review-convergence-20261020與base 696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd。保留原A/B、所有原receipt／reviews、main dirty AGENTS與交接.html，不改產品、套件／lock、Actions、安全設定或規格核定。

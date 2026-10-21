@@ -1,0 +1,34 @@
+{
+  "schema": "rh-spec-source-map/1",
+  "sources": [
+    {
+      "id": "classic",
+      "repository": "monkey1sai/classic",
+      "commit": "103e6f6c9dd83545959d8e87d3f59f8de1f40ef0",
+      "databaseProfile": "m10-baseline-no-updates",
+      "capability": "xp-level-and-three-npc-numerical-loot-study",
+      "evidence": "../../qa/spec-unification-20261021/inputs/classic-source-lock.json"
+    },
+    {
+      "id": "wow",
+      "repository": "monkey1sai/azerothcore-wotlk",
+      "commit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+      "capability": "fixed-source-duel-subset-not-full-classes",
+      "evidence": "../../qa/spec-unification-20261021/inputs/contracts/source-binding.json"
+    },
+    {
+      "id": "ro",
+      "repository": "monkey1sai/rathena",
+      "commit": "e985006171d2eb320ee512a653f4c83aea3d81b6",
+      "capability": "scoped-pre-re-data-and-formula-adapter",
+      "evidence": "../../qa/spec-unification-20261021/inputs/contracts/source-binding.json"
+    }
+  ],
+  "claims": [
+    "sourceObservation",
+    "artifactEvidence",
+    "originalMapping",
+    "runtimeAcceptance"
+  ],
+  "publicationRights": "UNASSESSED_FOR_FULL_PRODUCT"
+}

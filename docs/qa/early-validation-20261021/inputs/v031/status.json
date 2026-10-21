@@ -1,0 +1,66 @@
+{
+  "schema": "rh-spec-state/1",
+  "specVersion": "RH-FOUNDATION-SPEC/0.3.1-draft",
+  "documentState": "AUTHOR_CHECKED_DRAFT",
+  "independentReview": "NOT_RUN",
+  "ownerApproval": "PENDING",
+  "productAcceptance": "NOT_RUN",
+  "releaseEnabled": false,
+  "decisions": [
+    {
+      "id": "D01",
+      "status": "PENDING"
+    },
+    {
+      "id": "D02",
+      "status": "PENDING"
+    },
+    {
+      "id": "D03",
+      "status": "PENDING"
+    },
+    {
+      "id": "D04",
+      "status": "PENDING"
+    },
+    {
+      "id": "D05",
+      "status": "PENDING"
+    },
+    {
+      "id": "D06",
+      "status": "PENDING"
+    }
+  ],
+  "components": [
+    {
+      "id": "v022",
+      "review": "HISTORICAL_SCOPED_AB_ACCEPTANCE_NOT_FULL_SPEC",
+      "implementation": "REFERENCE_MODEL_ONLY"
+    },
+    {
+      "id": "contracts-input",
+      "review": "ACCEPT_NAMED_DRAFT_SCOPE_ONLY",
+      "sha256": "b6620a8de7bd5373d1308435ce57e884fe68e9f87a9ab651145b6c2f86a953d6"
+    },
+    {
+      "id": "classic-study",
+      "implementation": "LOCAL_UNCOMMITTED_STUDY",
+      "review": "HELD_NOT_STARTED",
+      "verification": "HISTORICAL_AUTHOR_PRECHECK_57_VITEST_14_TOOLS_NOT_FUSION",
+      "note": "No native management or review launched in this task; unknown global watcher not attributed to an unlaunched review."
+    },
+    {
+      "id": "v03-new-content",
+      "implementation": "NOT_RUN",
+      "review": "NOT_RUN",
+      "verification": "DOCUMENT_CHECKS_ONLY"
+    }
+  ],
+  "earlyValidation": {
+    "architecture": "NOT_RUN",
+    "persistenceDomain": "NOT_RUN",
+    "persistencePlatform": "NOT_RUN",
+    "fullContent": "NOT_RUN"
+  }
+}

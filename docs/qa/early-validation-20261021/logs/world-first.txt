@@ -1,0 +1,13 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/archWorld.test.ts
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  13:38:35
+   Duration  783ms (transform 165ms, setup 0ms, import 200ms, tests 457ms, environment 0ms)
+

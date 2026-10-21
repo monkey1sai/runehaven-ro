@@ -1,0 +1,61 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/archWorld.test.ts -t movement cancellation
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+ ❯ tests/unit/archWorld.test.ts (12 tests | 1 failed | 11 skipped) 16ms
+     × movement cancellation is stamped at20ms regardless of frame partition 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > movement cancellation is stamped at20ms regardless of frame partition
+AssertionError: expected { …(10) } to deeply equal { …(10) }
+
+- Expected
++ Received
+
+@@ -6,11 +6,11 @@
+          "auras": [],
+          "cast": null,
+          "categoryCooldowns": {},
+          "cooldowns": {},
+          "dr": [],
+-         "gcdUntil": 19,
++         "gcdUntil": 0,
+          "health": 2357,
+          "id": "mage",
+          "name": "mage",
+          "resource": 16108,
+          "schoolLocks": {},
+@@ -38,11 +38,11 @@
+          "targetId": "sword",
+          "type": "cast-started",
+        },
+        {
+          "actorId": "mage",
+-         "at": 19,
++         "at": 0,
+          "detail": "manual",
+          "skillId": "mage/frost",
+          "targetId": "sword",
+          "type": "cast-cancelled",
+        },
+
+ ❯ tests/unit/archWorld.test.ts:51:44
+     49|  it('movement cancellation is stamped at20ms regardless of frame parti…
+     50|   const run=(split:boolean)=>{const w:any=create();act(w,'mage','frost…
+     51|   const a=run(false),b=run(true);expect(a).toEqual(b);expect(a.core.ev…
+       |                                            ^
+     52|  });
+     53|  it('melee start rejects range, and projectile launch rejects target b…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+   Start at  13:39:07
+   Duration  331ms (transform 145ms, setup 0ms, import 177ms, tests 16ms, environment 0ms)
+

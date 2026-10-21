@@ -1,0 +1,151 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run --maxWorkers=2
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+ ❯ .local/early/mutant-launch-los-hqUo2M/tests/unit/pvpProfiles.test.ts (0 test)
+ ❯ .local/early/mutant-receipt-order-DNLSbG/tests/unit/pvpProfiles.test.ts (0 test)
+ ❯ .local/early/mutant-launch-los-hqUo2M/tests/unit/archWorld.test.ts (13 tests | 2 failed) 501ms
+     × target walks around pillar: valid at start, LOS fails at launch without spending mana or damage 11ms
+     × melee start rejects range, and projectile launch rejects target beyond30m 4ms
+ ❯ .local/early/mutant-launch-los-hqUo2M/tests/unit/pvpCatalog.test.ts (0 test)
+ ❯ .local/early/mutant-receipt-order-DNLSbG/tests/unit/saveStudy.test.ts (8 tests | 2 failed) 20ms
+     × S0-02 commit2 response loss keeps pending; same batch replay installs900 exactly once 5ms
+     × receipt precedes revision check but never rolls store3 back to2; payload conflicts and invalid lease reject 2ms
+ ❯ .local/early/mutant-receipt-order-DNLSbG/tests/unit/pvpCatalog.test.ts (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  .local/early/mutant-launch-los-hqUo2M/tests/unit/pvpCatalog.test.ts [ .local/early/mutant-launch-los-hqUo2M/tests/unit/pvpCatalog.test.ts ]
+Error: Cannot find module '../../../tools/azerothcore/effective-source-lock.json' imported from D:/agyGame/.worktrees/early-validation-20261021/.local/early/mutant-launch-los-hqUo2M/src/data/pvp/catalog.ts
+ ❯ .local/early/mutant-launch-los-hqUo2M/src/data/pvp/catalog.ts:4:1
+      2| import { classifyDr, pvpDuration, type DrRule, type DrFamily, type Mec…
+      3| import bundle from './generated/ac-sql.json' with { type: 'json' };
+      4| import sourceLock from '../../../tools/azerothcore/effective-source-lo…
+       | ^
+      5|
+      6| export type Scalar = { kind: 'value'; value: number; unit: string } | …
+ ❯ .local/early/mutant-launch-los-hqUo2M/tests/unit/pvpCatalog.test.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  .local/early/mutant-launch-los-hqUo2M/tests/unit/pvpProfiles.test.ts [ .local/early/mutant-launch-los-hqUo2M/tests/unit/pvpProfiles.test.ts ]
+Error: Cannot find module '../../../tools/azerothcore/effective-source-lock.json' imported from D:/agyGame/.worktrees/early-validation-20261021/.local/early/mutant-launch-los-hqUo2M/src/data/pvp/catalog.ts
+ ❯ .local/early/mutant-launch-los-hqUo2M/src/data/pvp/catalog.ts:4:1
+      2| import { classifyDr, pvpDuration, type DrRule, type DrFamily, type Mec…
+      3| import bundle from './generated/ac-sql.json' with { type: 'json' };
+      4| import sourceLock from '../../../tools/azerothcore/effective-source-lo…
+       | ^
+      5|
+      6| export type Scalar = { kind: 'value'; value: number; unit: string } | …
+ ❯ .local/early/mutant-launch-los-hqUo2M/src/systems/pvp/profiles.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  .local/early/mutant-receipt-order-DNLSbG/tests/unit/pvpCatalog.test.ts [ .local/early/mutant-receipt-order-DNLSbG/tests/unit/pvpCatalog.test.ts ]
+Error: Cannot find module '../../../tools/azerothcore/effective-source-lock.json' imported from D:/agyGame/.worktrees/early-validation-20261021/.local/early/mutant-receipt-order-DNLSbG/src/data/pvp/catalog.ts
+ ❯ .local/early/mutant-receipt-order-DNLSbG/src/data/pvp/catalog.ts:4:1
+      2| import { classifyDr, pvpDuration, type DrRule, type DrFamily, type Mec…
+      3| import bundle from './generated/ac-sql.json' with { type: 'json' };
+      4| import sourceLock from '../../../tools/azerothcore/effective-source-lo…
+       | ^
+      5|
+      6| export type Scalar = { kind: 'value'; value: number; unit: string } | …
+ ❯ .local/early/mutant-receipt-order-DNLSbG/tests/unit/pvpCatalog.test.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  .local/early/mutant-receipt-order-DNLSbG/tests/unit/pvpProfiles.test.ts [ .local/early/mutant-receipt-order-DNLSbG/tests/unit/pvpProfiles.test.ts ]
+Error: Cannot find module '../../../tools/azerothcore/effective-source-lock.json' imported from D:/agyGame/.worktrees/early-validation-20261021/.local/early/mutant-receipt-order-DNLSbG/src/data/pvp/catalog.ts
+ ❯ .local/early/mutant-receipt-order-DNLSbG/src/data/pvp/catalog.ts:4:1
+      2| import { classifyDr, pvpDuration, type DrRule, type DrFamily, type Mec…
+      3| import bundle from './generated/ac-sql.json' with { type: 'json' };
+      4| import sourceLock from '../../../tools/azerothcore/effective-source-lo…
+       | ^
+      5|
+      6| export type Scalar = { kind: 'value'; value: number; unit: string } | …
+ ❯ .local/early/mutant-receipt-order-DNLSbG/src/systems/pvp/profiles.ts:2:1
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  .local/early/mutant-launch-los-hqUo2M/tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > target walks around pillar: valid at start, LOS fails at launch without spending mana or damage
+AssertionError: expected 2294 to be 2508 // Object.is equality
+
+- Expected
++ Received
+
+- 2508
++ 2294
+
+ ❯ .local/early/mutant-launch-los-hqUo2M/tests/unit/archWorld.test.ts:39:35
+     37|   const w:any=create(true);act(w,'mage','frost','sword');move(w,'sword…
+     38|   expect(w.snapshot().positions.sword).toEqual([30000,17000]);w.advanc…
+     39|   expect(actor(w,'sword').health).toBe(2508);expect(actor(w,'mage').re…
+       |                                   ^
+     40|   expect(w.snapshot().core.events.at(-1)).toMatchObject({type:'cast-fa…
+     41|   const before=w.snapshot();expect(act(w,'mage','frost','sword').reaso…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  .local/early/mutant-launch-los-hqUo2M/tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > melee start rejects range, and projectile launch rejects target beyond30m
+AssertionError: expected 2294 to be 2508 // Object.is equality
+
+- Expected
++ Received
+
+- 2508
++ 2294
+
+ ❯ .local/early/mutant-launch-los-hqUo2M/tests/unit/archWorld.test.ts:57:35
+     55|   const c:any=new StudyWorld({actors:[{id:'mage',profile:mage(),team:1…
+     56|   act(c,'mage','frost','sword');move(c,'sword',[1,0]);c.advanceTo(2000…
+     57|   expect(actor(c,'sword').health).toBe(2508);expect(c.snapshot().core.…
+       |                                   ^
+     58|  });
+     59| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  .local/early/mutant-receipt-order-DNLSbG/tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > S0-02 commit2 response loss keeps pending; same batch replay installs900 exactly once
+AssertionError: expected 'rejected' to be 'replayed' // Object.is equality
+
+Expected: "replayed"
+Received: "rejected"
+
+ ❯ .local/early/mutant-receipt-order-DNLSbG/tests/unit/saveStudy.test.ts:21:34
+     19|   expect(c.snapshot()).toMatchObject({pending:true,publications:1,stat…
+     20|   expect((await repo.readLatest()).state.carry.hp).toBe(900);
+     21|   expect((await c.retry()).kind).toBe('replayed');expect(c.snapshot())…
+       |                                  ^
+     22|   await c.commit(consumeBatch());expect(c.snapshot().publications).toB…
+     23|  });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  .local/early/mutant-receipt-order-DNLSbG/tests/unit/saveStudy.test.ts > S0-D real SaveRepository with only atomic store fault adapter > receipt precedes revision check but never rolls store3 back to2; payload conflicts and invalid lease reject
+AssertionError: expected 'rejected' to be 'replayed' // Object.is equality
+
+Expected: "replayed"
+Received: "rejected"
+
+ ❯ .local/early/mutant-receipt-order-DNLSbG/tests/unit/saveStudy.test.ts:26:70
+     24|  it('receipt precedes revision check but never rolls store3 back to2; …
+     25|   const {repo,c,lease,store}=await setup();await c.commit(killBatch())…
+     26|   expect((await repo.commitDurableBatch(consumeBatch(),lease)).kind).t…
+       |                                                                      ^
+     27|   const bad=structuredClone(consumeBatch());bad.post.carry.hp=901;
+     28|   expect((await repo.commitDurableBatch(prepareBatch(bad),lease)).code…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  6 failed | 24 passed (30)
+      Tests  4 failed | 420 passed (424)
+   Start at  13:51:02
+   Duration  3.50s (transform 811ms, setup 0ms, import 1.24s, tests 1.82s, environment 3ms)
+

@@ -1,0 +1,130 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/archWorld.test.ts
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+ ❯ tests/unit/archWorld.test.ts (11 tests | 11 failed) 10ms
+     × RO-derived frost lands for214; guard at1999 halves at impact; interrupt prevents it with cost/CD/lock 4ms
+     × fake-cast clears only owned GCD; empty interrupt costs but does not lock 1ms
+     × cannot borrow another actor book; rejected commands do not mutate core 0ms
+     × target walks around pillar: valid at start, LOS fails at launch without spending mana or damage 0ms
+     × swept radius collision blocks pillar penetration; moving caster cancels instead of launching 0ms
+     × melee start rejects range, and projectile launch rejects target beyond30m 0ms
+     × InterruptPriority survives offline advice, uses visible cast, costs100 and locks4000 0ms
+     × InterruptPriority survives timeout advice, uses visible cast, costs100 and locks4000 0ms
+     × InterruptPriority survives invalid advice, uses visible cast, costs100 and locks4000 1ms
+     × hidden cast cannot trigger BT and resource-starved companion cannot cheat 0ms
+     × same commands/time/seed give identical complete snapshots at30/60/144Hz and direct advance 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > RO-derived frost lands for214; guard at1999 halves at impact; interrupt prevents it with cost/CD/lock
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ tests/unit/archWorld.test.ts:15:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > fake-cast clears only owned GCD; empty interrupt costs but does not lock
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ tests/unit/archWorld.test.ts:25:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > cannot borrow another actor book; rejected commands do not mutate core
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ tests/unit/archWorld.test.ts:31:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > target walks around pillar: valid at start, LOS fails at launch without spending mana or damage
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ tests/unit/archWorld.test.ts:37:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > swept radius collision blocks pillar penetration; moving caster cancels instead of launching
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ tests/unit/archWorld.test.ts:44:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > melee start rejects range, and projectile launch rejects target beyond30m
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ tests/unit/archWorld.test.ts:50:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-04/05 actual shared-world replay and companion fallback > InterruptPriority survives offline advice, uses visible cast, costs100 and locks4000
+ FAIL  tests/unit/archWorld.test.ts > A0-04/05 actual shared-world replay and companion fallback > InterruptPriority survives timeout advice, uses visible cast, costs100 and locks4000
+ FAIL  tests/unit/archWorld.test.ts > A0-04/05 actual shared-world replay and companion fallback > InterruptPriority survives invalid advice, uses visible cast, costs100 and locks4000
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ tests/unit/archWorld.test.ts:59:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-04/05 actual shared-world replay and companion fallback > hidden cast cannot trigger BT and resource-starved companion cannot cheat
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ tests/unit/archWorld.test.ts:65:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-04/05 actual shared-world replay and companion fallback > same commands/time/seed give identical complete snapshots at30/60/144Hz and direct advance
+Error: NOT_IMPLEMENTED
+ ❯ new StudyWorld src/systems/archStudy/world.ts:1:58
+      1| export class StudyWorld { constructor(_config:any){throw new Error('NO…
+       |                                                          ^
+      2|
+ ❯ create tests/unit/archWorld.test.ts:6:58
+ ❯ run tests/unit/archWorld.test.ts:74:44
+ ❯ tests/unit/archWorld.test.ts:77:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed (11)
+   Start at  13:36:57
+   Duration  291ms (transform 100ms, setup 0ms, import 125ms, tests 10ms, environment 0ms)
+

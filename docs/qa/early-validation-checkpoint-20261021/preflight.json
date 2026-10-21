@@ -1,0 +1,21 @@
+{
+  "schema": "rh-early-checkpoint-preflight/1",
+  "base": "248031de62c35cafa3611e9de612903ae9e2b3be",
+  "candidateArtifacts": 105,
+  "candidateReceiptSha256": "6b779a6a4ddb2e0fd5020c0a1f1cacbcfff02779d1d1a05a23ccd3869537235c",
+  "protectedFiles": 327,
+  "drift": 0,
+  "stagedPaths": 0,
+  "originalTask": {
+    "path": "docs/current_task.md",
+    "sha256": "aa8f4107209851a6d97dd028e23e8170cc50c539c95694818fabc6bc4a3267c3",
+    "snapshot": "docs/qa/early-validation-checkpoint-20261021/inputs/current_task-before.md"
+  },
+  "scope": {
+    "commit": "AUTHORIZED",
+    "push": "AUTHORIZED_BUT_HELD_REQUIRED_REVIEW",
+    "PR": "NOT_AUTHORIZED",
+    "merge": "NOT_AUTHORIZED",
+    "review": "NOT_STARTED_NOT_NEWLY_AUTHORIZED"
+  }
+}
