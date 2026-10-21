@@ -19,7 +19,7 @@ function map(n:number,base:number,added:number,k:number,max:number,min=0){
  return base+Math.floor(added*n/(n+k));
 }
 export function freezeProfile(input:unknown):StudyProfile {
- if(!exact(input,['job','stats'])||!['swordsman','magician'].includes(String(input.job))||!exact(input.stats,statKeys))throw new Error('Invalid study profile');
+ if(!exact(input,['job','stats'])||typeof input.job!=='string'||!['swordsman','magician'].includes(input.job)||!exact(input.stats,statKeys))throw new Error('Invalid study profile');
  const stats={} as RoBaseStats;let spent=0,budget=ARCH.initialPoints;
  for(const key of statKeys){const n=input.stats[key];if(typeof n!=='number'||!Number.isInteger(n)||n<1||n>99)throw new Error('Invalid profile stat');stats[key]=n;for(let v=1;v<n;v++)spent+=getStatPointCost(v);}
  for(let lv=2;lv<=ARCH.baseLevel;lv++)budget+=getStatPointsGainedOnLevelUp(lv);

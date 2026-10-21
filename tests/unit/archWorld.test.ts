@@ -11,6 +11,22 @@ const act=(w:any,actorId:string,skill:string,targetId?:string)=>w.submit({seq:w.
 const actor=(w:any,id:string)=>w.snapshot().core.actors.find((a:any)=>a.id===id);
 const move=(w:any,id:string,direction:number[])=>w.submit({seq:w.snapshot().sequence+1,atMs:w.snapshot().core.now,type:'move',actorId:id,direction});
 describe('A0-02/03 true-core counterplay and spatial eligibility',()=>{
+ it.each(['interrupt','guard'])('records the visible threat and earliest legal %s response at t0 with zero prefix damage',skill=>{
+  const w=create();expect(act(w,'mage','frost','sword').ok).toBe(true);
+  expect(w.perceive('sword')[0].cast).toEqual({endsAt:2000,interruptible:true});
+  const threat=w.snapshot().events[0];
+  expect(threat).toMatchObject({atMs:0,ordinal:0,kind:'cast-started',actor:'mage',target:'sword',payload:{skillId:'mage/frost'}});
+  expect(threat.ruleRefs).toContain('src/systems/pvp/index.ts::PvpCombat.execute');
+  expect(w.snapshot().events.filter(e=>e.kind==='damage')).toEqual([]);
+  expect(()=>w.advanceTo(-1)).toThrow(/time/);
+  expect(act(w,'sword',skill,skill==='interrupt'?'mage':undefined).ok).toBe(true);
+  expect(w.snapshot().events[1]).toMatchObject({atMs:0,ordinal:1,kind:'cast-started',actor:'sword'});
+  w.advanceTo(2000);
+  expect(actor(w,'sword').health).toBe(skill==='interrupt'?2508:2401);
+  expect(actor(w,'sword').resource).toBe(skill==='interrupt'?900:1000);
+  expect(actor(w,'sword').cooldowns['sword/'+skill]).toBe(skill==='interrupt'?10000:30000);
+  expect(actor(w,'mage').schoolLocks).toEqual(skill==='interrupt'?{frost:4000}:{});
+ });
  it('RO-derived frost lands for214; guard at1999 halves at impact; interrupt prevents it with cost/CD/lock',()=>{
   const open:any=create();expect(act(open,'mage','frost','sword').ok).toBe(true);open.advanceTo(2000);
   expect(actor(open,'sword').health).toBe(2294);expect(actor(open,'mage').resource).toBe(15908);
@@ -84,6 +100,12 @@ describe('A0-04/05 actual shared-world replay and companion fallback',()=>{
    if(hz===null)w.advanceTo(10000);else{w.frame(0);for(let i=1;i<=hz*10;i++)w.frame(i*1000/hz);}
    return w.snapshot();};
   const expected=run(null);expect(expected.rng).toEqual({seed:1,combatCounter:0});
+  expect(expected.events).toHaveLength(expected.core.events.length);
+  expected.events.forEach((event:any,index:number)=>{
+   const raw=expected.core.events[index];
+   expect(event).toMatchObject({atMs:raw.at,ordinal:index,kind:raw.type,actor:raw.actorId,target:raw.targetId??null,payload:{skillId:raw.skillId??null,detail:raw.detail??null}});
+   expect(event.ruleRefs.length).toBeGreaterThan(0);
+  });
   for(const hz of [30,60,144])expect(run(hz)).toEqual(expected);
  });
 });

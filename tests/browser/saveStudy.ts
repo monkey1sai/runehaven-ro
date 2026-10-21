@@ -8,6 +8,13 @@ let store:any,repo:SaveRepository,coordinator:SaveCoordinator,lease:any,name:str
 const api={
  async acquire(n:string){name=n;lease=await acquireStudyWriter(name);return {writer:!!lease,locks:!!navigator.locks,indexedDB:!!indexedDB};},
  async initialize(){check(lease,'No writer');store=await IDBStudyStore.open(name);repo=new SaveRepository(store);await repo.create(lease);coordinator=new SaveCoordinator(repo,lease);await coordinator.recover();return coordinator.snapshot();},
+ async recoveryBarrier(){
+  const recovery=coordinator.recover();let rejected=false;
+  try{await coordinator.commit(killBatch(name));}catch(error){rejected=error instanceof Error&&error.message.includes('Recovery');}
+  await recovery;const latest=await repo.readLatest();
+  check(rejected&&latest.state.revision===0&&latest.receipts.length===0,'recovery must block a new batch before storage');
+  return {rejected,latest,published:coordinator.snapshot()};
+ },
  async commit(){const kill=await coordinator.commit(killBatch(name));check(kill.kind==='committed','kill commit');const potion=await coordinator.commit(consumeBatch(name));check(potion.kind==='committed','potion commit');return repo.readLatest();},
  async abortDeath(){const pending=coordinator.commit(deathBatch(name));store.close();const result=await pending;check(result.kind==='rejected','abort must be confirmed');return {result,published:coordinator.snapshot()};},
  async reopen(){store=await IDBStudyStore.open(name);repo=new SaveRepository(store);return repo.readLatest();},

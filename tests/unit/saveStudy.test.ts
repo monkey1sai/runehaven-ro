@@ -63,4 +63,28 @@ describe('S0-D real SaveRepository with only atomic store fault adapter',()=>{
   expect((await repo.commitDurableBatch(prepareBatch(wrong),lease)).code).toBe('ROOT_CONFLICT');
   const dup=structuredClone(consumeBatch());dup.post.assets.items.push('reward/0');expect(()=>prepareBatch(dup)).toThrow(/save/);
  });
+ it.each(['committed','outcome-unknown'])('blocks a new commit during recovery, preserving subsequent %s publication/retry',async outcome=>{
+  const {store,repo,c}=await setup();await c.commit(killBatch());
+  if(outcome==='outcome-unknown')store.failNext('after');
+  const recovery=c.recover();
+  await expect(c.commit(consumeBatch())).rejects.toThrow(/Recovery/);
+  await recovery;expect((await repo.readLatest()).state.revision).toBe(1);
+  expect((await c.commit(consumeBatch())).kind).toBe(outcome);
+  if(outcome==='outcome-unknown'){
+   expect(c.snapshot()).toMatchObject({pending:true,state:{revision:1,carry:{hp:700}}});
+   expect((await c.retry()).kind).toBe('replayed');
+  }
+  expect(c.snapshot()).toMatchObject({pending:false,publications:2,state:{revision:2,carry:{hp:900}}});
+  await c.commit(deathBatch());expect(c.snapshot()).toMatchObject({state:{revision:3,carry:{dead:true}},events:['Committed','Committed','Death']});
+ });
+ it('failed recovery retains an unknown batch and blocks writes until a successful recovery',async()=>{
+  const {store,repo,c}=await setup();await c.commit(killBatch());store.failNext('after');await c.commit(consumeBatch());
+  const recover=repo.recover.bind(repo);repo.recover=async()=>{throw new Error('read failed');};
+  await expect(c.recover()).rejects.toThrow('read failed');
+  expect(c.snapshot()).toMatchObject({pending:true,recoveryRequired:true,state:{revision:1}});
+  await expect(c.retry()).rejects.toThrow(/Recovery/);
+  repo.recover=recover;await c.recover();
+  expect(c.snapshot()).toMatchObject({pending:false,recoveryRequired:false,state:{revision:2,carry:{hp:900}}});
+  expect((await repo.readLatest()).receipts).toHaveLength(2);
+ });
 });

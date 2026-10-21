@@ -29,4 +29,10 @@ describe('A0-01 real RO derivation and original quantity mapping',()=>{
   const skills=skillsFor('a',p); skills[0].cost=999;
   expect(skillsFor('a',p)[0].cost).toBe(200);
  });
+ it.each([['swordsman'],new String('swordsman'),{toString:()=> 'swordsman'}])('rejects coercible non-string jobs without freezing caller objects',job=>{
+  const input={...swordInput(),job};
+  expect(()=>freezeProfile(input)).toThrow(/profile/);
+  expect(Object.isFrozen(job)).toBe(false);expect(Object.isFrozen(input.stats)).toBe(false);
+  expect(input.job).toBe(job);
+ });
 });

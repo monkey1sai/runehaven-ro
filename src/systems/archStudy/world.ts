@@ -4,6 +4,7 @@ import { PvpFrameClock } from '../../ui/pvp-clock';
 import { skillsFor, type StudyProfile } from './profile';
 import { SpatialStudy, type Point } from './space';
 import { InterruptCompanion, type PerceivedActor } from './companion';
+import { projectStudyEvents } from './events';
 interface StudyActor {id:string;profile:StudyProfile;team:number;position:Point}
 type Input = (Command | {type:'move';actorId:string;direction:Point}) & {seq:number;atMs:number};
 export class StudyWorld {
@@ -54,6 +55,6 @@ export class StudyWorld {
   }
  }
  frame(timestamp:number){if(!Number.isFinite(timestamp)||timestamp<0)throw new Error('Invalid frame');this.#frameElapsed+=this.#clock.tick(timestamp);this.advanceTo(this.#frameElapsed);}
- snapshot(){return {profile:ARCH.profile,mode:ARCH.mode,core:this.#core.snapshot(),...this.#space.snapshot(),profiles:this.#actors.map(a=>({id:a.id,team:a.team,profile:structuredClone(a.profile)})),sequence:this.#sequence,nextStep:this.#nextStep,companion:this.#companion?.snapshot()??null,rng:{seed:ARCH.seed,combatCounter:0}};}
+ snapshot(){const core=this.#core.snapshot();return {profile:ARCH.profile,mode:ARCH.mode,core,events:projectStudyEvents(core.events),...this.#space.snapshot(),profiles:this.#actors.map(a=>({id:a.id,team:a.team,profile:structuredClone(a.profile)})),sequence:this.#sequence,nextStep:this.#nextStep,companion:this.#companion?.snapshot()??null,rng:{seed:ARCH.seed,combatCounter:0}};}
  adviceStatus(){return this.#companion?.adviceStatus()??'disabled';}
 }

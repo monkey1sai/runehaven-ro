@@ -2,10 +2,16 @@ import {SaveRepository} from './repository';
 import type {DurableBatch,StudyState,CommitResult} from './types';
 /** Session-local publication gate; repository remains the only durable authority. */
 export class SaveCoordinator {
- #state:StudyState|null=null;#pending:DurableBatch|null=null;#generation=0;#publications=0;#events:string[]=[];
+ #state:StudyState|null=null;#pending:DurableBatch|null=null;#generation=0;#publications=0;#events:string[]=[];#ready=false;
  constructor(private repo:SaveRepository,private lease:object){}
- async recover(){const generation=++this.#generation;const state=await this.repo.recover();if(generation===this.#generation){this.#state=state;this.#pending=null;}return structuredClone(state);}
+ async recover(){
+  const generation=++this.#generation;this.#ready=false;
+  const state=await this.repo.recover();
+  if(generation===this.#generation){this.#state=state;this.#pending=null;this.#ready=true;}
+  return structuredClone(state);
+ }
  async commit(batch:DurableBatch):Promise<CommitResult>{
+  if(!this.#ready)throw new Error('Recovery required before commit');
   if(this.#pending&&this.#pending!==batch)throw new Error('Another batch pending');
   if(!this.#state)throw new Error('Recover before commit');
   this.#pending=batch;const generation=this.#generation;
@@ -23,5 +29,5 @@ export class SaveCoordinator {
   return result;
  }
  retry(){if(!this.#pending)throw new Error('No pending batch');return this.commit(this.#pending);}
- snapshot(){return structuredClone({state:this.#state,pending:this.#pending!==null,generation:this.#generation,publications:this.#publications,events:this.#events});}
+ snapshot(){return structuredClone({state:this.#state,pending:this.#pending!==null,recoveryRequired:!this.#ready,generation:this.#generation,publications:this.#publications,events:this.#events});}
 }
