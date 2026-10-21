@@ -1,0 +1,13 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/archProfile.test.ts
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  13:35:25
+   Duration  279ms (transform 105ms, setup 0ms, import 131ms, tests 7ms, environment 0ms)
+

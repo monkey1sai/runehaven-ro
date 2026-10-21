@@ -1,0 +1,7 @@
+### Error
+Error: page.evaluate: Error: NOT_IMPLEMENTED
+    at acquireStudyWriter (http://127.0.0.1:5191/src/systems/saveStudy/lease.ts:2:9)
+    at Object.acquire (http://127.0.0.1:5191/tests/browser/saveStudy.ts:13:19)
+    at eval (eval at evaluate (:368:30), <anonymous>:1:17)
+    at UtilityScript.evaluate (<anonymous>:370:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)

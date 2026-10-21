@@ -1,0 +1,33 @@
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021/.local/early/mutant-launch-los-hqUo2M
+
+ ❯ tests/unit/archWorld.test.ts (13 tests | 1 failed | 12 skipped) 13ms
+     × target walks around pillar: valid at start, LOS fails at launch without spending mana or damage 12ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 skipped (13)
+   Start at  13:51:00
+   Duration  307ms (transform 132ms, setup 0ms, import 165ms, tests 13ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/archWorld.test.ts > A0-02/03 true-core counterplay and spatial eligibility > target walks around pillar: valid at start, LOS fails at launch without spending mana or damage
+AssertionError: expected 2294 to be 2508 // Object.is equality
+
+- Expected
++ Received
+
+- 2508
++ 2294
+
+ ❯ tests/unit/archWorld.test.ts:39:35
+     37|   const w:any=create(true);act(w,'mage','frost','sword');move(w,'sword…
+     38|   expect(w.snapshot().positions.sword).toEqual([30000,17000]);w.advanc…
+     39|   expect(actor(w,'sword').health).toBe(2508);expect(actor(w,'mage').re…
+       |                                   ^
+     40|   expect(w.snapshot().core.events.at(-1)).toMatchObject({type:'cast-fa…
+     41|   const before=w.snapshot();expect(act(w,'mage','frost','sword').reaso…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+

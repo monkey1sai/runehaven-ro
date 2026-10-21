@@ -1,0 +1,1365 @@
+{
+  "schema": "rh-v03-traceability/1",
+  "note": "84 plan rows at different overlapping granularity; not 84 independent requirements or executed tests. 56 requirements/44 AT remain baseline identities.",
+  "requirements": [
+    {
+      "id": "FR-PRD-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-PRD-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-PRD-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-PRD-004",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-LOOP-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SRC-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SRC-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SRC-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CTL-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SPC-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SPC-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SPC-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SPC-004",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-004",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-005",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-006",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-007",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-008",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-009",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-010",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-CBT-011",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-GRW-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-GRW-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-GRW-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-JOB-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ITM-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ITM-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ITM-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ECO-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ECO-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ECO-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ECO-004",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-PVE-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-PVE-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-AI-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-AI-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-AI-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-AI-004",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-UX-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-UX-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SAV-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SAV-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SAV-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-SAV-004",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ARC-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-ARC-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-DET-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-DET-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "NFR-001",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "NFR-002",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "NFR-003",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "NFR-004",
+      "document": "SPEC.md"
+    },
+    {
+      "id": "FR-GATE-001",
+      "document": "SPEC.md"
+    }
+  ],
+  "cases": [
+    {
+      "id": "AT-01",
+      "family": "AT",
+      "requirements": [
+        "FR-PRD-001",
+        "FR-PRD-002",
+        "FR-PRD-003",
+        "FR-SRC-001",
+        "FR-SRC-002",
+        "FR-SRC-003"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-02",
+      "family": "AT",
+      "requirements": [
+        "FR-PRD-004",
+        "FR-JOB-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-03",
+      "family": "AT",
+      "requirements": [
+        "FR-LOOP-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-04",
+      "family": "AT",
+      "requirements": [
+        "FR-CTL-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-05",
+      "family": "AT",
+      "requirements": [
+        "FR-SPC-001",
+        "FR-SPC-002",
+        "FR-DET-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-06",
+      "family": "AT",
+      "requirements": [
+        "FR-SPC-003",
+        "FR-SPC-004"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-07",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-001",
+        "FR-CBT-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-08",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-003"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-09",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-004"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-10",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-005"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-11",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-006"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-12",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-007",
+        "FR-CBT-008"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-13",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-009",
+        "FR-CBT-011"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-14",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-010",
+        "FR-DET-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-15",
+      "family": "AT",
+      "requirements": [
+        "FR-GRW-001",
+        "FR-GRW-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-16",
+      "family": "AT",
+      "requirements": [
+        "FR-GRW-003"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-17",
+      "family": "AT",
+      "requirements": [
+        "FR-ITM-001",
+        "FR-ITM-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-18",
+      "family": "AT",
+      "requirements": [
+        "FR-ITM-003"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-19",
+      "family": "AT",
+      "requirements": [
+        "FR-ECO-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-20",
+      "family": "AT",
+      "requirements": [
+        "FR-ECO-002",
+        "FR-ECO-003"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-21",
+      "family": "AT",
+      "requirements": [
+        "FR-ECO-004"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-22",
+      "family": "AT",
+      "requirements": [
+        "FR-PVE-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-23",
+      "family": "AT",
+      "requirements": [
+        "FR-PVE-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-24",
+      "family": "AT",
+      "requirements": [
+        "FR-AI-001",
+        "FR-AI-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-25",
+      "family": "AT",
+      "requirements": [
+        "FR-AI-003",
+        "FR-AI-004"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-26",
+      "family": "AT",
+      "requirements": [
+        "FR-UX-001",
+        "FR-UX-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-27",
+      "family": "AT",
+      "requirements": [
+        "FR-SAV-001",
+        "FR-SAV-003"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-28",
+      "family": "AT",
+      "requirements": [
+        "FR-SAV-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-29",
+      "family": "AT",
+      "requirements": [
+        "FR-SAV-004"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-30",
+      "family": "AT",
+      "requirements": [
+        "FR-ARC-001",
+        "FR-ARC-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-31",
+      "family": "AT",
+      "requirements": [
+        "NFR-001",
+        "NFR-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-32",
+      "family": "AT",
+      "requirements": [
+        "NFR-003"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-33",
+      "family": "AT",
+      "requirements": [
+        "NFR-004"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-34",
+      "family": "AT",
+      "requirements": [
+        "FR-GATE-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-35",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-009",
+        "FR-CBT-011",
+        "FR-GRW-003",
+        "FR-SPC-004",
+        "FR-AI-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-36",
+      "family": "AT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-SAV-003",
+        "FR-ECO-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-37",
+      "family": "AT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-CBT-003"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-38",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-002",
+        "FR-CBT-005",
+        "FR-DET-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-39",
+      "family": "AT",
+      "requirements": [
+        "FR-ECO-002",
+        "FR-ECO-003",
+        "FR-ECO-004"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-40",
+      "family": "AT",
+      "requirements": [
+        "FR-DET-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-41",
+      "family": "AT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-PVE-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-42",
+      "family": "AT",
+      "requirements": [
+        "FR-ITM-003",
+        "FR-CBT-001"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-43",
+      "family": "AT",
+      "requirements": [
+        "FR-PRD-004",
+        "FR-SAV-002"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "AT-44",
+      "family": "AT",
+      "requirements": [
+        "FR-CBT-006",
+        "FR-CBT-008"
+      ],
+      "status": "NOT_RUN",
+      "document": "ACCEPTANCE.md"
+    },
+    {
+      "id": "SRC-01",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PRD-001",
+        "FR-PRD-002",
+        "FR-PRD-003",
+        "FR-SRC-001",
+        "FR-SRC-002",
+        "FR-SRC-003",
+        "FR-ARC-001",
+        "FR-ARC-002",
+        "FR-GATE-001"
+      ],
+      "baselineAT": [
+        "AT-01",
+        "AT-30",
+        "AT-34"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SRC-02",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PRD-001",
+        "FR-PRD-002",
+        "FR-PRD-003",
+        "FR-SRC-001",
+        "FR-SRC-002",
+        "FR-SRC-003",
+        "FR-PRD-004",
+        "FR-JOB-001",
+        "FR-ARC-001",
+        "FR-ARC-002"
+      ],
+      "baselineAT": [
+        "AT-01",
+        "AT-02",
+        "AT-30"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SRC-03",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PRD-001",
+        "FR-PRD-002",
+        "FR-PRD-003",
+        "FR-SRC-001",
+        "FR-SRC-002",
+        "FR-SRC-003",
+        "FR-GATE-001"
+      ],
+      "baselineAT": [
+        "AT-01",
+        "AT-34"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SRC-04",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PRD-004",
+        "FR-JOB-001",
+        "FR-CBT-004",
+        "FR-ITM-003",
+        "FR-CBT-001",
+        "FR-SAV-002"
+      ],
+      "baselineAT": [
+        "AT-02",
+        "AT-09",
+        "AT-42",
+        "AT-43"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SRC-05",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PRD-004",
+        "FR-JOB-001"
+      ],
+      "baselineAT": [
+        "AT-02"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SRC-06",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PRD-001",
+        "FR-PRD-002",
+        "FR-PRD-003",
+        "FR-SRC-001",
+        "FR-SRC-002",
+        "FR-SRC-003",
+        "FR-ARC-001",
+        "FR-ARC-002",
+        "NFR-003"
+      ],
+      "baselineAT": [
+        "AT-01",
+        "AT-30",
+        "AT-32"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-01",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-002"
+      ],
+      "baselineAT": [
+        "AT-28"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-02",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-CBT-003"
+      ],
+      "baselineAT": [
+        "AT-37"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-03",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-CBT-003"
+      ],
+      "baselineAT": [
+        "AT-37"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-04",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-SAV-003",
+        "FR-ECO-001"
+      ],
+      "baselineAT": [
+        "AT-36"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-05",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-PVE-002"
+      ],
+      "baselineAT": [
+        "AT-41"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-06",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-SAV-003",
+        "FR-ECO-001"
+      ],
+      "baselineAT": [
+        "AT-28",
+        "AT-36"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-07",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-002",
+        "FR-SAV-003",
+        "FR-ECO-001",
+        "FR-CBT-002",
+        "FR-CBT-005",
+        "FR-DET-002"
+      ],
+      "baselineAT": [
+        "AT-28",
+        "AT-36",
+        "AT-38"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-08",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-004"
+      ],
+      "baselineAT": [
+        "AT-29"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-09",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SAV-001",
+        "FR-SAV-003"
+      ],
+      "baselineAT": [
+        "AT-27"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "SAV-10",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PRD-004",
+        "FR-SAV-002"
+      ],
+      "baselineAT": [
+        "AT-43"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "AI-01",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-AI-001",
+        "FR-AI-002"
+      ],
+      "baselineAT": [
+        "AT-24"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "AI-02",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-AI-001",
+        "FR-AI-002"
+      ],
+      "baselineAT": [
+        "AT-24"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "AI-03",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-AI-001",
+        "FR-AI-002",
+        "FR-SAV-004"
+      ],
+      "baselineAT": [
+        "AT-24",
+        "AT-29"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "AI-04",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PVE-001",
+        "FR-AI-001",
+        "FR-AI-002",
+        "FR-AI-003",
+        "FR-AI-004"
+      ],
+      "baselineAT": [
+        "AT-22",
+        "AT-24",
+        "AT-25"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "AI-05",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-AI-001",
+        "FR-AI-002",
+        "FR-AI-003",
+        "FR-AI-004",
+        "NFR-004"
+      ],
+      "baselineAT": [
+        "AT-24",
+        "AT-25",
+        "AT-33"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "AI-06",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-AI-003",
+        "FR-AI-004"
+      ],
+      "baselineAT": [
+        "AT-25"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "AI-07",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-AI-003",
+        "FR-AI-004",
+        "FR-SAV-002"
+      ],
+      "baselineAT": [
+        "AT-25",
+        "AT-28"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "AI-08",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-AI-001",
+        "FR-AI-002"
+      ],
+      "baselineAT": [
+        "AT-24"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "X-01",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-AI-001",
+        "FR-AI-002",
+        "FR-SAV-002",
+        "FR-SAV-003",
+        "FR-ECO-001",
+        "FR-CBT-003",
+        "FR-CBT-002",
+        "FR-CBT-005",
+        "FR-DET-002"
+      ],
+      "baselineAT": [
+        "AT-24",
+        "AT-28",
+        "AT-36",
+        "AT-37",
+        "AT-38"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "X-02",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-CBT-003",
+        "FR-AI-003",
+        "FR-AI-004",
+        "FR-SAV-004",
+        "FR-SAV-002",
+        "FR-PVE-002"
+      ],
+      "baselineAT": [
+        "AT-08",
+        "AT-25",
+        "AT-29",
+        "AT-41"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "X-03",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-PRD-004",
+        "FR-JOB-001",
+        "FR-CBT-004",
+        "FR-ITM-003",
+        "FR-CBT-001",
+        "FR-SAV-002"
+      ],
+      "baselineAT": [
+        "AT-02",
+        "AT-09",
+        "AT-18",
+        "AT-42",
+        "AT-43"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "X-04",
+      "family": "CONTRACT",
+      "requirements": [
+        "FR-SPC-001",
+        "FR-SPC-002",
+        "FR-DET-002",
+        "FR-CBT-001",
+        "FR-CBT-002",
+        "FR-AI-001",
+        "FR-AI-002",
+        "FR-CBT-005"
+      ],
+      "baselineAT": [
+        "AT-05",
+        "AT-07",
+        "AT-24",
+        "AT-38"
+      ],
+      "status": "NOT_RUN",
+      "document": "AI-SAVE.md"
+    },
+    {
+      "id": "FS-01",
+      "family": "FS",
+      "requirements": [
+        "FR-ITM-001",
+        "FR-ITM-002",
+        "FR-ARC-001",
+        "FR-ARC-002"
+      ],
+      "baselineAT": [
+        "AT-17",
+        "AT-30"
+      ],
+      "status": "NOT_RUN",
+      "document": "FUSION.md"
+    },
+    {
+      "id": "FS-02",
+      "family": "FS",
+      "requirements": [
+        "FR-SPC-001",
+        "FR-SPC-002",
+        "FR-DET-002",
+        "FR-CBT-004",
+        "FR-CBT-006"
+      ],
+      "baselineAT": [
+        "AT-05",
+        "AT-09",
+        "AT-11"
+      ],
+      "status": "NOT_RUN",
+      "document": "FUSION.md"
+    },
+    {
+      "id": "FS-03",
+      "family": "FS",
+      "requirements": [
+        "FR-PRD-004",
+        "FR-JOB-001",
+        "FR-CBT-003",
+        "FR-ITM-003"
+      ],
+      "baselineAT": [
+        "AT-02",
+        "AT-08",
+        "AT-18"
+      ],
+      "status": "NOT_RUN",
+      "document": "FUSION.md"
+    },
+    {
+      "id": "FS-04",
+      "family": "FS",
+      "requirements": [
+        "FR-GRW-001",
+        "FR-GRW-002",
+        "FR-GRW-003",
+        "FR-ITM-001",
+        "FR-ITM-002",
+        "FR-ITM-003"
+      ],
+      "baselineAT": [
+        "AT-15",
+        "AT-16",
+        "AT-17",
+        "AT-18"
+      ],
+      "status": "NOT_RUN",
+      "document": "FUSION.md"
+    },
+    {
+      "id": "FS-05",
+      "family": "FS",
+      "requirements": [
+        "FR-CBT-004",
+        "FR-ITM-003",
+        "FR-CBT-001"
+      ],
+      "baselineAT": [
+        "AT-09",
+        "AT-42"
+      ],
+      "status": "NOT_RUN",
+      "document": "FUSION.md"
+    },
+    {
+      "id": "FS-06",
+      "family": "FS",
+      "requirements": [
+        "FR-LOOP-001",
+        "FR-ECO-001",
+        "FR-AI-001",
+        "FR-AI-002",
+        "FR-SAV-002",
+        "FR-SAV-004",
+        "FR-SAV-003",
+        "FR-CBT-003",
+        "FR-CBT-002",
+        "FR-CBT-005",
+        "FR-DET-002"
+      ],
+      "baselineAT": [
+        "AT-03",
+        "AT-19",
+        "AT-24",
+        "AT-28",
+        "AT-29",
+        "AT-36",
+        "AT-37",
+        "AT-38"
+      ],
+      "status": "NOT_RUN",
+      "document": "FUSION.md"
+    },
+    {
+      "id": "F1-01",
+      "family": "F1",
+      "requirements": [
+        "FR-CBT-009",
+        "FR-CBT-011",
+        "FR-GRW-003",
+        "FR-SPC-004",
+        "FR-AI-002",
+        "FR-CBT-004",
+        "FR-CBT-007",
+        "FR-CBT-008"
+      ],
+      "baselineAT": [
+        "AT-35",
+        "AT-09",
+        "AT-12"
+      ],
+      "status": "NOT_RUN",
+      "document": "F1-ACCEPTANCE.md"
+    },
+    {
+      "id": "F1-02",
+      "family": "F1",
+      "requirements": [
+        "FR-CBT-009",
+        "FR-CBT-011",
+        "FR-GRW-003",
+        "FR-SPC-004",
+        "FR-AI-002",
+        "FR-CBT-004",
+        "FR-CBT-007",
+        "FR-CBT-008"
+      ],
+      "baselineAT": [
+        "AT-35",
+        "AT-09",
+        "AT-12"
+      ],
+      "status": "NOT_RUN",
+      "document": "F1-ACCEPTANCE.md"
+    },
+    {
+      "id": "F1-03",
+      "family": "F1",
+      "requirements": [
+        "FR-CBT-009",
+        "FR-CBT-011",
+        "FR-GRW-003",
+        "FR-SPC-004",
+        "FR-AI-002",
+        "FR-CBT-006",
+        "FR-CBT-007",
+        "FR-CBT-008"
+      ],
+      "baselineAT": [
+        "AT-35",
+        "AT-11",
+        "AT-12",
+        "AT-13"
+      ],
+      "status": "NOT_RUN",
+      "document": "F1-ACCEPTANCE.md"
+    },
+    {
+      "id": "F1-04",
+      "family": "F1",
+      "requirements": [
+        "FR-CBT-009",
+        "FR-CBT-011",
+        "FR-GRW-003",
+        "FR-SPC-004",
+        "FR-AI-002",
+        "FR-SPC-001",
+        "FR-SPC-002",
+        "FR-DET-002",
+        "FR-SPC-003"
+      ],
+      "baselineAT": [
+        "AT-35",
+        "AT-05",
+        "AT-06"
+      ],
+      "status": "NOT_RUN",
+      "document": "F1-ACCEPTANCE.md"
+    },
+    {
+      "id": "F1-05",
+      "family": "F1",
+      "requirements": [
+        "FR-CBT-009",
+        "FR-CBT-011",
+        "FR-GRW-003",
+        "FR-SPC-004",
+        "FR-AI-002",
+        "FR-AI-001"
+      ],
+      "baselineAT": [
+        "AT-35",
+        "AT-24"
+      ],
+      "status": "NOT_RUN",
+      "document": "F1-ACCEPTANCE.md"
+    },
+    {
+      "id": "F1-06",
+      "family": "F1",
+      "requirements": [
+        "FR-CBT-009",
+        "FR-CBT-011",
+        "FR-GRW-003",
+        "FR-SPC-004",
+        "FR-AI-002",
+        "FR-ITM-001",
+        "FR-ITM-002"
+      ],
+      "baselineAT": [
+        "AT-35",
+        "AT-16",
+        "AT-17"
+      ],
+      "status": "NOT_RUN",
+      "document": "F1-ACCEPTANCE.md"
+    }
+  ]
+}

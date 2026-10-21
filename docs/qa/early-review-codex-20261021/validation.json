@@ -1,0 +1,246 @@
+{
+  "schema": "rh-early-review-validation/1",
+  "at": "2026-10-21T07:43:57.159Z",
+  "base": "248031de62c35cafa3611e9de612903ae9e2b3be",
+  "initialCandidate": "cf374d97f0a39ac084fe315c2b4e705c33344156",
+  "status": "REPAIRS_AND_AUTHOR_CHECKS_RECORDED",
+  "checks": {
+    "vitest": 172,
+    "tools": 3,
+    "build": "PASS",
+    "runtime": "PASS_BOUNDED_A0_S0_RUNTIME"
+  },
+  "preservation": {
+    "priorReceipt": {
+      "path": "docs/qa/early-validation-20261021/validation.json",
+      "sha256": "6b779a6a4ddb2e0fd5020c0a1f1cacbcfff02779d1d1a05a23ccd3869537235c"
+    },
+    "historicalArtifacts": 105,
+    "preservedCount": 98,
+    "changedByReview": [
+      {
+        "path": "src/systems/archStudy/profile.ts",
+        "before": "221977bf7fb81a0b4fb9273ef974d36c9f79375dc4afc98d94d82b4f30a72ee1",
+        "after": "bfc4072d0663121bf63506de04ec42abfd4210d6e10d160c97499087fd9bbfdf"
+      },
+      {
+        "path": "src/systems/archStudy/world.ts",
+        "before": "96532def41a6b9a4812add17f2733f3db0b771336d56774d20390955d9a96590",
+        "after": "74dadf9e80f037c796d8b7aacf6cdc97694cef63fab64c222fb2dedbd6d51efe"
+      },
+      {
+        "path": "src/systems/saveStudy/coordinator.ts",
+        "before": "48dc31f98537d1f50815910444011a72683212c6046657758ba6984c1c04ea12",
+        "after": "48205bc1bc4bb839497e245925517db84a90d4c5947ec5cffa1db5d0ac135aae"
+      },
+      {
+        "path": "tests/browser/saveStudy.ts",
+        "before": "05358eaa53d874fb705cdf657bdaf5b0aad3bbf8b58df422405d322333f79570",
+        "after": "c1914173da53597e2972898bb3f4565bcc75269f9b7f49c8c797b68d55855e1c"
+      },
+      {
+        "path": "tests/unit/archProfile.test.ts",
+        "before": "12e2d7ab0b99ad3029990bf35530fe3fb0ee9373589d4b9b5bc630e73f83761a",
+        "after": "334ecd95657c5b980e49b9e1221e0e5be5a216967ef3efbe23e4543251c09ce8"
+      },
+      {
+        "path": "tests/unit/archWorld.test.ts",
+        "before": "13151328cdc3710faf5492cab0e7dfa743ab46b8c00675e8eb862b0ed13a29bc",
+        "after": "af4d803a4e38f9d40cb228e5465b408f22a3562529039207b3fead6b2841e7a8"
+      },
+      {
+        "path": "tests/unit/saveStudy.test.ts",
+        "before": "4c9795e299fa02f70919b87e373744259318ab71e86048354293f8b483516c9d",
+        "after": "75467b37513d87a5419cd79775d31d234dccda93a7004ac9ded3c3079365a61b"
+      }
+    ],
+    "protectedCount": 327,
+    "protectedDrift": 0,
+    "mainDirty": "UNCHANGED_HASHES"
+  },
+  "runtimeSourceHashes": [
+    {
+      "path": "src/config/archStudy.ts",
+      "sha256": "926dabe1b3e86050aa8045f67a9be297b4a5dea4ccd9fed4745f91b2de17bcb9"
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "sha256": "bfc4072d0663121bf63506de04ec42abfd4210d6e10d160c97499087fd9bbfdf"
+    },
+    {
+      "path": "src/systems/archStudy/events.ts",
+      "sha256": "56401c8c1f00dd31a576e39747d2177e061b99c11da6d142a6b07c0561ad2ca0"
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "sha256": "74dadf9e80f037c796d8b7aacf6cdc97694cef63fab64c222fb2dedbd6d51efe"
+    },
+    {
+      "path": "src/systems/archStudy/companion.ts",
+      "sha256": "59519ee1818f52953984213eb5cb8ec2bda9f535b5bf124576e40bee80875976"
+    },
+    {
+      "path": "src/systems/archStudy/space.ts",
+      "sha256": "6e96aee3431c4d064fd94886829bc05cbbbbdfef5a87b015da0f9c3e7cbd7e89"
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "sha256": "5752d3da95d5dbec2ce7a3d61d60313a55b68c6c8d87db6f8f6ae4d188e59bab"
+    },
+    {
+      "path": "src/ui/pvp-clock.ts",
+      "sha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239"
+    },
+    {
+      "path": "src/systems/saveStudy/coordinator.ts",
+      "sha256": "48205bc1bc4bb839497e245925517db84a90d4c5947ec5cffa1db5d0ac135aae"
+    },
+    {
+      "path": "src/systems/saveStudy/repository.ts",
+      "sha256": "d307898eeffc87a60c8292ecf6a2a1870ed4f869d97874ff9eadd3cba88ecb7f"
+    },
+    {
+      "path": "src/systems/saveStudy/indexedDb.ts",
+      "sha256": "e4c3ed83dcf5576dbda993b2e69615a009ce4590a2d3bb2c749b16c48f481ca7"
+    },
+    {
+      "path": "src/systems/saveStudy/lease.ts",
+      "sha256": "e8816e91217d6d05f09d0996053ffd58e65b798b63c0d188df51baf974b3c276"
+    },
+    {
+      "path": "tests/browser/saveStudy.ts",
+      "sha256": "c1914173da53597e2972898bb3f4565bcc75269f9b7f49c8c797b68d55855e1c"
+    },
+    {
+      "path": "tools/azerothcore/source-lock.json",
+      "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580"
+    },
+    {
+      "path": "tools/azerothcore/effective-source-lock.json",
+      "sha256": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b"
+    },
+    {
+      "path": "tools/rathena/source-lock.json",
+      "sha256": "841438a761412998dbef41a34adad0b746c8a390cfb26bfc98edd44aca93b218"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/verify-runtime.mjs",
+      "sha256": "9d872053d8b52f5b5cc59e43841702079d04ad5192b2a64ae627463fdcc65858"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/current_task.md",
+      "bytes": 28254,
+      "sha256": "9400e18690a9d02dca95293824176f95f86f9f23492e7568601447f24b82ad4b"
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "bytes": 3931,
+      "sha256": "bfc4072d0663121bf63506de04ec42abfd4210d6e10d160c97499087fd9bbfdf"
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "bytes": 5173,
+      "sha256": "74dadf9e80f037c796d8b7aacf6cdc97694cef63fab64c222fb2dedbd6d51efe"
+    },
+    {
+      "path": "src/systems/saveStudy/coordinator.ts",
+      "bytes": 2003,
+      "sha256": "48205bc1bc4bb839497e245925517db84a90d4c5947ec5cffa1db5d0ac135aae"
+    },
+    {
+      "path": "tests/browser/saveStudy.ts",
+      "bytes": 2744,
+      "sha256": "c1914173da53597e2972898bb3f4565bcc75269f9b7f49c8c797b68d55855e1c"
+    },
+    {
+      "path": "tests/unit/archProfile.test.ts",
+      "bytes": 2776,
+      "sha256": "334ecd95657c5b980e49b9e1221e0e5be5a216967ef3efbe23e4543251c09ce8"
+    },
+    {
+      "path": "tests/unit/archWorld.test.ts",
+      "bytes": 9326,
+      "sha256": "af4d803a4e38f9d40cb228e5465b408f22a3562529039207b3fead6b2841e7a8"
+    },
+    {
+      "path": "tests/unit/saveStudy.test.ts",
+      "bytes": 7361,
+      "sha256": "75467b37513d87a5419cd79775d31d234dccda93a7004ac9ded3c3079365a61b"
+    },
+    {
+      "path": "src/systems/archStudy/events.ts",
+      "bytes": 1034,
+      "sha256": "56401c8c1f00dd31a576e39747d2177e061b99c11da6d142a6b07c0561ad2ca0"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/.gitattributes",
+      "bytes": 14,
+      "sha256": "41ac01e0af44f82e7ff2bc8642b67a0593a9592020e925d21652ad1f90615893"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/initial-review.md",
+      "bytes": 3094,
+      "sha256": "0d3d89b7cdbcd69387bcb29049bb09070d9ff8022353976b9663508dffe5467a"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/platform-summary.png",
+      "bytes": 632991,
+      "sha256": "2c8a16a6f59a102e560afb160030d61cc43fe10d1bd8db8fe7fddade8265d21e"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/README.md",
+      "bytes": 5254,
+      "sha256": "03552ac6ccbcd048ce1c7d27b79348235b87b68142d3a50089ea4f7569a0c6c7"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/runtime.json",
+      "bytes": 113869,
+      "sha256": "0de3dff62afd1b3a88df174f30c0b540a1ac793a9904dcba460a5be2037731b1"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/verify-runtime.mjs",
+      "bytes": 8045,
+      "sha256": "9d872053d8b52f5b5cc59e43841702079d04ad5192b2a64ae627463fdcc65858"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/logs/build.txt",
+      "bytes": 1039,
+      "sha256": "26d821240c35771b388ad9397e1acd80c99e8a8641fa494e0e6db8fe4234db27"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/logs/regression-green.txt",
+      "bytes": 1570,
+      "sha256": "004f5c2f0ef85d75df1ceb3358fffcfe172b14aa98b6745798a584dcb532644d"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/logs/regression-red.txt",
+      "bytes": 8367,
+      "sha256": "ee541f8fe68523b5ab652cb6494136a732b1312f4729fa091dbff74292cf121d"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/logs/runtime.txt",
+      "bytes": 372,
+      "sha256": "6e4af3681ac8d10a32ebecbcd0881cd0cf431528279e0b7ef7495669afbab443"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/logs/tools.txt",
+      "bytes": 1685,
+      "sha256": "e9bec8488dfb76d79a92221ed27d26c1c05d6a0d13e7fc757bdb982f2992ed5b"
+    },
+    {
+      "path": "docs/qa/early-review-codex-20261021/logs/vitest.txt",
+      "bytes": 2746,
+      "sha256": "ca26482251a5fcdecda47b279eae31112f46207841b8baa535c2d6c1d0cc3ab4"
+    }
+  ],
+  "review": "Separate exact-head follow-up retained in native conversation and local delivery receipt",
+  "delivery": "Not predeclared by this pre-delivery receipt",
+  "limitations": [
+    "A0 earliest response is simulation command legality, not measured human reaction time.",
+    "ruleRefs identify this adopted implementation and original study config; no official-server parity claim.",
+    "Real headless Chrome storage/locking test; not visible gameplay, audio or FPS acceptance.",
+    "C0, full F1, product approval D01-D06, formal save schema and migration are outside this result."
+  ]
+}

@@ -1,0 +1,20 @@
+(node:15872) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:45932) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> runehaven-ro@1.0.0 build
+> tsc --noEmit && vite build
+
+(node:52284) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v6.4.5 building for production...
+transforming...
+✓ 13 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   9.43 kB │ gzip:  2.78 kB
+dist/assets/index-Bsa_IRRp.css    8.10 kB │ gzip:  2.43 kB
+dist/assets/index-C7S5TVL4.js   116.79 kB │ gzip: 36.83 kB
+✓ built in 316ms

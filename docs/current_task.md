@@ -1,4 +1,67 @@
-# Current Task: A／B 收斂成果 commit／push／PR 交付（2026-10-20）
+# Current Task: A0／S0 PR、CI 與 main 合併（2026-10-21）
+
+## Objective / Authorization
+使用者明確要求將 `feat/early-validation-20261021` 建立 PR，確認 CI 通過且無阻斷問題後合併到 `main`。目的地限 `monkey1sai/runehaven-ro`；普通 push／PR／squash merge 已授權。保留其他 worktree 與 main 既有修改；不含部署、分支刪除、權限變更或 C0／D01–D06 核定。
+
+## Plan / Context / Handoff
+- [x] 重新核對 origin/main `248031de62c35cafa3611e9de612903ae9e2b3be` 與已推送候選 `cb423d9b02e8a427075ec1e56d746b182a93199f`，writer 乾淨、無同分支既存 PR。
+- [x] 沿用同一產品版本的雙軸 ACCEPT、172 Vitest／3 tools／build、Chrome storage 實驗與全新空 LFS cache 還原 PASS；不將技術實驗當成完整遊戲驗收。
+- [x] PR #5 已建立；第一輪 Windows／data-repro PASS，Linux 因 Vite 6.4.3 高風險 advisory 在 audit gate 失敗。Vite 固定升至 6.4.5，隔離安裝後 audit 0／172 tests／3 tools／build／Chrome storage PASS，詳見 `docs/qa/early-merge-20261021/README.md`。
+- [ ] 修復後精確 PR head 的獨立審查、全部 CI、討論、遠端規則及 mergeability；沿用原始失敗與重試計數，未降低 CI 門檻。
+- [ ] 以綁定完整 head 的普通 squash merge 合入 main，讀回 MERGED／base main／merge commit，fetch 後驗證 ancestry。
+
+前輪補充 validation.json 中 `docs/current_task.md` 的歷史 hash 對應 `docs/qa/early-merge-20261021/current-task-before.md`；舊收據不改。最終 PR／CI／合併結果保存在本次對話、PR 及 `.local/early-merge-20261021/`，此提交前入口不預宣稱成功。下方「PR／merge 未授權」為當時歷史，已由本次使用者明確指示取代。
+
+---
+
+# Previous Task: A0／S0獨立審查與已授權分支推送（2026-10-21，Codex接手）
+
+## Objective / Authorization
+依使用者指定的 Runehaven handoff 接續：以 base `248031de62c35cafa3611e9de612903ae9e2b3be`、候選 `cf374d97f0a39ac084fe315c2b4e705c33344156` 完成 Standards／Spec 兩路原生唯讀獨審，核實並修正本次範圍內問題，再普通推送 `origin` 的 `feat/early-validation-20261021`。沿用已授權工程、commit／push 與最新 subagent 獨審要求；不含 PR、merge、deploy、C0 或 D01–D06 核定。
+
+## Plan / Context
+- [x] writer 分支、exact HEAD、乾淨 index／工作樹與 origin 目的地已核對；保留 main 及其他 worktree。
+- [x] fresh-context、唯讀、無 fanout 的 Standards／Spec 初審；由 Codex 原生 collaboration 工具執行，兩軸初判 reject，各自報告保留。
+- [x] 主控單一 writer 核實並修正 recovery 競態與 job 型別問題，補事件 ruleRefs／最早合法反制證據；172 Vitest／3 tools／build／實際 headless Chrome storage 檢查 PASS。
+- [x] 本輪 disposition 與原始紀錄保全結果另存 `docs/qa/early-review-codex-20261021/`。
+- 最終 exact-head 複核、普通 non-force push、遠端 SHA／獨立空 LFS cache 還原及 CI 狀態，依本次對話與 `.local/early-review-codex/delivery.json` 的後續交付收據核對；此提交前記錄不預先宣稱完成。
+
+## Handoff Note / 歷史狀態更正
+下方與既有 QA 收據保留原樣。其中 no-new-review 已由使用者最新獨審指示取代；先獨審再推送是最新工作順序，不是額外建立所有 feature branch push 的門檻。先前 Pi 的 native-tool exposure 問題不表示本次 Codex 缺少原生 subagent。本對話已實際呼叫 REA `binary_session`：6.4.0、170 tools／6 prompts、client/catalog aligned；無分析目標，亦不把連線當成 A0/S0 的 REA 分析或 runtime parity。初審後目前為第一批修正；其他候選的歷史失敗／UNKNOWN 預算不重設也不挪用。原作者 tests/runtime 與獨審判定分開；CI 未觸發維持 NOT_RUN。
+
+---
+
+# Current Task: A0／S0本機checkpoint提交；push受獨審門檻暫停（2026-10-21）
+
+## Objective / Authorization
+使用者「提交,推送」授權目前feat/early-validation-20261021的本機提交與對origin同名分支推送；不含其他worktree、PR／merge／部署或新review。依現行必要獨審門檻，先形成可回復的本機checkpoint；push仍HELD，不以草稿／備份改名繞過。
+
+## Plan / Context / Handoff
+A0、S0程式與QA證據拆開提交；精確結果見docs/qa/early-validation-checkpoint-20261021/README.md與Git歷史。原105個artifact與receipt已核對零漂移、327受保護檔不變，重新164 Vitest／3 tools／build PASS。原作者receipt不改，原current_task bytes另存checkpoint inputs並以preflight記錄對應；下方保留當時未授權commit的歷史敘述。
+
+下一步push缺適用獨立review；既有no-new-review限制與native工具未暴露仍成立，不啟動fallback模型、不重設預算、不要求不存在run的receipt。沒有remote mutation／CI；本機commit不是產品核定或merge-ready。
+
+---
+
+# Previous Task: A0架構／S0保存技術實驗（2026-10-21）
+
+## Objective / Authorization
+使用者「依照spec 開工」授權v0.3.1 A0/S0本機實作與驗證；C0及D01–D06不因此核定。新worktree feat/early-validation-20261021，base248031d。不stage/commit/外部Git/deploy/安裝/新review。保存僅study namespace。
+
+## Plan / Context
+見docs/superpowers/plans/2026-10-21-early-validation.md；固定輸入docs/qa/early-validation-20261021/inputs/v031。採用15個封存source/tests/lock bytes，原source與main保全327檔；基線134 Vitest/build PASS。
+- [x] A0真RO profile/私有book → core/geometry/clock/BT，五案作者證據；direct/30/60/144Hz full snapshot一致。
+- [x] S0領域真repository/coordinator、fault/recover/death，四案及stale generation/revision反例。
+- [x] S0真IndexedDB/雙頁Web Locks互斥，Chrome155實驗PASS；不代表正式保存採用。
+- [x] 164 Vitest／3 tools／build PASS；真LOS及receipt mutation被assertion抓到。原始失敗保留。
+- [ ] 必要獨審HELD（新review未授權，native tools未暴露），不能自證整體A0或產品完成。
+
+## Handoff Note
+目前實作及本機實驗見docs/qa/early-validation-20261021/README.md及validation.json；所有新檔未提交，產品main入口未接study。下一必要交付步驟是適用獨立唯讀審查，受既有no-new-review／tool exposure限制而HELD；不藉此擴C0。舊classic review HELD/NOT_STARTED與未知budget不重設。不等待完整內容，也不修改來源取消GCD語義。本次local logs與rulings在.local/early/progress.md。以下保留歷史交接，不沿用其已失效外部授權。
+
+---
+
+# Previous Task: A／B 收斂成果 commit／push／PR 交付（2026-10-20）
 
 ## Objective / Authorization
 使用者回覆「ok」，同意前一則具名提議：commit、push並建立PR；**不包含merge、auto-merge或M1**。沿用隔離分支fix/ab-review-convergence-20261020與base 696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd。保留原A/B、所有原receipt／reviews、main dirty AGENTS與交接.html，不改產品、套件／lock、Actions、安全設定或規格核定。

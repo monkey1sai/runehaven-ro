@@ -1,0 +1,365 @@
+{
+  "schema": "rh-early-validation-exits/1",
+  "specVersion": "RH-FOUNDATION-SPEC/0.3.1-draft",
+  "authorization": "DOCUMENT_REVISION_ONLY",
+  "implementationAuthorized": false,
+  "independentReview": "NOT_RUN",
+  "exits": {
+    "A0": {
+      "state": "NOT_RUN",
+      "profile": "RH-ARCH-STUDY-candidate",
+      "mode": "rh:mode/arch-study/v1",
+      "needsFullContent": false,
+      "needsPersistence": false,
+      "mapCount": 1,
+      "roles": [
+        "swordsman",
+        "magician"
+      ],
+      "requiredSut": [
+        "ro-derived",
+        "profile-mapper",
+        "per-actor-skill-adapter",
+        "combat-core",
+        "spatial-eligibility",
+        "frame-clock",
+        "perception",
+        "companion-arbiter-bt"
+      ],
+      "companionCommand": "InterruptPriority",
+      "modelFailureCases": [
+        "offline",
+        "timeout",
+        "invalid-reply"
+      ],
+      "frequenciesHz": [
+        30,
+        60,
+        144
+      ],
+      "durationMs": 10000,
+      "sameAcceptedElapsedRequired": true,
+      "seed": 1,
+      "combatWithoutRngMustReportCounterZero": true,
+      "persistentRewards": false
+    },
+    "S0": {
+      "state": "NOT_RUN",
+      "namespace": "rh:save-study/v1",
+      "needsFullContent": false,
+      "needsArchitecturePass": false,
+      "domain": {
+        "state": "NOT_RUN",
+        "backend": "atomic-memory-fault-adapter",
+        "trueModules": [
+          "SaveRepository",
+          "batch-publish-coordinator",
+          "recover"
+        ]
+      },
+      "platform": {
+        "state": "NOT_RUN",
+        "backend": "indexeddb",
+        "mutex": "web-locks-or-verified-readonly-fallback",
+        "realContexts": 2,
+        "memoryResultIsPlatformProof": false
+      },
+      "fixture": {
+        "initialRevision": 0,
+        "initialHp": 1000,
+        "maxHp": 1000,
+        "initialMana": 500,
+        "potionCount": 1,
+        "killXp": 5,
+        "killCurrency": "10",
+        "killItemCount": 1,
+        "rewardRevision": 1,
+        "rewardCarryHp": 700,
+        "rewardCarryMana": 450,
+        "guardRemainingMs": 28000,
+        "consumableRevision": 2,
+        "consumablePostHp": 900,
+        "potionRemaining": 0,
+        "itemCooldownRemainingMs": 30000,
+        "deathRevision": 3,
+        "deathHp": 0
+      },
+      "includesForcedDeathBranch": true,
+      "formalStorageGateUnchanged": true
+    },
+    "C0": {
+      "state": "NOT_RUN",
+      "contentBudget": {
+        "safeHubs": 1,
+        "combatZones": 3,
+        "normalEnemyTypes": 12,
+        "eliteTypes": 4,
+        "bossTypes": 2,
+        "mvpJobs": [
+          "swordsman",
+          "magician"
+        ],
+        "equipmentDefinitions": 24,
+        "cardDefinitions": 12,
+        "shortDialogueThreads": 8,
+        "worldEventTemplates": 3
+      },
+      "architecturePassRequiredBeforeFullContentAcceptance": true,
+      "persistencePlatformRequiredForStorageAcceptance": true,
+      "formalF1AndLongTermGatesPreserved": true
+    }
+  },
+  "fixtures": {
+    "baseLevel": 20,
+    "jobLevel": 10,
+    "initialStats": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "initialPoints": 48,
+    "expectedBudget": 139,
+    "expectedSpent": 112,
+    "expectedUnspent": 27,
+    "equipment": [],
+    "cards": [],
+    "buffs": [],
+    "swordsman": [
+      20,
+      1,
+      20,
+      1,
+      10,
+      1
+    ],
+    "magician": [
+      1,
+      1,
+      10,
+      20,
+      20,
+      1
+    ],
+    "swordsmanReallocation": [
+      10,
+      1,
+      20,
+      1,
+      20,
+      1
+    ],
+    "map": {
+      "boundsMm": [
+        0,
+        0,
+        80000,
+        60000
+      ],
+      "coverRectMm": [
+        25000,
+        15000,
+        29000,
+        23000
+      ]
+    },
+    "resourcePolicy": "ephemeral-research-pool-not-f1-new-character",
+    "researchRageInitial": 1000,
+    "initialBtStepConsumedAtMs": 0,
+    "duelPositionsMm": {"mage": [20000, 19000], "sword": [22000, 19000]},
+    "coverBranch": {"mageMm": [24000, 14000], "targetStartMm": [30000, 14000], "targetEndMm": [30000, 17000], "speedMmPerSecond": 5000, "travelMs": 600},
+    "companionPositionsMm": {"mage": [20000, 19000], "player": [20000, 22000], "companion": [22000, 19000]}
+  },
+  "cases": [
+    {
+      "id": "A0-01",
+      "exit": "A0",
+      "layer": "architecture",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-02",
+        "AT-15",
+        "AT-16",
+        "AT-18"
+      ],
+      "requirements": [
+        "FR-PRD-004",
+        "FR-JOB-001",
+        "FR-GRW-001",
+        "FR-GRW-002",
+        "FR-GRW-003",
+        "FR-ITM-003"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "A0-02",
+      "exit": "A0",
+      "layer": "architecture",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-09",
+        "AT-12",
+        "AT-13"
+      ],
+      "requirements": [
+        "FR-CBT-004",
+        "FR-CBT-007",
+        "FR-CBT-008",
+        "FR-CBT-009",
+        "FR-CBT-011"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "A0-03",
+      "exit": "A0",
+      "layer": "architecture",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-05",
+        "AT-06"
+      ],
+      "requirements": [
+        "FR-SPC-001",
+        "FR-SPC-002",
+        "FR-DET-002",
+        "FR-SPC-003",
+        "FR-SPC-004"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "A0-04",
+      "exit": "A0",
+      "layer": "architecture",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-05",
+        "AT-07",
+        "AT-14"
+      ],
+      "requirements": [
+        "FR-SPC-001",
+        "FR-SPC-002",
+        "FR-DET-002",
+        "FR-CBT-001",
+        "FR-CBT-002",
+        "FR-CBT-010",
+        "FR-DET-001"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "A0-05",
+      "exit": "A0",
+      "layer": "architecture",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-24"
+      ],
+      "requirements": [
+        "FR-AI-001",
+        "FR-AI-002"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "S0-01",
+      "exit": "S0",
+      "layer": "domain",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-19",
+        "AT-28",
+        "AT-36"
+      ],
+      "requirements": [
+        "FR-ECO-001",
+        "FR-SAV-002",
+        "FR-SAV-003"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "S0-02",
+      "exit": "S0",
+      "layer": "domain",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-28",
+        "AT-37"
+      ],
+      "requirements": [
+        "FR-SAV-002",
+        "FR-CBT-003"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "S0-03",
+      "exit": "S0",
+      "layer": "domain",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-29",
+        "AT-36"
+      ],
+      "requirements": [
+        "FR-SAV-004",
+        "FR-SAV-002",
+        "FR-SAV-003",
+        "FR-ECO-001"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "S0-04",
+      "exit": "S0",
+      "layer": "domain",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-23",
+        "AT-41"
+      ],
+      "requirements": [
+        "FR-PVE-002",
+        "FR-SAV-002"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "S0-05",
+      "exit": "S0",
+      "layer": "platform",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-27",
+        "AT-28",
+        "AT-36"
+      ],
+      "requirements": [
+        "FR-SAV-001",
+        "FR-SAV-003",
+        "FR-SAV-002",
+        "FR-ECO-001"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    },
+    {
+      "id": "S0-06",
+      "exit": "S0",
+      "layer": "platform",
+      "status": "NOT_RUN",
+      "baselineAT": [
+        "AT-29"
+      ],
+      "requirements": [
+        "FR-SAV-004"
+      ],
+      "document": "EARLY-VALIDATION.md"
+    }
+  ]
+}

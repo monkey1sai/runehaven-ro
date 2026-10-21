@@ -1,0 +1,246 @@
+{
+  "base": "248031de62c35cafa3611e9de612903ae9e2b3be",
+  "specVersion": "RH-FOUNDATION-SPEC/0.3.1-draft",
+  "copies": [
+    {
+      "path": "src/systems/pvp/index.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/src/systems/pvp/index.ts",
+      "sha256": "ca84b809df3c687764ba61631cc76ac7da87f992b1a4b0fecf557f38ace61387",
+      "bytes": 13141
+    },
+    {
+      "path": "src/systems/pvp/profiles.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/src/systems/pvp/profiles.ts",
+      "sha256": "953867120fc5ddf6ff6f3bb2fc08a673e59bf02bf124fc3fdfd84ce9705e9bc5",
+      "bytes": 6336
+    },
+    {
+      "path": "src/systems/pvp/dr.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/src/systems/pvp/dr.ts",
+      "sha256": "1af12e27dc2cf092c9a0a942a771092cba2ac860f7ef3c2d1d9dab10bedb7393",
+      "bytes": 6633
+    },
+    {
+      "path": "src/data/pvp/catalog.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/src/data/pvp/catalog.ts",
+      "sha256": "67c93b22208a9bcd654cc6a3436af627150e705844efb3d857f445bfe9acb005",
+      "bytes": 9594
+    },
+    {
+      "path": "src/data/pvp/lab.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/src/data/pvp/lab.ts",
+      "sha256": "596f5128b03b891fb27d014626105b815982d08a1f8e73864cdb9e5023078acb",
+      "bytes": 2376
+    },
+    {
+      "path": "src/data/pvp/generated/ac-sql.json",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/src/data/pvp/generated/ac-sql.json",
+      "sha256": "37b1450ea13b997905859d2fe0f7a9ab2682a2a44147f9c0052e86110e28b4a8",
+      "bytes": 76282
+    },
+    {
+      "path": "src/ui/pvp-clock.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/src/ui/pvp-clock.ts",
+      "sha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239",
+      "bytes": 717
+    },
+    {
+      "path": "tools/azerothcore/effective-source-lock.json",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/tools/azerothcore/effective-source-lock.json",
+      "sha256": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b",
+      "bytes": 187358
+    },
+    {
+      "path": "tools/azerothcore/source-lock.json",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/tools/azerothcore/source-lock.json",
+      "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580",
+      "bytes": 4632
+    },
+    {
+      "path": "tools/azerothcore/LICENSE.azerothcore",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/tools/azerothcore/LICENSE.azerothcore",
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+      "bytes": 18091
+    },
+    {
+      "path": "tests/unit/pvpCore.test.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/tests/unit/pvpCore.test.ts",
+      "sha256": "97ef349a03db96129dc48b761a72c44ac44174f7d297bb56689299c401e0dd85",
+      "bytes": 18557
+    },
+    {
+      "path": "tests/unit/pvpProfiles.test.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/tests/unit/pvpProfiles.test.ts",
+      "sha256": "4b3bce41b97fd726050c4670276e8c60a505f1ef0c1391d07ef799a808968eee",
+      "bytes": 11621
+    },
+    {
+      "path": "tests/unit/pvpCatalog.test.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/tests/unit/pvpCatalog.test.ts",
+      "sha256": "54597227cf3a649983fd868304e7f9d9bf42ad63ed4e2dd4d7d37810a7a92361",
+      "bytes": 4710
+    },
+    {
+      "path": "tests/unit/pvpMapping.test.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/tests/unit/pvpMapping.test.ts",
+      "sha256": "d1ce2cb22693762aa66fed2b961dcf82e62889e9ba6f4fab0f0f5706773f3a10",
+      "bytes": 5884
+    },
+    {
+      "path": "tests/unit/pvpClock.test.ts",
+      "source": "D:/agyGame/.worktrees/pr4-merge-verification-20261020/.local/pr4-merge/actual-archive-counterexample-SXBiJn/pristine/candidate/tests/unit/pvpClock.test.ts",
+      "sha256": "0acee42125d7678db6e41c34be6210032dcf8721e823c0766c58bb568ce973a4",
+      "bytes": 1728
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/ACCEPTANCE.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/ACCEPTANCE.md",
+      "sha256": "515615d42098c047efd3c62203b3a03f9fc0c61a1832a85a481373d55a5160d5",
+      "bytes": 13506
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/AI-SAVE.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/AI-SAVE.md",
+      "sha256": "cb991806c9bc0723c2a97dcd28916d66772f737192ed490a9e82f4113c4fe251",
+      "bytes": 28750
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/candidate-config.json",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/candidate-config.json",
+      "sha256": "d4bd9f6868288a789c45bee854c6556a2c35ef625b7ee54473575622e865d905",
+      "bytes": 20825
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/candidate-parameters.json",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/candidate-parameters.json",
+      "sha256": "1dd596de29b725a9b628a6732200a9d624819aaf0da975080425e04918370f23",
+      "bytes": 1014
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/CHANGELOG.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/CHANGELOG.md",
+      "sha256": "f0a8bd3f7bf5d624abb66dcec11b11108f940a71ee042726e9eecc05ee1a673a",
+      "bytes": 3045
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/CONTENT.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/CONTENT.md",
+      "sha256": "74be5f717bda454e5e58034a85eccde6e393f527e78b441dc6387303a9451e8a",
+      "bytes": 8237
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/CONTRACTS.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/CONTRACTS.md",
+      "sha256": "d453d445ff20f52cd30fe0c63fd1d8eacf93e92e362bdd37200740a4ef6f4502",
+      "bytes": 23657
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/DATA-SCHEMAS.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/DATA-SCHEMAS.md",
+      "sha256": "fe82f01799ff7e0c14187e741b9349ee806a693b2eebb8316eddb36e0cf257d2",
+      "bytes": 10584
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/DECISIONS.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/DECISIONS.md",
+      "sha256": "42b62eb1b9454f537ff14b9fc74cb9b0bd6b9a00c76d4c1eb012372757d08063",
+      "bytes": 3930
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/early-validation.json",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/early-validation.json",
+      "sha256": "4636aa80cf7dd8bbe2af6e691f1eee6b33d9d9edba8ae4f10ac59b75552c76b7",
+      "bytes": 7890
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/EARLY-VALIDATION.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/EARLY-VALIDATION.md",
+      "sha256": "ad20b2041388ee2da78dd82dadb67bccbb227a22fa7408564c49c025b8176576",
+      "bytes": 11566
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/ECONOMY-TAIL.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/ECONOMY-TAIL.md",
+      "sha256": "e901383d5c4f7dae661c773a25fa0704b9820495bc642097a0820fa661d45b65",
+      "bytes": 4635
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/F1-ACCEPTANCE.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/F1-ACCEPTANCE.md",
+      "sha256": "2c1f019d00d29e73146e823a046f15d59ec98452b0aa08d1d9bc17179a9973db",
+      "bytes": 6988
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/FUSION.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/FUSION.md",
+      "sha256": "dd5a2e0ac70ad0eb4c32ba75a26634e77bcc72e7df3de9607080feb5e1cc9565",
+      "bytes": 7955
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/gaps.json",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/gaps.json",
+      "sha256": "25343650346d7408db5b55092c171f5dd63322b95a4f24d3edec15c8fd4c77db",
+      "bytes": 2058
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/MAPPING.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/MAPPING.md",
+      "sha256": "5defa3862df1566d0d1d41d69138aa258719a6c2d971891bae19eb174e873b45",
+      "bytes": 6228
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/README.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/README.md",
+      "sha256": "68309f2a8c2f18a92c81f115d3613e506fe490bc9e54da586354cff4986ddd94",
+      "bytes": 2484
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/ROADMAP.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/ROADMAP.md",
+      "sha256": "f23e2ebfef0f32d5a7a074f44af4793fb289f1e4fe33a0bd12382be5d4d388d5",
+      "bytes": 4642
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/slice-fixtures.json",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/slice-fixtures.json",
+      "sha256": "5b8766d5c7363882032c3fdef8becfdb33a572ed31ac8845138c92880635f4cb",
+      "bytes": 103807
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/source-map.json",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/source-map.json",
+      "sha256": "d6d1c170e9e6de3d5526091d0649de69ba8d3136ce21df65fcb2d99e8cea2c40",
+      "bytes": 1159
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/SOURCES.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/SOURCES.md",
+      "sha256": "3476dc2adc9a17223e9ad9af64547ca917e47e8d6f1271a6214ecf5f429fcc77",
+      "bytes": 3154
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/SPEC.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/SPEC.md",
+      "sha256": "a35e6fbe4d70566d53946425d8c1829632c385b8a3c48ebde0acf6fcd056d414",
+      "bytes": 49050
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/status.json",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/status.json",
+      "sha256": "8d732159e8160460358ac7495ca4c7fc258a5ee8fe8812aa813c3795084f708c",
+      "bytes": 1622
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/STATUS.md",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/STATUS.md",
+      "sha256": "d68462f19059561601069fccd0f35f0625eb8f42d39eb686d2bd8d809234e92f",
+      "bytes": 3071
+    },
+    {
+      "path": "docs/qa/early-validation-20261021/inputs/v031/traceability.json",
+      "source": "D:/agyGame/.worktrees/spec-unification-v03-20261021/docs/specs/three-foundation-v3/traceability.json",
+      "sha256": "14e61b0c44c4e70e2bc4833ce1618fc7277d74ad2f93b36148725bb07e1b4588",
+      "bytes": 25610
+    }
+  ]
+}

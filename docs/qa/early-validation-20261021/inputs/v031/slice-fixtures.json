@@ -1,0 +1,5096 @@
+{
+  "schema": "rh-v03-original-content-candidate/1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "enabled": false,
+  "origin": "original-design-not-source-import",
+  "buildStatOrder": [
+    "str",
+    "agi",
+    "vit",
+    "int",
+    "dex",
+    "luk"
+  ],
+  "comparison": {
+    "statSpent": 1059,
+    "catalogValue": 2200,
+    "meaning": "same declared acquisition comparison value, not equal played acquisition time or cross-class balance"
+  },
+  "builds": [
+    {
+      "id": "M",
+      "job": "swordsman",
+      "baseLevel": 99,
+      "jobLevel": 50,
+      "labOnly": true,
+      "baseStats": [
+        80,
+        30,
+        70,
+        20,
+        40,
+        10
+      ],
+      "creationBase": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialPoints": 48,
+      "levelGrants": [
+        {
+          "id": "lab-level-2",
+          "level": 2,
+          "points": 3
+        },
+        {
+          "id": "lab-level-3",
+          "level": 3,
+          "points": 3
+        },
+        {
+          "id": "lab-level-4",
+          "level": 4,
+          "points": 3
+        },
+        {
+          "id": "lab-level-5",
+          "level": 5,
+          "points": 4
+        },
+        {
+          "id": "lab-level-6",
+          "level": 6,
+          "points": 4
+        },
+        {
+          "id": "lab-level-7",
+          "level": 7,
+          "points": 4
+        },
+        {
+          "id": "lab-level-8",
+          "level": 8,
+          "points": 4
+        },
+        {
+          "id": "lab-level-9",
+          "level": 9,
+          "points": 4
+        },
+        {
+          "id": "lab-level-10",
+          "level": 10,
+          "points": 5
+        },
+        {
+          "id": "lab-level-11",
+          "level": 11,
+          "points": 5
+        },
+        {
+          "id": "lab-level-12",
+          "level": 12,
+          "points": 5
+        },
+        {
+          "id": "lab-level-13",
+          "level": 13,
+          "points": 5
+        },
+        {
+          "id": "lab-level-14",
+          "level": 14,
+          "points": 5
+        },
+        {
+          "id": "lab-level-15",
+          "level": 15,
+          "points": 6
+        },
+        {
+          "id": "lab-level-16",
+          "level": 16,
+          "points": 6
+        },
+        {
+          "id": "lab-level-17",
+          "level": 17,
+          "points": 6
+        },
+        {
+          "id": "lab-level-18",
+          "level": 18,
+          "points": 6
+        },
+        {
+          "id": "lab-level-19",
+          "level": 19,
+          "points": 6
+        },
+        {
+          "id": "lab-level-20",
+          "level": 20,
+          "points": 7
+        },
+        {
+          "id": "lab-level-21",
+          "level": 21,
+          "points": 7
+        },
+        {
+          "id": "lab-level-22",
+          "level": 22,
+          "points": 7
+        },
+        {
+          "id": "lab-level-23",
+          "level": 23,
+          "points": 7
+        },
+        {
+          "id": "lab-level-24",
+          "level": 24,
+          "points": 7
+        },
+        {
+          "id": "lab-level-25",
+          "level": 25,
+          "points": 8
+        },
+        {
+          "id": "lab-level-26",
+          "level": 26,
+          "points": 8
+        },
+        {
+          "id": "lab-level-27",
+          "level": 27,
+          "points": 8
+        },
+        {
+          "id": "lab-level-28",
+          "level": 28,
+          "points": 8
+        },
+        {
+          "id": "lab-level-29",
+          "level": 29,
+          "points": 8
+        },
+        {
+          "id": "lab-level-30",
+          "level": 30,
+          "points": 9
+        },
+        {
+          "id": "lab-level-31",
+          "level": 31,
+          "points": 9
+        },
+        {
+          "id": "lab-level-32",
+          "level": 32,
+          "points": 9
+        },
+        {
+          "id": "lab-level-33",
+          "level": 33,
+          "points": 9
+        },
+        {
+          "id": "lab-level-34",
+          "level": 34,
+          "points": 9
+        },
+        {
+          "id": "lab-level-35",
+          "level": 35,
+          "points": 10
+        },
+        {
+          "id": "lab-level-36",
+          "level": 36,
+          "points": 10
+        },
+        {
+          "id": "lab-level-37",
+          "level": 37,
+          "points": 10
+        },
+        {
+          "id": "lab-level-38",
+          "level": 38,
+          "points": 10
+        },
+        {
+          "id": "lab-level-39",
+          "level": 39,
+          "points": 10
+        },
+        {
+          "id": "lab-level-40",
+          "level": 40,
+          "points": 11
+        },
+        {
+          "id": "lab-level-41",
+          "level": 41,
+          "points": 11
+        },
+        {
+          "id": "lab-level-42",
+          "level": 42,
+          "points": 11
+        },
+        {
+          "id": "lab-level-43",
+          "level": 43,
+          "points": 11
+        },
+        {
+          "id": "lab-level-44",
+          "level": 44,
+          "points": 11
+        },
+        {
+          "id": "lab-level-45",
+          "level": 45,
+          "points": 12
+        },
+        {
+          "id": "lab-level-46",
+          "level": 46,
+          "points": 12
+        },
+        {
+          "id": "lab-level-47",
+          "level": 47,
+          "points": 12
+        },
+        {
+          "id": "lab-level-48",
+          "level": 48,
+          "points": 12
+        },
+        {
+          "id": "lab-level-49",
+          "level": 49,
+          "points": 12
+        },
+        {
+          "id": "lab-level-50",
+          "level": 50,
+          "points": 13
+        },
+        {
+          "id": "lab-level-51",
+          "level": 51,
+          "points": 13
+        },
+        {
+          "id": "lab-level-52",
+          "level": 52,
+          "points": 13
+        },
+        {
+          "id": "lab-level-53",
+          "level": 53,
+          "points": 13
+        },
+        {
+          "id": "lab-level-54",
+          "level": 54,
+          "points": 13
+        },
+        {
+          "id": "lab-level-55",
+          "level": 55,
+          "points": 14
+        },
+        {
+          "id": "lab-level-56",
+          "level": 56,
+          "points": 14
+        },
+        {
+          "id": "lab-level-57",
+          "level": 57,
+          "points": 14
+        },
+        {
+          "id": "lab-level-58",
+          "level": 58,
+          "points": 14
+        },
+        {
+          "id": "lab-level-59",
+          "level": 59,
+          "points": 14
+        },
+        {
+          "id": "lab-level-60",
+          "level": 60,
+          "points": 15
+        },
+        {
+          "id": "lab-level-61",
+          "level": 61,
+          "points": 15
+        },
+        {
+          "id": "lab-level-62",
+          "level": 62,
+          "points": 15
+        },
+        {
+          "id": "lab-level-63",
+          "level": 63,
+          "points": 15
+        },
+        {
+          "id": "lab-level-64",
+          "level": 64,
+          "points": 15
+        },
+        {
+          "id": "lab-level-65",
+          "level": 65,
+          "points": 16
+        },
+        {
+          "id": "lab-level-66",
+          "level": 66,
+          "points": 16
+        },
+        {
+          "id": "lab-level-67",
+          "level": 67,
+          "points": 16
+        },
+        {
+          "id": "lab-level-68",
+          "level": 68,
+          "points": 16
+        },
+        {
+          "id": "lab-level-69",
+          "level": 69,
+          "points": 16
+        },
+        {
+          "id": "lab-level-70",
+          "level": 70,
+          "points": 17
+        },
+        {
+          "id": "lab-level-71",
+          "level": 71,
+          "points": 17
+        },
+        {
+          "id": "lab-level-72",
+          "level": 72,
+          "points": 17
+        },
+        {
+          "id": "lab-level-73",
+          "level": 73,
+          "points": 17
+        },
+        {
+          "id": "lab-level-74",
+          "level": 74,
+          "points": 17
+        },
+        {
+          "id": "lab-level-75",
+          "level": 75,
+          "points": 18
+        },
+        {
+          "id": "lab-level-76",
+          "level": 76,
+          "points": 18
+        },
+        {
+          "id": "lab-level-77",
+          "level": 77,
+          "points": 18
+        },
+        {
+          "id": "lab-level-78",
+          "level": 78,
+          "points": 18
+        },
+        {
+          "id": "lab-level-79",
+          "level": 79,
+          "points": 18
+        },
+        {
+          "id": "lab-level-80",
+          "level": 80,
+          "points": 19
+        },
+        {
+          "id": "lab-level-81",
+          "level": 81,
+          "points": 19
+        },
+        {
+          "id": "lab-level-82",
+          "level": 82,
+          "points": 19
+        },
+        {
+          "id": "lab-level-83",
+          "level": 83,
+          "points": 19
+        },
+        {
+          "id": "lab-level-84",
+          "level": 84,
+          "points": 19
+        },
+        {
+          "id": "lab-level-85",
+          "level": 85,
+          "points": 20
+        },
+        {
+          "id": "lab-level-86",
+          "level": 86,
+          "points": 20
+        },
+        {
+          "id": "lab-level-87",
+          "level": 87,
+          "points": 20
+        },
+        {
+          "id": "lab-level-88",
+          "level": 88,
+          "points": 20
+        },
+        {
+          "id": "lab-level-89",
+          "level": 89,
+          "points": 20
+        },
+        {
+          "id": "lab-level-90",
+          "level": 90,
+          "points": 21
+        },
+        {
+          "id": "lab-level-91",
+          "level": 91,
+          "points": 21
+        },
+        {
+          "id": "lab-level-92",
+          "level": 92,
+          "points": 21
+        },
+        {
+          "id": "lab-level-93",
+          "level": 93,
+          "points": 21
+        },
+        {
+          "id": "lab-level-94",
+          "level": 94,
+          "points": 21
+        },
+        {
+          "id": "lab-level-95",
+          "level": 95,
+          "points": 22
+        },
+        {
+          "id": "lab-level-96",
+          "level": 96,
+          "points": 22
+        },
+        {
+          "id": "lab-level-97",
+          "level": 97,
+          "points": 22
+        },
+        {
+          "id": "lab-level-98",
+          "level": 98,
+          "points": 22
+        },
+        {
+          "id": "lab-level-99",
+          "level": 99,
+          "points": 22
+        }
+      ],
+      "expectedBudget": 1292,
+      "expectedSpent": 1059,
+      "expectedUnspent": 233,
+      "expectedComparisonValue": 2200,
+      "equipment": [
+        {
+          "uid": "lab:M:gear:0",
+          "itemId": "rh:gear/01",
+          "position": "weapon",
+          "refine": 0,
+          "cards": [
+            {
+              "uid": "lab:M:card:0",
+              "cardId": "rh:card/01"
+            },
+            {
+              "uid": "lab:M:card:1",
+              "cardId": "rh:card/03"
+            },
+            {
+              "uid": "lab:M:card:2",
+              "cardId": "rh:card/05"
+            },
+            {
+              "uid": "lab:M:card:3",
+              "cardId": "rh:card/09"
+            }
+          ]
+        },
+        {
+          "uid": "lab:M:gear:1",
+          "itemId": "rh:gear/05",
+          "position": "armor",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:M:gear:2",
+          "itemId": "rh:gear/09",
+          "position": "shield",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:M:gear:3",
+          "itemId": "rh:gear/13",
+          "position": "headgear",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:M:gear:4",
+          "itemId": "rh:gear/17",
+          "position": "accessory1",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:M:gear:5",
+          "itemId": "rh:gear/18",
+          "position": "accessory2",
+          "refine": 0,
+          "cards": []
+        }
+      ],
+      "skills": {
+        "free": [
+          "rh:skill/auto",
+          "rh:skill/sword/break"
+        ],
+        "paid": [
+          "rh:skill/sword/interrupt",
+          "rh:skill/sword/guard",
+          "rh:skill/sword/burst",
+          "rh:skill/sword/stun"
+        ],
+        "jobPointsGranted": 49,
+        "jobPointsSpent": 4,
+        "jobPointsUnspent": 45,
+        "noviceUnusedPoints": 9
+      },
+      "buffs": [],
+      "eligibility": "CANDIDATE_DOCUMENT_LEGALITY_ONLY_RUNTIME_NOT_RUN"
+    },
+    {
+      "id": "C",
+      "job": "magician",
+      "baseLevel": 99,
+      "jobLevel": 50,
+      "labOnly": true,
+      "baseStats": [
+        20,
+        30,
+        40,
+        80,
+        70,
+        10
+      ],
+      "creationBase": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialPoints": 48,
+      "levelGrants": [
+        {
+          "id": "lab-level-2",
+          "level": 2,
+          "points": 3
+        },
+        {
+          "id": "lab-level-3",
+          "level": 3,
+          "points": 3
+        },
+        {
+          "id": "lab-level-4",
+          "level": 4,
+          "points": 3
+        },
+        {
+          "id": "lab-level-5",
+          "level": 5,
+          "points": 4
+        },
+        {
+          "id": "lab-level-6",
+          "level": 6,
+          "points": 4
+        },
+        {
+          "id": "lab-level-7",
+          "level": 7,
+          "points": 4
+        },
+        {
+          "id": "lab-level-8",
+          "level": 8,
+          "points": 4
+        },
+        {
+          "id": "lab-level-9",
+          "level": 9,
+          "points": 4
+        },
+        {
+          "id": "lab-level-10",
+          "level": 10,
+          "points": 5
+        },
+        {
+          "id": "lab-level-11",
+          "level": 11,
+          "points": 5
+        },
+        {
+          "id": "lab-level-12",
+          "level": 12,
+          "points": 5
+        },
+        {
+          "id": "lab-level-13",
+          "level": 13,
+          "points": 5
+        },
+        {
+          "id": "lab-level-14",
+          "level": 14,
+          "points": 5
+        },
+        {
+          "id": "lab-level-15",
+          "level": 15,
+          "points": 6
+        },
+        {
+          "id": "lab-level-16",
+          "level": 16,
+          "points": 6
+        },
+        {
+          "id": "lab-level-17",
+          "level": 17,
+          "points": 6
+        },
+        {
+          "id": "lab-level-18",
+          "level": 18,
+          "points": 6
+        },
+        {
+          "id": "lab-level-19",
+          "level": 19,
+          "points": 6
+        },
+        {
+          "id": "lab-level-20",
+          "level": 20,
+          "points": 7
+        },
+        {
+          "id": "lab-level-21",
+          "level": 21,
+          "points": 7
+        },
+        {
+          "id": "lab-level-22",
+          "level": 22,
+          "points": 7
+        },
+        {
+          "id": "lab-level-23",
+          "level": 23,
+          "points": 7
+        },
+        {
+          "id": "lab-level-24",
+          "level": 24,
+          "points": 7
+        },
+        {
+          "id": "lab-level-25",
+          "level": 25,
+          "points": 8
+        },
+        {
+          "id": "lab-level-26",
+          "level": 26,
+          "points": 8
+        },
+        {
+          "id": "lab-level-27",
+          "level": 27,
+          "points": 8
+        },
+        {
+          "id": "lab-level-28",
+          "level": 28,
+          "points": 8
+        },
+        {
+          "id": "lab-level-29",
+          "level": 29,
+          "points": 8
+        },
+        {
+          "id": "lab-level-30",
+          "level": 30,
+          "points": 9
+        },
+        {
+          "id": "lab-level-31",
+          "level": 31,
+          "points": 9
+        },
+        {
+          "id": "lab-level-32",
+          "level": 32,
+          "points": 9
+        },
+        {
+          "id": "lab-level-33",
+          "level": 33,
+          "points": 9
+        },
+        {
+          "id": "lab-level-34",
+          "level": 34,
+          "points": 9
+        },
+        {
+          "id": "lab-level-35",
+          "level": 35,
+          "points": 10
+        },
+        {
+          "id": "lab-level-36",
+          "level": 36,
+          "points": 10
+        },
+        {
+          "id": "lab-level-37",
+          "level": 37,
+          "points": 10
+        },
+        {
+          "id": "lab-level-38",
+          "level": 38,
+          "points": 10
+        },
+        {
+          "id": "lab-level-39",
+          "level": 39,
+          "points": 10
+        },
+        {
+          "id": "lab-level-40",
+          "level": 40,
+          "points": 11
+        },
+        {
+          "id": "lab-level-41",
+          "level": 41,
+          "points": 11
+        },
+        {
+          "id": "lab-level-42",
+          "level": 42,
+          "points": 11
+        },
+        {
+          "id": "lab-level-43",
+          "level": 43,
+          "points": 11
+        },
+        {
+          "id": "lab-level-44",
+          "level": 44,
+          "points": 11
+        },
+        {
+          "id": "lab-level-45",
+          "level": 45,
+          "points": 12
+        },
+        {
+          "id": "lab-level-46",
+          "level": 46,
+          "points": 12
+        },
+        {
+          "id": "lab-level-47",
+          "level": 47,
+          "points": 12
+        },
+        {
+          "id": "lab-level-48",
+          "level": 48,
+          "points": 12
+        },
+        {
+          "id": "lab-level-49",
+          "level": 49,
+          "points": 12
+        },
+        {
+          "id": "lab-level-50",
+          "level": 50,
+          "points": 13
+        },
+        {
+          "id": "lab-level-51",
+          "level": 51,
+          "points": 13
+        },
+        {
+          "id": "lab-level-52",
+          "level": 52,
+          "points": 13
+        },
+        {
+          "id": "lab-level-53",
+          "level": 53,
+          "points": 13
+        },
+        {
+          "id": "lab-level-54",
+          "level": 54,
+          "points": 13
+        },
+        {
+          "id": "lab-level-55",
+          "level": 55,
+          "points": 14
+        },
+        {
+          "id": "lab-level-56",
+          "level": 56,
+          "points": 14
+        },
+        {
+          "id": "lab-level-57",
+          "level": 57,
+          "points": 14
+        },
+        {
+          "id": "lab-level-58",
+          "level": 58,
+          "points": 14
+        },
+        {
+          "id": "lab-level-59",
+          "level": 59,
+          "points": 14
+        },
+        {
+          "id": "lab-level-60",
+          "level": 60,
+          "points": 15
+        },
+        {
+          "id": "lab-level-61",
+          "level": 61,
+          "points": 15
+        },
+        {
+          "id": "lab-level-62",
+          "level": 62,
+          "points": 15
+        },
+        {
+          "id": "lab-level-63",
+          "level": 63,
+          "points": 15
+        },
+        {
+          "id": "lab-level-64",
+          "level": 64,
+          "points": 15
+        },
+        {
+          "id": "lab-level-65",
+          "level": 65,
+          "points": 16
+        },
+        {
+          "id": "lab-level-66",
+          "level": 66,
+          "points": 16
+        },
+        {
+          "id": "lab-level-67",
+          "level": 67,
+          "points": 16
+        },
+        {
+          "id": "lab-level-68",
+          "level": 68,
+          "points": 16
+        },
+        {
+          "id": "lab-level-69",
+          "level": 69,
+          "points": 16
+        },
+        {
+          "id": "lab-level-70",
+          "level": 70,
+          "points": 17
+        },
+        {
+          "id": "lab-level-71",
+          "level": 71,
+          "points": 17
+        },
+        {
+          "id": "lab-level-72",
+          "level": 72,
+          "points": 17
+        },
+        {
+          "id": "lab-level-73",
+          "level": 73,
+          "points": 17
+        },
+        {
+          "id": "lab-level-74",
+          "level": 74,
+          "points": 17
+        },
+        {
+          "id": "lab-level-75",
+          "level": 75,
+          "points": 18
+        },
+        {
+          "id": "lab-level-76",
+          "level": 76,
+          "points": 18
+        },
+        {
+          "id": "lab-level-77",
+          "level": 77,
+          "points": 18
+        },
+        {
+          "id": "lab-level-78",
+          "level": 78,
+          "points": 18
+        },
+        {
+          "id": "lab-level-79",
+          "level": 79,
+          "points": 18
+        },
+        {
+          "id": "lab-level-80",
+          "level": 80,
+          "points": 19
+        },
+        {
+          "id": "lab-level-81",
+          "level": 81,
+          "points": 19
+        },
+        {
+          "id": "lab-level-82",
+          "level": 82,
+          "points": 19
+        },
+        {
+          "id": "lab-level-83",
+          "level": 83,
+          "points": 19
+        },
+        {
+          "id": "lab-level-84",
+          "level": 84,
+          "points": 19
+        },
+        {
+          "id": "lab-level-85",
+          "level": 85,
+          "points": 20
+        },
+        {
+          "id": "lab-level-86",
+          "level": 86,
+          "points": 20
+        },
+        {
+          "id": "lab-level-87",
+          "level": 87,
+          "points": 20
+        },
+        {
+          "id": "lab-level-88",
+          "level": 88,
+          "points": 20
+        },
+        {
+          "id": "lab-level-89",
+          "level": 89,
+          "points": 20
+        },
+        {
+          "id": "lab-level-90",
+          "level": 90,
+          "points": 21
+        },
+        {
+          "id": "lab-level-91",
+          "level": 91,
+          "points": 21
+        },
+        {
+          "id": "lab-level-92",
+          "level": 92,
+          "points": 21
+        },
+        {
+          "id": "lab-level-93",
+          "level": 93,
+          "points": 21
+        },
+        {
+          "id": "lab-level-94",
+          "level": 94,
+          "points": 21
+        },
+        {
+          "id": "lab-level-95",
+          "level": 95,
+          "points": 22
+        },
+        {
+          "id": "lab-level-96",
+          "level": 96,
+          "points": 22
+        },
+        {
+          "id": "lab-level-97",
+          "level": 97,
+          "points": 22
+        },
+        {
+          "id": "lab-level-98",
+          "level": 98,
+          "points": 22
+        },
+        {
+          "id": "lab-level-99",
+          "level": 99,
+          "points": 22
+        }
+      ],
+      "expectedBudget": 1292,
+      "expectedSpent": 1059,
+      "expectedUnspent": 233,
+      "expectedComparisonValue": 2200,
+      "equipment": [
+        {
+          "uid": "lab:C:gear:0",
+          "itemId": "rh:gear/02",
+          "position": "weapon",
+          "refine": 0,
+          "cards": [
+            {
+              "uid": "lab:C:card:0",
+              "cardId": "rh:card/04"
+            },
+            {
+              "uid": "lab:C:card:1",
+              "cardId": "rh:card/04"
+            },
+            {
+              "uid": "lab:C:card:2",
+              "cardId": "rh:card/05"
+            },
+            {
+              "uid": "lab:C:card:3",
+              "cardId": "rh:card/10"
+            }
+          ]
+        },
+        {
+          "uid": "lab:C:gear:1",
+          "itemId": "rh:gear/05",
+          "position": "armor",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:C:gear:2",
+          "itemId": "rh:gear/09",
+          "position": "shield",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:C:gear:3",
+          "itemId": "rh:gear/13",
+          "position": "headgear",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:C:gear:4",
+          "itemId": "rh:gear/17",
+          "position": "accessory1",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:C:gear:5",
+          "itemId": "rh:gear/18",
+          "position": "accessory2",
+          "refine": 0,
+          "cards": []
+        }
+      ],
+      "skills": {
+        "free": [
+          "rh:skill/auto",
+          "rh:skill/mage/frost"
+        ],
+        "paid": [
+          "rh:skill/mage/fire",
+          "rh:skill/mage/guard",
+          "rh:skill/mage/cleanse",
+          "rh:skill/mage/interrupt",
+          "rh:skill/mage/burst"
+        ],
+        "jobPointsGranted": 49,
+        "jobPointsSpent": 5,
+        "jobPointsUnspent": 44,
+        "noviceUnusedPoints": 9
+      },
+      "buffs": [],
+      "eligibility": "CANDIDATE_DOCUMENT_LEGALITY_ONLY_RUNTIME_NOT_RUN"
+    },
+    {
+      "id": "A",
+      "job": "swordsman",
+      "baseLevel": 99,
+      "jobLevel": 50,
+      "labOnly": true,
+      "baseStats": [
+        20,
+        80,
+        40,
+        10,
+        70,
+        30
+      ],
+      "creationBase": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialPoints": 48,
+      "levelGrants": [
+        {
+          "id": "lab-level-2",
+          "level": 2,
+          "points": 3
+        },
+        {
+          "id": "lab-level-3",
+          "level": 3,
+          "points": 3
+        },
+        {
+          "id": "lab-level-4",
+          "level": 4,
+          "points": 3
+        },
+        {
+          "id": "lab-level-5",
+          "level": 5,
+          "points": 4
+        },
+        {
+          "id": "lab-level-6",
+          "level": 6,
+          "points": 4
+        },
+        {
+          "id": "lab-level-7",
+          "level": 7,
+          "points": 4
+        },
+        {
+          "id": "lab-level-8",
+          "level": 8,
+          "points": 4
+        },
+        {
+          "id": "lab-level-9",
+          "level": 9,
+          "points": 4
+        },
+        {
+          "id": "lab-level-10",
+          "level": 10,
+          "points": 5
+        },
+        {
+          "id": "lab-level-11",
+          "level": 11,
+          "points": 5
+        },
+        {
+          "id": "lab-level-12",
+          "level": 12,
+          "points": 5
+        },
+        {
+          "id": "lab-level-13",
+          "level": 13,
+          "points": 5
+        },
+        {
+          "id": "lab-level-14",
+          "level": 14,
+          "points": 5
+        },
+        {
+          "id": "lab-level-15",
+          "level": 15,
+          "points": 6
+        },
+        {
+          "id": "lab-level-16",
+          "level": 16,
+          "points": 6
+        },
+        {
+          "id": "lab-level-17",
+          "level": 17,
+          "points": 6
+        },
+        {
+          "id": "lab-level-18",
+          "level": 18,
+          "points": 6
+        },
+        {
+          "id": "lab-level-19",
+          "level": 19,
+          "points": 6
+        },
+        {
+          "id": "lab-level-20",
+          "level": 20,
+          "points": 7
+        },
+        {
+          "id": "lab-level-21",
+          "level": 21,
+          "points": 7
+        },
+        {
+          "id": "lab-level-22",
+          "level": 22,
+          "points": 7
+        },
+        {
+          "id": "lab-level-23",
+          "level": 23,
+          "points": 7
+        },
+        {
+          "id": "lab-level-24",
+          "level": 24,
+          "points": 7
+        },
+        {
+          "id": "lab-level-25",
+          "level": 25,
+          "points": 8
+        },
+        {
+          "id": "lab-level-26",
+          "level": 26,
+          "points": 8
+        },
+        {
+          "id": "lab-level-27",
+          "level": 27,
+          "points": 8
+        },
+        {
+          "id": "lab-level-28",
+          "level": 28,
+          "points": 8
+        },
+        {
+          "id": "lab-level-29",
+          "level": 29,
+          "points": 8
+        },
+        {
+          "id": "lab-level-30",
+          "level": 30,
+          "points": 9
+        },
+        {
+          "id": "lab-level-31",
+          "level": 31,
+          "points": 9
+        },
+        {
+          "id": "lab-level-32",
+          "level": 32,
+          "points": 9
+        },
+        {
+          "id": "lab-level-33",
+          "level": 33,
+          "points": 9
+        },
+        {
+          "id": "lab-level-34",
+          "level": 34,
+          "points": 9
+        },
+        {
+          "id": "lab-level-35",
+          "level": 35,
+          "points": 10
+        },
+        {
+          "id": "lab-level-36",
+          "level": 36,
+          "points": 10
+        },
+        {
+          "id": "lab-level-37",
+          "level": 37,
+          "points": 10
+        },
+        {
+          "id": "lab-level-38",
+          "level": 38,
+          "points": 10
+        },
+        {
+          "id": "lab-level-39",
+          "level": 39,
+          "points": 10
+        },
+        {
+          "id": "lab-level-40",
+          "level": 40,
+          "points": 11
+        },
+        {
+          "id": "lab-level-41",
+          "level": 41,
+          "points": 11
+        },
+        {
+          "id": "lab-level-42",
+          "level": 42,
+          "points": 11
+        },
+        {
+          "id": "lab-level-43",
+          "level": 43,
+          "points": 11
+        },
+        {
+          "id": "lab-level-44",
+          "level": 44,
+          "points": 11
+        },
+        {
+          "id": "lab-level-45",
+          "level": 45,
+          "points": 12
+        },
+        {
+          "id": "lab-level-46",
+          "level": 46,
+          "points": 12
+        },
+        {
+          "id": "lab-level-47",
+          "level": 47,
+          "points": 12
+        },
+        {
+          "id": "lab-level-48",
+          "level": 48,
+          "points": 12
+        },
+        {
+          "id": "lab-level-49",
+          "level": 49,
+          "points": 12
+        },
+        {
+          "id": "lab-level-50",
+          "level": 50,
+          "points": 13
+        },
+        {
+          "id": "lab-level-51",
+          "level": 51,
+          "points": 13
+        },
+        {
+          "id": "lab-level-52",
+          "level": 52,
+          "points": 13
+        },
+        {
+          "id": "lab-level-53",
+          "level": 53,
+          "points": 13
+        },
+        {
+          "id": "lab-level-54",
+          "level": 54,
+          "points": 13
+        },
+        {
+          "id": "lab-level-55",
+          "level": 55,
+          "points": 14
+        },
+        {
+          "id": "lab-level-56",
+          "level": 56,
+          "points": 14
+        },
+        {
+          "id": "lab-level-57",
+          "level": 57,
+          "points": 14
+        },
+        {
+          "id": "lab-level-58",
+          "level": 58,
+          "points": 14
+        },
+        {
+          "id": "lab-level-59",
+          "level": 59,
+          "points": 14
+        },
+        {
+          "id": "lab-level-60",
+          "level": 60,
+          "points": 15
+        },
+        {
+          "id": "lab-level-61",
+          "level": 61,
+          "points": 15
+        },
+        {
+          "id": "lab-level-62",
+          "level": 62,
+          "points": 15
+        },
+        {
+          "id": "lab-level-63",
+          "level": 63,
+          "points": 15
+        },
+        {
+          "id": "lab-level-64",
+          "level": 64,
+          "points": 15
+        },
+        {
+          "id": "lab-level-65",
+          "level": 65,
+          "points": 16
+        },
+        {
+          "id": "lab-level-66",
+          "level": 66,
+          "points": 16
+        },
+        {
+          "id": "lab-level-67",
+          "level": 67,
+          "points": 16
+        },
+        {
+          "id": "lab-level-68",
+          "level": 68,
+          "points": 16
+        },
+        {
+          "id": "lab-level-69",
+          "level": 69,
+          "points": 16
+        },
+        {
+          "id": "lab-level-70",
+          "level": 70,
+          "points": 17
+        },
+        {
+          "id": "lab-level-71",
+          "level": 71,
+          "points": 17
+        },
+        {
+          "id": "lab-level-72",
+          "level": 72,
+          "points": 17
+        },
+        {
+          "id": "lab-level-73",
+          "level": 73,
+          "points": 17
+        },
+        {
+          "id": "lab-level-74",
+          "level": 74,
+          "points": 17
+        },
+        {
+          "id": "lab-level-75",
+          "level": 75,
+          "points": 18
+        },
+        {
+          "id": "lab-level-76",
+          "level": 76,
+          "points": 18
+        },
+        {
+          "id": "lab-level-77",
+          "level": 77,
+          "points": 18
+        },
+        {
+          "id": "lab-level-78",
+          "level": 78,
+          "points": 18
+        },
+        {
+          "id": "lab-level-79",
+          "level": 79,
+          "points": 18
+        },
+        {
+          "id": "lab-level-80",
+          "level": 80,
+          "points": 19
+        },
+        {
+          "id": "lab-level-81",
+          "level": 81,
+          "points": 19
+        },
+        {
+          "id": "lab-level-82",
+          "level": 82,
+          "points": 19
+        },
+        {
+          "id": "lab-level-83",
+          "level": 83,
+          "points": 19
+        },
+        {
+          "id": "lab-level-84",
+          "level": 84,
+          "points": 19
+        },
+        {
+          "id": "lab-level-85",
+          "level": 85,
+          "points": 20
+        },
+        {
+          "id": "lab-level-86",
+          "level": 86,
+          "points": 20
+        },
+        {
+          "id": "lab-level-87",
+          "level": 87,
+          "points": 20
+        },
+        {
+          "id": "lab-level-88",
+          "level": 88,
+          "points": 20
+        },
+        {
+          "id": "lab-level-89",
+          "level": 89,
+          "points": 20
+        },
+        {
+          "id": "lab-level-90",
+          "level": 90,
+          "points": 21
+        },
+        {
+          "id": "lab-level-91",
+          "level": 91,
+          "points": 21
+        },
+        {
+          "id": "lab-level-92",
+          "level": 92,
+          "points": 21
+        },
+        {
+          "id": "lab-level-93",
+          "level": 93,
+          "points": 21
+        },
+        {
+          "id": "lab-level-94",
+          "level": 94,
+          "points": 21
+        },
+        {
+          "id": "lab-level-95",
+          "level": 95,
+          "points": 22
+        },
+        {
+          "id": "lab-level-96",
+          "level": 96,
+          "points": 22
+        },
+        {
+          "id": "lab-level-97",
+          "level": 97,
+          "points": 22
+        },
+        {
+          "id": "lab-level-98",
+          "level": 98,
+          "points": 22
+        },
+        {
+          "id": "lab-level-99",
+          "level": 99,
+          "points": 22
+        }
+      ],
+      "expectedBudget": 1292,
+      "expectedSpent": 1059,
+      "expectedUnspent": 233,
+      "expectedComparisonValue": 2200,
+      "equipment": [
+        {
+          "uid": "lab:A:gear:0",
+          "itemId": "rh:gear/01",
+          "position": "weapon",
+          "refine": 0,
+          "cards": [
+            {
+              "uid": "lab:A:card:0",
+              "cardId": "rh:card/02"
+            },
+            {
+              "uid": "lab:A:card:1",
+              "cardId": "rh:card/02"
+            },
+            {
+              "uid": "lab:A:card:2",
+              "cardId": "rh:card/05"
+            },
+            {
+              "uid": "lab:A:card:3",
+              "cardId": "rh:card/09"
+            }
+          ]
+        },
+        {
+          "uid": "lab:A:gear:1",
+          "itemId": "rh:gear/05",
+          "position": "armor",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:A:gear:2",
+          "itemId": "rh:gear/09",
+          "position": "shield",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:A:gear:3",
+          "itemId": "rh:gear/13",
+          "position": "headgear",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:A:gear:4",
+          "itemId": "rh:gear/17",
+          "position": "accessory1",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:A:gear:5",
+          "itemId": "rh:gear/18",
+          "position": "accessory2",
+          "refine": 0,
+          "cards": []
+        }
+      ],
+      "skills": {
+        "free": [
+          "rh:skill/auto",
+          "rh:skill/sword/break"
+        ],
+        "paid": [
+          "rh:skill/sword/interrupt",
+          "rh:skill/sword/guard",
+          "rh:skill/sword/burst",
+          "rh:skill/sword/stun"
+        ],
+        "jobPointsGranted": 49,
+        "jobPointsSpent": 4,
+        "jobPointsUnspent": 45,
+        "noviceUnusedPoints": 9
+      },
+      "buffs": [],
+      "eligibility": "CANDIDATE_DOCUMENT_LEGALITY_ONLY_RUNTIME_NOT_RUN"
+    },
+    {
+      "id": "L",
+      "job": "swordsman",
+      "baseLevel": 99,
+      "jobLevel": 50,
+      "labOnly": true,
+      "baseStats": [
+        30,
+        20,
+        40,
+        10,
+        70,
+        80
+      ],
+      "creationBase": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialPoints": 48,
+      "levelGrants": [
+        {
+          "id": "lab-level-2",
+          "level": 2,
+          "points": 3
+        },
+        {
+          "id": "lab-level-3",
+          "level": 3,
+          "points": 3
+        },
+        {
+          "id": "lab-level-4",
+          "level": 4,
+          "points": 3
+        },
+        {
+          "id": "lab-level-5",
+          "level": 5,
+          "points": 4
+        },
+        {
+          "id": "lab-level-6",
+          "level": 6,
+          "points": 4
+        },
+        {
+          "id": "lab-level-7",
+          "level": 7,
+          "points": 4
+        },
+        {
+          "id": "lab-level-8",
+          "level": 8,
+          "points": 4
+        },
+        {
+          "id": "lab-level-9",
+          "level": 9,
+          "points": 4
+        },
+        {
+          "id": "lab-level-10",
+          "level": 10,
+          "points": 5
+        },
+        {
+          "id": "lab-level-11",
+          "level": 11,
+          "points": 5
+        },
+        {
+          "id": "lab-level-12",
+          "level": 12,
+          "points": 5
+        },
+        {
+          "id": "lab-level-13",
+          "level": 13,
+          "points": 5
+        },
+        {
+          "id": "lab-level-14",
+          "level": 14,
+          "points": 5
+        },
+        {
+          "id": "lab-level-15",
+          "level": 15,
+          "points": 6
+        },
+        {
+          "id": "lab-level-16",
+          "level": 16,
+          "points": 6
+        },
+        {
+          "id": "lab-level-17",
+          "level": 17,
+          "points": 6
+        },
+        {
+          "id": "lab-level-18",
+          "level": 18,
+          "points": 6
+        },
+        {
+          "id": "lab-level-19",
+          "level": 19,
+          "points": 6
+        },
+        {
+          "id": "lab-level-20",
+          "level": 20,
+          "points": 7
+        },
+        {
+          "id": "lab-level-21",
+          "level": 21,
+          "points": 7
+        },
+        {
+          "id": "lab-level-22",
+          "level": 22,
+          "points": 7
+        },
+        {
+          "id": "lab-level-23",
+          "level": 23,
+          "points": 7
+        },
+        {
+          "id": "lab-level-24",
+          "level": 24,
+          "points": 7
+        },
+        {
+          "id": "lab-level-25",
+          "level": 25,
+          "points": 8
+        },
+        {
+          "id": "lab-level-26",
+          "level": 26,
+          "points": 8
+        },
+        {
+          "id": "lab-level-27",
+          "level": 27,
+          "points": 8
+        },
+        {
+          "id": "lab-level-28",
+          "level": 28,
+          "points": 8
+        },
+        {
+          "id": "lab-level-29",
+          "level": 29,
+          "points": 8
+        },
+        {
+          "id": "lab-level-30",
+          "level": 30,
+          "points": 9
+        },
+        {
+          "id": "lab-level-31",
+          "level": 31,
+          "points": 9
+        },
+        {
+          "id": "lab-level-32",
+          "level": 32,
+          "points": 9
+        },
+        {
+          "id": "lab-level-33",
+          "level": 33,
+          "points": 9
+        },
+        {
+          "id": "lab-level-34",
+          "level": 34,
+          "points": 9
+        },
+        {
+          "id": "lab-level-35",
+          "level": 35,
+          "points": 10
+        },
+        {
+          "id": "lab-level-36",
+          "level": 36,
+          "points": 10
+        },
+        {
+          "id": "lab-level-37",
+          "level": 37,
+          "points": 10
+        },
+        {
+          "id": "lab-level-38",
+          "level": 38,
+          "points": 10
+        },
+        {
+          "id": "lab-level-39",
+          "level": 39,
+          "points": 10
+        },
+        {
+          "id": "lab-level-40",
+          "level": 40,
+          "points": 11
+        },
+        {
+          "id": "lab-level-41",
+          "level": 41,
+          "points": 11
+        },
+        {
+          "id": "lab-level-42",
+          "level": 42,
+          "points": 11
+        },
+        {
+          "id": "lab-level-43",
+          "level": 43,
+          "points": 11
+        },
+        {
+          "id": "lab-level-44",
+          "level": 44,
+          "points": 11
+        },
+        {
+          "id": "lab-level-45",
+          "level": 45,
+          "points": 12
+        },
+        {
+          "id": "lab-level-46",
+          "level": 46,
+          "points": 12
+        },
+        {
+          "id": "lab-level-47",
+          "level": 47,
+          "points": 12
+        },
+        {
+          "id": "lab-level-48",
+          "level": 48,
+          "points": 12
+        },
+        {
+          "id": "lab-level-49",
+          "level": 49,
+          "points": 12
+        },
+        {
+          "id": "lab-level-50",
+          "level": 50,
+          "points": 13
+        },
+        {
+          "id": "lab-level-51",
+          "level": 51,
+          "points": 13
+        },
+        {
+          "id": "lab-level-52",
+          "level": 52,
+          "points": 13
+        },
+        {
+          "id": "lab-level-53",
+          "level": 53,
+          "points": 13
+        },
+        {
+          "id": "lab-level-54",
+          "level": 54,
+          "points": 13
+        },
+        {
+          "id": "lab-level-55",
+          "level": 55,
+          "points": 14
+        },
+        {
+          "id": "lab-level-56",
+          "level": 56,
+          "points": 14
+        },
+        {
+          "id": "lab-level-57",
+          "level": 57,
+          "points": 14
+        },
+        {
+          "id": "lab-level-58",
+          "level": 58,
+          "points": 14
+        },
+        {
+          "id": "lab-level-59",
+          "level": 59,
+          "points": 14
+        },
+        {
+          "id": "lab-level-60",
+          "level": 60,
+          "points": 15
+        },
+        {
+          "id": "lab-level-61",
+          "level": 61,
+          "points": 15
+        },
+        {
+          "id": "lab-level-62",
+          "level": 62,
+          "points": 15
+        },
+        {
+          "id": "lab-level-63",
+          "level": 63,
+          "points": 15
+        },
+        {
+          "id": "lab-level-64",
+          "level": 64,
+          "points": 15
+        },
+        {
+          "id": "lab-level-65",
+          "level": 65,
+          "points": 16
+        },
+        {
+          "id": "lab-level-66",
+          "level": 66,
+          "points": 16
+        },
+        {
+          "id": "lab-level-67",
+          "level": 67,
+          "points": 16
+        },
+        {
+          "id": "lab-level-68",
+          "level": 68,
+          "points": 16
+        },
+        {
+          "id": "lab-level-69",
+          "level": 69,
+          "points": 16
+        },
+        {
+          "id": "lab-level-70",
+          "level": 70,
+          "points": 17
+        },
+        {
+          "id": "lab-level-71",
+          "level": 71,
+          "points": 17
+        },
+        {
+          "id": "lab-level-72",
+          "level": 72,
+          "points": 17
+        },
+        {
+          "id": "lab-level-73",
+          "level": 73,
+          "points": 17
+        },
+        {
+          "id": "lab-level-74",
+          "level": 74,
+          "points": 17
+        },
+        {
+          "id": "lab-level-75",
+          "level": 75,
+          "points": 18
+        },
+        {
+          "id": "lab-level-76",
+          "level": 76,
+          "points": 18
+        },
+        {
+          "id": "lab-level-77",
+          "level": 77,
+          "points": 18
+        },
+        {
+          "id": "lab-level-78",
+          "level": 78,
+          "points": 18
+        },
+        {
+          "id": "lab-level-79",
+          "level": 79,
+          "points": 18
+        },
+        {
+          "id": "lab-level-80",
+          "level": 80,
+          "points": 19
+        },
+        {
+          "id": "lab-level-81",
+          "level": 81,
+          "points": 19
+        },
+        {
+          "id": "lab-level-82",
+          "level": 82,
+          "points": 19
+        },
+        {
+          "id": "lab-level-83",
+          "level": 83,
+          "points": 19
+        },
+        {
+          "id": "lab-level-84",
+          "level": 84,
+          "points": 19
+        },
+        {
+          "id": "lab-level-85",
+          "level": 85,
+          "points": 20
+        },
+        {
+          "id": "lab-level-86",
+          "level": 86,
+          "points": 20
+        },
+        {
+          "id": "lab-level-87",
+          "level": 87,
+          "points": 20
+        },
+        {
+          "id": "lab-level-88",
+          "level": 88,
+          "points": 20
+        },
+        {
+          "id": "lab-level-89",
+          "level": 89,
+          "points": 20
+        },
+        {
+          "id": "lab-level-90",
+          "level": 90,
+          "points": 21
+        },
+        {
+          "id": "lab-level-91",
+          "level": 91,
+          "points": 21
+        },
+        {
+          "id": "lab-level-92",
+          "level": 92,
+          "points": 21
+        },
+        {
+          "id": "lab-level-93",
+          "level": 93,
+          "points": 21
+        },
+        {
+          "id": "lab-level-94",
+          "level": 94,
+          "points": 21
+        },
+        {
+          "id": "lab-level-95",
+          "level": 95,
+          "points": 22
+        },
+        {
+          "id": "lab-level-96",
+          "level": 96,
+          "points": 22
+        },
+        {
+          "id": "lab-level-97",
+          "level": 97,
+          "points": 22
+        },
+        {
+          "id": "lab-level-98",
+          "level": 98,
+          "points": 22
+        },
+        {
+          "id": "lab-level-99",
+          "level": 99,
+          "points": 22
+        }
+      ],
+      "expectedBudget": 1292,
+      "expectedSpent": 1059,
+      "expectedUnspent": 233,
+      "expectedComparisonValue": 2200,
+      "equipment": [
+        {
+          "uid": "lab:L:gear:0",
+          "itemId": "rh:gear/01",
+          "position": "weapon",
+          "refine": 0,
+          "cards": [
+            {
+              "uid": "lab:L:card:0",
+              "cardId": "rh:card/06"
+            },
+            {
+              "uid": "lab:L:card:1",
+              "cardId": "rh:card/06"
+            },
+            {
+              "uid": "lab:L:card:2",
+              "cardId": "rh:card/05"
+            },
+            {
+              "uid": "lab:L:card:3",
+              "cardId": "rh:card/09"
+            }
+          ]
+        },
+        {
+          "uid": "lab:L:gear:1",
+          "itemId": "rh:gear/05",
+          "position": "armor",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:L:gear:2",
+          "itemId": "rh:gear/09",
+          "position": "shield",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:L:gear:3",
+          "itemId": "rh:gear/13",
+          "position": "headgear",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:L:gear:4",
+          "itemId": "rh:gear/17",
+          "position": "accessory1",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:L:gear:5",
+          "itemId": "rh:gear/18",
+          "position": "accessory2",
+          "refine": 0,
+          "cards": []
+        }
+      ],
+      "skills": {
+        "free": [
+          "rh:skill/auto",
+          "rh:skill/sword/break"
+        ],
+        "paid": [
+          "rh:skill/sword/interrupt",
+          "rh:skill/sword/guard",
+          "rh:skill/sword/burst",
+          "rh:skill/sword/stun"
+        ],
+        "jobPointsGranted": 49,
+        "jobPointsSpent": 4,
+        "jobPointsUnspent": 45,
+        "noviceUnusedPoints": 9
+      },
+      "buffs": [],
+      "eligibility": "CANDIDATE_DOCUMENT_LEGALITY_ONLY_RUNTIME_NOT_RUN"
+    },
+    {
+      "id": "U",
+      "job": "magician",
+      "baseLevel": 99,
+      "jobLevel": 50,
+      "labOnly": true,
+      "baseStats": [
+        45,
+        45,
+        46,
+        46,
+        46,
+        54
+      ],
+      "creationBase": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialPoints": 48,
+      "levelGrants": [
+        {
+          "id": "lab-level-2",
+          "level": 2,
+          "points": 3
+        },
+        {
+          "id": "lab-level-3",
+          "level": 3,
+          "points": 3
+        },
+        {
+          "id": "lab-level-4",
+          "level": 4,
+          "points": 3
+        },
+        {
+          "id": "lab-level-5",
+          "level": 5,
+          "points": 4
+        },
+        {
+          "id": "lab-level-6",
+          "level": 6,
+          "points": 4
+        },
+        {
+          "id": "lab-level-7",
+          "level": 7,
+          "points": 4
+        },
+        {
+          "id": "lab-level-8",
+          "level": 8,
+          "points": 4
+        },
+        {
+          "id": "lab-level-9",
+          "level": 9,
+          "points": 4
+        },
+        {
+          "id": "lab-level-10",
+          "level": 10,
+          "points": 5
+        },
+        {
+          "id": "lab-level-11",
+          "level": 11,
+          "points": 5
+        },
+        {
+          "id": "lab-level-12",
+          "level": 12,
+          "points": 5
+        },
+        {
+          "id": "lab-level-13",
+          "level": 13,
+          "points": 5
+        },
+        {
+          "id": "lab-level-14",
+          "level": 14,
+          "points": 5
+        },
+        {
+          "id": "lab-level-15",
+          "level": 15,
+          "points": 6
+        },
+        {
+          "id": "lab-level-16",
+          "level": 16,
+          "points": 6
+        },
+        {
+          "id": "lab-level-17",
+          "level": 17,
+          "points": 6
+        },
+        {
+          "id": "lab-level-18",
+          "level": 18,
+          "points": 6
+        },
+        {
+          "id": "lab-level-19",
+          "level": 19,
+          "points": 6
+        },
+        {
+          "id": "lab-level-20",
+          "level": 20,
+          "points": 7
+        },
+        {
+          "id": "lab-level-21",
+          "level": 21,
+          "points": 7
+        },
+        {
+          "id": "lab-level-22",
+          "level": 22,
+          "points": 7
+        },
+        {
+          "id": "lab-level-23",
+          "level": 23,
+          "points": 7
+        },
+        {
+          "id": "lab-level-24",
+          "level": 24,
+          "points": 7
+        },
+        {
+          "id": "lab-level-25",
+          "level": 25,
+          "points": 8
+        },
+        {
+          "id": "lab-level-26",
+          "level": 26,
+          "points": 8
+        },
+        {
+          "id": "lab-level-27",
+          "level": 27,
+          "points": 8
+        },
+        {
+          "id": "lab-level-28",
+          "level": 28,
+          "points": 8
+        },
+        {
+          "id": "lab-level-29",
+          "level": 29,
+          "points": 8
+        },
+        {
+          "id": "lab-level-30",
+          "level": 30,
+          "points": 9
+        },
+        {
+          "id": "lab-level-31",
+          "level": 31,
+          "points": 9
+        },
+        {
+          "id": "lab-level-32",
+          "level": 32,
+          "points": 9
+        },
+        {
+          "id": "lab-level-33",
+          "level": 33,
+          "points": 9
+        },
+        {
+          "id": "lab-level-34",
+          "level": 34,
+          "points": 9
+        },
+        {
+          "id": "lab-level-35",
+          "level": 35,
+          "points": 10
+        },
+        {
+          "id": "lab-level-36",
+          "level": 36,
+          "points": 10
+        },
+        {
+          "id": "lab-level-37",
+          "level": 37,
+          "points": 10
+        },
+        {
+          "id": "lab-level-38",
+          "level": 38,
+          "points": 10
+        },
+        {
+          "id": "lab-level-39",
+          "level": 39,
+          "points": 10
+        },
+        {
+          "id": "lab-level-40",
+          "level": 40,
+          "points": 11
+        },
+        {
+          "id": "lab-level-41",
+          "level": 41,
+          "points": 11
+        },
+        {
+          "id": "lab-level-42",
+          "level": 42,
+          "points": 11
+        },
+        {
+          "id": "lab-level-43",
+          "level": 43,
+          "points": 11
+        },
+        {
+          "id": "lab-level-44",
+          "level": 44,
+          "points": 11
+        },
+        {
+          "id": "lab-level-45",
+          "level": 45,
+          "points": 12
+        },
+        {
+          "id": "lab-level-46",
+          "level": 46,
+          "points": 12
+        },
+        {
+          "id": "lab-level-47",
+          "level": 47,
+          "points": 12
+        },
+        {
+          "id": "lab-level-48",
+          "level": 48,
+          "points": 12
+        },
+        {
+          "id": "lab-level-49",
+          "level": 49,
+          "points": 12
+        },
+        {
+          "id": "lab-level-50",
+          "level": 50,
+          "points": 13
+        },
+        {
+          "id": "lab-level-51",
+          "level": 51,
+          "points": 13
+        },
+        {
+          "id": "lab-level-52",
+          "level": 52,
+          "points": 13
+        },
+        {
+          "id": "lab-level-53",
+          "level": 53,
+          "points": 13
+        },
+        {
+          "id": "lab-level-54",
+          "level": 54,
+          "points": 13
+        },
+        {
+          "id": "lab-level-55",
+          "level": 55,
+          "points": 14
+        },
+        {
+          "id": "lab-level-56",
+          "level": 56,
+          "points": 14
+        },
+        {
+          "id": "lab-level-57",
+          "level": 57,
+          "points": 14
+        },
+        {
+          "id": "lab-level-58",
+          "level": 58,
+          "points": 14
+        },
+        {
+          "id": "lab-level-59",
+          "level": 59,
+          "points": 14
+        },
+        {
+          "id": "lab-level-60",
+          "level": 60,
+          "points": 15
+        },
+        {
+          "id": "lab-level-61",
+          "level": 61,
+          "points": 15
+        },
+        {
+          "id": "lab-level-62",
+          "level": 62,
+          "points": 15
+        },
+        {
+          "id": "lab-level-63",
+          "level": 63,
+          "points": 15
+        },
+        {
+          "id": "lab-level-64",
+          "level": 64,
+          "points": 15
+        },
+        {
+          "id": "lab-level-65",
+          "level": 65,
+          "points": 16
+        },
+        {
+          "id": "lab-level-66",
+          "level": 66,
+          "points": 16
+        },
+        {
+          "id": "lab-level-67",
+          "level": 67,
+          "points": 16
+        },
+        {
+          "id": "lab-level-68",
+          "level": 68,
+          "points": 16
+        },
+        {
+          "id": "lab-level-69",
+          "level": 69,
+          "points": 16
+        },
+        {
+          "id": "lab-level-70",
+          "level": 70,
+          "points": 17
+        },
+        {
+          "id": "lab-level-71",
+          "level": 71,
+          "points": 17
+        },
+        {
+          "id": "lab-level-72",
+          "level": 72,
+          "points": 17
+        },
+        {
+          "id": "lab-level-73",
+          "level": 73,
+          "points": 17
+        },
+        {
+          "id": "lab-level-74",
+          "level": 74,
+          "points": 17
+        },
+        {
+          "id": "lab-level-75",
+          "level": 75,
+          "points": 18
+        },
+        {
+          "id": "lab-level-76",
+          "level": 76,
+          "points": 18
+        },
+        {
+          "id": "lab-level-77",
+          "level": 77,
+          "points": 18
+        },
+        {
+          "id": "lab-level-78",
+          "level": 78,
+          "points": 18
+        },
+        {
+          "id": "lab-level-79",
+          "level": 79,
+          "points": 18
+        },
+        {
+          "id": "lab-level-80",
+          "level": 80,
+          "points": 19
+        },
+        {
+          "id": "lab-level-81",
+          "level": 81,
+          "points": 19
+        },
+        {
+          "id": "lab-level-82",
+          "level": 82,
+          "points": 19
+        },
+        {
+          "id": "lab-level-83",
+          "level": 83,
+          "points": 19
+        },
+        {
+          "id": "lab-level-84",
+          "level": 84,
+          "points": 19
+        },
+        {
+          "id": "lab-level-85",
+          "level": 85,
+          "points": 20
+        },
+        {
+          "id": "lab-level-86",
+          "level": 86,
+          "points": 20
+        },
+        {
+          "id": "lab-level-87",
+          "level": 87,
+          "points": 20
+        },
+        {
+          "id": "lab-level-88",
+          "level": 88,
+          "points": 20
+        },
+        {
+          "id": "lab-level-89",
+          "level": 89,
+          "points": 20
+        },
+        {
+          "id": "lab-level-90",
+          "level": 90,
+          "points": 21
+        },
+        {
+          "id": "lab-level-91",
+          "level": 91,
+          "points": 21
+        },
+        {
+          "id": "lab-level-92",
+          "level": 92,
+          "points": 21
+        },
+        {
+          "id": "lab-level-93",
+          "level": 93,
+          "points": 21
+        },
+        {
+          "id": "lab-level-94",
+          "level": 94,
+          "points": 21
+        },
+        {
+          "id": "lab-level-95",
+          "level": 95,
+          "points": 22
+        },
+        {
+          "id": "lab-level-96",
+          "level": 96,
+          "points": 22
+        },
+        {
+          "id": "lab-level-97",
+          "level": 97,
+          "points": 22
+        },
+        {
+          "id": "lab-level-98",
+          "level": 98,
+          "points": 22
+        },
+        {
+          "id": "lab-level-99",
+          "level": 99,
+          "points": 22
+        }
+      ],
+      "expectedBudget": 1292,
+      "expectedSpent": 1059,
+      "expectedUnspent": 233,
+      "expectedComparisonValue": 2200,
+      "equipment": [
+        {
+          "uid": "lab:U:gear:0",
+          "itemId": "rh:gear/02",
+          "position": "weapon",
+          "refine": 0,
+          "cards": [
+            {
+              "uid": "lab:U:card:0",
+              "cardId": "rh:card/01"
+            },
+            {
+              "uid": "lab:U:card:1",
+              "cardId": "rh:card/02"
+            },
+            {
+              "uid": "lab:U:card:2",
+              "cardId": "rh:card/04"
+            },
+            {
+              "uid": "lab:U:card:3",
+              "cardId": "rh:card/05"
+            }
+          ]
+        },
+        {
+          "uid": "lab:U:gear:1",
+          "itemId": "rh:gear/05",
+          "position": "armor",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:U:gear:2",
+          "itemId": "rh:gear/09",
+          "position": "shield",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:U:gear:3",
+          "itemId": "rh:gear/13",
+          "position": "headgear",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:U:gear:4",
+          "itemId": "rh:gear/17",
+          "position": "accessory1",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:U:gear:5",
+          "itemId": "rh:gear/18",
+          "position": "accessory2",
+          "refine": 0,
+          "cards": []
+        }
+      ],
+      "skills": {
+        "free": [
+          "rh:skill/auto",
+          "rh:skill/mage/frost"
+        ],
+        "paid": [
+          "rh:skill/mage/fire",
+          "rh:skill/mage/guard",
+          "rh:skill/mage/cleanse",
+          "rh:skill/mage/interrupt",
+          "rh:skill/mage/burst"
+        ],
+        "jobPointsGranted": 49,
+        "jobPointsSpent": 5,
+        "jobPointsUnspent": 44,
+        "noviceUnusedPoints": 9
+      },
+      "buffs": [],
+      "eligibility": "CANDIDATE_DOCUMENT_LEGALITY_ONLY_RUNTIME_NOT_RUN"
+    },
+    {
+      "id": "S",
+      "job": "swordsman",
+      "baseLevel": 99,
+      "jobLevel": 50,
+      "labOnly": true,
+      "baseStats": [
+        80,
+        30,
+        70,
+        20,
+        40,
+        10
+      ],
+      "creationBase": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "initialPoints": 48,
+      "levelGrants": [
+        {
+          "id": "lab-level-2",
+          "level": 2,
+          "points": 3
+        },
+        {
+          "id": "lab-level-3",
+          "level": 3,
+          "points": 3
+        },
+        {
+          "id": "lab-level-4",
+          "level": 4,
+          "points": 3
+        },
+        {
+          "id": "lab-level-5",
+          "level": 5,
+          "points": 4
+        },
+        {
+          "id": "lab-level-6",
+          "level": 6,
+          "points": 4
+        },
+        {
+          "id": "lab-level-7",
+          "level": 7,
+          "points": 4
+        },
+        {
+          "id": "lab-level-8",
+          "level": 8,
+          "points": 4
+        },
+        {
+          "id": "lab-level-9",
+          "level": 9,
+          "points": 4
+        },
+        {
+          "id": "lab-level-10",
+          "level": 10,
+          "points": 5
+        },
+        {
+          "id": "lab-level-11",
+          "level": 11,
+          "points": 5
+        },
+        {
+          "id": "lab-level-12",
+          "level": 12,
+          "points": 5
+        },
+        {
+          "id": "lab-level-13",
+          "level": 13,
+          "points": 5
+        },
+        {
+          "id": "lab-level-14",
+          "level": 14,
+          "points": 5
+        },
+        {
+          "id": "lab-level-15",
+          "level": 15,
+          "points": 6
+        },
+        {
+          "id": "lab-level-16",
+          "level": 16,
+          "points": 6
+        },
+        {
+          "id": "lab-level-17",
+          "level": 17,
+          "points": 6
+        },
+        {
+          "id": "lab-level-18",
+          "level": 18,
+          "points": 6
+        },
+        {
+          "id": "lab-level-19",
+          "level": 19,
+          "points": 6
+        },
+        {
+          "id": "lab-level-20",
+          "level": 20,
+          "points": 7
+        },
+        {
+          "id": "lab-level-21",
+          "level": 21,
+          "points": 7
+        },
+        {
+          "id": "lab-level-22",
+          "level": 22,
+          "points": 7
+        },
+        {
+          "id": "lab-level-23",
+          "level": 23,
+          "points": 7
+        },
+        {
+          "id": "lab-level-24",
+          "level": 24,
+          "points": 7
+        },
+        {
+          "id": "lab-level-25",
+          "level": 25,
+          "points": 8
+        },
+        {
+          "id": "lab-level-26",
+          "level": 26,
+          "points": 8
+        },
+        {
+          "id": "lab-level-27",
+          "level": 27,
+          "points": 8
+        },
+        {
+          "id": "lab-level-28",
+          "level": 28,
+          "points": 8
+        },
+        {
+          "id": "lab-level-29",
+          "level": 29,
+          "points": 8
+        },
+        {
+          "id": "lab-level-30",
+          "level": 30,
+          "points": 9
+        },
+        {
+          "id": "lab-level-31",
+          "level": 31,
+          "points": 9
+        },
+        {
+          "id": "lab-level-32",
+          "level": 32,
+          "points": 9
+        },
+        {
+          "id": "lab-level-33",
+          "level": 33,
+          "points": 9
+        },
+        {
+          "id": "lab-level-34",
+          "level": 34,
+          "points": 9
+        },
+        {
+          "id": "lab-level-35",
+          "level": 35,
+          "points": 10
+        },
+        {
+          "id": "lab-level-36",
+          "level": 36,
+          "points": 10
+        },
+        {
+          "id": "lab-level-37",
+          "level": 37,
+          "points": 10
+        },
+        {
+          "id": "lab-level-38",
+          "level": 38,
+          "points": 10
+        },
+        {
+          "id": "lab-level-39",
+          "level": 39,
+          "points": 10
+        },
+        {
+          "id": "lab-level-40",
+          "level": 40,
+          "points": 11
+        },
+        {
+          "id": "lab-level-41",
+          "level": 41,
+          "points": 11
+        },
+        {
+          "id": "lab-level-42",
+          "level": 42,
+          "points": 11
+        },
+        {
+          "id": "lab-level-43",
+          "level": 43,
+          "points": 11
+        },
+        {
+          "id": "lab-level-44",
+          "level": 44,
+          "points": 11
+        },
+        {
+          "id": "lab-level-45",
+          "level": 45,
+          "points": 12
+        },
+        {
+          "id": "lab-level-46",
+          "level": 46,
+          "points": 12
+        },
+        {
+          "id": "lab-level-47",
+          "level": 47,
+          "points": 12
+        },
+        {
+          "id": "lab-level-48",
+          "level": 48,
+          "points": 12
+        },
+        {
+          "id": "lab-level-49",
+          "level": 49,
+          "points": 12
+        },
+        {
+          "id": "lab-level-50",
+          "level": 50,
+          "points": 13
+        },
+        {
+          "id": "lab-level-51",
+          "level": 51,
+          "points": 13
+        },
+        {
+          "id": "lab-level-52",
+          "level": 52,
+          "points": 13
+        },
+        {
+          "id": "lab-level-53",
+          "level": 53,
+          "points": 13
+        },
+        {
+          "id": "lab-level-54",
+          "level": 54,
+          "points": 13
+        },
+        {
+          "id": "lab-level-55",
+          "level": 55,
+          "points": 14
+        },
+        {
+          "id": "lab-level-56",
+          "level": 56,
+          "points": 14
+        },
+        {
+          "id": "lab-level-57",
+          "level": 57,
+          "points": 14
+        },
+        {
+          "id": "lab-level-58",
+          "level": 58,
+          "points": 14
+        },
+        {
+          "id": "lab-level-59",
+          "level": 59,
+          "points": 14
+        },
+        {
+          "id": "lab-level-60",
+          "level": 60,
+          "points": 15
+        },
+        {
+          "id": "lab-level-61",
+          "level": 61,
+          "points": 15
+        },
+        {
+          "id": "lab-level-62",
+          "level": 62,
+          "points": 15
+        },
+        {
+          "id": "lab-level-63",
+          "level": 63,
+          "points": 15
+        },
+        {
+          "id": "lab-level-64",
+          "level": 64,
+          "points": 15
+        },
+        {
+          "id": "lab-level-65",
+          "level": 65,
+          "points": 16
+        },
+        {
+          "id": "lab-level-66",
+          "level": 66,
+          "points": 16
+        },
+        {
+          "id": "lab-level-67",
+          "level": 67,
+          "points": 16
+        },
+        {
+          "id": "lab-level-68",
+          "level": 68,
+          "points": 16
+        },
+        {
+          "id": "lab-level-69",
+          "level": 69,
+          "points": 16
+        },
+        {
+          "id": "lab-level-70",
+          "level": 70,
+          "points": 17
+        },
+        {
+          "id": "lab-level-71",
+          "level": 71,
+          "points": 17
+        },
+        {
+          "id": "lab-level-72",
+          "level": 72,
+          "points": 17
+        },
+        {
+          "id": "lab-level-73",
+          "level": 73,
+          "points": 17
+        },
+        {
+          "id": "lab-level-74",
+          "level": 74,
+          "points": 17
+        },
+        {
+          "id": "lab-level-75",
+          "level": 75,
+          "points": 18
+        },
+        {
+          "id": "lab-level-76",
+          "level": 76,
+          "points": 18
+        },
+        {
+          "id": "lab-level-77",
+          "level": 77,
+          "points": 18
+        },
+        {
+          "id": "lab-level-78",
+          "level": 78,
+          "points": 18
+        },
+        {
+          "id": "lab-level-79",
+          "level": 79,
+          "points": 18
+        },
+        {
+          "id": "lab-level-80",
+          "level": 80,
+          "points": 19
+        },
+        {
+          "id": "lab-level-81",
+          "level": 81,
+          "points": 19
+        },
+        {
+          "id": "lab-level-82",
+          "level": 82,
+          "points": 19
+        },
+        {
+          "id": "lab-level-83",
+          "level": 83,
+          "points": 19
+        },
+        {
+          "id": "lab-level-84",
+          "level": 84,
+          "points": 19
+        },
+        {
+          "id": "lab-level-85",
+          "level": 85,
+          "points": 20
+        },
+        {
+          "id": "lab-level-86",
+          "level": 86,
+          "points": 20
+        },
+        {
+          "id": "lab-level-87",
+          "level": 87,
+          "points": 20
+        },
+        {
+          "id": "lab-level-88",
+          "level": 88,
+          "points": 20
+        },
+        {
+          "id": "lab-level-89",
+          "level": 89,
+          "points": 20
+        },
+        {
+          "id": "lab-level-90",
+          "level": 90,
+          "points": 21
+        },
+        {
+          "id": "lab-level-91",
+          "level": 91,
+          "points": 21
+        },
+        {
+          "id": "lab-level-92",
+          "level": 92,
+          "points": 21
+        },
+        {
+          "id": "lab-level-93",
+          "level": 93,
+          "points": 21
+        },
+        {
+          "id": "lab-level-94",
+          "level": 94,
+          "points": 21
+        },
+        {
+          "id": "lab-level-95",
+          "level": 95,
+          "points": 22
+        },
+        {
+          "id": "lab-level-96",
+          "level": 96,
+          "points": 22
+        },
+        {
+          "id": "lab-level-97",
+          "level": 97,
+          "points": 22
+        },
+        {
+          "id": "lab-level-98",
+          "level": 98,
+          "points": 22
+        },
+        {
+          "id": "lab-level-99",
+          "level": 99,
+          "points": 22
+        }
+      ],
+      "expectedBudget": 1292,
+      "expectedSpent": 1059,
+      "expectedUnspent": 233,
+      "expectedComparisonValue": 2200,
+      "equipment": [
+        {
+          "uid": "lab:S:gear:0",
+          "itemId": "rh:gear/01",
+          "position": "weapon",
+          "refine": 0,
+          "cards": [
+            {
+              "uid": "lab:S:card:0",
+              "cardId": "rh:card/03"
+            },
+            {
+              "uid": "lab:S:card:1",
+              "cardId": "rh:card/03"
+            },
+            {
+              "uid": "lab:S:card:2",
+              "cardId": "rh:card/03"
+            },
+            {
+              "uid": "lab:S:card:3",
+              "cardId": "rh:card/03"
+            }
+          ]
+        },
+        {
+          "uid": "lab:S:gear:1",
+          "itemId": "rh:gear/05",
+          "position": "armor",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:S:gear:2",
+          "itemId": "rh:gear/09",
+          "position": "shield",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:S:gear:3",
+          "itemId": "rh:gear/13",
+          "position": "headgear",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:S:gear:4",
+          "itemId": "rh:gear/17",
+          "position": "accessory1",
+          "refine": 0,
+          "cards": []
+        },
+        {
+          "uid": "lab:S:gear:5",
+          "itemId": "rh:gear/18",
+          "position": "accessory2",
+          "refine": 0,
+          "cards": []
+        }
+      ],
+      "skills": {
+        "free": [
+          "rh:skill/auto",
+          "rh:skill/sword/break"
+        ],
+        "paid": [
+          "rh:skill/sword/interrupt",
+          "rh:skill/sword/guard",
+          "rh:skill/sword/burst",
+          "rh:skill/sword/stun"
+        ],
+        "jobPointsGranted": 49,
+        "jobPointsSpent": 4,
+        "jobPointsUnspent": 45,
+        "noviceUnusedPoints": 9
+      },
+      "buffs": [],
+      "eligibility": "CANDIDATE_DOCUMENT_LEGALITY_ONLY_RUNTIME_NOT_RUN"
+    }
+  ],
+  "gear": [
+    {
+      "id": "rh:gear/01",
+      "slot": "weapon",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 4,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman"
+      ],
+      "twoHanded": false,
+      "modifiers": {},
+      "name": "盧恩試製兵器01",
+      "weaponType": "sword",
+      "weaponLevel": 1,
+      "atk": 25,
+      "matkPercent": 0
+    },
+    {
+      "id": "rh:gear/02",
+      "slot": "weapon",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 4,
+      "refineMax": 10,
+      "allowedJobs": [
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {},
+      "name": "盧恩試製兵器02",
+      "weaponType": "rod",
+      "weaponLevel": 1,
+      "atk": 15,
+      "matkPercent": 5
+    },
+    {
+      "id": "rh:gear/03",
+      "slot": "weapon",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 4,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {},
+      "name": "盧恩試製兵器03",
+      "weaponType": "sword",
+      "weaponLevel": 1,
+      "atk": 25,
+      "matkPercent": 0
+    },
+    {
+      "id": "rh:gear/04",
+      "slot": "weapon",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 4,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": true,
+      "modifiers": {},
+      "name": "盧恩試製兵器04",
+      "weaponType": "twohand_sword",
+      "weaponLevel": 1,
+      "atk": 25,
+      "matkPercent": 0
+    },
+    {
+      "id": "rh:gear/05",
+      "slot": "armor",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "str": 1
+        }
+      },
+      "name": "盧恩試製護甲05",
+      "def": 3,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/06",
+      "slot": "armor",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "agi": 1
+        }
+      },
+      "name": "盧恩試製護甲06",
+      "def": 3,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/07",
+      "slot": "armor",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "vit": 1
+        }
+      },
+      "name": "盧恩試製護甲07",
+      "def": 3,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/08",
+      "slot": "armor",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "int": 1
+        }
+      },
+      "name": "盧恩試製護甲08",
+      "def": 3,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/09",
+      "slot": "shield",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "dex": 1
+        }
+      },
+      "name": "盧恩試製護盾09",
+      "def": 2,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/10",
+      "slot": "shield",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "luk": 1
+        }
+      },
+      "name": "盧恩試製護盾10",
+      "def": 2,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/11",
+      "slot": "shield",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "str": 1
+        }
+      },
+      "name": "盧恩試製護盾11",
+      "def": 2,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/12",
+      "slot": "shield",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "agi": 1
+        }
+      },
+      "name": "盧恩試製護盾12",
+      "def": 2,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/13",
+      "slot": "headgear",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "vit": 1
+        }
+      },
+      "name": "盧恩試製頭飾13",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/14",
+      "slot": "headgear",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "int": 1
+        }
+      },
+      "name": "盧恩試製頭飾14",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/15",
+      "slot": "headgear",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "dex": 1
+        }
+      },
+      "name": "盧恩試製頭飾15",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/16",
+      "slot": "headgear",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "luk": 1
+        }
+      },
+      "name": "盧恩試製頭飾16",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/17",
+      "slot": "accessory",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "str": 1
+        }
+      },
+      "name": "盧恩試製飾品17",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/18",
+      "slot": "accessory",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "agi": 1
+        }
+      },
+      "name": "盧恩試製飾品18",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/19",
+      "slot": "accessory",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "vit": 1
+        }
+      },
+      "name": "盧恩試製飾品19",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/20",
+      "slot": "accessory",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "int": 1
+        }
+      },
+      "name": "盧恩試製飾品20",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/21",
+      "slot": "accessory",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "dex": 1
+        }
+      },
+      "name": "盧恩試製飾品21",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/22",
+      "slot": "accessory",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "luk": 1
+        }
+      },
+      "name": "盧恩試製飾品22",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/23",
+      "slot": "accessory",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "str": 1
+        }
+      },
+      "name": "盧恩試製飾品23",
+      "def": 1,
+      "mdef": 1
+    },
+    {
+      "id": "rh:gear/24",
+      "slot": "accessory",
+      "comparisonValue": 300,
+      "shopPrice": 300,
+      "maxSlots": 1,
+      "refineMax": 10,
+      "allowedJobs": [
+        "swordsman",
+        "magician"
+      ],
+      "twoHanded": false,
+      "modifiers": {
+        "statBonus": {
+          "agi": 1
+        }
+      },
+      "name": "盧恩試製飾品24",
+      "def": 1,
+      "mdef": 1
+    }
+  ],
+  "cards": [
+    {
+      "id": "rh:card/01",
+      "targetSlot": "weapon",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡01",
+      "modifiers": {
+        "statBonus": {
+          "str": 2
+        }
+      }
+    },
+    {
+      "id": "rh:card/02",
+      "targetSlot": "weapon",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡02",
+      "modifiers": {
+        "statBonus": {
+          "agi": 2
+        }
+      }
+    },
+    {
+      "id": "rh:card/03",
+      "targetSlot": "weapon",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡03",
+      "modifiers": {
+        "statBonus": {
+          "vit": 2
+        }
+      }
+    },
+    {
+      "id": "rh:card/04",
+      "targetSlot": "weapon",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡04",
+      "modifiers": {
+        "statBonus": {
+          "int": 2
+        }
+      }
+    },
+    {
+      "id": "rh:card/05",
+      "targetSlot": "weapon",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡05",
+      "modifiers": {
+        "statBonus": {
+          "dex": 2
+        }
+      }
+    },
+    {
+      "id": "rh:card/06",
+      "targetSlot": "weapon",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡06",
+      "modifiers": {
+        "statBonus": {
+          "luk": 2
+        }
+      }
+    },
+    {
+      "id": "rh:card/07",
+      "targetSlot": "armor",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡07",
+      "modifiers": {
+        "maxHpFlat": 100
+      }
+    },
+    {
+      "id": "rh:card/08",
+      "targetSlot": "headgear",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡08",
+      "modifiers": {
+        "maxSpFlat": 25
+      }
+    },
+    {
+      "id": "rh:card/09",
+      "targetSlot": "weapon",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡09",
+      "modifiers": {
+        "atkFlat": 5
+      }
+    },
+    {
+      "id": "rh:card/10",
+      "targetSlot": "weapon",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡10",
+      "modifiers": {
+        "matkPercent": 5
+      }
+    },
+    {
+      "id": "rh:card/11",
+      "targetSlot": "accessory",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡11",
+      "modifiers": {
+        "hitFlat": 5
+      }
+    },
+    {
+      "id": "rh:card/12",
+      "targetSlot": "shield",
+      "comparisonValue": 100,
+      "name": "盧恩試製卡12",
+      "modifiers": {
+        "fleeFlat": 5
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "rh:enemy/01",
+      "kind": "normal",
+      "zone": "rh:zone/greenreach",
+      "level": 1,
+      "archetype": "melee",
+      "hp": 1800,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 4000,
+      "skills": [
+        "rh:enemy-skill/strike"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        15000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:enemy/02",
+      "kind": "normal",
+      "zone": "rh:zone/greenreach",
+      "level": 2,
+      "archetype": "caster",
+      "hp": 1600,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/frost"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        36000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:enemy/03",
+      "kind": "normal",
+      "zone": "rh:zone/greenreach",
+      "level": 3,
+      "archetype": "ranged",
+      "hp": 1500,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/shot"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        15000,
+        42000
+      ]
+    },
+    {
+      "id": "rh:enemy/04",
+      "kind": "normal",
+      "zone": "rh:zone/greenreach",
+      "level": 4,
+      "archetype": "protector",
+      "hp": 2200,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/protect"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        60000,
+        42000
+      ]
+    },
+    {
+      "id": "rh:enemy/05",
+      "kind": "normal",
+      "zone": "rh:zone/echo-quarry",
+      "level": 7,
+      "archetype": "melee",
+      "hp": 1800,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 4000,
+      "skills": [
+        "rh:enemy-skill/strike"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        15000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:enemy/06",
+      "kind": "normal",
+      "zone": "rh:zone/echo-quarry",
+      "level": 8,
+      "archetype": "caster",
+      "hp": 1600,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/frost"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        36000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:enemy/07",
+      "kind": "normal",
+      "zone": "rh:zone/echo-quarry",
+      "level": 9,
+      "archetype": "ranged",
+      "hp": 1500,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/shot"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        15000,
+        42000
+      ]
+    },
+    {
+      "id": "rh:enemy/08",
+      "kind": "normal",
+      "zone": "rh:zone/echo-quarry",
+      "level": 10,
+      "archetype": "protector",
+      "hp": 2200,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/protect"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        60000,
+        42000
+      ]
+    },
+    {
+      "id": "rh:enemy/09",
+      "kind": "normal",
+      "zone": "rh:zone/ruined-sanctum",
+      "level": 13,
+      "archetype": "melee",
+      "hp": 1800,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 4000,
+      "skills": [
+        "rh:enemy-skill/strike"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        15000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:enemy/10",
+      "kind": "normal",
+      "zone": "rh:zone/ruined-sanctum",
+      "level": 14,
+      "archetype": "caster",
+      "hp": 1600,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/frost"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        36000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:enemy/11",
+      "kind": "normal",
+      "zone": "rh:zone/ruined-sanctum",
+      "level": 15,
+      "archetype": "ranged",
+      "hp": 1500,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/shot"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        15000,
+        42000
+      ]
+    },
+    {
+      "id": "rh:enemy/12",
+      "kind": "normal",
+      "zone": "rh:zone/ruined-sanctum",
+      "level": 16,
+      "archetype": "protector",
+      "hp": 2200,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/protect"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 1,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        60000,
+        42000
+      ]
+    },
+    {
+      "id": "rh:enemy/elite-01",
+      "kind": "elite",
+      "zone": "rh:zone/echo-quarry",
+      "level": 12,
+      "archetype": "caster-protector",
+      "hp": 4800,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/frost",
+        "rh:enemy-skill/protect"
+      ],
+      "mechanics": [
+        "interruptible-visible-cast",
+        "visible-three-second-guard"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 3,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        38000,
+        48000
+      ]
+    },
+    {
+      "id": "rh:enemy/elite-02",
+      "kind": "elite",
+      "zone": "rh:zone/echo-quarry",
+      "level": 12,
+      "archetype": "caster-protector",
+      "hp": 4800,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/frost",
+        "rh:enemy-skill/protect"
+      ],
+      "mechanics": [
+        "interruptible-visible-cast",
+        "visible-three-second-guard"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 3,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        65000,
+        18000
+      ]
+    },
+    {
+      "id": "rh:enemy/elite-03",
+      "kind": "elite",
+      "zone": "rh:zone/ruined-sanctum",
+      "level": 18,
+      "archetype": "caster-protector",
+      "hp": 4800,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/frost",
+        "rh:enemy-skill/protect"
+      ],
+      "mechanics": [
+        "interruptible-visible-cast",
+        "visible-three-second-guard"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 3,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        38000,
+        48000
+      ]
+    },
+    {
+      "id": "rh:enemy/elite-04",
+      "kind": "elite",
+      "zone": "rh:zone/ruined-sanctum",
+      "level": 18,
+      "archetype": "caster-protector",
+      "hp": 4800,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3500,
+      "skills": [
+        "rh:enemy-skill/frost",
+        "rh:enemy-skill/protect"
+      ],
+      "mechanics": [
+        "interruptible-visible-cast",
+        "visible-three-second-guard"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 3,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        65000,
+        18000
+      ]
+    },
+    {
+      "id": "rh:enemy/boss-01",
+      "kind": "boss",
+      "zone": "rh:zone/echo-quarry",
+      "level": 12,
+      "archetype": "cast-and-wave",
+      "hp": 9600,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3000,
+      "skills": [
+        "rh:enemy-skill/frost",
+        "rh:enemy-skill/strike"
+      ],
+      "stunImmune": true,
+      "interruptible": true,
+      "waveThresholdBp": [
+        8000,
+        4000
+      ],
+      "waveNpcIds": [
+        "rh:enemy/05",
+        "rh:enemy/06"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 10,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        66000,
+        50000
+      ]
+    },
+    {
+      "id": "rh:enemy/boss-02",
+      "kind": "boss",
+      "zone": "rh:zone/ruined-sanctum",
+      "level": 20,
+      "archetype": "cast-and-wave",
+      "hp": 9600,
+      "physicalUnit": 200,
+      "magicalUnit": 200,
+      "moveSpeedMmPerSecond": 3000,
+      "skills": [
+        "rh:enemy-skill/frost",
+        "rh:enemy-skill/strike"
+      ],
+      "stunImmune": true,
+      "interruptible": true,
+      "waveThresholdBp": [
+        8000,
+        4000
+      ],
+      "waveNpcIds": [
+        "rh:enemy/09",
+        "rh:enemy/10"
+      ],
+      "respawnMs": 30000,
+      "baseXpFactor": 10,
+      "lootTable": "rh:loot/normal-candidate/v1",
+      "spawnMm": [
+        66000,
+        50000
+      ]
+    }
+  ],
+  "zones": [
+    {
+      "id": "rh:zone/haven",
+      "safe": true,
+      "boundsMm": [
+        0,
+        0,
+        40000,
+        30000
+      ],
+      "entryMm": [
+        5000,
+        5000
+      ],
+      "colliders": [],
+      "neighbors": [
+        "rh:zone/greenreach"
+      ]
+    },
+    {
+      "id": "rh:zone/greenreach",
+      "safe": false,
+      "boundsMm": [
+        0,
+        0,
+        80000,
+        60000
+      ],
+      "entryMm": [
+        5000,
+        5000
+      ],
+      "colliders": [
+        {
+          "id": "pillar-a",
+          "rectMm": [
+            25000,
+            15000,
+            29000,
+            23000
+          ]
+        },
+        {
+          "id": "pillar-b",
+          "rectMm": [
+            45000,
+            33000,
+            49000,
+            41000
+          ]
+        }
+      ],
+      "neighbors": [
+        "rh:zone/haven",
+        "rh:zone/echo-quarry"
+      ]
+    },
+    {
+      "id": "rh:zone/echo-quarry",
+      "safe": false,
+      "boundsMm": [
+        0,
+        0,
+        80000,
+        60000
+      ],
+      "entryMm": [
+        5000,
+        5000
+      ],
+      "colliders": [
+        {
+          "id": "pillar-a",
+          "rectMm": [
+            25000,
+            15000,
+            29000,
+            23000
+          ]
+        },
+        {
+          "id": "pillar-b",
+          "rectMm": [
+            45000,
+            33000,
+            49000,
+            41000
+          ]
+        }
+      ],
+      "neighbors": [
+        "rh:zone/greenreach",
+        "rh:zone/ruined-sanctum"
+      ]
+    },
+    {
+      "id": "rh:zone/ruined-sanctum",
+      "safe": false,
+      "boundsMm": [
+        0,
+        0,
+        80000,
+        60000
+      ],
+      "entryMm": [
+        5000,
+        5000
+      ],
+      "colliders": [
+        {
+          "id": "pillar-a",
+          "rectMm": [
+            25000,
+            15000,
+            29000,
+            23000
+          ]
+        },
+        {
+          "id": "pillar-b",
+          "rectMm": [
+            45000,
+            33000,
+            49000,
+            41000
+          ]
+        }
+      ],
+      "neighbors": [
+        "rh:zone/echo-quarry",
+        "rh:zone/haven"
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "rh:event/evacuation/v1",
+      "zone": "rh:zone/echo-quarry",
+      "trigger": {
+        "fact": "quarryThreat",
+        "minimum": 3
+      },
+      "objective": {
+        "kind": "escort",
+        "target": "rh:npc/evacuee",
+        "destinationMm": [
+          5000,
+          5000
+        ]
+      },
+      "failure": "escort-death",
+      "reward": {
+        "currency": "30",
+        "materials": 3
+      },
+      "completionKey": "templateId/worldEpoch/instanceId"
+    },
+    {
+      "id": "rh:event/aid/v1",
+      "zone": "rh:zone/greenreach",
+      "trigger": {
+        "fact": "woundedDiscovered",
+        "equals": true
+      },
+      "objective": {
+        "kind": "deliver",
+        "item": "rh:material/ore",
+        "count": 3
+      },
+      "failure": "explicit-abandon",
+      "reward": {
+        "currency": "20",
+        "materials": 0
+      },
+      "completionKey": "templateId/worldEpoch/instanceId"
+    },
+    {
+      "id": "rh:event/ward/v1",
+      "zone": "rh:zone/ruined-sanctum",
+      "trigger": {
+        "fact": "wardFragments",
+        "minimum": 3
+      },
+      "objective": {
+        "kind": "activate-three",
+        "targets": [
+          "rh:object/ward-a",
+          "rh:object/ward-b",
+          "rh:object/ward-c"
+        ]
+      },
+      "failure": "player-death-before-completion",
+      "reward": {
+        "currency": "40",
+        "materials": 2
+      },
+      "completionKey": "templateId/worldEpoch/instanceId"
+    }
+  ],
+  "materialId": "rh:material/ore",
+  "namedRare": {
+    "id": "rh:rare/01",
+    "kind": "collection-only",
+    "combatModifiers": {}
+  },
+  "enemySkills": [
+    {
+      "id": "rh:enemy-skill/strike",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cooldownMs": 2000,
+      "rawCost": 0,
+      "rangeMm": 3000,
+      "coefficientBp": 3000,
+      "kind": "damage",
+      "defenseMultiplierBp": null,
+      "durationMs": 0,
+      "school": "physical",
+      "interruptible": false,
+      "requiresLos": true
+    },
+    {
+      "id": "rh:enemy-skill/shot",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cooldownMs": 2500,
+      "rawCost": 0,
+      "rangeMm": 18000,
+      "coefficientBp": 2500,
+      "kind": "damage",
+      "defenseMultiplierBp": null,
+      "durationMs": 0,
+      "school": "physical",
+      "interruptible": false,
+      "requiresLos": true
+    },
+    {
+      "id": "rh:enemy-skill/frost",
+      "castMs": 2500,
+      "gcdMs": 1500,
+      "cooldownMs": 4000,
+      "rawCost": 0,
+      "rangeMm": 20000,
+      "coefficientBp": 4500,
+      "kind": "damage",
+      "defenseMultiplierBp": null,
+      "durationMs": 0,
+      "school": "frost",
+      "interruptible": true,
+      "requiresLos": true
+    },
+    {
+      "id": "rh:enemy-skill/protect",
+      "castMs": 0,
+      "gcdMs": 0,
+      "cooldownMs": 12000,
+      "rawCost": 0,
+      "rangeMm": 10000,
+      "coefficientBp": 0,
+      "kind": "guard",
+      "defenseMultiplierBp": 5000,
+      "durationMs": 3000,
+      "school": "physical",
+      "interruptible": false,
+      "requiresLos": true
+    }
+  ],
+  "lootTables": [
+    {
+      "id": "rh:loot/normal-candidate/v1",
+      "currency": {
+        "min": 6,
+        "max": 10
+      },
+      "materialId": "rh:material/ore",
+      "materialCount": 1,
+      "independentRolls": [
+        {
+          "category": "equipment",
+          "denominator": 50,
+          "ids": [
+            "rh:gear/01",
+            "rh:gear/02",
+            "rh:gear/03",
+            "rh:gear/04",
+            "rh:gear/05",
+            "rh:gear/06",
+            "rh:gear/07",
+            "rh:gear/08",
+            "rh:gear/09",
+            "rh:gear/10",
+            "rh:gear/11",
+            "rh:gear/12",
+            "rh:gear/13",
+            "rh:gear/14",
+            "rh:gear/15",
+            "rh:gear/16",
+            "rh:gear/17",
+            "rh:gear/18",
+            "rh:gear/19",
+            "rh:gear/20",
+            "rh:gear/21",
+            "rh:gear/22",
+            "rh:gear/23",
+            "rh:gear/24"
+          ]
+        },
+        {
+          "category": "card",
+          "denominator": 500,
+          "ids": [
+            "rh:card/01",
+            "rh:card/02",
+            "rh:card/03",
+            "rh:card/04",
+            "rh:card/05",
+            "rh:card/06",
+            "rh:card/07",
+            "rh:card/08",
+            "rh:card/09",
+            "rh:card/10",
+            "rh:card/11",
+            "rh:card/12"
+          ]
+        },
+        {
+          "category": "namedRare",
+          "denominator": 5000,
+          "ids": [
+            "rh:rare/01"
+          ]
+        }
+      ]
+    }
+  ],
+  "npcs": [
+    {
+      "id": "rh:npc/guide",
+      "zone": "rh:zone/haven",
+      "positionMm": [
+        7000,
+        5000
+      ]
+    },
+    {
+      "id": "rh:npc/trainer",
+      "zone": "rh:zone/haven",
+      "positionMm": [
+        10000,
+        5000
+      ]
+    },
+    {
+      "id": "rh:npc/quartermaster",
+      "zone": "rh:zone/haven",
+      "positionMm": [
+        13000,
+        5000
+      ]
+    },
+    {
+      "id": "rh:npc/archivist",
+      "zone": "rh:zone/haven",
+      "positionMm": [
+        16000,
+        5000
+      ]
+    },
+    {
+      "id": "rh:npc/wounded",
+      "zone": "rh:zone/greenreach",
+      "positionMm": [
+        18000,
+        10000
+      ]
+    },
+    {
+      "id": "rh:npc/evacuee",
+      "zone": "rh:zone/echo-quarry",
+      "positionMm": [
+        38000,
+        48000
+      ],
+      "hp": 1200,
+      "moveSpeedMmPerSecond": 3000,
+      "attackableByHostiles": true,
+      "escortWaypointsMm": [[18000, 48000], [18000, 5000], [5000, 5000]]
+    }
+  ],
+  "objects": [
+    {
+      "id": "rh:object/fragment-a",
+      "zone": "rh:zone/ruined-sanctum",
+      "positionMm": [
+        15000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:object/ward-a",
+      "zone": "rh:zone/ruined-sanctum",
+      "positionMm": [
+        15000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:object/fragment-b",
+      "zone": "rh:zone/ruined-sanctum",
+      "positionMm": [
+        36000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:object/ward-b",
+      "zone": "rh:zone/ruined-sanctum",
+      "positionMm": [
+        36000,
+        12000
+      ]
+    },
+    {
+      "id": "rh:object/fragment-c",
+      "zone": "rh:zone/ruined-sanctum",
+      "positionMm": [
+        60000,
+        42000
+      ]
+    },
+    {
+      "id": "rh:object/ward-c",
+      "zone": "rh:zone/ruined-sanctum",
+      "positionMm": [
+        60000,
+        42000
+      ]
+    }
+  ]
+}

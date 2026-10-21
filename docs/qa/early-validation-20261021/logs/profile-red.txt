@@ -1,0 +1,78 @@
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/archProfile.test.ts
+
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/early-validation-20261021
+
+ ❯ tests/unit/archProfile.test.ts (9 tests | 9 failed) 10ms
+     × uses imported level20 HP/SP and Job10 bonuses, not hand filled power 3ms
+     × same-cost reallocation changes actual physical skill damage without granting another job book 0ms
+     × rejects invalid or unsupported input null 3ms
+     × rejects invalid or unsupported input {} 1ms
+     × rejects invalid or unsupported input {"job":"warrior","stats":{"str":20,"agi":1,"vit":20,"int":1,"dex":10,"luk":1}} 0ms
+     × rejects invalid or unsupported input {"job":"swordsman","stats":{"str":20,"agi":1,"vit":20,"int":1,"dex":10,"luk":1},"equipment":[]} 0ms
+     × rejects invalid or unsupported input {"job":"swordsman","stats":{"str":99,"agi":1,"vit":20,"int":1,"dex":10,"luk":1}} 0ms
+     × rejects invalid or unsupported input {"job":"swordsman","stats":{"str":20,"agi":1,"vit":20,"int":1,"dex":null,"luk":1}} 0ms
+     × isolates caller input and returns immutable derived state; clones cannot issue skills 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > uses imported level20 HP/SP and Job10 bonuses, not hand filled power
+Error: NOT_IMPLEMENTED
+ ❯ freezeProfile src/systems/archStudy/profile.ts:1:61
+      1| export function freezeProfile(_input: unknown): any { throw new Error(…
+       |                                                             ^
+      2| export function skillsFor(_actorId: string, _profile: any): any { thro…
+      3|
+ ❯ tests/unit/archProfile.test.ts:9:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > same-cost reallocation changes actual physical skill damage without granting another job book
+Error: NOT_IMPLEMENTED
+ ❯ freezeProfile src/systems/archStudy/profile.ts:1:61
+      1| export function freezeProfile(_input: unknown): any { throw new Error(…
+       |                                                             ^
+      2| export function skillsFor(_actorId: string, _profile: any): any { thro…
+      3|
+ ❯ tests/unit/archProfile.test.ts:18:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > rejects invalid or unsupported input null
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > rejects invalid or unsupported input {}
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > rejects invalid or unsupported input {"job":"warrior","stats":{"str":20,"agi":1,"vit":20,"int":1,"dex":10,"luk":1}}
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > rejects invalid or unsupported input {"job":"swordsman","stats":{"str":20,"agi":1,"vit":20,"int":1,"dex":10,"luk":1},"equipment":[]}
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > rejects invalid or unsupported input {"job":"swordsman","stats":{"str":99,"agi":1,"vit":20,"int":1,"dex":10,"luk":1}}
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > rejects invalid or unsupported input {"job":"swordsman","stats":{"str":20,"agi":1,"vit":20,"int":1,"dex":null,"luk":1}}
+AssertionError: expected [Function] to throw error matching /profile/ but got 'NOT_IMPLEMENTED'
+
+- Expected:
+/profile/
+
++ Received:
+"NOT_IMPLEMENTED"
+
+ ❯ tests/unit/archProfile.test.ts:23:281
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/unit/archProfile.test.ts > A0-01 real RO derivation and original quantity mapping > isolates caller input and returns immutable derived state; clones cannot issue skills
+Error: NOT_IMPLEMENTED
+ ❯ freezeProfile src/systems/archStudy/profile.ts:1:61
+      1| export function freezeProfile(_input: unknown): any { throw new Error(…
+       |                                                             ^
+      2| export function skillsFor(_actorId: string, _profile: any): any { thro…
+      3|
+ ❯ tests/unit/archProfile.test.ts:25:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  13:34:42
+   Duration  242ms (transform 66ms, setup 0ms, import 78ms, tests 10ms, environment 0ms)
+

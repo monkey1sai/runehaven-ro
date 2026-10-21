@@ -1,0 +1,43 @@
+{
+  "schema": "rh-v03-new-parameters-candidate/1",
+  "status": "PROPOSED_NOT_APPROVED",
+  "enabled": false,
+  "origin": "original-design-not-source",
+  "save": {
+    "schemaId": "rh:save-envelope-candidate/1",
+    "maxImportUtf8Bytes": 8388608,
+    "maxOwnedActors": 2
+  },
+  "ai": {
+    "responseKinds": [
+      "tactic",
+      "event-suggestion",
+      "narrative"
+    ],
+    "inFlightPerActor": 1,
+    "inboxEntriesPerActor": 4,
+    "maxReplyUtf8Bytes": 16384,
+    "maxPerceivedActors": 32,
+    "maxPerceivedFacts": 64,
+    "maxReasonCharacters": 256,
+    "maxNarrativeCharacters": 4000,
+    "maxParamsKeys": 16,
+    "adviceTtlMs": 5000,
+    "transportDeadlineMs": 5000
+  },
+  "companion": {
+    "followTriggerMm": 3000,
+    "followStopMm": 2000
+  },
+  "enemy": {
+    "aggroMm": 12000,
+    "leashMm": 30000,
+    "visibleMm": 30000
+  },
+  "event": {
+    "instancePolicy": "one-first-instance-per-persistent-world-epoch",
+    "defaultExpiry": null
+  },
+  "approval": "PENDING",
+  "independentReview": "NOT_RUN"
+}

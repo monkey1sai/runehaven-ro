@@ -1,0 +1,20 @@
+{
+  "status": "RESTORE_WORKTREE_HASH_MISMATCH",
+  "head": "336c5d5070fab80411d17a703e5040e225c346a5",
+  "differences": [
+    {
+      "path": "tools/azerothcore/LICENSE.azerothcore",
+      "expected": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+      "worktreeSha256": "11c4a8b414a534365f02da7dad9dc3e471d35b15ed31df9d4006fb2a144c4443",
+      "gitBlobSha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+      "gitBlobMatchesReceipt": true,
+      "crlfToLfMatches": true,
+      "attributes": "tools/azerothcore/LICENSE.azerothcore: text: auto\ntools/azerothcore/LICENSE.azerothcore: eol: unspecified"
+    }
+  ],
+  "lfsAssets": "3 exact SHA-256 checks passed before original failure",
+  "ci": {
+    "combinedStatuses": [],
+    "workflowApi": "CLI HTTP404; not evidence of CI pass"
+  }
+}

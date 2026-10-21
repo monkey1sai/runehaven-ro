@@ -1,0 +1,41 @@
+(node:9188) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26600) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> runehaven-ro@1.0.0 test:tools
+> node --test tools/rathena/test-fetch-source.mjs
+
+(node:47664) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:14916) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: source paths cannot traverse, use Windows separators, or target unrelated files
+ok 1 - source paths cannot traverse, use Windows separators, or target unrelated files
+  ---
+  duration_ms: 1.2163
+  type: 'test'
+  ...
+# Subtest: source digests reject malformed metadata and tampered bytes
+ok 2 - source digests reject malformed metadata and tampered bytes
+  ---
+  duration_ms: 1.7084
+  type: 'test'
+  ...
+# Subtest: explicit CRLF materialization verifies both upstream and historical bytes
+ok 3 - explicit CRLF materialization verifies both upstream and historical bytes
+  ---
+  duration_ms: 1.0609
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 123.0505

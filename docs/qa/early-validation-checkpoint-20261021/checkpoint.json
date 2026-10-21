@@ -1,0 +1,208 @@
+{
+  "schema": "rh-early-local-checkpoint/1",
+  "at": "2026-10-21T06:22:57.369Z",
+  "status": "LOCAL_CHECKPOINT_PUSH_HELD_REQUIRED_REVIEW",
+  "codeCommits": {
+    "A0": "977777fb4abee4308eefbb87055683b370d54da3",
+    "S0": "4fe92e23bdbf6940eadeddb70d24336230511d81"
+  },
+  "codeArtifacts": [
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "a9593ca03f6738519efdc6f0f879ef739f1d32e16d47f13d7d46c5bffa2115c5",
+      "bytes": 1730
+    },
+    {
+      "path": "src/config/archStudy.ts",
+      "sha256": "926dabe1b3e86050aa8045f67a9be297b4a5dea4ccd9fed4745f91b2de17bcb9",
+      "bytes": 997
+    },
+    {
+      "path": "src/data/pvp/catalog.ts",
+      "sha256": "67c93b22208a9bcd654cc6a3436af627150e705844efb3d857f445bfe9acb005",
+      "bytes": 9594
+    },
+    {
+      "path": "src/data/pvp/generated/ac-sql.json",
+      "sha256": "37b1450ea13b997905859d2fe0f7a9ab2682a2a44147f9c0052e86110e28b4a8",
+      "bytes": 76282
+    },
+    {
+      "path": "src/data/pvp/lab.ts",
+      "sha256": "596f5128b03b891fb27d014626105b815982d08a1f8e73864cdb9e5023078acb",
+      "bytes": 2376
+    },
+    {
+      "path": "src/systems/archStudy/companion.ts",
+      "sha256": "59519ee1818f52953984213eb5cb8ec2bda9f535b5bf124576e40bee80875976",
+      "bytes": 1375
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "sha256": "221977bf7fb81a0b4fb9273ef974d36c9f79375dc4afc98d94d82b4f30a72ee1",
+      "bytes": 3910
+    },
+    {
+      "path": "src/systems/archStudy/space.ts",
+      "sha256": "6e96aee3431c4d064fd94886829bc05cbbbbdfef5a87b015da0f9c3e7cbd7e89",
+      "bytes": 2766
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "sha256": "96532def41a6b9a4812add17f2733f3db0b771336d56774d20390955d9a96590",
+      "bytes": 5076
+    },
+    {
+      "path": "src/systems/pvp/dr.ts",
+      "sha256": "1af12e27dc2cf092c9a0a942a771092cba2ac860f7ef3c2d1d9dab10bedb7393",
+      "bytes": 6633
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "sha256": "5752d3da95d5dbec2ce7a3d61d60313a55b68c6c8d87db6f8f6ae4d188e59bab",
+      "bytes": 13888
+    },
+    {
+      "path": "src/systems/pvp/profiles.ts",
+      "sha256": "953867120fc5ddf6ff6f3bb2fc08a673e59bf02bf124fc3fdfd84ce9705e9bc5",
+      "bytes": 6336
+    },
+    {
+      "path": "src/ui/pvp-clock.ts",
+      "sha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239",
+      "bytes": 717
+    },
+    {
+      "path": "tests/unit/archProfile.test.ts",
+      "sha256": "12e2d7ab0b99ad3029990bf35530fe3fb0ee9373589d4b9b5bc630e73f83761a",
+      "bytes": 2402
+    },
+    {
+      "path": "tests/unit/archWorld.test.ts",
+      "sha256": "13151328cdc3710faf5492cab0e7dfa743ab46b8c00675e8eb862b0ed13a29bc",
+      "bytes": 7736
+    },
+    {
+      "path": "tests/unit/pvpCatalog.test.ts",
+      "sha256": "54597227cf3a649983fd868304e7f9d9bf42ad63ed4e2dd4d7d37810a7a92361",
+      "bytes": 4710
+    },
+    {
+      "path": "tests/unit/pvpClock.test.ts",
+      "sha256": "0acee42125d7678db6e41c34be6210032dcf8721e823c0766c58bb568ce973a4",
+      "bytes": 1728
+    },
+    {
+      "path": "tests/unit/pvpCore.test.ts",
+      "sha256": "97ef349a03db96129dc48b761a72c44ac44174f7d297bb56689299c401e0dd85",
+      "bytes": 18557
+    },
+    {
+      "path": "tests/unit/pvpMapping.test.ts",
+      "sha256": "d1ce2cb22693762aa66fed2b961dcf82e62889e9ba6f4fab0f0f5706773f3a10",
+      "bytes": 5884
+    },
+    {
+      "path": "tests/unit/pvpProfiles.test.ts",
+      "sha256": "4b3bce41b97fd726050c4670276e8c60a505f1ef0c1391d07ef799a808968eee",
+      "bytes": 11621
+    },
+    {
+      "path": "tools/azerothcore/LICENSE.azerothcore",
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505",
+      "bytes": 18091
+    },
+    {
+      "path": "tools/azerothcore/.gitattributes",
+      "sha256": "b9f6b9d64d6ec4c5ca4c5cdd88ca29f3505921091e1de5f32e35c3dc06e4d77e",
+      "bytes": 96
+    },
+    {
+      "path": "tools/azerothcore/effective-source-lock.json",
+      "sha256": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b",
+      "bytes": 187358
+    },
+    {
+      "path": "tools/azerothcore/source-lock.json",
+      "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580",
+      "bytes": 4632
+    },
+    {
+      "path": "src/systems/saveStudy/coordinator.ts",
+      "sha256": "48dc31f98537d1f50815910444011a72683212c6046657758ba6984c1c04ea12",
+      "bytes": 1841
+    },
+    {
+      "path": "src/systems/saveStudy/indexedDb.ts",
+      "sha256": "e4c3ed83dcf5576dbda993b2e69615a009ce4590a2d3bb2c749b16c48f481ca7",
+      "bytes": 2616
+    },
+    {
+      "path": "src/systems/saveStudy/lease.ts",
+      "sha256": "e8816e91217d6d05f09d0996053ffd58e65b798b63c0d188df51baf974b3c276",
+      "bytes": 1792
+    },
+    {
+      "path": "src/systems/saveStudy/repository.ts",
+      "sha256": "d307898eeffc87a60c8292ecf6a2a1870ed4f869d97874ff9eadd3cba88ecb7f",
+      "bytes": 6043
+    },
+    {
+      "path": "src/systems/saveStudy/types.ts",
+      "sha256": "839442a8e321fc3709a273c98eb3b52bad1f0c3e4c1b8ef45f81064b9dceb98e",
+      "bytes": 1291
+    },
+    {
+      "path": "tests/browser/saveStudy.html",
+      "sha256": "a57e6d3bad89ec3ecc49b818bc8a989dcb9e12b948907bf7631a5b57a2f31eed",
+      "bytes": 454
+    },
+    {
+      "path": "tests/browser/saveStudy.ts",
+      "sha256": "05358eaa53d874fb705cdf657bdaf5b0aad3bbf8b58df422405d322333f79570",
+      "bytes": 2284
+    },
+    {
+      "path": "tests/fixtures/memoryStudyStore.ts",
+      "sha256": "2cef2e3e2a86e24df239c79e0158bec948e985c27f4d10893d735c83bb134417",
+      "bytes": 1619
+    },
+    {
+      "path": "tests/fixtures/saveStudy.ts",
+      "sha256": "a1399a6cda319cee5b033e4971d36c04b01c84c1888ccdee9f19b35933eedd85",
+      "bytes": 936
+    },
+    {
+      "path": "tests/unit/saveStudy.test.ts",
+      "sha256": "4c9795e299fa02f70919b87e373744259318ab71e86048354293f8b483516c9d",
+      "bytes": 5668
+    }
+  ],
+  "priorReceipt": {
+    "path": "docs/qa/early-validation-20261021/validation.json",
+    "sha256": "6b779a6a4ddb2e0fd5020c0a1f1cacbcfff02779d1d1a05a23ccd3869537235c",
+    "artifactCount": 105,
+    "snapshotOverrides": {
+      "docs/current_task.md": "docs/qa/early-validation-checkpoint-20261021/inputs/current_task-before.md"
+    }
+  },
+  "preservation": {
+    "protectedFiles": 327,
+    "drift": 0,
+    "mainDirty": "UNCHANGED"
+  },
+  "checks": {
+    "vitest": 164,
+    "tools": 3,
+    "build": "PASS",
+    "rawArchWhitespace": "95_SOURCE_CRLF_WARNINGS_RETAINED",
+    "crlfAwareArchWhitespace": "PASS",
+    "saveWhitespace": "PASS"
+  },
+  "review": "NOT_STARTED_HELD",
+  "push": "NOT_ATTEMPTED_HELD",
+  "remoteCI": "NOT_RUN",
+  "PR": "NOT_CREATED",
+  "merge": "NOT_ATTEMPTED",
+  "cleanup": "NONE"
+}

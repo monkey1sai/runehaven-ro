@@ -1,0 +1,492 @@
+{
+  "status": "PASS_S0_PLATFORM_EXPERIMENT_ONLY",
+  "browser": "155.0.8059.80",
+  "origin": "http://127.0.0.1:5191",
+  "name": "rh:save-study/v1/browser-1792561641818",
+  "first": {
+    "writer": true,
+    "locks": true,
+    "indexedDB": true
+  },
+  "denied": {
+    "writer": false,
+    "locks": true,
+    "indexedDB": true
+  },
+  "committed": {
+    "schema": "rh:save-study/v1",
+    "saveId": "rh:save-study/v1/browser-1792561641818",
+    "state": {
+      "revision": 2,
+      "checkpoint": {
+        "revision": 0,
+        "hp": 1000,
+        "mana": 500
+      },
+      "assets": {
+        "xp": 5,
+        "currency": "10",
+        "potions": 0,
+        "items": [
+          "reward/0"
+        ],
+        "tombstones": [
+          "enemy/1"
+        ]
+      },
+      "carry": {
+        "revision": 2,
+        "hp": 900,
+        "mana": 450,
+        "guardRemainingMs": 28000,
+        "itemRemainingMs": 30000,
+        "dead": false
+      }
+    },
+    "receipts": [
+      {
+        "mutationId": "kill",
+        "rootId": "kill/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":1,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":700,\"itemRemainingMs\":0,\"mana\":450,\"revision\":1},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":1},\"rootId\":\"kill/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 1,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 1,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 1,
+            "hp": 700,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 0,
+            "dead": false
+          }
+        }
+      },
+      {
+        "mutationId": "potion",
+        "rootId": "potion/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":900,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":2},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":2},\"rootId\":\"potion/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 2,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 0,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 2,
+            "hp": 900,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 30000,
+            "dead": false
+          }
+        }
+      }
+    ]
+  },
+  "aborted": {
+    "result": {
+      "kind": "rejected",
+      "code": "STORE_ABORT"
+    },
+    "published": {
+      "state": {
+        "revision": 2,
+        "checkpoint": {
+          "revision": 0,
+          "hp": 1000,
+          "mana": 500
+        },
+        "assets": {
+          "xp": 5,
+          "currency": "10",
+          "potions": 0,
+          "items": [
+            "reward/0"
+          ],
+          "tombstones": [
+            "enemy/1"
+          ]
+        },
+        "carry": {
+          "revision": 2,
+          "hp": 900,
+          "mana": 450,
+          "guardRemainingMs": 28000,
+          "itemRemainingMs": 30000,
+          "dead": false
+        }
+      },
+      "pending": true,
+      "generation": 1,
+      "publications": 2,
+      "events": [
+        "Committed",
+        "Committed"
+      ]
+    }
+  },
+  "reopened": {
+    "schema": "rh:save-study/v1",
+    "saveId": "rh:save-study/v1/browser-1792561641818",
+    "state": {
+      "revision": 2,
+      "checkpoint": {
+        "revision": 0,
+        "hp": 1000,
+        "mana": 500
+      },
+      "assets": {
+        "xp": 5,
+        "currency": "10",
+        "potions": 0,
+        "items": [
+          "reward/0"
+        ],
+        "tombstones": [
+          "enemy/1"
+        ]
+      },
+      "carry": {
+        "revision": 2,
+        "hp": 900,
+        "mana": 450,
+        "guardRemainingMs": 28000,
+        "itemRemainingMs": 30000,
+        "dead": false
+      }
+    },
+    "receipts": [
+      {
+        "mutationId": "kill",
+        "rootId": "kill/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":1,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":700,\"itemRemainingMs\":0,\"mana\":450,\"revision\":1},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":1},\"rootId\":\"kill/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 1,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 1,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 1,
+            "hp": 700,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 0,
+            "dead": false
+          }
+        }
+      },
+      {
+        "mutationId": "potion",
+        "rootId": "potion/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":900,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":2},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":2},\"rootId\":\"potion/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 2,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 0,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 2,
+            "hp": 900,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 30000,
+            "dead": false
+          }
+        }
+      }
+    ]
+  },
+  "replay": {
+    "kind": "replayed",
+    "receipt": {
+      "mutationId": "potion",
+      "rootId": "potion/1",
+      "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":900,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":2},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":2},\"rootId\":\"potion/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+      "post": {
+        "revision": 2,
+        "checkpoint": {
+          "revision": 0,
+          "hp": 1000,
+          "mana": 500
+        },
+        "assets": {
+          "xp": 5,
+          "currency": "10",
+          "potions": 0,
+          "items": [
+            "reward/0"
+          ],
+          "tombstones": [
+            "enemy/1"
+          ]
+        },
+        "carry": {
+          "revision": 2,
+          "hp": 900,
+          "mana": 450,
+          "guardRemainingMs": 28000,
+          "itemRemainingMs": 30000,
+          "dead": false
+        }
+      }
+    }
+  },
+  "dead": {
+    "result": {
+      "kind": "committed",
+      "receipt": {
+        "mutationId": "death",
+        "rootId": "death/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":true,\"guardRemainingMs\":28000,\"hp\":0,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":3},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":3},\"rootId\":\"death/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 3,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 0,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 3,
+            "hp": 0,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 30000,
+            "dead": true
+          }
+        }
+      }
+    },
+    "restored": {
+      "revision": 3,
+      "checkpoint": {
+        "revision": 0,
+        "hp": 1000,
+        "mana": 500
+      },
+      "assets": {
+        "xp": 5,
+        "currency": "10",
+        "potions": 0,
+        "items": [
+          "reward/0"
+        ],
+        "tombstones": [
+          "enemy/1"
+        ]
+      },
+      "carry": {
+        "revision": 3,
+        "hp": 0,
+        "mana": 450,
+        "guardRemainingMs": 28000,
+        "itemRemainingMs": 30000,
+        "dead": true
+      }
+    }
+  },
+  "handed": {
+    "writer": true,
+    "locks": true,
+    "indexedDB": true
+  },
+  "stale": {
+    "kind": "rejected",
+    "code": "LEASE"
+  },
+  "secondRead": {
+    "schema": "rh:save-study/v1",
+    "saveId": "rh:save-study/v1/browser-1792561641818",
+    "state": {
+      "revision": 3,
+      "checkpoint": {
+        "revision": 0,
+        "hp": 1000,
+        "mana": 500
+      },
+      "assets": {
+        "xp": 5,
+        "currency": "10",
+        "potions": 0,
+        "items": [
+          "reward/0"
+        ],
+        "tombstones": [
+          "enemy/1"
+        ]
+      },
+      "carry": {
+        "revision": 3,
+        "hp": 0,
+        "mana": 450,
+        "guardRemainingMs": 28000,
+        "itemRemainingMs": 30000,
+        "dead": true
+      }
+    },
+    "receipts": [
+      {
+        "mutationId": "kill",
+        "rootId": "kill/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":1,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":700,\"itemRemainingMs\":0,\"mana\":450,\"revision\":1},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":1},\"rootId\":\"kill/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 1,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 1,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 1,
+            "hp": 700,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 0,
+            "dead": false
+          }
+        }
+      },
+      {
+        "mutationId": "potion",
+        "rootId": "potion/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":false,\"guardRemainingMs\":28000,\"hp\":900,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":2},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":2},\"rootId\":\"potion/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 2,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 0,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 2,
+            "hp": 900,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 30000,
+            "dead": false
+          }
+        }
+      },
+      {
+        "mutationId": "death",
+        "rootId": "death/1",
+        "payload": "{\"post\":{\"assets\":{\"currency\":\"10\",\"items\":[\"reward/0\"],\"potions\":0,\"tombstones\":[\"enemy/1\"],\"xp\":5},\"carry\":{\"dead\":true,\"guardRemainingMs\":28000,\"hp\":0,\"itemRemainingMs\":30000,\"mana\":450,\"revision\":3},\"checkpoint\":{\"hp\":1000,\"mana\":500,\"revision\":0},\"revision\":3},\"rootId\":\"death/1\",\"saveId\":\"rh:save-study/v1/browser-1792561641818\",\"schema\":\"rh:save-study/v1\"}",
+        "post": {
+          "revision": 3,
+          "checkpoint": {
+            "revision": 0,
+            "hp": 1000,
+            "mana": 500
+          },
+          "assets": {
+            "xp": 5,
+            "currency": "10",
+            "potions": 0,
+            "items": [
+              "reward/0"
+            ],
+            "tombstones": [
+              "enemy/1"
+            ]
+          },
+          "carry": {
+            "revision": 3,
+            "hp": 0,
+            "mana": 450,
+            "guardRemainingMs": 28000,
+            "itemRemainingMs": 30000,
+            "dead": true
+          }
+        }
+      }
+    ]
+  },
+  "missing": {
+    "writer": false
+  }
+}

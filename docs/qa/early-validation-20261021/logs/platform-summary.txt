@@ -1,0 +1,7 @@
+### Result
+{"status":"PASS_S0_PLATFORM_EXPERIMENT_ONLY","browser":"155.0.8059.80","origin":"http://127.0.0.1:5191","revision":2,"carry":{"revision":2,"hp":900,"mana":450,"guardRemainingMs":28000,"itemRemainingMs":30000,"dead":false},"abort":{"kind":"rejected","code":"STORE_ABORT"},"reopenRevision":2,"replay":"replayed","deathPersisted":true,"secondTabInitiallyReadOnly":true,"writerHandoff":true,"oldLease":"LEASE","noWebLocksReadOnly":true,"independentReview":"NOT_RUN / HELD","productSaveEnabled":false}
+### Ran Playwright code
+```js
+await (async (page)=>{const summary=await page.evaluate(()=>{const r=JSON.parse(document.querySelector('#result').textContent);const s={status:r.status,browser:r.browser,origin:r.origin,revision:r.committed.state.revision,carry:r.committed.state.carry,abort:r.aborted.result,reopenRevision:r.reopened.state.revision,replay:r.replay.kind,deathPersisted:r.secondRead.state.carry.dead,secondTabInitiallyReadOnly:!r.denied.writer,writerHandoff:r.handed.writer,oldLease:r.stale.code,noWebLocksReadOnly:!r.missing.writer,independentReview:'NOT_RUN / HELD',productSaveEnabled:false};window.study.show(s);return s;});await page.screenshot({path:'D:/agyGame/.worktrees/early-validation-20261021/.local/early/platform-summary.png',fullPage:true});return summary;}
+)(page);
+```

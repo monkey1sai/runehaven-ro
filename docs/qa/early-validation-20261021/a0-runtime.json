@@ -1,0 +1,3109 @@
+{
+  "status": "PASS_AUTHOR_A0_RUNTIME_CASES_ONLY",
+  "spec": "RH-FOUNDATION-SPEC/0.3.1-draft",
+  "policy": "arch-original-quantity-v1/source-core-cancel-owned-gcd",
+  "seed": 1,
+  "combatRngCounter": 0,
+  "oracle": "Independent literal HP and table calculations in tests/unit/archProfile.test.ts; expected damage214/guard107/no-interrupt-hit0. No SUT used to generate these expectations.",
+  "eventOrdering": "array index is ordinal; original CombatEvent.at is simulation integer ms",
+  "cases": [
+    {
+      "kind": "open",
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        }
+      ],
+      "expectedSwordHp": 2294,
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 2000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 15908,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "mage/frost": 2000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2294,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "cast-launched",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "damage",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "214"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 1,
+        "nextStep": 2020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    },
+    {
+      "kind": "guard",
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 1999,
+          "type": "cast",
+          "actorId": "sword",
+          "skillId": "sword/guard"
+        }
+      ],
+      "expectedSwordHp": 2401,
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 2000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 15908,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "mage/frost": 2000
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2401,
+              "resource": 1000,
+              "cast": null,
+              "auras": [
+                {
+                  "id": 3,
+                  "skillId": "sword/guard",
+                  "sourceId": "sword",
+                  "expiresAt": 4999,
+                  "kind": "defense",
+                  "multiplier": 0.5
+                }
+              ],
+              "cooldowns": {
+                "sword/guard": 31999
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 1999,
+              "type": "cast-started",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 1999,
+              "type": "cast-launched",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword"
+            },
+            {
+              "at": 1999,
+              "type": "modifier-applied",
+              "actorId": "sword",
+              "skillId": "sword/guard",
+              "targetId": "sword",
+              "detail": "defense:0.5"
+            },
+            {
+              "at": 2000,
+              "type": "cast-launched",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "damage",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "107"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 2020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    },
+    {
+      "kind": "interrupt",
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 100,
+          "type": "cast",
+          "actorId": "sword",
+          "skillId": "sword/interrupt",
+          "targetId": "mage"
+        }
+      ],
+      "expectedSwordHp": 2508,
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 2000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {
+                "frost": 4100
+              },
+              "gcdUntil": 100,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 900,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "sword/interrupt": 10100
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 100,
+              "type": "cast-started",
+              "actorId": "sword",
+              "skillId": "sword/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 100,
+              "type": "cast-launched",
+              "actorId": "sword",
+              "skillId": "sword/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 100,
+              "type": "cast-cancelled",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "interrupt"
+            },
+            {
+              "at": 100,
+              "type": "interrupted",
+              "actorId": "sword",
+              "skillId": "sword/interrupt",
+              "targetId": "mage",
+              "detail": "frost"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "sword": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 2020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    },
+    {
+      "kind": "cover",
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "move",
+          "actorId": "sword",
+          "direction": [
+            0,
+            1
+          ]
+        },
+        {
+          "seq": 3,
+          "atMs": 600,
+          "type": "move",
+          "actorId": "sword",
+          "direction": [
+            0,
+            0
+          ]
+        }
+      ],
+      "expectedSwordHp": 2508,
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 2000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "cast-failed",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "line-of-sight"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            24000,
+            14000
+          ],
+          "sword": [
+            30000,
+            17000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 3,
+        "nextStep": 2020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    }
+  ],
+  "replay": [
+    {
+      "hz": null,
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "move",
+          "actorId": "sword",
+          "direction": [
+            0,
+            1
+          ]
+        }
+      ],
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 10000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "cast-failed",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "line-of-sight"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            24000,
+            14000
+          ],
+          "sword": [
+            30000,
+            59600
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            1
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 10020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "firstDivergence": null
+    },
+    {
+      "hz": 30,
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "move",
+          "actorId": "sword",
+          "direction": [
+            0,
+            1
+          ]
+        }
+      ],
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 10000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "cast-failed",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "line-of-sight"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            24000,
+            14000
+          ],
+          "sword": [
+            30000,
+            59600
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            1
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 10020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "firstDivergence": null
+    },
+    {
+      "hz": 60,
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "move",
+          "actorId": "sword",
+          "direction": [
+            0,
+            1
+          ]
+        }
+      ],
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 10000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "cast-failed",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "line-of-sight"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            24000,
+            14000
+          ],
+          "sword": [
+            30000,
+            59600
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            1
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 10020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "firstDivergence": null
+    },
+    {
+      "hz": 144,
+      "commands": [
+        {
+          "seq": 1,
+          "atMs": 0,
+          "type": "cast",
+          "actorId": "mage",
+          "skillId": "mage/frost",
+          "targetId": "sword"
+        },
+        {
+          "seq": 2,
+          "atMs": 0,
+          "type": "move",
+          "actorId": "sword",
+          "direction": [
+            0,
+            1
+          ]
+        }
+      ],
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 10000,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 1500,
+              "dr": []
+            },
+            {
+              "id": "sword",
+              "name": "sword",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword"
+            },
+            {
+              "at": 2000,
+              "type": "cast-failed",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "sword",
+              "detail": "line-of-sight"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            24000,
+            14000
+          ],
+          "sword": [
+            30000,
+            59600
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "sword": [
+            0,
+            1
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "sword",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 2,
+        "nextStep": 10020,
+        "companion": null,
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      },
+      "firstDivergence": null
+    }
+  ],
+  "companions": [
+    {
+      "failure": "offline",
+      "command": {
+        "seq": 1,
+        "atMs": 0,
+        "type": "cast",
+        "actorId": "mage",
+        "skillId": "mage/frost",
+        "targetId": "player"
+      },
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 100,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {
+                "frost": 4100
+              },
+              "gcdUntil": 100,
+              "dr": []
+            },
+            {
+              "id": "player",
+              "name": "player",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            },
+            {
+              "id": "companion",
+              "name": "companion",
+              "health": 2508,
+              "resource": 900,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "companion/interrupt": 10100
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "player"
+            },
+            {
+              "at": 100,
+              "type": "cast-started",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 100,
+              "type": "cast-launched",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 100,
+              "type": "cast-cancelled",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "player",
+              "detail": "interrupt"
+            },
+            {
+              "at": 100,
+              "type": "interrupted",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage",
+              "detail": "frost"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "player": [
+            20000,
+            22000
+          ],
+          "companion": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "player": [
+            0,
+            0
+          ],
+          "companion": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "player",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          },
+          {
+            "id": "companion",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 1,
+        "nextStep": 120,
+        "companion": {
+          "actorId": "companion",
+          "order": "mage",
+          "orderRevision": 1
+        },
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    },
+    {
+      "failure": "timeout",
+      "command": {
+        "seq": 1,
+        "atMs": 0,
+        "type": "cast",
+        "actorId": "mage",
+        "skillId": "mage/frost",
+        "targetId": "player"
+      },
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 100,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {
+                "frost": 4100
+              },
+              "gcdUntil": 100,
+              "dr": []
+            },
+            {
+              "id": "player",
+              "name": "player",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            },
+            {
+              "id": "companion",
+              "name": "companion",
+              "health": 2508,
+              "resource": 900,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "companion/interrupt": 10100
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "player"
+            },
+            {
+              "at": 100,
+              "type": "cast-started",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 100,
+              "type": "cast-launched",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 100,
+              "type": "cast-cancelled",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "player",
+              "detail": "interrupt"
+            },
+            {
+              "at": 100,
+              "type": "interrupted",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage",
+              "detail": "frost"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "player": [
+            20000,
+            22000
+          ],
+          "companion": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "player": [
+            0,
+            0
+          ],
+          "companion": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "player",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          },
+          {
+            "id": "companion",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 1,
+        "nextStep": 120,
+        "companion": {
+          "actorId": "companion",
+          "order": "mage",
+          "orderRevision": 1
+        },
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    },
+    {
+      "failure": "invalid",
+      "command": {
+        "seq": 1,
+        "atMs": 0,
+        "type": "cast",
+        "actorId": "mage",
+        "skillId": "mage/frost",
+        "targetId": "player"
+      },
+      "snapshot": {
+        "profile": "RH-ARCH-STUDY-candidate",
+        "mode": "rh:mode/arch-study/v1",
+        "core": {
+          "now": 100,
+          "actors": [
+            {
+              "id": "mage",
+              "name": "mage",
+              "health": 2357,
+              "resource": 16108,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {
+                "frost": 4100
+              },
+              "gcdUntil": 100,
+              "dr": []
+            },
+            {
+              "id": "player",
+              "name": "player",
+              "health": 2508,
+              "resource": 1000,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {},
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            },
+            {
+              "id": "companion",
+              "name": "companion",
+              "health": 2508,
+              "resource": 900,
+              "cast": null,
+              "auras": [],
+              "cooldowns": {
+                "companion/interrupt": 10100
+              },
+              "categoryCooldowns": {},
+              "schoolLocks": {},
+              "gcdUntil": 0,
+              "dr": []
+            }
+          ],
+          "events": [
+            {
+              "at": 0,
+              "type": "cast-started",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "player"
+            },
+            {
+              "at": 100,
+              "type": "cast-started",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 100,
+              "type": "cast-launched",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage"
+            },
+            {
+              "at": 100,
+              "type": "cast-cancelled",
+              "actorId": "mage",
+              "skillId": "mage/frost",
+              "targetId": "player",
+              "detail": "interrupt"
+            },
+            {
+              "at": 100,
+              "type": "interrupted",
+              "actorId": "companion",
+              "skillId": "companion/interrupt",
+              "targetId": "mage",
+              "detail": "frost"
+            }
+          ]
+        },
+        "positions": {
+          "mage": [
+            20000,
+            19000
+          ],
+          "player": [
+            20000,
+            22000
+          ],
+          "companion": [
+            22000,
+            19000
+          ]
+        },
+        "directions": {
+          "mage": [
+            0,
+            0
+          ],
+          "player": [
+            0,
+            0
+          ],
+          "companion": [
+            0,
+            0
+          ]
+        },
+        "profiles": [
+          {
+            "id": "mage",
+            "team": 1,
+            "profile": {
+              "job": "magician",
+              "stats": {
+                "str": 1,
+                "agi": 1,
+                "vit": 10,
+                "int": 20,
+                "dex": 20,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 1,
+                  "agi": 1,
+                  "vit": 10,
+                  "int": 21,
+                  "dex": 22,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 0,
+                  "agi": 0,
+                  "vit": 0,
+                  "int": 1,
+                  "dex": 2,
+                  "luk": 0
+                },
+                "maxHp": 218,
+                "maxSp": 157,
+                "statusAtk": 5,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 30,
+                "matkMax": 37,
+                "hardDef": 0,
+                "softDef": 10,
+                "hardMdef": 0,
+                "softMdef": 26,
+                "hit": 42,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 175.65,
+                "attackIntervalMs": 487,
+                "castTimeReductionRatio": 0.14666666666666667,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2357,
+                "mana": 16108,
+                "physical": 202,
+                "magical": 214
+              }
+            }
+          },
+          {
+            "id": "player",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          },
+          {
+            "id": "companion",
+            "team": 2,
+            "profile": {
+              "job": "swordsman",
+              "stats": {
+                "str": 20,
+                "agi": 1,
+                "vit": 20,
+                "int": 1,
+                "dex": 10,
+                "luk": 1
+              },
+              "derived": {
+                "totalStats": {
+                  "str": 21,
+                  "agi": 1,
+                  "vit": 21,
+                  "int": 1,
+                  "dex": 11,
+                  "luk": 1
+                },
+                "bonusStats": {
+                  "str": 1,
+                  "agi": 0,
+                  "vit": 1,
+                  "int": 0,
+                  "dex": 1,
+                  "luk": 0
+                },
+                "maxHp": 341,
+                "maxSp": 50,
+                "statusAtk": 27,
+                "weaponAtk": 0,
+                "weaponLevel": 0,
+                "refineAtk": 0,
+                "cardAtkFlat": 0,
+                "matkMin": 1,
+                "matkMax": 1,
+                "hardDef": 0,
+                "softDef": 21,
+                "hardMdef": 0,
+                "softMdef": 11,
+                "hit": 31,
+                "flee": 21,
+                "perfectDodge": 1.1,
+                "cri": 1.3,
+                "aspd": 180.3,
+                "attackIntervalMs": 394,
+                "castTimeReductionRatio": 0.07333333333333333,
+                "armorElement": "neutral",
+                "weaponElement": "neutral",
+                "splashAttackRadiusPx": 0,
+                "raceDamageMods": {},
+                "sizeDamageMods": {},
+                "elementDamageMods": {}
+              },
+              "ledger": {
+                "budget": 139,
+                "spent": 112,
+                "remaining": 27
+              },
+              "quantities": {
+                "health": 2508,
+                "mana": 13333,
+                "physical": 211,
+                "magical": 200
+              }
+            }
+          }
+        ],
+        "sequence": 1,
+        "nextStep": 120,
+        "companion": {
+          "actorId": "companion",
+          "order": "mage",
+          "orderRevision": 1
+        },
+        "rng": {
+          "seed": 1,
+          "combatCounter": 0
+        }
+      }
+    }
+  ],
+  "independentReview": "NOT_RUN",
+  "stageGate": "HELD_REVIEW",
+  "visualAndAudio": "NOT_RUN"
+}
