@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-19T05:41:21.3873156Z",
+  "original_manifest_sha256": "13bfe4dd2c18cb37ba797a0aa770a3f9487bff06fbbf84c2c5657b21b99b29be",
+  "files": 19,
+  "backup_root": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.local\\pvp-phase1-preserved",
+  "independent_restore_root": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.local\\pvp-phase1-restore-check",
+  "source_hashes": "PASS",
+  "backup_hashes": "PASS",
+  "independent_restore_hashes": "PASS",
+  "scope": "19 product files only, not full repository or Git/LFS restoration",
+  "original_checkout_mutated": false
+}

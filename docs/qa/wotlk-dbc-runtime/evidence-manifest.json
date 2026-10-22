@@ -1,0 +1,51 @@
+{
+  "productManifestSha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da",
+  "postRuntime52FilesHashCheck": "PASS",
+  "artifacts": [
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/catalog-and-probe.jpg",
+      "bytes": 164389,
+      "sha256": "fb86d88cadf8dbef070258eb705a9e7632584451bcb692419ab14b4ddbda91d8"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/hoj-immune.jpg",
+      "bytes": 216841,
+      "sha256": "ef7d987c10df5e0baae3f3f811bbcdbec79a9ac02a3580ac5cf33c10e0ff2097"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/kick-lock.jpg",
+      "bytes": 169862,
+      "sha256": "d7d5d0afb170cbb4616e820fc842a5b19ef29f2541bebfe1d2ad9992db728587"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/ro-smoke.jpg",
+      "bytes": 147602,
+      "sha256": "dc803b6661b483c05f792826598f67240c8ddb79c6260ecd964ac21a68427cb4"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/ro-smoke.json",
+      "bytes": 5742,
+      "sha256": "569936d74e9f404cf5f5bb5b1c11c7224f541a9d9fc62e055c2ec977d0141efe"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/runtime.json",
+      "bytes": 193121,
+      "sha256": "54be7ecda3e03c65583153bd1ef8d98c02784e94e9bba0a4ddceb54287e1e17b"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/synthetic-smoke.json",
+      "bytes": 8391,
+      "sha256": "776589329e1d408dbdbdace756fa0b02d539ab61991a31adcccc58c52bde6ec4"
+    }
+  ],
+  "closedOwnChromeTab": "1345573130",
+  "execSession": "16122",
+  "listenerCleanup": "PASS_HOST_READBACK",
+  "port": 5188,
+  "listenerCount": 0,
+  "matchingViteCommandProcessCount": 0,
+  "ownChromeTabClosed": true,
+  "otherRepo5187PidRetained": 41556,
+  "ownPid": null,
+  "pidLimitation": "Sandbox CIM read denied before shutdown; no PID obtained. Own exec session16122 stopped via Ctrl+C; host confirms listener0 and exact Vite command process0."
+}

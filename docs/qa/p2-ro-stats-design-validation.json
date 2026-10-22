@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "phase": "P2_DESIGN_ONLY",
+  "updatedAt": "2026-10-19T11:41:20.9814551Z",
+  "gdd": {
+    "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\gdd\\05_ro_stats_pvp_mapping_design.md",
+    "bytes": 37888,
+    "sha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71"
+  },
+  "readSet": {
+    "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\qa\\p2-ro-stats-read-set.json",
+    "bytes": 38460,
+    "sha256": "cad7ce3849c95f616e61444bb440b28e06923b1b71cd3a0b3a41640d2210d9dc"
+  },
+  "calculations": {
+    "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\qa\\p2-ro-stats-calculations.json",
+    "bytes": 9999,
+    "sha256": "a231359bc785bfa2e0bd09ed4a3ac3ee97690ce7ed6503e3aeb39d1c177b6e34"
+  },
+  "protectedManifest": {
+    "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\qa\\wotlk-dbc-product-manifest.json",
+    "bytes": 8613,
+    "sha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da"
+  },
+  "reviewSummary": {
+    "path": "C:/Users/IOT/.codex/worktrees/wotlk-pvp-core/agyGame/docs/qa/p2-ro-stats-review.md",
+    "bytes": 10470,
+    "sha256": "82ac42f1f900057f10dc740c16bb2060442f4598934c52c1d946ebd183d9f1e4"
+  },
+  "protectedBeforeAndAfter": {
+    "files": 52,
+    "result": "PASS",
+    "allBytesMatchFrozenP1bManifest": true
+  },
+  "localRathenaSourceHashCheck": {
+    "files": 24,
+    "result": "PASS"
+  },
+  "designCases": [
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11",
+    "G12",
+    "G13",
+    "G14",
+    "G15",
+    "G16",
+    "G17",
+    "G18"
+  ],
+  "designArithmetic": {
+    "checks": 11,
+    "result": "PASS",
+    "scope": "Paper quantities and bounded arithmetic; no product test, core simulation or runtime execution.",
+    "semanticArtifactReproduction": "PASS: node D:/agyGame/.local/p2-design-calc.cjs --compare; existing pure RO functions and in-memory mapping equal all stored calculation fields"
+  },
+  "reviews": {
+    "beforePlanArchitecture": {
+      "agent": "p2_preplan_architecture",
+      "result": "completed; necessary boundaries incorporated; not frozen design approval"
+    },
+    "finalArchitecture": {
+      "agent": "p2_final_architecture",
+      "result": "PASS",
+      "recommendation": "accept",
+      "reviewedGddSha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71",
+      "reviewedReadSetSha256": "cad7ce3849c95f616e61444bb440b28e06923b1b71cd3a0b3a41640d2210d9dc",
+      "reviewedCalculationsSha256": "a231359bc785bfa2e0bd09ed4a3ac3ee97690ce7ed6503e3aeb39d1c177b6e34",
+      "blockingFindings": 0,
+      "revision": "v1.1 bounded re-review PASS; did not reuse initial f63d acceptance",
+      "requested": {"role": "architecture_reviewer", "model": "gpt-6-astra", "effort": "high"},
+      "observedNativeModelEffort": "UNKNOWN: no new native model telemetry collected; role dispatch is not claimed as runtime evidence",
+      "jevFinalObserveOutcome": "HISTORICAL_HELD_RETIRED: host automatic approval deadline timeout twice; one allowed retry exhausted. Latest owner AGENTS replacement and current routing-runtime retire ledger and forbid backfill; no further action required or authorized"
+    },
+    "originalRoSourceMapping": {
+      "result": "PASS",
+      "recommendation": "accept_bounded_p2_gdd_v1_1",
+      "reviewerSessionId": "01a143a4-8144-7950-9e6b-eca662f32f54",
+      "finalReviewTurnId": "01a153f2-a68b-71f1-b0a6-c608602e4d5c",
+      "finalReportPath": "D:/agyGame/.local/coordinator/board/reviews/ro-growth-mapping-gdd-review.md",
+      "finalReportSha256": "51341920fcdc490eae52da7ea1bc58fef64333b8dc2419709629a4ea274b5626",
+      "reviewedGddSha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71",
+      "reviewedReadSetSha256": "cad7ce3849c95f616e61444bb440b28e06923b1b71cd3a0b3a41640d2210d9dc",
+      "reviewedCalculationsSha256": "a231359bc785bfa2e0bd09ed4a3ac3ee97690ce7ed6503e3aeb39d1c177b6e34",
+      "allThreeIssues": "CLOSED",
+      "blockingFindings": 0,
+      "initialResult": "needs-follow-up",
+      "initialReviewedGddSha256": "f63d389a59ead6e217a120fc266d08810c73309b5e651ba28ed17c0c67cccffc",
+      "initialReportPath": "D:/agyGame/.local/coordinator/board/reviews/p2-gdd-f63d389a/ro-growth-mapping-gdd-review-initial.md",
+      "initialReportSha256": "0639bb2189ab0dd2167039c303f645a64611833184aee9db4d81fb8ce0c26360",
+      "targetGddSha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71",
+      "issues": ["P2-GDD-01", "P2-GDD-02", "P2-GDD-03"],
+      "repairCyclesUsedPerIssue": 1,
+      "repairCyclesRemainingPerIssue": 1,
+      "orchestrationScopeAudit": {
+        "turnId": "01a153ee-ebce-7d52-8c35-91ad011977a3",
+        "result": "NOT_A_P2_REVIEW_RESULT",
+        "observed": "Turn ACKed bounded v1.1 review, then returned an old GitHub delivery status; no v1.1 source acceptance. Coordinator notified to verify scope; cause UNKNOWN.",
+        "budgetEffect": "One scope-failed attempt and one coordinator-restored continuation retained; no second design revision, no safety control or retry reset. Actual bounded recheck completed against the same first-repair hashes.",
+        "recoveryTurnId": "01a153f2-a68b-71f1-b0a6-c608602e4d5c",
+        "recoveryResult": "PASS: all three design findings CLOSED"
+      }
+    }
+  },
+  "states": {
+    "designSelfCheck": "PASS",
+    "independentReview": "PASS",
+    "designDelivery": "PASS",
+    "designCasesExecution": "SPECIFIED_NOT_RUN",
+    "ownerApproval": "PENDING",
+    "implementation": "NOT_RUN",
+    "productTests": "NOT_RUN",
+    "build": "NOT_RUN",
+    "browserRuntime": "NOT_RUN",
+    "nativeRea": "NOT_RUN"
+  },
+  "retryBudgets": {
+    "extraZipRetrievalsRemaining": 0,
+    "reviewRepairPerIssueMax": 2,
+    "P2-GDD-01": {"used": 1, "remaining": 1},
+    "P2-GDD-02": {"used": 1, "remaining": 1},
+    "P2-GDD-03": {"used": 1, "remaining": 1}
+  },
+  "historicalDeclinedFileChange": {
+    "nativeEventId": "exec-1cd75400-9455-49cc-a247-8107125f6da3",
+    "type": "fileChange",
+    "status": "declined",
+    "reason": "UNAVAILABLE: native read_thread provides only type/id/status/changes, no reason/approvalReason/error",
+    "historicalSafetyClearance": "NOT_CLAIMED",
+    "subsequentAuthorizedDocsWrites": "Verified ordinary apply_patch success and readback of actual review/GDD/evidence contents; native completed fileChange events exec-06292869-bb3d-4974-a5c8-a580252e05cd, exec-34d21493-172c-4bf3-b1fc-c5ce9a28e1a1, exec-541e6170-d093-4ad0-85fe-d37fef352446; no security control change or retired ledger backfill"
+  },
+  "environmentEvidence": [
+    "Initial helper launch did not start; scoped host read had automatic approval deadline timeout, one tool-authorized retry succeeded.",
+    "Preplan and source-inventory Jev observe/outcome sandbox LOCAL_IO_OR_SCHEMA_FAILURE PermissionError; exact host invocation completed without changing controls.",
+    "Final-architecture Jev observe/outcome host automatic approval deadline timeout; one identical permitted retry also timed out, stopped. Final ledger closure HELD; no product/source write and no security control change."
+  ]
+}

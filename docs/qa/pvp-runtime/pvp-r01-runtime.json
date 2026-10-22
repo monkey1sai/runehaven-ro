@@ -1,0 +1,33 @@
+{
+  "before": {
+    "clock": "20.1s",
+    "self": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE500 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS爆發 · 攻擊 ×1.5 · 7.0s\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+    "status": "Sentinel 獲勝 · 對局結束",
+    "target": "\n    生命 HEALTH0 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+    "timeline": "20.0sArcanist · 倒下20.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 30020.0sSentinel → Arcanist · 技能生效 · 秘法彈19.0sSentinel · 攻防效果生效 · 爆發 · attack:1.519.0sSentinel · 技能生效 · 爆發19.0sSentinel · 開始施放 · 爆發18.0sSentinel → Arcanist · 開始施放 · 秘法彈18.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20018.0sSentinel → Arcanist · 技能生效 · 秘法彈16.0sSentinel → Arcanist · 開始施放 · 秘法彈16.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20016.0sSentinel → Arcanist · 技能生效 · 秘法彈14.0sSentinel → Arcanist · 開始施放 · 秘法彈14.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20014.0sSentinel → Arcanist · 技能生效 · 秘法彈12.0sSentinel → Arcanist · 開始施放 · 秘法彈12.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20012.0sSentinel → Arcanist · 技能生效 · 秘法彈10.0sSentinel → Arcanist · 開始施放 · 秘法彈10.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20010.0sSentinel → Arcanist · 技能生效 · 秘法彈8.0sSentinel → Arcanist · 開始施放 · 秘法彈8.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2008.0sSentinel → Arcanist · 技能生效 · 秘法彈6.0sSentinel → Arcanist · 開始施放 · 秘法彈6.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2006.0sSentinel → Arcanist · 技能生效 · 秘法彈4.0sSentinel → Arcanist · 開始施放 · 秘法彈4.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2004.0sSentinel → Arcanist · 技能生效 · 秘法彈2.0sSentinel → Arcanist · 開始施放 · 秘法彈2.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2002.0sSentinel → Arcanist · 技能生效 · 秘法彈0.0sSentinel → Arcanist · 開始施放 · 秘法彈"
+  },
+  "afterKeyboardGuard": {
+    "clock": "20.1s",
+    "self": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE500 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS爆發 · 攻擊 ×1.5 · 7.0s\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+    "status": "Sentinel 獲勝 · 對局結束",
+    "target": "\n    生命 HEALTH0 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+    "timeline": "20.0sArcanist · 倒下20.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 30020.0sSentinel → Arcanist · 技能生效 · 秘法彈19.0sSentinel · 攻防效果生效 · 爆發 · attack:1.519.0sSentinel · 技能生效 · 爆發19.0sSentinel · 開始施放 · 爆發18.0sSentinel → Arcanist · 開始施放 · 秘法彈18.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20018.0sSentinel → Arcanist · 技能生效 · 秘法彈16.0sSentinel → Arcanist · 開始施放 · 秘法彈16.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20016.0sSentinel → Arcanist · 技能生效 · 秘法彈14.0sSentinel → Arcanist · 開始施放 · 秘法彈14.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20014.0sSentinel → Arcanist · 技能生效 · 秘法彈12.0sSentinel → Arcanist · 開始施放 · 秘法彈12.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20012.0sSentinel → Arcanist · 技能生效 · 秘法彈10.0sSentinel → Arcanist · 開始施放 · 秘法彈10.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20010.0sSentinel → Arcanist · 技能生效 · 秘法彈8.0sSentinel → Arcanist · 開始施放 · 秘法彈8.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2008.0sSentinel → Arcanist · 技能生效 · 秘法彈6.0sSentinel → Arcanist · 開始施放 · 秘法彈6.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2006.0sSentinel → Arcanist · 技能生效 · 秘法彈4.0sSentinel → Arcanist · 開始施放 · 秘法彈4.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2004.0sSentinel → Arcanist · 技能生效 · 秘法彈2.0sSentinel → Arcanist · 開始施放 · 秘法彈2.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2002.0sSentinel → Arcanist · 技能生效 · 秘法彈0.0sSentinel → Arcanist · 開始施放 · 秘法彈"
+  },
+  "same": true,
+  "guardEnabled": false,
+  "toggleEnabled": false,
+  "afterReset": {
+    "clock": "0.0s",
+    "self": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS防禦 · 承傷 ×0.5 · 6.0s爆發 · 攻擊 ×1.5 · 8.0s\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+    "status": "已暫停",
+    "target": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+    "timeline": "0.0sSentinel · 攻防效果生效 · 爆發 · attack:1.50.0sSentinel · 技能生效 · 爆發0.0sSentinel · 開始施放 · 爆發0.0sSentinel · 攻防效果生效 · 防禦 · defense:0.50.0sSentinel · 技能生效 · 防禦0.0sSentinel · 開始施放 · 防禦"
+  },
+  "finalConsole": [],
+  "finalExchange": {
+    "clock": "2.0s",
+    "self": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE950 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS爆發 · 攻擊 ×1.5 · 6.0s\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+    "target": "\n    生命 HEALTH1850 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS防禦 · 承傷 ×0.5 · 4.0s\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+    "timeline": "2.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 1502.0sSentinel → Arcanist · 技能生效 · 秘法彈0.0sSentinel → Arcanist · 開始施放 · 秘法彈0.0sArcanist · 攻防效果生效 · 防禦 · defense:0.50.0sArcanist · 技能生效 · 防禦0.0sArcanist · 開始施放 · 防禦0.0sSentinel · 攻防效果生效 · 爆發 · attack:1.50.0sSentinel · 技能生效 · 爆發0.0sSentinel · 開始施放 · 爆發"
+  }
+}

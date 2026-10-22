@@ -1,0 +1,359 @@
+{
+  "base": "bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f",
+  "originalBase": "82b1644f081dd23d993139a12084dfb1487d86f7",
+  "claim": "Archived source inputs match original candidate bytes; preservedMain matches delivery base. Historical runtime is not current runtime.",
+  "archivedFiles": [
+    {
+      "path": "docs/gdd/03_wotlk_pvp_foundation.md",
+      "bytes": 7793,
+      "sha256": "ff8e39b29a9b18f35702846a85d9e70552c0d2eff979269b3098f594bc5199c2"
+    },
+    {
+      "path": "docs/gdd/04_wotlk_dbc_spell_mapping_design.md",
+      "bytes": 12729,
+      "sha256": "34050afbd1351cb953a3bcfa81179f7eed15dfe64983b1c32db64f3e0cf33672"
+    },
+    {
+      "path": "docs/gdd/05_ro_stats_pvp_mapping_design.md",
+      "bytes": 37888,
+      "sha256": "81e07c838e198f84d8fa989aaf09f4c740f70784555abd5d35563a47112d0b71"
+    },
+    {
+      "path": "docs/qa/p2-ro-stats-calculations.json",
+      "bytes": 9999,
+      "sha256": "a231359bc785bfa2e0bd09ed4a3ac3ee97690ce7ed6503e3aeb39d1c177b6e34"
+    },
+    {
+      "path": "docs/qa/p2-ro-stats-design-validation.json",
+      "bytes": 7369,
+      "sha256": "f086f87e62aa29fb950315f585c03e11d55075acd0d9f33532ef08c34ee3a466"
+    },
+    {
+      "path": "docs/qa/p2-ro-stats-read-set.json",
+      "bytes": 38460,
+      "sha256": "cad7ce3849c95f616e61444bb440b28e06923b1b71cd3a0b3a41640d2210d9dc"
+    },
+    {
+      "path": "docs/qa/p2-ro-stats-review.md",
+      "bytes": 10470,
+      "sha256": "82ac42f1f900057f10dc740c16bb2060442f4598934c52c1d946ebd183d9f1e4"
+    },
+    {
+      "path": "docs/qa/pvp-foundation-report.md",
+      "bytes": 10378,
+      "sha256": "875e15b80578b12daaf81aff56bb1b1be292314e80401b51517fe49aeffb0852"
+    },
+    {
+      "path": "docs/qa/pvp-product-manifest.json",
+      "bytes": 3705,
+      "sha256": "13bfe4dd2c18cb37ba797a0aa770a3f9487bff06fbbf84c2c5657b21b99b29be"
+    },
+    {
+      "path": "docs/qa/pvp-runtime/pvp-console.json",
+      "bytes": 32,
+      "sha256": "c644392c741bef2d25217f8cbe461c4db9691340b9ac6c3cf87223ae85119671"
+    },
+    {
+      "path": "docs/qa/pvp-runtime/pvp-exchange-final.png",
+      "bytes": 102420,
+      "sha256": "35f9b03998aa1853c3c4e3a0c62ef262f484041c7c9b4a208e044c2c139d7627"
+    },
+    {
+      "path": "docs/qa/pvp-runtime/pvp-exchange.png",
+      "bytes": 94980,
+      "sha256": "97da1e6b5f08ad37f95f45aa3edb126b1e7c63f44a6e3c9b8f50e0a468ba7575"
+    },
+    {
+      "path": "docs/qa/pvp-runtime/pvp-lab-final.png",
+      "bytes": 69889,
+      "sha256": "904fc6f305df3f08f512e6da765c4996f961723fb4dabdd982801dc70b4a1173"
+    },
+    {
+      "path": "docs/qa/pvp-runtime/pvp-r01-ended.png",
+      "bytes": 94411,
+      "sha256": "15b0a956367c87ad5e1dc0ce90398517f4b5735722a303c0175479d3a23044c6"
+    },
+    {
+      "path": "docs/qa/pvp-runtime/pvp-r01-runtime.json",
+      "bytes": 7175,
+      "sha256": "6ee52e9b052172e5cd88458544acb26d6e40f6d426f27af8b7036e8fcb671ba4"
+    },
+    {
+      "path": "docs/qa/pvp-runtime/pvp-runtime-observations.json",
+      "bytes": 10222,
+      "sha256": "368e7417c91c34c397556de2166aa429d158624b463cdb218b63344cf6f4d955"
+    },
+    {
+      "path": "docs/qa/pvp-runtime/ro-entry-smoke.png",
+      "bytes": 166393,
+      "sha256": "b9b521f5d2520722204787330194525bd0cee31462e2b9a7e77251301ab5d776"
+    },
+    {
+      "path": "docs/qa/pvp-validation.json",
+      "bytes": 4504,
+      "sha256": "174d4086f92f709f6ff4279baea1836c8bdb8c0085bb5ca454f6ef1c53ba8a3f"
+    },
+    {
+      "path": "docs/qa/rea-readiness.json",
+      "bytes": 2604,
+      "sha256": "3ac8f2515218f5bc6e021d3aef8e44680ff16f8ae5d93dea71db378ebc577613"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-baseline-restoration.json",
+      "bytes": 647,
+      "sha256": "6ecd96fc2e76305c3d4dda16b3782e7795804a0bce631281760991022e611d39"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-mapping-report.md",
+      "bytes": 16375,
+      "sha256": "6b4272b9dc5d6b9ec3efb631c3016f9e7fbe81ba575571063e58a315039d92fb"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-preflight.json",
+      "bytes": 5015,
+      "sha256": "a791b943fd037476a8a0883bc1ce5f0308b441db1c8fc69db9f4b43125ce480f"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-product-manifest.json",
+      "bytes": 8613,
+      "sha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/catalog-and-probe.jpg",
+      "bytes": 164389,
+      "sha256": "fb86d88cadf8dbef070258eb705a9e7632584451bcb692419ab14b4ddbda91d8"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/evidence-manifest.json",
+      "bytes": 1851,
+      "sha256": "917cbf236333253f9f3138fd99d278daaa56ed741bb025c31b62e3c13d7385c6"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/hoj-immune.jpg",
+      "bytes": 216841,
+      "sha256": "ef7d987c10df5e0baae3f3f811bbcdbec79a9ac02a3580ac5cf33c10e0ff2097"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/kick-lock.jpg",
+      "bytes": 169862,
+      "sha256": "d7d5d0afb170cbb4616e820fc842a5b19ef29f2541bebfe1d2ad9992db728587"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/ro-smoke.jpg",
+      "bytes": 147602,
+      "sha256": "dc803b6661b483c05f792826598f67240c8ddb79c6260ecd964ac21a68427cb4"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/ro-smoke.json",
+      "bytes": 5742,
+      "sha256": "569936d74e9f404cf5f5bb5b1c11c7224f541a9d9fc62e055c2ec977d0141efe"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/runtime.json",
+      "bytes": 193121,
+      "sha256": "54be7ecda3e03c65583153bd1ef8d98c02784e94e9bba0a4ddceb54287e1e17b"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-runtime/synthetic-smoke.json",
+      "bytes": 8391,
+      "sha256": "776589329e1d408dbdbdace756fa0b02d539ab61991a31adcccc58c52bde6ec4"
+    },
+    {
+      "path": "docs/qa/wotlk-dbc-validation.json",
+      "bytes": 4907,
+      "sha256": "85d2c5b0bccd7e600ec07837e09698186afe1f1596734784e9e5a11cfa761fa4"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-19-wotlk-mapping.md",
+      "bytes": 6392,
+      "sha256": "d8b77ca1425bdb19d2672382f2f61fb9be32f1171040fb430527dd4b0731a0d3"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-10-19-wotlk-source-lock.md",
+      "bytes": 4698,
+      "sha256": "48c0b52cd4afbd281a3653176ba640d8b2e19995581a65742cecc8e89a70bdce"
+    },
+    {
+      "path": "pvp-data.html",
+      "bytes": 306,
+      "sha256": "bbd4200284bb3ec699cec8a8ce6f287a79d4dc1968c4eda000f1ebec0c533a7d"
+    },
+    {
+      "path": "pvp.html",
+      "bytes": 386,
+      "sha256": "bdb2e91b0ad4da5c0f2b82cc9e1457bc234221c8cd6c7ca66681565a5f023a16"
+    },
+    {
+      "path": "src/data/pvp/catalog.ts",
+      "bytes": 9594,
+      "sha256": "67c93b22208a9bcd654cc6a3436af627150e705844efb3d857f445bfe9acb005"
+    },
+    {
+      "path": "src/data/pvp/generated/ac-sql.json",
+      "bytes": 76282,
+      "sha256": "37b1450ea13b997905859d2fe0f7a9ab2682a2a44147f9c0052e86110e28b4a8"
+    },
+    {
+      "path": "src/data/pvp/generated/effective-catalog.json",
+      "bytes": 49081,
+      "sha256": "b92bdc889dca91f0d3a2649623187f4b3c6ec71013fd8c8d8a40d73be5bbdef0"
+    },
+    {
+      "path": "src/data/pvp/lab.ts",
+      "bytes": 2376,
+      "sha256": "596f5128b03b891fb27d014626105b815982d08a1f8e73864cdb9e5023078acb"
+    },
+    {
+      "path": "src/pvp-data-lab.ts",
+      "bytes": 11310,
+      "sha256": "feff20375a0c9e379ff9cf8fed4134baf24be2f3c3d0d6abe0cd8d7993d5df12"
+    },
+    {
+      "path": "src/pvp-lab.ts",
+      "bytes": 16514,
+      "sha256": "2978db31085dcac21ba508fb70b46f5f97f587a4993d11858ead7fb0dec2b38b"
+    },
+    {
+      "path": "src/systems/pvp/dr.ts",
+      "bytes": 6633,
+      "sha256": "1af12e27dc2cf092c9a0a942a771092cba2ac860f7ef3c2d1d9dab10bedb7393"
+    },
+    {
+      "path": "src/systems/pvp/profiles.ts",
+      "bytes": 6336,
+      "sha256": "953867120fc5ddf6ff6f3bb2fc08a673e59bf02bf124fc3fdfd84ce9705e9bc5"
+    },
+    {
+      "path": "src/ui/pvp-clock.ts",
+      "bytes": 717,
+      "sha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239"
+    },
+    {
+      "path": "src/ui/pvp-data.css",
+      "bytes": 3932,
+      "sha256": "6deff32c92697628bc8ddc5a57b78bcb22f6d5a7384e73999c4a31558a6734c3"
+    },
+    {
+      "path": "src/ui/pvp-lab.css",
+      "bytes": 7137,
+      "sha256": "8b8cae4d01f0bcecb4d84200b19af7a378674b0d145c583caadc3695e10239fe"
+    },
+    {
+      "path": "tests/unit/pvpCatalog.test.ts",
+      "bytes": 4710,
+      "sha256": "54597227cf3a649983fd868304e7f9d9bf42ad63ed4e2dd4d7d37810a7a92361"
+    },
+    {
+      "path": "tests/unit/pvpClock.test.ts",
+      "bytes": 1728,
+      "sha256": "0acee42125d7678db6e41c34be6210032dcf8721e823c0766c58bb568ce973a4"
+    },
+    {
+      "path": "tests/unit/pvpCore.test.ts",
+      "bytes": 18557,
+      "sha256": "97ef349a03db96129dc48b761a72c44ac44174f7d297bb56689299c401e0dd85"
+    },
+    {
+      "path": "tests/unit/pvpDuel.test.ts",
+      "bytes": 4193,
+      "sha256": "6671feb528b4498d4bae1082d76df76416e46173913b34865894691ffbfe04ca"
+    },
+    {
+      "path": "tests/unit/pvpMapping.test.ts",
+      "bytes": 5884,
+      "sha256": "d1ce2cb22693762aa66fed2b961dcf82e62889e9ba6f4fab0f0f5706773f3a10"
+    },
+    {
+      "path": "tests/unit/pvpProfiles.test.ts",
+      "bytes": 11621,
+      "sha256": "4b3bce41b97fd726050c4670276e8c60a505f1ef0c1391d07ef799a808968eee"
+    },
+    {
+      "path": "tools/azerothcore/LICENSE.azerothcore",
+      "bytes": 18091,
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+    },
+    {
+      "path": "tools/azerothcore/README.md",
+      "bytes": 3844,
+      "sha256": "75dd17407d67c6c5318dec47a8964a677e3a4055443823d54a0b7294ab316877"
+    },
+    {
+      "path": "tools/azerothcore/check-source.mjs",
+      "bytes": 4423,
+      "sha256": "3f91088aa13b56a007ebcfd4d3fe49a0b7993072502401dcd805e857dacbfcb9"
+    },
+    {
+      "path": "tools/azerothcore/data-lock.json",
+      "bytes": 10691,
+      "sha256": "c78b4c29eb7fd54c03c96a3570cda4a24a86b7deff45ec569b8c5b70201bebdd"
+    },
+    {
+      "path": "tools/azerothcore/db-update-audit.json",
+      "bytes": 493291,
+      "sha256": "3e2fa7ffb08e4d187cb2da24c9ba2a2d7fe593370aec94c21814a9edac7b282f"
+    },
+    {
+      "path": "tools/azerothcore/effective-source-lock.json",
+      "bytes": 187358,
+      "sha256": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b"
+    },
+    {
+      "path": "tools/azerothcore/generate-catalog.mjs",
+      "bytes": 15123,
+      "sha256": "d5e001194b32c1b635e310c2cf3e42b42c64a4cd155dd2738a98cddc6ee50512"
+    },
+    {
+      "path": "tools/azerothcore/import_sql.py",
+      "bytes": 12860,
+      "sha256": "04e01932b71179e4129d455cae35bb46833bf9e1c4d025e8aa45818782261c7d"
+    },
+    {
+      "path": "tools/azerothcore/source-lock.json",
+      "bytes": 4632,
+      "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580"
+    },
+    {
+      "path": "tools/azerothcore/test-check-source.mjs",
+      "bytes": 1989,
+      "sha256": "f00cbce4192e564096940eaed46633ca123021ea9b7e688bb887e6d3dd1863e7"
+    },
+    {
+      "path": "tools/azerothcore/test-generate-catalog.mjs",
+      "bytes": 14144,
+      "sha256": "db827308eca70668d0a95c703c2d9c102db21dfe6136d4244a296d52b278b640"
+    },
+    {
+      "path": "tools/azerothcore/test_import_sql.py",
+      "bytes": 9559,
+      "sha256": "99909fb7d511377332718f77b6e1168b4b403c778cfa104deadc9588fe02e8a6"
+    },
+    {
+      "path": "vitest.config.ts",
+      "bytes": 211,
+      "sha256": "cbec9a097a68661ece1a098f496cb2aa534c1521e2e3210033cca58030340001"
+    },
+    {
+      "path": "docs/qa/pvp-delivery-20261022/source-current-task.md",
+      "bytes": 19150,
+      "sha256": "67f351be90543c4179548408f194b51179e0a1c9f12998c793ccd168dc493cc3"
+    }
+  ],
+  "preservedMain": [
+    {
+      "path": "src/systems/pvp/index.ts",
+      "bytes": 13888,
+      "sha256": "5752d3da95d5dbec2ce7a3d61d60313a55b68c6c8d87db6f8f6ae4d188e59bab"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 50426,
+      "sha256": "f255efdf8d2c6a9664eceeed4dc292f9217c8fc5152b875c0c2766a0a4807b54"
+    },
+    {
+      "path": "tools/azerothcore/.gitattributes",
+      "bytes": 188,
+      "sha256": "929db732d2f7e2c0111aa3d6f5497f6b678f6c4640f0f63547f9478f65775177"
+    }
+  ]
+}
