@@ -10,6 +10,8 @@ rAthena 來源包含 Copyright (C) rAthena Development Team 與 GNU GPL version 
 
 A0採用既有封存候選的PvpCombat、SourceDuel、DR分類、catalog、frame clock及其回歸；本輪未下載新來源。研究pin為 `monkey1sai/azerothcore-wotlk@1b4717c9310a1e686064e63ebed1e80f1c61ced7`，原lock與license保存在 `tools/azerothcore/`；完整文字見 [LICENSE.azerothcore](tools/azerothcore/LICENSE.azerothcore)。逐檔採用SHA見 `docs/qa/early-validation-20261021/input-manifest.json`。新RO→研究量值映射、幾何與S0保存不是原WoW技能／官方伺服器證據；公開散布／衍生相容性仍未核定。
 
+本次補齊 PvP 研究場及資料匯入工具。所選技能的數值與 enUS 名稱／階級來自 [wowgaming/client-data 的 dbc_sql_v1 release](https://github.com/wowgaming/client-data/releases/tag/dbc_sql_v1)，來源類型 `AC_SQL_EXPORT`，不是已認證的原始 12340 client DBC。原 ZIP、完整來源 C++／SQL 留本機快取；產品不含技能長描述或其他語系文本。資料鎖見 `tools/azerothcore/data-lock.json`，程式／設定與來源集合見 `effective-source-lock.json`。本輪未核實資料 asset 的散布／商用授權，不由 AzerothCore 程式 GPL 推導遊戲資料授權；相關名稱與資料保留原權利人權利。
+
 ## 圖像、名稱與既有工作室文件
 
 本 repo 保存現有原型的 PNG 與工作室文件。現有圖像的完整生成/取得紀錄尚未核實；private 保存不代表其已通過公開散布或商用授權審核。新增素材須記錄來源、工具、版本與可用授權。
