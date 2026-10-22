@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "frozen_at": "2026-10-19T05:10:06.3386704Z",
+  "base": "82b1644f081dd23d993139a12084dfb1487d86f7",
+  "commit_status": "UNCOMMITTED_DETACHED_HEAD",
+  "worktree": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame",
+  "tracked_patch": ".local/pvp-tracked-final.patch",
+  "tracked_patch_sha256": "e704ea2b947db042f1cdad5ba84510fd298dcac7ecad9d51df7ab3757dc72199",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4969,
+      "sha256": "7beab758d81d69933980f158b61dcccf9c3244a6f2da87ab35af80a874b2a6a5"
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "bytes": 1871,
+      "sha256": "0b37d85273382049f57ee2f0305b5e66cdb3023e9f56cd12568a0fa3c977b7f5"
+    },
+    {
+      "path": "package.json",
+      "bytes": 950,
+      "sha256": "dc1f35ea8b59d234b2244bd67137da9610eef3a1bf27b75db4a41ba751010684"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 264,
+      "sha256": "e114eba9ded33c4246f5cf5b308515c8563dd16e5bfe52edb162fbb053006a01"
+    },
+    {
+      "path": "pvp.html",
+      "bytes": 386,
+      "sha256": "bdb2e91b0ad4da5c0f2b82cc9e1457bc234221c8cd6c7ca66681565a5f023a16"
+    },
+    {
+      "path": "docs/gdd/03_wotlk_pvp_foundation.md",
+      "bytes": 7793,
+      "sha256": "ff8e39b29a9b18f35702846a85d9e70552c0d2eff979269b3098f594bc5199c2"
+    },
+    {
+      "path": "docs/qa/rea-readiness.json",
+      "bytes": 2604,
+      "sha256": "3ac8f2515218f5bc6e021d3aef8e44680ff16f8ae5d93dea71db378ebc577613"
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "bytes": 12763,
+      "sha256": "1f11715405383a50f3612f43231be908e487aca77066a7e8dd2d34800b425885"
+    },
+    {
+      "path": "src/data/pvp/lab.ts",
+      "bytes": 2376,
+      "sha256": "596f5128b03b891fb27d014626105b815982d08a1f8e73864cdb9e5023078acb"
+    },
+    {
+      "path": "src/pvp-lab.ts",
+      "bytes": 16514,
+      "sha256": "2978db31085dcac21ba508fb70b46f5f97f587a4993d11858ead7fb0dec2b38b"
+    },
+    {
+      "path": "src/ui/pvp-clock.ts",
+      "bytes": 717,
+      "sha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239"
+    },
+    {
+      "path": "src/ui/pvp-lab.css",
+      "bytes": 7137,
+      "sha256": "8b8cae4d01f0bcecb4d84200b19af7a378674b0d145c583caadc3695e10239fe"
+    },
+    {
+      "path": "tests/unit/pvpCore.test.ts",
+      "bytes": 18339,
+      "sha256": "1be81eade749342dbd8d322166dc47d1d5eaaa208c0b915369174c4c70741c60"
+    },
+    {
+      "path": "tests/unit/pvpClock.test.ts",
+      "bytes": 1728,
+      "sha256": "0acee42125d7678db6e41c34be6210032dcf8721e823c0766c58bb568ce973a4"
+    },
+    {
+      "path": "tests/unit/pvpDuel.test.ts",
+      "bytes": 4193,
+      "sha256": "6671feb528b4498d4bae1082d76df76416e46173913b34865894691ffbfe04ca"
+    },
+    {
+      "path": "tools/azerothcore/check-source.mjs",
+      "bytes": 4423,
+      "sha256": "3f91088aa13b56a007ebcfd4d3fe49a0b7993072502401dcd805e857dacbfcb9"
+    },
+    {
+      "path": "tools/azerothcore/test-check-source.mjs",
+      "bytes": 1989,
+      "sha256": "f00cbce4192e564096940eaed46633ca123021ea9b7e688bb887e6d3dd1863e7"
+    },
+    {
+      "path": "tools/azerothcore/source-lock.json",
+      "bytes": 4632,
+      "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580"
+    },
+    {
+      "path": "tools/azerothcore/LICENSE.azerothcore",
+      "bytes": 18091,
+      "sha256": "f9c375a1be4a41f7b70301dd83c91cb89e41567478859b77eef375a52d782505"
+    }
+  ],
+  "excluded_mutable_evidence": [
+    "docs/current_task.md",
+    "docs/qa/pvp-foundation-report.md",
+    "docs/qa/pvp-validation.json",
+    "docs/qa/pvp-runtime/**"
+  ]
+}

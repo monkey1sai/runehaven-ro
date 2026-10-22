@@ -1,0 +1,6 @@
+# Preserve frozen historical receipt bytes and the hashes recorded by their reviews.
+# CRLF is the frozen line ending; retain blank-at-eol/EOF and space-before-tab checks.
+p2-ro-stats-design-validation.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+p2-ro-stats-read-set.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+pvp-product-manifest.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+wotlk-dbc-baseline-restoration.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

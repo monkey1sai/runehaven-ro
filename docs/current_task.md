@@ -1,4 +1,19 @@
-# Current Task: A0／S0 PR、CI 與 main 合併（2026-10-21）
+# Current Task: PvP 來源工具、研究頁與 P2 設計交付（2026-10-22）
+
+## Objective / Authorization
+使用者明確要求「先commit push openPR」；交付目的地為既有 private `monkey1sai/runehaven-ro`，以最新 `origin/main` 為 PR base。授權包含本任務成果的本機整合、必要檢查、獨立審查、commit、普通 push 與建立 PR；不包含 merge、deploy、公開切換、付費、新來源 ZIP 取回或 P2 產品方案核定。
+
+## Plan / Context / Handoff
+- [x] 確認 main／遠端 base `bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f`，另建專屬 `feat/wotlk-pvp-source-delivery-20261022` worktree。原 detached 候選與 main 的 `AGENTS.md`／其他未追蹤檔保持原狀。
+- [x] 比對舊候選與 main；保留 main 已採用的 PvP core eligibility／movement 擴充、A0／S0、Vite 6.4.5 及來源檔 bytes 保護。補入缺少的研究頁、工具閉包、GDD 與原始 QA 證據，納入使用者先前要求的產品定位。
+- [x] 整合版本 174 Vitest／23 tools／10 Python／三入口 build PASS；607 份既有離線來源核對 PASS、無新增來源取回；67 個封存輸入 byte-identical，三個 main 保留輸入已記錄。`git lfs fsck` PASS。
+- [ ] 獨立完整 diff review、完成 commit／push／open PR，讀回完整 SHA／PR 與 checks 狀態。
+
+歷史 P1／P1b runtime 與 P2 設計 review 保留其原始版本與狀態；本次 commit／PR 授權不將 P2 `ownerApproval=PENDING` 改成產品核定。原候選任務檔另存 [source-current-task.md](qa/pvp-delivery-20261022/source-current-task.md)，本次檢查與範圍見 [交付紀錄](qa/pvp-delivery-20261022/README.md)。下方完整保留 main 原任務歷史。
+
+---
+
+# Previous Task: A0／S0 PR、CI 與 main 合併（2026-10-21）
 
 ## Objective / Authorization
 使用者明確要求將 `feat/early-validation-20261021` 建立 PR，確認 CI 通過且無阻斷問題後合併到 `main`。目的地限 `monkey1sai/runehaven-ro`；普通 push／PR／squash merge 已授權。保留其他 worktree 與 main 既有修改；不含部署、分支刪除、權限變更或 C0／D01–D06 核定。

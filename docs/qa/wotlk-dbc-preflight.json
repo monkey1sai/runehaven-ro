@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-19",
+  "stage": "PASS_APPROVED_FIXED_SUBSET_LOCAL_DELIVERY",
+  "worktree": "C:/Users/IOT/.codex/worktrees/wotlk-pvp-core/agyGame",
+  "preserved_product_manifest_sha256": "13bfe4dd2c18cb37ba797a0aa770a3f9487bff06fbbf84c2c5657b21b99b29be",
+  "preserved_product_files": 19,
+  "preserved_product_hash_check": "PASS_INDEPENDENT_READ_ONLY",
+  "workflow": {
+    "requested": "/superpower",
+    "loaded_skill_source": "C:/Users/IOT/.codex/plugins/cache/openai-curated/superpowers/11c74d6b/skills",
+    "global_spec_to_done_skill_currently_exists": false,
+    "plugin_registration_or_slash_command_activation": "NOT_ASSERTED",
+    "design": "docs/gdd/04_wotlk_dbc_spell_mapping_design.md",
+    "user_design_approval": "APPROVED_A",
+    "implementation": "COMPLETE_APPROVED_FIXED_SUBSET"
+  },
+  "core_source": {
+    "repository": "monkey1sai/azerothcore-wotlk",
+    "commit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+    "files_read_via_github_connector": [
+      {
+        "path": "src/server/game/Spells/SpellMgr.cpp",
+        "git_blob_sha1": "ea99b0e0a9e2fad716d21d2edbba0006e1eadd91",
+        "role": "DR classifier, type and duration-cap rules"
+      },
+      {
+        "path": "src/server/shared/DataStores/DBCStructure.h",
+        "git_blob_sha1": "9a6cc24246fae387766ca0c346394893baef253f",
+        "role": "Spell and referenced DBC row fields"
+      },
+      {
+        "path": "src/server/game/DataStores/DBCStores.cpp",
+        "git_blob_sha1": "5a3c9514ba758cae6e1af39bc67a137fce6b5333",
+        "role": "DBC and DB overlay inputs"
+      }
+    ],
+    "spell_dbc_sql": {
+      "path": "data/sql/base/db_world/spell_dbc.sql",
+      "git_blob_metadata_sha1": "d62ac7c316733937e58aea80c12aed0bf973c0c1",
+      "body_returned_by_connector": false,
+      "content_verified": true,
+      "materialized_bytes_verified": true
+    },
+    "effective_overlay_and_correction_chain": "SELECTED_KEY_STATIC_AUDIT_FIXED_CONFIG_PASS_NOT_NATIVE_DB_RUNTIME"
+  },
+  "data_candidate": {
+    "repository": "wowgaming/client-data",
+    "source_kind": "AC_SQL_EXPORT",
+    "tag": "dbc_sql_v1",
+    "tag_commit": "2e12c5ece1820d72b8975fefe0316d5bc09b589a",
+    "release_id": 36500602,
+    "asset_id": 35217687,
+    "name": "AzerothcoreDBCToSQL_INSERT_IGNORE.zip",
+    "url": "https://github.com/wowgaming/client-data/releases/download/dbc_sql_v1/AzerothcoreDBCToSQL_INSERT_IGNORE.zip",
+    "metadata_size_bytes": 8409274,
+    "publisher_asset_digest": null,
+    "downloaded": true,
+    "sha256": "2085d3fd22f7cf1b8810999567dbd531a473511cb4462fef75bc42f4dce51b2d",
+    "archive_members_verified": true,
+    "representative_rows_verified": true,
+    "pristine_client_build_12340_attested": false,
+    "payload_status": "RAW_AND_EFFECTIVE_FIXED_SUBSET_VERIFIED",
+    "per_asset_redistribution_scope": "UNVERIFIED"
+  },
+  "acquisition_issue": {
+    "failed_probes": [
+      {
+        "channel": "web",
+        "result": "restricted URL"
+      },
+      {
+        "channel": "node fetch",
+        "result": "fetch failed"
+      },
+      {
+        "channel": "host curl",
+        "result": "SEC_E_NO_CREDENTIALS"
+      }
+    ],
+    "further_probe_status": "TWO_EXTRA_ATTEMPTS_CONSUMED_PAYLOAD_ACQUIRED",
+    "user_approval": "核定 A，並允許上述兩次額外安全取回（推薦）",
+    "requested_extra_attempts": 2,
+    "remaining_extra_attempts": 0,
+    "extra_attempts": [
+      {
+        "attempt": 1,
+        "status": "FAIL",
+        "receipt": ".local/dbc-acquisition/attempt-1.json",
+        "reason": "Downloaded expected bytes, rejected declared full expansion above initial bound; payload not preserved"
+      },
+      {
+        "attempt": 2,
+        "status": "PASS",
+        "receipt": ".local/dbc-acquisition/attempt-2.json",
+        "artifact": ".cache/azerothcore-data/dbc_sql_v1/source.zip",
+        "members": 102,
+        "declared_expanded_bytes": 308329460,
+        "members_inflated": false
+      }
+    ],
+    "scope": "Only the identified public asset and metadata, verified HTTPS, no credentials or executable content",
+    "tls_or_security_settings_changed": false
+  },
+  "independent_design_review": {
+    "result": "accept_for_user_design_review",
+    "product_or_runtime_acceptance": false,
+    "role": "architecture_reviewer",
+    "decision": "pvp-dbc-before-plan-20261019",
+    "routing_provider_called": false,
+    "observed_native_model": "gpt-6-astra",
+    "observed_native_effort": "high",
+    "role_and_model_conformance": "PASS",
+    "decision_outcome": "completed",
+    "caller_validation": "PASS",
+    "rework_count": 1
+  },
+  "not_run_this_stage": [
+    "native REA",
+    "original client runtime",
+    "native server build/database migration/runtime",
+    "60fps",
+    "human audio",
+    "commit/push/PR/merge/deploy"
+  ],
+  "next": "Current approved scope complete; preserve worktree, source cache, previous baseline and runtime evidence. Further skill/world/RO/Lineage integration is separate scope; extra ZIP acquisition budget remains0."
+}

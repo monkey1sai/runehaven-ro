@@ -1,0 +1,12 @@
+(node:62796) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11256) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> runehaven-ro@1.0.0 check:pvp-data
+> node --experimental-strip-types tools/azerothcore/generate-catalog.mjs --check --verify-sources --cache C:/Users/IOT/.codex/worktrees/wotlk-pvp-core/agyGame/.cache/azerothcore-effective
+
+(node:49984) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+CHECK PASS: data/code/lock/digest verified; cached sources verified b92bdc889dca91f0d3a2649623187f4b3c6ec71013fd8c8d8a40d73be5bbdef0 49081

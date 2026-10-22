@@ -1,0 +1,781 @@
+{
+  "schemaVersion": 1,
+  "phase": "P2_DESIGN_ONLY",
+  "capturedAt": "2026-10-19T10:49:19.125068+00:00",
+  "baseHead": "82b1644f081dd23d993139a12084dfb1487d86f7",
+  "activeP1bManifest": {
+    "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\qa\\wotlk-dbc-product-manifest.json",
+    "bytes": 8613,
+    "sha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da"
+  },
+  "protectedProductFiles": [
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.gitattributes",
+      "bytes": 1164,
+      "sha256": "560aec97e763079b16ddacf2403ef9c0e0a3d05596224a27f92c3aa8789c4371",
+      "relativePath": ".gitattributes",
+      "expectedSha256": "560aec97e763079b16ddacf2403ef9c0e0a3d05596224a27f92c3aa8789c4371",
+      "expectedBytes": 1164
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\index.html",
+      "bytes": 9385,
+      "sha256": "220cf36989cf5c3673a28add1decf4d963b81b181918d53c6f830f0f1a5e9597",
+      "relativePath": "index.html",
+      "expectedSha256": "220cf36989cf5c3673a28add1decf4d963b81b181918d53c6f830f0f1a5e9597",
+      "expectedBytes": 9385
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\package-lock.json",
+      "bytes": 50426,
+      "sha256": "f72cb19cb3740dfa2ec1ae2b9eb2c7cbbf2988a3a34df62ec20156748efa54a8",
+      "relativePath": "package-lock.json",
+      "expectedSha256": "f72cb19cb3740dfa2ec1ae2b9eb2c7cbbf2988a3a34df62ec20156748efa54a8",
+      "expectedBytes": 50426
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\package.json",
+      "bytes": 1223,
+      "sha256": "77f3a96326023402752c99f788d7f28df684e90862afa698823b9b1ec46f0c86",
+      "relativePath": "package.json",
+      "expectedSha256": "77f3a96326023402752c99f788d7f28df684e90862afa698823b9b1ec46f0c86",
+      "expectedBytes": 1223
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\pvp-data.html",
+      "bytes": 306,
+      "sha256": "bbd4200284bb3ec699cec8a8ce6f287a79d4dc1968c4eda000f1ebec0c533a7d",
+      "relativePath": "pvp-data.html",
+      "expectedSha256": "bbd4200284bb3ec699cec8a8ce6f287a79d4dc1968c4eda000f1ebec0c533a7d",
+      "expectedBytes": 306
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\pvp.html",
+      "bytes": 386,
+      "sha256": "bdb2e91b0ad4da5c0f2b82cc9e1457bc234221c8cd6c7ca66681565a5f023a16",
+      "relativePath": "pvp.html",
+      "expectedSha256": "bdb2e91b0ad4da5c0f2b82cc9e1457bc234221c8cd6c7ca66681565a5f023a16",
+      "expectedBytes": 386
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\audio\\roSoundEngine.ts",
+      "bytes": 7500,
+      "sha256": "799222880065e9e259031b6778a24f91621272ddf20003cc8d806a1cd47523d5",
+      "relativePath": "src/audio/roSoundEngine.ts",
+      "expectedSha256": "799222880065e9e259031b6778a24f91621272ddf20003cc8d806a1cd47523d5",
+      "expectedBytes": 7500
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\generated\\rathena-source-manifest.json",
+      "bytes": 2759,
+      "sha256": "b0458fe2bc2d64465d0695359c99ec5c9a44f406b5ac7e8c418f8108e7144bb9",
+      "relativePath": "src/data/generated/rathena-source-manifest.json",
+      "expectedSha256": "b0458fe2bc2d64465d0695359c99ec5c9a44f406b5ac7e8c418f8108e7144bb9",
+      "expectedBytes": 2759
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\generated\\rathenaPreRe.ts",
+      "bytes": 51383,
+      "sha256": "dce9abc151c88fb5ca2599e131218a5977632aa8f251477c0a0f293a1fe809f5",
+      "relativePath": "src/data/generated/rathenaPreRe.ts",
+      "expectedSha256": "dce9abc151c88fb5ca2599e131218a5977632aa8f251477c0a0f293a1fe809f5",
+      "expectedBytes": 51383
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\levels\\maps.ts",
+      "bytes": 8877,
+      "sha256": "22f83bde9ee13c7768d35bebffe1da91f80a3387d9b62cf68cba99bb69a0bbc0",
+      "relativePath": "src/data/levels/maps.ts",
+      "expectedSha256": "22f83bde9ee13c7768d35bebffe1da91f80a3387d9b62cf68cba99bb69a0bbc0",
+      "expectedBytes": 8877
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\pvp\\catalog.ts",
+      "bytes": 9594,
+      "sha256": "67c93b22208a9bcd654cc6a3436af627150e705844efb3d857f445bfe9acb005",
+      "relativePath": "src/data/pvp/catalog.ts",
+      "expectedSha256": "67c93b22208a9bcd654cc6a3436af627150e705844efb3d857f445bfe9acb005",
+      "expectedBytes": 9594
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\pvp\\generated\\ac-sql.json",
+      "bytes": 76282,
+      "sha256": "37b1450ea13b997905859d2fe0f7a9ab2682a2a44147f9c0052e86110e28b4a8",
+      "relativePath": "src/data/pvp/generated/ac-sql.json",
+      "expectedSha256": "37b1450ea13b997905859d2fe0f7a9ab2682a2a44147f9c0052e86110e28b4a8",
+      "expectedBytes": 76282
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\pvp\\generated\\effective-catalog.json",
+      "bytes": 49081,
+      "sha256": "b92bdc889dca91f0d3a2649623187f4b3c6ec71013fd8c8d8a40d73be5bbdef0",
+      "relativePath": "src/data/pvp/generated/effective-catalog.json",
+      "expectedSha256": "b92bdc889dca91f0d3a2649623187f4b3c6ec71013fd8c8d8a40d73be5bbdef0",
+      "expectedBytes": 49081
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\pvp\\lab.ts",
+      "bytes": 2376,
+      "sha256": "596f5128b03b891fb27d014626105b815982d08a1f8e73864cdb9e5023078acb",
+      "relativePath": "src/data/pvp/lab.ts",
+      "expectedSha256": "596f5128b03b891fb27d014626105b815982d08a1f8e73864cdb9e5023078acb",
+      "expectedBytes": 2376
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\scripts\\dialogues.ts",
+      "bytes": 9922,
+      "sha256": "a5fd42d0e7af69d92a59151412524e38e511a839fe724a09e2a60e2fe2f2fe16",
+      "relativePath": "src/data/scripts/dialogues.ts",
+      "expectedSha256": "a5fd42d0e7af69d92a59151412524e38e511a839fe724a09e2a60e2fe2f2fe16",
+      "expectedBytes": 9922
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\items.ts",
+      "bytes": 11961,
+      "sha256": "37e5403fe1c8334130c2428f09088412aa0f0c27dc77c310953852f135a2833d",
+      "relativePath": "src/data/stats/items.ts",
+      "expectedSha256": "37e5403fe1c8334130c2428f09088412aa0f0c27dc77c310953852f135a2833d",
+      "expectedBytes": 11961
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\jobs.ts",
+      "bytes": 3880,
+      "sha256": "d6d06f04c0d69d74d72b48f1632ec5b9df32071656ae81f7a5ac425bb89543f8",
+      "relativePath": "src/data/stats/jobs.ts",
+      "expectedSha256": "d6d06f04c0d69d74d72b48f1632ec5b9df32071656ae81f7a5ac425bb89543f8",
+      "expectedBytes": 3880
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\monsters.ts",
+      "bytes": 5190,
+      "sha256": "a41577ccd0311d4f2c3005c27f530cf905d6d055aca63fca4e34a6fedebf0e38",
+      "relativePath": "src/data/stats/monsters.ts",
+      "expectedSha256": "a41577ccd0311d4f2c3005c27f530cf905d6d055aca63fca4e34a6fedebf0e38",
+      "expectedBytes": 5190
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\skills.ts",
+      "bytes": 12801,
+      "sha256": "2fd4fc29ab76197d1358580d8a178b02a4a1cbba6d1c4dc8381f25b491332275",
+      "relativePath": "src/data/stats/skills.ts",
+      "expectedSha256": "2fd4fc29ab76197d1358580d8a178b02a4a1cbba6d1c4dc8381f25b491332275",
+      "expectedBytes": 12801
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\types.ts",
+      "bytes": 6304,
+      "sha256": "44f196984476dc15c89b2d64e8b36ec1a23fd37b3f8e331be82c94e86e0b3128",
+      "relativePath": "src/data/stats/types.ts",
+      "expectedSha256": "44f196984476dc15c89b2d64e8b36ec1a23fd37b3f8e331be82c94e86e0b3128",
+      "expectedBytes": 6304
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\main.ts",
+      "bytes": 82534,
+      "sha256": "13fa323a9b936136b1e8ff4a4ab3dad9395169706f3c49b8f194122fd921f5c4",
+      "relativePath": "src/main.ts",
+      "expectedSha256": "13fa323a9b936136b1e8ff4a4ab3dad9395169706f3c49b8f194122fd921f5c4",
+      "expectedBytes": 82534
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\pvp-data-lab.ts",
+      "bytes": 11310,
+      "sha256": "feff20375a0c9e379ff9cf8fed4134baf24be2f3c3d0d6abe0cd8d7993d5df12",
+      "relativePath": "src/pvp-data-lab.ts",
+      "expectedSha256": "feff20375a0c9e379ff9cf8fed4134baf24be2f3c3d0d6abe0cd8d7993d5df12",
+      "expectedBytes": 11310
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\pvp-lab.ts",
+      "bytes": 16514,
+      "sha256": "2978db31085dcac21ba508fb70b46f5f97f587a4993d11858ead7fb0dec2b38b",
+      "relativePath": "src/pvp-lab.ts",
+      "expectedSha256": "2978db31085dcac21ba508fb70b46f5f97f587a4993d11858ead7fb0dec2b38b",
+      "expectedBytes": 16514
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\combat\\roFormula.ts",
+      "bytes": 20212,
+      "sha256": "246f2394ad5bf959772911ce5207eafd6a632d071b3abfe609046831680e843e",
+      "relativePath": "src/systems/combat/roFormula.ts",
+      "expectedSha256": "246f2394ad5bf959772911ce5207eafd6a632d071b3abfe609046831680e843e",
+      "expectedBytes": 20212
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\pvp\\dr.ts",
+      "bytes": 6633,
+      "sha256": "1af12e27dc2cf092c9a0a942a771092cba2ac860f7ef3c2d1d9dab10bedb7393",
+      "relativePath": "src/systems/pvp/dr.ts",
+      "expectedSha256": "1af12e27dc2cf092c9a0a942a771092cba2ac860f7ef3c2d1d9dab10bedb7393",
+      "expectedBytes": 6633
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\pvp\\index.ts",
+      "bytes": 13141,
+      "sha256": "ca84b809df3c687764ba61631cc76ac7da87f992b1a4b0fecf557f38ace61387",
+      "relativePath": "src/systems/pvp/index.ts",
+      "expectedSha256": "ca84b809df3c687764ba61631cc76ac7da87f992b1a4b0fecf557f38ace61387",
+      "expectedBytes": 13141
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\pvp\\profiles.ts",
+      "bytes": 6336,
+      "sha256": "953867120fc5ddf6ff6f3bb2fc08a673e59bf02bf124fc3fdfd84ce9705e9bc5",
+      "relativePath": "src/systems/pvp/profiles.ts",
+      "expectedSha256": "953867120fc5ddf6ff6f3bb2fc08a673e59bf02bf124fc3fdfd84ce9705e9bc5",
+      "expectedBytes": 6336
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\ui\\pvp-clock.ts",
+      "bytes": 717,
+      "sha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239",
+      "relativePath": "src/ui/pvp-clock.ts",
+      "expectedSha256": "a2d680471616c31c3e0ddfb742089dad5b92e5422f699f7dd73f07d27535a239",
+      "expectedBytes": 717
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\ui\\pvp-data.css",
+      "bytes": 3932,
+      "sha256": "6deff32c92697628bc8ddc5a57b78bcb22f6d5a7384e73999c4a31558a6734c3",
+      "relativePath": "src/ui/pvp-data.css",
+      "expectedSha256": "6deff32c92697628bc8ddc5a57b78bcb22f6d5a7384e73999c4a31558a6734c3",
+      "expectedBytes": 3932
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\ui\\pvp-lab.css",
+      "bytes": 7137,
+      "sha256": "8b8cae4d01f0bcecb4d84200b19af7a378674b0d145c583caadc3695e10239fe",
+      "relativePath": "src/ui/pvp-lab.css",
+      "expectedSha256": "8b8cae4d01f0bcecb4d84200b19af7a378674b0d145c583caadc3695e10239fe",
+      "expectedBytes": 7137
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\ui\\ro-theme.css",
+      "bytes": 10523,
+      "sha256": "7c58ae916e4fc835cc47b124cc3049b330b8f14cf3886215fcd6b5d539b3c1c8",
+      "relativePath": "src/ui/ro-theme.css",
+      "expectedSha256": "7c58ae916e4fc835cc47b124cc3049b330b8f14cf3886215fcd6b5d539b3c1c8",
+      "expectedBytes": 10523
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\pvpCatalog.test.ts",
+      "bytes": 4710,
+      "sha256": "54597227cf3a649983fd868304e7f9d9bf42ad63ed4e2dd4d7d37810a7a92361",
+      "relativePath": "tests/unit/pvpCatalog.test.ts",
+      "expectedSha256": "54597227cf3a649983fd868304e7f9d9bf42ad63ed4e2dd4d7d37810a7a92361",
+      "expectedBytes": 4710
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\pvpClock.test.ts",
+      "bytes": 1728,
+      "sha256": "0acee42125d7678db6e41c34be6210032dcf8721e823c0766c58bb568ce973a4",
+      "relativePath": "tests/unit/pvpClock.test.ts",
+      "expectedSha256": "0acee42125d7678db6e41c34be6210032dcf8721e823c0766c58bb568ce973a4",
+      "expectedBytes": 1728
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\pvpCore.test.ts",
+      "bytes": 18557,
+      "sha256": "97ef349a03db96129dc48b761a72c44ac44174f7d297bb56689299c401e0dd85",
+      "relativePath": "tests/unit/pvpCore.test.ts",
+      "expectedSha256": "97ef349a03db96129dc48b761a72c44ac44174f7d297bb56689299c401e0dd85",
+      "expectedBytes": 18557
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\pvpDuel.test.ts",
+      "bytes": 4193,
+      "sha256": "6671feb528b4498d4bae1082d76df76416e46173913b34865894691ffbfe04ca",
+      "relativePath": "tests/unit/pvpDuel.test.ts",
+      "expectedSha256": "6671feb528b4498d4bae1082d76df76416e46173913b34865894691ffbfe04ca",
+      "expectedBytes": 4193
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\pvpMapping.test.ts",
+      "bytes": 5884,
+      "sha256": "d1ce2cb22693762aa66fed2b961dcf82e62889e9ba6f4fab0f0f5706773f3a10",
+      "relativePath": "tests/unit/pvpMapping.test.ts",
+      "expectedSha256": "d1ce2cb22693762aa66fed2b961dcf82e62889e9ba6f4fab0f0f5706773f3a10",
+      "expectedBytes": 5884
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\pvpProfiles.test.ts",
+      "bytes": 11621,
+      "sha256": "4b3bce41b97fd726050c4670276e8c60a505f1ef0c1391d07ef799a808968eee",
+      "relativePath": "tests/unit/pvpProfiles.test.ts",
+      "expectedSha256": "4b3bce41b97fd726050c4670276e8c60a505f1ef0c1391d07ef799a808968eee",
+      "expectedBytes": 11621
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\rathenaImport.test.ts",
+      "bytes": 3380,
+      "sha256": "eb7a9b9c7fde6e0b75257eec4b9c115d41f08d670efa747dd2c1a18ff450f3d1",
+      "relativePath": "tests/unit/rathenaImport.test.ts",
+      "expectedSha256": "eb7a9b9c7fde6e0b75257eec4b9c115d41f08d670efa747dd2c1a18ff450f3d1",
+      "expectedBytes": 3380
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\roFormula.test.ts",
+      "bytes": 11026,
+      "sha256": "e981ef63b5785a064c2301f741a1abe2100d6fa48445e51b8c01e2315bbcc906",
+      "relativePath": "tests/unit/roFormula.test.ts",
+      "expectedSha256": "e981ef63b5785a064c2301f741a1abe2100d6fa48445e51b8c01e2315bbcc906",
+      "expectedBytes": 11026
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\check-source.mjs",
+      "bytes": 4423,
+      "sha256": "3f91088aa13b56a007ebcfd4d3fe49a0b7993072502401dcd805e857dacbfcb9",
+      "relativePath": "tools/azerothcore/check-source.mjs",
+      "expectedSha256": "3f91088aa13b56a007ebcfd4d3fe49a0b7993072502401dcd805e857dacbfcb9",
+      "expectedBytes": 4423
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\data-lock.json",
+      "bytes": 10691,
+      "sha256": "c78b4c29eb7fd54c03c96a3570cda4a24a86b7deff45ec569b8c5b70201bebdd",
+      "relativePath": "tools/azerothcore/data-lock.json",
+      "expectedSha256": "c78b4c29eb7fd54c03c96a3570cda4a24a86b7deff45ec569b8c5b70201bebdd",
+      "expectedBytes": 10691
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\db-update-audit.json",
+      "bytes": 493291,
+      "sha256": "3e2fa7ffb08e4d187cb2da24c9ba2a2d7fe593370aec94c21814a9edac7b282f",
+      "relativePath": "tools/azerothcore/db-update-audit.json",
+      "expectedSha256": "3e2fa7ffb08e4d187cb2da24c9ba2a2d7fe593370aec94c21814a9edac7b282f",
+      "expectedBytes": 493291
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\effective-source-lock.json",
+      "bytes": 187358,
+      "sha256": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b",
+      "relativePath": "tools/azerothcore/effective-source-lock.json",
+      "expectedSha256": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b",
+      "expectedBytes": 187358
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\generate-catalog.mjs",
+      "bytes": 15123,
+      "sha256": "d5e001194b32c1b635e310c2cf3e42b42c64a4cd155dd2738a98cddc6ee50512",
+      "relativePath": "tools/azerothcore/generate-catalog.mjs",
+      "expectedSha256": "d5e001194b32c1b635e310c2cf3e42b42c64a4cd155dd2738a98cddc6ee50512",
+      "expectedBytes": 15123
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\import_sql.py",
+      "bytes": 12860,
+      "sha256": "04e01932b71179e4129d455cae35bb46833bf9e1c4d025e8aa45818782261c7d",
+      "relativePath": "tools/azerothcore/import_sql.py",
+      "expectedSha256": "04e01932b71179e4129d455cae35bb46833bf9e1c4d025e8aa45818782261c7d",
+      "expectedBytes": 12860
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\source-lock.json",
+      "bytes": 4632,
+      "sha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580",
+      "relativePath": "tools/azerothcore/source-lock.json",
+      "expectedSha256": "334b75c3eeee7df885ce7d99fad343fc8829cbc89bfb375fe549a887d99b8580",
+      "expectedBytes": 4632
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\test-check-source.mjs",
+      "bytes": 1989,
+      "sha256": "f00cbce4192e564096940eaed46633ca123021ea9b7e688bb887e6d3dd1863e7",
+      "relativePath": "tools/azerothcore/test-check-source.mjs",
+      "expectedSha256": "f00cbce4192e564096940eaed46633ca123021ea9b7e688bb887e6d3dd1863e7",
+      "expectedBytes": 1989
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\test-generate-catalog.mjs",
+      "bytes": 14144,
+      "sha256": "db827308eca70668d0a95c703c2d9c102db21dfe6136d4244a296d52b278b640",
+      "relativePath": "tools/azerothcore/test-generate-catalog.mjs",
+      "expectedSha256": "db827308eca70668d0a95c703c2d9c102db21dfe6136d4244a296d52b278b640",
+      "expectedBytes": 14144
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\azerothcore\\test_import_sql.py",
+      "bytes": 9559,
+      "sha256": "99909fb7d511377332718f77b6e1168b4b403c778cfa104deadc9588fe02e8a6",
+      "relativePath": "tools/azerothcore/test_import_sql.py",
+      "expectedSha256": "99909fb7d511377332718f77b6e1168b4b403c778cfa104deadc9588fe02e8a6",
+      "expectedBytes": 9559
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tsconfig.json",
+      "bytes": 496,
+      "sha256": "dda5c7914e6a9e1a490889fe7a323bfba6fc6233926498ef28963dd9e3e7d439",
+      "relativePath": "tsconfig.json",
+      "expectedSha256": "dda5c7914e6a9e1a490889fe7a323bfba6fc6233926498ef28963dd9e3e7d439",
+      "expectedBytes": 496
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\vite.config.ts",
+      "bytes": 290,
+      "sha256": "ebcd02d92a320f55fb7016a45d44b7d3d810fdf475678be5aca4a60da4fb6863",
+      "relativePath": "vite.config.ts",
+      "expectedSha256": "ebcd02d92a320f55fb7016a45d44b7d3d810fdf475678be5aca4a60da4fb6863",
+      "expectedBytes": 290
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\vitest.config.ts",
+      "bytes": 211,
+      "sha256": "cbec9a097a68661ece1a098f496cb2aa534c1521e2e3210033cca58030340001",
+      "relativePath": "vitest.config.ts",
+      "expectedSha256": "cbec9a097a68661ece1a098f496cb2aa534c1521e2e3210033cca58030340001",
+      "expectedBytes": 211
+    }
+  ],
+  "sourceInputs": [
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\AGENTS.md",
+      "bytes": 9847,
+      "sha256": "cff8811b648b236b0e6a87995ee1ae8bc3d1622efcf40d5f806c9f5ff3c0e627"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\CONTRIBUTING.md",
+      "bytes": 3066,
+      "sha256": "6269b79ca9af4a2e139353548623c991947d9568dae66e6f4ed32fda1dc76e05"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\gdd\\02_pre_re_calibration.md",
+      "bytes": 1515,
+      "sha256": "5612f0cc953df22c370f809d28a597e46bf93bb6b5b1628641b9e76fa5a9192c"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\gdd\\03_wotlk_pvp_foundation.md",
+      "bytes": 7793,
+      "sha256": "ff8e39b29a9b18f35702846a85d9e70552c0d2eff979269b3098f594bc5199c2"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\gdd\\04_wotlk_dbc_spell_mapping_design.md",
+      "bytes": 12729,
+      "sha256": "34050afbd1351cb953a3bcfa81179f7eed15dfe64983b1c32db64f3e0cf33672"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\docs\\qa\\wotlk-dbc-validation.json",
+      "bytes": 4907,
+      "sha256": "85d2c5b0bccd7e600ec07837e09698186afe1f1596734784e9e5a11cfa761fa4"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tools\\rathena\\source-lock.json",
+      "bytes": 1637,
+      "sha256": "841438a761412998dbef41a34adad0b746c8a390cfb26bfc98edd44aca93b218"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\generated\\rathena-source-manifest.json",
+      "bytes": 2759,
+      "sha256": "b0458fe2bc2d64465d0695359c99ec5c9a44f406b5ac7e8c418f8108e7144bb9"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\generated\\rathenaPreRe.ts",
+      "bytes": 51383,
+      "sha256": "dce9abc151c88fb5ca2599e131218a5977632aa8f251477c0a0f293a1fe809f5"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\combat\\roFormula.ts",
+      "bytes": 20212,
+      "sha256": "246f2394ad5bf959772911ce5207eafd6a632d071b3abfe609046831680e843e"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\types.ts",
+      "bytes": 6304,
+      "sha256": "44f196984476dc15c89b2d64e8b36ec1a23fd37b3f8e331be82c94e86e0b3128"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\jobs.ts",
+      "bytes": 3880,
+      "sha256": "d6d06f04c0d69d74d72b48f1632ec5b9df32071656ae81f7a5ac425bb89543f8"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\items.ts",
+      "bytes": 11961,
+      "sha256": "37e5403fe1c8334130c2428f09088412aa0f0c27dc77c310953852f135a2833d"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\stats\\skills.ts",
+      "bytes": 12801,
+      "sha256": "2fd4fc29ab76197d1358580d8a178b02a4a1cbba6d1c4dc8381f25b491332275"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\main.ts",
+      "bytes": 82534,
+      "sha256": "13fa323a9b936136b1e8ff4a4ab3dad9395169706f3c49b8f194122fd921f5c4"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\roFormula.test.ts",
+      "bytes": 11026,
+      "sha256": "e981ef63b5785a064c2301f741a1abe2100d6fa48445e51b8c01e2315bbcc906"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\rathenaImport.test.ts",
+      "bytes": 3380,
+      "sha256": "eb7a9b9c7fde6e0b75257eec4b9c115d41f08d670efa747dd2c1a18ff450f3d1"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\pvp\\index.ts",
+      "bytes": 13141,
+      "sha256": "ca84b809df3c687764ba61631cc76ac7da87f992b1a4b0fecf557f38ace61387"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\systems\\pvp\\profiles.ts",
+      "bytes": 6336,
+      "sha256": "953867120fc5ddf6ff6f3bb2fc08a673e59bf02bf124fc3fdfd84ce9705e9bc5"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\src\\data\\pvp\\catalog.ts",
+      "bytes": 9594,
+      "sha256": "67c93b22208a9bcd654cc6a3436af627150e705844efb3d857f445bfe9acb005"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\pvpCore.test.ts",
+      "bytes": 18557,
+      "sha256": "97ef349a03db96129dc48b761a72c44ac44174f7d297bb56689299c401e0dd85"
+    },
+    {
+      "path": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\tests\\unit\\pvpProfiles.test.ts",
+      "bytes": 11621,
+      "sha256": "4b3bce41b97fd726050c4670276e8c60a505f1ef0c1391d07ef799a808968eee"
+    },
+    {
+      "path": "D:\\agyGame\\AGENTS.md",
+      "bytes": 14105,
+      "sha256": "606c36ca9d446969e5245a7f26f7c740747b2fa63a730ff04d1403de215c5139"
+    },
+    {
+      "path": "D:\\agyGame\\.local\\coordinator\\board\\p2-formal-gdd-handoff.md",
+      "bytes": 6186,
+      "sha256": "82f4f048d902d792a20d6c2e246466dfa50bc3f54915919d89d70f2da7ab744f"
+    },
+    {
+      "path": "D:\\agyGame\\.local\\coordinator\\board\\reviews\\ro-growth-mapping-preflight.md",
+      "bytes": 23142,
+      "sha256": "cf1e73ec1f60354e3518cf2c1ce132f231da5142ae3093a9d38fa7851e5d9b3a"
+    }
+  ],
+  "rathenaLocalSourceRepresentations": [
+    {
+      "path": "D:\\rathena-ref\\db\\attr_fix.yml",
+      "bytes": 1607,
+      "sha256": "4451ae082e459ec0b60f84381e118876f0f2bfef902505671ac1e5bfc3921e43",
+      "relativePath": "db/attr_fix.yml",
+      "manifestSha256": "4451ae082e459ec0b60f84381e118876f0f2bfef902505671ac1e5bfc3921e43",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\job_stats.yml",
+      "bytes": 5559,
+      "sha256": "bc0003e28e6ff9c178fa44d2e09278b3ef7f442f863f846cde1cb3e64d96eba6",
+      "relativePath": "db/job_stats.yml",
+      "manifestSha256": "bc0003e28e6ff9c178fa44d2e09278b3ef7f442f863f846cde1cb3e64d96eba6",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\mob_db.yml",
+      "bytes": 5219,
+      "sha256": "4ea93a5f2be879cead5a066605fa156156781a6d4f7e18df8e6c156678ac6feb",
+      "relativePath": "db/mob_db.yml",
+      "manifestSha256": "4ea93a5f2be879cead5a066605fa156156781a6d4f7e18df8e6c156678ac6feb",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\pre-re\\attr_fix.yml",
+      "bytes": 8570,
+      "sha256": "f785222b261c89501c2efb03972d9b04ab52df0854f82f0d32f69b5fa052a7a6",
+      "relativePath": "db/pre-re/attr_fix.yml",
+      "manifestSha256": "f785222b261c89501c2efb03972d9b04ab52df0854f82f0d32f69b5fa052a7a6",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\pre-re\\job_aspd.yml",
+      "bytes": 9261,
+      "sha256": "7cdde3613a75f2a040708bb56684c994c6fb32170e042b91a5abf8be5e8d2f0c",
+      "relativePath": "db/pre-re/job_aspd.yml",
+      "manifestSha256": "7cdde3613a75f2a040708bb56684c994c6fb32170e042b91a5abf8be5e8d2f0c",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\pre-re\\job_basepoints.yml",
+      "bytes": 180885,
+      "sha256": "847fd024efc195939fc1ee791e483e6aa797c5acd771988f6483524054713936",
+      "relativePath": "db/pre-re/job_basepoints.yml",
+      "manifestSha256": "847fd024efc195939fc1ee791e483e6aa797c5acd771988f6483524054713936",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\pre-re\\job_exp.yml",
+      "bytes": 32951,
+      "sha256": "9d9cdee1dc7f375bb900469a51cb34e46935dc08c1c78e2dbd40b37aea014e43",
+      "relativePath": "db/pre-re/job_exp.yml",
+      "manifestSha256": "9d9cdee1dc7f375bb900469a51cb34e46935dc08c1c78e2dbd40b37aea014e43",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\pre-re\\job_stats.yml",
+      "bytes": 51868,
+      "sha256": "fbdec3205fa96c364f6f7fcced30fc0322d5f933878f88734e96bd89e01a3f76",
+      "relativePath": "db/pre-re/job_stats.yml",
+      "manifestSha256": "fbdec3205fa96c364f6f7fcced30fc0322d5f933878f88734e96bd89e01a3f76",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\pre-re\\mob_db.yml",
+      "bytes": 795995,
+      "sha256": "4f045e32eb176c695cb11e94a68013867a437072aef0cee7438313826dc54e12",
+      "relativePath": "db/pre-re/mob_db.yml",
+      "manifestSha256": "4f045e32eb176c695cb11e94a68013867a437072aef0cee7438313826dc54e12",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\pre-re\\size_fix.yml",
+      "bytes": 1425,
+      "sha256": "30b8d464892cb03f6b3feb5244e34ea2a94a1927b59c5f65e5a9da9c9c0523b2",
+      "relativePath": "db/pre-re/size_fix.yml",
+      "manifestSha256": "30b8d464892cb03f6b3feb5244e34ea2a94a1927b59c5f65e5a9da9c9c0523b2",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\pre-re\\skill_db.yml",
+      "bytes": 648625,
+      "sha256": "f9846f5fe3074451c87930a451df80390e8fbadf692b9e67e388b67c07340541",
+      "relativePath": "db/pre-re/skill_db.yml",
+      "manifestSha256": "f9846f5fe3074451c87930a451df80390e8fbadf692b9e67e388b67c07340541",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\db\\size_fix.yml",
+      "bytes": 2236,
+      "sha256": "30f35c806927a0989e87e575dbbff877500d377c9f3ea2fc2abf51c83eed24e2",
+      "relativePath": "db/size_fix.yml",
+      "manifestSha256": "30f35c806927a0989e87e575dbbff877500d377c9f3ea2fc2abf51c83eed24e2",
+      "declaredHistoricalCrlfSha256": null,
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\LICENSE",
+      "bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+      "relativePath": "LICENSE",
+      "manifestSha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+      "declaredHistoricalCrlfSha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\battle.cpp",
+      "bytes": 386455,
+      "sha256": "3e7b759739619eecf0db42c3efab0ad6ad34e722b2f78143e7809b7137eef494",
+      "relativePath": "src/map/battle.cpp",
+      "manifestSha256": "3e7b759739619eecf0db42c3efab0ad6ad34e722b2f78143e7809b7137eef494",
+      "declaredHistoricalCrlfSha256": "26b32fe653933cede710edf9e48d3fa8a85dc88f0936b93632d00a03ad572578",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\mob.cpp",
+      "bytes": 230838,
+      "sha256": "4aae203d6264558dce68db2125f2282df6dcfde8ed745159ea7f8428c8203992",
+      "relativePath": "src/map/mob.cpp",
+      "manifestSha256": "4aae203d6264558dce68db2125f2282df6dcfde8ed745159ea7f8428c8203992",
+      "declaredHistoricalCrlfSha256": "4a5691708b1774c129089237d8380c2bf5c689d68a78a03483bd751fdcf63aa7",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\mob.hpp",
+      "bytes": 17700,
+      "sha256": "a137e96a1ced7ae40daed77e6c5e9ca2032b5eed0bf94d64e88d9ce007b797cf",
+      "relativePath": "src/map/mob.hpp",
+      "manifestSha256": "a137e96a1ced7ae40daed77e6c5e9ca2032b5eed0bf94d64e88d9ce007b797cf",
+      "declaredHistoricalCrlfSha256": "7e931afe57d0e9436356d68c4f5a528ab57daa996f600d57f9a4a191175b1da4",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\pc.cpp",
+      "bytes": 514224,
+      "sha256": "16928d37c7d46c0a02b21750d626124d37fce910c8c557f54f2c0f65f9059f1c",
+      "relativePath": "src/map/pc.cpp",
+      "manifestSha256": "16928d37c7d46c0a02b21750d626124d37fce910c8c557f54f2c0f65f9059f1c",
+      "declaredHistoricalCrlfSha256": "d12704c1ef7f8321c255175b6f61aa396209b931e2b1687fbbd16963d1def652",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\skills\\archer\\arrowshower.cpp",
+      "bytes": 809,
+      "sha256": "b9a9fc2c3d1617d2669a53d80a6eb78aef5072bb59813d245fbc77cdd319af2d",
+      "relativePath": "src/map/skills/archer/arrowshower.cpp",
+      "manifestSha256": "b9a9fc2c3d1617d2669a53d80a6eb78aef5072bb59813d245fbc77cdd319af2d",
+      "declaredHistoricalCrlfSha256": "53e58e1428db1ad064e1cffff82642c9b4812f22d89ae4b48dc318767ad1d033",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\skills\\archer\\doublestrafe.cpp",
+      "bytes": 446,
+      "sha256": "b6835fd62ed917c04e7f95dc15f71dfed63974acc5cff8fdd6d4595cd71b859a",
+      "relativePath": "src/map/skills/archer/doublestrafe.cpp",
+      "manifestSha256": "b6835fd62ed917c04e7f95dc15f71dfed63974acc5cff8fdd6d4595cd71b859a",
+      "declaredHistoricalCrlfSha256": "b41daf8464299cb370931cd2b73d0a37a3359bbc836d07f678de1184f35b418c",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\skills\\merchant\\cartrevolution.cpp",
+      "bytes": 1338,
+      "sha256": "6cf1558198958433d7ba8f4477ae904ae6cbfe044dc45a07788b489f1384975b",
+      "relativePath": "src/map/skills/merchant/cartrevolution.cpp",
+      "manifestSha256": "6cf1558198958433d7ba8f4477ae904ae6cbfe044dc45a07788b489f1384975b",
+      "declaredHistoricalCrlfSha256": "a394f5f144191caa87e68f201a1ce84d977d0d7ff7061cb271628d0d9a3993f5",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\skills\\merchant\\mammonite.cpp",
+      "bytes": 431,
+      "sha256": "cef777bd2e7eac41bbcf2f41b609900239b7b942852933b3b67484cd6ff25584",
+      "relativePath": "src/map/skills/merchant/mammonite.cpp",
+      "manifestSha256": "cef777bd2e7eac41bbcf2f41b609900239b7b942852933b3b67484cd6ff25584",
+      "declaredHistoricalCrlfSha256": "3e24e46c8e7aa75b5142dbb42049d427f88e8875e0b4873b8811ace7559d14db",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\skills\\swordman\\bash.cpp",
+      "bytes": 1339,
+      "sha256": "c979ca51d6b7889c1dda08b2a30618e3d065d5f1de9fc5b1c316c1db819ca2ec",
+      "relativePath": "src/map/skills/swordman/bash.cpp",
+      "manifestSha256": "c979ca51d6b7889c1dda08b2a30618e3d065d5f1de9fc5b1c316c1db819ca2ec",
+      "declaredHistoricalCrlfSha256": "d0f8a4ef7a820ba7d447542b1547c06fa0d545c1cf26d0c9c98b2a4ddffe0108",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\status.cpp",
+      "bytes": 524000,
+      "sha256": "16bde330893878c544cdc24c6e73a3514c14dee9bb4979084797109e6528310a",
+      "relativePath": "src/map/status.cpp",
+      "manifestSha256": "16bde330893878c544cdc24c6e73a3514c14dee9bb4979084797109e6528310a",
+      "declaredHistoricalCrlfSha256": "4f940555e088eeed58933cd8bcb9b62822a5affa99465d1d48a496fdee600be1",
+      "matchesDeclaredRepresentation": true
+    },
+    {
+      "path": "D:\\rathena-ref\\src\\map\\status.hpp",
+      "bytes": 91562,
+      "sha256": "ce7662613fc6abc0965730d416548acf04ffdc27bdc15a82aeadf9e174a83638",
+      "relativePath": "src/map/status.hpp",
+      "manifestSha256": "ce7662613fc6abc0965730d416548acf04ffdc27bdc15a82aeadf9e174a83638",
+      "declaredHistoricalCrlfSha256": "ba5bc4c34581995ba3a9e597e4995c8641497d8d6c0e226c209163716bbc187c",
+      "matchesDeclaredRepresentation": true
+    }
+  ],
+  "representationNote": "Each local byte hash matches either imported manifest or explicitly declared historical CRLF representation. This is local byte verification, not a new remote/commit/REA attestation.",
+  "authorization": {
+    "originalHumanMessageId": "01a153a5-acdd-7692-af5f-6f0c1b85c11f",
+    "coordinatorThread": "01a15250-01e6-7293-a9d1-3f48c2c647cb",
+    "scope": "Formal design/docs/read-only calculations and independent review; implementation and product tests/runtime not authorized in this P2 phase.",
+    "extraZipRetrievalsRemaining": 0
+  }
+}
