@@ -1,0 +1,18 @@
+Browser tab: 1345573774, Title: "Runehaven · 六素質 PvP 練習", URL: "http://127.0.0.1:5186/combat.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~			225 text 0.4 / 120 秒
+~				229 text 可行動
+~				230 text 沒有讀條
+~				235 text 距離 2.2 m · 視線暢通
+~				238 text 位置 24.0, 15.0 m
+~				43 button (disabled) 1 寒冰 消耗 200 · 1.915s 施法, ID: skill-1
+~					240 text 消耗 200 · 1.915s 施法
+~				47 button (disabled) 2 火焰 消耗 250 · 1.436s 施法, ID: skill-2
+~					242 text 消耗 250 · 1.436s 施法
+~				249 text 畫面回呼 8.6 FPS · p95 1000.1ms · 本頁處理均值 1.7ms · 180 樣本
+~					252 text 0.1s 你施法取消：移動
+~					254 text 0.0s 你開始寒冰
+~					256 text 0.0s 你施法取消：主動取消
++				257 container
++					258 text 0.0s 你開始寒冰
+The focused UI element is 15 button 繼續練習, ID: start

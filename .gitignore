@@ -21,6 +21,15 @@ Thumbs.db
 __pycache__/
 *.pyc
 
+# Unreal generated build/cache state; source and authored Content are preserved.
+unreal/**/Binaries/
+unreal/**/Intermediate/
+unreal/**/Saved/
+unreal/**/DerivedDataCache/
+unreal/**/*.sln
+unreal/**/*.slnx
+unreal/**/.vs/
+
 # Secrets: examples may contain placeholders only
 .env
 .env.*

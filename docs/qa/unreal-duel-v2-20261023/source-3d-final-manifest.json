@@ -1,0 +1,242 @@
+[
+  {
+    "path": "tools\\unreal\\import_tactics_v1.py",
+    "sha256": "BCF7C09471C1DD350BF4421073EC2C196D15EC03D5CE9CDDC2A03FF7FF4D6104",
+    "bytes": 1206
+  },
+  {
+    "path": "tools\\unreal\\summarize-comparisons.mjs",
+    "sha256": "9D8C209568D06E2BF4396DFD0979FB7D5EC12C8171A7E505FDC3ACCA1D4601F1",
+    "bytes": 8097
+  },
+  {
+    "path": "unreal\\Runehaven\\Binaries\\Win64\\UnrealEditor-Runehaven.dll",
+    "sha256": "FC97175C1C019D37FF98F97D9FDE28529D49F4061004C8DE5BCC813756663100",
+    "bytes": 1591296
+  },
+  {
+    "path": "unreal\\Runehaven\\Config\\DefaultEngine.ini",
+    "sha256": "4CD9D2AFF03B2369E39D68F932D6D64A9CB0FB2249DDCEE42B81FFADDE2DAEE6",
+    "bytes": 1214
+  },
+  {
+    "path": "unreal\\Runehaven\\Config\\DefaultGame.ini",
+    "sha256": "F367B8510AE64F7AE5CF3C1B55487AE26DDE14C0B737530CCC586981B8F59200",
+    "bytes": 553
+  },
+  {
+    "path": "unreal\\Runehaven\\Config\\DefaultInput.ini",
+    "sha256": "C2003B3E6267C15BD1A7FFE83AFDC2A0D737BDF5B9AA1997DBD61D56F49A1360",
+    "bytes": 10693
+  },
+  {
+    "path": "unreal\\Runehaven\\Content\\Rules\\DA_DuelAttackV2.uasset",
+    "sha256": "A5F5F0DEBD66B758AE83FFD7846351B37F92BA75B58831357CA95C07B73586D6",
+    "bytes": 1505
+  },
+  {
+    "path": "unreal\\Runehaven\\Content\\Rules\\DA_DuelRules2A.uasset",
+    "sha256": "7E7D0B382A4B1BBE979E9CCA4E5510A7EC4AD9717C6B82EBD1301AD180083CEA",
+    "bytes": 31110
+  },
+  {
+    "path": "unreal\\Runehaven\\Content\\Rules\\DA_DuelTacticsV1.uasset",
+    "sha256": "174CE20B6F21D29B1EF78D33D090086E27B8AFD045EF3A3D99028A22F21DC41C",
+    "bytes": 2136
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven.Target.cs",
+    "sha256": "5E7C9A71248CEA62546676C52C24CD3EE3E519936152F5D3104B8E20FE27CDCC",
+    "bytes": 341
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelAttack.cpp",
+    "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D",
+    "bytes": 10595
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelAttack.h",
+    "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E",
+    "bytes": 1865
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelAttackTests.cpp",
+    "sha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2",
+    "bytes": 17468
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelBrain.cpp",
+    "sha256": "28F8CE4A862326382A69684F21605D5806415EC07662B29779B1CB448EE63CF2",
+    "bytes": 9682
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelBrain.h",
+    "sha256": "BB8642EA97BE1B674F845E7900A6E20D04417D7E0470B4A0877DB8D80A12FBB9",
+    "bytes": 2605
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelBrainTests.cpp",
+    "sha256": "268E55268E27535B2CC79D381D616FD8E0616219CC045324C6BAB448CB549A3A",
+    "bytes": 7583
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelCombat.cpp",
+    "sha256": "35D03C395AD28C847343020F79FC3D4C6F5926710BBC79D9E918C1D1D516A8C0",
+    "bytes": 29076
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelCombat.h",
+    "sha256": "4F2733C30ADA4C64B361D93C622FC4F78E18900D62034F3F26ED03A0E297BCC2",
+    "bytes": 2390
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelCombatTests.cpp",
+    "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA",
+    "bytes": 13929
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelComparisonTests.cpp",
+    "sha256": "2FEB085FEFB669EB36069539A516851BF51C6462495DAA7059C92228034C878D",
+    "bytes": 23969
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelRules.cpp",
+    "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237",
+    "bytes": 14420
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelRules.h",
+    "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2",
+    "bytes": 1123
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelRuleTests.cpp",
+    "sha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A",
+    "bytes": 7413
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelScene.cpp",
+    "sha256": "CC9BA2F1D7A9A85C27E9E829012D536D83826FBF6248F0AFC7FFCFA2B9CD1677",
+    "bytes": 29815
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelScene.h",
+    "sha256": "3FB04705FAB9C5BEC1ABBC58976457CB96C160411CCFF8062CCF19B0DEEA941F",
+    "bytes": 4272
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAcceptanceTests.cpp",
+    "sha256": "98C255F27171A86AA180609841B798B63DF512EB2391364AB2AA0EE81E8AFED6",
+    "bytes": 13816
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+    "sha256": "59D66F1C316B47645DF884A7E3A45F50650A2A6026D30409C13658D45B97EC89",
+    "bytes": 8776
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelSceneHUD.cpp",
+    "sha256": "9CC65E462F16355E169A34491705D750F927447FD64C71030404CBF8744475C7",
+    "bytes": 10628
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelScenePerfTests.cpp",
+    "sha256": "75E9E6ADE311C82AA2A0A01760BE1959ED27FB29A9C93449909A7CEF5CAED591",
+    "bytes": 7504
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelSceneRateTests.cpp",
+    "sha256": "582A84D1D1BD9F478CF122AA26440040865068C992ADA946759A77B626EDF87E",
+    "bytes": 5067
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelSceneTests.cpp",
+    "sha256": "5A7407E332339917130A07995A5AF51F13318EF7D6F43DC0457C2C1C3375937F",
+    "bytes": 19826
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+    "sha256": "4404532A32E6A43045B963A741E07847648A9AEDA53CC0C91310594B996EC8D7",
+    "bytes": 4254
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelTraining.cpp",
+    "sha256": "967D0A036C04F8EEA13E02E2664B8511CD8DA37CB016810BF2258D53BBA0C73E",
+    "bytes": 14427
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelTraining.h",
+    "sha256": "E9F9149289258B7EDE68D058FC77B99F622794F0ED1C6A970DE7E7EFD4B96051",
+    "bytes": 3775
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelTrainingAI.cpp",
+    "sha256": "91FDACDDE760EF9E2466A9F5E0D0D6771CEEEA22D25C7A42F893D779339C3ABA",
+    "bytes": 7286
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelTrainingAITests.cpp",
+    "sha256": "713FBF4ACAA3D1744B7F043C63800615F029D91A05F86AFB46BAF2CAD9B3F70E",
+    "bytes": 7559
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelTrainingTests.cpp",
+    "sha256": "68DCD353576A834B4CE710629F364634622F02F84ADC81B5367C01B54200AA59",
+    "bytes": 9641
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\ForestControlTests.cpp",
+    "sha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C",
+    "bytes": 17028
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\ForestGame.cpp",
+    "sha256": "629C38899A45C8CD81FBEAE329E79D20564DFF0E44E1F561885C37E88AB4360F",
+    "bytes": 18600
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\ForestGame.h",
+    "sha256": "96539BFE14AAE2F51B5E9FA06A826CE11D18476C4D32D9B14148A8D4C999C4F6",
+    "bytes": 5183
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\ForestTests.cpp",
+    "sha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A",
+    "bytes": 13538
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\Runehaven.Build.cs",
+    "sha256": "63E9E9CBFFC90DDB104B812490CE69828F4205999EE777AFE1922204018A081B",
+    "bytes": 488
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\Runehaven.cpp",
+    "sha256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34",
+    "bytes": 114
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\RunehavenEditor.Target.cs",
+    "sha256": "F87FDACD08CBD66F5693F81BF7B5DFDE3E224E87042D25644B7AD627173469C4",
+    "bytes": 355
+  },
+  {
+    "path": "unreal\\Runehaven\\SourceData\\attack-v2.json",
+    "sha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF",
+    "bytes": 308
+  },
+  {
+    "path": "unreal\\Runehaven\\SourceData\\catalog.json",
+    "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47",
+    "bytes": 15012
+  },
+  {
+    "path": "unreal\\Runehaven\\SourceData\\comparison-v1.json",
+    "sha256": "CF3EA86611F9F0BB29879B15100C84C8F57BE06E87D88B4E2CAA20F1EA24A799",
+    "bytes": 852
+  },
+  {
+    "path": "unreal\\Runehaven\\SourceData\\tactics-v1.json",
+    "sha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1",
+    "bytes": 931
+  }
+]

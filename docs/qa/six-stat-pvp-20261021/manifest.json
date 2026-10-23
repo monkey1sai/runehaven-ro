@@ -1,0 +1,202 @@
+{
+  "base": "bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f",
+  "branch": "codex/combat-greybox-20261021",
+  "code": "ACCEPT",
+  "tests": "214 PASS",
+  "build": "PASS",
+  "browser": "PARTIAL",
+  "audio": "UNVERIFIED",
+  "overall": "HELD",
+  "chromeRecovery": {
+    "budget": 4,
+    "used": 4,
+    "remaining": 0
+  },
+  "files": [
+    {
+      "path": "combat.html",
+      "bytes": 6973,
+      "sha256": "03652DA0D65ACB06A4F9076A9E684D0E7FCCB7D09AA93B374CA58002F8AB6651"
+    },
+    {
+      "path": "docs/current_task.md",
+      "bytes": 39466,
+      "sha256": "D04F2A346E6B0C2F136959579E356CB27A3596834E9596E57AA1300F9C2D205E"
+    },
+    {
+      "path": "docs/gdd/10_six_stat_pvp.md",
+      "bytes": 4400,
+      "sha256": "5064F6695E12D80907E718839F43F4C28B64AA88C7029FC484D296D00106F392"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/assert-observations.mjs",
+      "bytes": 1069,
+      "sha256": "C06FADA9DC2112A551803488548BD14EF2EA6C776B5FF3DF2408931D1A5D44A9"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/combat-observation.txt",
+      "bytes": 2395,
+      "sha256": "B67761D9EF8F0B1DA1CF6C33211AE29055DD0B6BCB74F3A9BE3C92F6C695E51C"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/dex-cast-observation.txt",
+      "bytes": 2264,
+      "sha256": "A951007A439D70A85AF6DD0A271106CA8F29A94586684A190468469D02F3B89A"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/foreground-observation.txt",
+      "bytes": 2630,
+      "sha256": "50EA19934D8C6D13A57BF14398AF9851122DFDD8ADB53E121621A7932289FCD1"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/inputs/current-task-before.md",
+      "bytes": 37312,
+      "sha256": "E88E97CF919D104F4FF78093B36C9F31C4DB4A90E66F8290CA02FFF5211350B1"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/logs/browser-assertions.txt",
+      "bytes": 323,
+      "sha256": "529BAF5EDC20EB22617CD735F59CA8DEF4338E21381B5062C86F3476014760CB"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/logs/build-final.txt",
+      "bytes": 1601,
+      "sha256": "EBB0EFADA4A14F10D5DAD2AEA982A5FC8DB1CF86980D6FBB03510B3F341EC3E1"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/logs/build-first.txt",
+      "bytes": 1601,
+      "sha256": "CA327C3488D3AEEACCEB5A64B7963F09A87E2D06E3E80879CB04B1CAB42381CE"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/logs/six-stat-first.txt",
+      "bytes": 5053,
+      "sha256": "8915688249CCCA4D24574BD5B2809FEC4DFA426DDC96187A90005D6D24F98E41"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/logs/six-stat-reviewed.txt",
+      "bytes": 1185,
+      "sha256": "1C1A2B878EF819AF65697B3395772F019DB9D803F96ADBD45F0E55B5EFBE406A"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/logs/tests-final.txt",
+      "bytes": 3712,
+      "sha256": "B2E717AB8F3BE19A6F978CC79E3017AD2F48E455CF2E301A5D630B8E89D3D574"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/logs/tests.txt",
+      "bytes": 3712,
+      "sha256": "1E2B59C78AE88CE50AE653400FA353A95CA10BE684557A1DD46796F5021EBCD1"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/los-observation.txt",
+      "bytes": 1632,
+      "sha256": "E837D226C22020CDBB1FC909B0759E697BC805A4FF10CE302D1B4B7062895C09"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/movement-observation.txt",
+      "bytes": 1017,
+      "sha256": "D781C27AB5A33F0336A268C24B803AD7A6564D429011708497600D930841534A"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/README.md",
+      "bytes": 6746,
+      "sha256": "8D89CC2F4C34156A24B5EBA962AB6611DA37B5ADB19EE2350D1E3588918372A7"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/review.md",
+      "bytes": 1582,
+      "sha256": "009759C24B23210FB699B6FBA240645174972ABD7243098503E67D398F80B08E"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/screenshots/combat.jpg",
+      "bytes": 92024,
+      "sha256": "18965776C17322EE78FD697F1C68D2187EBDF0529CD5919ADA7C1EEB43D532CC"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/screenshots/dex-movement.jpg",
+      "bytes": 92598,
+      "sha256": "EDE6A16078EE5420B3425AD3466047CFDF8758DA80B7447476D793628FD5C511"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/screenshots/foreground.jpg",
+      "bytes": 94711,
+      "sha256": "62CA6CAB455282924790DC64F1ADF958CD4743F9EA85DD2562CA6A3E8392B7F2"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/screenshots/interrupt.jpg",
+      "bytes": 91897,
+      "sha256": "57096EA1123CFEDDD939A21353E8A2180EAF88101C2DF721A8888FD5B8E59603"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/screenshots/ready.jpg",
+      "bytes": 94961,
+      "sha256": "B771506C000F61DDDF8224C27DBF793E0E575F3C9EB0B5DDC06BE4DE54786C04"
+    },
+    {
+      "path": "docs/qa/six-stat-pvp-20261021/str-observation.txt",
+      "bytes": 1767,
+      "sha256": "3CA38891290740E78645901F9F1CBE2EDC1D233365840D4EE8F886715AF3A540"
+    },
+    {
+      "path": "src/config/archStudy.ts",
+      "bytes": 997,
+      "sha256": "926DABE1B3E86050AA8045F67A9BE297B4A5DEA4CCD9FED4745F91B2DE17BCB9"
+    },
+    {
+      "path": "src/config/sixStatPvp.ts",
+      "bytes": 1058,
+      "sha256": "4258B371A9316F84F0F6FEC42C284AA50B8BB1BAF96EDD3EFE1B59B5022F170F"
+    },
+    {
+      "path": "src/systems/archStudy/events.ts",
+      "bytes": 1189,
+      "sha256": "AA584464FA89E8D1758C1A97C87D73B3EE7501F3785A229FDD5FDCEAA700720A"
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "bytes": 3931,
+      "sha256": "BFC4072D0663121BF63506DE04EC42ABFD4210D6E10D160C97499087FD9BBFDF"
+    },
+    {
+      "path": "src/systems/archStudy/sixStatPolicy.ts",
+      "bytes": 3929,
+      "sha256": "94EB19183A334198E86DECB842FFCBF1268F97638034C08A910103A6CB0E75F3"
+    },
+    {
+      "path": "src/systems/archStudy/space.ts",
+      "bytes": 2766,
+      "sha256": "6E96AEE3431C4D064FD94886829BC05CBBBBDFEF5A87B015DA0F9C3E7CBD7E89"
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "bytes": 7424,
+      "sha256": "069EC2F8EF28FD2E37E210536EE08C3EA99D10D425681BB31E5D61973CD07508"
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "bytes": 14754,
+      "sha256": "29D33710A2DE3ECEB72FF52C867EAE8D05C808E5729AE5AE158C9BE14620C75A"
+    },
+    {
+      "path": "src/ui/combat-greybox/main.ts",
+      "bytes": 23138,
+      "sha256": "3E45330E37232CB99D190BC1E0D1CE6CCDA1CFA071D30A039DDDC1A618AE5BF5"
+    },
+    {
+      "path": "src/ui/combat-greybox/session.ts",
+      "bytes": 6247,
+      "sha256": "A3F698C34046F072444EFE3B2BC47C33D63A301434B76BF66D11F49E92EDD4F7"
+    },
+    {
+      "path": "src/ui/combat-greybox/style.css",
+      "bytes": 6808,
+      "sha256": "56A665C9BBD11DC7DCE45FD3599549594EC5D39050882643C344A8C6821A0856"
+    },
+    {
+      "path": "tests/unit/sixStatPvp.test.ts",
+      "bytes": 12034,
+      "sha256": "74B9D141E90400144FA4CC7AD55880D921B061F1250D2539F00AB5AAFCC6723D"
+    }
+  ]
+}

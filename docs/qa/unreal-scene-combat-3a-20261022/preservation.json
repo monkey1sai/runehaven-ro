@@ -1,0 +1,226 @@
+[
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/Source/Runehaven/DuelRules.h",
+    "expected": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2",
+    "actual": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+    "expected": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237",
+    "actual": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/Source/Runehaven/DuelRuleTests.cpp",
+    "expected": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A",
+    "actual": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/SourceData/catalog.json",
+    "expected": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47",
+    "actual": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/SourceData/profile-fixtures.json",
+    "expected": "1F3217F2C73291E1A9051F329AEC6C55514C106A2CA6BCF92BCCB0C494C91DA8",
+    "actual": "1F3217F2C73291E1A9051F329AEC6C55514C106A2CA6BCF92BCCB0C494C91DA8",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/SourceData/sources.json",
+    "expected": "5F4ED1F985C0F6330CFFF4CF4433A022DCC546520543FD94E839FBEE1913AF42",
+    "actual": "5F4ED1F985C0F6330CFFF4CF4433A022DCC546520543FD94E839FBEE1913AF42",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/Content/Rules/DA_DuelRules2A.uasset",
+    "expected": "7E7D0B382A4B1BBE979E9CCA4E5510A7EC4AD9717C6B82EBD1301AD180083CEA",
+    "actual": "7E7D0B382A4B1BBE979E9CCA4E5510A7EC4AD9717C6B82EBD1301AD180083CEA",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "tools/unreal/export-rule-baseline.mjs",
+    "expected": "02F7AFA4F0B4584CF1EA7D9D603CCCC7F48F54E5353AB2947ED03E443217C5AB",
+    "actual": "02F7AFA4F0B4584CF1EA7D9D603CCCC7F48F54E5353AB2947ED03E443217C5AB",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "tools/unreal/import_rule_catalog.py",
+    "expected": "A118312D73BB97AC50F56D777AD9C24245120D1BD152C2DC5947A14FF5D38E82",
+    "actual": "A118312D73BB97AC50F56D777AD9C24245120D1BD152C2DC5947A14FF5D38E82",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "path": "docs/gdd/15_unreal_rules_port_2a.md",
+    "expected": "46F9178BE3D102A66C925D832567471491B2350DD7CFE6782D94A6333E5AF2A8",
+    "actual": "46F9178BE3D102A66C925D832567471491B2350DD7CFE6782D94A6333E5AF2A8",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2b-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+    "expected": "D7E47BE27E66FEF1D05B48AFE9A958F014FB243C705FD157A86C705E982D3F0E",
+    "actual": "D7E47BE27E66FEF1D05B48AFE9A958F014FB243C705FD157A86C705E982D3F0E",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2b-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+    "expected": "522E107558500D48648BF32720749E3591F193E8BFFAC3648E495D57467519B1",
+    "actual": "522E107558500D48648BF32720749E3591F193E8BFFAC3648E495D57467519B1",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2b-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+    "expected": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA",
+    "actual": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2b-20261022/source-manifest.json",
+    "path": "tools/unreal/export-combat-baseline.mjs",
+    "expected": "BA8486E263F48B5197F640280EDCB5F1200D5716B58755AF19D140EA7BF1B549",
+    "actual": "BA8486E263F48B5197F640280EDCB5F1200D5716B58755AF19D140EA7BF1B549",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2b-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/SourceData/combat-fixtures.json",
+    "expected": "74FF6ED84F3AF77216A35BC19CC3D1D6E46AA0977E763AC6A8CB2BED03E2665F",
+    "actual": "74FF6ED84F3AF77216A35BC19CC3D1D6E46AA0977E763AC6A8CB2BED03E2665F",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2b-20261022/source-manifest.json",
+    "path": "unreal/Runehaven/SourceData/combat-sources.json",
+    "expected": "EA0ED55006340615DE6A5647A488EAF13397BD134B8ACF159C415684F52231F0",
+    "actual": "EA0ED55006340615DE6A5647A488EAF13397BD134B8ACF159C415684F52231F0",
+    "passed": true
+  },
+  {
+    "group": "docs/qa/unreal-rules-2b-20261022/source-manifest.json",
+    "path": "docs/gdd/16_unreal_rules_port_2b.md",
+    "expected": "E617296EBA4E5B842763102739BBE36B05D7865ADB26FE8B151D6EA05FE4DFCC",
+    "actual": "E617296EBA4E5B842763102739BBE36B05D7865ADB26FE8B151D6EA05FE4DFCC",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+    "expected": "15172BAB1D88012E0AA9140D5A5BB845CC0988917916B123A648105E346371D8",
+    "actual": "15172BAB1D88012E0AA9140D5A5BB845CC0988917916B123A648105E346371D8",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+    "expected": "088EDE9C8F7615D4F78E9E6077A411DD4F8EA63E2E56AEEB232FF1795CA12AD9",
+    "actual": "088EDE9C8F7615D4F78E9E6077A411DD4F8EA63E2E56AEEB232FF1795CA12AD9",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+    "expected": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A",
+    "actual": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+    "expected": "1AE026BCB84E509ABDBBEF7871DAE78BF6DF7CA4D935A3BB0ED5F8E7F6D95946",
+    "actual": "1AE026BCB84E509ABDBBEF7871DAE78BF6DF7CA4D935A3BB0ED5F8E7F6D95946",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Source/Runehaven/Runehaven.Build.cs",
+    "expected": "F729806C5C15286090806AD1463D05BB5053A2A8AEBC3760A78ED81DC654E12B",
+    "actual": "F729806C5C15286090806AD1463D05BB5053A2A8AEBC3760A78ED81DC654E12B",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Config/DefaultEngine.ini",
+    "expected": "4CD9D2AFF03B2369E39D68F932D6D64A9CB0FB2249DDCEE42B81FFADDE2DAEE6",
+    "actual": "4CD9D2AFF03B2369E39D68F932D6D64A9CB0FB2249DDCEE42B81FFADDE2DAEE6",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Config/DefaultInput.ini",
+    "expected": "32CB3F98FFE29AED7F4FDCCCF3CAA3229E5BFC09A8C9731B4796731DC2DD8912",
+    "actual": "32CB3F98FFE29AED7F4FDCCCF3CAA3229E5BFC09A8C9731B4796731DC2DD8912",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Config/DefaultGame.ini",
+    "expected": "BFA4958824B617B6F1ABF68860057749FEB8BEFABE58B9CA2D4296ACE92D4942",
+    "actual": "BFA4958824B617B6F1ABF68860057749FEB8BEFABE58B9CA2D4296ACE92D4942",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "unreal/Runehaven/Content/Forest/Maps/ForestEdge.umap",
+    "expected": "CA01A75513D96D44776CDA660CEF2EBFF99BEFA8AFE11D36ABB5697AF1498446",
+    "actual": "CA01A75513D96D44776CDA660CEF2EBFF99BEFA8AFE11D36ABB5697AF1498446",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "tools/terrain/configure_unreal_controls.py",
+    "expected": "B6F4E0473677A3443E982DED9670695883D47D8DB672C96F650553E25123F815",
+    "actual": "B6F4E0473677A3443E982DED9670695883D47D8DB672C96F650553E25123F815",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "tools/terrain/test_unreal_controls_callback.py",
+    "expected": "176A04488C46E3ACFA3A9A9B28B778F822F1906C01BFD070BED56862D222A803",
+    "actual": "176A04488C46E3ACFA3A9A9B28B778F822F1906C01BFD070BED56862D222A803",
+    "passed": true
+  },
+  {
+    "group": "control-source-preserved-copy",
+    "path": "docs/gdd/14_unreal_mouse_controls.md",
+    "expected": "3A671C8CCAD4A7E4B989757F8B56E812CB4AECEC60262803FFB5AF0078513379",
+    "actual": "3A671C8CCAD4A7E4B989757F8B56E812CB4AECEC60262803FFB5AF0078513379",
+    "passed": true
+  },
+  {
+    "group": "protected-root",
+    "path": "D:\\agyGame\\AGENTS.md",
+    "expected": "606C36CA9D446969E5245A7F26F7C740747B2FA63A730FF04D1403DE215C5139",
+    "actual": "606C36CA9D446969E5245A7F26F7C740747B2FA63A730FF04D1403DE215C5139",
+    "passed": true
+  },
+  {
+    "group": "protected-root",
+    "path": "D:\\agyGame\\交接.html",
+    "expected": "846C72533CC81EA3D505FE737F60DD3696A912ED123A141CC43460491986918A",
+    "actual": "846C72533CC81EA3D505FE737F60DD3696A912ED123A141CC43460491986918A",
+    "passed": true
+  },
+  {
+    "group": "protected-root",
+    "path": "D:\\agyGame\\.codex\\config.toml",
+    "expected": "B2C91AF8446691AE914092D340FDA1C60A93076D2079C539CD8DFB4BB5A95631",
+    "actual": "B2C91AF8446691AE914092D340FDA1C60A93076D2079C539CD8DFB4BB5A95631",
+    "passed": true
+  }
+]

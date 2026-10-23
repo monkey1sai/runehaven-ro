@@ -1,0 +1,89 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "0989B9EE41AA490E83DAF9A9E71B0EC9",
+			"instanceName": "DESKTOP-7VF1E3D-37988",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-06.05.37",
+	"succeeded": 4,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 0.06127660721540451,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Contracts",
+			"fullTestPath": "Runehaven.AI.Contracts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0989B9EE41AA490E83DAF9A9E71B0EC9"
+			],
+			"duration": 0.010886501520872116,
+			"dateTime": "2026.10.23-06.05.37",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FakeCast",
+			"fullTestPath": "Runehaven.AI.FakeCast",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0989B9EE41AA490E83DAF9A9E71B0EC9"
+			],
+			"duration": 0.016789000481367111,
+			"dateTime": "2026.10.23-06.05.37",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Memory",
+			"fullTestPath": "Runehaven.AI.Memory",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0989B9EE41AA490E83DAF9A9E71B0EC9"
+			],
+			"duration": 0.016958702355623245,
+			"dateTime": "2026.10.23-06.05.37",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Tactics",
+			"fullTestPath": "Runehaven.AI.Tactics",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0989B9EE41AA490E83DAF9A9E71B0EC9"
+			],
+			"duration": 0.016642402857542038,
+			"dateTime": "2026.10.23-06.05.37",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

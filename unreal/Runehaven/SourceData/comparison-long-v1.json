@@ -1,0 +1,135 @@
+{
+  "version": "RH-UE-LONG-COMPARE-v1",
+  "geometry": "comparison-pillar-v1",
+  "durationMs": 120000,
+  "expectedBouts": 396,
+  "radiusCm": 40,
+  "pillarClearanceCm": 1,
+  "playerStyle": "aggressive",
+  "jobs": [
+    "swordsman",
+    "magician"
+  ],
+  "styles": [
+    "aggressive",
+    "defensive",
+    "deceptive"
+  ],
+  "baselineSeed": 1,
+  "extraSeeds": [
+    7,
+    42,
+    20261023
+  ],
+  "statsOrder": [
+    "str",
+    "agi",
+    "vit",
+    "int",
+    "dex",
+    "luk"
+  ],
+  "concentrated": [
+    {
+      "id": "str",
+      "stats": [
+        40,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "agi",
+      "stats": [
+        1,
+        40,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "vit",
+      "stats": [
+        1,
+        1,
+        40,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "int",
+      "stats": [
+        1,
+        1,
+        1,
+        40,
+        1,
+        1
+      ]
+    },
+    {
+      "id": "dex",
+      "stats": [
+        1,
+        1,
+        1,
+        1,
+        40,
+        1
+      ]
+    },
+    {
+      "id": "luk",
+      "stats": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        40
+      ]
+    }
+  ],
+  "mixed": [
+    {
+      "id": "str-agi-dex",
+      "stats": [
+        20,
+        20,
+        1,
+        1,
+        18,
+        1
+      ]
+    },
+    {
+      "id": "vit-int-dex",
+      "stats": [
+        1,
+        1,
+        18,
+        20,
+        20,
+        1
+      ]
+    },
+    {
+      "id": "agi-vit-luk",
+      "stats": [
+        1,
+        20,
+        20,
+        1,
+        1,
+        18
+      ]
+    }
+  ]
+}

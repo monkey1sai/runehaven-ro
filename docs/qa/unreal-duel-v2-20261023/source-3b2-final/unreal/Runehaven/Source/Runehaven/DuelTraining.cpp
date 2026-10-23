@@ -1,0 +1,167 @@
+#include "DuelTraining.h"
+#include "DuelRules.h"
+#include "Dom/JsonObject.h"
+#include "Serialization/JsonSerializer.h"
+
+namespace TrainingData
+{
+using Obj=TSharedPtr<FJsonObject>;
+Obj Parse(const FString& S){Obj O;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S),O);return O;}
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<>::Create(&S));return S;}
+TSharedPtr<FJsonValue> Value(const Obj& O){return MakeShared<FJsonValueObject>(O);}
+TArray<TSharedPtr<FJsonValue>> Point(FVector2D P){return {MakeShared<FJsonValueNumber>(P.X),MakeShared<FJsonValueNumber>(P.Y)};}
+bool Id(const FString& S){return S==TEXT("player")||S==TEXT("enemy");}
+bool Controlled(const Obj& O,int64){for(const auto& V:O->GetArrayField(TEXT("auras")))if(V->AsObject()->GetStringField(TEXT("kind"))==TEXT("control"))return true;return false;}
+FString Reject(const TCHAR* Why){auto O=MakeShared<FJsonObject>();O->SetBoolField(TEXT("ok"),false);O->SetStringField(TEXT("reason"),Why);return Encode(O);}
+}
+FDuelTraining::FDuelTraining()=default;
+FDuelTraining::~FDuelTraining()=default;
+TUniquePtr<FDuelTraining> FDuelTraining::Create(const FString& Catalog,const FString& Attack,TSharedPtr<const FDuelProfile> Player,TSharedPtr<const FDuelProfile> Enemy,FDuelArena Geometry,FString& Error,uint32 Seed)
+{
+    if(!Player||!Enemy||!Geometry.Position||!Geometry.Move||!Geometry.LineOfSight){Error=TEXT("Invalid training geometry / profiles");return nullptr;}
+    auto T=TUniquePtr<FDuelTraining>(new FDuelTraining());auto* Self=T.Get();T->Arena=MoveTemp(Geometry);
+    T->Profiles.Add(TEXT("player"),TrainingData::Parse(Player->SnapshotJson()));T->Profiles.Add(TEXT("enemy"),TrainingData::Parse(Enemy->SnapshotJson()));
+    for(const auto& P:T->Profiles)
+    {
+        if(T->Arena.Position(P.Key).ContainsNaN()){Error=TEXT("Invalid arena position");return nullptr;}
+        T->Facings.Add(P.Key,P.Key==TEXT("player")?FVector2D(0,1):FVector2D(0,-1));T->LastMoves.Add(P.Key,T->Facings[P.Key]);T->Directions.Add(P.Key,FVector2D::ZeroVector);T->Autos.Add(P.Key,{});
+        T->Targets.Add(P.Key,P.Key==TEXT("enemy")?TEXT("player"):TEXT(""));
+        for(const auto& V:P.Value->GetArrayField(TEXT("skills")))T->Skills.Add(V->AsObject()->GetStringField(TEXT("id")),V->AsObject());
+    }
+    T->Session=FDuelV2Session::Create(Catalog,Attack,Player,Enemy,Error,
+        [Self](const FString& A,const FString& S,const FString& Target,int64 At){return Self->Eligibility(A,S,Target,At);},
+        [Self](const FString& A,const FString& Target)->TOptional<bool>
+        {const auto AP=Self->Arena.Position(A),TP=Self->Arena.Position(Target);if(AP.ContainsNaN()||TP.ContainsNaN())return {};return DuelAttack::InFront(Self->Facing(Target),AP,TP);},Seed);
+    if(!T->Session)return nullptr;
+    T->Core().ObserveCastStarts([Self](const FString& A,const FString& Target,bool WasCasting)
+    {if(A!=Target&&!WasCasting){const auto Direction=(Self->Arena.Position(Target)-Self->Arena.Position(A)).GetSafeNormal();if(!Direction.IsNearlyZero())Self->Facings[A]=Direction;}});
+    return T;
+}
+int64 FDuelTraining::Time() const{return Session->Core().Time();}
+FString FDuelTraining::Fault() const{return RuntimeFault.IsEmpty()?Session->Core().Fault():RuntimeFault;}
+bool FDuelTraining::Ended() const{return bEnded||Time()>=120000||!Fault().IsEmpty()||!Session->Core().DefenseState(TEXT("player")).Alive||!Session->Core().DefenseState(TEXT("enemy")).Alive;}
+TSharedPtr<FJsonObject> FDuelTraining::Actor(const FString& Id) const
+{const auto View=TrainingData::Parse(Session->Core().Snapshot(false));for(const auto& V:View->GetArrayField(TEXT("actors")))if(V->AsObject()->GetStringField(TEXT("id"))==Id)return V->AsObject();return {};}
+TSharedPtr<FJsonObject> FDuelTraining::Profile(const FString& Id) const
+{const auto* P=Profiles.Find(Id);return P?TrainingData::Parse(TrainingData::Encode(*P)):nullptr;}
+TSharedPtr<FJsonObject> FDuelTraining::Skill(const FString& A,const FString& Key) const
+{const auto* S=Skills.Find(TEXT("rh:duel/v1/")+A+TEXT("/")+Key);return S?TrainingData::Parse(TrainingData::Encode(*S)):nullptr;}
+FVector2D FDuelTraining::Facing(const FString& A) const{return Facings.FindRef(A);}
+FVector2D FDuelTraining::Direction(const FString& A) const{return Directions.FindRef(A);}
+FVector2D FDuelTraining::LastMove(const FString& A) const{return LastMoves.FindRef(A);}
+bool FDuelTraining::AutoEnabled(const FString& A) const{const auto* V=Autos.Find(A);return V&&V->Enabled;}
+void FDuelTraining::SetTarget(const FString& A,const FString& T){if(TrainingData::Id(A)&&(T.IsEmpty()||(TrainingData::Id(T)&&T!=A)))Targets[A]=T;}
+void FDuelTraining::StopMovement(){for(auto& D:Directions)D.Value=FVector2D::ZeroVector;}
+void FDuelTraining::ClearPlayerInput(){Directions[TEXT("player")]=FVector2D::ZeroVector;Commands.RemoveAll([](const auto& C){return C.Actor==TEXT("player");});}
+void FDuelTraining::End(){bEnded=true;StopMovement();Commands.Reset();for(auto& A:Autos)A.Value={};}
+void FDuelTraining::Record(const TSharedPtr<FJsonObject>& Item){Records.Add(TrainingData::Value(Item));}
+bool FDuelTraining::Queue(int64 At,const FString& A,const FDuelAction& Action)
+{
+    if(Ended()||!TrainingData::Id(A)||At<Time()||At>120000||Action.Direction.ContainsNaN())return false;
+    Commands.Add({At,++Serial,A,Action});Commands.StableSort([](const auto& X,const auto& Y){return X.At==Y.At?X.Sequence<Y.Sequence:X.At<Y.At;});return true;
+}
+FString FDuelTraining::Eligibility(const FString& A,const FString& Id,const FString& T,int64)
+{
+    const auto* Found=Skills.Find(Id);if(!Found)return TEXT("skill");const auto& S=*Found;
+    if(S->GetNumberField(TEXT("castMs"))>0&&!Direction(A).IsNearlyZero())return TEXT("moving");
+    if(S->GetStringField(TEXT("target"))==TEXT("enemy"))
+    {
+        const auto P=Arena.Position(A),Q=Arena.Position(T);if(P.ContainsNaN()||Q.ContainsNaN())return TEXT("position");
+        if(FVector2D::Distance(P,Q)>S->GetNumberField(TEXT("range"))*.1)return TEXT("range");
+        if(!Arena.LineOfSight(A,T))return TEXT("line-of-sight");
+    }
+    if(S->GetStringField(TEXT("key"))==TEXT("shift"))
+    {
+        const bool Sword=Profiles[A]->GetObjectField(TEXT("profile"))->GetStringField(TEXT("job"))==TEXT("swordsman");
+        const FString Other=A==TEXT("player")?TEXT("enemy"):TEXT("player");
+        const auto D=Sword?(Arena.Position(Other)-Arena.Position(A)).GetSafeNormal():LastMove(A);
+        const auto P=Arena.Move(A,D*400,false);if(!P.IsSet()||P->ContainsNaN()||FVector2D::Distance(*P,Arena.Position(A))<5)return TEXT("path-blocked");ShiftPlans.Add(A,*P);
+    }
+    return {};
+}
+FString FDuelTraining::Execute(const FString& A,const FDuelAction& Action)
+{
+    using namespace TrainingData;
+    auto Fail=[&](const TCHAR* Why){return Result(A,Action,Reject(Why));};
+    if(Ended())return Fail(TEXT("ended"));if(!Id(A))return Fail(TEXT("actor"));
+    Obj R=MakeShared<FJsonObject>();R->SetBoolField(TEXT("ok"),true);
+    const auto Self=Actor(A);
+    if(Action.Type==TEXT("move"))
+    {
+        if(Action.Direction.ContainsNaN()||Action.Direction.SizeSquared()>1.000001)return Fail(TEXT("direction"));
+        if(!Action.Direction.IsNearlyZero()&&Controlled(Self,Time()))return Fail(TEXT("controlled"));
+        Directions[A]=Action.Direction;
+    }
+    else if(Action.Type==TEXT("auto"))
+    {auto& Auto=Autos[A];if(Auto.Enabled!=Action.Enabled){Auto.Enabled=Action.Enabled;Auto.Next=Auto.Enabled?Time()+int64(Profiles[A]->GetObjectField(TEXT("traits"))->GetNumberField(TEXT("attackMs"))):MAX_int64;}}
+    else
+    {
+        auto C=MakeShared<FJsonObject>();C->SetStringField(TEXT("type"),Action.Type);C->SetStringField(TEXT("actorId"),A);
+        if(Action.Type==TEXT("cast"))
+        {
+            const auto S=Skill(A,Action.Key);if(!S)return Fail(TEXT("skill"));
+            const FString Target=S->GetStringField(TEXT("target"))==TEXT("self")?A:Action.Target.IsEmpty()?Targets.FindRef(A):Action.Target;
+            C->SetStringField(TEXT("skillId"),S->GetStringField(TEXT("id")));C->SetStringField(TEXT("targetId"),Target);
+        }
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+        if(Action.Type==TEXT("cast")&&Action.Key==TEXT("shift")&&R->GetBoolField(TEXT("ok")))
+        {
+            FString Error;TArray<TSharedPtr<FJsonValue>> Events;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Core().EventsSince(Cursor,Error)),Events);
+            if(Events.ContainsByPredicate([](const auto& V){return V->AsObject()->GetStringField(TEXT("type"))==TEXT("cast-launched");}))
+            {
+                const auto* Plan=ShiftPlans.Find(A);const auto From=Arena.Position(A);const auto To=Plan?Arena.Move(A,*Plan-From,true):TOptional<FVector2D>();
+                if(!To.IsSet()||To->ContainsNaN()||!To->Equals(*Plan,.001)){RuntimeFault=TEXT("shift-contract");End();return Fail(TEXT("shift-contract"));}
+                const auto D=(*To-From).GetSafeNormal();if(!D.IsNearlyZero())Facings[A]=D;Directions[A]=FVector2D::ZeroVector;ShiftPlans.Remove(A);
+            }
+        }
+    }
+    return Result(A,Action,Encode(R));
+}
+FString FDuelTraining::Result(const FString& A,const FDuelAction& Action,const FString& Json)
+{
+    using namespace TrainingData;
+    auto Entry=MakeShared<FJsonObject>();Entry->SetNumberField(TEXT("at"),Time());Entry->SetStringField(TEXT("kind"),TEXT("command"));Entry->SetStringField(TEXT("actor"),A);Entry->SetStringField(TEXT("type"),Action.Type);Entry->SetStringField(TEXT("key"),Action.Key);Entry->SetStringField(TEXT("target"),Action.Target);Entry->SetBoolField(TEXT("enabled"),Action.Enabled);if(!Action.Direction.ContainsNaN())Entry->SetArrayField(TEXT("direction"),Point(Action.Direction));Entry->SetObjectField(TEXT("result"),Parse(Json));Record(Entry);
+    if(CommandResult)CommandResult(A,Action,Json);return Json;
+}
+void FDuelTraining::MoveStep(int64 At)
+{
+    using namespace TrainingData;
+    for(const FString A:{TEXT("player"),TEXT("enemy")})
+    {
+        const auto State=Actor(A);if(State->GetNumberField(TEXT("health"))<=0||Controlled(State,At)){Directions[A]=FVector2D::ZeroVector;continue;}
+        if(MovementInput){const auto Input=MovementInput(A,At);if(Input.IsSet()&&!Input->ContainsNaN())Directions[A]=Input->GetSafeNormal()*FMath::Min(1.0,Input->Size());}
+        const auto D=Direction(A);if(D.IsNearlyZero())continue;Facings[A]=LastMoves[A]=D.GetSafeNormal();
+        const auto From=Arena.Position(A);const auto To=Arena.Move(A,D*10,true); // 500 cm/s * 20 ms
+        if(!To.IsSet()||To->ContainsNaN()){RuntimeFault=TEXT("movement-geometry");End();return;}
+        auto E=MakeShared<FJsonObject>();E->SetNumberField(TEXT("at"),At);E->SetStringField(TEXT("kind"),TEXT("move"));E->SetStringField(TEXT("actor"),A);E->SetArrayField(TEXT("from"),Point(From));E->SetArrayField(TEXT("to"),Point(*To));E->SetArrayField(TEXT("facing"),Point(Facing(A)));Record(E);
+    }
+}
+bool FDuelTraining::AdvanceTo(int64 Target,FString& Error)
+{
+    Error.Reset();if(Target<Time()||Target>120000){Error=TEXT("Invalid training time");return false;}
+    while((Time()<Target||(!Commands.IsEmpty()&&Commands[0].At==Time()))&&!Ended())
+    {
+        int64 Next=FMath::Min3(Target,NextMove,NextAI);Next=FMath::Min(Next,Core().NextDeadline());if(!Commands.IsEmpty())Next=FMath::Min(Next,Commands[0].At);
+        for(const auto& Auto:Autos)Next=FMath::Min(Next,Auto.Value.Next);
+        bool Boundary=Next==NextMove||Next==NextAI||Next==Core().NextDeadline()||(!Commands.IsEmpty()&&Next==Commands[0].At);
+        for(const auto& Auto:Autos)Boundary|=Next==Auto.Value.Next;
+        if(!Core().AdvanceTo(Next,Error,false))return false;
+        while(!Commands.IsEmpty()&&Commands[0].At==Next&&!Ended())
+        {const auto C=Commands[0];Commands.RemoveAt(0);Execute(C.Actor,C.Action);}
+        if(Ended())break;
+        if(Next==NextMove){MoveStep(Next);NextMove+=20;}
+        if(Ended())break;
+        if(Boundary&&!Core().AdvanceTo(Next,Error))return false;
+        for(const FString A:{TEXT("player"),TEXT("enemy")})if(!Ended())
+        {
+            auto& Auto=Autos[A];if(Auto.Enabled&&Auto.Next<=Next)
+            {FDuelAction Action;Action.Key=TEXT("basic");const auto R=TrainingData::Parse(Execute(A,Action));Auto.Next=Next+(R->GetBoolField(TEXT("ok"))?int64(Profiles[A]->GetObjectField(TEXT("traits"))->GetNumberField(TEXT("attackMs"))):20);}
+        }
+        if(Next==NextAI){if(!Ended()&&ObserveAI)ObserveAI(Next);NextAI+=100;}
+    }
+    if(Ended())End();Error=Fault();return Error.IsEmpty();
+}
+FString FDuelTraining::RngSnapshot() const{return Session->RngSnapshot();}
+FString FDuelTraining::AttackTrace() const{return Session->AttackTrace();}
+FString FDuelTraining::Trace() const
+{FString S;FJsonSerializer::Serialize(Records,TJsonWriterFactory<>::Create(&S));return S;}

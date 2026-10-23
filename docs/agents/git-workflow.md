@@ -7,6 +7,18 @@
 - 開工先確認 cwd、HEAD、branch、status、適用 AGENTS 與現行遠端規則。不 reset/clean/stash 未知工作。
 - governed/spec、dirty checkout、PR 修復或平行 writer 用 worktree。多 Agent 明確 ownership，主控整合；`docs/current_task.md` 保留 Objective/Plan/Context/Handoff。
 
+## Worktree 專案配置同步
+
+使用者於 2026-10-22 明確要求：開發時建立 worktree，應自動具備與主工作區相同的專案配置，不必再提醒。此項屬建立／接手開發環境的必要步驟，主控與寫入 subagent 都要執行。
+
+1. 在自己的專屬 worktree 開發前，以 Git worktree 清單確認主工作區與目標 worktree，盤點主工作區的適用 AGENTS／CLAUDE 指引及專案設定；不能假設被 Git 忽略的 `.codex/config.toml` 會自動繼承。
+2. 比對來源、目標與既有差異，在已授權範圍內同步非秘密的專案設定及 MCP／插件啟用狀態。設定內的專案相對路徑依目標 worktree 調整；已驗證的共享工具安裝路徑可以沿用。不覆寫未知或他人工作，不把主工作區的未提交程式變更混入任務分支。
+3. 不複製整個 `.codex`／`.claude` 目錄、登入狀態、`.env`、金鑰、token、log 或 cache；秘密沿用既有支援的 provider。相同配置不代表共享可寫資料庫、Editor／dev-server 程序或監聽 port；這些依任務隔離，避免不同 worktree 互相控制或寫入。
+4. 同步後在目標 worktree 用宿主支援的原生讀回驗證設定有效，與主工作區比較 MCP 啟用、必要工具路徑及相關插件設定。保留確有需要的 worktree 專屬差異與理由；檔案相同不直接等於舊對話已重新載入工具。
+5. 全域設定、trust、ACL、安全限制及其他 session 的 worktree 不在此同步範圍；不能為了對齊而自行擴權、啟動服務或復原工具。已有明確操作硬上限仍適用；啟用設定不等於取得工具操作授權。
+
+發現主工作區與 worktree 不一致時，先完成可安全同步的設定與驗證；只有具體授權／信任衝突或無法判定的既有修改才回報阻礙，不能把例行配置同步留給使用者逐項要求。
+
 ## Bootstrap 例外
 
 使用者 2026-10-16 授權初始化 `monkey1sai/runehaven-ro`。唯一初始 `main` 快照直接提交並推送，保存既有底座/資產；Git 規範與 CI 在 `chore/github-bootstrap` 隔離 worktree 經 PR、獨立審查與 checks 後合入。此例外在本次交付結束即失效，不成為未來直接 push main 的授權。

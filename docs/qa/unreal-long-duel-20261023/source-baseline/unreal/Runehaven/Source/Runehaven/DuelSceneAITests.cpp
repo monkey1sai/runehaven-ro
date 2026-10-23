@@ -1,0 +1,87 @@
+#include "DuelScene.h"
+#include "ForestGame.h"
+#if WITH_DEV_AUTOMATION_TESTS
+#include "Dom/JsonObject.h"
+#include "Engine/Engine.h"
+#include "InputKeyEventArgs.h"
+#include "Kismet/GameplayStatics.h"
+#include "Misc/AutomationTest.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonSerializer.h"
+#include "UnrealClient.h"
+
+class FSceneAICommand : public IAutomationLatentCommand
+{
+public:
+    explicit FSceneAICommand(FAutomationTestBase* In,bool OnlyNav=false):Test(In),Started(FPlatformTime::Seconds()),NavOnly(OnlyNav){}
+    bool Update() override
+    {
+        const double Now=FPlatformTime::Seconds();AForestController* PC=nullptr;
+        for(const auto& C:GEngine->GetWorldContexts())if(C.WorldType==EWorldType::Game||C.WorldType==EWorldType::PIE)PC=Cast<AForestController>(UGameplayStatics::GetPlayerController(C.World(),0));
+        if(!PC||!PC->Duel)return false;auto* D=PC->Duel.Get();
+        if(Now-Started>150){Test->AddError(FString::Printf(TEXT("AI scene timeout phase=%d bout=%d"),Phase,Bout));return true;}
+        if(Phase>0&&D->Phase==TEXT("fault")){Test->AddError(D->Status);return true;}
+        if(PC->IsPaused()&&Phase>0&&Phase!=3&&Phase!=6)
+        {Test->AddError(TEXT("Unexpected AI scene pause: ")+D->Status);return true;}
+        if(Phase==0&&Now-Started>3)
+        {PC->Resume();if(D->IsRunning())D->HandleKey(EKeys::F8);PC->ResetView();OldStyle=D->AIStyle;Tap(PC,EKeys::F9);Phase=10;AtWall=Now;}
+        else if(Phase>=10&&Phase<=12&&Now-AtWall>.15)
+        {Test->TestTrue(TEXT("Actual F9 input cycles style"),int32(D->AIStyle)==(int32(OldStyle)+Phase-9)%3);Test->TestFalse(TEXT("F9 has no screenshot side effect"),FScreenshotRequest::IsScreenshotRequested());if(Phase<12){Tap(PC,EKeys::F9);++Phase;AtWall=Now;}else{D->PlayerJob=D->EnemyJob=TEXT("magician");D->Preset=3;D->StartRound();Phase=1;}}
+        else if(Phase==1&&D->Clock()>400)
+        {
+            PC->GetPawn()->SetActorLocation(FVector(100,100,92));D->Enemy->SetActorLocation(FVector(600,100,92));
+            Test->TestFalse(TEXT("Training pillar blocks actual LOS"),D->CanSeeEnemy());Test->TestFalse(TEXT("AI receives no hidden actor DTO"),D->Session->Observation(TEXT("enemy"),*D->Tactics).Enemy.IsSet());
+            const auto Across=D->MoveActor(TEXT("enemy"),{-500,0},false);Test->TestTrue(TEXT("Direct swept move cannot cross pillar"),Across.IsSet()&&Across->X>430);Test->TestTrue(TEXT("Preview never moves actor"),FVector2D(D->Enemy->GetActorLocation()).Equals({600,100}));
+            D->Enemy->SetActorLocation(FVector(1000000,1000000,100));const auto OffMesh=D->MoveActor(TEXT("enemy"),{10,0},false);Test->TestTrue(TEXT("Off-mesh start cannot move"),OffMesh.IsSet()&&OffMesh->Equals({1000000,1000000}));D->Enemy->SetActorLocation(FVector(600,100,92));
+            PC->GetPawn()->SetActorLocation(FVector(0,-300,92));const auto Route=D->RouteActor(TEXT("enemy"),{100,100});Test->TestTrue(TEXT("Actual NavMesh routes around pillar"),Route.Num()>=3);
+            FDuelAction Move;Move.Type=TEXT("move");Move.Direction={-1,0};Move.Destination=FVector2D(100,100);const auto Result=Decode(D->Session->Execute(TEXT("enemy"),Move));Test->TestTrue(TEXT("Navigation command accepted"),Result->GetBoolField(TEXT("ok")));AtClock=D->Clock();Phase=2;
+        }
+        else if(Phase==2&&D->Clock()-AtClock>2500)
+        {
+            Test->AddInfo(TEXT("Navigation final position: ")+D->Enemy->GetActorLocation().ToString());FFileHelper::SaveStringToFile(D->TrainingTrace(),*(FPaths::ProjectSavedDir()/TEXT("AITactics-Nav.json")));
+            Test->TestTrue(TEXT("Capsule actually reaches opposite pillar side"),FVector2D(D->Enemy->GetActorLocation()).Equals({100,100},25));
+            if(NavOnly){D->HandleKey(EKeys::F8);return true;}
+            Tap(PC,EKeys::F10);AtWall=Now;Phase=22;
+        }
+        else if(Phase==22&&Now-AtWall>.15){if(!Test->TestTrue(TEXT("F10 input enables tactics"),D->bTactical))return true;AtClock=D->Clock();Phase=21;}
+        else if(Phase==21&&D->Session->PendingAI(TEXT("enemy")))
+        {Pending=*D->Session->PendingAI(TEXT("enemy"));PC->PauseForFocusLoss();AtClock=D->Clock();AtWall=Now;Phase=3;}
+        else if(Phase==3&&Now-AtWall>.4)
+        {
+            Test->TestEqual(TEXT("Paused AI clock frozen"),D->Clock(),AtClock);Test->TestTrue(TEXT("Paused pending retained"),D->Session->PendingAI(TEXT("enemy")).IsSet());
+            if(D->Session->PendingAI(TEXT("enemy")))Test->TestEqual(TEXT("Paused due deadline unchanged"),D->Session->PendingAI(TEXT("enemy"))->Due,Pending.Due);
+            PC->Resume();D->HandleKey(EKeys::F6);Test->TestTrue(TEXT("Fixed practice enabled"),D->bDrill);Test->TestFalse(TEXT("Fixed practice excludes tactics"),D->bTactical||D->Session->AIEnabled(TEXT("enemy")));
+            D->HandleKey(EKeys::F10);Test->TestTrue(TEXT("Tactical mode enabled again"),D->bTactical);Test->TestFalse(TEXT("Tactics excludes fixed practice"),D->bDrill);D->HandleKey(EKeys::F8);Phase=4;
+        }
+        else if(Phase==4)
+        {
+            D->EnemyJob=Bout<3?TEXT("magician"):TEXT("swordsman");D->PlayerJob=Bout<3?TEXT("swordsman"):TEXT("magician");D->Preset=Bout<3?0:3;
+            D->AIStyle=EDuelStyle(Bout%3);D->StartRound();if(!D->IsRunning()){Test->AddError(D->Status);return true;}D->CycleTarget();D->HandleKey(EKeys::F10);Test->TestTrue(TEXT("QA player uses same legal AI adapter"),D->Session->SetAI(TEXT("player"),EDuelStyle::Aggressive,D->Tactics,true));Phase=5;Captured=false;
+        }
+        else if(Phase==5)
+        {
+            if(!Captured&&D->Clock()>6500){PC->PauseForFocusLoss();const FString Name=FString::Printf(TEXT("AITactics-%d.png"),Bout);FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/TEXT("Screenshots")/Name,true,false);CaptureUntil=Now+1;Captured=true;Phase=6;return false;}
+            if((D->Clock()>=12000||!D->IsRunning())&&Now>CaptureUntil+.3)
+            {
+                const auto View=Decode(D->Snapshot());int32 Damage=0;for(const auto& V:View->GetArrayField(TEXT("events")))if(V->AsObject()->GetStringField(TEXT("type"))==TEXT("damage"))++Damage;
+                Test->TestTrue(TEXT("Live bout produces legal damage"),Damage>0);Test->TestTrue(TEXT("Live bout records AI decisions"),D->TrainingTrace().Contains(TEXT("ai-execute")));Test->TestTrue(TEXT("Live bout has no training fault"),D->Session->Fault().IsEmpty());
+                auto Evidence=MakeShared<FJsonObject>();Evidence->SetObjectField(TEXT("core"),View);Evidence->SetObjectField(TEXT("rng"),Decode(D->RngSnapshot()));Evidence->SetStringField(TEXT("style"),FDuelTactics::Name(D->AIStyle));Evidence->SetStringField(TEXT("enemyJob"),D->EnemyJob);Evidence->SetNumberField(TEXT("clock"),D->Clock());
+                TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);Evidence->SetArrayField(TEXT("training"),Trace);FString Json;FJsonSerializer::Serialize(Evidence,TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("AITactics-%d.json"),Bout)));
+                D->HandleKey(EKeys::F8);Test->TestFalse(TEXT("End clears enemy brain"),D->Session->AIEnabled(TEXT("enemy")));Test->TestFalse(TEXT("End clears player pending"),D->Session->PendingAI(TEXT("player")).IsSet());
+                if(++Bout==6){Test->AddInfo(TEXT("Six visible UE scripted bouts; real navigation, rules and observations. Not human OS / audible-output acceptance."));return true;}Phase=4;
+            }
+        }
+        else if(Phase==6&&Now>CaptureUntil){PC->Resume();Phase=5;}
+        return false;
+    }
+private:
+    static void Tap(AForestController* PC,FKey K){for(const auto Event:{IE_Pressed,IE_Released})PC->InputKey(FInputKeyEventArgs(GEngine->GameViewport->Viewport,INPUTDEVICEID_NONE,K,Event,Event==IE_Pressed?1.f:0.f,false,FPlatformTime::Cycles64()));}
+    static TSharedPtr<FJsonObject> Decode(const FString& S){TSharedPtr<FJsonObject> O;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S),O);return O;}
+    FAutomationTestBase* Test;double Started,AtWall=0,CaptureUntil=0;int64 AtClock=0;int32 Phase=0,Bout=0;bool Captured=false;FDuelDecision Pending;EDuelStyle OldStyle=EDuelStyle::Aggressive;bool NavOnly=false;
+};
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneTacticalAI,"Runehaven.Scene.TacticalAI",EAutomationTestFlags::ClientContext|EAutomationTestFlags::EngineFilter)
+bool FSceneTacticalAI::RunTest(const FString&){AddCommand(new FSceneAICommand(this));return true;}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneTrainingNav,"Runehaven.Scene.TrainingNavigation",EAutomationTestFlags::ClientContext|EAutomationTestFlags::EngineFilter)
+bool FSceneTrainingNav::RunTest(const FString&){AddCommand(new FSceneAICommand(this,true));return true;}
+#endif

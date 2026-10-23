@@ -1,0 +1,32 @@
+Browser tab: 1345573796, Title: "Runehaven · 雙職業攻防對練", URL: "http://127.0.0.1:5186/duel.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 14-15, 18-22, 24-28, 31, 34-35, 40, 44, 48, 52, 56, 60, 64, 68, 73, 119, 124-125
++			167 text 準備就緒
++			168 text 0.0 / 120 秒
++				169 text 你 · 劍士
++				170 text HP 2445 / 2445
++				171 text 戰意 1000 / 1000
++				172 text 可行動
++				173 text 沒有讀條
++				174 text 對手 · 法師
++				175 text HP 2333 / 2333
++				176 text 法力 1029 / 1029
++				177 text 可行動
++				178 text 沒有讀條
++				179 text 距離 2.0 m · 視線暢通
++					180 text 準備就緒
++					181 text 觀察讀條，選擇反制窗口。
++					182 text 200 資源 · 瞬發
++					183 text 100 資源 · 瞬發
++					184 text 0 資源 · 瞬發
++					185 text 150 資源 · 瞬發
++					186 text 0 資源 · 1.20s
++					187 text 100 資源 · 瞬發
++					188 text 0 資源 · 瞬發
++					189 text 100 資源 · 瞬發
++				190 text T
++				191 text  普攻：關
++			192 text 本局 劍士／STR · 135/139 點。物理 222／魔法 200 · 普攻 1498ms · 命中 90.2%／暴擊 1.1% · 物防 0.19%／魔防 0.19%。
++			193 text 進攻型：觀察對手。反應延遲 300ms；失去視線後僅短暫追蹤。
++			194 text 你 硬控DR 0/3 · 對手 硬控DR 0/3
+The focused UI element is 1 AXWebArea Runehaven · 雙職業攻防對練, URL: 127.0.0.1:5186/duel.html

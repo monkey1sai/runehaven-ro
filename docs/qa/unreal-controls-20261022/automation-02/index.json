@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "D86190B7418CBB74EBA093B43031CC04",
+			"instanceName": "DESKTOP-7VF1E3D-68264",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.22-10.22.56",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 65.0511474609375,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MouseControls",
+			"fullTestPath": "Runehaven.Forest.MouseControls",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"D86190B7418CBB74EBA093B43031CC04"
+			],
+			"duration": 65.0511474609375,
+			"dateTime": "2026.10.22-10.21.51",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Mouse test timeout phase 0",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\ForestControlTests.cpp",
+					"lineNumber": 35,
+					"timestamp": "2026.10.22-10.22.56"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

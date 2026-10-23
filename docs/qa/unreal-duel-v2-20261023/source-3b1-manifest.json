@@ -1,0 +1,50 @@
+[
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+    "sha256": "C3ACB743D64C32204EFBF5A78D273D283F57E8BD265CA448CE72DA2774FBAC71"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+    "sha256": "5F624AC5ABE778DDDCAF5E336B7AE2AF81735094B79C6BD94DA4EF30DB440A95"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.h",
+    "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp",
+    "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelAttackTests.cpp",
+    "sha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2"
+  },
+  {
+    "path": "unreal/Runehaven/SourceData/attack-v2.json",
+    "sha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF"
+  },
+  {
+    "path": "unreal/Runehaven/SourceData/attack-v2-fixtures.json",
+    "sha256": "931AB191B9D5AEC11DA47250D118C146EE2D8AB3CB0207F4D130117B6C7AEB02"
+  },
+  {
+    "path": "unreal/Runehaven/Content/Rules/DA_DuelAttackV2.uasset",
+    "sha256": "A5F5F0DEBD66B758AE83FFD7846351B37F92BA75B58831357CA95C07B73586D6"
+  },
+  {
+    "path": "src/systems/duel/attackV2.ts",
+    "sha256": "E674653D5E2E0FF63B56A7DA9345CB6056966341DC72DE6B51D54C4239AA4ED3"
+  },
+  {
+    "path": "tests/unit/attackV2.test.ts",
+    "sha256": "753659016685CD3DA0A6F54CF5479B627BBDE548BD111C2317BD925CCC02A5C3"
+  },
+  {
+    "path": "tools/unreal/generate-attack-v2-fixtures.ts",
+    "sha256": "7103FF23CFB6BF403E5B5FF9B196DEEA877972490796054301B132F491A0EB94"
+  },
+  {
+    "path": "tools/unreal/import_attack_v2.py",
+    "sha256": "CEE6F04C3EB149BDA8BB3F96A89F6C9DA139068DC8CDC914C9CE06062E380E2F"
+  }
+]

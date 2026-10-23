@@ -1,0 +1,257 @@
+[
+	{
+		"at": 320,
+		"kind": "command",
+		"actor": "player",
+		"type": "auto",
+		"key": "",
+		"target": "",
+		"enabled": true,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 340,
+		"kind": "command",
+		"actor": "player",
+		"type": "auto",
+		"key": "",
+		"target": "",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 365,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 1865,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 3365,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 4880,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 6380,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 7880,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 9380,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 10880,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 12380,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 13880,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 15380,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 16880,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 18380,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "basic",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	}
+]

@@ -1,0 +1,38 @@
+Browser tab: 1345573796, Title: "Runehaven · 雙職業攻防對練", URL: "http://127.0.0.1:5186/duel.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~			168 text 4.8 / 120 秒
+~				170 text HP 2158 / 2445
+~				171 text 戰意 350 / 1000
+~				172 text 爆發 0.2s · physical鎖 1.3s
+~				173 text 沒有讀條
+~				175 text HP 1835 / 2333
+~				176 text 法力 479 / 1029
+~				177 text 爆發 2.7s · frost鎖 1.0s
+~				178 text 火焰 · 剩 1.4 秒
+~				179 text 距離 0.8 m · 視線暢通
+~				37 button 1 破擊 冷卻 3.0s, Help: 消耗 200 · 讀條 0ms · 冷卻 6s, ID: skill-break
+~					180 text 冷卻 3.0s
+~				41 button 2 打斷 冷卻 7.0s, Help: 消耗 100 · 讀條 0ms · 冷卻 10s, ID: skill-interrupt
+~					181 text 冷卻 7.0s
+~				45 button 3 格擋 冷卻 21.0s, Help: 消耗 0 · 讀條 0ms · 冷卻 24s, ID: skill-guard
+~					182 text 冷卻 21.0s
+~				49 button 4 震懾 冷卻 9.2s, Help: 消耗 150 · 讀條 0ms · 冷卻 14s, ID: skill-control
+~					183 text 冷卻 9.2s
+~				57 button 6 突進 冷卻 12.0s, Help: 消耗 100 · 讀條 0ms · 冷卻 12s, ID: skill-shift
+~					185 text 冷卻 12.0s
+~				61 button Q 解控 冷卻 30.0s, Help: 消耗 0 · 讀條 0ms · 冷卻 30s, ID: skill-release
+~					186 text 冷卻 30.0s
+~				65 button E 奮戰 冷卻 20.2s, Help: 消耗 100 · 讀條 0ms · 冷卻 25s, ID: skill-burst
+~					187 text 冷卻 20.2s
+~			190 text 使用解控。
+~				191 text 7.8 FPS · p50 33.3ms · p95 1016.5ms · 本頁 0.8ms · 119 樣本 · visible/focused
+~			193 text 進攻型：合法傷害技能。反應延遲 300ms；失去視線後僅短暫追蹤。
+~					196 text 4.5s 你 普攻生效
+~					198 text 4.5s 你 命中對手 166 傷害
+~					200 text 4.7s 對手 開始火焰
+~					202 text 4.8s 你 防禦結束
+~					204 text 4.8s 你 開始位移
+~					206 text 4.8s 你 位移生效
+~					208 text 4.8s 你 開始解控
+~					210 text 4.8s 你 解控生效
+The focused UI element is 30 image Description: 對練場地。WASD 或方向鍵移動，數字及 Q E R 使用技能，X 取消，T 普攻。, ID: arena

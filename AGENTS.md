@@ -46,6 +46,7 @@
 
 - 開發前遵守 [CONTRIBUTING.md](CONTRIBUTING.md) 與 [Git 工作流](docs/agents/git-workflow.md)，以 `main`＋短期分支＋PR 交付。
 - governed/spec、dirty checkout、PR 修復與平行 writer 使用隔離 worktree，單一檔案只有一位 writer；保留所有既有變更。
+- 依使用者 2026-10-22 要求，建立或接手開發 worktree 時，自動以主工作區的專案配置為基準完成同步與有效載入比對，不等待使用者提醒；包含 Git 忽略的 `.codex/config.toml`。設定同步、秘密與程序隔離的具體規則見 [Git 工作流](docs/agents/git-workflow.md#worktree-專案配置同步)。
 - 本 repo 採單人維護例外：GitHub required approving reviews=0；以適用獨立 review、必要 CI 與有效使用者 merge 授權交付，不要求不存在的第二位人類 reviewer，也不偽造 counted approval。現行遠端更嚴規則仍須遵守。
 - 公式、ETL、儲存格式、Actions 與安全/權限變更，交付前必須獨立唯讀審查；builder 不能自證獨立 review。API/配置/CI不能代替runtime證據。
 - 操作授權不由文件產生。push/PR/merge/公開切換/deploy/paid/destructive delete 依當次有效範圍，不改安全保護繞過失敗。

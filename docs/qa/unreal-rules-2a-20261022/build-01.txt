@@ -1,0 +1,660 @@
+Log started at 10/22/2026 19:01:58 (2026-10-22T11:01:58Z)
+Resolved project argument D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Setting temp directory to 'C:\Users\IOT\AppData\Local\Temp\UnrealBuildTool\a1aafa2e'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "D:\Epic Games\UE_5.8\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -gather -WaitMutex -NoHotReload -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Deleting old log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log-backup-2026.10.22-09.15.53.txt
+Deleting old log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log-backup-2026.10.22-09.15.53.json
+
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Invalidating makefile for RunehavenEditor (source file added)
+Compiler: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe
+Linker: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Library Manager: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Resource Compiler: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe
+Resource Converter: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cvtres.exe
+Using EngineIncludeOrderVersion.Unreal5_8 for target RunehavenEditor.Target.cs
+Building UnrealEditor - RunehavenEditor - Win64 - Development
+VerseVMBytecodeGenerator.Generate, generating CPP headers in: 'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodeOps.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodesAndCaptures.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMMakeCapturesFuncs.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMCaptureSwitch.gen.h'
+UnrealHeaderTool needs to run because module Runehaven had different hash than what was found in timestamps file
+Found 5 shared PCH headers (listed in order of preference):
+	UnrealEd
+	Engine
+	Slate
+	CoreUObject
+	Core
+Parsing headers for RunehavenEditor
+  Running Internal UnrealHeaderTool D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\RunehavenEditor\RunehavenEditor.uhtmanifest -WarningsAsErrors -installed
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\Module.Runehaven.gen.cpp: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\Module.Runehaven.gen.cpp.old.
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\LiveCodingInfo.json: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\LiveCodingInfo.json.old.
+UHT compiled-in object format Default
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib.rsp: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib.rsp.old.
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.dll.rsp: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.dll.rsp.old.
+Step - Parse Headers
+Reading engine version from file: D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Launch\Resources\Version.h
+Got engine version 5.8.4
+Step - Populate symbol table
+Step - Exports
+       Exporter Stats skipped
+       Exporter Json skipped
+       Running exporter CodeGen
+UHT processed RunehavenEditor in 1.3560619 seconds (3 generated files written)
+Checking for live coding mutex: Global\LiveCoding_D++Epic Games+UE_5.8+UE_5.8+Engine+Binaries+Win64+UnrealEditor.exe
+Deleting outdated item: D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Binaries\Win64\UnrealEditor-Runehaven.pdb
+Deleting outdated item: D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 6 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 50.81 GB/146.6 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 3585043502 used. Action: Compile [x64] DuelRuleTests.cpp ()
+Cache bucket 1707363179 used. Action: Compile [x64] Module.Runehaven.gen.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-Runehaven.dll ()
+All processes queued
+[1/6] Compile [x64] DuelRuleTests.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelRuleTests.cpp(49,1): error C2838: 'ApplicationContextMask': ￦ﾈﾐ￥ﾓﾡ￥ﾮﾣ￥ﾑﾊ￤ﾸﾭ￧ﾚﾄ￩ﾙﾐ￥ﾮﾚ￥ﾐﾍ￧ﾨﾱ￤ﾸﾍ￥ﾐﾈ￦ﾳﾕ
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDuelProfileParity,"Runehaven.Rules.ProfileParity",EAutomationTestFlags::ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelRuleTests.cpp(49,1): error C2065: 'ApplicationContextMask': ￦ﾜﾪ￥ﾮﾣ￥ﾑﾊ￧ﾚﾄ￨ﾭﾘ￥ﾈﾥ￩ﾠﾅ
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelRuleTests.cpp(84,1): error C2838: 'ApplicationContextMask': ￦ﾈﾐ￥ﾓﾡ￥ﾮﾣ￥ﾑﾊ￤ﾸﾭ￧ﾚﾄ￩ﾙﾐ￥ﾮﾚ￥ﾐﾍ￧ﾨﾱ￤ﾸﾍ￥ﾐﾈ￦ﾳﾕ
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FDuelCatalogReject,"Runehaven.Rules.CatalogReject",EAutomationTestFlags::ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+^
+ Compile [x64] DuelRuleTests.cpp [NoUba]: Exited with error code 2 . The build will fail.
+ Compile [x64] DuelRuleTests.cpp [NoUba]: WorkingDirectory D:\Epic Games\UE_5.8\UE_5.8\Engine\Source
+ Compile [x64] DuelRuleTests.cpp [NoUba]: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe @"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelRuleTests.cpp.obj.rsp" 
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelRuleTests.cpp(84,1): error C2065: 'ApplicationContextMask': ￦ﾜﾪ￥ﾮﾣ￥ﾑﾊ￧ﾚﾄ￨ﾭﾘ￥ﾈﾥ￩ﾠﾅ
+[2/6] Compile [x64] Module.Runehaven.gen.cpp [NoUba]
+ Compile [x64] DuelRules.cpp [NoUba]: Exited with error code 2 . The build will fail.
+ Compile [x64] DuelRules.cpp [NoUba]: WorkingDirectory D:\Epic Games\UE_5.8\UE_5.8\Engine\Source
+ Compile [x64] DuelRules.cpp [NoUba]: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe @"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelRules.cpp.obj.rsp" 
+[3/6] Compile [x64] DuelRules.cpp [NoUba]
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): error C2678: ￤ﾺﾌ￥ﾅﾃ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ '==': ￦ﾉﾾ￤ﾸﾍ￥ﾈﾰ￤ﾽ﾿￧ﾔﾨ￥ﾷﾦ￦ﾖﾹ￩ﾁﾋ￧ﾮﾗ￥ﾅﾃ￩ﾡﾞ￥ﾞﾋ 'const ComparisonType' ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ (￦ﾈﾖ￦ﾘﾯ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￦ﾎﾥ￥ﾏﾗ￧ﾚﾄ￨ﾽﾉ￦ﾏﾛ)
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\RemoteExecutor.h(159,22): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool operator ==(FRemoteWorkPriority,FRemoteWorkPriority)'
+COREUOBJECT_API bool operator==(FRemoteWorkPriority Lhs, FRemoteWorkPriority Rhs);
+                     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(FRemoteWorkPriority,FRemoteWorkPriority)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'FRemoteWorkPriority'
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\RenderCore\Public\ShaderCore.h(59,6): note: ￦ﾈﾖ       'bool operator ==(const FShaderStatVariant &,const FShaderStatVariant &)'
+bool operator==(const FShaderStatVariant& LHS, const FShaderStatVariant& RHS);
+     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const FShaderStatVariant &,const FShaderStatVariant &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const FShaderStatVariant &'
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const FString'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const FShaderStatVariant'
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\RHI\Public\RHIResources.h(3569,13): note: ￦ﾈﾖ       'bool operator ==(const FRayTracingGeometryInitializer &,const FRayTracingGeometryInitializer &)'
+inline bool operator==(const FRayTracingGeometryInitializer& LHS, const FRayTracingGeometryInitializer& RHS)
+            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const FRayTracingGeometryInitializer &,const FRayTracingGeometryInitializer &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const FRayTracingGeometryInitializer &'
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const FString'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const FRayTracingGeometryInitializer'
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Dom\JsonValue.h(350,15): note: ￦ﾈﾖ       'bool operator ==(const JsonNumberValueVariants &,const FString &)'
+JSON_API bool operator==(const JsonNumberValueVariants& Lhs, const FString& Rhs);
+              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const JsonNumberValueVariants &,const FString &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonNumberValueVariants &'
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const FString'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonNumberValueVariants'
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Dom\JsonValue.h(349,15): note: ￦ﾈﾖ       'bool operator ==(const JsonNumberValueVariants &,const JsonNumberValueVariants &)'
+JSON_API bool operator==(const JsonNumberValueVariants& Lhs, const JsonNumberValueVariants& Rhs);
+              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const JsonNumberValueVariants &,const JsonNumberValueVariants &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonNumberValueVariants &'
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const FString'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonNumberValueVariants'
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Dom\JsonValue.h(348,15): note: ￦ﾈﾖ       'bool operator ==(const JsonSimpleValueVariant &,const JsonSimpleValueVariant &)'
+JSON_API bool operator==(const JsonSimpleValueVariant& Lhs, const JsonSimpleValueVariant& Rhs);
+              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const JsonSimpleValueVariant &,const JsonSimpleValueVariant &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonSimpleValueVariant &'
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const FString'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonSimpleValueVariant'
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Dom\JsonValue.h(348,15): note: ￦ﾈﾖ 'bool operator ==(const JsonSimpleValueVariant &,const JsonSimpleValueVariant &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+JSON_API bool operator==(const JsonSimpleValueVariant& Lhs, const JsonSimpleValueVariant& Rhs);
+              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const JsonSimpleValueVariant &,const JsonSimpleValueVariant &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonSimpleValueVariant &'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const ComparisonType'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonSimpleValueVariant'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Dom\JsonValue.h(349,15): note: ￦ﾈﾖ 'bool operator ==(const JsonNumberValueVariants &,const JsonNumberValueVariants &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+JSON_API bool operator==(const JsonNumberValueVariants& Lhs, const JsonNumberValueVariants& Rhs);
+              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const JsonNumberValueVariants &,const JsonNumberValueVariants &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonNumberValueVariants &'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const ComparisonType'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonNumberValueVariants'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Dom\JsonValue.h(350,15): note: ￦ﾈﾖ 'bool operator ==(const JsonNumberValueVariants &,const FString &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+JSON_API bool operator==(const JsonNumberValueVariants& Lhs, const FString& Rhs);
+              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const JsonNumberValueVariants &,const FString &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonNumberValueVariants &'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const ComparisonType'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const JsonNumberValueVariants'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\RHI\Public\RHIResources.h(3569,13): note: ￦ﾈﾖ 'bool operator ==(const FRayTracingGeometryInitializer &,const FRayTracingGeometryInitializer &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+inline bool operator==(const FRayTracingGeometryInitializer& LHS, const FRayTracingGeometryInitializer& RHS)
+            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const FRayTracingGeometryInitializer &,const FRayTracingGeometryInitializer &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const FRayTracingGeometryInitializer &'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const ComparisonType'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const FRayTracingGeometryInitializer'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\RenderCore\Public\ShaderCore.h(59,6): note: ￦ﾈﾖ 'bool operator ==(const FShaderStatVariant &,const FShaderStatVariant &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+bool operator==(const FShaderStatVariant& LHS, const FShaderStatVariant& RHS);
+     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const FShaderStatVariant &,const FShaderStatVariant &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const FShaderStatVariant &'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'const ComparisonType'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const FShaderStatVariant'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\RemoteExecutor.h(159,22): note: ￦ﾈﾖ 'bool operator ==(FRemoteWorkPriority,FRemoteWorkPriority)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+COREUOBJECT_API bool operator==(FRemoteWorkPriority Lhs, FRemoteWorkPriority Rhs);
+                     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(FRemoteWorkPriority,FRemoteWorkPriority)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'FRemoteWorkPriority'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+			if (*Data == Item)
+			             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(386,26): note: ￦ﾈﾖ       'bool operator ==(TYPE_OF_NULLPTR,const TWeakFieldPtr<T> &)'
+UE_FORCEINLINE_HINT bool operator==(TYPE_OF_NULLPTR, const TWeakFieldPtr<RhsType>& Rhs)
+                         ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(TYPE_OF_NULLPTR,const TWeakFieldPtr<T> &)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const TWeakFieldPtr<T> &' ￥ﾾﾞ 'const ComparisonType' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(376,26): note: ￦ﾈﾖ       'bool operator ==(const TWeakFieldPtr<T> &,TYPE_OF_NULLPTR)'
+UE_FORCEINLINE_HINT bool operator==(const TWeakFieldPtr<LhsType>& Lhs, TYPE_OF_NULLPTR)
+                         ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const TWeakFieldPtr<T> &,TYPE_OF_NULLPTR)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const TWeakFieldPtr<T> &' ￥ﾾﾞ 'const FString' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(38,6): note: ￦ﾈﾖ       'bool operator ==(const LhsType *,const TWeakFieldPtr<RhsType> &)'
+bool operator==(const LhsType* Lhs, const TWeakFieldPtr<RhsType>& Rhs);
+     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const LhsType *,const TWeakFieldPtr<RhsType> &)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const LhsType *' ￥ﾾﾞ 'const FString' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(31,6): note: ￦ﾈﾖ       'bool operator ==(const TWeakFieldPtr<T> &,const RhsType *)'
+bool operator==(const TWeakFieldPtr<LhsType>& Lhs, const RhsType* Rhs);
+     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const TWeakFieldPtr<T> &,const RhsType *)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const TWeakFieldPtr<T> &' ￥ﾾﾞ 'const FString' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(24,6): note: ￦ﾈﾖ       'bool operator ==(const TWeakFieldPtr<T> &,const TWeakFieldPtr<RhsType> &)'
+bool operator==(const TWeakFieldPtr<LhsType>& Lhs, const TWeakFieldPtr<RhsType>& Rhs);
+     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const TWeakFieldPtr<T> &,const TWeakFieldPtr<RhsType> &)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const TWeakFieldPtr<T> &' ￥ﾾﾞ 'const FString' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(209,41): note: ￦ﾈﾖ       'bool operator ==(const LhsType &,int UE::Core::Private::FIncomplete::* )'
+[[nodiscard]] UE_REWRITE constexpr bool operator==(const LhsType& Lhs, int UE::Core::Private::FIncomplete::* Rhs)
+                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'const ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'int UE::Core::Private::FIncomplete::* '
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(190,41): note: ￦ﾈﾖ       'bool operator ==(const LhsType &,const RhsType &)'
+[[nodiscard]] UE_REWRITE constexpr bool operator==(const LhsType& Lhs, const RhsType& Rhs)
+                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾜﾪ￦ﾻ﾿￨ﾶﾳ￧ﾛﾸ￩ﾗﾜ￨ﾁﾯ￧ﾚﾄ￩ﾙﾐ￥ﾈﾶ￥ﾼﾏ
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(189,11): note: 'UE::Core::Private::CWithUEOpEquals<FString,UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType>' ￦ﾦﾂ￥﾿ﾵ￨ﾩﾕ￤ﾼﾰ￧ﾂﾺ false
+	requires UE::Core::Private::CWithUEOpEquals<LhsType, RhsType> || UE::Core::Private::CWithUEOpEquals<RhsType, LhsType>
+	         ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'FString::UEOpEquals': ￦ﾲﾒ￦ﾜﾉ￤ﾻﾻ￤ﾽﾕ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￥ﾏﾯ￤ﾻﾥ￨ﾽﾉ￦ﾏﾛ￦ﾉﾀ￦ﾜﾉ￥ﾼﾕ￦ﾕﾸ￩ﾡﾞ￥ﾞﾋ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(202,21): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool FString::UEOpEquals(FIntrusiveUnsetOptionalState) const'
+	[[nodiscard]] bool UEOpEquals(FIntrusiveUnsetOptionalState Tag) const
+	                   ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool FString::UEOpEquals(FIntrusiveUnsetOptionalState) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'FIntrusiveUnsetOptionalState'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(926,41): note: ￦ﾈﾖ       'bool FString::UEOpEquals(const CharType *) const'
+	[[nodiscard]] UE_FORCEINLINE_HINT bool UEOpEquals(const CharType* Rhs) const
+	                                       ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(ComparisonType)' ￦ﾙﾂ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(189,67): note: 'UE::Core::Private::CWithUEOpEquals<UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType,FString>' ￦ﾦﾂ￥﾿ﾵ￨ﾩﾕ￤ﾼﾰ￧ﾂﾺ false
+	requires UE::Core::Private::CWithUEOpEquals<LhsType, RhsType> || UE::Core::Private::CWithUEOpEquals<RhsType, LhsType>
+	                                                                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'UE::TSharedString<TCHAR>::UEOpEquals': ￦ﾲﾒ￦ﾜﾉ￤ﾻﾻ￤ﾽﾕ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￥ﾏﾯ￤ﾻﾥ￨ﾽﾉ￦ﾏﾛ￦ﾉﾀ￦ﾜﾉ￥ﾼﾕ￦ﾕﾸ￩ﾡﾞ￥ﾞﾋ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\SharedString.h(100,28): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool UE::TSharedString<TCHAR>::UEOpEquals(const UE::TSharedString<TCHAR> &) const'
+	[[nodiscard]] inline bool UEOpEquals(const TSharedString& Rhs) const
+	                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool UE::TSharedString<TCHAR>::UEOpEquals(const UE::TSharedString<TCHAR> &) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const UE::TSharedString<TCHAR> &'
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'FString'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const UE::TSharedString<TCHAR>'
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\SharedString.h(104,28): note: ￦ﾈﾖ       'bool UE::TSharedString<TCHAR>::UEOpEquals(const CharType *) const'
+        with
+        [
+            CharType=TCHAR
+        ]
+	[[nodiscard]] inline bool UEOpEquals(const CharType* Rhs) const
+	                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool UE::TSharedString<TCHAR>::UEOpEquals(const CharType *) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const CharType *'
+        with
+        [
+            CharType=TCHAR
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(FString)' ￦ﾙﾂ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(190,41): note: ￦ﾈﾖ       'bool operator ==(const LhsType &,const RhsType &)'
+[[nodiscard]] UE_REWRITE constexpr bool operator==(const LhsType& Lhs, const RhsType& Rhs)
+                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾜﾪ￦ﾻ﾿￨ﾶﾳ￧ﾛﾸ￩ﾗﾜ￨ﾁﾯ￧ﾚﾄ￩ﾙﾐ￥ﾈﾶ￥ﾼﾏ
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(189,11): note: 'UE::Core::Private::CWithUEOpEquals<FString,UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType>' ￦ﾦﾂ￥﾿ﾵ￨ﾩﾕ￤ﾼﾰ￧ﾂﾺ false
+	requires UE::Core::Private::CWithUEOpEquals<LhsType, RhsType> || UE::Core::Private::CWithUEOpEquals<RhsType, LhsType>
+	         ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'FString::UEOpEquals': ￦ﾲﾒ￦ﾜﾉ￤ﾻﾻ￤ﾽﾕ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￥ﾏﾯ￤ﾻﾥ￨ﾽﾉ￦ﾏﾛ￦ﾉﾀ￦ﾜﾉ￥ﾼﾕ￦ﾕﾸ￩ﾡﾞ￥ﾞﾋ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(202,21): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool FString::UEOpEquals(FIntrusiveUnsetOptionalState) const'
+	[[nodiscard]] bool UEOpEquals(FIntrusiveUnsetOptionalState Tag) const
+	                   ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool FString::UEOpEquals(FIntrusiveUnsetOptionalState) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'FIntrusiveUnsetOptionalState'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(926,41): note: ￦ﾈﾖ       'bool FString::UEOpEquals(const CharType *) const'
+	[[nodiscard]] UE_FORCEINLINE_HINT bool UEOpEquals(const CharType* Rhs) const
+	                                       ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(ComparisonType)' ￦ﾙﾂ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(189,67): note: 'UE::Core::Private::CWithUEOpEquals<UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType,FString>' ￦ﾦﾂ￥﾿ﾵ￨ﾩﾕ￤ﾼﾰ￧ﾂﾺ false
+	requires UE::Core::Private::CWithUEOpEquals<LhsType, RhsType> || UE::Core::Private::CWithUEOpEquals<RhsType, LhsType>
+	                                                                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'UE::TSharedString<TCHAR>::UEOpEquals': ￦ﾲﾒ￦ﾜﾉ￤ﾻﾻ￤ﾽﾕ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￥ﾏﾯ￤ﾻﾥ￨ﾽﾉ￦ﾏﾛ￦ﾉﾀ￦ﾜﾉ￥ﾼﾕ￦ﾕﾸ￩ﾡﾞ￥ﾞﾋ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\SharedString.h(100,28): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool UE::TSharedString<TCHAR>::UEOpEquals(const UE::TSharedString<TCHAR> &) const'
+	[[nodiscard]] inline bool UEOpEquals(const TSharedString& Rhs) const
+	                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool UE::TSharedString<TCHAR>::UEOpEquals(const UE::TSharedString<TCHAR> &) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const UE::TSharedString<TCHAR> &'
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'FString'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const UE::TSharedString<TCHAR>'
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\SharedString.h(104,28): note: ￦ﾈﾖ       'bool UE::TSharedString<TCHAR>::UEOpEquals(const CharType *) const'
+        with
+        [
+            CharType=TCHAR
+        ]
+	[[nodiscard]] inline bool UEOpEquals(const CharType* Rhs) const
+	                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool UE::TSharedString<TCHAR>::UEOpEquals(const CharType *) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const CharType *'
+        with
+        [
+            CharType=TCHAR
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(FString)' ￦ﾙﾂ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(209,41): note: ￦ﾈﾖ       'bool operator ==(const LhsType &,int UE::Core::Private::FIncomplete::* )'
+[[nodiscard]] UE_REWRITE constexpr bool operator==(const LhsType& Lhs, int UE::Core::Private::FIncomplete::* Rhs)
+                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'const ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'int UE::Core::Private::FIncomplete::* '
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,17): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(190,41): note: ￦ﾈﾖ 'bool operator ==(const LhsType &,const RhsType &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+[[nodiscard]] UE_REWRITE constexpr bool operator==(const LhsType& Lhs, const RhsType& Rhs)
+                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾜﾪ￦ﾻ﾿￨ﾶﾳ￧ﾛﾸ￩ﾗﾜ￨ﾁﾯ￧ﾚﾄ￩ﾙﾐ￥ﾈﾶ￥ﾼﾏ
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(189,11): note: 'UE::Core::Private::CWithUEOpEquals<UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType,FString>' ￦ﾦﾂ￥﾿ﾵ￨ﾩﾕ￤ﾼﾰ￧ﾂﾺ false
+	requires UE::Core::Private::CWithUEOpEquals<LhsType, RhsType> || UE::Core::Private::CWithUEOpEquals<RhsType, LhsType>
+	         ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'UE::TSharedString<TCHAR>::UEOpEquals': ￦ﾲﾒ￦ﾜﾉ￤ﾻﾻ￤ﾽﾕ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￥ﾏﾯ￤ﾻﾥ￨ﾽﾉ￦ﾏﾛ￦ﾉﾀ￦ﾜﾉ￥ﾼﾕ￦ﾕﾸ￩ﾡﾞ￥ﾞﾋ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\SharedString.h(100,28): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool UE::TSharedString<TCHAR>::UEOpEquals(const UE::TSharedString<TCHAR> &) const'
+	[[nodiscard]] inline bool UEOpEquals(const TSharedString& Rhs) const
+	                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool UE::TSharedString<TCHAR>::UEOpEquals(const UE::TSharedString<TCHAR> &) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const UE::TSharedString<TCHAR> &'
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'FString'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const UE::TSharedString<TCHAR>'
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\SharedString.h(104,28): note: ￦ﾈﾖ       'bool UE::TSharedString<TCHAR>::UEOpEquals(const CharType *) const'
+        with
+        [
+            CharType=TCHAR
+        ]
+	[[nodiscard]] inline bool UEOpEquals(const CharType* Rhs) const
+	                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool UE::TSharedString<TCHAR>::UEOpEquals(const CharType *) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const CharType *'
+        with
+        [
+            CharType=TCHAR
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(FString)' ￦ﾙﾂ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(189,67): note: 'UE::Core::Private::CWithUEOpEquals<FString,UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType>' ￦ﾦﾂ￥﾿ﾵ￨ﾩﾕ￤ﾼﾰ￧ﾂﾺ false
+	requires UE::Core::Private::CWithUEOpEquals<LhsType, RhsType> || UE::Core::Private::CWithUEOpEquals<RhsType, LhsType>
+	                                                                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'FString::UEOpEquals': ￦ﾲﾒ￦ﾜﾉ￤ﾻﾻ￤ﾽﾕ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￥ﾏﾯ￤ﾻﾥ￨ﾽﾉ￦ﾏﾛ￦ﾉﾀ￦ﾜﾉ￥ﾼﾕ￦ﾕﾸ￩ﾡﾞ￥ﾞﾋ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(202,21): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool FString::UEOpEquals(FIntrusiveUnsetOptionalState) const'
+	[[nodiscard]] bool UEOpEquals(FIntrusiveUnsetOptionalState Tag) const
+	                   ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: 'bool FString::UEOpEquals(FIntrusiveUnsetOptionalState) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'ComparisonType' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'FIntrusiveUnsetOptionalState'
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(926,41): note: ￦ﾈﾖ       'bool FString::UEOpEquals(const CharType *) const'
+	[[nodiscard]] UE_FORCEINLINE_HINT bool UEOpEquals(const CharType* Rhs) const
+	                                       ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(96,9): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(ComparisonType)' ￦ﾙﾂ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+		{ Lhs.UEOpEquals(Rhs) } -> UE::CSameAs<bool>;
+		      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\UEOps.h(209,41): note: ￦ﾈﾖ 'bool operator ==(const LhsType &,int UE::Core::Private::FIncomplete::* )' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+[[nodiscard]] UE_REWRITE constexpr bool operator==(const LhsType& Lhs, int UE::Core::Private::FIncomplete::* Rhs)
+                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'const FString' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'int UE::Core::Private::FIncomplete::* '
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(24,6): note: ￦ﾈﾖ 'bool operator ==(const TWeakFieldPtr<T> &,const TWeakFieldPtr<RhsType> &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+bool operator==(const TWeakFieldPtr<LhsType>& Lhs, const TWeakFieldPtr<RhsType>& Rhs);
+     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const TWeakFieldPtr<T> &,const TWeakFieldPtr<RhsType> &)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const TWeakFieldPtr<T> &' ￥ﾾﾞ 'const ComparisonType' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(31,6): note: ￦ﾈﾖ 'bool operator ==(const TWeakFieldPtr<T> &,const RhsType *)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+bool operator==(const TWeakFieldPtr<LhsType>& Lhs, const RhsType* Rhs);
+     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const TWeakFieldPtr<T> &,const RhsType *)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const TWeakFieldPtr<T> &' ￥ﾾﾞ 'const ComparisonType' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(38,6): note: ￦ﾈﾖ 'bool operator ==(const LhsType *,const TWeakFieldPtr<RhsType> &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+bool operator==(const LhsType* Lhs, const TWeakFieldPtr<RhsType>& Rhs);
+     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const LhsType *,const TWeakFieldPtr<RhsType> &)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const LhsType *' ￥ﾾﾞ 'const ComparisonType' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(376,26): note: ￦ﾈﾖ 'bool operator ==(const TWeakFieldPtr<T> &,TYPE_OF_NULLPTR)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+UE_FORCEINLINE_HINT bool operator==(const TWeakFieldPtr<LhsType>& Lhs, TYPE_OF_NULLPTR)
+                         ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(const TWeakFieldPtr<T> &,TYPE_OF_NULLPTR)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const TWeakFieldPtr<T> &' ￥ﾾﾞ 'const ComparisonType' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\WeakFieldPtr.h(386,26): note: ￦ﾈﾖ 'bool operator ==(TYPE_OF_NULLPTR,const TWeakFieldPtr<T> &)' [￥ﾐﾈ￦ﾈﾐ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾼﾏ 'y == x']
+UE_FORCEINLINE_HINT bool operator==(TYPE_OF_NULLPTR, const TWeakFieldPtr<RhsType>& Rhs)
+                         ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: 'bool operator ==(TYPE_OF_NULLPTR,const TWeakFieldPtr<T> &)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const TWeakFieldPtr<T> &' ￥ﾾﾞ 'const FString' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+			if (*Data == Item)
+			    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const FString, const ComparisonType)' ￦ﾙﾂ
+        with
+        [
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\Array.h(1761,8): note: ￧ﾯﾄ￦ﾜﾬ￥ﾅﾷ￧ﾏﾾ￥ﾌﾖ￥ﾅﾧ￥ﾮﾹ (￩ﾦﾖ￥ﾅﾈ￦ﾘﾯ￦ﾜﾀ￨ﾈﾊ￧ﾚﾄ) ￦ﾘﾯ
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelRules.cpp(26,50): note: ￨ﾫﾋ￥ﾏﾃ￨ﾀﾃ￦ﾭﾣ￥ﾜﾨ￩ﾀﾲ￨ﾡﾌ￧ﾷﾨ￨ﾭﾯ￧ﾚﾄ￥ﾇﾽ￥ﾼﾏ ￦ﾨﾣ￦ﾝ﾿ ￥ﾅﾷ￧ﾏﾾ￥ﾌﾖ 'bool TArray<FString,FDefaultAllocator>::Contains<T>(const ComparisonType &) const'
+        with
+        [
+            T=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType,
+            ComparisonType=UE::JSON::Private::FJsonObjectSharedStringStorage::FStringType
+        ]
+    for(const auto& Field:O->Values)if(!Required.Contains(Field.Key)&&!Optional.Contains(Field.Key))return false;
+                                                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelRules.cpp(26,37): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ '`anonymous-namespace'::Shape' ￤ﾸﾭ 'TArray<FString,FDefaultAllocator>::Contains' ￧ﾚﾄ￧ﾬﾬ￤ﾸﾀ￥ﾀﾋ￥ﾏﾃ￨ﾀﾃ
+    for(const auto& Field:O->Values)if(!Required.Contains(Field.Key)&&!Optional.Contains(Field.Key))return false;
+                                    ^
+
+Total time in Unreal Build Accelerator local executor: 4.02 seconds
+CompilationResultException: OtherCompilationError
+   at UnrealBuildTool.ActionGraph.InternalExecuteActions(ActionExecutor Executor, List`1 ActionsToExecute, ILogger Logger)
+   at UnrealBuildTool.ActionGraph.ExecuteActionsAsync(BuildConfiguration BuildConfiguration, List`1 ActionsToExecute, List`1 TargetDescriptors, ILogger Logger, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.BuildAsync(List`1 Targets, BuildConfiguration BuildConfiguration, BuildOptions Options, FileReference WriteOutdatedActionsFile, CppDependencyCache cppDependencyCache, ILogger Logger, String ActionTypeFilter, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.UnrealBuildTool.Main(String[] ArgumentsArray)
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.234 Main
+   0.013          [  0.013]  +0.066 Apply XmlConfig
+   0.082          [  0.082]  +0.058 AddTelemetry
+   0.158          [  0.158]  +0.076 RegisterPlatforms
+[  0.249]  +0.018 ParseCommandLine
+[  0.300]  +0.306 LoadMakefile
+   0.359          [  0.058]  +0.032 EngineRulesPlugins
+   0.395          [  0.094]  +0.003 EngineRulesFetchDirs
+   0.405          [  0.104]  +0.008 EngineRulesAssembly
+   0.413          [  0.113]  +0.001 ProgramRulesAssembly
+   0.415          [  0.114]  +0.002 ProjectRulesAssembly
+   0.418          [  0.117]  +0.218 CreateTargetRules
+   0.609             0.308          [  0.191]  +0.000 FindPlugins
+   0.615             0.315          [  0.197]  +0.006 MakefileValid
+[  0.676]  +0.003 CppDependencyCache
+[  0.690]  +1.138 RunehavenEditor Win64 Development
+   0.690          [  0.000]  +0.375 <unknown>
+   1.066          [  0.375]  +0.054 UHTModules
+   1.191          [  0.501]  +0.153 UHTManifest
+   1.345          [  0.654]  +1.360 UHT
+   1.345             0.654          [  0.000]  +0.475 <unknown>
+   1.821             1.130          [  0.475]  +0.000 WaitOnWrites
+   1.829             1.138          [  0.484]  +0.119 SavingMakefile
+   1.948             1.258          [  0.603]  +0.757 <unknown>
+[  1.829]  +0.877 <unknown>
+[  2.706]  +0.011 UHTTimestamps
+[  2.725]  +0.002 CppDependencyCache
+[  2.728]  +0.062 Preparing ActionGraph
+   2.738          [  0.010]  +0.005 LinkActions
+   2.744             0.016          [  0.005]  +0.000 DetectActionGraphCycles
+   2.744          [  0.016]  +0.000 GatherPrerequisiteActions
+   2.746          [  0.018]  +0.000 CppDependencyCacheWait
+   2.746          [  0.018]  +0.027 GatherOutdatedActions
+   2.777          [  0.049]  +0.002 LinkActions
+   2.777             0.049          [  0.000]  +0.000 DetectActionGraphCycles
+   2.780          [  0.052]  +0.006 DeleteOutdatedProducedItems
+   2.787          [  0.059]  +0.002 SaveActionHistory
+   2.790          [  0.062]  +0.000 CreateDirectoriesForProducedItems
+[  2.802]  +0.207 GarbageCollect
+[  3.009]  +3.820 <unknown>
+[  6.829]  +0.000 DisconnectCache
+[  6.832]  +0.000 SaveCasTable
+[  6.835]  +0.045 Saving caches
+[  6.892]  +0.001 TelemetryService.FlushEvents
+[  6.894]
+
+Result: Failed (OtherCompilationError)
+Total execution time: 6.89 seconds

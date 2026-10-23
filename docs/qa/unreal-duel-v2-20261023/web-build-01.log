@@ -1,0 +1,32 @@
+(node:29152) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41144) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> runehaven-ro@1.0.0 build
+> tsc --noEmit && vite build
+
+(node:2844) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+vite v6.4.5 building for production...
+transforming...
+✓ 40 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/source-study.html                  5.58 kB │ gzip:  2.79 kB
+dist/duel.html                          6.25 kB │ gzip:  2.82 kB
+dist/combat.html                        7.30 kB │ gzip:  3.06 kB
+dist/index.html                         9.73 kB │ gzip:  2.89 kB
+dist/assets/sourceStudy-ahipDaGX.css    3.25 kB │ gzip:  1.28 kB
+dist/assets/combat-CX0zQ1eI.css         6.80 kB │ gzip:  2.35 kB
+dist/assets/main-Bsa_IRRp.css           8.10 kB │ gzip:  2.43 kB
+dist/assets/duel-C0LhKR9B.css          11.86 kB │ gzip:  3.47 kB
+dist/assets/sixStatPolicy-BFsCrpY6.js   8.63 kB │ gzip:  3.64 kB
+dist/assets/pvp-clock-C5SuJ8f3.js       8.87 kB │ gzip:  3.03 kB
+dist/assets/sourceStudy-BdiB5jW9.js    12.83 kB │ gzip:  5.91 kB
+dist/assets/combat-sf6bDWzv.js         25.26 kB │ gzip: 10.01 kB
+dist/assets/duel-BIuItCoH.js           31.75 kB │ gzip: 12.33 kB
+dist/assets/roSoundEngine-CjotB4Lk.js  43.67 kB │ gzip: 13.97 kB
+dist/assets/main-C1oDh5Rq.js           73.32 kB │ gzip: 24.22 kB
+✓ built in 6.21s

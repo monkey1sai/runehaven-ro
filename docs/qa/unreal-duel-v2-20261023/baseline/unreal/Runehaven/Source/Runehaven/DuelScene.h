@@ -1,0 +1,104 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "InputCoreTypes.h"
+#include "DuelCombat.h"
+#include "DuelScene.generated.h"
+
+class AForestController;
+class AForestCharacter;
+class AForestHUD;
+class FDuelV1Session;
+class FJsonObject;
+class UInputComponent;
+class UMaterialInstanceDynamic;
+class UAudioComponent;
+
+UCLASS(Config=Game,DefaultConfig)
+class UDuelSceneSettings : public UObject
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY(Config) int32 StepMs=20;
+    UPROPERTY(Config) int32 LimitMs=120000;
+    UPROPERTY(Config) int32 StallMs=250;
+    UPROPERTY(Config) int32 DrillMs=4000;
+    UPROPERTY(Config) float VisionCm=3000;
+    UPROPERTY(Config) float ShiftCm=400;
+    UPROPERTY(Config) FVector PlayerSpawn=FVector(0,-300,100);
+    UPROPERTY(Config) FVector EnemySpawn=FVector(0,500,100);
+};
+
+namespace DuelSelection
+{
+    struct FCandidate { FString Id;double Distance=0;bool Alive=false,Visible=false,OnScreen=false; };
+    FString Next(const TArray<FCandidate>& Candidates,const FString& Current,double Range);
+}
+
+UCLASS()
+class UDuelSceneComponent : public UActorComponent
+{
+    GENERATED_BODY()
+public:
+    UDuelSceneComponent();
+    virtual ~UDuelSceneComponent();
+    virtual void BeginPlay() override;
+    virtual void TickComponent(float Delta,ELevelTick Tick,FActorComponentTickFunction* Fn) override;
+    void BindInput(UInputComponent* Input);
+    bool HandleClick(FVector2D Screen); // true means consumed, including blocked HUD actions
+    void Draw(AForestHUD& HUD);
+    void HandleKey(FKey Key);
+    void StartRound();
+    void CycleTarget();
+    void UseHotkey(const FString& Key);
+    void OnPause();
+    bool AllowsMovement() const;
+    bool IsRunning() const { return Phase==TEXT("running"); }
+    FString Phase=TEXT("ready"),Status=TEXT("Choose a class and start training");
+    FString PlayerJob=TEXT("magician"),EnemyJob=TEXT("magician"),Selected;
+    int32 Preset=3;
+    bool bEnemyVisible=false,bAutoAttack=false,bDrill=false;
+    int32 SoundRequests=0,ReceivedInputs=0;
+    double FeedbackAge=0;
+    FString Feedback;
+    UPROPERTY() TObjectPtr<AForestCharacter> Enemy;
+    FString Snapshot() const;
+    FString RngSnapshot() const;
+    FString QueryTrace() const;
+    int64 Clock() const;
+    TSharedPtr<FJsonObject> PublicPlayer() const;
+    TSharedPtr<FJsonObject> PublicEnemy() const;
+    TArray<TSharedPtr<FJsonObject>> PlayerSkills() const;
+    FString SkillLabel(const FString& Key) const;
+    double SkillReadyIn(const TSharedPtr<FJsonObject>& Skill) const;
+private:
+    friend class FSceneTerminalCommand;
+    FString Eligibility(const FString& Actor,const FString& Skill,const FString& Target,int64 At);
+    FString Issue(const FString& Actor,const FString& Key);
+    void Refresh();
+    void ConsumeEvents();
+    void Finish(const FString& Why);
+    void Shift(const FString& Actor);
+    bool PlanShift(const FString& Actor,FVector& Destination) const;
+    void Tone(float Frequency);
+    bool CanSeeEnemy() const;
+    bool HasLineOfSight(const AActor* A,const AActor* B) const;
+    bool IsMoving(const FString& Actor) const;
+    bool HudClick(FVector2D Screen,FVector2D Size);
+    UPROPERTY() TObjectPtr<AForestController> PC;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> EnemyTint;
+    UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> PlayerTint;
+    TArray<TWeakObjectPtr<UAudioComponent>> ActiveSounds;
+    TUniquePtr<FDuelV1Session> Session;
+    TSharedPtr<FJsonObject> View,PlayerProfile,EnemyProfile;
+    TMap<FString,TSharedPtr<FJsonObject>> Skills;
+    TArray<TSharedPtr<FJsonObject>> OrderedPlayerSkills;
+    double AccumulatorMs=0;
+    double LastWallTime=0;
+    uint64 ClockReadyFrame=0;
+    TMap<FString,FVector> ShiftDestinations;
+    int64 NextBasic=0,NextDrill=0;
+    int32 EventCursor=0;
+    bool bFirstFrame=false;
+    float PlayerFlash=0,EnemyFlash=0;
+};

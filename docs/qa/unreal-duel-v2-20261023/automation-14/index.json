@@ -1,0 +1,144 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "0FA3E028414065B4046E95B14FCAB4B1",
+			"instanceName": "DESKTOP-7VF1E3D-63108",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-11.43.39",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 14.755251884460449,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "TrainingNavigation",
+			"fullTestPath": "Runehaven.Scene.TrainingNavigation",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"0FA3E028414065B4046E95B14FCAB4B1"
+			],
+			"duration": 6.4911127090454102,
+			"dateTime": "2026.10.23-11.43.24",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(195): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.43.27"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel ray end probe from=X=444.077 Y=242.282 Z=10.000 ground=X=437.000 Y=247.000 Z=10.000 hit=X=444.077 Y=242.282 Z=10.000 xyRemaining=8.505474234",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.43.28"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel move blocked enemy nav-ray start=X=444.077 Y=242.282 Z=102.000 end=X=437.000 Y=247.000 Z=102.000 hit=None time=1.0000 penetrating=0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.43.28"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel ray end probe from=X=444.077 Y=242.282 Z=10.000 ground=X=437.000 Y=247.000 Z=10.000 hit=X=444.077 Y=242.282 Z=10.000 xyRemaining=8.505474234",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.43.29"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel move blocked enemy nav-ray start=X=444.077 Y=242.282 Z=102.000 end=X=437.000 Y=247.000 Z=102.000 hit=None time=1.0000 penetrating=0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.43.29"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Navigation final position: X=444.077 Y=242.282 Z=102.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.43.30"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Capsule actually reaches opposite pillar side' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 42,
+					"timestamp": "2026.10.23-11.43.30"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Visuals",
+			"fullTestPath": "Runehaven.Scene.Visuals",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0FA3E028414065B4046E95B14FCAB4B1"
+			],
+			"duration": 8.2641391754150391,
+			"dateTime": "2026.10.23-11.43.30",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

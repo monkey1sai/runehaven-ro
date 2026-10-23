@@ -1,0 +1,105 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "42E5BEB0479319B772725DB3E1A87E46",
+			"instanceName": "DESKTOP-7VF1E3D-19128",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.22-10.34.57",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 2.0681986808776855,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MouseControls",
+			"fullTestPath": "Runehaven.Forest.MouseControls",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"42E5BEB0479319B772725DB3E1A87E46"
+			],
+			"duration": 2.0681986808776855,
+			"dateTime": "2026.10.22-10.34.55",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav diagnostic main=RecastNavMesh-Forest building=0 center=0 at=X=0.000 Y=0.000 Z=0.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.34.57"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Broad nav projection 0 at=X=0.000 Y=0.000 Z=0.000 paused=0 default=Forest",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.34.57"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav actor RecastNavMesh-Forest config=Forest radius=40.0 height=180.0 registered=1 runtime=2 tiles=48",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.34.57"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav polygons=0 bounds=IsValid=false, Min=(X=0.000 Y=0.000 Z=0.000), Max=(X=0.000 Y=0.000 Z=0.000) mainEligible=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.34.57"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "No center navigation after build; see bounded diagnostics",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\ForestControlTests.cpp",
+					"lineNumber": 56,
+					"timestamp": "2026.10.22-10.34.57"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

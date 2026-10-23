@@ -1,0 +1,30 @@
+[
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+    "sha256": "D7E47BE27E66FEF1D05B48AFE9A958F014FB243C705FD157A86C705E982D3F0E"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+    "sha256": "522E107558500D48648BF32720749E3591F193E8BFFAC3648E495D57467519B1"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+    "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA"
+  },
+  {
+    "path": "tools/unreal/export-combat-baseline.mjs",
+    "sha256": "BA8486E263F48B5197F640280EDCB5F1200D5716B58755AF19D140EA7BF1B549"
+  },
+  {
+    "path": "unreal/Runehaven/SourceData/combat-fixtures.json",
+    "sha256": "74FF6ED84F3AF77216A35BC19CC3D1D6E46AA0977E763AC6A8CB2BED03E2665F"
+  },
+  {
+    "path": "unreal/Runehaven/SourceData/combat-sources.json",
+    "sha256": "EA0ED55006340615DE6A5647A488EAF13397BD134B8ACF159C415684F52231F0"
+  },
+  {
+    "path": "docs/gdd/16_unreal_rules_port_2b.md",
+    "sha256": "E617296EBA4E5B842763102739BBE36B05D7865ADB26FE8B151D6EA05FE4DFCC"
+  }
+]

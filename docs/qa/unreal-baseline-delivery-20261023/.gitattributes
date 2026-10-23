@@ -1,0 +1,6 @@
+# Keep original engine reports, traces and receipts byte-identical.
+*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+automation/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+visible-artifacts/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+visible-artifacts/*.png filter=lfs diff=lfs merge=lfs -text

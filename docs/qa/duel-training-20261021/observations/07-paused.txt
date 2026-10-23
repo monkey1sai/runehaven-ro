@@ -1,0 +1,38 @@
+Browser tab: 1345573796, Title: "Runehaven · 雙職業攻防對練", URL: "http://127.0.0.1:5186/duel.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 180-193, 195-210
+~			11 button 繼續對練, ID: start
+~			167 text 已暫停
+~			168 text 17.6 / 120 秒
+~				172 text physical鎖 1.3s
+~				173 text 沒有讀條
+~				175 text HP 947 / 2333
+~				176 text 法力 129 / 1029
++				180 container overlay
++					181 text 已暫停
++					182 text 按繼續對練，保留本局狀態。
+~				37 button (disabled) 1 破擊 200 資源 · 瞬發, Help: 消耗 200 · 讀條 0ms · 冷卻 6s, ID: skill-break
++					183 text 200 資源 · 瞬發
+~				41 button (disabled) 2 打斷 100 資源 · 瞬發, Help: 消耗 100 · 讀條 0ms · 冷卻 10s, ID: skill-interrupt
++					184 text 100 資源 · 瞬發
+~				45 button (disabled) 3 格擋 冷卻 8.2s, Help: 消耗 0 · 讀條 0ms · 冷卻 24s, ID: skill-guard
++					185 text 冷卻 8.2s
+~				49 button (disabled) 4 震懾 150 資源 · 瞬發, Help: 消耗 150 · 讀條 0ms · 冷卻 14s, ID: skill-control
++					186 text 150 資源 · 瞬發
+~				53 button (disabled) 5 集氣 0 資源 · 1.20s, Help: 消耗 0 · 讀條 1196ms · 冷卻 6s, ID: skill-recover
++					187 text 0 資源 · 1.20s
+~				57 button (disabled) 6 突進 100 資源 · 瞬發, Help: 消耗 100 · 讀條 0ms · 冷卻 12s, ID: skill-shift
++					188 text 100 資源 · 瞬發
+~				61 button (disabled) Q 解控 冷卻 17.2s, Help: 消耗 0 · 讀條 0ms · 冷卻 30s, ID: skill-release
++					189 text 冷卻 17.2s
+~				65 button (disabled) E 奮戰 冷卻 7.4s, Help: 消耗 100 · 讀條 0ms · 冷卻 25s, ID: skill-burst
++					190 text 冷卻 7.4s
+~			69 button (disabled) X 取消施法, ID: cancel
+~			72 checkbox (disabled) T 普攻：開, Value: 1, ID: auto
++				191 text  普攻：開
++			192 text 已暫停；繼續時保留生命、資源與冷卻。
++				193 text 7.1 FPS · p50 33.3ms · p95 1016.6ms · 本頁 0.9ms · 180 樣本 · visible/focused
++			194 text 本局 劍士／STR · 135/139 點。物理 222／魔法 200 · 普攻 1498ms · 命中 90.2%／暴擊 1.1% · 物防 0.19%／魔防 0.19%。
++			195 text 進攻型：觀察讀條後延遲打斷。反應延遲 300ms；失去視線後僅短暫追蹤。
++			196 text 你 硬控DR 1/3 · 對手 硬控DR 1/3
+The focused UI element is 11 button 繼續對練, ID: start

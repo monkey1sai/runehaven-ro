@@ -1,0 +1,514 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "A52EC3EF402F934A9AC70D9F04B42BA2",
+			"instanceName": "DESKTOP-7VF1E3D-43052",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-11.29.25",
+	"succeeded": 19,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 40.425342559814453,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClockAndRoute",
+			"fullTestPath": "Runehaven.AI.Adapter.ClockAndRoute",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.76741337776184082,
+			"dateTime": "2026.10.23-11.28.44",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Exchange",
+			"fullTestPath": "Runehaven.AI.Adapter.Exchange",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.013833299279212952,
+			"dateTime": "2026.10.23-11.28.45",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Observation",
+			"fullTestPath": "Runehaven.AI.Adapter.Observation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.014897197484970093,
+			"dateTime": "2026.10.23-11.28.45",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Contracts",
+			"fullTestPath": "Runehaven.AI.Contracts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.016236100345849991,
+			"dateTime": "2026.10.23-11.28.45",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FakeCast",
+			"fullTestPath": "Runehaven.AI.FakeCast",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.01596900075674057,
+			"dateTime": "2026.10.23-11.28.45",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Memory",
+			"fullTestPath": "Runehaven.AI.Memory",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.0160536989569664,
+			"dateTime": "2026.10.23-11.28.45",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Tactics",
+			"fullTestPath": "Runehaven.AI.Tactics",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.016418997198343277,
+			"dateTime": "2026.10.23-11.28.45",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MouseControls",
+			"fullTestPath": "Runehaven.Forest.MouseControls",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 8.3162174224853516,
+			"dateTime": "2026.10.23-11.28.45",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav diagnostic main=RecastNavMesh-Forest building=0 center=1 at=X=-0.000 Y=-0.000 Z=10.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.47"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Broad nav projection 1 at=X=-0.000 Y=-0.000 Z=10.000 paused=0 default=Forest",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.47"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav actor RecastNavMesh-Forest config=Forest radius=40.0 height=180.0 registered=1 runtime=2 tiles=48",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.47"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav polygons=177 bounds=IsValid=true, Min=(X=-1976.000 Y=-1976.000 Z=10.000), Max=(X=1976.000 Y=1976.000 Z=100.000) mainEligible=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.47"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Arrival distance 11.86 cm; status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.48"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Quarter orbit actual P=-55.000000 Y=-135.000000 R=0.000000; initial P=-55.000000 Y=135.000000 R=-0.000000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.48"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Full orbit actual P=-55.000000 Y=135.000000 R=0.000000; offset error 0.0000 cm",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.49"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour SM_Oak_02_Instance_003: 5 points, 650.3 cm, direct sweep blocked by StaticMeshActor_333",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.51"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour final distance 18.78 cm, status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.53"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AttackV2Contract",
+			"fullTestPath": "Runehaven.Rules.AttackV2Contract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.015943698585033417,
+			"dateTime": "2026.10.23-11.28.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AttackV2Integration",
+			"fullTestPath": "Runehaven.Rules.AttackV2Integration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.038884401321411133,
+			"dateTime": "2026.10.23-11.28.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AttackV2Parity",
+			"fullTestPath": "Runehaven.Rules.AttackV2Parity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.091695293784141541,
+			"dateTime": "2026.10.23-11.28.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CatalogReject",
+			"fullTestPath": "Runehaven.Rules.CatalogReject",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.0087928995490074158,
+			"dateTime": "2026.10.23-11.28.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CombatGuards",
+			"fullTestPath": "Runehaven.Rules.CombatGuards",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.53968727588653564,
+			"dateTime": "2026.10.23-11.28.54",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CombatParity",
+			"fullTestPath": "Runehaven.Rules.CombatParity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 2.297269344329834,
+			"dateTime": "2026.10.23-11.28.54",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "C++ replayed 65 scenarios, 1578 steps, 39 rejected configs; exact snapshots/events/query traces/RNG",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.57"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ProfileParity",
+			"fullTestPath": "Runehaven.Rules.ProfileParity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.20942769944667816,
+			"dateTime": "2026.10.23-11.28.57",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TS/C++ complete snapshots: 187 accepted, 42 rejected; exact numeric and all kit fields checked",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.28.57"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TrainingBoundaries",
+			"fullTestPath": "Runehaven.Rules.TrainingBoundaries",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.2583920955657959,
+			"dateTime": "2026.10.23-11.28.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TrainingFacing",
+			"fullTestPath": "Runehaven.Rules.TrainingFacing",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.026051800698041916,
+			"dateTime": "2026.10.23-11.28.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TrainingScheduler",
+			"fullTestPath": "Runehaven.Rules.TrainingScheduler",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 0.051545400172472,
+			"dateTime": "2026.10.23-11.28.57",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Interaction",
+			"fullTestPath": "Runehaven.Scene.Interaction",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 21.694555282592773,
+			"dateTime": "2026.10.23-11.28.57",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible engine scripted interaction: clock 6567 ms, inputs 35, sound requests 18; not OS/manual/audio proof",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.29.19"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TacticalAI",
+			"fullTestPath": "Runehaven.Scene.TacticalAI",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"A52EC3EF402F934A9AC70D9F04B42BA2"
+			],
+			"duration": 6.0160613059997559,
+			"dateTime": "2026.10.23-11.29.19",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Actual F9 input cycles style' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 28,
+					"timestamp": "2026.10.23-11.29.22"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Capsule actually reaches opposite pillar side' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 39,
+					"timestamp": "2026.10.23-11.29.25"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'F10 input enables tactics' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 39,
+					"timestamp": "2026.10.23-11.29.25"
+				}
+			],
+			"warnings": 0,
+			"errors": 3,
+			"artifacts": []
+		}
+	]
+}

@@ -1,0 +1,183 @@
+Browser tab: 1345573796, Title: "Runehaven · 雙職業攻防對練", URL: "http://127.0.0.1:5186/duel.html".
+1 AXWebArea Runehaven · 雙職業攻防對練, URL: 127.0.0.1:5186/duel.html
+	2 container
+		3 text RUNEHAVEN / DUEL TRAINING
+		4 heading 看穿攻勢，打出你的反擊。, Value: 1
+			5 text 看穿攻勢，打出你的反擊。
+		6 container
+			7 link Description: 六素質練習, Value: 127.0.0.1:5186/combat.html
+			8 link Description: 來源對照, Value: 127.0.0.1:5186/source-study.html
+			9 link Description: RO 底座, Value: 127.0.0.1:5186/
+		10 container 對練控制
+			11 button 暫停對練, ID: start
+			12 button 結束本局, ID: abandon
+			13 checkbox 音效：開, Value: 1, ID: audio
+			167 text 進攻型
+			168 text 9.1 / 120 秒
+		16 container 對練場地
+			17 container
+				169 text 你 · 劍士
+				170 text HP 1634 / 2445
+				171 text 戰意 350 / 1000
+				172 text 硬控 0.4s
+				173 text 沒有讀條
+			23 container
+				174 text 對手 · 法師
+				175 text HP 1613 / 2333
+				176 text 法力 129 / 1029
+				177 text 可行動
+				178 text 恢復 · 剩 0.5 秒
+			29 container
+				30 image Description: 對練場地。WASD 或方向鍵移動，數字及 Q E R 使用技能，X 取消，T 普攻。, ID: arena
+				179 text 距離 0.8 m · 視線暢通
+				32 text 青：你　紅：對手
+			36 container Description: 職業技能, ID: skills
+				37 button 1 破擊 200 資源 · 瞬發, Help: 消耗 200 · 讀條 0ms · 冷卻 6s, ID: skill-break
+					38 text 1
+					39 text 破擊
+					180 text 200 資源 · 瞬發
+				41 button 2 打斷 冷卻 2.6s, Help: 消耗 100 · 讀條 0ms · 冷卻 10s, ID: skill-interrupt
+					42 text 2
+					43 text 打斷
+					181 text 冷卻 2.6s
+				45 button 3 格擋 冷卻 16.6s, Help: 消耗 0 · 讀條 0ms · 冷卻 24s, ID: skill-guard
+					46 text 3
+					47 text 格擋
+					182 text 冷卻 16.6s
+				49 button 4 震懾 冷卻 4.9s, Help: 消耗 150 · 讀條 0ms · 冷卻 14s, ID: skill-control
+					50 text 4
+					51 text 震懾
+					183 text 冷卻 4.9s
+				53 button 5 集氣 0 資源 · 1.20s, Help: 消耗 0 · 讀條 1196ms · 冷卻 6s, ID: skill-recover
+					54 text 5
+					55 text 集氣
+					184 text 0 資源 · 1.20s
+				57 button 6 突進 冷卻 7.6s, Help: 消耗 100 · 讀條 0ms · 冷卻 12s, ID: skill-shift
+					58 text 6
+					59 text 突進
+					185 text 冷卻 7.6s
+				61 button Q 解控 冷卻 25.6s, Help: 消耗 0 · 讀條 0ms · 冷卻 30s, ID: skill-release
+					62 text Q
+					63 text 解控
+					186 text 冷卻 25.6s
+				65 button E 奮戰 冷卻 15.9s, Help: 消耗 100 · 讀條 0ms · 冷卻 25s, ID: skill-burst
+					66 text E
+					67 text 奮戰
+					187 text 冷卻 15.9s
+			69 button X 取消施法, ID: cancel
+				70 text X
+				71 text  取消施法
+			72 checkbox T 普攻：開, Value: 1, ID: auto
+				188 text T
+				189 text  普攻：開
+			74 container 按住方向移動
+				75 button 向上移動
+				76 button 向左移動
+				77 button 向下移動
+				78 button 向右移動
+			190 text 受到硬控，可用 Q 解控。
+			80 text WASD／方向鍵移動 · 普攻皆為近戰 3m · 位移沿朝向且受碰撞限制 · 移動會取消讀條 · 切換視窗自動暫停
+			81 container Description: 畫面效能, ID: performance
+				191 text 8.1 FPS · p50 33.3ms · p95 1016.5ms · 本頁 0.9ms · 180 樣本 · visible/focused
+		83 container
+			84 text BUILD / LV 20 · JOB 10
+			85 heading 選擇你的對練, Value: 2
+				86 text 選擇你的對練
+			87 container
+				88 text 你的職業
+				89 pop up button (disabled, collapsed, settable) 你的職業, Value: 劍士, ID: job, Secondary Actions: Expand
+					90 menu
+						91 (selected) 劍士
+						92 法師
+			93 container
+				94 text 對手職業
+				95 pop up button (disabled, collapsed, settable) 對手職業, Value: 法師, ID: enemy-job, Secondary Actions: Expand
+					96 menu
+						97 (selected) 法師
+						98 劍士
+			99 container
+				100 text 你的同成本流派
+				101 pop up button (disabled, collapsed, settable) 你的同成本流派, Value: STR 物理, ID: preset, Secondary Actions: Expand
+					102 menu
+						103 (selected) STR 物理
+						104 AGI 攻速／閃避
+						105 VIT 耐久
+						106 INT 魔法
+						107 DEX 命中／讀條
+						108 LUK 暴擊
+			109 container
+				110 text 對手打法
+				111 pop up button (disabled, collapsed, settable) 對手打法, Value: 進攻型 · 300ms 反應, ID: style, Secondary Actions: Expand
+					112 menu
+						113 (selected) 進攻型 · 300ms 反應
+						114 保守型 · 500ms 反應
+						115 誘騙型 · 400ms 反應
+			116 text 預覽：劍士 STR · HP 2445 · 戰意 1000 · 對手 法師／進攻型
+			117 button (disabled) 套用設定並建立新局, ID: apply
+			118 text 每個模板皆花 135／139 點，主素質 40，其餘 1。戰中與暫停時鎖定；結束本局才可改配點。
+			192 text 本局 劍士／STR · 135/139 點。物理 222／魔法 200 · 普攻 1498ms · 命中 90.2%／暴擊 1.1% · 物防 0.19%／魔防 0.19%。
+			120 text READ & REACT
+			121 heading 攻防提示, Value: 2
+				122 text 攻防提示
+			123 text 劍士：貼近、打斷、控制接爆發。法師：假唱騙反制、換學派、拉距離。資源不足時，找安全窗口集氣或冥想。
+			193 text 進攻型：恢復有限資源。反應延遲 300ms；失去視線後僅短暫追蹤。
+			194 text 你 硬控DR 1/3 · 對手 硬控DR 1/3
+			126 heading 戰鬥紀錄, Value: 2
+				127 text 戰鬥紀錄
+			128 text 最近 8 筆
+			129 content list Description: 戰鬥紀錄, ID: events
+				195 container
+					196 text 7.5s 你 命中對手 111 傷害
+				197 container
+					198 text 7.5s 對手 硬控生效
+				199 container
+					200 text 7.5s 對手 硬控 2000ms
+				201 container
+					202 text 7.5s 對手 爆發結束
+				203 container
+					204 text 7.7s 對手 開始普攻
+				205 container
+					206 text 7.7s 對手 普攻生效
+				207 container
+					208 text 7.7s 對手 命中你 100 傷害
+				209 container
+					210 text 7.8s 對手 開始恢復
+		130 container 同成本六素質比較
+			131 text SAME COST / SAME SEED
+			132 heading 六種流派，三種對手, Value: 2
+				133 text 六種流派，三種對手
+			134 button (disabled) 比較已套用職業 · 18 局, ID: compare
+			135 text 戰外執行：六模板 × 三 AI，每局最多 30 秒，玩家使用相同進攻策略。對手固定主素質 40。結果是規則基準，不代表人類勝率。
+			136 table
+				137 row
+					138 cell
+						139 text 流派
+					140 cell
+						141 text 對手打法
+					142 cell
+						143 text 成本
+					144 cell
+						145 text 傷害
+					146 cell
+						147 text 承傷
+					148 cell
+						149 text 剩餘 HP
+					150 cell
+						151 text 資源
+					152 cell
+						153 text 暴擊
+					154 cell
+						155 text 空斷
+					156 cell
+						157 text 結果
+					158 cell
+						159 text 過程
+			160 button (collapsed) 查看一局事件, Secondary Actions: Expand
+				161 text 查看一局事件
+		162 text 本機雙職業訓練 · 六素質原創映射 · 沒有正式獎勵、保存或連線對戰
+		163 container
+			164 container
+				165 image
+				166 text 解釋
+
+The focused UI element is 30 image Description: 對練場地。WASD 或方向鍵移動，數字及 Q E R 使用技能，X 取消，T 普攻。, ID: arena

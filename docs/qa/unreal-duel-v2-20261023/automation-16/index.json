@@ -1,0 +1,225 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "E2F3E87A4220D63D3BC7C5AC99F4DA97",
+			"instanceName": "DESKTOP-7VF1E3D-52556",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-11.52.36",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 6.4867005348205566,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "TrainingNavigation",
+			"fullTestPath": "Runehaven.Scene.TrainingNavigation",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"E2F3E87A4220D63D3BC7C5AC99F4DA97"
+			],
+			"duration": 6.4867005348205566,
+			"dateTime": "2026.10.23-11.52.30",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(195): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.33"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate ray node=304942678035 from=X=444.077 Y=242.282 Z=10.000 ground=X=437.000 Y=247.000 Z=10.000 hit=X=444.077 Y=242.282 Z=10.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate closest node=304942678024 valid=1 point=X=437.085 Y=247.123 Z=10.000 delta=8.504165599",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate closest node=304942678025 valid=1 point=X=437.000 Y=247.000 Z=10.000 delta=8.505474234",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate closest node=304942678026 valid=1 point=X=305.040 Y=342.389 Z=10.000 delta=171.326207289",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate closest node=304942678027 valid=1 point=X=309.058 Y=336.208 Z=10.000 delta=164.475795487",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel move blocked enemy nav-ray start=X=444.077 Y=242.282 Z=102.000 end=X=437.000 Y=247.000 Z=102.000 hit=None time=1.0000 penetrating=0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate ray node=304942678035 from=X=444.077 Y=242.282 Z=10.000 ground=X=437.000 Y=247.000 Z=10.000 hit=X=444.077 Y=242.282 Z=10.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate closest node=304942678024 valid=1 point=X=437.085 Y=247.123 Z=10.000 delta=8.504165599",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate closest node=304942678025 valid=1 point=X=437.000 Y=247.000 Z=10.000 delta=8.505474234",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate closest node=304942678026 valid=1 point=X=305.040 Y=342.389 Z=10.000 delta=171.326207289",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel candidate closest node=304942678027 valid=1 point=X=309.058 Y=336.208 Z=10.000 delta=164.475795487",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel move blocked enemy nav-ray start=X=444.077 Y=242.282 Z=102.000 end=X=437.000 Y=247.000 Z=102.000 hit=None time=1.0000 penetrating=0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Navigation final position: X=444.077 Y=242.282 Z=102.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.52.36"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Capsule actually reaches opposite pillar side' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 44,
+					"timestamp": "2026.10.23-11.52.36"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

@@ -1,0 +1,128 @@
+Browser tab: 1345573796, Title: "Runehaven · 六素質 PvP 練習", URL: "http://127.0.0.1:5186/combat.html".
+0 AXWebArea Runehaven · 六素質 PvP 練習, URL: 127.0.0.1:5186/combat.html
+	1 container
+		2 text RUNEHAVEN / SIX STAT PVP
+		3 heading 你的配點，你的反擊。, Value: 1
+			4 text 你的配點，你的反擊。
+		5 text 六素質實戰練習
+		6 link Description: 來源規則對照, Value: 127.0.0.1:5186/source-study.html
+		7 link Description: 返回 RO 底座, Value: 127.0.0.1:5186/
+		8 container 練習設定
+			9 container
+				10 text 你的職業
+				11 pop up button (disabled, collapsed, settable) 你的職業, Value: 法師 · 雙學派施法, ID: job, Secondary Actions: Expand
+					12 menu
+						13 劍士 · 近戰打斷
+						14 (selected) 法師 · 雙學派施法
+			15 button 暫停, ID: start
+			16 button 重開本局, ID: restart
+			17 checkbox 音效：開, Value: 1, ID: audio
+			307 text 練習進行中
+			308 text 0.7 / 120 秒
+		20 container 戰鬥場地
+			21 container
+				309 text 你 · 法師
+				310 text HP 2333 / 2333
+				311 text 法力 16466 / 16466
+				312 text 公共冷卻 0.8s
+				313 text 寒冰 · 剩餘 1.3 秒
+			27 container
+				28 text 對手 · 練習法師
+				314 text HP 2357 / 2357
+				315 text 法力 16108 / 16108
+				316 text 可行動
+				317 text 沒有讀條
+			33 container
+				34 image Description: 戰鬥場地：WASD 或方向鍵移動，1 到 3 使用技能，X 取消施法，C 指揮夥伴。, ID: arena
+				318 text 距離 2.0 m · 視線暢通
+				36 text 青：玩家　紅：對手　綠：夥伴 同一場地 · 柱子阻擋移動與視線
+				319 text 位置 24.0, 14.0 m
+			42 container 技能快捷列
+				43 button 1 寒冰 消耗 200 · 公共 0.8s, ID: skill-1
+					44 text 1
+					320 text 寒冰
+					321 text 消耗 200 · 公共 0.8s
+				47 button 2 火焰 消耗 250 · 公共 0.8s, ID: skill-2
+					48 text 2
+					322 text 火焰
+					323 text 消耗 250 · 公共 0.8s
+				51 button 3 防禦 消耗 300 · 立即, ID: skill-3
+					52 text 3
+					324 text 防禦
+					325 text 消耗 300 · 立即
+				55 button X 取消施法, ID: cancel
+					56 text X
+					57 text  取消施法
+				58 checkbox T 普攻：關, Value: 0, ID: auto
+					326 text  普攻：關
+			60 container Description: 本局素質效果, ID: live-build
+				327 text 本局 base STR1 / AGI1 / VIT1 / INT40 / DEX1 / LUK1 · 普攻 1498ms · 對敵普攻命中 90.4%／暴擊 1.1% · 物防 0.09%／魔防 3.40% · RNG 0
+			328 text 已使用寒冰。
+			63 text WASD / ↑↓←→  移動 · T 普攻（兩職皆近戰 3m）
+			64 text 戰中配點鎖定；切換視窗自動暫停。重開才能換流派。
+			65 container 按住方向移動
+				66 button 向上移動
+				67 button 向左移動
+				68 button 向下移動
+				69 button 向右移動
+			70 container Description: 畫面效能, ID: performance
+				329 text 畫面回呼 60.0 FPS · p95 16.8ms · 本頁處理均值 0.5ms · 44 樣本 · visible / focused
+		72 container
+			73 text BUILD / LV 20 · JOB 10
+			74 heading 六素質配點, Value: 2
+				75 text 六素質配點
+			76 text 同成本模板
+			77 pop up button (disabled, collapsed, settable) 同成本模板, Value: INT 魔法, ID: preset, Secondary Actions: Expand
+				78 menu
+					79 自訂
+					80 STR 物理
+					81 AGI 攻速／閃避
+					82 VIT 耐久
+					83 (selected) INT 魔法
+					84 DEX 命中／讀條
+					85 LUK 暴擊
+			86 container
+				87 text STR
+				88 stepper (disabled, settable, integer) STR, Value: 1, ID: stat-str
+			89 container
+				90 text AGI
+				91 stepper (disabled, settable, integer) AGI, Value: 1, ID: stat-agi
+			92 container
+				93 text VIT
+				94 stepper (disabled, settable, integer) VIT, Value: 1, ID: stat-vit
+			95 container
+				96 text INT
+				97 stepper (disabled, settable, integer) INT, Value: 40, ID: stat-int
+			98 container
+				99 text DEX
+				100 stepper (disabled, settable, integer) DEX, Value: 1, ID: stat-dex
+			101 container
+				102 text LUK
+				103 stepper (disabled, settable, integer) LUK, Value: 1, ID: stat-luk
+			306 text 點數 135 / 139 · 剩 4。總素質 STR1 / AGI1 / VIT1 / INT41 / DEX3 / LUK1。HP 2333 · 法力 16466 · 物理 200／魔法 229 · 普攻 1498ms · 寒冰 1991ms
+			105 button (disabled) 套用配點並建立新局, ID: apply-build
+			106 text 上方為預覽；套用後才影響本局。基礎素質＋職業加成，裸裝。模板均花 135 點。
+			107 text COMPANION
+			108 heading 讓夥伴盯住讀條, Value: 2
+				109 text 讓夥伴盯住讀條
+			110 text 綠色劍士固定站位。下令後，只在敵人可見、在近戰距離且技能就緒時打斷。
+			111 button C 優先打斷對手, ID: companion
+				112 text C
+				113 text  優先打斷對手
+			330 text 尚未下令 · 怒氣 1000 · 打斷就緒 · 本機行為
+			115 heading 戰鬥紀錄, Value: 2
+				116 text 戰鬥紀錄
+			117 text 最近 8 筆
+			118 content list Description: 戰鬥紀錄, ID: events
+			119 heading 這一局練什麼, Value: 2
+				120 text 這一局練什麼
+			121 text 對手近身普攻，並從第 2 秒起每 4 秒嘗試寒冰。觀察實際讀條，用打斷、防禦或走位反制。AGI／DEX 不改移速、公共冷卻或打斷冷卻。
+			122 text STR 增物理傷害；AGI 攻速／閃避；VIT 生命／物防；INT 魔法／法力／魔防；DEX 命中／施法；LUK 普攻暴擊。主動技能不擲命中／暴擊。固定種子可重播。
+			123 text 資源不自動補充；劍士戰意起始 1000。夥伴離線可玩。這是本機規則對抗練習與原創映射。
+			124 text 每局最長 120 秒。沒有正式獎勵、存檔或連線對戰。
+		149 container
+			150 container
+				151 image
+				152 text 解釋
+
+The focused UI element is 34 image Description: 戰鬥場地：WASD 或方向鍵移動，1 到 3 使用技能，X 取消施法，C 指揮夥伴。, ID: arena

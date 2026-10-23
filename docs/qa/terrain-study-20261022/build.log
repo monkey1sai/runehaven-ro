@@ -1,0 +1,38 @@
+D:\agyGame\.worktrees\combat-greybox-20261021\tools\terrain\build_forest_edge.py:37: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  scene.world.use_nodes = True
+D:\agyGame\.worktrees\combat-greybox-20261021\tools\terrain\build_forest_edge.py:54: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+00:49.875  render           | Saved: 'D:\agyGame\.worktrees\combat-greybox-20261021\assets_raw\terrain-study\forest-edge-20261022\generated\forest-edge-preview.png'
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_Ground.fbx'
+export finished in 0.0107 sec.
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_DirtPath.fbx'
+export finished in 0.0090 sec.
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_Oak_01.fbx'
+export finished in 0.0101 sec.
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_Oak_02.fbx'
+export finished in 0.0118 sec.
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_Oak_03.fbx'
+export finished in 0.0100 sec.
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_Rock_01.fbx'
+export finished in 0.0079 sec.
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_Rock_02.fbx'
+export finished in 0.0082 sec.
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_GrassClump.fbx'
+export finished in 0.0073 sec.
+
+FBX export starting... 'D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated\\fbx\\SM_ScaleCube_1m.fbx'
+export finished in 0.0035 sec.
+Info: Saved as "ForestEdge_Original.blend"
+TERRAIN_SAMPLE_PASS {"triangles": 46472, "instances": 173, "min_road_radius_m": 2.8286593636815964, "output": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022\\generated"}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

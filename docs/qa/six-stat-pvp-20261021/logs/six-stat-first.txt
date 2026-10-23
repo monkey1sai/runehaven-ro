@@ -1,0 +1,66 @@
+(node:57572) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38268) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> runehaven-ro@1.0.0 test
+> vitest run tests/unit/sixStatPvp.test.ts --reporter=verbose
+
+(node:47100) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+ RUN  v4.1.11 D:/agyGame/.worktrees/combat-greybox-20261021
+
+(node:42740) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > issues six equally priced legal builds; invalid builds cannot reach a world 5ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > STR and INT increase actual physical and magical impact without double scaling 12ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > VIT changes actual HP and physical reduction; INT changes incoming magic reduction 16ms
+ × tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > AGI changes actual swing timestamps and defender FLEE changes hit results with the same seed 79ms
+   → expected 1 to be greater than 1
+ × tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > DEX changes actual cast completion and improves basic hits against high FLEE 57ms
+   → expected 15 to be greater than 15
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > LUK produces real capped crits; miss never produces damage or critical 63ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > guard multiplies mitigation once at impact, with one final rounding 4ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > range, LOS, casting and rejected commands consume no RNG; no catchup burst 22ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > movement cancels a cast, only a legal launch spends mana, and instant skills stay instant 1ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > basic remains physical for mage and cannot evade casting or control gates 1ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > kills stop subsequent auto damage and remove the persistent attack order 138ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > same seed and absolute commands replay identically across arbitrary advance partitions 52ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > high totals preserve reaction floors; no stat modifies GCD, CD, lock or source identity 1ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > locks applied builds while running or paused and rejects invalid rebind atomically 2ms
+ ✓ tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > mapped companion and player interrupt use the same legal skillbook, cost and lock 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > AGI changes actual swing timestamps and defender FLEE changes hit results with the same seed
+AssertionError: expected 1 to be greater than 1
+ ❯ tests/unit/sixStatPvp.test.ts:47:83
+     45|   expect(launches(fast)[1].at-launches(fast)[0].at).toBe(1458);
+     46|   const base=world(),dodge=world(low,SIX_PRESETS.agi);auto(base);auto(…
+     47|   expect(dodge.snapshot().core.events.filter(e=>e.type==='attack-misse…
+       |                                                                                   ^
+     48|  });
+     49|  it('DEX changes actual cast completion and improves basic hits agains…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/unit/sixStatPvp.test.ts > six-stat actual PvP policy > DEX changes actual cast completion and improves basic hits against high FLEE
+AssertionError: expected 15 to be greater than 15
+ ❯ tests/unit/sixStatPvp.test.ts:55:30
+     53|   expect(fast.combatState().actors[0].gcdUntil).toBe(1500);
+     54|   const base=world(low,SIX_PRESETS.agi),hit=world(SIX_PRESETS.dex,SIX_…
+     55|   expect(damage(hit).length).toBeGreaterThan(damage(base).length);
+       |                              ^
+     56|  });
+     57|  it('LUK produces real capped crits; miss never produces damage or cri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  18:39:22
+   Duration  879ms (transform 197ms, setup 0ms, import 243ms, tests 462ms, environment 0ms)
+

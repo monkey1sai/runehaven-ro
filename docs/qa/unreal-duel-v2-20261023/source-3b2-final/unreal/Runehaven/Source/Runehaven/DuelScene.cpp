@@ -1,0 +1,317 @@
+#include "DuelScene.h"
+#include "DuelCombat.h"
+#include "DuelRules.h"
+#include "ForestGame.h"
+#include "Components/CapsuleComponent.h"
+#include "Components/AudioComponent.h"
+#include "Components/InputComponent.h"
+#include "Components/StaticMeshComponent.h"
+#include "Dom/JsonObject.h"
+#include "Engine/World.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Kismet/GameplayStatics.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Misc/ScopeExit.h"
+#include "NavigationSystem.h"
+#include "Serialization/JsonSerializer.h"
+#include "Sound/SoundWaveProcedural.h"
+#include "TimerManager.h"
+
+namespace SceneData
+{
+using Obj=TSharedPtr<FJsonObject>;
+Obj Parse(const FString& S){Obj O;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S),O);return O;}
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<>::Create(&S));return S;}
+FString Text(const Obj& O,const TCHAR* K){return O?O->GetStringField(K):FString();}
+double Number(const Obj& O,const TCHAR* K){return O?O->GetNumberField(K):0;}
+Obj Actor(const Obj& View,const FString& Id)
+{if(View)for(const auto& V:View->GetArrayField(TEXT("actors")))if(Text(V->AsObject(),TEXT("id"))==Id)return V->AsObject();return {};}
+bool Controlled(const Obj& A)
+{if(A)for(const auto& V:A->GetArrayField(TEXT("auras")))if(Text(V->AsObject(),TEXT("kind"))==TEXT("control"))return true;return false;}
+const TCHAR* Stats[]={TEXT("str"),TEXT("agi"),TEXT("vit"),TEXT("int"),TEXT("dex"),TEXT("luk")};
+}
+
+FString DuelSelection::Next(const TArray<FCandidate>& Candidates,const FString& Current,double Range)
+{
+    TArray<FCandidate> Valid;
+    for(const auto& C:Candidates)if(C.Alive&&C.Visible&&C.OnScreen&&FMath::IsFinite(C.Distance)&&C.Distance<=Range&&C.Distance>=0)Valid.Add(C);
+    Valid.Sort([](const auto& A,const auto& B){return A.Distance==B.Distance?A.Id<B.Id:A.Distance<B.Distance;});
+    if(Valid.IsEmpty())return {};
+    const int32 Index=Valid.IndexOfByPredicate([&](const auto& C){return C.Id==Current;});return Valid[(Index+1)%Valid.Num()].Id;
+}
+
+UDuelSceneComponent::UDuelSceneComponent()
+{
+    PrimaryComponentTick.bCanEverTick=true;
+    PrimaryComponentTick.TickGroup=TG_PostPhysics;
+}
+UDuelSceneComponent::~UDuelSceneComponent()=default;
+void UDuelSceneComponent::BeginPlay()
+{
+    Super::BeginPlay();PC=Cast<AForestController>(GetOwner());
+    AddTickPrerequisiteActor(GetOwner());LastWallTime=FPlatformTime::Seconds();
+}
+void UDuelSceneComponent::BindInput(UInputComponent* Input)
+{
+    for(const FKey Key:{EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::Tab,EKeys::X,EKeys::T,
+        EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Q,EKeys::E,EKeys::R})
+        Input->BindKey(Key,IE_Pressed,this,&UDuelSceneComponent::HandleKey).bExecuteWhenPaused=true;
+}
+void UDuelSceneComponent::HandleKey(FKey Key)
+{
+    ++ReceivedInputs;
+    if(!PC||PC->IsPaused()){Status=TEXT("Paused - Enter to resume");return;}
+    if(Key==EKeys::F3){StartRound();return;}
+    if(Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F7)
+    {
+        if(IsRunning()){Status=TEXT("Finish this round before changing your build");return;}
+        if(Key==EKeys::F4)PlayerJob=PlayerJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");
+        if(Key==EKeys::F5)EnemyJob=EnemyJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");
+        if(Key==EKeys::F7)Preset=(Preset+1)%6;
+        Status=TEXT("Build selected - F3 to start");return;
+    }
+    if(!IsRunning()){Status=TEXT("F3 to start a training round");return;}
+    if(Key==EKeys::Tab){CycleTarget();return;}
+    if(Key==EKeys::F8){Finish(TEXT("Training stopped - change your build or press F3"));return;}
+    if(Key==EKeys::F6){bDrill=!bDrill;NextDrill=Clock()+1000;Status=bDrill?TEXT("Partner will repeat a fixed attack"):TEXT("Partner practice attacks off");return;}
+    if(Key==EKeys::X)
+    {
+        FDuelAction A;A.Type=TEXT("cancel");Session->Queue((Clock()/20+1)*20,TEXT("player"),A);Status=TEXT("Queued: cancel");return;
+    }
+    if(Key==EKeys::T)
+    {
+        bAutoAttack=!bAutoAttack;
+        FDuelAction A;A.Type=TEXT("auto");A.Enabled=bAutoAttack;Session->Queue((Clock()/20+1)*20,TEXT("player"),A);
+        Status=bAutoAttack?TEXT("Auto attack armed - waiting for a legal target"):TEXT("Auto attack off");return;
+    }
+    const TArray<FKey> Digits={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six};
+    const int32 Digit=Digits.IndexOfByKey(Key);
+    UseHotkey(Digit>=0?FString::FromInt(Digit+1):Key.GetFName().ToString().ToLower());
+}
+void UDuelSceneComponent::StartRound()
+{
+    if(!PC||PC->IsPaused()||IsRunning()){Status=TEXT("Cannot restart an active or paused round");return;}
+    auto* Pawn=Cast<AForestCharacter>(PC->GetPawn());if(!Pawn){Status=TEXT("Player unavailable");return;}
+    const auto* Settings=GetDefault<UDuelSceneSettings>();
+    if(Settings->StepMs!=20||Settings->LimitMs!=120000||Settings->StallMs<20||Settings->DrillMs<20||Settings->VisionCm<=0||Settings->ShiftCm<=0)
+    {Phase=TEXT("fault");Status=TEXT("Invalid scene settings");return;}
+    const auto* Asset=LoadObject<UDuelRulesDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelRules2A.DA_DuelRules2A"));FString Error;
+    const auto Book=Asset?FDuelRuleBook::Load(Asset->CatalogJson,Error):nullptr;
+    if(!Book){Phase=TEXT("fault");Status=TEXT("Rules unavailable: ")+Error;return;}
+    auto ProfileInput=[&](const FString& Job,int32 Focus)
+    {
+        auto O=MakeShared<FJsonObject>(),Stats=MakeShared<FJsonObject>();O->SetStringField(TEXT("job"),Job);
+        for(int32 I=0;I<6;++I)Stats->SetNumberField(SceneData::Stats[I],I==Focus?40:1);
+        O->SetObjectField(TEXT("stats"),Stats);return SceneData::Encode(O);
+    };
+    const auto P=Book->CreateProfile(ProfileInput(PlayerJob,Preset),TEXT("player"),Error);
+    const auto E=Book->CreateProfile(ProfileInput(EnemyJob,EnemyJob==TEXT("swordsman")?0:3),TEXT("enemy"),Error);
+    const auto* Attack=LoadObject<UDuelAttackDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelAttackV2.DA_DuelAttackV2"));
+    if(!P||!E||!Attack){Phase=TEXT("fault");Status=TEXT("V2 profiles / rules unavailable: ")+Error;return;}
+    PC->ClearCombatInput();OnPause();
+    if(Enemy){Enemy->Destroy();Enemy=nullptr;}
+    FActorSpawnParameters Spawn;Spawn.SpawnCollisionHandlingOverride=ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButDontSpawnIfColliding;
+    Enemy=GetWorld()->SpawnActor<AForestCharacter>(AForestCharacter::StaticClass(),Settings->EnemySpawn,FRotator::ZeroRotator,Spawn);
+    if(!Enemy){Phase=TEXT("fault");Status=TEXT("Training spawn is blocked");return;}
+    Enemy->GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn,ECR_Block);
+    Enemy->GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Visibility,ECR_Block);
+    Pawn->GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_Pawn,ECR_Block);
+    Enemy->GetCapsuleComponent()->SetCanEverAffectNavigation(false);
+    if(!Pawn->TeleportTo(Settings->PlayerSpawn,FRotator::ZeroRotator,false,false))
+    {Enemy->Destroy();Enemy=nullptr;Phase=TEXT("fault");Status=TEXT("Player spawn is blocked");return;}
+    FDuelArena Arena;
+    Arena.Position=[this](const FString& A){const APawn* Actor=A==TEXT("player")?PC->GetPawn():Enemy.Get();return FVector2D(Actor->GetActorLocation());};
+    Arena.Move=[this](const FString& A,FVector2D D,bool Commit){return MoveActor(A,D,Commit);};
+    Arena.LineOfSight=[this](const FString& A,const FString& T){return HasLineOfSight(A==TEXT("player")?PC->GetPawn():Enemy.Get(),T==TEXT("player")?PC->GetPawn():Enemy.Get());};
+    auto NewSession=FDuelTraining::Create(Asset->CatalogJson,Attack->AttackJson,P,E,MoveTemp(Arena),Error);
+    if(!NewSession){Phase=TEXT("fault");Status=Error;return;}
+    for(auto* Character:{Pawn,Enemy.Get()}){Character->GetCharacterMovement()->StopMovementImmediately();Character->GetCharacterMovement()->SetComponentTickEnabled(false);Character->ConsumeMovementInputVector();}
+    Session=MoveTemp(NewSession);PlayerProfile=SceneData::Parse(P->SnapshotJson());EnemyProfile=SceneData::Parse(E->SnapshotJson());
+    EventVisibility.Reset();Session->Core().ObserveEvents([this](int32 Index,const FString& A,const FString& T){EventVisibility.Add(Index,(A!=TEXT("enemy")&&T!=TEXT("enemy"))||CanSeeEnemy());});
+    Skills.Reset();OrderedPlayerSkills.Reset();
+    for(const auto Profile:{PlayerProfile,EnemyProfile})for(const auto& V:Profile->GetArrayField(TEXT("skills")))
+    {auto S=V->AsObject();Skills.Add(SceneData::Text(S,TEXT("id")),S);if(Profile==PlayerProfile)OrderedPlayerSkills.Add(S);}
+    auto* Pulse=LoadObject<UMaterialInterface>(nullptr,TEXT("/Game/Rules/M_DuelPulse"));
+    if(Pulse){Pawn->Body->SetMaterial(0,Pulse);Enemy->Body->SetMaterial(0,Pulse);}
+    PlayerTint=Pawn->Body->CreateDynamicMaterialInstance(0);EnemyTint=Enemy->Body->CreateDynamicMaterialInstance(0);
+    Session->MovementInput=[this](const FString& A,int64)->TOptional<FVector2D>{auto* Character=A==TEXT("player")?Cast<AForestCharacter>(PC->GetPawn()):Enemy.Get();Character->GetCharacterMovement()->Velocity=FVector::ZeroVector;if(A!=TEXT("player"))return {};return FVector2D(PC->GetCombatMoveIntent(.02f));};
+    Session->CommandResult=[this](const FString& A,const FDuelAction& Action,const FString& Json)
+    {if(A!=TEXT("player"))return;const auto R=SceneData::Parse(Json);Status=R->GetBoolField(TEXT("ok"))?TEXT("Accepted: ")+(Action.Key.IsEmpty()?Action.Type:SkillLabel(Action.Key)):TEXT("Rejected: ")+R->GetStringField(TEXT("reason"));};
+    Session->ObserveAI=[this](int64 At)
+    {if(bDrill&&At>=NextDrill){const FString Why=Issue(TEXT("enemy"),EnemyJob==TEXT("magician")?TEXT("frost"):TEXT("break"));if(Why==TEXT("resource"))Issue(TEXT("enemy"),TEXT("recover"));NextDrill=At+GetDefault<UDuelSceneSettings>()->DrillMs;}};
+    AccumulatorMs=0;EventCursor=0;NextDrill=0;bAutoAttack=bDrill=false;bFirstFrame=true;
+    PlayerFlash=EnemyFlash=PlayerAvoid=EnemyAvoid=0;FeedbackAge=0;Feedback.Reset();Selected.Reset();
+    Phase=TEXT("running");Status=TEXT("Tab or click the partner to select - F6 toggles practice attacks");
+    ClockReadyFrame=GFrameCounter+1;LastWallTime=FPlatformTime::Seconds();
+    Refresh();
+}
+bool UDuelSceneComponent::HasLineOfSight(const AActor* A,const AActor* B) const
+{
+    if(!A||!B)return false;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(DuelLOS),false);Params.AddIgnoredActor(A);Params.AddIgnoredActor(B);
+    FHitResult Hit;return !GetWorld()->LineTraceSingleByChannel(Hit,A->GetActorLocation()+FVector(0,0,20),B->GetActorLocation()+FVector(0,0,20),ECC_Visibility,Params);
+}
+bool UDuelSceneComponent::CanSeeEnemy() const
+{
+    const APawn* Pawn=PC?PC->GetPawn():nullptr;
+    return Enemy&&Pawn&&FVector::Dist2D(Pawn->GetActorLocation(),Enemy->GetActorLocation())<=GetDefault<UDuelSceneSettings>()->VisionCm&&HasLineOfSight(Pawn,Enemy);
+}
+FString UDuelSceneComponent::Issue(const FString& Actor,const FString& Key)
+{
+    const double Started=FPlatformTime::Seconds();
+    ON_SCOPE_EXIT {const double Ms=(FPlatformTime::Seconds()-Started)*1000;if(Ms>25)UE_LOG(LogTemp,Display,TEXT("Duel slow command %s/%s: %.3fms frame=%llu"),*Actor,*Key,Ms,GFrameCounter);};
+    if(!IsRunning()||!Session||PC->IsPaused())return TEXT("not-running");
+    const FString Id=TEXT("rh:duel/v1/")+Actor+TEXT("/")+Key;
+    auto* S=Skills.Find(Id);if(!S)return TEXT("skill");
+    FString Target=Actor;
+    if(SceneData::Text(*S,TEXT("target"))==TEXT("enemy"))
+    {Target=Actor==TEXT("player")?Selected:TEXT("player");if(Target.IsEmpty())return TEXT("Select a target first");}
+    FDuelAction Action;Action.Key=Key;Action.Target=Target;
+    const auto R=SceneData::Parse(Session->Execute(Actor,Action));
+    return R->GetBoolField(TEXT("ok"))?FString():R->GetStringField(TEXT("reason"));
+}
+void UDuelSceneComponent::UseHotkey(const FString& Key)
+{
+    if(!IsRunning()||PC->IsPaused())return;
+    for(const auto& S:OrderedPlayerSkills)if(SceneData::Text(S,TEXT("hotkey"))==Key)
+    {if(SceneData::Text(S,TEXT("target"))==TEXT("enemy")&&Selected.IsEmpty()){Status=TEXT("Select a target first");return;}FDuelAction A;A.Key=SceneData::Text(S,TEXT("key"));A.Target=Selected;Session->Queue((Clock()/20+1)*20,TEXT("player"),A);Status=TEXT("Queued: ")+SkillLabel(A.Key);return;}
+}
+void UDuelSceneComponent::CycleTarget()
+{
+    if(!IsRunning()||PC->IsPaused()||!Enemy)return;
+    Refresh();FVector2D Point;int32 W,H;PC->GetViewportSize(W,H);
+    const bool OnScreen=PC->ProjectWorldLocationToScreen(Enemy->GetActorLocation(),Point)&&Point.X>=0&&Point.Y>=0&&Point.X<W&&Point.Y<H;
+    const auto E=SceneData::Actor(View,TEXT("enemy"));
+    Selected=DuelSelection::Next({{TEXT("enemy"),FVector::Dist2D(PC->GetPawn()->GetActorLocation(),Enemy->GetActorLocation()),SceneData::Number(E,TEXT("health"))>0,bEnemyVisible,OnScreen}},Selected,GetDefault<UDuelSceneSettings>()->VisionCm);
+    Session->SetTarget(TEXT("player"),Selected);
+    Status=Selected.IsEmpty()?TEXT("No visible target in range"):TEXT("Training partner selected");
+}
+void UDuelSceneComponent::Refresh()
+{
+    if(!Session)return;View=SceneData::Parse(Session->Core().Snapshot(false));
+    const auto P=SceneData::Actor(View,TEXT("player")),E=SceneData::Actor(View,TEXT("enemy"));
+    bEnemyVisible=CanSeeEnemy()&&SceneData::Number(E,TEXT("health"))>0;
+    if(Enemy)Enemy->SetActorHiddenInGame(!bEnemyVisible);
+    if(SceneData::Number(E,TEXT("health"))<=0||SceneData::Number(P,TEXT("health"))<=0)Finish(SceneData::Number(P,TEXT("health"))<=0?TEXT("Defeated - F3 for a new round"):TEXT("Training complete - F3 for a new round"));
+    if(!Session->Core().Fault().IsEmpty()){Phase=TEXT("fault");Status=Session->Core().Fault();bAutoAttack=bDrill=false;PC->StopTraversal();PC->PauseForFocusLoss();}
+}
+void UDuelSceneComponent::Finish(const FString& Why)
+{
+    if(!IsRunning())return;Phase=TEXT("ended");Status=Why;bAutoAttack=bDrill=false;Selected.Reset();PC->ClearCombatInput();if(Session)Session->End();
+    // Ended training has no movement. Keep its fixed-step pose; re-enabling frame
+    // physics here would settle the capsule after death and move a frozen actor.
+    for(auto* Character:{Cast<AForestCharacter>(PC->GetPawn()),Enemy.Get()})if(Character){Character->GetCharacterMovement()->StopMovementImmediately();Character->GetCharacterMovement()->SetComponentTickEnabled(false);}
+}
+void UDuelSceneComponent::OnPause()
+{bFirstFrame=true;ClockReadyFrame=GFrameCounter+1;LastWallTime=FPlatformTime::Seconds();if(Session){Session->ClearPlayerInput();Session->StopMovement();bAutoAttack=Session->AutoEnabled(TEXT("player"));}for(auto Sound:ActiveSounds)if(Sound.IsValid())Sound->Stop();ActiveSounds.Reset();}
+bool UDuelSceneComponent::AllowsMovement() const
+{
+    if(Phase==TEXT("ready"))return true;
+    if(!IsRunning()||!Session)return false;const auto P=Session->Core().DefenseState(TEXT("player"));return P.Alive&&!P.Controlled;
+}
+void UDuelSceneComponent::TickComponent(float Delta,ELevelTick Tick,FActorComponentTickFunction* Fn)
+{
+    Super::TickComponent(Delta,Tick,Fn);const double Wall=FPlatformTime::Seconds(),Elapsed=Wall-LastWallTime;LastWallTime=Wall;
+    if(!PC||!IsRunning()||PC->IsPaused())return;
+    // The next engine Delta still contains synchronous initialization/pause time.
+    // Establish a fresh frame boundary before admitting any combat time.
+    if(GFrameCounter<=ClockReadyFrame){bFirstFrame=false;return;}
+    if(bFirstFrame){bFirstFrame=false;return;}
+    const auto* S=GetDefault<UDuelSceneSettings>();
+    if(!FMath::IsFinite(Delta)||Delta<0||Delta*1000>S->StallMs||Elapsed*1000>S->StallMs||AccumulatorMs+Delta*1000>S->StallMs)
+    {UE_LOG(LogTemp,Display,TEXT("Duel frame stall: delta=%.3fms wall=%.3fms clock=%lld"),Delta*1000,Elapsed*1000,Clock());PC->PauseForFocusLoss();Status=TEXT("Frame stall - paused safely. Enter to continue");return;}
+    AccumulatorMs+=double(Delta)*1000;FeedbackAge+=Delta;
+    PlayerFlash=FMath::Max(0.f,PlayerFlash-Delta);EnemyFlash=FMath::Max(0.f,EnemyFlash-Delta);
+    if(PlayerTint)PlayerTint->SetVectorParameterValue(TEXT("BaseColor"),PlayerFlash>0?FLinearColor(2,2,2):FLinearColor(.12f,.45f,.55f));
+    if(EnemyTint)EnemyTint->SetVectorParameterValue(TEXT("BaseColor"),EnemyFlash>0?FLinearColor(2,2,2):FLinearColor(.7f,.22f,.12f));
+    PlayerAvoid=FMath::Max(0.f,PlayerAvoid-Delta);EnemyAvoid=FMath::Max(0.f,EnemyAvoid-Delta);
+    for(const FString A:{TEXT("player"),TEXT("enemy")})
+    {
+        auto* Character=A==TEXT("player")?Cast<AForestCharacter>(PC->GetPawn()):Enemy.Get();const auto Facing=Session->Facing(A);
+        Character->SetActorRotation(FVector(Facing,0).Rotation());
+        const float Age=A==TEXT("player")?PlayerAvoid:EnemyAvoid;const bool Parry=A==TEXT("player")?PlayerParry:EnemyParry;
+        // Mesh-only lean: no capsule displacement, camera impulse, or gameplay pause.
+        Character->Body->SetRelativeRotation(FRotator(0,0,Age>0?FMath::Sin(Age/.22f*PI)*(Parry?12:-22):0));
+    }
+    const int64 Advance=FMath::FloorToInt64(AccumulatorMs);if(Advance<=0)return;AccumulatorMs-=Advance;FString Error;
+    if(!Session->AdvanceTo(FMath::Min<int64>(S->LimitMs,Clock()+Advance),Error)){Phase=TEXT("fault");Status=Error;PC->StopTraversal();PC->PauseForFocusLoss();return;}
+    Refresh();ConsumeEvents();if(!AllowsMovement())PC->StopTraversal();if(Clock()>=S->LimitMs)Finish(TEXT("Time limit - F3 for a new round"));
+}
+void UDuelSceneComponent::ConsumeEvents()
+{
+    if(!Session)return;FString Error;TArray<TSharedPtr<FJsonValue>> Events;int32 VisibleIndex=EventCursor;
+    FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Session->Core().EventsSince(EventCursor,Error)),Events);EventCursor=Session->Core().EventCount();
+    for(const auto& V:Events)
+    {
+        const auto E=V->AsObject();const FString Type=SceneData::Text(E,TEXT("type")),Actor=SceneData::Text(E,TEXT("actorId"));
+        FString Target,Skill,Detail;E->TryGetStringField(TEXT("targetId"),Target);E->TryGetStringField(TEXT("skillId"),Skill);E->TryGetStringField(TEXT("detail"),Detail);
+        // Public feedback never exposes a hidden opponent through text, flash or audio.
+        // Geometry remains authoritative for the terminal damage/death batch too.
+        // Refresh hides a dead model, but must not hide its visible final hit.
+        const bool Visible=EventVisibility.FindRef(VisibleIndex);EventVisibility.Remove(VisibleIndex++);if(!Visible)continue;
+        if(Type==TEXT("damage")){if(Target==TEXT("player"))PlayerFlash=.14f;else EnemyFlash=.14f;Tone(Actor==TEXT("player")?660:220);}
+        else if(Type==TEXT("attack-dodged")||Type==TEXT("attack-parried"))
+        {const bool Parry=Type==TEXT("attack-parried");if(Target==TEXT("player")){PlayerAvoid=.22f;PlayerParry=Parry;}else{EnemyAvoid=.22f;EnemyParry=Parry;}Tone(Parry?1100:550);}
+        else if(Type==TEXT("cast-started"))Tone(440);
+        else if(Type==TEXT("modifier-applied"))Tone(880);
+        else if(Type==TEXT("control-applied")||Type==TEXT("interrupted"))Tone(330);
+        if(Type!=TEXT("cast-launched"))
+        {Feedback=(Actor==TEXT("player")?TEXT("You: "):TEXT("Partner: "))+Type+(Detail.IsEmpty()?TEXT(""):TEXT("  ")+Detail);FeedbackAge=0;}
+        if(Type==TEXT("attack-dodged")||Type==TEXT("attack-parried"))Feedback=FString(Target==TEXT("player")?TEXT("You: "):TEXT("Partner: "))+(Type==TEXT("attack-parried")?TEXT("PARRY - attack blocked"):TEXT("DODGE - attack avoided"));
+        if(IsRunning()&&Type==TEXT("cast-failed")&&Actor==TEXT("player"))Status=TEXT("Cast failed: ")+Detail;
+    }
+}
+void UDuelSceneComponent::Tone(float Frequency)
+{
+    ++SoundRequests;
+    auto* Sound=NewObject<USoundWaveProcedural>(this);Sound->SetSampleRate(22050);Sound->NumChannels=1;Sound->Duration=.09f;Sound->bLooping=false;
+    TArray<int16> PCM;PCM.SetNum(1984);
+    for(int32 I=0;I<PCM.Num();++I)PCM[I]=int16(FMath::Sin(2*PI*Frequency*I/22050)*4000*(1-double(I)/PCM.Num()));
+    Sound->QueueAudio(reinterpret_cast<const uint8*>(PCM.GetData()),PCM.Num()*sizeof(int16));
+    if(auto* Audio=UGameplayStatics::SpawnSound2D(this,Sound,.35f))
+    {
+        ActiveSounds.RemoveAll([](auto P){return !P.IsValid();});ActiveSounds.Add(Audio);
+        FTimerHandle Handle;TWeakObjectPtr<UAudioComponent> Weak=Audio;
+        GetWorld()->GetTimerManager().SetTimer(Handle,[Weak](){if(Weak.IsValid())Weak->Stop();},.12f,false);
+    }
+}
+TOptional<FVector2D> UDuelSceneComponent::MoveActor(const FString& Actor,FVector2D Delta,bool Commit)
+{
+    auto* A=Actor==TEXT("player")?Cast<AForestCharacter>(PC->GetPawn()):Enemy.Get();if(!A||Delta.ContainsNaN())return {};
+    const FVector Start=A->GetActorLocation();FVector End=Start+FVector(Delta,0);
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(DuelShift),false);Params.AddIgnoredActor(A);FHitResult Hit;
+    const auto Shape=FCollisionShape::MakeCapsule(A->GetCapsuleComponent()->GetScaledCapsuleRadius(),A->GetCapsuleComponent()->GetScaledCapsuleHalfHeight());
+    if(GetWorld()->SweepSingleByChannel(Hit,Start,End,FQuat::Identity,ECC_Pawn,Shape,Params))End=FMath::Lerp(Start,End,FMath::Max(0.f,Hit.Time-.01f));
+    const auto* Nav=FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());FNavLocation Ground;
+    if(!Nav)return {};
+    if(!Nav->ProjectPointToNavigation(End,Ground,FVector(25,25,150))||FVector::Dist2D(End,Ground.Location)>25)return FVector2D(Start);
+    FVector NavHit;if(UNavigationSystemV1::NavigationRaycast(PC,A->GetNavAgentLocation(),Ground.Location,NavHit))return FVector2D(Start);
+    End.Z=Ground.Location.Z+A->GetCapsuleComponent()->GetScaledCapsuleHalfHeight()+2;
+    if(Commit){A->SetActorLocation(End,true,&Hit);A->GetCharacterMovement()->Velocity=(A->GetActorLocation()-Start)/.02f;return FVector2D(A->GetActorLocation());}
+    return FVector2D(End);
+}
+FString UDuelSceneComponent::Snapshot() const{return Session?Session->Core().Snapshot():TEXT("{}");}
+FString UDuelSceneComponent::RngSnapshot() const{return Session?Session->RngSnapshot():TEXT("{}");}
+FString UDuelSceneComponent::QueryTrace() const{return Session?Session->Core().EligibilityTrace():TEXT("[]");}
+FString UDuelSceneComponent::TrainingTrace() const{return Session?Session->Trace():TEXT("[]");}
+FVector2D UDuelSceneComponent::RuleFacing(const FString& A) const{return Session?Session->Facing(A):FVector2D::ZeroVector;}
+int64 UDuelSceneComponent::Clock() const{return Session?Session->Core().Time():0;}
+TSharedPtr<FJsonObject> UDuelSceneComponent::PublicPlayer() const
+{const auto P=SceneData::Actor(View,TEXT("player"));return P?SceneData::Parse(SceneData::Encode(P)):nullptr;}
+TSharedPtr<FJsonObject> UDuelSceneComponent::PublicEnemy() const
+{
+    if(!bEnemyVisible)return {};const auto E=SceneData::Actor(View,TEXT("enemy"));if(!E)return {};
+    auto Public=MakeShared<FJsonObject>();Public->SetNumberField(TEXT("healthRatio"),SceneData::Number(E,TEXT("health"))/EnemyProfile->GetObjectField(TEXT("profile"))->GetObjectField(TEXT("quantities"))->GetNumberField(TEXT("health")));
+    Public->SetField(TEXT("cast"),E->TryGetField(TEXT("cast")));Public->SetArrayField(TEXT("auras"),E->GetArrayField(TEXT("auras")));return SceneData::Parse(SceneData::Encode(Public));
+}
+TArray<TSharedPtr<FJsonObject>> UDuelSceneComponent::PlayerSkills() const{return OrderedPlayerSkills;}
+double UDuelSceneComponent::SkillReadyIn(const TSharedPtr<FJsonObject>& S) const
+{
+    const auto P=PublicPlayer();if(!P)return 0;double End=0;P->GetObjectField(TEXT("cooldowns"))->TryGetNumberField(S->GetStringField(TEXT("id")),End);
+    if(S->GetNumberField(TEXT("gcdMs"))>0)End=FMath::Max(End,P->GetNumberField(TEXT("gcdUntil")));return FMath::Max(0.0,End-Clock());
+}
+FString UDuelSceneComponent::SkillLabel(const FString& K) const
+{
+    const TMap<FString,FString> Names={{TEXT("break"),TEXT("Strike")},{TEXT("frost"),TEXT("Frost")},{TEXT("fire"),TEXT("Fire")},{TEXT("guard"),TEXT("Guard")},{TEXT("control"),TEXT("Stun")},{TEXT("interrupt"),TEXT("Interrupt")},{TEXT("recover"),TEXT("Recover")},{TEXT("release"),TEXT("Release")},{TEXT("shift"),TEXT("Shift")},{TEXT("burst"),TEXT("Burst")},{TEXT("basic"),TEXT("Auto")}};
+    return Names.FindRef(K);
+}

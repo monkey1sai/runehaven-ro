@@ -1,0 +1,230 @@
+Log started at 10/22/2026 17:22:22 (2026-10-22T09:22:22Z)
+Resolved project argument D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Setting temp directory to 'C:\Users\IOT\AppData\Local\Temp\UnrealBuildTool\a1aafa2e'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "D:\Epic Games\UE_5.8\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -WaitMutex -NoHotReload -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+
+Executing up to 4 actions based on MaxProcessorCount override
+Creating makefile for RunehavenEditor (no existing makefile)
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Compiler: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe
+Linker: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Library Manager: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Resource Compiler: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe
+Resource Converter: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cvtres.exe
+Using EngineIncludeOrderVersion.Unreal5_8 for target RunehavenEditor.Target.cs
+Building UnrealEditor - RunehavenEditor - Win64 - Development
+VerseVMBytecodeGenerator.Generate, generating CPP headers in: 'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodeOps.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodesAndCaptures.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMMakeCapturesFuncs.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMCaptureSwitch.gen.h'
+Found 5 shared PCH headers (listed in order of preference):
+	UnrealEd
+	Engine
+	Slate
+	CoreUObject
+	Core
+Parsing headers for RunehavenEditor
+  Running Internal UnrealHeaderTool D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\RunehavenEditor\RunehavenEditor.uhtmanifest -WarningsAsErrors -installed
+UHT compiled-in object format Default
+Step - Parse Headers
+Reading engine version from file: D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Launch\Resources\Version.h
+Got engine version 5.8.4
+Step - Populate symbol table
+Step - Exports
+       Exporter Stats skipped
+       Exporter Json skipped
+       Running exporter CodeGen
+UHT processed RunehavenEditor in 2.0043343 seconds (4 generated files written)
+Checking for live coding mutex: Global\LiveCoding_D++Epic Games+UE_5.8+UE_5.8+Engine+Binaries+Win64+UnrealEditor.exe
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 9 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 53.58 GB/146.6 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 3915101569 used. Action: Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp ()
+Cache bucket 3585043502 used. Action: Compile [x64] ForestGame.cpp ()
+Cache bucket 1707363179 used. Action: Compile [x64] Module.Runehaven.gen.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-Runehaven.lib ()
+Cache bucket 2611342960 used. Action: Compile Resource [x64] Default.rc2 ()
+All processes queued
+[1/9] Compile Resource [x64] Default.rc2 [NoUba]
+[2/9] Compile [x64] SharedPCH.UnrealEd.Project.ValApi.ValExpApi.Cpp20.cpp [NoUba]
+[3/9] Compile [x64] Runehaven.cpp [NoUba]
+[4/9] Compile [x64] Module.Runehaven.gen.cpp [NoUba]
+[5/9] Compile [x64] PerModuleInline.gen.cpp [NoUba]
+[6/9] Compile [x64] ForestGame.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(36,53): error C4458: 'Mesh' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ￦ﾜﾃ￩ﾚﾱ￨ﾗﾏ￩ﾡﾞ￥ﾈﾥ￦ﾈﾐ￥ﾓﾡ
+    auto Part = [&](const TCHAR* Name, UStaticMesh* Mesh, FVector Location, FVector Scale)
+                                                    ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Character.h(352,37): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'ACharacter::Mesh' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+	TObjectPtr<USkeletalMeshComponent> Mesh;
+	                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(129,11): error C4458: 'Pawn' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ￦ﾜﾃ￩ﾚﾱ￨ﾗﾏ￩ﾡﾞ￥ﾈﾥ￦ﾈﾐ￥ﾓﾡ
+    auto* Pawn = GetPawn();
+          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Controller.h(71,20): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'AController::Pawn' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+	TObjectPtr<APawn> Pawn;
+	                  ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(129,16): error C3535: ￧ﾄﾡ￦ﾳﾕ￦ﾎﾨ￧ﾮﾗ 'auto *' (￤ﾾﾆ￨ﾇﾪ 'TObjectPtr<APawn>') ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ
+    auto* Pawn = GetPawn();
+               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(129,16): error C2440: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'TObjectPtr<APawn>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ '<error type> *'
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(129,16): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(136,19): error C2737: 'Start': ￥﾿ﾅ￩ﾠﾈ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ const ￧ﾉﾩ￤ﾻﾶ
+    const FVector Start = Pawn->GetActorLocation() + FVector(0,0,40);
+                  ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(153,15): error C4458: 'Character' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ￦ﾜﾃ￩ﾚﾱ￨ﾗﾏ￩ﾡﾞ￥ﾈﾥ￦ﾈﾐ￥ﾓﾡ
+    if (auto* Character = Cast<ACharacter>(GetPawn()))
+              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Controller.h(82,25): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'AController::Character' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+	TObjectPtr<ACharacter> Character;
+	                       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(170,50): error C4458: 'Viewport' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ￦ﾜﾃ￩ﾚﾱ￨ﾗﾏ￩ﾡﾞ￥ﾈﾥ￦ﾈﾐ￥ﾓﾡ
+void UForestViewportClient::LostFocus(FViewport* Viewport)
+                                                 ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Engine\Classes\Engine\GameViewportClient.h(696,19): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UGameViewportClient::Viewport' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+		FSceneViewport* Viewport;
+		                ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(182,41): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawRect(FLinearColor(.02,.055,.045,.88),24,24,365,92);
+                                        ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(182,36): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawRect(FLinearColor(.02,.055,.045,.88),24,24,365,92);
+                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(182,31): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawRect(FLinearColor(.02,.055,.045,.88),24,24,365,92);
+                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(182,27): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawRect(FLinearColor(.02,.055,.045,.88),24,24,365,92);
+                          ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(183,70): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawText(TEXT("RUNEHAVEN  /  FOREST EDGE"), FLinearColor(.95,.86,.57),40,36,GEngine->GetMediumFont(),1.f);
+                                                                     ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(183,66): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawText(TEXT("RUNEHAVEN  /  FOREST EDGE"), FLinearColor(.95,.86,.57),40,36,GEngine->GetMediumFont(),1.f);
+                                                                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(183,62): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawText(TEXT("RUNEHAVEN  /  FOREST EDGE"), FLinearColor(.95,.86,.57),40,36,GEngine->GetMediumFont(),1.f);
+                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(185,143): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawText(FString::Printf(TEXT("F2  Flow light: %s"),Controller && Controller->IsLightEnabled()?TEXT("ON"):TEXT("OFF")),FLinearColor(.6,.9,.82),40,86,GEngine->GetSmallFont());
+                                                                                                                                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(185,140): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawText(FString::Printf(TEXT("F2  Flow light: %s"),Controller && Controller->IsLightEnabled()?TEXT("ON"):TEXT("OFF")),FLinearColor(.6,.9,.82),40,86,GEngine->GetSmallFont());
+                                                                                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(185,137): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    DrawText(FString::Printf(TEXT("F2  Flow light: %s"),Controller && Controller->IsLightEnabled()?TEXT("ON"):TEXT("OFF")),FLinearColor(.6,.9,.82),40,86,GEngine->GetSmallFont());
+                                                                                                                                        ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(189,43): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        DrawRect(FLinearColor(.02,.05,.04,.94),X,Y,420,110);
+                                          ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(189,39): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        DrawRect(FLinearColor(.02,.05,.04,.94),X,Y,420,110);
+                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(189,35): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        DrawRect(FLinearColor(.02,.05,.04,.94),X,Y,420,110);
+                                  ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(189,31): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        DrawRect(FLinearColor(.02,.05,.04,.94),X,Y,420,110);
+                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(190,54): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        DrawText(TEXT("PAUSED"),FLinearColor(.95,.86,.57),X+160,Y+18,GEngine->GetMediumFont(),1.3f);
+                                                     ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(190,50): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        DrawText(TEXT("PAUSED"),FLinearColor(.95,.86,.57),X+160,Y+18,GEngine->GetMediumFont(),1.3f);
+                                                 ^
+ Compile [x64] ForestGame.cpp [NoUba]: Exited with error code 2 . The build will fail.
+ Compile [x64] ForestGame.cpp [NoUba]: WorkingDirectory D:\Epic Games\UE_5.8\UE_5.8\Engine\Source
+ Compile [x64] ForestGame.cpp [NoUba]: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe @"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/ForestGame.cpp.obj.rsp" 
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(190,46): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        DrawText(TEXT("PAUSED"),FLinearColor(.95,.86,.57),X+160,Y+18,GEngine->GetMediumFont(),1.3f);
+                                             ^
+
+Total time in Unreal Build Accelerator local executor: 58.92 seconds
+CompilationResultException: OtherCompilationError
+   at UnrealBuildTool.ActionGraph.InternalExecuteActions(ActionExecutor Executor, List`1 ActionsToExecute, ILogger Logger)
+   at UnrealBuildTool.ActionGraph.ExecuteActionsAsync(BuildConfiguration BuildConfiguration, List`1 ActionsToExecute, List`1 TargetDescriptors, ILogger Logger, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.BuildAsync(List`1 Targets, BuildConfiguration BuildConfiguration, BuildOptions Options, FileReference WriteOutdatedActionsFile, CppDependencyCache cppDependencyCache, ILogger Logger, String ActionTypeFilter, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.UnrealBuildTool.Main(String[] ArgumentsArray)
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.239 Main
+   0.011          [  0.011]  +0.069 Apply XmlConfig
+   0.083          [  0.083]  +0.043 AddTelemetry
+   0.138          [  0.138]  +0.101 RegisterPlatforms
+[  0.259]  +0.022 ParseCommandLine
+[  0.328]  +0.045 EngineRulesPlugins
+[  0.376]  +3.295 EngineRulesFetchDirs
+[  3.677]  +0.007 EngineRulesAssembly
+[  3.685]  +0.000 ProgramRulesAssembly
+[  3.686]  +0.002 ProjectRulesAssembly
+[  3.688]  +0.202 CreateTargetRules
+[  3.932]  +0.002 CppDependencyCache
+[  3.942] +13.643 RunehavenEditor Win64 Development
+   3.942          [  0.000]  +0.517 <unknown>
+   4.460          [  0.517] +11.247 UHTModules
+  15.707          [ 11.764]  +0.213 <unknown>
+  15.921          [ 11.978]  +0.763 UHTManifest
+  16.684          [ 12.741]  +2.009 UHT
+  16.684            12.741          [  0.000]  +0.891 <unknown>
+  17.576            13.633          [  0.891]  +0.000 WaitOnWrites
+  17.587            13.644          [  0.902]  +0.838 SavingMakefile
+  18.425            14.482          [  1.740]  +0.269 <unknown>
+[ 17.586]  +1.109 <unknown>
+[ 18.695]  +0.016 UHTTimestamps
+[ 18.715]  +0.000 CppDependencyCache
+[ 18.715]  +0.041 Preparing ActionGraph
+  18.726          [  0.010]  +0.004 LinkActions
+  18.730             0.014          [  0.004]  +0.000 DetectActionGraphCycles
+  18.731          [  0.015]  +0.000 GatherPrerequisiteActions
+  18.732          [  0.016]  +0.000 CppDependencyCacheWait
+  18.733          [  0.017]  +0.012 GatherOutdatedActions
+  18.748          [  0.032]  +0.002 LinkActions
+  18.748             0.032          [  0.000]  +0.000 DetectActionGraphCycles
+  18.752          [  0.036]  +0.000 DeleteOutdatedProducedItems
+  18.752          [  0.037]  +0.003 SaveActionHistory
+  18.756          [  0.040]  +0.000 CreateDirectoriesForProducedItems
+[ 18.768]  +0.252 GarbageCollect
+[ 19.020] +58.674 <unknown>
+[ 77.695]  +0.000 DisconnectCache
+[ 77.698]  +0.000 SaveCasTable
+[ 77.702]  +0.059 Saving caches
+[ 77.772]  +0.001 TelemetryService.FlushEvents
+[ 77.774]
+
+Result: Failed (OtherCompilationError)
+Total execution time: 77.77 seconds

@@ -1,0 +1,74 @@
+#pragma once
+#include "CoreMinimal.h"
+#include "Engine/DataAsset.h"
+#include "DuelBrain.generated.h"
+
+UCLASS(BlueprintType)
+class UDuelTacticsDataAsset : public UDataAsset
+{
+    GENERATED_BODY()
+public:
+    UPROPERTY(EditAnywhere,Category="Generated Rules") FString TacticsJson;
+};
+
+enum class EDuelStyle:uint8 {Aggressive,Defensive,Deceptive};
+class FDuelTactics final
+{
+public:
+    static TSharedPtr<const FDuelTactics> Load(const FString& Json,FString& Error);
+    double Number(const TCHAR* Key) const{return Numbers.FindChecked(Key);}
+    const TArray<FVector2D>& Points(const TCHAR* Key) const{return Locations.FindChecked(Key);}
+    int64 Reaction(EDuelStyle Style) const;
+    static FString Name(EDuelStyle Style);
+private:
+    TMap<FString,double> Numbers;
+    TMap<FString,TArray<FVector2D>> Locations;
+};
+struct FDuelObservedCast {FString Key;int64 StartedAt=0,EndsAt=0;bool Interruptible=false;};
+struct FDuelPublicEnemy
+{
+    FVector2D Position=FVector2D::ZeroVector;
+    double HealthRatio=1;
+    bool Controlled=false,Burst=false,Guard=false;
+    TOptional<FDuelObservedCast> Cast;
+};
+struct FDuelOwnSkill {bool Ready=false;double RangeCm=0;};
+// Detached values only. Deliberately no enemy resources/cooldowns, world or RNG.
+struct FDuelObservation
+{
+    int64 Now=0;
+    bool Sword=false,Controlled=false,Auto=false;
+    double HealthRatio=1,ResourceRatio=1;
+    FVector2D Position=FVector2D::ZeroVector,Direction=FVector2D::ZeroVector;
+    TOptional<FDuelObservedCast> Cast;
+    TMap<FString,FDuelOwnSkill> Skills;
+    TOptional<FDuelPublicEnemy> Enemy;
+};
+struct FDuelAIAction
+{
+    FString Type=TEXT("cast"),Key;
+    FVector2D Direction=FVector2D::ZeroVector;
+    TOptional<FVector2D> Destination;
+    bool Enabled=false;
+};
+struct FDuelDecision {FDuelAIAction Action;FString Reason;int64 PerceivedAt=0,Due=0;};
+class FDuelBrain final
+{
+public:
+    FDuelBrain(EDuelStyle InStyle,TSharedPtr<const FDuelTactics> InConfig);
+    TOptional<FDuelDecision> Tick(const FDuelObservation& Observation);
+    TOptional<FDuelDecision> Pending() const{return PendingDecision;}
+    TOptional<FVector2D> Remembered() const{return LastSeen;}
+    FString Fault() const{return Error;}
+    void Reset();
+private:
+    TOptional<FDuelDecision> Choose(const FDuelObservation& O);
+    EDuelStyle Style;
+    TSharedPtr<const FDuelTactics> Config;
+    TOptional<FDuelDecision> PendingDecision;
+    TOptional<FVector2D> LastSeen,CoverDestination;
+    int64 LastSeenAt=0,LastNow=-1,CastSeen=-1,BaitUntil=0,NextBaitAt=0;
+    int32 DamageCasts=0;
+    bool Fake=false;
+    FString NextSchool=TEXT("frost"),Error;
+};

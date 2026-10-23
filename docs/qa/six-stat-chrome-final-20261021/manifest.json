@@ -1,0 +1,278 @@
+{
+  "base": "bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f",
+  "branch": "codex/combat-greybox-20261021",
+  "tab": "1345573796",
+  "url": "http://127.0.0.1:5186/combat.html",
+  "code": "ACCEPT_UNCHANGED",
+  "tests": "214 PASS from prior unchanged candidate, not rerun",
+  "functional": "BOUNDED_PASS",
+  "console": "CAPTURED_ERROR_WARN_ZERO",
+  "performance": "FAIL",
+  "audio": "UNVERIFIED",
+  "overall": "HELD",
+  "chromeRecovery": {
+    "budget": 5,
+    "used": 5,
+    "remaining": 0,
+    "newTab": "SUCCESS",
+    "furtherRecovery": "STOPPED"
+  },
+  "priorManifest": {
+    "path": "docs/qa/six-stat-pvp-20261021/manifest.json",
+    "sha256": "D0729F7592A3246DF3A95FAE6A98BE12F7EAFA38EE853C439FE56A89CA053169",
+    "currentTaskHistoricalPath": "docs/qa/six-stat-chrome-final-20261021/inputs/current-task-before.md"
+  },
+  "candidateFiles": [
+    {
+      "path": "combat.html",
+      "bytes": 6973,
+      "sha256": "03652DA0D65ACB06A4F9076A9E684D0E7FCCB7D09AA93B374CA58002F8AB6651"
+    },
+    {
+      "path": "docs/gdd/10_six_stat_pvp.md",
+      "bytes": 4400,
+      "sha256": "5064F6695E12D80907E718839F43F4C28B64AA88C7029FC484D296D00106F392"
+    },
+    {
+      "path": "src/config/archStudy.ts",
+      "bytes": 997,
+      "sha256": "926DABE1B3E86050AA8045F67A9BE297B4A5DEA4CCD9FED4745F91B2DE17BCB9"
+    },
+    {
+      "path": "src/config/sixStatPvp.ts",
+      "bytes": 1058,
+      "sha256": "4258B371A9316F84F0F6FEC42C284AA50B8BB1BAF96EDD3EFE1B59B5022F170F"
+    },
+    {
+      "path": "src/systems/archStudy/events.ts",
+      "bytes": 1189,
+      "sha256": "AA584464FA89E8D1758C1A97C87D73B3EE7501F3785A229FDD5FDCEAA700720A"
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "bytes": 3931,
+      "sha256": "BFC4072D0663121BF63506DE04EC42ABFD4210D6E10D160C97499087FD9BBFDF"
+    },
+    {
+      "path": "src/systems/archStudy/sixStatPolicy.ts",
+      "bytes": 3929,
+      "sha256": "94EB19183A334198E86DECB842FFCBF1268F97638034C08A910103A6CB0E75F3"
+    },
+    {
+      "path": "src/systems/archStudy/space.ts",
+      "bytes": 2766,
+      "sha256": "6E96AEE3431C4D064FD94886829BC05CBBBBDFEF5A87B015DA0F9C3E7CBD7E89"
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "bytes": 7424,
+      "sha256": "069EC2F8EF28FD2E37E210536EE08C3EA99D10D425681BB31E5D61973CD07508"
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "bytes": 14754,
+      "sha256": "29D33710A2DE3ECEB72FF52C867EAE8D05C808E5729AE5AE158C9BE14620C75A"
+    },
+    {
+      "path": "src/ui/combat-greybox/main.ts",
+      "bytes": 23138,
+      "sha256": "3E45330E37232CB99D190BC1E0D1CE6CCDA1CFA071D30A039DDDC1A618AE5BF5"
+    },
+    {
+      "path": "src/ui/combat-greybox/session.ts",
+      "bytes": 6247,
+      "sha256": "A3F698C34046F072444EFE3B2BC47C33D63A301434B76BF66D11F49E92EDD4F7"
+    },
+    {
+      "path": "src/ui/combat-greybox/style.css",
+      "bytes": 6808,
+      "sha256": "56A665C9BBD11DC7DCE45FD3599549594EC5D39050882643C344A8C6821A0856"
+    },
+    {
+      "path": "tests/unit/sixStatPvp.test.ts",
+      "bytes": 12034,
+      "sha256": "74B9D141E90400144FA4CC7AD55880D921B061F1250D2539F00AB5AAFCC6723D"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/inputs/current-task-before.md",
+      "bytes": 39466,
+      "sha256": "D04F2A346E6B0C2F136959579E356CB27A3596834E9596E57AA1300F9C2D205E"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-events-visible.txt",
+      "bytes": 211,
+      "sha256": "D05CF0B6BB2656CC8135F0CE170DFFFD9ADE8EEE357329EAF88A1328315308C9"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-events.txt",
+      "bytes": 5992,
+      "sha256": "F9300B4F69DFEAFAE0F8DF23776A13D19B48A12454133B4779D748652884ECD3"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-paused.txt",
+      "bytes": 5992,
+      "sha256": "9F347D047BE02025DBBCA3C1BCC1D480E781BE47508738AE2123786F16D83208"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-ready.txt",
+      "bytes": 5844,
+      "sha256": "AFB2401548BAA162F9C62B3C1A3999E2AA7203E98C87139617DAAB78E8CC053E"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-running.txt",
+      "bytes": 5846,
+      "sha256": "DEBAF61DF9EF173306CE5D38608BBE43E18106547C1EE9B85A73828342EAF602"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/console-final.json",
+      "bytes": 2,
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/console.json",
+      "bytes": 2,
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/int-cast.txt",
+      "bytes": 5887,
+      "sha256": "0BBD6EFCB4621766DC54BF90F87992304E50C2C13DE82E117FCE263B42800761"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/int-events-visible.txt",
+      "bytes": 216,
+      "sha256": "01C10B1E3C4A738631BAFC7880CE274C6319B467120C45A3E75197AC445FA599"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/int-paused.txt",
+      "bytes": 6000,
+      "sha256": "1DF0E1788665B9D58CC8FFA523553D6368E2C2D520475712F058A6995F45B876"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/int-ready.txt",
+      "bytes": 5875,
+      "sha256": "BAED755CCDF934332DC2B61CB50D9D51C956A36B2E66DC166D006B5B09CD0D44"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-active-events.txt",
+      "bytes": 237,
+      "sha256": "E7F760F7A44D28B3AF9EFBC338DE7F833DDEC8009AB52C43524ABD23C0AFAAD8"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-active.txt",
+      "bytes": 5918,
+      "sha256": "9D41C4282EE63B80236FA9C4D73531A29CDC523846850F7199A925E7A7D2A184"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-critical-events.txt",
+      "bytes": 216,
+      "sha256": "D359761DA188985228B084308BC645B1B90B8F1C5030CDC080DD7DD251DF2494"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-events-1.txt",
+      "bytes": 129,
+      "sha256": "6C5BF1EAFA4A657D54E22532F3A04CCB1C21ABACB07D4E50C482E310E0193DC0"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-events-2.txt",
+      "bytes": 225,
+      "sha256": "23767C94321339A39177A07E7F592F0101E71145F63D17F4D0DFBCDFFFBDE9A6"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-final.txt",
+      "bytes": 5979,
+      "sha256": "A9DC2CE103551F2A0180457D938FD474C8A1347DA0A39E1CFF2504B56D778048"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-paused-1.txt",
+      "bytes": 5982,
+      "sha256": "50DA961491608ECA7EC745759A42B762FA9E9C855AB0CDC43F82C16E59CBFBF9"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-paused-2.txt",
+      "bytes": 5965,
+      "sha256": "90BF42886EF1A1284E3088EEFBEAD002EA06769FAC83735447B73C5C5B215FAA"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-ready.txt",
+      "bytes": 5838,
+      "sha256": "D389EBC749346E355A547B0EB07DA384EADB2B44638B8A100420C0E142C98BFE"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/vit-events-visible.txt",
+      "bytes": 221,
+      "sha256": "05908D8138B38F2BEB588FA41BE9D26620AF69726277DF8FE0C418F406566839"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/vit-paused.txt",
+      "bytes": 5963,
+      "sha256": "201DD2E6C050E3387C0440584B5F8C48CFCDD0E9F16530D2E6A7E03356C3B17D"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/vit-ready.txt",
+      "bytes": 5837,
+      "sha256": "C8F18D22CC45EF315A2A488F479731AFE24C4814CC0C27D53CE9FBA7DC9614E8"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/README.md",
+      "bytes": 5786,
+      "sha256": "244A463E9EED646E5157104C54DAAC1E461E31F9217D9065BAC9523263956A49"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/agi-events.jpg",
+      "bytes": 66880,
+      "sha256": "1C8715F9C238A5750BC04B4DA1647C7AF68A98048479F7CD23C5FB2C74728C6E"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/agi.jpg",
+      "bytes": 92452,
+      "sha256": "A359F9526669851454687B35853A74A7BE9FAF24ED897B35A388EC1F2AD5C9CF"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/final-critical-log.jpg",
+      "bytes": 67733,
+      "sha256": "1CF6CE4DF49351EF76FE15913B652AD2A4E2CAB178D7177F1DA4240F209E92A5"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/final-luk-performance.jpg",
+      "bytes": 91623,
+      "sha256": "A8A3E236C23AA1D4977A0D731ED6319DB6C4541C2D548940260FAAE17FD8D4E4"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/int-events.jpg",
+      "bytes": 67042,
+      "sha256": "EFE2F01A5B0FF97303326C11CCA5B2925FF6757F28287E144DC736F4805F6044"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-active.jpg",
+      "bytes": 70583,
+      "sha256": "90395CFD3D6034E0C2DF8E5B9A9432FFB79A20B5119EA92D68440076A66761D0"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-events-1.jpg",
+      "bytes": 65314,
+      "sha256": "7007772AE35B3DE915F96C84992C4FC8DF48E7E2222C983F06BE1AD4BACBFC0D"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-events-2.jpg",
+      "bytes": 67222,
+      "sha256": "3BA942E58B27183FC4B47D1BA5FCF16C866A948B04ECEB9AA9170161440975D5"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/vit-events.jpg",
+      "bytes": 67062,
+      "sha256": "EB526FC5A50F17A1137E59F37316CEC2FE7CD05A4F828172B8D96B16A63B63EA"
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/verification.json",
+      "bytes": 11406,
+      "sha256": "50DDB65683EB008866BFAADB9B7539FC9F831AD711B946D5AA68BD554A499220"
+    }
+  ],
+  "excludedTrackingFiles": [
+    "docs/current_task.md",
+    "docs/qa/six-stat-chrome-final-20261021/review.md"
+  ]
+}

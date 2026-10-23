@@ -1,0 +1,19 @@
+{
+	"width": 1920,
+	"height": 1080,
+	"status": "qa-missing-scene",
+	"elapsedWallSeconds": 7.499009370803833e-06,
+	"scope": "10s warmup + 60s visible scripted continuous legal AI bouts, restarts included; not manual OS/audio",
+	"frames": 3,
+	"focusedFrames": 0,
+	"bouts": [],
+	"frameMs": [
+		16,
+		17,
+		22
+	],
+	"sampleSeconds": 0.055,
+	"fps": 54.545454545454547,
+	"p95Ms": 22,
+	"passed": false
+}

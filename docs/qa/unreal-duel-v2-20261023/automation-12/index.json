@@ -1,0 +1,129 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "C39E921C49057DD8698E97A1B31FF0ED",
+			"instanceName": "DESKTOP-7VF1E3D-12728",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-11.37.58",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 6.4949731826782227,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "TrainingNavigation",
+			"fullTestPath": "Runehaven.Scene.TrainingNavigation",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"C39E921C49057DD8698E97A1B31FF0ED"
+			],
+			"duration": 6.4949731826782227,
+			"dateTime": "2026.10.23-11.37.51",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(195): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.37.55"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel nav probe feet=X=494.000 Y=209.000 Z=12.000 ground=X=485.679 Y=214.547 Z=10.000 groundRef=304942678035 hit=X=494.000 Y=209.000 Z=12.000 projected=1 from=X=494.000 Y=209.000 Z=10.000 fromRef=304942678031 seededBlocked=0 seededHit=X=485.679 Y=214.547 Z=10.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.37.56"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel move blocked enemy nav-ray start=X=494.000 Y=209.000 Z=102.000 end=X=485.679 Y=214.547 Z=102.000 hit=None time=1.0000 penetrating=0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.37.56"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel nav probe feet=X=494.000 Y=209.000 Z=12.000 ground=X=485.679 Y=214.547 Z=10.000 groundRef=304942678035 hit=X=494.000 Y=209.000 Z=12.000 projected=1 from=X=494.000 Y=209.000 Z=10.000 fromRef=304942678031 seededBlocked=0 seededHit=X=485.679 Y=214.547 Z=10.000",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.37.57"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel move blocked enemy nav-ray start=X=494.000 Y=209.000 Z=102.000 end=X=485.679 Y=214.547 Z=102.000 hit=None time=1.0000 penetrating=0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.37.57"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Navigation final position: X=494.000 Y=209.000 Z=102.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.37.57"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Capsule actually reaches opposite pillar side' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 42,
+					"timestamp": "2026.10.23-11.37.57"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

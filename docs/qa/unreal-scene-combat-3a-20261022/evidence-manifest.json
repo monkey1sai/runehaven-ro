@@ -1,0 +1,452 @@
+[
+  {
+    "path": "automation-01/index.html",
+    "bytes": 23356,
+    "sha256": "175CB8553A1DF1D901F371E50F9846D2E3F7D86030C04AA9BBBB838ED708F6C6"
+  },
+  {
+    "path": "automation-01/SceneCasting.png",
+    "bytes": 2492663,
+    "sha256": "E3270BD8F56B0CE9B77423A9212953F60A87B13993B0EC3E821FBF91A7426F6D"
+  },
+  {
+    "path": "automation-01/ScenePrepare.png",
+    "bytes": 2554514,
+    "sha256": "4DAB7C98ACD4D4D8E481AE4F243A53562E2AEEB584DBA4CFD6ABC1517375557A"
+  },
+  {
+    "path": "automation-02/index.html",
+    "bytes": 23356,
+    "sha256": "175CB8553A1DF1D901F371E50F9846D2E3F7D86030C04AA9BBBB838ED708F6C6"
+  },
+  {
+    "path": "automation-02/index.json",
+    "bytes": 6376,
+    "sha256": "5733D39E18F009AAA9E1201348091B2E1505B185361AFFE31D40A3595BBCBA4C"
+  },
+  {
+    "path": "automation-02/SceneImpact.png",
+    "bytes": 2557776,
+    "sha256": "1D4C02F81135273A275AB356E82E0BBA9EEB01A19E9C89AD4E46258990A8EF3E"
+  },
+  {
+    "path": "automation-02/SceneOccluded.png",
+    "bytes": 2502535,
+    "sha256": "44FAF9E7852224AAB4B77CD3D59FCD0042C5A66CA6F08F7A855FF31CBED28372"
+  },
+  {
+    "path": "automation-03/index.html",
+    "bytes": 23356,
+    "sha256": "175CB8553A1DF1D901F371E50F9846D2E3F7D86030C04AA9BBBB838ED708F6C6"
+  },
+  {
+    "path": "automation-03/index.json",
+    "bytes": 7419,
+    "sha256": "D31B7B6CE55E1FA6790F4CF09141A4D145D79A820D91445CC31C9291703F718F"
+  },
+  {
+    "path": "automation-03/SceneCasting.png",
+    "bytes": 2552536,
+    "sha256": "70D684E8BBE04C184E8FE26936AC0CB05A2D829139448001654A0AADD301CDE9"
+  },
+  {
+    "path": "automation-03/SceneImpact.png",
+    "bytes": 2566198,
+    "sha256": "3FC76FC7E95E7517D79DCF06E574625A0E2179AF729127F54D330018446303C5"
+  },
+  {
+    "path": "automation-03/SceneOccluded.png",
+    "bytes": 2567351,
+    "sha256": "5A72753B553126F372166208158CF92BCE86A1C4B5C8E6A7D150F86DE669243B"
+  },
+  {
+    "path": "automation-03/ScenePrepare.png",
+    "bytes": 2553534,
+    "sha256": "A73DB02A7D269595522808FD53EAC61934FD43CC2BE2C3BE3B0E5DBFCFF884C9"
+  },
+  {
+    "path": "automation-04/index.html",
+    "bytes": 23356,
+    "sha256": "175CB8553A1DF1D901F371E50F9846D2E3F7D86030C04AA9BBBB838ED708F6C6"
+  },
+  {
+    "path": "automation-04/index.json",
+    "bytes": 13485,
+    "sha256": "C6DF1B7929F3B8C3957302B048CC4A7278878F3544E693AC90F5D759A221DC1B"
+  },
+  {
+    "path": "automation-04/SceneInteractionQueries.json",
+    "bytes": 9494,
+    "sha256": "BD6328E614501297C1CE179125DC8CB1B7E91914379CF7FEA4FC0A7422487271"
+  },
+  {
+    "path": "automation-04/SceneInteractionSnapshot.json",
+    "bytes": 6410,
+    "sha256": "67B597DAAEDDFCB7A2887DAD5B60196B7DB3C315D20612907E89A1B7259585CD"
+  },
+  {
+    "path": "automation-04/ScenePerformance.json",
+    "bytes": 264,
+    "sha256": "6AEBE5940DC62798C4C81BC7488127DB0DC6C778D217858F41B5C1F5A4262A43"
+  },
+  {
+    "path": "automation-04/ScenePerformance.png",
+    "bytes": 2561054,
+    "sha256": "51F33203DB3BBEC04AFFF9213189BCF0563DF7AF0974891420DD3FB8DDABA75B"
+  },
+  {
+    "path": "automation-04/ScenePerformanceSnapshot.json",
+    "bytes": 22500,
+    "sha256": "F1A530181DD146A29CF3F78C23BA614BEAFAD567797BD3F1F063F8E30A9BC843"
+  },
+  {
+    "path": "automation-05/index.html",
+    "bytes": 23356,
+    "sha256": "175CB8553A1DF1D901F371E50F9846D2E3F7D86030C04AA9BBBB838ED708F6C6"
+  },
+  {
+    "path": "automation-05/index.json",
+    "bytes": 6524,
+    "sha256": "28858DE7BA6515CBBB3F43FE3E6DACF477A4AD8F25ACC3E76D8A83678EEE6807"
+  },
+  {
+    "path": "automation-05/SceneAuras.png",
+    "bytes": 2565251,
+    "sha256": "CD60DBC0E62AD94EF37C983A2BB57604D0BD8CD24360B944C2473642EDD9B2AA"
+  },
+  {
+    "path": "automation-05/SceneCasting.png",
+    "bytes": 2553880,
+    "sha256": "6280F209DDE2DDDA473E1E55F17285673E77323939F88B0A0FF262F2CBD93722"
+  },
+  {
+    "path": "automation-05/SceneEnemyDeath.json",
+    "bytes": 21174,
+    "sha256": "3B48C85EECBE23976B9E00FAD1581372AE9A9E067D3FAB3B8228F6D5A127C266"
+  },
+  {
+    "path": "automation-05/SceneImpact.png",
+    "bytes": 2564052,
+    "sha256": "1130198CB36AC73DF8A580494BE9A07490A43E00360069429778E26A80D205CA"
+  },
+  {
+    "path": "automation-05/SceneLowResolution.png",
+    "bytes": 789717,
+    "sha256": "B22EDF33EC226B8EC5AC53CC29F81FA2CB3B8778EE0690E689E8D4115504328F"
+  },
+  {
+    "path": "automation-05/SceneOccluded.png",
+    "bytes": 2565013,
+    "sha256": "9746993551AB3BB4EF9D6BA1C7432BE232E7D761E8DD17339A681B38EEBD3815"
+  },
+  {
+    "path": "automation-05/ScenePlayerDeath.json",
+    "bytes": 16040,
+    "sha256": "4272B5D2452512FB3886FB2E82D63E7B2CA8A861D0DA71CCE980871EA632E76D"
+  },
+  {
+    "path": "automation-05/ScenePrepare.png",
+    "bytes": 2549118,
+    "sha256": "424637B4E26EFEA9D079A1657F39DD5CB1DD7E76FE7DD96C5C08459E4FABA51C"
+  },
+  {
+    "path": "automation-06/index.html",
+    "bytes": 23356,
+    "sha256": "175CB8553A1DF1D901F371E50F9846D2E3F7D86030C04AA9BBBB838ED708F6C6"
+  },
+  {
+    "path": "automation-06/index.json",
+    "bytes": 3825,
+    "sha256": "D3A49E46394675F053FC165BD87E07068DFCE46B071364022B5336E40B429378"
+  },
+  {
+    "path": "automation-06/SceneAuras.png",
+    "bytes": 2591313,
+    "sha256": "E46176FB3B81A68615E994EED3569D56645622F22889A2BB0FA5D3C9EF1BA8FA"
+  },
+  {
+    "path": "automation-06/SceneCasting.png",
+    "bytes": 2580513,
+    "sha256": "1D48CE4C99DAF090B2F43289EFE69E5E0DC47A7774094DFEE6E2A65003398F0D"
+  },
+  {
+    "path": "automation-06/SceneEnemyDeath.json",
+    "bytes": 21174,
+    "sha256": "3B48C85EECBE23976B9E00FAD1581372AE9A9E067D3FAB3B8228F6D5A127C266"
+  },
+  {
+    "path": "automation-06/SceneImpact.png",
+    "bytes": 2589296,
+    "sha256": "68DFB0CA313BCFDD183E2414E89247E039FC905D584C6BD68208C22CCEFB358D"
+  },
+  {
+    "path": "automation-06/SceneInteractionQueries.json",
+    "bytes": 9494,
+    "sha256": "DA450C3248BFF29FF480836F80077D1BA368DB1153F70D2B3FA2A08255AE5EFA"
+  },
+  {
+    "path": "automation-06/SceneInteractionSnapshot.json",
+    "bytes": 6410,
+    "sha256": "C8F45017000B7827A9CDDB303C346FA1EE42C1FDEDA95E3C71BC39C47F96E67B"
+  },
+  {
+    "path": "automation-06/SceneLowResolution.png",
+    "bytes": 796161,
+    "sha256": "B709924EAD19A03745D4DC6CA45C3A678AEE33E7916F09A85FD8737E4265C3AF"
+  },
+  {
+    "path": "automation-06/SceneOccluded.png",
+    "bytes": 2589481,
+    "sha256": "41834FC61225214F778C12875882A68FD4B683B11610C215D5A61F82102B662F"
+  },
+  {
+    "path": "automation-06/ScenePlayerDeath.json",
+    "bytes": 16040,
+    "sha256": "4272B5D2452512FB3886FB2E82D63E7B2CA8A861D0DA71CCE980871EA632E76D"
+  },
+  {
+    "path": "automation-06/ScenePrepare.png",
+    "bytes": 2575912,
+    "sha256": "9EABF43618CEB3A3E971B1DD869A1F3112A2692FFD96967DD9FFCA02DFC5AB7D"
+  },
+  {
+    "path": "automation-07/index.html",
+    "bytes": 23356,
+    "sha256": "175CB8553A1DF1D901F371E50F9846D2E3F7D86030C04AA9BBBB838ED708F6C6"
+  },
+  {
+    "path": "automation-07/index.json",
+    "bytes": 3147,
+    "sha256": "26759F78AE6B4ACABC30EF98B8055DA5472BF00B36B14147BE46AE652E8D5D92"
+  },
+  {
+    "path": "automation-07/SceneAuras.png",
+    "bytes": 2591339,
+    "sha256": "56F07D66CA5B6128B6F8DAE9ED1F00954B246E530626BEB764AEF3E37F9427C4"
+  },
+  {
+    "path": "automation-07/SceneCasting.png",
+    "bytes": 2579343,
+    "sha256": "440419A79C5F59F30F0F6ADD4F0D117F5F88DF6047D32DDBAE9210D349F11206"
+  },
+  {
+    "path": "automation-07/SceneImpact.png",
+    "bytes": 2590066,
+    "sha256": "6A833614821661C0D2A26F20376EE880C52E2AD08B375385A6CBBB8237EDBDF4"
+  },
+  {
+    "path": "automation-07/SceneInteractionQueries.json",
+    "bytes": 9494,
+    "sha256": "729E1A98CB7646FF8F22AF3A163517C8840A60A6B2102D305C690B315BB31C27"
+  },
+  {
+    "path": "automation-07/SceneInteractionSnapshot.json",
+    "bytes": 6410,
+    "sha256": "24C012FF79566249FA57F2780E490DE19A224C887DE0061C8A8B962706BB177E"
+  },
+  {
+    "path": "automation-07/SceneLowResolution.png",
+    "bytes": 795591,
+    "sha256": "B6E3142BE51001D4CA34FC881EEBCD69455B0324379E81736371ABE4E35DD181"
+  },
+  {
+    "path": "automation-07/SceneOccluded.png",
+    "bytes": 2590679,
+    "sha256": "074D9F68068A6A59DE50D568783B912FAB2CED4E6BD0D9D5D13050F9B9699B8F"
+  },
+  {
+    "path": "automation-07/ScenePrepare.png",
+    "bytes": 2555648,
+    "sha256": "C156FD83271D14694FB037FED7D3CC1E1931B3CE42F4F3EAADA8B13073EF9408"
+  },
+  {
+    "path": "baseline/control-source-manifest.json",
+    "bytes": 1872,
+    "sha256": "9AF7D6CE2115D936B811C60F19C727C1E696511D5C025F383E64B48C51DC0FF0"
+  },
+  {
+    "path": "baseline/docs/gdd/14_unreal_mouse_controls.md",
+    "bytes": 2434,
+    "sha256": "3A671C8CCAD4A7E4B989757F8B56E812CB4AECEC60262803FFB5AF0078513379"
+  },
+  {
+    "path": "baseline/tools/terrain/configure_unreal_controls.py",
+    "bytes": 4445,
+    "sha256": "B6F4E0473677A3443E982DED9670695883D47D8DB672C96F650553E25123F815"
+  },
+  {
+    "path": "baseline/tools/terrain/test_unreal_controls_callback.py",
+    "bytes": 3223,
+    "sha256": "176A04488C46E3ACFA3A9A9B28B778F822F1906C01BFD070BED56862D222A803"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Config/DefaultEngine.ini",
+    "bytes": 1214,
+    "sha256": "4CD9D2AFF03B2369E39D68F932D6D64A9CB0FB2249DDCEE42B81FFADDE2DAEE6"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Config/DefaultGame.ini",
+    "bytes": 374,
+    "sha256": "BFA4958824B617B6F1ABF68860057749FEB8BEFABE58B9CA2D4296ACE92D4942"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Config/DefaultInput.ini",
+    "bytes": 10458,
+    "sha256": "32CB3F98FFE29AED7F4FDCCCF3CAA3229E5BFC09A8C9731B4796731DC2DD8912"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Content/Forest/Maps/ForestEdge.umap",
+    "bytes": 795357,
+    "sha256": "CA01A75513D96D44776CDA660CEF2EBFF99BEFA8AFE11D36ABB5697AF1498446"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+    "bytes": 16863,
+    "sha256": "1AE026BCB84E509ABDBBEF7871DAE78BF6DF7CA4D935A3BB0ED5F8E7F6D95946"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+    "bytes": 17515,
+    "sha256": "088EDE9C8F7615D4F78E9E6077A411DD4F8EA63E2E56AEEB232FF1795CA12AD9"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Source/Runehaven/ForestGame.h",
+    "bytes": 4673,
+    "sha256": "15172BAB1D88012E0AA9140D5A5BB845CC0988917916B123A648105E346371D8"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+    "bytes": 13538,
+    "sha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A"
+  },
+  {
+    "path": "baseline/unreal/Runehaven/Source/Runehaven/Runehaven.Build.cs",
+    "bytes": 349,
+    "sha256": "F729806C5C15286090806AD1463D05BB5053A2A8AEBC3760A78ED81DC654E12B"
+  },
+  {
+    "path": "build-01.log",
+    "bytes": 65398,
+    "sha256": "701E4759ECD55FA882A3A5717122BE17BDDCE0DD114A2B476329D96FC532E8A9"
+  },
+  {
+    "path": "build-02.log",
+    "bytes": 8611,
+    "sha256": "A136E282EBC71D0DBCB2813BF3EFCD2B934E374900975BC7034C2C91FDD9FCEE"
+  },
+  {
+    "path": "build-03.log",
+    "bytes": 10632,
+    "sha256": "69F355333E13A551B398A20E0BC410E5F01BD5474DF32BF9459376CB1F336492"
+  },
+  {
+    "path": "build-04.log",
+    "bytes": 7774,
+    "sha256": "7A82A4595876E8203A9EBB9FA954E4BA1F5162E40B0508FD1BAE4CD4F42CB7A1"
+  },
+  {
+    "path": "build-05.log",
+    "bytes": 15337,
+    "sha256": "6A143C49572DE98E14D0679DC84B9A09CBF1C15443BE77694DE5D7243F76C841"
+  },
+  {
+    "path": "build-06.log",
+    "bytes": 7449,
+    "sha256": "5C79B2D9CDB209D7BAD1A9B5F598F3C4464A81D4D66453EA62519A1D1C0430CF"
+  },
+  {
+    "path": "build-07.log",
+    "bytes": 9006,
+    "sha256": "35AD66467203FBF562E21491793BB1424988CD833CC9222B1F722278540A3FBB"
+  },
+  {
+    "path": "build-08.log",
+    "bytes": 10383,
+    "sha256": "96F54419E0F044D7D0B97AB95CF82279960757FA6A8D16265A404A89BB8F080F"
+  },
+  {
+    "path": "build-09.log",
+    "bytes": 7563,
+    "sha256": "8C75058EF0B93D59A7F1C5D170870D08DEC218BEDA3DA412D3FED5495AE0D0EF"
+  },
+  {
+    "path": "build-10-binaries.json",
+    "bytes": 486,
+    "sha256": "A8E1430CC963F19EB6E518EDF35409CABBB0A4B9C5D28575CD3A9016086C925B"
+  },
+  {
+    "path": "build-10.log",
+    "bytes": 8939,
+    "sha256": "254F46BD2436C61A39296EE09DD85996FFA44C8FE54ED1A015C9E28125423149"
+  },
+  {
+    "path": "build-11-binaries.json",
+    "bytes": 486,
+    "sha256": "8727CC506BDA64DFCC624FB2F2786BEE5A545F090D4792E99342E3086E6472E3"
+  },
+  {
+    "path": "build-11.log",
+    "bytes": 7619,
+    "sha256": "3C25B6C9EE8CC1B9865F96C5A084AF4864C59D5C5F981AEEF6B0DDB950393EAB"
+  },
+  {
+    "path": "material-01.log",
+    "bytes": 254961,
+    "sha256": "D99403AECC28ACDB017F8CE00829D5FB90B4AD94AD2CF84B33040DBB033CD355"
+  },
+  {
+    "path": "preservation.json",
+    "bytes": 10156,
+    "sha256": "43A3A4E5123222A4656C80E1152E1451A4A7A9A47EE64E2992C96334D55477E1"
+  },
+  {
+    "path": "README.md",
+    "bytes": 7307,
+    "sha256": "93CE9F3FF5BB5EB50304C465D0C0E2237D56121BE81BFCCA1D2DE137D304EFFB"
+  },
+  {
+    "path": "review.md",
+    "bytes": 2741,
+    "sha256": "EEB7B594D1C203F97A2524E6B7C524990D6C608C7E8F379811AECA20093E968C"
+  },
+  {
+    "path": "scene-01.log",
+    "bytes": 197054,
+    "sha256": "EAF4391532732E43E5294CB0C34E40EBFDFE4BE7BA605F5D506A562846E73A9C"
+  },
+  {
+    "path": "scene-02.log",
+    "bytes": 199502,
+    "sha256": "8BAE80CAAF966A91306AADDA4D795CDF872C650A0A3837693CDB0EB2979A671B"
+  },
+  {
+    "path": "scene-03.log",
+    "bytes": 201078,
+    "sha256": "04E65650A3A02F876FC7556779F5D782736EFC4D26C1675562E8B36A9D5813A9"
+  },
+  {
+    "path": "scene-04.log",
+    "bytes": 209203,
+    "sha256": "4207F93DA43D9634B1F0A87DEF94934DB3DD614E8E4F74A5DFF5E4C3A31DF62E"
+  },
+  {
+    "path": "scene-05.log",
+    "bytes": 201975,
+    "sha256": "AED0A6A76B9C264A23C7A88F4A9AB02B0D94DD47655DB6939CBD8B862878D445"
+  },
+  {
+    "path": "scene-06.log",
+    "bytes": 200491,
+    "sha256": "828020D2798DA63CB18DF0C5B0A81D33D18D56E151DABEE240F20F67473563F4"
+  },
+  {
+    "path": "scene-07.log",
+    "bytes": 198990,
+    "sha256": "735DF1F889E03F5DBE476281CDFA55F9E93E96235E07770A7762B34C75E378A1"
+  },
+  {
+    "path": "source-manifest.json",
+    "bytes": 2042,
+    "sha256": "BB8D6310EA9006660E47CE55D505FD97D98B99885DBF2B6301D69DA5FA5A7CB4"
+  }
+]

@@ -1,0 +1,23 @@
+00:00.469  blend            | Read blend: "D:\agyGame\.worktrees\combat-greybox-20261021\assets_raw\terrain-study\forest-edge-20261022\generated\ForestEdge_Original.blend"
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\IOT\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+FBX version: 7400
+TERRAIN_VALIDATION_PASS {"saved_scene_triangles": 46472, "collision_footprints_enclosed": true, "character_reference_z_bounds_m": [0.0, 1.7999999523162842], "navigation_4_neighbor_path_for_0p4m_actor": true, "road_clearance_radius_m": 2.8716206821336367, "fixed_orthographic_camera": true, "fbx_roundtrip_modules": 9}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

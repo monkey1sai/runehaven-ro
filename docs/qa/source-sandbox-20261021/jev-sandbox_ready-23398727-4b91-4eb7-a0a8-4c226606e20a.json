@@ -1,0 +1,24 @@
+{
+  "image": "docs/qa/source-sandbox-20261021/ready.png",
+  "imageSha256": "c7852e5d744dc114dae7e28320efa6d064a84ec5a90d4c401e35b228c7cc5e70",
+  "observedAt": "2026-10-21T10:25:46.829Z",
+  "elapsedMs": 383,
+  "imageHeader": true,
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "model": "jev-1.14.0",
+  "visibleProbability": 0.92,
+  "phase": "ready",
+  "phaseConfidence": 0.99,
+  "box": {
+    "left": 0.21,
+    "right": 0.29,
+    "top": 0.42,
+    "bottom": 0.48
+  },
+  "boxConfidence": 0.82,
+  "usage": {
+    "input_tokens": 3386,
+    "output_tokens": 86
+  },
+  "verdict": "MODEL_OBSERVATION_ONLY"
+}

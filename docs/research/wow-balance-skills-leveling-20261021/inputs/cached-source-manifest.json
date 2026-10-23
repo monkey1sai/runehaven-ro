@@ -1,0 +1,86 @@
+{
+  "coreCommit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+  "verification": "Recomputed Git blob SHA1 and SHA256 over full raw local files; matched pinned locks",
+  "files": [
+    {
+      "path": "src/server/game/Entities/Player/Player.cpp",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-ref\\src\\server\\game\\Entities\\Player\\Player.cpp",
+      "gitBlobSha1": "138e7eab4905ec366338a54cc18e6cfe749a3670",
+      "sha256": "b22b8df54e6d11cfd43a49834b240ac1a237a6f88da070ca4f243e2b9770803a",
+      "bytes": 618135,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/game/Entities/Unit/Unit.cpp",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-ref\\src\\server\\game\\Entities\\Unit\\Unit.cpp",
+      "gitBlobSha1": "58da7ed49704766e6e652e68a2ca73ec860d2af7",
+      "sha256": "cac5fd1cff8e69f906a8a3f26f1d8b339d99a357fea4263ab9cf317061d5c3df",
+      "bytes": 620025,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/game/Spells/Auras/SpellAuras.cpp",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-ref\\src\\server\\game\\Spells\\Auras\\SpellAuras.cpp",
+      "gitBlobSha1": "ce8a262a97b6e492a22c29cfa2189cafd53dc6c0",
+      "sha256": "be9e719eaf3b682daebc1526d30b21f993b083b17616b0de57aabff3dee8596b",
+      "bytes": 122723,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/game/Spells/Spell.cpp",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-ref\\src\\server\\game\\Spells\\Spell.cpp",
+      "gitBlobSha1": "4a25b63440b57b769b7817137b00dfe6b1af6cb1",
+      "sha256": "3001879aac9ecae2552a9f327540d44da5b7fe1abcdbe13dd780cf58fec27260",
+      "bytes": 397331,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/game/Spells/SpellEffects.cpp",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-ref\\src\\server\\game\\Spells\\SpellEffects.cpp",
+      "gitBlobSha1": "cfb69c5d266a23f3a120278f2131a7260b72d7ba",
+      "sha256": "cc835e61c1207292ab91bb1592a9a2b197fdd36a43988145d8d40dc401c39669",
+      "bytes": 254715,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/game/Entities/Unit/Unit.h",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-effective\\src\\server\\game\\Entities\\Unit\\Unit.h",
+      "gitBlobSha1": "3f9a0ff07307e6fe5453b7614ab5a9fd82fdada9",
+      "sha256": "a0c0e3e3951d559fdd266232594fe38867acbf5ae17adaf727b544ce18d74cdc",
+      "bytes": 122051,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/game/Spells/SpellInfo.cpp",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-effective\\src\\server\\game\\Spells\\SpellInfo.cpp",
+      "gitBlobSha1": "8d30f81e4f3e4f4d4c85a3925af745e34d8ec31a",
+      "sha256": "d27b6e769d61b5b603f58eb2c55fbfccaaf5cded20bb0bd8c866f74e5031d049",
+      "bytes": 148030,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/game/Spells/SpellMgr.cpp",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-effective\\src\\server\\game\\Spells\\SpellMgr.cpp",
+      "gitBlobSha1": "ea99b0e0a9e2fad716d21d2edbba0006e1eadd91",
+      "sha256": "b3335bdd39584272b33e55646dae7386bc34aa43bcdb86565d7671a88f5b6363",
+      "bytes": 137941,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/scripts/Spells/spell_warrior.cpp",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-effective\\src\\server\\scripts\\Spells\\spell_warrior.cpp",
+      "gitBlobSha1": "ea61d1f9094835bd0b5a4f761c4d41049431a9ec",
+      "sha256": "1b2cad2b93d58d0ab618f64bc380247c4c1f3d0ce2b62517fa891ed0fd9f4408",
+      "bytes": 45151,
+      "status": "MATCH"
+    },
+    {
+      "path": "src/server/shared/DataStores/DBCStructure.h",
+      "localPath": "C:\\Users\\IOT\\.codex\\worktrees\\wotlk-pvp-core\\agyGame\\.cache\\azerothcore-effective\\src\\server\\shared\\DataStores\\DBCStructure.h",
+      "gitBlobSha1": "9a6cc24246fae387766ca0c346394893baef253f",
+      "sha256": "77294144cb34a2660ae8769c067334498db5170d838fbefa4892c78a38dc3f70",
+      "bytes": 100925,
+      "status": "MATCH"
+    }
+  ]
+}

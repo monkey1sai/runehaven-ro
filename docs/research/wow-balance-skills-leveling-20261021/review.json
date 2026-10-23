@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "/root/wow_research_review",
+  "role": "requirements_reviewer",
+  "verdict": "passed",
+  "recommendation": "accept",
+  "risk": "low",
+  "reportSha256": "DA52CACB181A4F4CF7AC7831DDAE5B8CE3E35C6DAD14FF35EFF4C98D5D046CC4",
+  "scope": "Bounded research report accuracy, source boundaries and selected talent/XP/frozen/DR evidence; not game acceptance",
+  "initialFinding": {
+    "severity": "low",
+    "description": "LearnTalent checks must be limited to normal command=false player path",
+    "status": "RESOLVED"
+  },
+  "independentChecks": [
+    "Recomputed Unit.cpp and Player.cpp pinned Git blob IDs",
+    "DR final-aura and strict >15000ms boundary",
+    "Ice Lance frozen modifiers and Shatter percentage points",
+    "79 XP rows sum to 24067200",
+    "Greybox level, synthetic damage-only frost and guard mapping",
+    "Read ZIP Shatter/Deep Freeze and TalentTab records",
+    "Recomputed talent_dbc and talenttab_dbc SHA256",
+    "Four talent tier/point lower-bound calculations"
+  ],
+  "limits": [
+    "No full build/trainer legality check",
+    "No full DB update audit",
+    "No native runtime or balance playtest",
+    "L5 base script/proc paragraph not independently rechecked in final increment",
+    "Git base/status unavailable to reviewer due ownership; host readback by parent only"
+  ]
+}

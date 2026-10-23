@@ -9,7 +9,7 @@ export default defineConfig({
     target: 'es2022',
     outDir: 'dist',
     rollupOptions: {
-      input: { main: 'index.html', pvp: 'pvp.html', pvpData: 'pvp-data.html' }
+      input: { main: 'index.html', pvp: 'pvp.html', pvpData: 'pvp-data.html', combat: 'combat.html', duel: 'duel.html', sourceStudy: 'source-study.html' }
     }
   }
 });

@@ -1,0 +1,30 @@
+[
+  {
+    "path": "docs/qa/unreal-rules-2a-20261022/source-manifest.json",
+    "sha256": "793BF25E4D62193FED597F5155941CF1C00DC65B9FB86E2A986EBFC8CE96728D"
+  },
+  {
+    "path": "docs/qa/unreal-rules-2a-20261022/build-04.txt",
+    "sha256": "BBBF917EE4636E96D4D6CBB0C32413FC2A4202E7646BB2FBC05FF95ED88F3F8C"
+  },
+  {
+    "path": "docs/qa/unreal-rules-2a-20261022/automation-02/index.json",
+    "sha256": "C6FCF4EC4727C9D117621F6A5687A855F295A4AA9C14C4F5606DA04D1693149F"
+  },
+  {
+    "path": "docs/qa/unreal-rules-2a-20261022/rules-02.log",
+    "sha256": "1B074EF4EB4864918F0C8E3FB7763411D35F1F25C6C111FB733473162FA65DBF"
+  },
+  {
+    "path": "docs/qa/unreal-rules-2a-20261022/import-02.log",
+    "sha256": "34C68CBE1C7214F257DAFD74CD0870504A6682D449AF06D23AD4DBEB4565DB7E"
+  },
+  {
+    "path": "docs/qa/unreal-rules-2a-20261022/ts-validation.json",
+    "sha256": "231618BEAB7D662CF26B3F2F52CB6F5BF246F3BB6DAA9EB608FA3143E0F55FD6"
+  },
+  {
+    "path": "docs/qa/unreal-rules-2a-20261022/independent-review.md",
+    "sha256": "66392437143CAF79B4489B2809FF7FA2C50101CF6B140D14A889A7FD8B4683A6"
+  }
+]

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-10-21T10:09:55.9367785Z",
+  "scope": "Research: WoW balance, skill combinations and leveling",
+  "coreCommit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+  "runehavenBase": "bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f",
+  "artifacts": [
+    {
+      "path": "inputs/cached-source-manifest.json",
+      "bytes": 4466,
+      "sha256": "2DC3A46045B07FA51C4540810CBDF9A49ED421A3912F80BE2939D73A9AAC6C9F"
+    },
+    {
+      "path": "inputs/current-task-before.md",
+      "bytes": 32492,
+      "sha256": "4307E706E2597B6D07039E14A88D0AB1011E5BDD861701258CAAEA3B98E4D62F"
+    },
+    {
+      "path": "inputs/level-player-source.json",
+      "bytes": 7597,
+      "sha256": "0B900853ED8E4D3D36A036D28EB17A37772055AE3312E9F5D893DDEC279266B4"
+    },
+    {
+      "path": "inputs/level-sources.json",
+      "bytes": 12480,
+      "sha256": "4F47A7FD8889EB12D3D22B3A4148208B1326C353529C447CDB288B2335B6012A"
+    },
+    {
+      "path": "inputs/talent-readout.json",
+      "bytes": 3237,
+      "sha256": "4BDCE94CF3378205255E59604D1C66B561FD6036F3B59B3180CED86D5BD00B1B"
+    },
+    {
+      "path": "README.md",
+      "bytes": 18847,
+      "sha256": "DA52CACB181A4F4CF7AC7831DDAE5B8CE3E35C6DAD14FF35EFF4C98D5D046CC4"
+    },
+    {
+      "path": "review.json",
+      "bytes": 1343,
+      "sha256": "B2EED6E66A8645D4DEEBEC5F9A59315FBBAC0D6E1C2591953021CDCF3C99FC81"
+    }
+  ],
+  "currentTaskSha256": "C7D00317ABE538AB86D5BF1F3B56D3DAB8E779CACC69440FADDCEBF9E65E03FE",
+  "checks": {
+    "reportReview": "ACCEPT",
+    "pinnedLocalSourceBlobsMatched": 10,
+    "greyboxCandidateFilesUnchanged": 7,
+    "priorTaskSnapshotMatchesPreviousQa": true,
+    "mainProtectedFilesUnchanged": true,
+    "jsonParse": "PASS",
+    "gitDiffCheck": "PASS",
+    "codeChangesThisResearch": 0
+  },
+  "notRun": [
+    "native REA",
+    "native server runtime",
+    "new Chrome attempts",
+    "full effective DB audit",
+    "full talent build and trainer learnability",
+    "empirical PvP balance",
+    "formal reward/save implementation",
+    "new engineering tests (documentation-only research)"
+  ],
+  "priorChromeRecovery": {
+    "used": 2,
+    "remaining": 0,
+    "status": "HELD"
+  }
+}

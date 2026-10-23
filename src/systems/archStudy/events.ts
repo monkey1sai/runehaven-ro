@@ -7,7 +7,9 @@ export function projectStudyEvents(events: readonly CombatEvent[]) {
    : event.type === 'cast-cancelled' ? 'cancel'
    : event.type === 'aura-removed' ? 'removeAura' : 'launch';
   const ruleRefs = [`src/systems/pvp/index.ts::PvpCombat.${method}`];
-  if (event.skillId) ruleRefs.push('src/systems/archStudy/profile.ts::skillsFor', 'src/config/archStudy.ts::STUDY_SKILLS');
+  if (event.skillId) ruleRefs.push(...(event.skillId.startsWith('rh:pvp-six/v1/')
+   ? ['src/systems/archStudy/sixStatPolicy.ts::SixStatPolicy', 'src/config/sixStatPvp.ts::SIX_PVP']
+   : ['src/systems/archStudy/profile.ts::skillsFor', 'src/config/archStudy.ts::STUDY_SKILLS']));
   if (event.detail === 'line-of-sight' || event.detail === 'range' || event.detail === 'movement') {
    ruleRefs.push('src/systems/archStudy/world.ts::StudyWorld.eligible', 'src/systems/archStudy/space.ts::SpatialStudy');
   }

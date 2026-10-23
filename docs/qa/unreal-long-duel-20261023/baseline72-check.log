@@ -1,0 +1,32 @@
+(node:21056) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "scope": "preliminary baseline subset only",
+  "prefixesAndLedgers": 72,
+  "pairs": {
+    "magician->magician": {
+      "n": 18,
+      "deaths": 15,
+      "lowMs": 887544,
+      "aliveMs": 1708891
+    },
+    "magician->swordsman": {
+      "n": 18,
+      "deaths": 18,
+      "lowMs": 207141,
+      "aliveMs": 683597
+    },
+    "swordsman->magician": {
+      "n": 18,
+      "deaths": 18,
+      "lowMs": 298822,
+      "aliveMs": 571356
+    },
+    "swordsman->swordsman": {
+      "n": 18,
+      "deaths": 18,
+      "lowMs": 175095,
+      "aliveMs": 557874
+    }
+  }
+}

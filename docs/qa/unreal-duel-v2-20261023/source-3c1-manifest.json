@@ -1,0 +1,18 @@
+[
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelBrain.h",
+    "sha256": "B7E0C2EE0B88AFBE62A754B3DFDC0BA96596EAB713A56E576B9CC44C727C743A"
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelBrain.cpp",
+    "sha256": "28F8CE4A862326382A69684F21605D5806415EC07662B29779B1CB448EE63CF2"
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelBrainTests.cpp",
+    "sha256": "268E55268E27535B2CC79D381D616FD8E0616219CC045324C6BAB448CB549A3A"
+  },
+  {
+    "path": "unreal\\Runehaven\\SourceData\\tactics-v1.json",
+    "sha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1"
+  }
+]

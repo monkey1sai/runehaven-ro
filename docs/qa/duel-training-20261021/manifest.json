@@ -1,0 +1,682 @@
+{
+  "base": "bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f",
+  "branch": "codex/combat-greybox-20261021",
+  "code": "ACCEPT",
+  "tests": "236 PASS / 14 files",
+  "build": "PASS",
+  "comparison": "72 CLI bouts / 135 points / seed1",
+  "browser": "PARTIAL BEFORE AI REVIEW FIXES",
+  "console": "NOT_RUN",
+  "performance": "FAIL",
+  "audio": "UNVERIFIED",
+  "overall": "HELD",
+  "chromeRecovery": {
+    "budget": 5,
+    "used": 5,
+    "furtherOperations": "STOPPED",
+    "remaining": 0
+  },
+  "priorManifest": {
+    "sha256": "132980CE1AE0E45E1D7078391FA54652D3890D3CB02B58DB638E96F39EC58C78",
+    "path": "docs/qa/six-stat-chrome-final-20261021/manifest.json"
+  },
+  "priorReadback": [
+    {
+      "path": "combat.html",
+      "readFrom": "combat.html",
+      "expected": "03652DA0D65ACB06A4F9076A9E684D0E7FCCB7D09AA93B374CA58002F8AB6651",
+      "actual": "03652DA0D65ACB06A4F9076A9E684D0E7FCCB7D09AA93B374CA58002F8AB6651",
+      "match": true
+    },
+    {
+      "path": "docs/gdd/10_six_stat_pvp.md",
+      "readFrom": "docs/gdd/10_six_stat_pvp.md",
+      "expected": "5064F6695E12D80907E718839F43F4C28B64AA88C7029FC484D296D00106F392",
+      "actual": "5064F6695E12D80907E718839F43F4C28B64AA88C7029FC484D296D00106F392",
+      "match": true
+    },
+    {
+      "path": "src/config/archStudy.ts",
+      "readFrom": "src/config/archStudy.ts",
+      "expected": "926DABE1B3E86050AA8045F67A9BE297B4A5DEA4CCD9FED4745F91B2DE17BCB9",
+      "actual": "926DABE1B3E86050AA8045F67A9BE297B4A5DEA4CCD9FED4745F91B2DE17BCB9",
+      "match": true
+    },
+    {
+      "path": "src/config/sixStatPvp.ts",
+      "readFrom": "src/config/sixStatPvp.ts",
+      "expected": "4258B371A9316F84F0F6FEC42C284AA50B8BB1BAF96EDD3EFE1B59B5022F170F",
+      "actual": "4258B371A9316F84F0F6FEC42C284AA50B8BB1BAF96EDD3EFE1B59B5022F170F",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/events.ts",
+      "readFrom": "src/systems/archStudy/events.ts",
+      "expected": "AA584464FA89E8D1758C1A97C87D73B3EE7501F3785A229FDD5FDCEAA700720A",
+      "actual": "AA584464FA89E8D1758C1A97C87D73B3EE7501F3785A229FDD5FDCEAA700720A",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "readFrom": "src/systems/archStudy/profile.ts",
+      "expected": "BFC4072D0663121BF63506DE04EC42ABFD4210D6E10D160C97499087FD9BBFDF",
+      "actual": "BFC4072D0663121BF63506DE04EC42ABFD4210D6E10D160C97499087FD9BBFDF",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/sixStatPolicy.ts",
+      "readFrom": "src/systems/archStudy/sixStatPolicy.ts",
+      "expected": "94EB19183A334198E86DECB842FFCBF1268F97638034C08A910103A6CB0E75F3",
+      "actual": "94EB19183A334198E86DECB842FFCBF1268F97638034C08A910103A6CB0E75F3",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/space.ts",
+      "readFrom": "docs/qa/duel-training-20261021/inputs/space-before.ts.txt",
+      "expected": "6E96AEE3431C4D064FD94886829BC05CBBBBDFEF5A87B015DA0F9C3E7CBD7E89",
+      "actual": "6E96AEE3431C4D064FD94886829BC05CBBBBDFEF5A87B015DA0F9C3E7CBD7E89",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "readFrom": "src/systems/archStudy/world.ts",
+      "expected": "069EC2F8EF28FD2E37E210536EE08C3EA99D10D425681BB31E5D61973CD07508",
+      "actual": "069EC2F8EF28FD2E37E210536EE08C3EA99D10D425681BB31E5D61973CD07508",
+      "match": true
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "readFrom": "docs/qa/duel-training-20261021/inputs/pvp-before.ts.txt",
+      "expected": "29D33710A2DE3ECEB72FF52C867EAE8D05C808E5729AE5AE158C9BE14620C75A",
+      "actual": "29D33710A2DE3ECEB72FF52C867EAE8D05C808E5729AE5AE158C9BE14620C75A",
+      "match": true
+    },
+    {
+      "path": "src/ui/combat-greybox/main.ts",
+      "readFrom": "src/ui/combat-greybox/main.ts",
+      "expected": "3E45330E37232CB99D190BC1E0D1CE6CCDA1CFA071D30A039DDDC1A618AE5BF5",
+      "actual": "3E45330E37232CB99D190BC1E0D1CE6CCDA1CFA071D30A039DDDC1A618AE5BF5",
+      "match": true
+    },
+    {
+      "path": "src/ui/combat-greybox/session.ts",
+      "readFrom": "src/ui/combat-greybox/session.ts",
+      "expected": "A3F698C34046F072444EFE3B2BC47C33D63A301434B76BF66D11F49E92EDD4F7",
+      "actual": "A3F698C34046F072444EFE3B2BC47C33D63A301434B76BF66D11F49E92EDD4F7",
+      "match": true
+    },
+    {
+      "path": "src/ui/combat-greybox/style.css",
+      "readFrom": "src/ui/combat-greybox/style.css",
+      "expected": "56A665C9BBD11DC7DCE45FD3599549594EC5D39050882643C344A8C6821A0856",
+      "actual": "56A665C9BBD11DC7DCE45FD3599549594EC5D39050882643C344A8C6821A0856",
+      "match": true
+    },
+    {
+      "path": "tests/unit/sixStatPvp.test.ts",
+      "readFrom": "tests/unit/sixStatPvp.test.ts",
+      "expected": "74B9D141E90400144FA4CC7AD55880D921B061F1250D2539F00AB5AAFCC6723D",
+      "actual": "74B9D141E90400144FA4CC7AD55880D921B061F1250D2539F00AB5AAFCC6723D",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/inputs/current-task-before.md",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/inputs/current-task-before.md",
+      "expected": "D04F2A346E6B0C2F136959579E356CB27A3596834E9596E57AA1300F9C2D205E",
+      "actual": "D04F2A346E6B0C2F136959579E356CB27A3596834E9596E57AA1300F9C2D205E",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-events-visible.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/agi-events-visible.txt",
+      "expected": "D05CF0B6BB2656CC8135F0CE170DFFFD9ADE8EEE357329EAF88A1328315308C9",
+      "actual": "D05CF0B6BB2656CC8135F0CE170DFFFD9ADE8EEE357329EAF88A1328315308C9",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-events.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/agi-events.txt",
+      "expected": "F9300B4F69DFEAFAE0F8DF23776A13D19B48A12454133B4779D748652884ECD3",
+      "actual": "F9300B4F69DFEAFAE0F8DF23776A13D19B48A12454133B4779D748652884ECD3",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-paused.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/agi-paused.txt",
+      "expected": "9F347D047BE02025DBBCA3C1BCC1D480E781BE47508738AE2123786F16D83208",
+      "actual": "9F347D047BE02025DBBCA3C1BCC1D480E781BE47508738AE2123786F16D83208",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-ready.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/agi-ready.txt",
+      "expected": "AFB2401548BAA162F9C62B3C1A3999E2AA7203E98C87139617DAAB78E8CC053E",
+      "actual": "AFB2401548BAA162F9C62B3C1A3999E2AA7203E98C87139617DAAB78E8CC053E",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/agi-running.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/agi-running.txt",
+      "expected": "DEBAF61DF9EF173306CE5D38608BBE43E18106547C1EE9B85A73828342EAF602",
+      "actual": "DEBAF61DF9EF173306CE5D38608BBE43E18106547C1EE9B85A73828342EAF602",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/console-final.json",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/console-final.json",
+      "expected": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "actual": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/console.json",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/console.json",
+      "expected": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "actual": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/int-cast.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/int-cast.txt",
+      "expected": "0BBD6EFCB4621766DC54BF90F87992304E50C2C13DE82E117FCE263B42800761",
+      "actual": "0BBD6EFCB4621766DC54BF90F87992304E50C2C13DE82E117FCE263B42800761",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/int-events-visible.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/int-events-visible.txt",
+      "expected": "01C10B1E3C4A738631BAFC7880CE274C6319B467120C45A3E75197AC445FA599",
+      "actual": "01C10B1E3C4A738631BAFC7880CE274C6319B467120C45A3E75197AC445FA599",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/int-paused.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/int-paused.txt",
+      "expected": "1DF0E1788665B9D58CC8FFA523553D6368E2C2D520475712F058A6995F45B876",
+      "actual": "1DF0E1788665B9D58CC8FFA523553D6368E2C2D520475712F058A6995F45B876",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/int-ready.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/int-ready.txt",
+      "expected": "BAED755CCDF934332DC2B61CB50D9D51C956A36B2E66DC166D006B5B09CD0D44",
+      "actual": "BAED755CCDF934332DC2B61CB50D9D51C956A36B2E66DC166D006B5B09CD0D44",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-active-events.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-active-events.txt",
+      "expected": "E7F760F7A44D28B3AF9EFBC338DE7F833DDEC8009AB52C43524ABD23C0AFAAD8",
+      "actual": "E7F760F7A44D28B3AF9EFBC338DE7F833DDEC8009AB52C43524ABD23C0AFAAD8",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-active.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-active.txt",
+      "expected": "9D41C4282EE63B80236FA9C4D73531A29CDC523846850F7199A925E7A7D2A184",
+      "actual": "9D41C4282EE63B80236FA9C4D73531A29CDC523846850F7199A925E7A7D2A184",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-critical-events.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-critical-events.txt",
+      "expected": "D359761DA188985228B084308BC645B1B90B8F1C5030CDC080DD7DD251DF2494",
+      "actual": "D359761DA188985228B084308BC645B1B90B8F1C5030CDC080DD7DD251DF2494",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-events-1.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-events-1.txt",
+      "expected": "6C5BF1EAFA4A657D54E22532F3A04CCB1C21ABACB07D4E50C482E310E0193DC0",
+      "actual": "6C5BF1EAFA4A657D54E22532F3A04CCB1C21ABACB07D4E50C482E310E0193DC0",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-events-2.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-events-2.txt",
+      "expected": "23767C94321339A39177A07E7F592F0101E71145F63D17F4D0DFBCDFFFBDE9A6",
+      "actual": "23767C94321339A39177A07E7F592F0101E71145F63D17F4D0DFBCDFFFBDE9A6",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-final.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-final.txt",
+      "expected": "A9DC2CE103551F2A0180457D938FD474C8A1347DA0A39E1CFF2504B56D778048",
+      "actual": "A9DC2CE103551F2A0180457D938FD474C8A1347DA0A39E1CFF2504B56D778048",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-paused-1.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-paused-1.txt",
+      "expected": "50DA961491608ECA7EC745759A42B762FA9E9C855AB0CDC43F82C16E59CBFBF9",
+      "actual": "50DA961491608ECA7EC745759A42B762FA9E9C855AB0CDC43F82C16E59CBFBF9",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-paused-2.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-paused-2.txt",
+      "expected": "90BF42886EF1A1284E3088EEFBEAD002EA06769FAC83735447B73C5C5B215FAA",
+      "actual": "90BF42886EF1A1284E3088EEFBEAD002EA06769FAC83735447B73C5C5B215FAA",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/luk-ready.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/luk-ready.txt",
+      "expected": "D389EBC749346E355A547B0EB07DA384EADB2B44638B8A100420C0E142C98BFE",
+      "actual": "D389EBC749346E355A547B0EB07DA384EADB2B44638B8A100420C0E142C98BFE",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/vit-events-visible.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/vit-events-visible.txt",
+      "expected": "05908D8138B38F2BEB588FA41BE9D26620AF69726277DF8FE0C418F406566839",
+      "actual": "05908D8138B38F2BEB588FA41BE9D26620AF69726277DF8FE0C418F406566839",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/vit-paused.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/vit-paused.txt",
+      "expected": "201DD2E6C050E3387C0440584B5F8C48CFCDD0E9F16530D2E6A7E03356C3B17D",
+      "actual": "201DD2E6C050E3387C0440584B5F8C48CFCDD0E9F16530D2E6A7E03356C3B17D",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/observations/vit-ready.txt",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/observations/vit-ready.txt",
+      "expected": "C8F18D22CC45EF315A2A488F479731AFE24C4814CC0C27D53CE9FBA7DC9614E8",
+      "actual": "C8F18D22CC45EF315A2A488F479731AFE24C4814CC0C27D53CE9FBA7DC9614E8",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/README.md",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/README.md",
+      "expected": "244A463E9EED646E5157104C54DAAC1E461E31F9217D9065BAC9523263956A49",
+      "actual": "244A463E9EED646E5157104C54DAAC1E461E31F9217D9065BAC9523263956A49",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/agi-events.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/agi-events.jpg",
+      "expected": "1C8715F9C238A5750BC04B4DA1647C7AF68A98048479F7CD23C5FB2C74728C6E",
+      "actual": "1C8715F9C238A5750BC04B4DA1647C7AF68A98048479F7CD23C5FB2C74728C6E",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/agi.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/agi.jpg",
+      "expected": "A359F9526669851454687B35853A74A7BE9FAF24ED897B35A388EC1F2AD5C9CF",
+      "actual": "A359F9526669851454687B35853A74A7BE9FAF24ED897B35A388EC1F2AD5C9CF",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/final-critical-log.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/final-critical-log.jpg",
+      "expected": "1CF6CE4DF49351EF76FE15913B652AD2A4E2CAB178D7177F1DA4240F209E92A5",
+      "actual": "1CF6CE4DF49351EF76FE15913B652AD2A4E2CAB178D7177F1DA4240F209E92A5",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/final-luk-performance.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/final-luk-performance.jpg",
+      "expected": "A8A3E236C23AA1D4977A0D731ED6319DB6C4541C2D548940260FAAE17FD8D4E4",
+      "actual": "A8A3E236C23AA1D4977A0D731ED6319DB6C4541C2D548940260FAAE17FD8D4E4",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/int-events.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/int-events.jpg",
+      "expected": "EFE2F01A5B0FF97303326C11CCA5B2925FF6757F28287E144DC736F4805F6044",
+      "actual": "EFE2F01A5B0FF97303326C11CCA5B2925FF6757F28287E144DC736F4805F6044",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-active.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-active.jpg",
+      "expected": "90395CFD3D6034E0C2DF8E5B9A9432FFB79A20B5119EA92D68440076A66761D0",
+      "actual": "90395CFD3D6034E0C2DF8E5B9A9432FFB79A20B5119EA92D68440076A66761D0",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-events-1.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-events-1.jpg",
+      "expected": "7007772AE35B3DE915F96C84992C4FC8DF48E7E2222C983F06BE1AD4BACBFC0D",
+      "actual": "7007772AE35B3DE915F96C84992C4FC8DF48E7E2222C983F06BE1AD4BACBFC0D",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-events-2.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/luk-events-2.jpg",
+      "expected": "3BA942E58B27183FC4B47D1BA5FCF16C866A948B04ECEB9AA9170161440975D5",
+      "actual": "3BA942E58B27183FC4B47D1BA5FCF16C866A948B04ECEB9AA9170161440975D5",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/screenshots/vit-events.jpg",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/screenshots/vit-events.jpg",
+      "expected": "EB526FC5A50F17A1137E59F37316CEC2FE7CD05A4F828172B8D96B16A63B63EA",
+      "actual": "EB526FC5A50F17A1137E59F37316CEC2FE7CD05A4F828172B8D96B16A63B63EA",
+      "match": true
+    },
+    {
+      "path": "docs/qa/six-stat-chrome-final-20261021/verification.json",
+      "readFrom": "docs/qa/six-stat-chrome-final-20261021/verification.json",
+      "expected": "50DDB65683EB008866BFAADB9B7539FC9F831AD711B946D5AA68BD554A499220",
+      "actual": "50DDB65683EB008866BFAADB9B7539FC9F831AD711B946D5AA68BD554A499220",
+      "match": true
+    }
+  ],
+  "candidateFiles": [
+    {
+      "path": "combat.html",
+      "bytes": 6973,
+      "sha256": "03652DA0D65ACB06A4F9076A9E684D0E7FCCB7D09AA93B374CA58002F8AB6651"
+    },
+    {
+      "path": "docs/gdd/10_six_stat_pvp.md",
+      "bytes": 4400,
+      "sha256": "5064F6695E12D80907E718839F43F4C28B64AA88C7029FC484D296D00106F392"
+    },
+    {
+      "path": "docs/gdd/11_duel_training.md",
+      "bytes": 8011,
+      "sha256": "A1DD9C4ECC95BA67AFA7A3E7504AA514CD2DFF64F8338C92326E08E7335B8E75"
+    },
+    {
+      "path": "duel.html",
+      "bytes": 5916,
+      "sha256": "EC7F828401199EC9B6CDAAEE737C29C0BCF2895D8EEE54616B4E45FE5D09AA76"
+    },
+    {
+      "path": "index.html",
+      "bytes": 9605,
+      "sha256": "D2B695E27B2F06FE5A4557A0BCA504B66178D687381380BB89CEEAFAC3BACD21"
+    },
+    {
+      "path": "src/audio/roSoundEngine.ts",
+      "bytes": 7500,
+      "sha256": "799222880065E9E259031B6778A24F91621272DDF20003CC8D806A1CD47523D5"
+    },
+    {
+      "path": "src/config/archStudy.ts",
+      "bytes": 997,
+      "sha256": "926DABE1B3E86050AA8045F67A9BE297B4A5DEA4CCD9FED4745F91B2DE17BCB9"
+    },
+    {
+      "path": "src/config/duel.ts",
+      "bytes": 2651,
+      "sha256": "91A0CC4110363FC385A2542E59392D58B21800B1DA8483DB4846D162FAA372AD"
+    },
+    {
+      "path": "src/config/sixStatPvp.ts",
+      "bytes": 1058,
+      "sha256": "4258B371A9316F84F0F6FEC42C284AA50B8BB1BAF96EDD3EFE1B59B5022F170F"
+    },
+    {
+      "path": "src/systems/archStudy/events.ts",
+      "bytes": 1189,
+      "sha256": "AA584464FA89E8D1758C1A97C87D73B3EE7501F3785A229FDD5FDCEAA700720A"
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "bytes": 3931,
+      "sha256": "BFC4072D0663121BF63506DE04EC42ABFD4210D6E10D160C97499087FD9BBFDF"
+    },
+    {
+      "path": "src/systems/archStudy/sixStatPolicy.ts",
+      "bytes": 3929,
+      "sha256": "94EB19183A334198E86DECB842FFCBF1268F97638034C08A910103A6CB0E75F3"
+    },
+    {
+      "path": "src/systems/archStudy/space.ts",
+      "bytes": 3688,
+      "sha256": "9188FA51E976BD08442EBF7727776D6F4170DACA7A0FF17476F576D135C0852F"
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "bytes": 7424,
+      "sha256": "069EC2F8EF28FD2E37E210536EE08C3EA99D10D425681BB31E5D61973CD07508"
+    },
+    {
+      "path": "src/systems/duel/ai.ts",
+      "bytes": 6965,
+      "sha256": "08EF0E05BB5536ABC99D67BF0F644084F91E28A77DD6A6D7EA14A6C73251DC11"
+    },
+    {
+      "path": "src/systems/duel/comparison.ts",
+      "bytes": 1527,
+      "sha256": "F09D0F116A783EDC951431D6F5FFCCE4C946EA1A8D2D10323822551DDBCA8C86"
+    },
+    {
+      "path": "src/systems/duel/kit.ts",
+      "bytes": 2117,
+      "sha256": "9DAF44A3FAB5F237431CD72C4265449E28172B402A6518C07C62556310ACCDFA"
+    },
+    {
+      "path": "src/systems/duel/world.ts",
+      "bytes": 9204,
+      "sha256": "B155991EF2F592653298774C48F40429C8D8892A11A2D8DEB5B71D9A9352DB6D"
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "bytes": 15658,
+      "sha256": "78294379FE62084522EED7371CE53F28650FEA07560A6878105B25B159F59C92"
+    },
+    {
+      "path": "src/ui/combat-greybox/main.ts",
+      "bytes": 23138,
+      "sha256": "3E45330E37232CB99D190BC1E0D1CE6CCDA1CFA071D30A039DDDC1A618AE5BF5"
+    },
+    {
+      "path": "src/ui/combat-greybox/session.ts",
+      "bytes": 6247,
+      "sha256": "A3F698C34046F072444EFE3B2BC47C33D63A301434B76BF66D11F49E92EDD4F7"
+    },
+    {
+      "path": "src/ui/combat-greybox/style.css",
+      "bytes": 6808,
+      "sha256": "56A665C9BBD11DC7DCE45FD3599549594EC5D39050882643C344A8C6821A0856"
+    },
+    {
+      "path": "src/ui/duel/main.ts",
+      "bytes": 19772,
+      "sha256": "DE91A5A284B736AB8C47FA4B2FEC98193170F69AE6B5BC0039432D97DCC01074"
+    },
+    {
+      "path": "src/ui/duel/session.ts",
+      "bytes": 2700,
+      "sha256": "8093001E0EE1CAB3EAA36D984C398B7A6B4B74AD0710DA5712B23CEBF66684DE"
+    },
+    {
+      "path": "src/ui/duel/style.css",
+      "bytes": 5132,
+      "sha256": "AA16C8A921EF751D27D05F0A3BB276BB5BD451FC949F34472DFBD98C407B4F19"
+    },
+    {
+      "path": "src/ui/pvp-clock.ts",
+      "bytes": 717,
+      "sha256": "A2D680471616C31C3E0DDFB742089DAD5B92E5422F699F7DD73F07D27535A239"
+    },
+    {
+      "path": "tests/unit/duel.test.ts",
+      "bytes": 13330,
+      "sha256": "B5828014C8C24DF5D93D6056ADB9C02FB22D64A83F8B925A7F094C120E69D09D"
+    },
+    {
+      "path": "tests/unit/sixStatPvp.test.ts",
+      "bytes": 12034,
+      "sha256": "74B9D141E90400144FA4CC7AD55880D921B061F1250D2539F00AB5AAFCC6723D"
+    },
+    {
+      "path": "vite.config.ts",
+      "bytes": 313,
+      "sha256": "9353F49004EFC58BEC20BB53714058063797AFCABD6A5C6C1144AEB3C5EFBD6B"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "docs/qa/duel-training-20261021/benchmark-events.json",
+      "bytes": 3717661,
+      "sha256": "D1532B525ED7022E996E0505B4B73AFA6B202D36B9D71D6DB2C5EA956A528A29"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/benchmark-summary.json",
+      "bytes": 23676,
+      "sha256": "C3E5FA53AE33A895415D441EE621CC641E4ADA602BBE907E7A7F3693F9304EF7"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/benchmark-before-retreat-stop.json",
+      "bytes": 3715669,
+      "sha256": "031E4068987B615EDE2AAE75A18B728A759CAF0A0B417460F2C670FB102D7A76"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/benchmark-summary-before-retreat-stop.json",
+      "bytes": 23676,
+      "sha256": "C3E5FA53AE33A895415D441EE621CC641E4ADA602BBE907E7A7F3693F9304EF7"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/current-task-before.md",
+      "bytes": 40243,
+      "sha256": "2EBA12A1DC4B81B432EF35987A58AB43087BCC28D08B30C5178C7481DA274EA3"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/index-before.html.txt",
+      "bytes": 9531,
+      "sha256": "FD7EF57E0B7E9C026DD8DD35D281BC3EF92A7352F200596422829FBA1C7C0CA4"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/pvp-before.ts.txt",
+      "bytes": 14754,
+      "sha256": "29D33710A2DE3ECEB72FF52C867EAE8D05C808E5729AE5AE158C9BE14620C75A"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/space-before.ts.txt",
+      "bytes": 2766,
+      "sha256": "6E96AEE3431C4D064FD94886829BC05CBBBBDFEF5A87B015DA0F9C3E7CBD7E89"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/vite-before.ts.txt",
+      "bytes": 294,
+      "sha256": "0CE95A0E3F413BAD7CB40A4B8FD9BC4ACCA199B675354398D380EA37FAE5A803"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/ai-review-fix-2.txt",
+      "bytes": 1144,
+      "sha256": "2155A3295B08135903D365911DFE9EAF4535E638FFB1B556197197693CBDA948"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/ai-review-fix.txt",
+      "bytes": 1144,
+      "sha256": "252478B9DB37AE4C3347400979671B244F571E07E2771FE897C99CAAECC8A2C5"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/baseline.txt",
+      "bytes": 3284,
+      "sha256": "8A45A21B50652CD661CD4D6E8EBBF66A2E72C0DD0071940FD0156BE916DFFC7F"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/benchmark-final.txt",
+      "bytes": 262,
+      "sha256": "22424FD255F60C7022D90C8BB5F47508D17D4D02B9C2EFCF8161850D010A89C2"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/build-delivery.txt",
+      "bytes": 1873,
+      "sha256": "76030CFD2D182E7D0F35D93BE392FFB8168505857E05FBF06B93BF6DA83AB190"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/build-final.txt",
+      "bytes": 1873,
+      "sha256": "B024604DC6B6013401910286B2D54A49A6BEB508BFCA4A7E3D45DE169DD00ADA"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/build.txt",
+      "bytes": 1873,
+      "sha256": "3A0F0D7446705E8428F3E4BC427863A798BCE212AF27C90AAE7CB0D262CF2DC3"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/tests-delivery.txt",
+      "bytes": 3464,
+      "sha256": "52851898A7EEC9A6B26B29360BDC3291A8485732B1AF16B57D2669CD391C6603"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/tests-final.txt",
+      "bytes": 3464,
+      "sha256": "C90831E4B653E07C54B5B272CD95774EE2B4E203A85742DA5B2762DC0C0C0551"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/tests.txt",
+      "bytes": 3465,
+      "sha256": "AF49300F32A09CA3D8DAC6B8409B303A73057AFEB809837D6C6EF5A5D782BEFC"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/01-ready.txt",
+      "bytes": 1578,
+      "sha256": "8C2AEFF6AF83350A0D9884709119E66000B0FE732E8ABA738F941CEA60A2D0BB"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/02-sword-control-burst.txt",
+      "bytes": 2938,
+      "sha256": "1A79A674A6D337B15FA96C6025A28BA7B89357983EA9BC74F0ACA82B3BADBC9C"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/03-sword-exchange.txt",
+      "bytes": 2325,
+      "sha256": "64E026CA7968C02CD2BC2FC9D5D3E5B64A7A5356836D7E20AD2CFD618B1C6A5E"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/04-sword-shift-release.txt",
+      "bytes": 2215,
+      "sha256": "1F4984301B98787B9CB7D2C5F46BAAADAC2F49FF402665F6F701660E6162632B"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/05-sword-recover.txt",
+      "bytes": 7334,
+      "sha256": "E830E8AD4CA4CD5BBE40F6D16249222DC33387C238EC9528F25981ED1659B1C7"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/06-blur.txt",
+      "bytes": 2030,
+      "sha256": "D184ECD796FCE53B54C89B53CD85968DDB771A3B69DAE1635FA295232F28A083"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/07-paused.txt",
+      "bytes": 2511,
+      "sha256": "8D6C593862DD7A9EE6698B860CCDD1928B65B229EB03FA27FE0C9945A9CE01F6"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/08-resume-recover.txt",
+      "bytes": 2313,
+      "sha256": "85CEA07F5E22D8D8571D3C9F0A681C1291833A65A99C76885DEDA37483E1F9A6"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/10-browser-stop.txt",
+      "bytes": 1105,
+      "sha256": "43B8FA8368078C2249DACBB6762FCE3F23126DE391197EEE8048FCA18AE688EC"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/README.md",
+      "bytes": 6318,
+      "sha256": "E2418E62EA8D0640AF11088F2CCEE3B1D128C7A522B20D38F06A0347B1BB6899"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/reproduce-benchmark.cjs",
+      "bytes": 2014,
+      "sha256": "3997D2A9836A3E03E3F7CA89E4B06769DAF480803FE5C8FA8EFAF4502C658876"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/screenshots/01-ready.jpg",
+      "bytes": 82890,
+      "sha256": "DDC8266E69644BF0B677407A4D498282A9EBB40AB83567E0E0317018309C855F"
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/screenshots/02-sword-exchange.jpg",
+      "bytes": 88346,
+      "sha256": "C95CA095CA6DF49D26B50E93A3AFEA27DE080B5F3020DE27AB439BD290B7F83E"
+    }
+  ],
+  "excludedTrackingFiles": [
+    "docs/current_task.md",
+    "docs/qa/duel-training-20261021/review.md",
+    "docs/qa/duel-training-20261021/verification.json"
+  ]
+}

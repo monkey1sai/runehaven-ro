@@ -1,0 +1,53 @@
+{
+  "Scope": "Local evidence; no remote restore claim",
+  "SourceCandidate": "8EF38BBD36571ACDDEFB31E6C306B31FC53C5C49C16A3557C90F35A48B2472DE",
+  "Review": "ACCEPT",
+  "InitialComfort": "USER_CONFIRMED",
+  "Files": [
+    {
+      "Path": "source-manifest.json",
+      "Bytes": 7910,
+      "SHA256": "8EF38BBD36571ACDDEFB31E6C306B31FC53C5C49C16A3557C90F35A48B2472DE"
+    },
+    {
+      "Path": "import-verification.json",
+      "Bytes": 6591,
+      "SHA256": "B6B7CFF15218F89C67259500E49140B424F3CA751D23A9DE5C18F17F8B738366"
+    },
+    {
+      "Path": "automation-04/index.json",
+      "Bytes": 3151,
+      "SHA256": "08214CC9968DFB2E61E3847E78E76551043A118DAD2AE2B175E4790C3C0A3DB4"
+    },
+    {
+      "Path": "render-final.png",
+      "Bytes": 1583478,
+      "SHA256": "6649122248B53677A5CB3C69193F91865647531D6603F5FD1B9119640EEA55BF"
+    },
+    {
+      "Path": "canopy-final.png",
+      "Bytes": 1173499,
+      "SHA256": "6F3C9690EF0CB3F98AD0E61E57B3967A15BE2D2C0AA39C14ED1FB9698F25FE16"
+    },
+    {
+      "Path": "independent-review.md",
+      "Bytes": 1806,
+      "SHA256": "40249D9D4BD4B167032443E4ACA1CDB3A51164EEEEC1DB33807E7ED3C4C75322"
+    },
+    {
+      "Path": "user-feedback.md",
+      "Bytes": 639,
+      "SHA256": "626BFEE5FF0076555EB1D0AF5880012851FE7D3C5A319CE52C2A2377A13EFECE"
+    },
+    {
+      "Path": "build-pass.txt",
+      "Bytes": 7536,
+      "SHA256": "C13FD0340A62F2AE1287E9553C9388D4E13E1FD1261D2A4056E58B53C21B9671"
+    },
+    {
+      "Path": "playtest-04.log",
+      "Bytes": 197336,
+      "SHA256": "A6B6886E933A51A3C310512A324DAFA397F6A99B6583E48CD998C1AEC7FFDF07"
+    }
+  ]
+}

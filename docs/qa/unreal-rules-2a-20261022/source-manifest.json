@@ -1,0 +1,42 @@
+[
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelRules.h",
+    "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+    "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelRuleTests.cpp",
+    "sha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A"
+  },
+  {
+    "path": "unreal/Runehaven/SourceData/catalog.json",
+    "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47"
+  },
+  {
+    "path": "unreal/Runehaven/SourceData/profile-fixtures.json",
+    "sha256": "1F3217F2C73291E1A9051F329AEC6C55514C106A2CA6BCF92BCCB0C494C91DA8"
+  },
+  {
+    "path": "unreal/Runehaven/SourceData/sources.json",
+    "sha256": "5F4ED1F985C0F6330CFFF4CF4433A022DCC546520543FD94E839FBEE1913AF42"
+  },
+  {
+    "path": "unreal/Runehaven/Content/Rules/DA_DuelRules2A.uasset",
+    "sha256": "7E7D0B382A4B1BBE979E9CCA4E5510A7EC4AD9717C6B82EBD1301AD180083CEA"
+  },
+  {
+    "path": "tools/unreal/export-rule-baseline.mjs",
+    "sha256": "02F7AFA4F0B4584CF1EA7D9D603CCCC7F48F54E5353AB2947ED03E443217C5AB"
+  },
+  {
+    "path": "tools/unreal/import_rule_catalog.py",
+    "sha256": "A118312D73BB97AC50F56D777AD9C24245120D1BD152C2DC5947A14FF5D38E82"
+  },
+  {
+    "path": "docs/gdd/15_unreal_rules_port_2a.md",
+    "sha256": "46F9178BE3D102A66C925D832567471491B2350DD7CFE6782D94A6333E5AF2A8"
+  }
+]

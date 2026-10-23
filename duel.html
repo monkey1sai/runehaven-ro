@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b24"><title>Runehaven · 雙職業攻防對練</title></head>
+<body><div class="shell">
+ <header><div><p class="eyebrow">RUNEHAVEN / DUEL TRAINING</p><h1>看穿攻勢，打出你的反擊。</h1></div><nav><a href="/combat.html">六素質練習</a><a href="/source-study.html">來源對照</a><a href="/">RO 底座</a></nav></header>
+ <section class="toolbar" aria-label="對練控制"><button id="start" class="primary">開始對練</button><button id="abandon">結束本局</button><button id="audio" aria-pressed="true">音效：開</button><strong id="round-state">準備就緒</strong><span id="clock">0.0 / 120 秒</span></section>
+ <main><section class="stage" aria-label="對練場地">
+  <div class="hud">
+   <article class="fighter"><div class="row"><b id="player-name">你 · 劍士</b><span id="player-hp"></span></div><div class="bar hp"><i id="player-hp-fill"></i></div><div class="row"><span id="player-resource"></span><span id="player-status"></span></div><div class="bar mana"><i id="player-resource-fill"></i></div><p id="player-cast">沒有讀條</p><div class="bar cast"><i id="player-cast-fill"></i></div></article>
+   <article class="fighter enemy"><div class="row"><b id="enemy-name">對手 · 法師</b><span id="enemy-hp"></span></div><div class="bar hp"><i id="enemy-hp-fill"></i></div><div class="row"><span id="enemy-resource"></span><span id="enemy-status"></span></div><div class="bar mana"><i id="enemy-resource-fill"></i></div><p id="enemy-cast">沒有讀條</p><div class="bar cast"><i id="enemy-cast-fill"></i></div></article>
+  </div>
+  <div class="arena-wrap"><canvas id="arena" width="960" height="480" tabindex="0" aria-label="對練場地。WASD 或方向鍵移動，數字及 Q E R 使用技能，X 取消，T 普攻。"></canvas><div class="arena-meta"><span id="geometry"></span><span>青：你　紅：對手</span></div><div id="overlay"><strong id="overlay-title">準備你的攻防組合</strong><span id="overlay-copy">控制、爆發、反制與資源恢復。</span></div></div>
+  <div id="skills" class="skills" aria-label="職業技能"></div>
+  <div class="minor-actions"><button id="cancel"><kbd>X</kbd> 取消施法</button><button id="auto" aria-pressed="false"><kbd>T</kbd> 普攻：關</button><div class="dpad" aria-label="按住方向移動"><button data-dir="up" aria-label="向上移動">↑</button><button data-dir="left" aria-label="向左移動">←</button><button data-dir="down" aria-label="向下移動">↓</button><button data-dir="right" aria-label="向右移動">→</button></div></div>
+  <p id="feedback" role="status" aria-live="polite">選擇設定，套用後開始對練。每局最多 120 秒。</p>
+  <p class="help">WASD／方向鍵移動 · 普攻皆為近戰 3m · 位移沿朝向且受碰撞限制 · 移動會取消讀條 · 切換視窗自動暫停</p>
+  <p id="performance" class="muted" aria-label="畫面效能">等待本局效能樣本</p>
+ </section>
+ <aside>
+  <section class="panel"><p class="eyebrow">BUILD / LV 20 · JOB 10</p><h2>選擇你的對練</h2><div class="selectors">
+   <label>你的職業<select id="job"><option value="swordsman">劍士</option><option value="magician">法師</option></select></label>
+   <label>對手職業<select id="enemy-job"><option value="magician">法師</option><option value="swordsman">劍士</option></select></label>
+   <label>你的同成本流派<select id="preset"><option value="str">STR 物理</option><option value="agi">AGI 攻速／閃避</option><option value="vit">VIT 耐久</option><option value="int">INT 魔法</option><option value="dex">DEX 命中／讀條</option><option value="luk">LUK 暴擊</option></select></label>
+   <label>對手打法<select id="style"><option value="aggressive">進攻型 · 300ms 反應</option><option value="defensive">保守型 · 500ms 反應</option><option value="deceptive">誘騙型 · 400ms 反應</option></select></label>
+  </div><p id="draft" class="muted"></p><button id="apply" class="wide">套用設定並建立新局</button><p class="muted">每個模板皆花 135／139 點，主素質 40，其餘 1。戰中與暫停時鎖定；結束本局才可改配點。</p><p id="live-build"></p></section>
+  <section class="panel"><p class="eyebrow">READ & REACT</p><h2>攻防提示</h2><p>劍士：貼近、打斷、控制接爆發。法師：假唱騙反制、換學派、拉距離。資源不足時，找安全窗口集氣或冥想。</p><p id="ai-status"></p><p id="dr-status" class="muted"></p></section>
+  <section class="panel"><div class="row"><h2>戰鬥紀錄</h2><small>最近 8 筆</small></div><ol id="events" aria-label="戰鬥紀錄"></ol></section>
+ </aside></main>
+ <section class="panel benchmark" aria-label="同成本六素質比較"><div class="row"><div><p class="eyebrow">SAME COST / SAME SEED</p><h2>六種流派，三種對手</h2></div><button id="compare">比較已套用職業 · 18 局</button></div><p id="comparison-note">戰外執行：六模板 × 三 AI，每局最多 30 秒，玩家使用相同進攻策略。對手固定主素質 40。結果是規則基準，不代表人類勝率。</p><div class="table-scroll"><table><thead><tr><th>流派</th><th>對手打法</th><th>成本</th><th>傷害</th><th>承傷</th><th>剩餘 HP</th><th>資源</th><th>暴擊</th><th>空斷</th><th>結果</th><th>過程</th></tr></thead><tbody id="comparison"></tbody></table></div><details id="bout-details"><summary>查看一局事件</summary><pre id="bout-events">完成比較後，點選表格中的「檢視」。</pre></details></section>
+ <footer>本機雙職業訓練 · 六素質原創映射 · 沒有正式獎勵、保存或連線對戰</footer>
+</div><script type="module" src="/src/ui/duel/main.ts"></script></body></html>

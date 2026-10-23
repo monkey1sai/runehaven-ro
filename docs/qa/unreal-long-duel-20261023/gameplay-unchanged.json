@@ -1,0 +1,82 @@
+[
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelRules.cpp",
+    "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelRules.h",
+    "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelCombat.cpp",
+    "sha256": "35D03C395AD28C847343020F79FC3D4C6F5926710BBC79D9E918C1D1D516A8C0",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelCombat.h",
+    "sha256": "4F2733C30ADA4C64B361D93C622FC4F78E18900D62034F3F26ED03A0E297BCC2",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelAttack.cpp",
+    "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelAttack.h",
+    "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelTraining.cpp",
+    "sha256": "967D0A036C04F8EEA13E02E2664B8511CD8DA37CB016810BF2258D53BBA0C73E",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelTraining.h",
+    "sha256": "E9F9149289258B7EDE68D058FC77B99F622794F0ED1C6A970DE7E7EFD4B96051",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelTrainingAI.cpp",
+    "sha256": "91FDACDDE760EF9E2466A9F5E0D0D6771CEEEA22D25C7A42F893D779339C3ABA",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelBrain.cpp",
+    "sha256": "28F8CE4A862326382A69684F21605D5806415EC07662B29779B1CB448EE63CF2",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelBrain.h",
+    "sha256": "BB8642EA97BE1B674F845E7900A6E20D04417D7E0470B4A0877DB8D80A12FBB9",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelScene.cpp",
+    "sha256": "CC9BA2F1D7A9A85C27E9E829012D536D83826FBF6248F0AFC7FFCFA2B9CD1677",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\Source\\Runehaven\\DuelSceneHUD.cpp",
+    "sha256": "9CC65E462F16355E169A34491705D750F927447FD64C71030404CBF8744475C7",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\SourceData\\catalog.json",
+    "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\SourceData\\attack-v2.json",
+    "sha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF",
+    "unchanged": true
+  },
+  {
+    "path": "unreal\\Runehaven\\SourceData\\tactics-v1.json",
+    "sha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1",
+    "unchanged": true
+  }
+]

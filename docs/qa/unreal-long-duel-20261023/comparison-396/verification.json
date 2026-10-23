@@ -1,0 +1,8 @@
+{
+  "cases": 396,
+  "prefixesEqual": 396,
+  "ledgersAndHP": 396,
+  "fullReplaysEqual": 396,
+  "currentAndFrozenSourcesEqual": true,
+  "oldArtifactsHashChecked": true
+}

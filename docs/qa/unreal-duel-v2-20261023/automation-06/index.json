@@ -1,0 +1,137 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "43AD3FBE4F0B3CBDB828DAB0C649B428",
+			"instanceName": "DESKTOP-7VF1E3D-39592",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-05.56.40",
+	"succeeded": 2,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 127.45265197753906,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MovementRates",
+			"fullTestPath": "Runehaven.Scene.MovementRates",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"43AD3FBE4F0B3CBDB828DAB0C649B428"
+			],
+			"duration": 13.558026313781738,
+			"dateTime": "2026.10.23-05.54.33",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Actual engine nav/sweep tested at requested 30/60/144 caps; observed FPS recorded separately, VSync/cap restored",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-05.54.46"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Terminal",
+			"fullTestPath": "Runehaven.Scene.Terminal",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"43AD3FBE4F0B3CBDB828DAB0C649B428"
+			],
+			"duration": 90.662330627441406,
+			"dateTime": "2026.10.23-05.54.46",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(197): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-05.55.25"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Dead WASD holds actual position' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAcceptanceTests.cpp",
+					"lineNumber": 94,
+					"timestamp": "2026.10.23-05.56.17"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Both deaths reached through legal skills; no direct HP writes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-05.56.17"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "V2",
+			"fullTestPath": "Runehaven.Scene.V2",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"43AD3FBE4F0B3CBDB828DAB0C649B428"
+			],
+			"duration": 23.232292175292969,
+			"dateTime": "2026.10.23-05.56.17",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible UE scripted avoidance and pause controls; no natural OS or audible-output claim",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-05.56.40"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

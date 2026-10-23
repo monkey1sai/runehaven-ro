@@ -1,4 +1,403 @@
-# Current Task: PvP 來源工具、研究頁與 P2 設計交付（2026-10-22）
+# Current Task: 逐片實機驗收與 main 交付（2026-10-23）
+
+## Objective / Authorization
+使用者要求「執行下個切片，每個切片都要啟動遊戲真實驗收後合併至主線，才啟動下一個切片」。本輪先交付既有、已完成本機技術驗收的 Web／Unreal 基底，再實作法師近戰壓力戰術與技能可用性提示。每片順序固定為實作／必要測試 → 獨立審查 → 啟動可見 Unreal 實際驗收 → 同 head CI／正常 PR 合併 main → 下一片。正式升級、裝備卡片、獎勵保存維持排除。
+
+## Plan / Context
+- [x] 核對專屬 worktree、歷史證據、宿主 jacks 身分；沒有修改 ACL 或 safe.directory。主工作區 AGENTS.md／交接.html 既有修改保留。
+- [x] fetch 確認 origin/main 為 410ffff40cb4185ee66ade2facb69a2dd39eb0d9（PR6 已合併），本 worktree 仍基於 bd6e2b6，先處理整合落差。
+- [x] 已完成基底的檔案／來源／證據盤點、保存及獨立交付審查；保留 PR6 的研究入口與工具。4167946獨立ACCEPT，13項可見UE測試與空cache遠端還原PASS。
+- [ ] 啟動整合後 Unreal 驗收，完成必要 CI、正常 PR 合併並讀回 main；完成前不啟動新玩法切片。
+- [ ] 法師策略與技能資格提示：規格、實作、比較、獨立審查、可見遊戲驗收及 PR 合併。
+
+## Handoff Note
+交付入口 `docs/qa/unreal-baseline-delivery-20261023/README.md`。既有來源／QA／失敗紀錄原樣保留；不把之前的歷史測試當作整合 head 的新 runtime 證據。GitHub 目的地限 private `monkey1sai/runehaven-ro`，base=main；本次授權涵蓋必要 commit/push/PR/merge，沒有遠端刪除、公開切換、保護變更、付費或部署授權。
+
+PR7已開draft；首輪Linux只有完整18局＋重播的5000ms timeout，無數值assertion失敗；該case改15000ms後本機22項PASS，保留失敗log並續跑同head CI。遠端保護讀回403，未改方案或公開狀態。原生automation測試報告0warnings不等於整份引擎啟動log零warning。
+
+---
+
+# Previous Task: Unreal 120 秒資源循環與反制窗口（2026-10-23）
+
+## Objective / Authorization
+使用者同意「繼續下個切片」，承接上一片建議：沿用劍士／法師、三種 AI 與同成本流派，驗證 120 秒長局的資源循環與反制後追擊。沿用本 session 專屬 worktree；正式升級、裝備卡片、獎勵保存及外部 Git mutation 不納入。
+
+## Plan / Context
+- [x] 核對既有來源與 30 秒全數 396 局結果，保留原始結果與已核定規則。
+- [x] GDD20 診斷與驗收規格、獨立技術預審 ACCEPT；明定事件帳、同刻順序、死亡截尾及六局可見樣本。
+- [x] 同一396局延長至死亡或120秒，完整回放、來源綁定及原30秒四trace前綴全數一致；獨立重算ACCEPT。
+- [x] 資源／HP帳、有效傷害及5秒窗口全數核對；132玩家死、245敵死、19超時，平衡分析已記錄，保留原玩法與AI數值。
+- [x] 可見原生UE六局長對練Success、0errors／0warnings，20張截圖及完整事件封存；最終獨立技術sign-off ACCEPT，互動視窗已恢復並讀回。
+
+## Handoff Note
+本片完成，最終獨立技術sign-off ACCEPT；不宣稱平衡通過。入口 `docs/qa/unreal-long-duel-20261023/README.md`，分析 `balance-findings.md`。396封存manifest為A63468DA0A81D2FCE7759200387F4EBE313EA240819A122344E77F5650528BF9，原49檔與DLL保留。automation01兩項Success、0errors及33個UE背景連線timeout warnings。automation02零執行與build02型別錯誤保留；ProjectFiles重生及build03修復後，automation03六局Success、0errors／0warnings，50檔新source-visible及20PNG另封存。可見六局ms為116493／120000／92191／31602／41002／27008；保守法師內戰超時，其餘對手死亡。互動UE已恢復PID65952，Responding=true、無automation參數；讀回見interactive-restored.json。原生scripted不替代自然OS鍵鼠、人耳／新舒適度，FPS本輪未重測。worktree保留因尚未提交／合併；沒有新增writer worktree需清理。下一建議為版本化法師拉距／掩體恢復／反制後資源保留與Ready資格提示，尚未實作；正式升級、裝備卡片、獎勵保存仍不接。
+
+---
+
+# Previous Task: Unreal v2 攻防、戰術 AI 與流派比較（2026-10-23）
+
+## Objective / Authorization
+使用者要求依 GDD18 規格規劃切片並依序進行。完成 3B v2 迴避／招架與場景回饋、3C 三種戰術 AI、3D 同成本流派比較；沿用此 session 專屬 worktree。正式升級、技能學習、裝備卡片、獎勵保存與外部 Git mutation 仍排除。
+
+## Plan / Context
+- [x] 核對來源、baseline 與17檔保全，GDD19計畫獨立預審ACCEPT，已修清有效輸入朝向與暫停凍結契約。
+- [x] 3B-1 v2規則：TS手算4項、新5460 fixtures、UE Rules 7/7 PASS（含原4項），build02與Web build PASS；Data Asset匯入讀回，獨立最終審查ACCEPT，12檔封存。
+- [x] 3B-2 場景朝向、攻防回饋及可見引擎 scripted 驗證；13項規則／場景通過，30/60/144實際導航一致，死亡位置缺陷修正後限定回歸PASS，獨立ACCEPT、34檔最終封存。
+- [x] 3C-1 三風格純決策：build12成功、automation08 4/4 PASS、獨立ACCEPT，四檔封存。
+- [x] 3C-2 公開觀測 adapter、導航／合法 kit；automation17/18/19共12項PASS，43檔封存，獨立最終signoff ACCEPT。
+- [x] 3D 固定396局（72基線＋36混合＋72換位＋216多seed）全數通過／回放一致；60秒可見連續對練效能PASS，獨立最終ACCEPT，48檔來源及396份完整回放封存；互動UE已恢復。
+
+## Handoff Note
+3B／3C／3D本機技術切片完成、各必要獨立審查ACCEPT。導航修復及所有失敗保留；證據入口 `docs/qa/unreal-duel-v2-20261023/README.md`，流派結果 `comparison-396/report.md`，分析與下一片建議 `balance-notes.md`。48檔交付manifest為361D791A53F98371E6481C437649D1BDF976DAD00DE3510E4086F21635F49505，396回放封存manifest為E2DB81D84A025BB37952979D5AE80C8443F9034C88D8FE93E31B3B57E32294B2。原run header漏cpp已用完整source-binding補足，未改原結果。新效能60.0000986381FPS／p95 17.8621001542ms通過，歷史FAIL保留。自然OS鍵鼠、人耳音效／新舒適度仍NOT_RUN。互動UE由同worktree恢復PID20784，無automation；worktree保留，因成果尚未提交／合併，不清除。後續120秒資源循環／擊殺窗口為建議，尚未實作；正式升級、裝備卡片、獎勵保存不納入本輪。
+
+---
+
+# Previous Task: 三系戰鬥與成長驗收補充（2026-10-23）
+
+## Objective / Authorization
+使用者強調混合 WoW／RO／天堂時須納入戰鬥機制、平衡與升級。此輪核對既有來源並補充下一切片設計與驗收；不更改公式或開始正式升級、裝備卡片、獎勵保存。沿用本 session 專屬 worktree，保留原有成果與互動引擎。
+
+## Plan / Context
+- [x] 核對固定 Base20／Job10、同成本模板、既有 v2 設計與完整成長候選；辨明原始來源、本作映射及未驗範圍。
+- [x] 新增 `docs/gdd/18_three_foundation_balance_growth.md`，記錄 DEX 多重收益、AGI 對局差異、成長飽和、解鎖順序與裝備疊加風險；分開同成本、逐步成長及養成差距測試。
+- [x] 獨立唯讀設計審查 ACCEPT；GDD18 的 5 個本機連結有效、無尾端空白，current_task 的 Git diff 空白檢查通過。原核定對練設計 hash 未變；文件範圍不重跑引擎。
+
+## Handoff Note
+本次只有設計補充，3B v2／三種戰術 AI／成長比較仍未實作。3A 本機功能與獨立審查結果沿用原證據，strict FPS 失敗與人工操作／音效缺口保留；不重啟引擎、不改來源或歷史 QA。下一個程式切片先做 3B v2 攻擊結果，再接 AI 與比較，新增驗收不能預記 PASS。詳見 GDD18。
+
+獨立 reviewer `/root/unreal_forest_review`（唯讀 architecture_reviewer，未參與本候選編寫）核對 GDD18、任務入口與既有設計／source 後判定 ACCEPT、無阻斷；僅支持文件一致性與範圍，不代表平衡、升級或 runtime 已通過。核定 GDD18 SHA256：`BA29094C5A003826B7BDC91C9124F2E92DF0E127C534F5FB9729CD782D9A4940`。各成長階段、解鎖順序、裝備疊加與可接受的對局差異仍待後續設計及實測。
+
+---
+
+# Previous Task: Unreal 場景接合 3A（2026-10-22）
+
+## Objective / Authorization
+使用者以「好」接受下一切片：滑鼠／Tab選敵、技能列與讀條、射程／LOS／移動限制及可見攻防回饋。沿用本session專屬worktree與既有2A/2B規則。加入可重開的雙職業訓練模式及固定出招練習對手；不實作三種AI、v2招架、正式獎勵／保存或外部mutation。
+
+## Plan / Context
+- [x] 核對來源、worktree與現有規則／移動／鏡頭；重用而不重寫2A/2B。
+- [x] GDD17及獨立架構預審；明示新場景adapter與未納入完整設計的界線。
+- [x] 角色／HUD／輸入接合，訓練生命週期、目標與資格、事件回饋。
+- [x] 功能／規則及引擎回歸、可見原生引擎畫面、效能原值、獨立審查與證據保全；strict FPS失敗及真人操作／人耳音效缺口分列，不宣稱全品質門檻PASS。
+
+## Handoff Note
+原生OS鍵鼠控制未開放，使用引擎輸入與截圖的scripted驗證必須如實標示；真人自然操作／可聽音效不能冒稱通過。原有Chrome恢復預算不使用。所有規則由2B唯一核心結算，UI不寫HP。先前控制與2B來源副本保全，再修改場景整合點；未合併worktree保持。
+
+2026-10-23完成：automation04規則四項及其他適用檢查PASS；05 MouseControls通過；06 Terminal通過；最後build11與07 Interaction／Visuals 2/2 PASS。修正獨立review提出的HUD隱形禁點、致命回饋、持續攻防色環，以及初始化Delta、測試JSON生命週期／截圖污染、新局held input與恢復提示。獨立最終審查ACCEPT、13檔source manifest及binary hash核對通過。
+
+性能原樣本59.999163FPS、p95=17.7817ms、60秒全focus，strict>=60仍FAIL，獨立review列非阻斷cap邊界；build11未重測效能。不調上限、不改斷言、不重跑挑值。保全32項全匹配。已恢復互動Unreal視窗PID7852，真人操作／人耳音效問題已提出，未收到回覆前NOT_RUN。BURST字低對比與一次未再現、未定位的277ms停頓保留於報告。本次功能切片完成，完整人工體驗尚未驗收；下一未執行範圍為後續AI／v2，正式獎勵保存仍排除。證據入口：`docs/qa/unreal-scene-combat-3a-20261022/README.md`；獨立簽核：同目錄 `review.md`。
+
+---
+
+# Previous Task: Unreal 規則移植第二部分 2B（2026-10-22）
+
+## Objective / Authorization
+使用者明確要求「接下來做第二部分」。完成既有 v1 戰鬥時序核心的 C++ 移植：資源、GCD／CD、DR／解控、打斷／學派鎖、攻防倍率與死亡事件，接入2A核發的profile／技能及舊版傷害策略，以TS逐步輸出對照。此輪不接場景選敵、v2招架、AI、正式獎勵或保存，也無外部mutation。
+
+## Plan / Context
+- [x] 核對專屬worktree、來源及2A交接；TS相關6檔141 tests baseline PASS。
+- [x] GDD16與獨立架構預審ACCEPT；15份TS來源、65情境／1578步及39非法config已固定。
+- [x] C++核心與v1傷害策略、2A接合；完整event/snapshot/query/RNG精確對照與拒絕護欄PASS。
+- [x] 最終build-03成功；Rules automation-02共4/4 PASS、0 errors/warnings/notRun。獨立審查發現catalog混用P2後已補齊兩角色完整重新核發比較及變異回歸，最終重審ACCEPT。
+
+## Handoff Note
+沿用本session唯一writer worktree；2A與滑鼠操作來源／證據保持。純規則測試不冒稱玩家實玩。必要編譯前只核對並關閉本任務自己的既有遊戲預覽，完成後恢復。時間戳以int64毫秒；傷害量值維持JS double與最後一次round。既有Chrome恢復額度不使用。
+
+本輪狀態 `LOCAL_RULES_2B_VERIFIED`。交付／重現／限制見 `docs/qa/unreal-rules-2b-20261022/README.md` 與 `review.md`；7檔候選manifest固定。原滑鼠控制12檔、2A10檔及15份TS原檔／副本hash一致；主工作區AGENTS／交接／Codex配置保持。本輪無新writer worktree，既有worktree承載未合併成果須保留。下一切片為場景接合（選敵、技能列／讀條、距離與LOS、攻防回饋），尚未執行；v2攻防與三AI依後續範圍，正式獎勵和保存仍不接。
+
+---
+
+# Previous Task: Unreal 滑鼠操作與下一規則切片（2026-10-22）
+
+## Objective / Authorization
+使用者要求保留 WASD，新增左鍵移動、右鍵 360 度視角旋轉、滾輪遠近，完成後再進下一切片。沿用本 session 隔離 worktree。新操作明確取代原先固定 yaw／禁止點地移動的設計；維持已確認舒適的 55 度俯角與初始 32m 視寬。正式獎勵、保存不接。
+
+## Plan / Context
+- [x] 更新操作規格、獨立架構預審；重用 UE CharacterMovement、Recast 尋路及既有鏡頭／暫停。
+- [x] 左鍵點地尋路、WASD 接管、右鍵環繞與有限縮放；失焦／暫停清除滑鼠狀態。
+- [x] UE 編譯與完整森林 3/3 引擎測試 PASS，原生近／遠／導航畫面已封存，獨立程式審查 ACCEPT；真人鼠標捕捉／手感及可聽音效仍 NOT_RUN。證據見 `docs/qa/unreal-controls-20261022/README.md`。
+- [x] 已進入並完成第 8 節規則移植 2A：合法 profile／完整技能資料、生成 Data Asset、229組 TS／C++ 逐欄對照（187接受、42拒絕）、103項相關TS回歸及UE Rules 2/2 PASS。獨立審查發現的衍生量值上限已補回，最終重審 ACCEPT、10/10來源hash相符。
+- [ ] 2B 的資源／GCD／DR／打斷等事件核心仍待接續；不宣稱完整戰鬥移植或場景對練完成。
+
+## Handoff Note
+原生 OS 桌面自動操作未開放；使用引擎 API 的輸入／畫面驗證須如實標記，不當作真人鍵鼠驗收。既有森林基底 QA 與 manifest 保留為歷史版本，不覆寫。本輪不執行外部 mutation，也不恢復 Chrome。
+
+操作入口 `tools/terrain/launch_unreal_forest.ps1`；WASD／左鍵點地、右鍵水平拖曳360度、滾輪16–48m、Home還原。新增旋轉舒適度／OS捕捉仍待使用者回饋。控制與規則QA分別在 `docs/qa/unreal-controls-20261022/`、`docs/qa/unreal-rules-2a-20261022/`。唯一主控worktree仍承載未合併成果，保留續接；本輪沒有建立額外writer worktree或修改共享依賴。
+
+---
+
+# Previous Task: Unreal 可玩林緣基底（2026-10-22）
+
+## Objective / Authorization
+使用者要求「回到遊戲開發」。接續已確認 Unreal 對練設計的第一步：在本機建立可執行專案，匯入既有原創林緣資產，實作固定斜俯視／畫面方向 WASD／碰撞／暫停及低干擾流光。以實際 UE 編譯、匯入量測、程式驗證與引擎畫面驗收；真人手感／舒適度另記未驗，不冒稱已完成。雙職業戰鬥與六素質下一切片接合；正式獎勵及保存不接。
+
+## Plan / Context
+- [x] 沿用專屬 worktree，主工作區配置已同步。UE5.8.4、MSVC實際14.44.35222、SDK可用；原始美術與舊Web原型保留。
+- [x] 獨立架構預審 ACCEPT：先做森林基底符合已確認規格第11節順序。須驗非對稱資產軸向／旋轉、100cm尺度、樹幹岩石邊界碰撞與失焦清鍵。
+- [x] 建立 unreal/Runehaven 原生 C++ 專案及既有 FBX／atlas 匯入工具，建立明亮林緣地圖；9模組尺度／UCX／軸映射／旋轉驗證通過。
+- [x] 實作畫面方向等速移動、角色辨識、固定正交鏡頭、Esc／失焦暫停及可關閉的流光；修正F2引擎熱鍵衝突、水平視寬與樹冠排序。
+- [x] UE編譯PASS、原生automation-04兩項PASS、正常與樹冠遮擋截圖、獨立交付審查ACCEPT。排序後60秒前景靜止場景平均60.0FPS、p95 17.92ms。
+- [x] 使用者在可玩視窗開啟後回覆「目前舒服，可以沿用」；初次短玩鏡頭舒適度與角色大小已確認，沿用55度固定斜俯視及32m水平視寬。
+- [ ] 完整真人WASD操作清單／真OS失焦回焦／人耳音效仍未確認，不由舒適度回覆推定通過。
+
+## Handoff Note
+原生桌面操作工具未開放；自動化與渲染不算真人鍵鼠實玩或舒適度驗收。此輪使用 Unreal 內建 C++／Python Editor Scripting 建置與匯入，可獨立於尚未安全接通的 MCP bridge 推進；不啟用原版未認證橋接或修改全域設定。沒有 push／PR／merge／付費生成或正式存檔發獎。現有僅供Web驗收的Chrome硬上限不外推為UE建置次數限制，也不進行Chrome恢復。
+
+本切片狀態：`LOCAL_PLAYABLE / INITIAL_COMFORT_USER_CONFIRMED`。入口`tools/terrain/launch_unreal_forest.ps1`；專案`unreal/Runehaven/Runehaven.uproject`；交付與失敗歷史`docs/qa/unreal-forest-foundation-20261022/README.md`；40檔候選由source-manifest固定並經reviewer重算一致。此worktree仍含前輪與本輪未提交成果，必須保留。下一切片為劍士／法師選取目標與技能攻防接合，沿用既有六素質規則及已確認鏡頭；正式獎勵與保存仍排除。
+
+---
+
+# Previous Task: Worktree 自動對齊主工作區配置（2026-10-22）
+
+## Objective / Authorization
+使用者明確要求「開發的時候建立worktree，不用我說應該與主工作區的配置相同」。將主工作區非秘密的專案配置同步／驗證列為開發環境的必要步驟，並補齊本 session worktree 的 Codex 專案設定。沿用專屬 worktree，不修改主 checkout 的 AGENTS.md／交接.html／配置或其他 session 的工作區。
+
+## Plan / Context
+- [x] 主工作區 .codex/config.toml 包含 Playwright、REA、Unreal MCP、CUA/code-review 插件啟用與 REA 的 Ghidra/Java 工具路徑；前輪 worktree 只有 Unreal 啟用，確有遺漏。
+- [x] 已將上述非秘密配置補齊到本 worktree，並在 AGENTS.md／docs/agents/git-workflow.md 明訂自動同步與原生讀回步驟；不複製憑證、可寫執行狀態或主工作區既有程式修改。
+- [x] 主工作區／worktree 的所有非空非註解設定行完全相同；兩個位置的 Playwright／REA／Unreal 原生讀回均 enabled=true，runtime／env 相符。主工作區 AGENTS.md／交接.html／配置 hash 不變；獨立安全審查 ACCEPT，收據見 docs/qa/worktree-config-sync-20261022/。
+
+## Handoff Note
+這是本 repo 的開發前置流程；不擴大到全域治理、其他 session 或所有歷史 worktree。本機 .codex 配置被 Git 忽略；工作流程文件目前是本分支候選，尚未合入 main。原生 CUA 桌面能力仍依宿主實際開放值；配置啟用不會解除平台限制或既有 Chrome 恢復硬上限。Unreal Editor bridge 仍待專案及安全接合，不將本次配置同步當成引擎已連線。
+
+---
+
+# Previous Task: Unreal MCP 專案範圍啟用（2026-10-22）
+
+## Objective / Authorization
+使用者要求「可以裝mcp，預設為repo內打開」。沿用已安裝的 Unreal MCP 0.5.30，在 Runehaven repo／本 session worktree 預設啟用，repo 外維持既有停用預設；驗證 Codex 設定讀回、實際 MCP 初始化及工具呼叫。MCP 安裝／啟用與 Unreal Editor 專案橋接分別回報，不把工具清單當成引擎已連線。
+
+## Plan / Context
+- [x] 已核對 Unreal Engine 5.8.4／CL58902052 安裝完成，實際位置 D:/Epic Games/UE_5.8/UE_5.8；Epic manifest incomplete=false，Editor exe 簽章 Valid。
+- [x] 安裝套件沿用 C:/Users/IOT/.local/share/unreal-mcp/0.5.30；全域 unreal-engine enabled=false，D:/agyGame/.codex/config.toml enabled=true，無須重裝或改寫這兩個既有設定。
+- [x] 原生 Codex 讀回發現本 session worktree 不繼承主 checkout 的 .codex/config.toml，已新增本 worktree 的最小 enabled=true 覆寫。
+- [x] 本對話實際呼叫 manage_tools/get_status 成功，23/23 工具啟用；此呼叫不依賴 Unreal Editor。
+- [x] 新增 worktree 設定的原生讀回 PASS；repo／worktree enabled=true、repo 外預設 false。stdio initialize/listTools PASS（0.5.30、23 tools、server stderr 空）；獨立安全審查 ACCEPT，證據見 docs/qa/unreal-repo-mcp-20261022/。
+- [x] 最後查核發現全域 config 整檔 hash 在期間漂移；本任務未寫該檔。保留前後 hash，重新讀回三個 scope 的 Unreal runtime/env 完全一致且啟用旗標符合預期，沒有覆寫或回退其他設定。
+
+## Handoff Note
+本輪僅修改主控專屬 worktree；沒有改 root main、全域設定、trust／ACL 或已有憑證。既有 MCP runtime 使用獨立空 cwd，bridge 與 metrics 仍停用。尚無 .uproject，Editor bridge 尚未接通。獨立原始碼檢查指出原版插件不支援從環境變數讀 capability token，且預設不要求認證；未將此不安全預設啟用。建立 Unreal 專案、橋接插件的安全接合與實機驗證須另作明確的整合成果，不混成已完成的 MCP 安裝證據。正式獎勵與保存仍未接。
+
+---
+
+# Previous Task: Unreal Engine 安裝盤點與官方安裝（2026-10-22）
+
+## Objective / Authorization
+使用者要求「先檢查安裝了嗎，如果沒有協助我安裝」，授權必要的 Unreal／官方 Launcher 本機安裝。先核對現有安裝，使用官方來源與有效簽章；保留既有工具／專案，不更改安全權限或讀取登入憑證。官方帳號登入由使用者操作；MCP配置／專案接合另按既有安全條件驗證，不以Launcher安裝當成引擎已連線。
+
+## Plan / Context
+- [x] 主機唯讀核對：Unreal登錄、LauncherInstalled.dat／manifests、常見C/D位置沒有引擎；Epic Launcher卸載登錄與winget installed清單無結果。ProgramData/Epic只有Exporter，沒有可用Launcher。
+- [x] 硬體64GiB RAM／RTX4060Ti；C槽約242GiB、D槽約454GiB可用；已存在VS2022 Professional17.14.22及C++工具、WindowsSDK，沒有重裝。
+- [x] 官方安裝文件要求Launcher登入才可下載引擎。已下載Microsoft winget所列官方Epic MSI 20.3.3（package version1.3.210.0），264237056bytes，SHA256及Epic Games Inc.有效簽章吻合；暫存在本worktree .local/unreal-install-20261022/。
+- [x] 官方Launcher安裝成功，退出碼0，未重啟；註冊version1.3.210.0，位置C:/Program Files/Epic Games/。獨立安全方案／腳本審查ACCEPT，MSI與安裝後exe均Epic有效簽章。
+- [x] 已啟動Launcher供使用者登入；首次自動更新至20.3.5-0+UE5，簽章Valid、視窗Responding=true。這不證明登入完成；已請使用者回覆登入狀態。
+- [ ] Unreal仍待下載：建議Launcher選5.8最新正式修補版、D:/Epic Games/UE_5.8、Core＋Templates／FeaturePacks。原生桌面控制不可用，登入及選擇Install需使用者在Launcher完成；主控再核對安裝與Editor。MCP runtime尚未驗證。
+
+## Handoff Note
+本次明確新增引擎安裝授權；沒有新增付費購買、讀取token／密碼、修改ACL／TLS、重啟電腦或開放網路bridge。Chrome歷史恢復仍5／5／0，不改名重試。下載首次sandbox TLS authentication failed，host正常TLS下載成功，沒有跳過憑證驗證。安裝前檢查與後續收據見 docs/qa/unreal-install-20261022/。
+
+---
+
+# Previous Task: 林緣預覽明亮流光美術變體（2026-10-22）
+
+## Objective / Authorization
+使用者指定 forest-edge-preview.png，要求「用uiux技能設計添加現代美術創的流光流體畫面明亮」。以 UI/UX Pro Max 的視覺層次／清晰度原則與 imagegen 編輯原圖，製作明亮、半透明流光／流體感的原創靜態美術變體。保留固定斜俯視、主要道路與角色辨識；存為新版本。這次是圖像設計，不是流體模擬、動畫或 Unreal shader 接合。
+
+## Plan / Context
+- [x] 已讀 UI/UX Pro Max、imagegen；檢視原圖並確認專屬 worktree／Git 狀態。原 png 後綴依現有檔案補全。
+- [x] 以原圖作 edit target，完成1672×941明亮森林與青金流光變體，保留主要構圖／道路／角色清楚度，存於 assets_raw/terrain-study/forest-edge-20261022/art-direction/forest-edge-luminous-fluid-v2.png。
+- [x] 提示詞、來源／結果hash與實際技能使用記錄已保存於同目錄；原圖hash與前輪相符，未修改原有 Blender／FBX／驗收證據。
+- [x] `/root/unreal_duel_preplan` 獨立唯讀查看兩圖與核對hash，ACCEPT／無阻斷。本輪靜態美術要求完成。兩側光流／葉片高光仍須在未來戰鬥動畫中驗注意力與舒適度，不宣稱Unreal材質或流體動畫已接入。
+- [x] 使用者後續回覆「可以」，確認採用 V2 美術方向：明亮森林、青金半透明流光、固定斜俯視與清楚道路／角色。後續地形與特效以此為視覺基準；這次確認不代表動態效果或Unreal實機已驗收。引擎接合仍待實際 UnrealEditor.exe／.uproject 路徑。
+
+---
+
+# Previous Task: 原創草地／土路／林緣地形小樣（2026-10-22）
+
+## Objective / Authorization
+使用者「採用建議」，採 classic 規則研究＋L1MapViewer 分層研究＋Unreal 原創重建。先製作固定斜俯視的草地、土路與樹林邊緣小樣，完成本機材質、模型、分層、匯出及獨立審查。這是原創美術，不是從 server maps 恢復原版像素；正式獎勵與保存不接。本機可回復工作已授權，沒有新增引擎安裝、全域配置、付費 API、push／PR／merge 授權。
+
+## Plan / Context
+- [x] 沿用主控專屬 worktree，保留既有遊戲候選；載入 REA、search-first 與 Blender／等角場景／Unreal 匯出流程。
+- [x] 本機 Blender 5.2 已定位；本對話已載入 Unreal MCP 工具，但 inspect runtime_report 一次唯讀查詢 60 秒逾時。常見位置與登錄未定位引擎／uproject，已詢問自訂路徑；沒有重試或啟用 bridge。
+- [x] 製作 32m × 32m 原創林緣場景、原創1254px材質、分離碰撞及1m通行網格，依 docs/gdd/12_terrain_art_sample.md。資產在 assets_raw/terrain-study/forest-edge-20261022/。
+- [x] Blender 母檔、1920×1080實際渲染、9個FBX模組、placement／navigation已輸出；173實例／46,472三角形。建置與獨立Blender程序重匯入9模組PASS，0.4m角色網格通路與至少3m通道PASS。QA見 docs/qa/terrain-study-20261022/。
+- [x] 獨立唯讀設計、候選及最終有界複核全部ACCEPT，無阻斷；主控補正1.8m QA標尺底端後重新建置／驗證PASS。23個資產／工具／規格／執行收據hash已封存並讀回相符。靜態美術小樣不等於最終美術或引擎實玩完成。
+- [ ] Unreal 匯入與實機視覺／效能仍 HELD，待定位引擎及專案後續接，不以 Blender 預覽替代。
+
+## Handoff Note
+主控唯一 writer；新素材、重建／驗證腳本與QA在本 worktree 的獨立 terrain-study 與 tools/terrain 目錄。來源邊界維持原創重建；主控與reviewer已看過實際預覽，樹冠輪廓／路肩過渡仍屬第一版小樣。Chrome 恢復仍 5／5／0；本次沒有瀏覽器恢復。Unreal 本次只有 baseline 查詢失敗，沒有維修／重啟／配置操作。可獨立完成的離線工作已完成；下一步待定位引擎與專案後驗100cm尺度、材質／UCX、固定鏡頭及WASD／遮擋／效能。無引擎路徑不能冒稱實機PASS，不安裝引擎或重試MCP掩蓋前置缺口。既有天堂來源盤點與 Unreal 對練設計保留如下。
+
+---
+
+# Previous Task: 天堂地形美術來源與 REA 復刻（2026-10-22）
+
+## Objective / Authorization
+使用者要求「用 REA MCP 復刻天堂的地形美術」，後續詢問能否從單機版 fork repo 取得可復刻基底。先依既定原版 PC 天堂／固定斜俯視方向核對來源，不混用天堂 II／M／W。允許本機必要研究與成果準備；沒有新增引擎安裝、外部寫入、付費生成或正式發獎／保存操作。
+
+## Plan / Context
+- [x] 載入 reverse-engineer-anything；實際呼叫 REA MCP binary_session，server 6.4.0／170 tools，Ghidra provider 可用，open=false。這是工具連線／可用性證據，不是天堂圖像已分析。
+- [x] 核對既有資料：先前 classic 是伺服器 XP／掉落研究，沒有指定本次客戶端素材；本次有界安裝登錄／目錄查找未定位天堂客戶端，不宣稱整台電腦都沒有。
+- [x] GitHub 唯讀核對 monkey1sai/classic @103e6f6c9dd83545959d8e87d3f59f8de1f40ef0 的 README、完整 tree、TextMapReader／L1V1Map；maps 為數值通行資料，不能代替地表圖像。
+- [x] 平行唯讀來源研究與主控補證：tony1223/L1MapViewer @364fcff15ea019e5a9329170aaf7e245404ebba6 可解析 S32 圖層、抽 tile／匯出 PNG；完整 tree 只有一份 S32 測試檔與圖示，未附 Tile.idx／Tile.pak。PakViewer 為補充資源檢視工具。
+- [x] 研究與可重用邊界記錄於 docs/research/lineage-terrain-20261022.md。完整 source 採直接閱讀，依 REA skill 分流，不把 source 研究標成 binary REA。
+- [ ] 原樣地形美術復刻 HELD：缺少相容版本的客戶端地圖／tile 圖像來源。現有 fork 可支持規則與格式研究，不能從純通行資料恢復原版草地、石路與樹木圖像。取得目標版本及 Tile.idx／Tile.pak／map 後才可驗實際讀圖與 Unreal 重建；若改採原創風格重建則須明示為原創結果。
+
+## Handoff Note
+主控仍用自己的 codex/combat-greybox-20261021 worktree，保留所有先前候選。沒有下載或執行不明客戶端／viewer binary，沒有建立假的 REA Evidence ID、啟動 Unreal 或 Chrome；Chrome 恢復仍 5／5／0。下一步依來源報告處理素材缺口，不重裝已可連線的 REA，也不重做先前 Unreal 設計。正式獎勵與保存仍在後續階段。
+
+---
+
+# Previous Task: PR #6 合併與 Unreal 架構討論（2026-10-22）
+
+## Objective / Authorization
+使用者已選定 Unreal，要求先合併 PR #6，再使用 Superpowers 討論後續遊戲開發。本輪另明確核准從 private repo 完整 clone（含 LFS）到 `D:/agyGame/.local/pr6-merge-restore-20261022-01a15d50`。PR 合併與還原已完成；設計討論現已形成書面規格並通過獨立一致性審查，沒有新增移植實作或引擎安裝授權。正式獎勵與保存仍留下一階段。
+
+## Plan / Context
+- [x] exact base/head 的獨立原生唯讀 review ACCEPT，覆蓋 68 files，無阻斷問題；PR CI 三項 SUCCESS。
+- [x] 使用者指定 clone 核准後完成獨立空 LFS cache 還原：67 封存檔、3 LFS 美術檔的 bytes/SHA256 全符，Git/LFS fsck PASS。
+- [x] 刷新 head/base/checks/threads/protection 後正常 squash 合併；PR #6 MERGED，commit `410ffff40cb4185ee66ade2facb69a2dd39eb0d9`，fetched origin/main 可到達，tree 與已審 head 完全相同。收據見 `docs/qa/pr6-merge-20261022/README.md`。
+- [x] main 的 AGENTS.md／交接.html 雜湊不變，既有本機候選與共享依賴保留。本機 main checkout 未快轉，只有 origin/main 更新。
+- [x] 載入已安裝 Superpowers 6.4.1 的 using-superpowers／brainstorming；本次屬 architectural 討論，先共同確定產品方向，再形成規格與計畫。
+- [x] 使用者確認 Unreal 原型方向：固定斜俯視、WASD 移動、滑鼠點選／Tab 切換敵人後以快捷鍵施技，依射程／視線／施法條件判定；第一個可玩版本選 A＝玩家對 AI 的劍士／法師對練。RO 六素質、WoW 3.3.5a PvP 節奏、天堂長期成長及遊戲內 AI 的既定分工保留。
+- [x] `unreal_duel_preplan` 獨立唯讀方向 checkpoint ACCEPT，無阻斷問題；僅閱讀現有規格／source／tests，沒有執行測試或驗證 Unreal runtime。必要差異：舊單軸移動改為雙軸後須驗等速斜走與碰撞；新增選敵狀態及獨立多目標 Tab QA；角色施法 LOS、鏡頭遮擋與 HUD 可見資訊須分開定義；規則事件順序與 Unreal 實機驗收另行對照。
+- [x] 同一獨立 reviewer 完成迴避／招架／增傷範圍增量 checkpoint，ACCEPT 納入討論，未核定係數。指出既有 FLEE 命中對抗不可再疊一次 AGI 迴避；新互斥攻擊結果與 RNG 需版本化；物理技能、控制／打斷、職業資格及增傷乘區須明定。使用者後續已明確選 A＝被動機率招架，保留既有主動防禦；不再重問此選擇。
+- [x] 使用者「符合」確認具資格角色正面被動招架成功時，完整抵消該次可招架的近戰物理傷害。完成書面設計候選 `docs/superpowers/specs/2026-10-22-unreal-duel-design.md`，區分已確認產品方向與工程／數值預設。
+- [x] `unreal_duel_preplan` 完成書面設計獨立唯讀 review；修正資源／CD 應在 cast-launched 才承諾的歧義後，有界複核 ACCEPT，無剩餘阻斷。最終 spec SHA256 `E7B6C78E7C23AF3FFE9F86BB7CFC561867ED77F55DC6BFD168AC2493878C92D0`；收據 `docs/qa/unreal-duel-design-20261022/README.md`。這是設計一致性審查，實作／Unreal runtime／平衡／舒適度皆未驗。
+
+## Confirmed Product Decisions
+- 使用者自述全 3D 鏡頭會造成頭暈；已確認原版天堂／RO 式固定俯視、隨角色平移可舒適遊玩。這是原型的舒適度依據，尚不是 Unreal 原型試玩結果。採固定斜俯視，原型預設關閉鏡頭旋轉／震動／動態模糊與戰中自動縮放。
+- 移動以 WASD 為主，使用者明確希望保留走位技巧；不沿用主控較早的點地移動建議。
+- 攻擊採選取目標後施放：滑鼠點選或 Tab 切換敵人，再按技能，仍受射程、視線、施法條件限制。地面範圍技／自由瞄準及最終角色美術形式尚未核定。
+- 第一個 Unreal 可玩版本為單人玩家對 AI 的雙職業對練；真人多人連線非本切片完成條件。延續既有技能、六素質與 AI 研究，但 Unreal 的行為、效能及可聽音效需重新驗證。
+- 使用者新增第一版需求：六素質須影響迴避、招架與增傷，已選定 A＝素質影響成功率的被動招架，保留既有主動防禦，不新增招架按鍵時窗；最新「符合」確認正面被動招架成功完整抵消該次可招架的近戰物理傷害。現有 TS 切片尚無獨立 dodge/parry 結果，不能當作已完成。書面設計提出劍士職業資格、DEX 招架、一次 AGI/FLEE 對抗、合併 30% 上限與主動物理技適用等可調預設，均為原創候選，尚未實玩證明平衡。舊公式與歷史規格保留。
+- 正式獎勵、存檔、長期練功與掉落接合留下一階段。當前目標是完成 Superpowers 設計討論，尚未開工移植。
+
+## Handoff Note
+PR #6 是較早的 WotLK 來源工具／研究頁／P2 設計封存，不含本 worktree 後期灰盒、六素質實戰或雙職業對練。這些仍需在 Unreal 移植盤點中明確納入並保留既有測試／未驗缺口。實際 main protected=false，API 因 private 方案回403，沒有更改保護。Chrome 仍5/5/0，本輪沒有瀏覽器恢復。Unreal 引擎實際連線尚未重新驗證；先前 MCP 安裝記錄在下方，不當作連線完成。後續 MCP 新增／調整依使用者最新規範優先專案範圍，不自動搬移既有全域設定。
+
+主控沿用自己的 `codex/combat-greybox-20261021` worktree。合併分支／delivery worktree 未獲刪除授權且屬另一交付 session；本 worktree 承載未提交候選，新還原 clone 保留驗證證據，均不清理。本輪書面設計已完成；後續開發順序為環境核對與鏡頭／WASD 舒適度小樣 → 基線規則移植 → 新操作與迴避／招架 → 三 AI／比較／實機驗收。尚無新 implementation plan 或遊戲實作；沒有新增 commit／push／PR／部署／引擎安裝動作。
+
+---
+
+# Previous Task: Unreal MCP 安裝（2026-10-21）
+
+## Objective / Authorization
+使用者最新要求改以 Unreal 作為遊戲引擎，先安裝 MCP。本輪僅完成本機 MCP 安裝／Codex 註冊與可獨立執行的連線協定驗證；遊戲移植、引擎下載、正式獎勵／保存與外部交付沒有執行。
+
+## Plan / Context
+- [x] Search-first：未找到適用的已安裝插件，採用社群 ChiR24/Unreal_mcp 0.5.30，固定 commit `b20b257cd771ce37fb6251a8f058a974baa4e851`；獨立安全審查 ACCEPT 本次離線啟動界線。
+- [x] 安裝於 `C:\Users\IOT\.local\share\unreal-mcp\0.5.30`，保留 lockfile，禁用 lifecycle scripts；npm 完整性與 408 個 dist 檔案比對 PASS，npm audit 0 vulnerabilities。
+- [x] 備份並原子新增 Codex `unreal-engine` 設定；隔離 cwd，bridge／metrics 停用，無 UE project。原設定語意與 ACL 保留；host doctor 0 fail，既有 warnings 保留。
+- [x] 實際 MCP initialize／tools-list PASS，版本 0.5.30／23 工具／0 工具操作；原生 Codex 讀回與測試設定相符。完整紀錄見 `docs/qa/unreal-mcp-20261021/README.md`。
+- [ ] 引擎連線 HELD：常見位置與有界專案搜尋未發現 Unreal／.uproject，已詢問自訂路徑；插件原始碼已備妥但未編譯／載入。現有 App 對話工具清單尚無 Unreal，不以 CLI 註冊冒稱會話已載入。
+
+## Handoff Note
+下一步先確認 Unreal Engine 版本／安裝路徑與 C++ 專案，必要時另行安裝引擎；插件啟用前必須設定 token 驗證、保持 loopback 並驗證未授權請求拒絕，才開啟 bridge。原瀏覽器遊戲候選與證據全部保留，Chrome 恢復仍 5／5／0，這次沒有瀏覽器操作。原 current_task bytes 保存於新 QA 的 inputs/current-task-before.md。主控沿用專屬 worktree，未建立新 worktree；既有未提交遊戲候選仍需保留。
+
+---
+
+# Previous Task: 雙職業攻防對練（2026-10-21）
+
+## Objective / Authorization
+依使用者最新明確委託，先更新入口與規格，再完成劍士／法師技能組、進攻／保守／誘騙三種AI對手及同成本六素質流派比較；完成確定性測試、獨立審查與可見Chrome實玩驗收。正式獎勵、保存、裝備卡片、連線對戰不在本輪。沒有push／PR／merge／部署／付費API授權。
+
+## Plan / Context
+- [x] 沿用本session專屬 `codex/combat-greybox-20261021` worktree，HEAD `bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f`；主控唯一writer，reviewer唯讀。214 tests基線PASS，入口與共用待修改檔bytes保存於 `docs/qa/duel-training-20261021/inputs/`。
+- [x] Search-first：Extend PvpCombat self-resource效果、SpatialStudy swept位移；Compose既有profile、SixStatPolicy、frame clock，新增獨立DuelWorld／AI／session／UI，保留舊頁語意。
+- [x] 獨立架構方向checkpoint ACCEPT，詳細規格 `docs/gdd/11_duel_training.md`；數值均明示本作original-design。
+- [x] 唯一writer完成劍士8技能／法師9技能（各另有普攻）、三種AI與18局同成本比較；新增duel入口。236 tests／14files、build PASS。CLI四種職業配對共72局的完整事件已保存。
+- [x] 獨立候選審查 ACCEPT；修正保守型柱側撤退及劍士佯退反打。保守撤退第2輪補到點停止，真空間6000ms測試及獨立三組位置重現PASS；該問題2輪已用完。
+- [ ] 可見Chrome整體HELD：劍士控制／爆發／普攻／真實打斷／防禦／突進／集氣被反制／暫停繼續有部分操作證據；法師、其他AI、比較表與Console未完成。180樣本8.1FPS、p951016.5ms FAIL；隨後DOMSnapshot讀取逾時，已停止瀏覽器操作。
+- [x] 候選、測試、原始觀察與先前證據保存於 `docs/qa/duel-training-20261021/`。正式獎勵與保存仍未接入。
+
+## Handoff Note
+先前效能失敗保留。使用者指出同時執行很多程序，仍僅為資源競爭假設；Chrome恢復總5／已用5／剩0，本次故障後未重試／重開tab／換工具／重啟服務。最後第09次讀畫面逾時，按鍵是否生效UNKNOWN；第10份stop紀錄保全錯誤。畫面證據在AI審查修正之前，最終候選不冒稱runtime PASS。音效可聽性、真正失焦自動暫停仍UNVERIFIED。恢復條件：使用者明確增加Chrome診斷／恢復範圍與額度，或接手提供相同候選的可見操作證據；主控接續法師、其他AI、比較表、Console、效能與音效。新增對練不是整份F1／M1核定；舊來源研究、manifest與測試不改寫。worktree仍承載未提交候選，未合併且驗收未完，保留由主控負責；未建立新worktree，未執行外部交付。
+
+---
+
+# Previous Task: 六素質接入實際 PvP 練習（2026-10-21）
+
+## Objective / Authorization
+依使用者最新要求，將 STR／AGI／VIT／INT／DEX／LUK 接入可操作 PvP，主控先操作測試，完成獨立審查與可見 Chrome 驗收。正式獎勵及保存不接。沿用本 session 專屬 `codex/combat-greybox-20261021` worktree；其他代理唯讀。無新增 push／PR／merge／部署授權。
+
+## Plan / Context
+- [x] 保全前輪入口 bytes 至 `docs/qa/six-stat-pvp-20261021/inputs/current-task-before.md`；最小基線 198 tests PASS。
+- [x] Search-first：重用 RO adapter、合法配點帳本、StudyWorld、PvpCombat 與既有 Canvas UI；採用 v2 SPEC 11.2 的原創映射候選，獨立模式，不改來源研究身份。
+- [x] `sixstat_review` 唯讀架構 checkpoint ACCEPT；新規格 `docs/gdd/10_six_stat_pvp.md`。
+- [x] 主控實作新 opt-in policy、實際普攻／施法／傷害效果、配點預覽與戰外套用；有界純函式與整合回歸。
+- [x] 最終214 tests／13files與build PASS；獨立程式及定向複審 ACCEPT、P3普攻LOS fixture已修；主控是唯一writer。
+- [x] 可見Chrome STR／DEX、破擊普攻、防禦、夥伴及手動打斷、取消／移動與LOS拒絕已有AX／截圖證據。
+- [x] 使用者再追加1輪：不傳visibility參數，可見Chrome新tab1345573796已成功開啟並保留；恢復總額5／已用5／剩0。
+- [x] 本輪AGI／VIT／INT／LUK有界操作完成：普攻1458ms／VIT生命2568與受擊98／INT寒冰224與法力扣200／LUK普通101及暴擊152；最終Console error/warn讀回0。
+- [ ] 效能FAIL／整體HELD：AGI、VIT、INT各180樣本60.0FPS/p9516.8ms；LUK同頁再現7.4FPS/p951000.1ms/180樣本，仍顯示visible/focused。根因未驗，已保全並停止恢復。音效仍UNVERIFIED。
+- [x] 獨立唯讀QA審查ACCEPT：14候選＋35證據共49項、前輪37項均零漂移；接受有界功能結果及完整驗收HELD，沒有解除效能阻斷。收據見新QA的review.md。
+
+## Handoff Note
+既有來源實驗與歷史 QA 不改寫；新模式是 Runehaven 原創映射練習，不宣稱完整 F1／原作 runtime／多人連線。前一輪visibility失敗保留；本次追加1輪成功開頁，總5／已用5／剩0。功能操作補完但LUK局再次低FPS，依使用者要求已停止恢復，未改遊戲候選。頁籤1345573796保留，暫停於10.4秒；沒有人為重開／修改種子隱藏失敗。根因UNVERIFIED，不能歸因LUK、主機或Chrome。前輪manifest37項核對零漂移；其current_task歷史bytes對應 `docs/qa/six-stat-chrome-final-20261021/inputs/current-task-before.md`。本輪報告及原始證據見該目錄README；音效UNVERIFIED。worktree含未提交候選與必要證據，尚未合併故保留，主控負責；後續需新的明確診斷／恢復範圍及額度或使用者接手證據，不自動續試。正式獎勵保存仍不接。
+
+---
+
+# Previous Task: 來源復刻沙盒、六素質與 Jev 圖片驗收（2026-10-21）
+
+## Objective / Authorization
+使用者要求承接研究結果復刻到沙盒，以 Jev 作 AI 驗收並允許遊戲圖片；追加研究六大素質對物理／魔法等影響，以及 Jev 1.14 圖片／Box 能力與現有專案用途。保留 RO 六素質成長、WoW PvP 節奏的分工；正式獎勵與保存下一階段。使用既有隔離 worktree，無新 push／PR／merge／deploy／全域 Jev 設定授權。
+
+## Plan / Context
+- [x] 使用者授權建立空白 `.local/jev/.env`，已確認 Git ignore；使用者告知已填 key。只由 provider 內部載入，不印出、不讀回內容。
+- [x] TypeSafe skill 已安裝；核對官方 images、box、Jev 1.14 release、HTTP API。圖片 header 固定 `TypeSafe-Danger-Zone-Images: true`，Box 固定使用 `jev-1.14.0`。
+- [x] rAthena Pre-RE 六素質來源矩陣／邊界 fixtures：`docs/research/six-stats-20261021.md`；skill.cpp完整LF Gitblob補驗吻合。
+- [x] `reconstruction_plan`獨立架構 checkpoint 後實作有界來源切片；採獨立frozen探針，不冒充FrostNova光環；RO六素質不自動混入WoW時鐘。
+- [x] 最終198 Vitest、9 Node工具測試、build PASS；合法高素質+職業bonus缺陷已修並獨立複審ACCEPT；Jev client安全審查ACCEPT。
+- [x] 可見Chrome恢復與本輪操作PASS：新tab1345573774，戰士打斷／防禦／攻擊、法師取消／反制、六素質邊界、冰凍組合、跨級餘額；可見DOM斷言和截圖保存。恢復總額3、已用3、剩餘0，本輪恢復成功。
+- [x] Jev1.14真實圖片呼叫2/3次成功（435ms歷史、383ms新頁），辨識ready與開始按鈕Box；是MODEL_OBSERVATION_ONLY，不等於完整遊戲AI通關。
+
+## Handoff Note
+修改前任務入口 bytes 已保存於 `docs/qa/source-sandbox-20261021/inputs/current-task-before.md`。既有 WoW 研究與灰盒 QA 為歷史證據；新候選需新 hashes。Jev 僅給限定操作建議／視覺判斷，不執行模型程式、不替代規則判定。圖片外傳限本任務遊戲畫面；其他專案只研究建議，不傳其資料。產品／效能／可聽音效不得以 AI 信心或 source tests 冒稱 PASS。
+
+本輪有界切片驗證完成，入口`http://127.0.0.1:5186/source-study.html`。尚未完成整體產品：六素質全部實際PvP映射、完整effectiveSpellInfo/資格/FrostNova破控、60fps與可聽音效、正式獎勵保存；原灰盒的歷史效能FAIL不因本輪新頁操作PASS而消失。新QA見`docs/qa/source-sandbox-20261021/README.md`；Jev能力與專案建議見`docs/research/jev-images-20261021.md`。
+
+---
+
+# Previous Task: WoW 戰鬥平衡、技能組合與升級研究（2026-10-21）
+
+## Objective / Authorization
+使用者明確指定 `reverse-engineer-anything`，並確認研究「戰鬥平衡、技能組合與升級」。沿用 WotLK 3.3.5a／AzerothCore commit `1b4717c9310a1e686064e63ebed1e80f1c61ced7`，完成可追溯來源規則、Runehaven 灰盒差距與後續驗證建議；此輪不修改玩法或接合正式獎勵／保存，不恢復前輪已耗盡預算的 Chrome 問題。
+
+## Plan / Context
+- [x] 核對 pinned source、既有 locks、主工作區與隔離候選；研究前任務入口 bytes 保存在 `docs/research/wow-balance-skills-leveling-20261021/inputs/current-task-before.md`。
+- [x] 分工唯讀研究：`wow_balance_research` 查戰鬥平衡規則，`wow_skills_research` 查技能組合與天賦門檻，主控查升級並整合。
+- [x] 對照來源、資料與灰盒，形成 `docs/research/wow-balance-skills-leveling-20261021/README.md` 與來源／天賦摘錄；10個完整source Git blob吻合、7個灰盒候選檔未變、歷史任務入口hash保全。
+- [x] 獨立 `wow_research_review` 抽核來源與天賦資料；LearnTalent的command=false條件提醒已修正，最終有界研究交付ACCEPT。研究報告SHA256=`DA52CACB181A4F4CF7AC7831DDAE5B8CE3E35C6DAD14FF35EFF4C98D5D046CC4`。
+
+## Handoff Note
+適用 REA 技能明定完整 source 分析使用正常 repository 工具；本輪沒有使用者指定的 WoW client／server binary，原生 REA、原作 runtime 與勝率平衡仍未驗。既有 7 檔灰盒候選保持不變。前輪 QA manifest 的 `docs/current_task.md` hash 現對應本輪 `inputs/current-task-before.md`，不改寫歷史收據。前輪 Chrome/CDP 問題仍為 2 輪已用、0 輪剩餘；此次來源研究不增加其額度。
+
+本輪來源研究交付完成；三主題的規則、範例與成長門檻已有有界答案，完整職業、有效DB覆寫、trainer學習與原生／平衡實玩仍依報告列為PARTIAL／未驗。建議後續固定一組合法角色技能依賴與平衡矩陣；未自動啟用技能、改升級制度或接合正式獎勵／保存。
+
+---
+
+# Previous Task: 可操作戰鬥灰盒（2026-10-21）
+
+## Objective / Authorization
+使用者要求「先更新任務入口，再完成可操作的戰鬥灰盒；做完獨立審查與可見 Chrome 實玩驗收，正式獎勵與保存接合留到下一階段」。本輪在 `codex/combat-greybox-20261021` 隔離 worktree，以 main `bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f` 為基線實作本機可玩入口；不延伸成正式 C0、D01–D06 核定、獎勵／保存接合或新的 push／PR／merge／部署。
+
+## Plan / Context
+- [x] 核對 main 既有 `AGENTS.md`、`交接.html`，建立隔離 worktree；共享依賴保留。
+- [x] 封存本次修改前入口於 `docs/qa/combat-greybox-20261021/inputs/current-task-before.md`；舊 QA 收據與歷史內容不改寫。
+- [x] 重用 StudyWorld／RO profile／固定步進／程序音效，接角色選擇、移動繞柱、施法／取消／打斷／防禦、HUD 與 InterruptPriority。
+- [x] 182 Vitest（新增10個接合測試）／3 tools／多頁 build PASS。
+- [x] 架構 checkpoint 與獨立 source/session review ACCEPT；reviewer 獨立重跑新增10 tests PASS，候選7檔hash一致。
+- [x] 可見 Chrome 以實際按鍵／滑鼠驗到主要功能，7張截圖與QA保全；失焦／恢復、碰撞、120秒終止已驗。
+- [ ] 整體實玩驗收：60 FPS未達，音訊人耳證據未驗；不可宣告完整里程碑PASS。正式獎勵與保存留到下一階段。
+
+## Handoff Note
+驗收契約見 `docs/gdd/08_combat_greybox.md`，實際結果與限制見 `docs/qa/combat-greybox-20261021/README.md`。目前功能已實作、獨審ACCEPT，整體驗收 HELD：running rAF mean68.77ms／p95 216.8ms，paused對照33.33ms；未符合60FPS。CUA量測逾時/reset後，原target首次恢復失敗，獨立debugger診斷後最後一次同target恢復成功，但後續3秒Runtime.evaluate再次逾時，恢復預算已耗盡。無遊戲迴圈對照與最終效能樣本未取得，不可歸因或填PASS。診斷instrumentation已移除，7個source/test候選hash還原一致。下一步需恢復健康Chrome控制與明確新增本問題重試額度，再依同條件短測隔離效能原因／補音訊證據；沒有授權外部交付。
+
+先前 PR #5 已合併及本機清理完成，後續結果見主工作區 `.local/early-validation-cleanup-20261021/result.json` 與該目錄 archive；以下為歷史提交時的快照，不把未勾選舊項目視為本輪仍未完成。
+---
+
+# Previous Task: PvP 來源工具、研究頁與 P2 設計交付（2026-10-22）
 
 ## Objective / Authorization
 使用者明確要求「先commit push openPR」；交付目的地為既有 private `monkey1sai/runehaven-ro`，以最新 `origin/main` 為 PR base。授權包含本任務成果的本機整合、必要檢查、獨立審查、commit、普通 push 與建立 PR；不包含 merge、deploy、公開切換、付費、新來源 ZIP 取回或 P2 產品方案核定。

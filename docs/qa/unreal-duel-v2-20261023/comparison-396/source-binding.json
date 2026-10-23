@@ -1,0 +1,8 @@
+{
+  "fullManifestSha256": "361D791A53F98371E6481C437649D1BDF976DAD00DE3510E4086F21635F49505",
+  "files": 48,
+  "compiledDllSha256": "FC97175C1C019D37FF98F97D9FDE28529D49F4061004C8DE5BCC813756663100",
+  "originalHeaderSha256": "ABD6618F16679DF9EB7FD4DA9F057FE44FAE27659A40690D4C5EF993D326BE61",
+  "verifiedCurrentAndFrozen": true,
+  "note": "Original UE header sources is partial; full manifest supplies all C++ sources with the same compiled DLL. No bout rewritten."
+}
