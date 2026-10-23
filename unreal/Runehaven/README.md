@@ -33,17 +33,16 @@
 樹幹、岩石與四側場界阻擋移動，遮住角色的樹冠會淡化。
 角色、HUD和音效仍是功能原型，美術品質與真人舒適度需持續實玩確認。
 
-## 重建
+## 從已提交的 Content 建置
 
 已驗環境：Unreal 5.8.4、MSVC 14.44.35222、Windows SDK 10.0.26100、.NET Framework 4.8 SDK。
 `EngineAssociation` 固定5.8；本機 Epic 安裝位於 `D:\Epic Games\UE_5.8\UE_5.8`。
 
-1. 使用該引擎的 `Build.bat RunehavenEditor Win64 Development -Project="<絕對路徑>\Runehaven.uproject" -WaitMutex` 建置。
-2. 原始 FBX、atlas 與 placement 位於 repo 的 `assets_raw/terrain-study/forest-edge-20261022/`。
-3. 使用完整 Editor 初始化後的 `-ExecutePythonScript="<repo>\tools\terrain\import_unreal_forest.py" -unattended -nop4 -nullrhi -nosound` 匯入；不要改用 `-run=pythonscript`，該模式缺少本工具需要的 Editor subsystems。
-4. 匯入器只管理本 worktree 的 `Content/Forest`，並驗證專案、關卡owner及目前關卡身分。重建會取代該生成地圖；手工新增內容應放另一張關卡。
-   匯入後用相同 Editor 入口執行 `tools/terrain/configure_unreal_controls.py`，建立導航範圍、同步建好網格並驗證中心可達後才保存；不能只新增空導航物件。
-5. 自動化以遊戲模式啟動：`-game -windowed -ResX=1280 -ResY=720 -ExecCmds="Automation RunTests Runehaven.Forest" -TestExit="Automation Test Queue Empty" -ReportExportPath="<報告路徑>"`。必須讀報告的 failed 數量；process exit 0 不能單獨代表測試通過。
+1. clone 後執行 `git lfs pull`，確認 `Content/Forest/Maps/ForestEdge.umap`、規則 Data Asset 與來源 fixtures 已還原；不能用 LFS pointer 當作可執行資產。
+2. 使用該引擎的 `Build.bat RunehavenEditor Win64 Development -Project="<絕對路徑>\Runehaven.uproject" -WaitMutex` 建置，再以本目錄上方啟動器開啟遊戲。
+3. 自動化以遊戲模式啟動：`-game -windowed -ResX=1280 -ResY=720 -ExecCmds="Automation RunTests Runehaven.Forest" -TestExit="Automation Test Queue Empty" -ReportExportPath="<新的報告路徑>"`。必須讀報告的 failed 數量；process exit 0 不能單獨代表測試通過。
+
+已提交 Content 包含完成匯入的場景、材質與導航；一般建置不重新生成它們。原始 FBX、atlas、placement 與歷史生成腳本保留作來源。`import_unreal_forest.py`、`configure_unreal_controls.py`、`verify_forest_edge.py` 及非 `--check` 匯出器是原切片的一次性產製工具，含原 worktree owner／固定歷史 QA 輸出，**不要在目前 checkout 或新 clone 直接重跑**。重新生成需另立切片，先把輸出隔離到新目錄並保護既有 Content／凍結證據；本交付不宣稱這些工具已能跨 checkout 一鍵重生。
 
 `.uasset`／`.umap` 使用 Git LFS；建置輸出、Saved、Intermediate、DDC不納入版本管理。
 本次 QA、失敗歷史、來源雜湊與獨立審查見 `docs/qa/unreal-forest-foundation-20261022/`。
@@ -53,8 +52,8 @@
 
 `DuelRules.h/.cpp` 提供驗證後的規則目錄與不可變 profile 工廠，處理合法 Base20／Job10 裸裝配點、衍生數值、PvP 量值、traits 與兩職完整技能。後續 `DuelCombat`、`DuelAttack`、`DuelTraining`、`DuelBrain` 與 `DuelScene` 已接合時序、攻防、AI 及實際場景；下列命令只驗證最初的資料層。
 
-1. 在 repo 執行 `node tools/unreal/export-rule-baseline.mjs`，從既有 TS 產生 `SourceData/catalog.json`、對照 fixtures 與來源 hash；`--check` 比對重現性而不改檔。
-2. 建置後，以完整 Editor 的 `-ExecutePythonScript="<repo>\tools\unreal\import_rule_catalog.py" -unattended -nop4 -nullrhi -nosound` 產生 `/Game/Rules/DA_DuelRules2A`。資料資產是生成物，數值修改須回到來源並重新驗證。
-3. `-game -nullrhi -nosound -ExecCmds="Automation RunTests Runehaven.Rules" -TestExit="Automation Test Queue Empty" -ReportExportPath="<報告路徑>"` 執行純資料驗證。它不需要玩家輸入，不代表實玩。
+1. 在 repo 執行 `node tools/unreal/export-rule-baseline.mjs --check`，比對既有 TS 生成的規則、fixtures 與來源 hash，不改寫歷史 QA。
+2. `/Game/Rules/DA_DuelRules2A` 已隨 Content 提交。數值修改須回到來源並另建候選、驗證與匯入，不直接改凍結對照資料。
+3. `-game -nullrhi -nosound -ExecCmds="Automation RunTests Runehaven.Rules" -TestExit="Automation Test Queue Empty" -ReportExportPath="<新的報告路徑>"` 執行純資料驗證。它不需要玩家輸入，不代表實玩。
 
 滑鼠控制證據：`docs/qa/unreal-controls-20261022/`；規則資料證據：`docs/qa/unreal-rules-2a-20261022/`。

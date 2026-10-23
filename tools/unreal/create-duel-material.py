@@ -1,11 +1,15 @@
 """Create only the scene training tint material; leave forest source materials intact."""
 import unreal as ue
+from pathlib import Path
+
+project = Path(__file__).resolve().parents[2] / "unreal" / "Runehaven"
+assert Path(ue.Paths.project_dir()).resolve() == project.resolve(), "Wrong project"
 
 path = "/Game/Rules/M_DuelPulse"
 assets = ue.AssetToolsHelpers.get_asset_tools()
 edit = ue.MaterialEditingLibrary
 material = ue.load_asset(path) if ue.EditorAssetLibrary.does_asset_exist(path) else assets.create_asset("M_DuelPulse", "/Game/Rules", ue.Material, ue.MaterialFactoryNew())
-assert material
+assert isinstance(material, ue.Material), "Unexpected existing asset type"
 edit.delete_all_material_expressions(material)
 color = edit.create_material_expression(material, ue.MaterialExpressionVectorParameter)
 color.set_editor_property("parameter_name", "BaseColor")

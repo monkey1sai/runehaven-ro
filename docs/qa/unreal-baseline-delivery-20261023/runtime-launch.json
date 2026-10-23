@@ -1,0 +1,8 @@
+{
+  "pid": 68140,
+  "exe": "D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "arguments": "\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject\" /Game/Forest/Maps/ForestEdge -game -windowed -ResX=1280 -ResY=720 -WinX=100 -WinY=80 -NoSplash -NoP4 -ExecCmds=\"Automation RunTests Runehaven.Rules+Runehaven.Comparison.Contracts+Runehaven.Forest.MouseControls+Runehaven.Scene.TacticalAI\" -TestExit=\"Automation Test Queue Empty\" -ReportExportPath=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-baseline-delivery-20261023\\automation\" -abslog=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-baseline-delivery-20261023\\unreal-runtime.txt\"",
+  "head": "5266c2d0d7211daaecd5d9943351ec15eaed4513",
+  "dllHash": "24BE59816CB581918E3D3F182C8714C741A343E8317D767275C757F3DFE165E6",
+  "startedAt": "2026-10-23T14:39:11.1637946Z"
+}

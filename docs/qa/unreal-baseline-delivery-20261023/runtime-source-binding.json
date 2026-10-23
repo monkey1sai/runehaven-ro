@@ -1,0 +1,416 @@
+{
+  "runtimeHead": "5266c2d0d7211daaecd5d9943351ec15eaed4513",
+  "files": [
+    {
+      "path": "unreal/Runehaven/Source/Runehaven.Target.cs",
+      "bytes": 341,
+      "sha256": "5E7C9A71248CEA62546676C52C24CD3EE3E519936152F5D3104B8E20FE27CDCC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/RunehavenEditor.Target.cs",
+      "bytes": 355,
+      "sha256": "F87FDACD08CBD66F5693F81BF7B5DFDE3E224E87042D25644B7AD627173469C4"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp",
+      "bytes": 10595,
+      "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.h",
+      "bytes": 1865,
+      "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttackTests.cpp",
+      "bytes": 17468,
+      "sha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.cpp",
+      "bytes": 9682,
+      "sha256": "28F8CE4A862326382A69684F21605D5806415EC07662B29779B1CB448EE63CF2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.h",
+      "bytes": 2605,
+      "sha256": "BB8642EA97BE1B674F845E7900A6E20D04417D7E0470B4A0877DB8D80A12FBB9"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrainTests.cpp",
+      "bytes": 7583,
+      "sha256": "268E55268E27535B2CC79D381D616FD8E0616219CC045324C6BAB448CB549A3A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+      "bytes": 29076,
+      "sha256": "35D03C395AD28C847343020F79FC3D4C6F5926710BBC79D9E918C1D1D516A8C0"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+      "bytes": 2390,
+      "sha256": "4F2733C30ADA4C64B361D93C622FC4F78E18900D62034F3F26ED03A0E297BCC2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+      "bytes": 13929,
+      "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelComparisonTests.cpp",
+      "bytes": 25589,
+      "sha256": "60896EF9E4C81E9C85978D6BADFCC14F48D9F577F174B370DE5A8977D9D4C9DA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+      "bytes": 14420,
+      "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.h",
+      "bytes": 1123,
+      "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRuleTests.cpp",
+      "bytes": 7413,
+      "sha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.cpp",
+      "bytes": 29815,
+      "sha256": "CC9BA2F1D7A9A85C27E9E829012D536D83826FBF6248F0AFC7FFCFA2B9CD1677"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.h",
+      "bytes": 4307,
+      "sha256": "66B3D0CA00F1F8FFD677214B89338550EEF2393443BD3CA7CEFAE38D71EB81FA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAcceptanceTests.cpp",
+      "bytes": 13816,
+      "sha256": "98C255F27171A86AA180609841B798B63DF512EB2391364AB2AA0EE81E8AFED6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAITests.cpp",
+      "bytes": 8776,
+      "sha256": "59D66F1C316B47645DF884A7E3A45F50650A2A6026D30409C13658D45B97EC89"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp",
+      "bytes": 10628,
+      "sha256": "9CC65E462F16355E169A34491705D750F927447FD64C71030404CBF8744475C7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneLongTests.cpp",
+      "bytes": 6655,
+      "sha256": "7B78C253E573C38111ACCAB933F56DB1F647C87C3EC058CD38E462EC4810FC2A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScenePerfTests.cpp",
+      "bytes": 7504,
+      "sha256": "75E9E6ADE311C82AA2A0A01760BE1959ED27FB29A9C93449909A7CEF5CAED591"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneRateTests.cpp",
+      "bytes": 5067,
+      "sha256": "582A84D1D1BD9F478CF122AA26440040865068C992ADA946759A77B626EDF87E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneTests.cpp",
+      "bytes": 19826,
+      "sha256": "5A7407E332339917130A07995A5AF51F13318EF7D6F43DC0457C2C1C3375937F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneV2Tests.cpp",
+      "bytes": 4254,
+      "sha256": "4404532A32E6A43045B963A741E07847648A9AEDA53CC0C91310594B996EC8D7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.cpp",
+      "bytes": 14427,
+      "sha256": "967D0A036C04F8EEA13E02E2664B8511CD8DA37CB016810BF2258D53BBA0C73E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.h",
+      "bytes": 3775,
+      "sha256": "E9F9149289258B7EDE68D058FC77B99F622794F0ED1C6A970DE7E7EFD4B96051"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAI.cpp",
+      "bytes": 7286,
+      "sha256": "91FDACDDE760EF9E2466A9F5E0D0D6771CEEEA22D25C7A42F893D779339C3ABA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAITests.cpp",
+      "bytes": 7559,
+      "sha256": "713FBF4ACAA3D1744B7F043C63800615F029D91A05F86AFB46BAF2CAD9B3F70E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingTests.cpp",
+      "bytes": 9641,
+      "sha256": "68DCD353576A834B4CE710629F364634622F02F84ADC81B5367C01B54200AA59"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+      "bytes": 17028,
+      "sha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+      "bytes": 18600,
+      "sha256": "629C38899A45C8CD81FBEAE329E79D20564DFF0E44E1F561885C37E88AB4360F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+      "bytes": 5183,
+      "sha256": "96539BFE14AAE2F51B5E9FA06A826CE11D18476C4D32D9B14148A8D4C999C4F6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+      "bytes": 13538,
+      "sha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.Build.cs",
+      "bytes": 488,
+      "sha256": "63E9E9CBFFC90DDB104B812490CE69828F4205999EE777AFE1922204018A081B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.cpp",
+      "bytes": 114,
+      "sha256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2-fixtures.json",
+      "bytes": 2896404,
+      "sha256": "931AB191B9D5AEC11DA47250D118C146EE2D8AB3CB0207F4D130117B6C7AEB02"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2.json",
+      "bytes": 308,
+      "sha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/catalog.json",
+      "bytes": 15012,
+      "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/combat-fixtures.json",
+      "bytes": 28343983,
+      "sha256": "74FF6ED84F3AF77216A35BC19CC3D1D6E46AA0977E763AC6A8CB2BED03E2665F"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/combat-sources.json",
+      "bytes": 2214,
+      "sha256": "EA0ED55006340615DE6A5647A488EAF13397BD134B8ACF159C415684F52231F0"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-long-v1.json",
+      "bytes": 1659,
+      "sha256": "D123042C59D3C0EAB93D83C806481B10513743DDF8BD0B4B8ABB2D888AB17B19"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-v1.json",
+      "bytes": 852,
+      "sha256": "CF3EA86611F9F0BB29879B15100C84C8F57BE06E87D88B4E2CAA20F1EA24A799"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/profile-fixtures.json",
+      "bytes": 1633274,
+      "sha256": "1F3217F2C73291E1A9051F329AEC6C55514C106A2CA6BCF92BCCB0C494C91DA8"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/sources.json",
+      "bytes": 1794,
+      "sha256": "5F4ED1F985C0F6330CFFF4CF4433A022DCC546520543FD94E839FBEE1913AF42"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v1.json",
+      "bytes": 931,
+      "sha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1"
+    },
+    {
+      "path": "unreal/Runehaven/Config/DefaultEngine.ini",
+      "bytes": 1214,
+      "sha256": "4CD9D2AFF03B2369E39D68F932D6D64A9CB0FB2249DDCEE42B81FFADDE2DAEE6"
+    },
+    {
+      "path": "unreal/Runehaven/Config/DefaultGame.ini",
+      "bytes": 553,
+      "sha256": "F367B8510AE64F7AE5CF3C1B55487AE26DDE14C0B737530CCC586981B8F59200"
+    },
+    {
+      "path": "unreal/Runehaven/Config/DefaultInput.ini",
+      "bytes": 10693,
+      "sha256": "C2003B3E6267C15BD1A7FFE83AFDC2A0D737BDF5B9AA1997DBD61D56F49A1360"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Audio/S_Footstep.uasset",
+      "bytes": 6494,
+      "sha256": "EEA62FEC4ABF5504A54510569DC492DE255BA9C3D252BDC01A19229BAB6435CA"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Maps/ForestEdge.umap",
+      "bytes": 795357,
+      "sha256": "CA01A75513D96D44776CDA660CEF2EBFF99BEFA8AFE11D36ABB5697AF1498446"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Atlas.uasset",
+      "bytes": 7076,
+      "sha256": "ADB5B52A6C54E90EE0D0B4405A482379298A44D46A99B786A952B49D8B7992E5"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Bark.uasset",
+      "bytes": 5168,
+      "sha256": "23796F7ED7844E9B542AE6029A19A6FB1727676DF0E596F7278F5F5C7EFC2703"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Boot.uasset",
+      "bytes": 5168,
+      "sha256": "2391C9F7000C80FCBB6172E05B2D1E5DDF49225F90F33AA55191EE14CB174293"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Boundary.uasset",
+      "bytes": 5192,
+      "sha256": "7101A2E2924A3C05D516453F0F2ABA90B5151C84628B88C3677810C3B83307FD"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Coat.uasset",
+      "bytes": 5168,
+      "sha256": "CCC7DCD849FFBD043B45C4A1E80BD24DFEE0F733D0F7C975CC056A5A0405E6B8"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Flow.uasset",
+      "bytes": 9127,
+      "sha256": "76D7CE5039D054B77B5A4FBF78A39E4C4A2FDD6B9DEF0A0D50CBC527FCF54C99"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Foliage.uasset",
+      "bytes": 8433,
+      "sha256": "CEE49A21E9C69F0232B0793D4F1757B75B2826BECD7DBEADFA57D5AEA7DE54D9"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_GrassBlade_Dark.uasset",
+      "bytes": 5234,
+      "sha256": "CE4A477E212DE52537E951713DED4612453A1E5C298B61DF49A2706DC3F2E8A1"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_GrassBlade_Light.uasset",
+      "bytes": 5240,
+      "sha256": "154338A145DC9BCACC8C065F38E981010F8B245569DF8B347FF87D056A31010F"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Ground.uasset",
+      "bytes": 7082,
+      "sha256": "48DEF1801F31A4B1B6A28758DB5D8C4E7F30380D87DF66DA2989DD8869D52A60"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Path.uasset",
+      "bytes": 7070,
+      "sha256": "E9DB4CAB8AE2907AB88B5B1C8E8CADA13BC1BC2453E93A1CD119AFDBFF527208"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_PathShoulder.uasset",
+      "bytes": 5216,
+      "sha256": "F0FC46E25AB7E1D7B044306665CB691FD63FAA84083829B296FED23A0C92617E"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Rock.uasset",
+      "bytes": 7070,
+      "sha256": "A2F81059FA6A50C719765AC811F481B008B4B7BABC1FD326CB9BFC117556A597"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_ScaleReference.uasset",
+      "bytes": 5228,
+      "sha256": "9D40B5BB9BB5ED8FFD7B04EE758FABFF15CD2950F2363E4D2C2A1262F88EFECF"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Skin.uasset",
+      "bytes": 5168,
+      "sha256": "9810EEAEC90A13EA5E1916A48F4D9B217E53CB39F980BFF5EBAD5D51163FB41E"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_DirtPath.uasset",
+      "bytes": 30344,
+      "sha256": "0978A136D07E4C2BBDFAE0B79D8CED3CEDC6D311CF120971CAD5940A2F5AD179"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_GrassClump.uasset",
+      "bytes": 15202,
+      "sha256": "8D84BB8C7CED0D238AB5C1B79965637273AD18A70F9BFFC66954C863F8292C91"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Ground.uasset",
+      "bytes": 20373,
+      "sha256": "C3A396396643087C7D45D491C24FEF931D5DAC743D14003F3D611379BBDC225F"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_01.uasset",
+      "bytes": 61823,
+      "sha256": "EA4F69A5418F21B694C1EB60C8F61B94CCDCF3FFDE38245C6CD6666A1BED4202"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_02.uasset",
+      "bytes": 62054,
+      "sha256": "FC427AEBB2BBB8C5C5C2DDF690D51FA6ACDA661A60287642FB97A1CCBA3E4E4E"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_03.uasset",
+      "bytes": 62064,
+      "sha256": "A43812E94795F7D4A2002B5C1C5F315C30D5A99ED72904935FBED953289E277A"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Rock_01.uasset",
+      "bytes": 15465,
+      "sha256": "16CE392623E4DDD4E58D96DA02B29010E1AD69A4E9705D7CACFB53B495CF1F30"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Rock_02.uasset",
+      "bytes": 15478,
+      "sha256": "27613D69FBC7C8FC72954761B4B36C71C5BC9802A05EBC03B0B6BF47BD1A9D1D"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_ScaleCube_1m.uasset",
+      "bytes": 12104,
+      "sha256": "A4BEA7D6EA0A65F2CE9B5C50E4C4881EC61B2EBFD185E8345806B3C08EDCE69F"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Textures/T_ForestAtlas.uasset",
+      "bytes": 3387655,
+      "sha256": "7506BBEDCD031D4450BDF5562C477DBEA7EB8300E6D9F23B00D9D27B23FC48B6"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Rules/DA_DuelAttackV2.uasset",
+      "bytes": 1505,
+      "sha256": "A5F5F0DEBD66B758AE83FFD7846351B37F92BA75B58831357CA95C07B73586D6"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Rules/DA_DuelRules2A.uasset",
+      "bytes": 31110,
+      "sha256": "7E7D0B382A4B1BBE979E9CCA4E5510A7EC4AD9717C6B82EBD1301AD180083CEA"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Rules/DA_DuelTacticsV1.uasset",
+      "bytes": 2136,
+      "sha256": "174CE20B6F21D29B1EF78D33D090086E27B8AFD045EF3A3D99028A22F21DC41C"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Rules/M_DuelPulse.uasset",
+      "bytes": 5411,
+      "sha256": "9FEBEFF7430A28A1A601A6F7D19AEABC0FB5895C83893D91E7036BEA213098CC"
+    },
+    {
+      "path": "unreal/Runehaven/Runehaven.uproject",
+      "bytes": 467,
+      "sha256": "88405304F30FF6AFDE585907B59F5F9E63F83DEE9363F4A8205406416A7607B3"
+    },
+    {
+      "path": "unreal/Runehaven/Binaries/Win64/UnrealEditor-Runehaven.dll",
+      "bytes": 1611776,
+      "sha256": "24BE59816CB581918E3D3F182C8714C741A343E8317D767275C757F3DFE165E6"
+    }
+  ],
+  "note": "Later delta changes tool guards and documentation only; runtime source and Content remain identical."
+}
