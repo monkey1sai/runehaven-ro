@@ -20,6 +20,7 @@ struct FDuelAction
     FVector2D Direction=FVector2D::ZeroVector;
     TOptional<FVector2D> Destination;
     bool Enabled=false;
+    int64 MoveUntil=0;
 };
 struct FDuelQueuedAction {int64 At=0,Sequence=0;FString Actor;FDuelAction Action;};
 
@@ -51,6 +52,8 @@ public:
     TSharedPtr<FJsonObject> Profile(const FString& Actor) const;
     TSharedPtr<FJsonObject> Actor(const FString& Id) const;
     TSharedPtr<FJsonObject> Skill(const FString& Actor,const FString& Key) const;
+    // Empty means a cast is legal now. No trace, RNG, resource or shift-plan writes.
+    FString CastBlockReason(const FString& Actor,const FString& Key,const FString& Target=TEXT("")) const;
     bool SetAI(const FString& Actor,EDuelStyle Style,TSharedPtr<const FDuelTactics> Config,bool Enabled);
     bool AIEnabled(const FString& Actor) const;
     FDuelObservation Observation(const FString& Actor,const FDuelTactics& Config) const;
@@ -62,6 +65,8 @@ public:
     TFunction<void(const FString&,const FDuelAction&,const FString&)> CommandResult;
 private:
     FDuelTraining();
+    struct FSpatialEligibility {FString Reason;TOptional<FVector2D> Shift;};
+    FSpatialEligibility SpatialEligibility(const FString& A,const FString& Skill,const FString& T) const;
     FString Eligibility(const FString& A,const FString& Skill,const FString& T,int64 At);
     void MoveStep(int64 At);
     void AIStep();
@@ -72,6 +77,7 @@ private:
     TMap<FString,TSharedPtr<FJsonObject>> Profiles,Skills;
     TMap<FString,FVector2D> Facings,Directions,LastMoves,ShiftPlans;
     TMap<FString,TArray<FVector2D>> Routes;
+    TMap<FString,int64> MoveDeadlines;
     TMap<FString,TSharedPtr<FDuelBrain>> Brains;
     TMap<FString,TSharedPtr<const FDuelTactics>> Tactics;
     TMap<FString,FString> Targets;

@@ -1,0 +1,293 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "BE23E0A24E50DD0EB76F318369B530DE",
+			"instanceName": "DESKTOP-7VF1E3D-54440",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-15.17.37",
+	"succeeded": 2,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 164.01385498046875,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MouseControls",
+			"fullTestPath": "Runehaven.Forest.MouseControls",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE23E0A24E50DD0EB76F318369B530DE"
+			],
+			"duration": 8.3231420516967773,
+			"dateTime": "2026.10.23-15.14.53",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav diagnostic main=RecastNavMesh-Forest building=0 center=1 at=X=-0.000 Y=-0.000 Z=10.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.14.55"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Broad nav projection 1 at=X=-0.000 Y=-0.000 Z=10.000 paused=0 default=Forest",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.14.55"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav actor RecastNavMesh-Forest config=Forest radius=40.0 height=180.0 registered=1 runtime=2 tiles=48",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.14.55"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav polygons=177 bounds=IsValid=true, Min=(X=-1976.000 Y=-1976.000 Z=10.000), Max=(X=1976.000 Y=1976.000 Z=100.000) mainEligible=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.14.55"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Arrival distance 19.87 cm; status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.14.56"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Quarter orbit actual P=-55.000000 Y=-135.000000 R=0.000000; initial P=-55.000000 Y=135.000000 R=-0.000000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.14.56"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Full orbit actual P=-55.000000 Y=135.000000 R=0.000000; offset error 0.0000 cm",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.14.57"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour SM_Oak_02_Instance_003: 5 points, 650.3 cm, direct sweep blocked by StaticMeshActor_333",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.15.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour final distance 19.13 cm, status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.15.01"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MageStatus",
+			"fullTestPath": "Runehaven.Scene.MageStatus",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"BE23E0A24E50DD0EB76F318369B530DE"
+			],
+			"duration": 70.017875671386719,
+			"dateTime": "2026.10.23-15.15.02",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(194): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.15.05"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"MageStatus-no-target\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.15.05"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Actual selection restores readiness' to be \"Ready\", but it was \"No target\".",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 108,
+					"timestamp": "2026.10.23-15.15.06"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Actual distance blocks HUD' to be \"Range\", but it was \"No target\".",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 109,
+					"timestamp": "2026.10.23-15.15.06"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Actual pillar LOS blocks HUD' to be \"No LOS\", but it was \"No target\".",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 110,
+					"timestamp": "2026.10.23-15.15.06"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"MageStatus-no-los\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.15.06"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Mage status timeout phase=4 spend=3 status=Accepted: Burst",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 96,
+					"timestamp": "2026.10.23-15.16.12"
+				}
+			],
+			"warnings": 0,
+			"errors": 4,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TacticalAI",
+			"fullTestPath": "Runehaven.Scene.TacticalAI",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"BE23E0A24E50DD0EB76F318369B530DE"
+			],
+			"duration": 85.672843933105469,
+			"dateTime": "2026.10.23-15.16.12",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Navigation final position: X=100.000 Y=100.000 Z=102.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.16.18"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Six visible UE scripted bouts; real navigation, rules and observations. Not human OS / audible-output acceptance.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.17.37"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

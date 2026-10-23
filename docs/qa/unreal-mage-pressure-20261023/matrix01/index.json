@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "901B85134F5D86D671B6669C1A689396",
+			"instanceName": "DESKTOP-7VF1E3D-40404",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-15.28.57",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 333.6483154296875,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MagePressure144",
+			"fullTestPath": "Runehaven.Comparison.MagePressure144",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"901B85134F5D86D671B6669C1A689396"
+			],
+			"duration": 333.6483154296875,
+			"dateTime": "2026.10.23-15.23.24",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Comparison output: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/PressureComparisons/20261023-152324-4DCE576645A7C55792CC72A74B83B93E",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.23.24"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Fixed comparisons retained; chunk replay tests determinism, not an independent oracle or human win rate.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-15.28.57"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

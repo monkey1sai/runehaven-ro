@@ -14,6 +14,8 @@
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Misc/ScopeExit.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 #include "NavigationSystem.h"
 #include "NavigationPath.h"
 #include "NavMesh/RecastNavMesh.h"
@@ -55,8 +57,14 @@ void UDuelSceneComponent::BeginPlay()
 {
     Super::BeginPlay();PC=Cast<AForestController>(GetOwner());
     AddTickPrerequisiteActor(GetOwner());LastWallTime=FPlatformTime::Seconds();
-    const auto* Data=LoadObject<UDuelTacticsDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelTacticsV1.DA_DuelTacticsV1"));FString Error;
-    Tactics=Data?FDuelTactics::Load(Data->TacticsJson,Error):nullptr;
+    FString TacticsJson,Error;
+    const auto* Classic=LoadObject<UDuelTacticsDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelTacticsV1.DA_DuelTacticsV1"));
+    ClassicTactics=Classic?FDuelTactics::Load(Classic->TacticsJson,Error):nullptr;
+    if(ClassicTactics&&ClassicTactics->PressurePolicy())ClassicTactics.Reset();
+    FFileHelper::LoadFileToString(TacticsJson,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v2.json")));
+    PressureTactics=FDuelTactics::Load(TacticsJson,Error);
+    if(PressureTactics&&!PressureTactics->PressurePolicy())PressureTactics.Reset();
+    Tactics=ClassicTactics;
     if(!Tactics){Status=TEXT("Tactics data unavailable: ")+Error;return;}
     TrainingPillar=GetWorld()->SpawnActor<AStaticMeshActor>();
     if(!TrainingPillar){Status=TEXT("Training pillar unavailable");return;}
@@ -66,7 +74,7 @@ void UDuelSceneComponent::BeginPlay()
 }
 void UDuelSceneComponent::BindInput(UInputComponent* Input)
 {
-    for(const FKey Key:{EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::Tab,EKeys::X,EKeys::T,
+    for(const FKey Key:{EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::F11,EKeys::Tab,EKeys::X,EKeys::T,
         EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Q,EKeys::E,EKeys::R})
         Input->BindKey(Key,IE_Pressed,this,&UDuelSceneComponent::HandleKey).bExecuteWhenPaused=true;
 }
@@ -75,6 +83,14 @@ void UDuelSceneComponent::HandleKey(FKey Key)
     ++ReceivedInputs;
     if(!PC||PC->IsPaused()){Status=TEXT("Paused - Enter to resume");return;}
     if(Key==EKeys::F3){StartRound();return;}
+    if(Key==EKeys::F11)
+    {
+        if(IsRunning()){Status=TEXT("Finish this round before changing tactics");return;}
+        const auto Next=bPressureExperiment?ClassicTactics:PressureTactics;
+        if(!Next){Status=TEXT("Selected tactics data unavailable");return;}
+        bPressureExperiment=!bPressureExperiment;Tactics=Next;
+        Status=bPressureExperiment?TEXT("Pressure experiment - balance not approved"):TEXT("Classic tactics selected");return;
+    }
     if(Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F7||Key==EKeys::F9)
     {
         if(IsRunning()){Status=TEXT("Finish this round before changing your build");return;}
@@ -359,6 +375,18 @@ TSharedPtr<FJsonObject> UDuelSceneComponent::PublicEnemy() const
     Public->SetField(TEXT("cast"),E->TryGetField(TEXT("cast")));Public->SetArrayField(TEXT("auras"),E->GetArrayField(TEXT("auras")));return SceneData::Parse(SceneData::Encode(Public));
 }
 TArray<TSharedPtr<FJsonObject>> UDuelSceneComponent::PlayerSkills() const{return OrderedPlayerSkills;}
+FString UDuelSceneComponent::SkillBlockReason(const FString& Key) const
+{
+    if(PC&&PC->IsPaused())return TEXT("paused");
+    return IsRunning()&&Session?Session->CastBlockReason(TEXT("player"),Key,Selected):TEXT("ended");
+}
+FString UDuelSceneComponent::SkillStatus(const FString& Key) const
+{return SkillStatusLabel(SkillBlockReason(Key));}
+FString UDuelSceneComponent::SkillStatusLabel(const FString& Reason)
+{
+    static const TMap<FString,FString> Labels={{TEXT("target"),TEXT("No target")},{TEXT("range"),TEXT("Range")},{TEXT("line-of-sight"),TEXT("No LOS")},{TEXT("moving"),TEXT("Moving")},{TEXT("resource"),TEXT("Resource")},{TEXT("resource-full"),TEXT("Full")},{TEXT("controlled"),TEXT("Controlled")},{TEXT("school-locked"),TEXT("School lock")},{TEXT("casting"),TEXT("Casting")},{TEXT("cooldown"),TEXT("Cooldown")},{TEXT("category-cooldown"),TEXT("Shared CD")},{TEXT("gcd"),TEXT("GCD")},{TEXT("paused"),TEXT("Paused")},{TEXT("path-blocked"),TEXT("Blocked")},{TEXT("ended"),TEXT("Ended")}};
+    return Reason.IsEmpty()?FString(TEXT("Ready")):Labels.Contains(Reason)?Labels[Reason]:FString(TEXT("Unavailable"));
+}
 double UDuelSceneComponent::SkillReadyIn(const TSharedPtr<FJsonObject>& S) const
 {
     const auto P=PublicPlayer();if(!P)return 0;double End=0;P->GetObjectField(TEXT("cooldowns"))->TryGetNumberField(S->GetStringField(TEXT("id")),End);

@@ -61,6 +61,7 @@ public:
     bool bEnemyVisible=false,bAutoAttack=false,bDrill=false;
     EDuelStyle AIStyle=EDuelStyle::Aggressive;
     bool bTactical=false;
+    bool bPressureExperiment=false;
     int32 SoundRequests=0,ReceivedInputs=0;
     double FeedbackAge=0;
     FString Feedback;
@@ -76,6 +77,9 @@ public:
     TArray<TSharedPtr<FJsonObject>> PlayerSkills() const;
     FString SkillLabel(const FString& Key) const;
     double SkillReadyIn(const TSharedPtr<FJsonObject>& Skill) const;
+    FString SkillBlockReason(const FString& Key) const;
+    FString SkillStatus(const FString& Key) const;
+    static FString SkillStatusLabel(const FString& Reason);
 private:
     friend class FSceneTerminalCommand;
     friend class FSceneV2Command;
@@ -83,6 +87,7 @@ private:
     friend class FSceneAICommand;
     friend class FTacticalPerfCommand;
     friend class FLongDuelCommand;
+    friend class FMageStatusCommand;
     FString Issue(const FString& Actor,const FString& Key);
     void Refresh();
     void ConsumeEvents();
@@ -98,6 +103,7 @@ private:
     UPROPERTY() TObjectPtr<UMaterialInstanceDynamic> PlayerTint;
     UPROPERTY() TObjectPtr<AStaticMeshActor> TrainingPillar;
     TSharedPtr<const FDuelTactics> Tactics;
+    TSharedPtr<const FDuelTactics> ClassicTactics,PressureTactics;
     TArray<TWeakObjectPtr<UAudioComponent>> ActiveSounds;
     TUniquePtr<FDuelTraining> Session;
     TSharedPtr<FJsonObject> View,PlayerProfile,EnemyProfile;

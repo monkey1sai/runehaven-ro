@@ -1,5 +1,8 @@
 # Current Task: 逐片實機驗收與 main 交付（2026-10-23）
 
+## 本片續行
+PR7 已 MERGED 到 main `b29b437beb64ddb62d2973141ddece4ffe15f0bd`，精確head8dc16d2獨立ACCEPT、三CI PASS、可見UE與遠端LFS還原PASS。其後才開始 GDD21 法師壓力／技能資格切片，沿用此session專屬worktree，分支 `feat/mage-pressure-20261023` 由該main建立。HUD已完成；144局顯示v2退步，因此Classic維持預設，F11選用Pressure EXP。21原生回歸、39工具、144重播／36歷史一致、最終可見三項含六場EXP皆PASS；build05、43來源／21產物綁定、獨立sign-off ACCEPT與空cache遠端還原完成。交付PR為 https://github.com/monkey1sai/runehaven-ro/pull/8 ，最終CI／MERGED狀態以PR讀回為準；下一片必須等本PR合併確認。主工作區既有修改及本機周邊檔保留。
+
 ## Objective / Authorization
 使用者要求「執行下個切片，每個切片都要啟動遊戲真實驗收後合併至主線，才啟動下一個切片」。本輪先交付既有、已完成本機技術驗收的 Web／Unreal 基底，再實作法師近戰壓力戰術與技能可用性提示。每片順序固定為實作／必要測試 → 獨立審查 → 啟動可見 Unreal 實際驗收 → 同 head CI／正常 PR 合併 main → 下一片。正式升級、裝備卡片、獎勵保存維持排除。
 
@@ -7,13 +10,15 @@
 - [x] 核對專屬 worktree、歷史證據、宿主 jacks 身分；沒有修改 ACL 或 safe.directory。主工作區 AGENTS.md／交接.html 既有修改保留。
 - [x] fetch 確認 origin/main 為 410ffff40cb4185ee66ade2facb69a2dd39eb0d9（PR6 已合併），本 worktree 仍基於 bd6e2b6，先處理整合落差。
 - [x] 已完成基底的檔案／來源／證據盤點、保存及獨立交付審查；保留 PR6 的研究入口與工具。4167946獨立ACCEPT，13項可見UE測試與空cache遠端還原PASS。
-- [ ] 啟動整合後 Unreal 驗收，完成必要 CI、正常 PR 合併並讀回 main；完成前不啟動新玩法切片。
-- [ ] 法師策略與技能資格提示：規格、實作、比較、獨立審查、可見遊戲驗收及 PR 合併。
+- [x] 啟動整合後 Unreal 驗收，完成必要 CI、正常 PR7 合併並讀回 main；完成前未啟動新玩法切片。
+- [x] 法師策略與技能資格提示：規格、實作、固定比較及可見遊戲驗收；策略退步保留EXP，Classic預設。
+- [x] 本片最終獨立交付審查、空cache遠端還原（365LFS／1874raw，538110350 bytes）。
+- [ ] PR8最終同head CI、正常合併及main讀回；此commit封存合併前證據，遠端狀態以PR8為準。
 
 ## Handoff Note
 交付入口 `docs/qa/unreal-baseline-delivery-20261023/README.md`。既有來源／QA／失敗紀錄原樣保留；不把之前的歷史測試當作整合 head 的新 runtime 證據。GitHub 目的地限 private `monkey1sai/runehaven-ro`，base=main；本次授權涵蓋必要 commit/push/PR/merge，沒有遠端刪除、公開切換、保護變更、付費或部署授權。
 
-PR7已開draft；首輪Linux只有完整18局＋重播的5000ms timeout，無數值assertion失敗；該case改15000ms後本機22項PASS，保留失敗log並續跑同head CI。遠端保護讀回403，未改方案或公開狀態。原生automation測試報告0warnings不等於整份引擎啟動log零warning。
+PR7已合併；首輪Linux只有完整18局＋重播的5000ms timeout，無數值assertion失敗；該case改15000ms後本機22項及同head三CI PASS。最新入口 `docs/qa/unreal-mage-pressure-20261023/README.md` 保留v2負面結果、兩輪HUD harness失敗及修正後visible03。遠端保護讀回403，未改方案或公開狀態。原生automation測試報告0warnings不等於整份引擎啟動log零warning。
 
 ---
 

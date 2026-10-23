@@ -12,12 +12,13 @@ Obj Observe(const FDuelObservation& O)
     auto R=MakeShared<FJsonObject>();R->SetNumberField(TEXT("now"),O.Now);R->SetBoolField(TEXT("sword"),O.Sword);R->SetBoolField(TEXT("controlled"),O.Controlled);R->SetBoolField(TEXT("auto"),O.Auto);R->SetNumberField(TEXT("healthRatio"),O.HealthRatio);R->SetNumberField(TEXT("resourceRatio"),O.ResourceRatio);R->SetArrayField(TEXT("position"),Point(O.Position));R->SetArrayField(TEXT("direction"),Point(O.Direction));
     if(auto C=Cast(O.Cast))R->SetObjectField(TEXT("cast"),C);else R->SetField(TEXT("cast"),MakeShared<FJsonValueNull>());
     auto Skills=MakeShared<FJsonObject>();TArray<FString> Keys;O.Skills.GetKeys(Keys);Keys.Sort();
-    for(const auto& K:Keys){const auto S=O.Skills[K];auto V=MakeShared<FJsonObject>();V->SetBoolField(TEXT("ready"),S.Ready);V->SetNumberField(TEXT("rangeCm"),S.RangeCm);Skills->SetObjectField(K,V);}R->SetObjectField(TEXT("skills"),Skills);
+    for(const auto& K:Keys){const auto S=O.Skills[K];auto V=MakeShared<FJsonObject>();V->SetBoolField(TEXT("ready"),S.Ready);V->SetNumberField(TEXT("rangeCm"),S.RangeCm);if(O.PressurePolicy)V->SetNumberField(TEXT("cost"),S.Cost);Skills->SetObjectField(K,V);}R->SetObjectField(TEXT("skills"),Skills);
+    if(O.PressurePolicy){R->SetStringField(TEXT("policy"),TEXT("RH-UE-TACTICS-v2"));R->SetNumberField(TEXT("resource"),O.Resource);}
     if(O.Enemy){const auto& E=*O.Enemy;auto V=MakeShared<FJsonObject>();V->SetArrayField(TEXT("position"),Point(E.Position));V->SetNumberField(TEXT("healthRatio"),E.HealthRatio);V->SetBoolField(TEXT("controlled"),E.Controlled);V->SetBoolField(TEXT("burst"),E.Burst);V->SetBoolField(TEXT("guard"),E.Guard);if(auto C=Cast(E.Cast))V->SetObjectField(TEXT("cast"),C);else V->SetField(TEXT("cast"),MakeShared<FJsonValueNull>());R->SetObjectField(TEXT("enemy"),V);}
     else R->SetField(TEXT("enemy"),MakeShared<FJsonValueNull>());return R;
 }
 Obj Decision(const FDuelDecision& D)
-{auto R=MakeShared<FJsonObject>();R->SetStringField(TEXT("reason"),D.Reason);R->SetNumberField(TEXT("perceivedAt"),D.PerceivedAt);R->SetNumberField(TEXT("due"),D.Due);R->SetStringField(TEXT("type"),D.Action.Type);R->SetStringField(TEXT("key"),D.Action.Key);R->SetBoolField(TEXT("enabled"),D.Action.Enabled);R->SetArrayField(TEXT("direction"),Point(D.Action.Direction));if(D.Action.Destination)R->SetArrayField(TEXT("destination"),Point(*D.Action.Destination));return R;}
+{auto R=MakeShared<FJsonObject>();R->SetStringField(TEXT("reason"),D.Reason);R->SetNumberField(TEXT("perceivedAt"),D.PerceivedAt);R->SetNumberField(TEXT("due"),D.Due);R->SetStringField(TEXT("type"),D.Action.Type);R->SetStringField(TEXT("key"),D.Action.Key);R->SetBoolField(TEXT("enabled"),D.Action.Enabled);R->SetArrayField(TEXT("direction"),Point(D.Action.Direction));if(D.Action.Destination)R->SetArrayField(TEXT("destination"),Point(*D.Action.Destination));if(D.Action.MoveUntil>0)R->SetNumberField(TEXT("moveUntil"),D.Action.MoveUntil);return R;}
 }
 
 bool FDuelTraining::AIEnabled(const FString& A) const{return Brains.Contains(A);}
@@ -27,7 +28,7 @@ bool FDuelTraining::SetAI(const FString& A,EDuelStyle Style,TSharedPtr<const FDu
     if(Ended()||!Profiles.Contains(A)||!Config||!Arena.Route)return false;
     auto Brain=MakeShared<FDuelBrain>(Style,Config);if(!Brain->Fault().IsEmpty())return false;
     // Explicit practice-mode toggle: preserve resources / cooldowns, clear pending tactics.
-    Directions[A]=FVector2D::ZeroVector;Routes.Remove(A);Autos[A]={};Brains.Remove(A);Tactics.Remove(A);
+    Directions[A]=FVector2D::ZeroVector;Routes.Remove(A);MoveDeadlines.Remove(A);Autos[A]={};Brains.Remove(A);Tactics.Remove(A);
     if(Core().DefenseState(A).Casting){FDuelAction Cancel;Cancel.Type=TEXT("cancel");Execute(A,Cancel);}
     if(Enabled){Brains.Add(A,Brain);Tactics.Add(A,Config);SetTarget(A,A==TEXT("player")?TEXT("enemy"):TEXT("player"));}
     auto R=MakeShared<FJsonObject>();R->SetNumberField(TEXT("at"),Time());R->SetStringField(TEXT("kind"),TEXT("ai-toggle"));R->SetStringField(TEXT("actor"),A);R->SetBoolField(TEXT("enabled"),Enabled);R->SetStringField(TEXT("style"),FDuelTactics::Name(Style));Record(R);return true;
@@ -40,7 +41,8 @@ FDuelObservation FDuelTraining::Observation(const FString& A,const FDuelTactics&
     auto ReadCast=[this](const TSharedPtr<FJsonObject>& Actor)->TOptional<FDuelObservedCast>
     {const auto V=Actor->TryGetField(TEXT("cast"));if(!V||V->IsNull())return {};const auto C=V->AsObject();const auto* S=Skills.Find(C->GetStringField(TEXT("skillId")));if(!S)return {};return FDuelObservedCast{(*S)->GetStringField(TEXT("key")),int64(C->GetNumberField(TEXT("startedAt"))),int64(C->GetNumberField(TEXT("endsAt"))),(*S)->GetBoolField(TEXT("interruptible"))};};
     O.Cast=ReadCast(Self);
-    for(const auto& V:(*P)->GetArrayField(TEXT("skills"))){const auto S=V->AsObject();O.Skills.Add(S->GetStringField(TEXT("key")),{Session->Core().OwnReady(A,S->GetStringField(TEXT("id"))),S->GetNumberField(TEXT("range"))*.1});}
+    O.PressurePolicy=Config.PressurePolicy();O.Resource=Self->GetNumberField(TEXT("resource"));
+    for(const auto& V:(*P)->GetArrayField(TEXT("skills"))){const auto S=V->AsObject();O.Skills.Add(S->GetStringField(TEXT("key")),{Session->Core().OwnReady(A,S->GetStringField(TEXT("id"))),S->GetNumberField(TEXT("range"))*.1,S->GetNumberField(TEXT("cost"))});}
     const FString Other=A==TEXT("player")?TEXT("enemy"):TEXT("player");const auto Position=Arena.Position(Other);
     // No enemy rule-state is read before public visibility is established.
     if(FVector2D::Distance(O.Position,Position)<=Config.Number(TEXT("visionCm"))&&Arena.LineOfSight(A,Other))
@@ -60,6 +62,6 @@ void FDuelTraining::AIStep()
         if(!Brain->Fault().IsEmpty()){RuntimeFault=Brain->Fault();End();return;}
         const auto Planned=Brain->Pending();const auto Decision=Due?Due:!Before?Planned:TOptional<FDuelDecision>();
         if(Decision){auto E=TrainingAI::Decision(*Decision);E->SetNumberField(TEXT("at"),Time());E->SetStringField(TEXT("kind"),Due?TEXT("ai-execute"):TEXT("ai-plan"));E->SetStringField(TEXT("actor"),A);Record(E);}
-        if(Due){FDuelAction Action;Action.Type=Due->Action.Type;Action.Key=Due->Action.Key;Action.Direction=Due->Action.Direction;Action.Destination=Due->Action.Destination;Action.Enabled=Due->Action.Enabled;Action.Target=A==TEXT("player")?TEXT("enemy"):TEXT("player");Execute(A,Action);}
+        if(Due){FDuelAction Action;Action.Type=Due->Action.Type;Action.Key=Due->Action.Key;Action.Direction=Due->Action.Direction;Action.Destination=Due->Action.Destination;Action.Enabled=Due->Action.Enabled;Action.MoveUntil=Due->Action.MoveUntil;Action.Target=A==TEXT("player")?TEXT("enemy"):TEXT("player");Execute(A,Action);}
     }
 }

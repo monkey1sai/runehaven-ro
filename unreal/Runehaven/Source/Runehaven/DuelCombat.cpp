@@ -147,6 +147,13 @@ struct FDuelCombat::FState
         if(A.Resource>=A.ResourceCap&&S.Effects.ContainsByPredicate([](const auto& E){return E.Type==TEXT("resource");}))return TEXT("resource-full");
         return {};
     }
+    FString AdmissionBlocked(const FActor& A,const FSkill& S) const
+    {
+        FString Reason=Blocked(A,S);
+        if(Reason.IsEmpty()&&A.Cast&&!S.WhileCasting)Reason=TEXT("casting");
+        if(Reason.IsEmpty()&&S.GcdMs>0&&A.GcdUntil>Now)Reason=TEXT("gcd");
+        return Reason;
+    }
     FString Eligible(const FActor& A,const FSkill& S,const FActor& T)
     {
         if(!Eligibility)return {};
@@ -248,7 +255,7 @@ FString FDuelCombat::Execute(const FString& CommandJson)
     const bool HasTarget=C->HasField(TEXT("targetId")),TargetString=GetString(C,TEXT("targetId"),TargetId);
     FActor* T=S->Target==TEXT("self")?A:TargetString?St.Actor(TargetId):nullptr;
     if(!T||T->Health<=0||(S->Target==TEXT("enemy")&&T==A)||(S->Target==TEXT("self")&&HasTarget&&(!TargetString||TargetId!=A->Id)))return Result(false,TEXT("target"));
-    FString Reason=St.Eligible(*A,*S,*T);if(Reason.IsEmpty())Reason=St.Blocked(*A,*S);if(Reason.IsEmpty()&&A->Cast&&!S->WhileCasting)Reason=TEXT("casting");if(Reason.IsEmpty()&&S->GcdMs>0&&A->GcdUntil>St.Now)Reason=TEXT("gcd");
+    FString Reason=St.Eligible(*A,*S,*T);if(Reason.IsEmpty())Reason=St.AdmissionBlocked(*A,*S);
     if(!Reason.IsEmpty())return Result(false,Reason);
     const int64 Token=++St.Serial;if(S->GcdMs>0){A->GcdUntil=St.Now+S->GcdMs;A->GcdToken=Token;}St.Emit(TEXT("cast-started"),*A,S->Id,T->Id);
     if(St.CastStarted)St.CastStarted(A->Id,T->Id,A->Cast.IsSet());
@@ -309,9 +316,12 @@ FDuelDefenseState FDuelCombat::DefenseState(const FString& Id) const
 int64 FDuelCombat::NextDeadline() const
 {int64 Next=MAX_int64;for(const auto& A:State->Actors){for(const auto& X:A.Auras)Next=FMath::Min(Next,X.Expires);if(A.Cast)Next=FMath::Min(Next,A.Cast->End);}return Next;}
 bool FDuelCombat::OwnReady(const FString& Id,const FString& Skill) const
+{return OwnBlockReason(Id,Skill).IsEmpty();}
+FString FDuelCombat::OwnBlockReason(const FString& Id,const FString& Skill) const
 {
     const auto* A=State->Actor(Id);const auto* S=State->Skills.Find(Skill);
-    return State->Fault.IsEmpty()&&A&&S&&State->Blocked(*A,*S).IsEmpty()&&(!A->Cast||S->WhileCasting)&&(S->GcdMs==0||A->GcdUntil<=State->Now);
+    if(!State->Fault.IsEmpty())return TEXT("runtime-fault");if(!A)return TEXT("actor");if(!S)return TEXT("skill");
+    return State->AdmissionBlocked(*A,*S);
 }
 void FDuelCombat::ObserveCastStarts(FDuelCastStarted Observer){State->CastStarted=MoveTemp(Observer);}
 void FDuelCombat::ObserveEvents(TFunction<void(int32,const FString&,const FString&)> Observer){State->EventObserved=MoveTemp(Observer);}

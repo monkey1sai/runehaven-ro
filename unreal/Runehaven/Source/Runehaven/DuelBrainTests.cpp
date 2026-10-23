@@ -66,4 +66,33 @@ bool FBrainFakeCast::RunTest(const FString&)
     O.Cast.Reset();O.Now=3600;B.Tick(O);TestEqual(TEXT("Following damage changes school again"),B.Pending()->Action.Key,FString(TEXT("frost")));
     return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMagePressure,"Runehaven.AI.MagePressure",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FMagePressure::RunTest(const FString&)
+{
+    using namespace BrainTests;FString Text,Error;FFileHelper::LoadFileToString(Text,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v2.json")));
+    const auto C=FDuelTactics::Load(Text,Error);if(!TestTrue(TEXT("Pressure version accepted"),C&&C->PressurePolicy()))return false;
+    TestFalse(TEXT("Unknown pressure timing rejected"),bool(FDuelTactics::Load(Text.Replace(TEXT("\"pressureKiteMs\": 1800"),TEXT("\"pressureKiteMs\": 1801")),Error)));
+    auto O=View();O.Resource=250;O.ResourceRatio=.8;O.Enemy->Position={0,1000};O.Skills={{TEXT("frost"),{true,3000,150}},{TEXT("fire"),{true,3000,200}},{TEXT("control"),{true,3000,150}},{TEXT("burst"),{true,0,150}}};
+    {FDuelBrain B(EDuelStyle::Aggressive,C);B.Tick(O);TestEqual(TEXT("Reserve damage instead of empty control/burst"),B.Pending()->Action.Key,FString(TEXT("frost")));}
+    {FDuelBrain B(EDuelStyle::Aggressive,C);O.Resource=300;B.Tick(O);TestEqual(TEXT("Exact control plus frost budget"),B.Pending()->Action.Key,FString(TEXT("control")));}
+    {FDuelBrain B(EDuelStyle::Aggressive,C);O.Enemy->Controlled=true;B.Tick(O);TestEqual(TEXT("Control window prioritizes follow-up"),B.Pending()->Reason,FString(TEXT("pressure-counter-damage")));O.Enemy->Controlled=false;}
+    {FDuelBrain B(EDuelStyle::Aggressive,C);O.Enemy->Controlled=true;O.Resource=150;O.ResourceRatio=.15;O.Skills.Add(TEXT("recover"),{true,0,0});B.Tick(O);TestEqual(TEXT("Affordable counter damage precedes low-ratio recovery"),B.Pending()->Action.Key,FString(TEXT("frost")));O.Enemy->Controlled=false;O.ResourceRatio=.8;O.Skills.Remove(TEXT("recover"));}
+    O.Resource=250;O.Skills.Remove(TEXT("control"));O.Skills.Remove(TEXT("burst"));O.Enemy->Position={0,200};
+    {FDuelBrain B(EDuelStyle::Aggressive,C);B.Tick(O);TestEqual(TEXT("Near pressure retreats"),B.Pending()->Reason,FString(TEXT("pressure-kite")));TestEqual(TEXT("Move carries exact precommitted cutoff"),B.Pending()->Action.MoveUntil,int64(2100));const auto Goal=B.Pending()->Action.Destination;
+        O.Now=300;B.Tick(O);O.Now=400;O.Direction={0,-1};B.Tick(O);TestTrue(TEXT("Kite goal frozen, deadline not extended by new observation"),B.Pending()->Action.Destination->Equals(*Goal));
+        O.Now=700;B.Tick(O);O.Now=1800;B.Tick(O);TestEqual(TEXT("Move due at cutoff becomes stop"),B.Pending()->Reason,FString(TEXT("pressure-kite-complete")));TestTrue(TEXT("Stop has no destination"),!B.Pending()->Action.Destination);
+        O.Now=2100;B.Tick(O);O.Now=2200;O.Direction={0,0};B.Tick(O);TestEqual(TEXT("No immediate repeated kite"),B.Pending()->Action.Key,FString(TEXT("frost")));}
+    O.Now=0;O.Direction={0,0};O.Position={0,-1500};O.Enemy->Position={0,-1300};
+    {FDuelBrain B(EDuelStyle::Defensive,C);B.Tick(O);TestTrue(TEXT("Boundary has a nonzero side route"),B.Pending()&&B.Pending()->Action.Destination&&FVector2D::Distance(*B.Pending()->Action.Destination,O.Position)>15);TestTrue(TEXT("Boundary goal remains inside"),FMath::Abs(B.Pending()->Action.Destination->Y)<=1500);}
+    O=View();O.Resource=40;O.ResourceRatio=.04;O.Skills={{TEXT("recover"),{true,0,0}},{TEXT("frost"),{false,3000,150}}};
+    {FDuelBrain B(EDuelStyle::Aggressive,C);B.Tick(O);TestEqual(TEXT("Low mana chooses known cover"),B.Pending()->Reason,FString(TEXT("pressure-recovery-cover")));TestEqual(TEXT("Cover carries exact precommitted cutoff"),B.Pending()->Action.MoveUntil,int64(2800));
+        O.Now=300;B.Tick(O);O.Now=2600;O.Direction={1,0};B.Tick(O);TestEqual(TEXT("Unreachable cover times out into stop"),B.Pending()->Reason,FString(TEXT("pressure-stop-recovery")));
+        O.Now=2900;B.Tick(O);O.Now=3000;O.Direction={0,0};B.Tick(O);TestEqual(TEXT("Timeout finishes recovery instead of restarting cover"),B.Pending()->Action.Key,FString(TEXT("recover")));}
+    {FDuelBrain B(EDuelStyle::Aggressive,C);O.Now=0;O.Enemy.Reset();B.Tick(O);TestEqual(TEXT("Hidden opponent permits own recovery, no hidden pursuit"),B.Pending()->Action.Key,FString(TEXT("recover")));}
+    {FDuelBrain B(EDuelStyle::Aggressive,C);O.Now=0;O.Enemy=FDuelPublicEnemy();O.Enemy->Position={0,200};B.Tick(O);O.Now=300;B.Tick(O);
+        O.Now=400;O.Resource=150;O.ResourceRatio=.15;O.Enemy->Controlled=true;O.Skills[TEXT("frost")].Ready=true;O.Direction={1,0};B.Tick(O);TestEqual(TEXT("Counter cancels existing recovery travel"),B.Pending()->Reason,FString(TEXT("pressure-stop-counter")));
+        O.Now=700;B.Tick(O);O.Now=800;O.Direction={0,0};B.Tick(O);TestEqual(TEXT("Existing recovery does not restart over counter"),B.Pending()->Action.Key,FString(TEXT("frost")));}
+    {FDuelBrain B(EDuelStyle::Deceptive,C);O=View();O.Resource=250;O.Skills={{TEXT("frost"),{false,3000,150}},{TEXT("fire"),{false,3000,200}}};O.Cast=FDuelObservedCast{TEXT("frost"),0,2000,true};B.Tick(O);O.Now=600;B.Tick(O);TestFalse(TEXT("Low resource / close pressure does not fake"),B.Pending().IsSet());}
+    return true;
+}
 #endif

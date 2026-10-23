@@ -77,7 +77,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
         const TCHAR* Stats[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK")};
         Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob,R.Min.X+22,R.Min.Y+55);
         Text(FString::Printf(TEXT("%s 40 / other stats 1    135 points    120 seconds"),Stats[Preset]),R.Min.X+22,R.Min.Y+83,Mint,.86);
-        Text(TEXT("F9 / click: AI ")+FDuelTactics::Name(AIStyle)+TEXT("   |   F10 activates in round"),R.Min.X+22,R.Min.Y+112,Gold,.78);
+        Text(TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Pressure EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+112,Gold,.78);
         const TCHAR* Labels[]={TEXT("F4  Your class"),TEXT("F5  Partner"),TEXT("F7  Stat build"),TEXT("F3  Start")};
         for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
     }
@@ -111,11 +111,14 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
         for(int32 I=0;I<OrderedPlayerSkills.Num();++I)
         {
             const auto& Skill=OrderedPlayerSkills[I];const FString K=Skill->GetStringField(TEXT("key"));const double CD=SkillReadyIn(Skill);const auto B=L.Slot(I,OrderedPlayerSkills.Num());
-            Rect(B,CD>0?FLinearColor(.07f,.1f,.12f,.97f):FLinearColor(.06f,.22f,.24f,.97f));
+            const auto Reason=SkillBlockReason(K);
+            Rect(B,!Reason.IsEmpty()?FLinearColor(.07f,.1f,.12f,.97f):FLinearColor(.06f,.22f,.24f,.97f));
             Text(Skill->GetStringField(TEXT("hotkey")).ToUpper(),B.Min.X+8,B.Min.Y+6,Gold,.8);
             Text(SkillLabel(K),B.Min.X+8,B.Min.Y+25,FLinearColor::White,.75);
-            if(CD>0)Text(FString::Printf(TEXT("%.1fs"),CD/1000),B.Min.X+8,B.Min.Y+44,Muted,.7);
-            else Text(K==TEXT("basic")?(bAutoAttack?TEXT("ON"):TEXT("OFF")):TEXT("Ready"),B.Min.X+8,B.Min.Y+44,Mint,.7);
+            FString Label=SkillStatusLabel(Reason);
+            if((Reason==TEXT("cooldown")||Reason==TEXT("gcd")||Reason==TEXT("category-cooldown"))&&CD>0)Label=FString::Printf(TEXT("%.1fs"),CD/1000);
+            if(K==TEXT("basic"))Text(bAutoAttack?TEXT("ON"):TEXT("OFF"),B.Max.X-28,B.Min.Y+6,Mint,.65);
+            Text(Label,B.Min.X+6,B.Min.Y+44,Reason.IsEmpty()?Mint:Muted,.62);
         }
         if(bEnemyVisible&&!Selected.IsEmpty()&&Enemy)
         {
@@ -142,7 +145,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     }
     Rect(L.Status(),Panel);Text(Status,40,L.Height-174,Gold,.85);
     if(FeedbackAge<3)Text(Feedback,40,L.Height-147,Mint,.8);
-    Text(FString::Printf(TEXT("%s   %.1f / 120s   %s   |   AI: %s"),*Phase,Clock()/1000.0,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF")),40,L.Height-119,Muted,.72);
+    Text(FString::Printf(TEXT("%s   %.1f / 120s   %s   |   AI: %s / %s"),*Phase,Clock()/1000.0,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF"),bPressureExperiment?TEXT("Pressure EXP"):TEXT("Classic")),40,L.Height-119,Muted,.72);
     if(PC->IsClickMoving())
     {FVector2D Point;if(PC->ProjectWorldLocationToScreen(PC->GetMoveDestination()+FVector(0,0,5),Point)){HUD.DrawLine(Point.X-10,Point.Y,Point.X+10,Point.Y,Mint,2);HUD.DrawLine(Point.X,Point.Y-10,Point.X,Point.Y+10,Mint,2);}}
     if(PC->IsPaused())
