@@ -17,6 +17,22 @@ export class SpatialStudy {
  }
  private inBounds(p:Point){return p[0]>=ARCH.radius&&p[1]>=ARCH.radius&&p[0]<=ARCH.width-ARCH.radius&&p[1]<=ARCH.height-ARCH.radius;}
  setDirection(id:string,d:Point){if(!this.#positions.has(id)||!Array.isArray(d)||d.length!==2||!d.every(v=>v===-1||v===0||v===1)||Math.abs(d[0])+Math.abs(d[1])>1)return false;this.#directions.set(id,[d[0],d[1]]);return true;}
+ /** Pure swept query; no eligibility callback is allowed to move an actor. */
+ previewShift(id:string,d:Point,distance:number):Point|undefined {
+  const start=this.#positions.get(id);
+  if(!start||d.length!==2||!d.every(v=>v===-1||v===0||v===1)||Math.abs(d[0])+Math.abs(d[1])!==1||!Number.isSafeInteger(distance)||distance<100||distance>4000)return;
+  let p:Point=[...start];
+  for(let travelled=100;travelled<=distance;travelled+=100){
+   const next:Point=[p[0]+d[0]*100,p[1]+d[1]*100];
+   if(!this.inBounds(next)||intersects(p,next,expanded())||[...this.#positions].some(([other,q])=>other!==id&&distanceToSegment(q,p,next)<=2*ARCH.radius))break;
+   p=next;
+  }
+  return p[0]===start[0]&&p[1]===start[1]?undefined:p;
+ }
+ shift(id:string,d:Point,distance:number):Point|undefined {
+  const p=this.previewShift(id,d,distance);if(!p)return;
+  this.#positions.set(id,[...p]);this.#directions.set(id,[0,0]);return [...p];
+ }
  step(canMove:(id:string)=>boolean):string[]{
   const moved:string[]=[];
   for(const [id,p] of this.#positions){if(!canMove(id))continue;const d=this.#directions.get(id)!;if(!d[0]&&!d[1])continue;

@@ -1,0 +1,16 @@
+{
+  "evidence_kind": "transcribed_command_results_from_current_session",
+  "date": "2026-10-22",
+  "export": {"command": "node tools/unreal/export-rule-baseline.mjs", "exit_code": 0, "sources": 12, "cases": 229, "accepted": 187, "rejected": 42},
+  "reproducibility": {"command": "node tools/unreal/export-rule-baseline.mjs --check", "exit_code": 0, "status": "PASS"},
+  "regression": {
+    "command": "npm test -- tests/unit/pvpProfiles.test.ts tests/unit/pvpMapping.test.ts tests/unit/sixStatPvp.test.ts tests/unit/duel.test.ts",
+    "exit_code": 0,
+    "start_local": "19:01:19",
+    "duration_seconds": 6.07,
+    "test_files_passed": 4,
+    "tests_passed": 103
+  },
+  "environment_warnings": ["Node EnvHttpProxyAgent experimental", "npm unknown http-proxy env config"],
+  "note": "Not a replacement for engine automation or user playtest. Source hashes and complete source copies are preserved separately."
+}

@@ -1,0 +1,117 @@
+[
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_DirtPath.fbx",
+    "bytes": 3831980,
+    "sha256": "9987C0EDA806CD68DC22C03BD24DA670DB3915C3A56696E587E5A68332962053"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_GrassClump.fbx",
+    "bytes": 3817324,
+    "sha256": "A1D3EF440CA6133DB6CD137C041AA3058A1FB0D005C537D618B40FAEEA910CE9"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_Ground.fbx",
+    "bytes": 3825132,
+    "sha256": "C10BAE98301A3EF819279390E9C32E3ECB88825F735CFBC4D04A9C89D7AEDC40"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_Oak_01.fbx",
+    "bytes": 3864092,
+    "sha256": "CC3A73FF6884019DE59A9A720BD372398DDCA0C9F9D59D54F76EEBC62AD8D5CB"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_Oak_02.fbx",
+    "bytes": 3864652,
+    "sha256": "15027C9389658CFCAC405B3426A3E0FECE578B8EED135A98D74725EFD6D22E4B"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_Oak_03.fbx",
+    "bytes": 3864588,
+    "sha256": "7ECC84DBE1B11B3F6F8A1006B5176199712400DD2F0DEB260B6FBCF7DB212FED"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_Rock_01.fbx",
+    "bytes": 3819244,
+    "sha256": "E382D18D78FEA30F949A76DDAAEB2A28DA0564109B99021EF878D3DA6BD8A14D"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_Rock_02.fbx",
+    "bytes": 3819260,
+    "sha256": "9889D728ED506F2488C9F727B2D1B6DB3C17C840A34AF8CCE5160C8D9C51A6FF"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/fbx/SM_ScaleCube_1m.fbx",
+    "bytes": 15436,
+    "sha256": "D969DC8A4C5CF690A3C5565FE8A662F9B1781E74BA94531056C1C7B4406A47E8"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/forest-edge-preview.png",
+    "bytes": 4204997,
+    "sha256": "5892560139EA750AAF420DEBD69A53AF7AFB1E28B1BE754754F80B5BE9C595B1"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/ForestEdge_Original.blend",
+    "bytes": 3890170,
+    "sha256": "67808D5AA5123D1C51FBD002F53BF22C39C71E991B94DB0F0A1D21CA0E10C868"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/geometry-checks.json",
+    "bytes": 3846,
+    "sha256": "AA93C0A25C60DCCC720CA0C021AFC45AAF902C156890D4E0F638D4AD2B8C8FEB"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/navigation.json",
+    "bytes": 16156,
+    "sha256": "145AE4862D85C667BCA3B85D0E0776C752B0CD95A0B15877BFAAFAD3F47193F0"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/generated/placement.json",
+    "bytes": 54879,
+    "sha256": "710BAE6565204A4CB59E2E9EE9BAB2B833A8688E7A880E3CB39DA1880A031F45"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/imagegen-prompts.json",
+    "bytes": 2472,
+    "sha256": "7CD98FFF1F59552E059863284EFFB9044B77C3FADCBD7F9BB9673FF884088780"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/README.md",
+    "bytes": 4473,
+    "sha256": "94146E3D39E801869626EF8D01F79C1F7F18AC1CEDC352E3A8DB6FB0242F989B"
+  },
+  {
+    "path": "assets_raw/terrain-study/forest-edge-20261022/textures/T_ForestAtlas.png",
+    "bytes": 3789296,
+    "sha256": "365D4BB35E4E6850E6E040FD4A4C1E4F52889ABBAEE5D986413DC372AE0D3380"
+  },
+  {
+    "path": "docs/gdd/12_terrain_art_sample.md",
+    "bytes": 3169,
+    "sha256": "E1DD3C4155FE277AF09E4AC72ACC52516BAFE84076D72B0A00E4CA937F923263"
+  },
+  {
+    "path": "docs/qa/terrain-study-20261022/build.log",
+    "bytes": 2786,
+    "sha256": "A90517A861B14D405666848625DFD4B5DF4BC0FAAC6C7C4C117C6FE17A3AE53F"
+  },
+  {
+    "path": "docs/qa/terrain-study-20261022/validation.json",
+    "bytes": 2596,
+    "sha256": "6C85DDD65A66F13107F0E78A7CC63D9223E0433D4FBF56602F0B01584EE416FD"
+  },
+  {
+    "path": "docs/qa/terrain-study-20261022/validation.log",
+    "bytes": 2256,
+    "sha256": "A79A0B01B59D49EC6F2BDB1124685AD640534F6EB11FA600D76FC09C7F6236F0"
+  },
+  {
+    "path": "tools/terrain/build_forest_edge.py",
+    "bytes": 19512,
+    "sha256": "4A1C43FE096029C4E5E5CF5FF28C78A1BA595B48363BB15ACFC20D80DADBF3B3"
+  },
+  {
+    "path": "tools/terrain/verify_forest_edge.py",
+    "bytes": 6210,
+    "sha256": "AF9D6B93E625DF51B95572F734C7E94E63EAFA316BC4EF14AF694594F355830F"
+  }
+]

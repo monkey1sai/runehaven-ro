@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "LEVEL-S1",
+      "repository": "azerothcore/azerothcore-wotlk",
+      "commit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+      "url": "https://github.com/azerothcore/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Miscellaneous/Formulas.h",
+      "gitBlobSha1": "a8b87ae20f451f666eedbd07d95fc8d23f79e837",
+      "kind": "pinned source read via GitHub connector; not runtime",
+      "excerpts": [
+        {
+          "firstLine": 43,
+          "lastLine": 60,
+          "text": "\nnamespace Acore::XP\n{\n    inline uint8 GetGrayLevel(uint8 pl_level)\n    {\n        uint8 level;\n\n        if (pl_level <= 5)\n            level = 0;\n        else if (pl_level <= 39)\n            level = pl_level - 5 - pl_level / 10;\n        else if (pl_level <= 59)\n            level = pl_level - 1 - pl_level / 5;\n        else\n            level = pl_level - 9;\n\n        //sScriptMgr->OnGrayLevelCalculation(level, pl_level); // pussywizard: optimization\n        return level;"
+        },
+        {
+          "firstLine": 81,
+          "lastLine": 111,
+          "text": "\n    inline uint8 GetZeroDifference(uint8 pl_level)\n    {\n        uint8 diff;\n\n        if (pl_level < 8)\n            diff = 5;\n        else if (pl_level < 10)\n            diff = 6;\n        else if (pl_level < 12)\n            diff = 7;\n        else if (pl_level < 16)\n            diff = 8;\n        else if (pl_level < 20)\n            diff = 9;\n        else if (pl_level < 30)\n            diff = 11;\n        else if (pl_level < 40)\n            diff = 12;\n        else if (pl_level < 45)\n            diff = 13;\n        else if (pl_level < 50)\n            diff = 14;\n        else if (pl_level < 55)\n            diff = 15;\n        else if (pl_level < 60)\n            diff = 16;\n        else\n            diff = 17;\n\n        //sScriptMgr->OnZeroDifferenceCalculation(diff, pl_level); // pussywizard: optimization"
+        },
+        {
+          "firstLine": 118,
+          "lastLine": 151,
+          "text": "\n    inline float xp_in_group_rate(uint32 count, bool isRaid)\n    {\n        float rate;\n\n        if (isRaid)\n        {\n            // FIXME: Must apply decrease modifiers depending on raid size.\n            rate = 1.0f;\n        }\n        else\n        {\n            switch (count)\n            {\n            case 0:\n            case 1:\n            case 2:\n                rate = 1.0f;\n                break;\n            case 3:\n                rate = 1.166f;\n                break;\n            case 4:\n                rate = 1.3f;\n                break;\n            case 5:\n            default:\n                rate = 1.4f;\n            }\n        }\n\n        //sScriptMgr->OnGroupRateCalculation(rate, count, isRaid); // pussywizard: optimization\n        return rate;\n    }"
+        }
+      ]
+    },
+    {
+      "id": "LEVEL-S2",
+      "repository": "azerothcore/azerothcore-wotlk",
+      "commit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+      "url": "https://github.com/azerothcore/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/game/Miscellaneous/Formulas.cpp",
+      "gitBlobSha1": "f2ee58c49ff30ba7d0bd8e2dd02e285a4338c66c",
+      "kind": "pinned source read via GitHub connector; not runtime",
+      "excerpts": [
+        {
+          "firstLine": 27,
+          "lastLine": 70,
+          "text": "uint32 Acore::XP::BaseGain(uint8 pl_level, uint8 mob_level, ContentLevels content)\n{\n    uint32 baseGain;\n    uint32 nBaseExp;\n\n    switch (content)\n    {\n    case CONTENT_1_60:\n        nBaseExp = 45;\n        break;\n    case CONTENT_61_70:\n        nBaseExp = 235;\n        break;\n    case CONTENT_71_80:\n        nBaseExp = 580;\n        break;\n    default:\n        LOG_ERROR(\"misc\", \"BaseGain: Unsupported content level {}\", content);\n        nBaseExp = 45;\n        break;\n    }\n\n    if (mob_level >= pl_level)\n    {\n        uint8 nLevelDiff = mob_level - pl_level;\n        if (nLevelDiff > 4)\n            nLevelDiff = 4;\n\n        baseGain = ((pl_level * 5 + nBaseExp) * (20 + nLevelDiff) / 10 + 1) / 2;\n    }\n    else\n    {\n        uint8 gray_level = GetGrayLevel(pl_level);\n        if (mob_level > gray_level)\n        {\n            uint8 ZD = GetZeroDifference(pl_level);\n            baseGain = (pl_level * 5 + nBaseExp) * (ZD + mob_level - pl_level) / ZD;\n        }\n        else\n            baseGain = 0;\n    }\n\n    //sScriptMgr->OnBaseGainCalculation(baseGain, pl_level, mob_level, content); // pussywizard: optimization\n    return baseGain;"
+        },
+        {
+          "firstLine": 73,
+          "lastLine": 135,
+          "text": "uint32 Acore::XP::Gain(Player* player, Unit* unit, bool isBattleGround /*= false*/)\n{\n    Creature* creature = unit->ToCreature();\n    uint32 gain = 0;\n\n    if (!creature || (!creature->IsTotem() && !creature->IsPet() && !creature->IsCritter() &&\n        !creature->HasFlagsExtra(CREATURE_FLAG_EXTRA_NO_XP)))\n    {\n        float xpMod = 1.0f;\n\n        uint8 playerLevel = player->GetLevel();\n        sScriptMgr->OnPlayerBeforeGetLevelForXPGain(player, playerLevel);\n        gain = BaseGain(playerLevel, unit->GetLevel(), GetContentLevelsForMapAndZone(unit->GetMapId(), unit->GetZoneId()));\n\n        if (gain && creature)\n        {\n            if (creature->isElite())\n                xpMod *= 2.0f;\n\n            // Instanced mobs (particularly bosses) oftentimes have higher bonuses, especially in later content levels\n            xpMod *= creature->GetCreatureTemplate()->ModExperience;\n        }\n\n        if (isBattleGround)\n        {\n            switch (player->GetMapId())\n            {\n                case MAP_ALTERAC_VALLEY:\n                    xpMod *= sWorld->getRate(RATE_XP_BG_KILL_AV);\n                    break;\n                case MAP_WARSONG_GULCH:\n                    xpMod *= sWorld->getRate(RATE_XP_BG_KILL_WSG);\n                    break;\n                case MAP_ARATHI_BASIN:\n                    xpMod *= sWorld->getRate(RATE_XP_BG_KILL_AB);\n                    break;\n                case MAP_EYE_OF_THE_STORM:\n                    xpMod *= sWorld->getRate(RATE_XP_BG_KILL_EOTS);\n                    break;\n                case MAP_STRAND_OF_THE_ANCIENTS:\n                    xpMod *= sWorld->getRate(RATE_XP_BG_KILL_SOTA);\n                    break;\n                case MAP_ISLE_OF_CONQUEST:\n                    xpMod *= sWorld->getRate(RATE_XP_BG_KILL_IC);\n                    break;\n            }\n        }\n        else\n        {\n            xpMod *= sWorld->getRate(RATE_XP_KILL);\n        }\n\n        // if players dealt less than 50% of the damage and were credited anyway (due to CREATURE_FLAG_EXTRA_NO_PLAYER_DAMAGE_REQ), scale XP gained appropriately (linear scaling)\n        if (creature && creature->GetPlayerDamageReq())\n        {\n            xpMod *= 1.0f - 2.0f * creature->GetPlayerDamageReq() / creature->GetMaxHealth();\n        }\n\n        gain = uint32(gain * xpMod);\n    }\n\n    //sScriptMgr->OnGainCalculation(gain, player, u); // pussywizard: optimization\n    return gain;"
+        }
+      ]
+    },
+    {
+      "id": "LEVEL-S3",
+      "repository": "azerothcore/azerothcore-wotlk",
+      "commit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+      "url": "https://github.com/azerothcore/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/data/sql/base/db_world/player_xp_for_level.sql",
+      "gitBlobSha1": "82ef1cc5c05af6007eff392d3fc41eda0052ff58",
+      "kind": "pinned source read via GitHub connector; not runtime",
+      "excerpts": [
+        {
+          "firstLine": 23,
+          "lastLine": 27,
+          "text": "CREATE TABLE `player_xp_for_level` (\n  `Level` tinyint unsigned NOT NULL,\n  `Experience` int unsigned NOT NULL,\n  PRIMARY KEY (`Level`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;"
+        },
+        {
+          "firstLine": 36,
+          "lastLine": 116,
+          "text": "INSERT INTO `player_xp_for_level` VALUES\n(1,400),\n(2,900),\n(3,1400),\n(4,2100),\n(5,2800),\n(6,3600),\n(7,4500),\n(8,5400),\n(9,6500),\n(10,7600),\n(11,8700),\n(12,9800),\n(13,11000),\n(14,12300),\n(15,13600),\n(16,15000),\n(17,16400),\n(18,17800),\n(19,19300),\n(20,20800),\n(21,22400),\n(22,24000),\n(23,25500),\n(24,27200),\n(25,28900),\n(26,30500),\n(27,32200),\n(28,33900),\n(29,36300),\n(30,38800),\n(31,41600),\n(32,44600),\n(33,48000),\n(34,51400),\n(35,55000),\n(36,58700),\n(37,62400),\n(38,66200),\n(39,70200),\n(40,74300),\n(41,78500),\n(42,82800),\n(43,87100),\n(44,91600),\n(45,96300),\n(46,101000),\n(47,105800),\n(48,110700),\n(49,115700),\n(50,120900),\n(51,126100),\n(52,131500),\n(53,137000),\n(54,142500),\n(55,148200),\n(56,154000),\n(57,159900),\n(58,165800),\n(59,172000),\n(60,290000),\n(61,317000),\n(62,349000),\n(63,386000),\n(64,428000),\n(65,475000),\n(66,527000),\n(67,585000),\n(68,648000),\n(69,717000),\n(70,1523800),\n(71,1539600),\n(72,1555700),\n(73,1571800),\n(74,1587900),\n(75,1604200),\n(76,1620700),\n(77,1637400),\n(78,1653900),\n(79,1670800);\n/*!40000 ALTER TABLE `player_xp_for_level` ENABLE KEYS */;"
+        }
+      ]
+    },
+    {
+      "id": "LEVEL-S4",
+      "repository": "azerothcore/azerothcore-wotlk",
+      "commit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+      "url": "https://github.com/azerothcore/azerothcore-wotlk/blob/1b4717c9310a1e686064e63ebed1e80f1c61ced7/src/server/apps/worldserver/worldserver.conf.dist",
+      "gitBlobSha1": "e1ad3744bf5920e4b45ad1fa2f6f6624abb55310",
+      "kind": "pinned source read via GitHub connector; not runtime",
+      "excerpts": [
+        {
+          "firstLine": 1655,
+          "lastLine": 1664,
+          "text": "InstantFlightPaths = 0\n\n#\n#    AlwaysMaxSkillForLevel\n#        Description: Players will automatically gain max skill level when logging in or leveling\n#                     up.\n#        Default:     0 - (Disabled)\n#                     1 - (Enabled)\n\nAlwaysMaxSkillForLevel = 0"
+        },
+        {
+          "firstLine": 2055,
+          "lastLine": 2062,
+          "text": "\n#\n#    StartPlayerLevel\n#        Description: Starting level for characters after creation.\n#        Range:       1-MaxPlayerLevel\n#        Default:     1\n\nStartPlayerLevel = 1"
+        },
+        {
+          "firstLine": 2115,
+          "lastLine": 2125,
+          "text": "\nEnablePlayerSettings = 0\n\n#\n#    MaxPlayerLevel\n#        Description: Maximum level that can be reached by players.\n#        Important:   Levels beyond 100 are not recommended at all.\n#        Range:       1-255\n#        Default:     80\n\nMaxPlayerLevel = 80"
+        },
+        {
+          "firstLine": 2165,
+          "lastLine": 2177,
+          "text": "#\n#    Rate.Damage.Fall\n#        Description: Damage after fall rate.\n#        Default:     1\n\nRate.Damage.Fall = 1\n\n#\n#    Rate.Talent\n#        Description: Talent point rate.\n#        Default:     1\n\nRate.Talent = 1"
+        },
+        {
+          "firstLine": 2480,
+          "lastLine": 2521,
+          "text": "#                     death.\n#        Default:     74\n\nMaxGroupXPDistance = 74\n\n#\n#    Rate.XP.Kill\n#    Rate.XP.Quest\n#    Rate.XP.Explore\n#    Rate.XP.Pet\n#        Description: Experience rates (outside battleground)\n#        Default:     1 - (Rate.XP.Kill)\n#                     1 - (Rate.XP.Quest)\n#                     1 - (Rate.XP.Quest.DF) - Dungeon Finder/LFG quests only.\n#                     1 - (Rate.XP.Explore)\n#                     1 - (Rate.XP.Pet)\n\nRate.XP.Kill      = 1\nRate.XP.Quest     = 1\nRate.XP.Quest.DF  = 1\nRate.XP.Explore   = 1\nRate.XP.Pet       = 1\n\n#\n#    Rate.XP.BattlegroundKill...\n#        Description: Experience rate for honorable kills in battlegrounds. Not affected by Rate.XP.Kill. Defined for each battleground.\n#                     Only works if Battleground.GiveXPForKills = 1\n#        Default:     1\n\nRate.XP.BattlegroundKillAV   = 1\nRate.XP.BattlegroundKillWSG  = 1\nRate.XP.BattlegroundKillAB   = 1\nRate.XP.BattlegroundKillEOTS = 1\nRate.XP.BattlegroundKillSOTA = 1\nRate.XP.BattlegroundKillIC   = 1\n\n#\n#    Rate.XP.BattlegroundBonus\n#        Description: Experience rate multiplier for battleground objectives (flag captures, base assaults, etc.).\n#        Default:     1\n\nRate.XP.BattlegroundBonus = 1"
+        }
+      ]
+    }
+  ]
+}

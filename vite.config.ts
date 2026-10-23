@@ -7,6 +7,7 @@ export default defineConfig({
   },
   build: {
     target: 'es2022',
-    outDir: 'dist'
+    outDir: 'dist',
+    rollupOptions: { input: { main: 'index.html', combat: 'combat.html', duel: 'duel.html', sourceStudy: 'source-study.html' } }
   }
 });

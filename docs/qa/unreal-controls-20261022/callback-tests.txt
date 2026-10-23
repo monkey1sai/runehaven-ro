@@ -1,0 +1,9 @@
+test_build_and_save_cannot_reenter (tools.terrain.test_unreal_controls_callback.CallbackTest.test_build_and_save_cannot_reenter) ... ok
+test_failure_never_becomes_pass (tools.terrain.test_unreal_controls_callback.CallbackTest.test_failure_never_becomes_pass) ... ok
+test_locked_wait_preserves_callback (tools.terrain.test_unreal_controls_callback.CallbackTest.test_locked_wait_preserves_callback) ... ok
+test_report_failure_still_releases_keepalive (tools.terrain.test_unreal_controls_callback.CallbackTest.test_report_failure_still_releases_keepalive) ... ok
+System.Management.Automation.RemoteException
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+System.Management.Automation.RemoteException
+OK

@@ -12,7 +12,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173",
     "test": "vitest run",
-    "test:tools": "node --test tools/rathena/test-fetch-source.mjs",
+    "test:tools": "node --test tools/rathena/test-fetch-source.mjs tools/jev/test-image-acceptance.mjs",
     "fetch:rathena": "node tools/rathena/fetch-source.mjs",
     "import:rathena": "node tools/rathena/import-pre-re.mjs",
     "check:rathena": "node tools/rathena/import-pre-re.mjs --check"

@@ -1,0 +1,350 @@
+{
+  "status": "PASS",
+  "source": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022",
+  "modules": {
+    "SM_Ground": {
+      "bounds_cm": [
+        [
+          -1600.0001220703125,
+          1600.0001220703125
+        ],
+        [
+          -1600.0001220703125,
+          1600.0001220703125
+        ],
+        [
+          0.0,
+          0.0
+        ]
+      ],
+      "convex_collision_count": 1,
+      "slots": [
+        "M_Atlas_GrassDirtStoneLeaf"
+      ]
+    },
+    "SM_DirtPath": {
+      "bounds_cm": [
+        [
+          -509.5109558105469,
+          346.9530029296875
+        ],
+        [
+          -1600.0,
+          1600.0
+        ],
+        [
+          1.2000000476837158,
+          1.2000000476837158
+        ]
+      ],
+      "convex_collision_count": 0,
+      "slots": [
+        "M_Atlas_GrassDirtStoneLeaf"
+      ]
+    },
+    "SM_Oak_01": {
+      "bounds_cm": [
+        [
+          -222.8776397705078,
+          233.68577575683594
+        ],
+        [
+          -224.84609985351562,
+          211.74905395507812
+        ],
+        [
+          -9.961793899536133,
+          555.0
+        ]
+      ],
+      "convex_collision_count": 1,
+      "slots": [
+        "M_Atlas_GrassDirtStoneLeaf",
+        "M_Bark"
+      ]
+    },
+    "SM_Oak_02": {
+      "bounds_cm": [
+        [
+          -226.15853881835938,
+          215.2875213623047
+        ],
+        [
+          -260.33892822265625,
+          213.44955444335938
+        ],
+        [
+          -9.959171295166016,
+          635.0
+        ]
+      ],
+      "convex_collision_count": 1,
+      "slots": [
+        "M_Atlas_GrassDirtStoneLeaf",
+        "M_Bark"
+      ]
+    },
+    "SM_Oak_03": {
+      "bounds_cm": [
+        [
+          -229.2510986328125,
+          236.47543334960938
+        ],
+        [
+          -224.26885986328125,
+          237.67152404785156
+        ],
+        [
+          -9.961284637451172,
+          505.0000305175781
+        ]
+      ],
+      "convex_collision_count": 1,
+      "slots": [
+        "M_Atlas_GrassDirtStoneLeaf",
+        "M_Bark"
+      ]
+    },
+    "SM_Rock_01": {
+      "bounds_cm": [
+        [
+          -101.14747619628906,
+          95.10565185546875
+        ],
+        [
+          -79.5027084350586,
+          79.5027084350586
+        ],
+        [
+          -22.0,
+          108.00000762939453
+        ]
+      ],
+      "convex_collision_count": 1,
+      "slots": [
+        "M_Atlas_GrassDirtStoneLeaf"
+      ]
+    },
+    "SM_Rock_02": {
+      "bounds_cm": [
+        [
+          -121.37696838378906,
+          114.12677764892578
+        ],
+        [
+          -79.5027084350586,
+          79.5027084350586
+        ],
+        [
+          -22.0,
+          108.00000762939453
+        ]
+      ],
+      "convex_collision_count": 1,
+      "slots": [
+        "M_Atlas_GrassDirtStoneLeaf"
+      ]
+    },
+    "SM_GrassClump": {
+      "bounds_cm": [
+        [
+          -34.846778869628906,
+          30.32725715637207
+        ],
+        [
+          -17.732282638549805,
+          29.209543228149414
+        ],
+        [
+          0.0,
+          40.63322830200195
+        ]
+      ],
+      "convex_collision_count": 0,
+      "slots": [
+        "M_GrassBlade_Dark",
+        "M_GrassBlade_Light"
+      ]
+    },
+    "SM_ScaleCube_1m": {
+      "bounds_cm": [
+        [
+          -50.000003814697266,
+          50.000003814697266
+        ],
+        [
+          -50.000003814697266,
+          50.000003814697266
+        ],
+        [
+          0.0,
+          100.0
+        ]
+      ],
+      "convex_collision_count": 0,
+      "slots": [
+        "M_ScaleReference"
+      ]
+    }
+  },
+  "manual_input": "NOT_RUN",
+  "axis_candidates": [
+    {
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "max_error_cm": 0.0001220703125
+    },
+    {
+      "matrix": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max_error_cm": 46.88937854766846
+    },
+    {
+      "matrix": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          -1
+        ]
+      ],
+      "max_error_cm": 162.55803871154785
+    },
+    {
+      "matrix": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "max_error_cm": 162.55803871154785
+    },
+    {
+      "matrix": [
+        [
+          0,
+          -1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "max_error_cm": 1253.0469970703125
+    },
+    {
+      "matrix": [
+        [
+          0,
+          -1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "max_error_cm": 1253.0469970703125
+    },
+    {
+      "matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          -1,
+          0
+        ]
+      ],
+      "max_error_cm": 1253.0469970703125
+    },
+    {
+      "matrix": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "max_error_cm": 1253.0469970703125
+    }
+  ],
+  "axis_matrix": [
+    [
+      1,
+      0
+    ],
+    [
+      0,
+      -1
+    ]
+  ],
+  "instance_bounds_checks": [
+    {
+      "module": "SM_Oak_01",
+      "id": "SM_Oak_01_Instance_002",
+      "rotation_source_rad": 6.1948578861754,
+      "max_error_cm": 1.9032238355976006e-05
+    },
+    {
+      "module": "SM_Oak_02",
+      "id": "SM_Oak_02_Instance_003",
+      "rotation_source_rad": 4.213131297434417,
+      "max_error_cm": 1.2095114016119624e-05
+    },
+    {
+      "module": "SM_Oak_03",
+      "id": "SM_Oak_03_Instance_006",
+      "rotation_source_rad": 5.259121461974513,
+      "max_error_cm": 1.0737979209807236e-05
+    },
+    {
+      "module": "SM_Rock_01",
+      "id": "SM_Rock_01_Instance_022",
+      "rotation_source_rad": 0.7920892959477221,
+      "max_error_cm": 2.097715992022131e-06
+    },
+    {
+      "module": "SM_Rock_02",
+      "id": "SM_Rock_02_Instance_023",
+      "rotation_source_rad": 1.1223875336866975,
+      "max_error_cm": 2.387617186627722e-06
+    }
+  ],
+  "camera": {
+    "position_cm": [
+      2828.4271240234375,
+      -2828.4271240234375,
+      5812.591934204102
+    ],
+    "yaw": 135.0,
+    "pitch": -55,
+    "width_cm": 3200
+  },
+  "placed_instances": 173
+}

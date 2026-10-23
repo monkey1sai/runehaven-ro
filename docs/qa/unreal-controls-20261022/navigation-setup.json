@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "map": "/Game/Forest/Maps/ForestEdge",
+  "bounds_center_cm": [
+    0.0,
+    0.0,
+    100.0
+  ],
+  "bounds_extent_cm": [
+    1700.0,
+    1700.0,
+    500.0
+  ],
+  "agent_radius_cm": 40,
+  "agent_height_cm": 180,
+  "runtime_generation": "Dynamic",
+  "editor_build_and_center_projection": "PASS",
+  "runtime_path_verification": "NOT_RUN"
+}

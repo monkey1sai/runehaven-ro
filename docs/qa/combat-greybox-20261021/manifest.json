@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "recordedAtUtc": "2026-10-21T09:56:24.1329350Z",
+  "baseCommit": "bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f",
+  "branch": "codex/combat-greybox-20261021",
+  "worktree": "D:\\agyGame\\.worktrees\\combat-greybox-20261021",
+  "changesCommitted": false,
+  "sources": [
+    {
+      "path": "src/ui/combat-greybox/main.ts",
+      "sha256": "4FFBD9D439FBCAD45F5333547AEF12B4F7B930F670ACAE3D9CA79F92DA162E14",
+      "reviewedCandidateMatch": true
+    },
+    {
+      "path": "src/ui/combat-greybox/session.ts",
+      "sha256": "2221E8AFB470E30E972C5AD696D2674F0ABB22A79B92D255A19BB7C9A5A214B2",
+      "reviewedCandidateMatch": true
+    },
+    {
+      "path": "src/ui/combat-greybox/style.css",
+      "sha256": "820485F760C80EC0C70A804544F03744221EBD273592A04036F50E1B1BDE075D",
+      "reviewedCandidateMatch": true
+    },
+    {
+      "path": "combat.html",
+      "sha256": "B9C25AD52CAE99A0E9A743916243C0994F05AED2ED15712CC2B2EB5F9E598790",
+      "reviewedCandidateMatch": true
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "124F1E858B4B80333E60C26CB77B634EEB6954B2664196630AC155F3F092A94B",
+      "reviewedCandidateMatch": true
+    },
+    {
+      "path": "index.html",
+      "sha256": "BCD3BC001FF5E5E42227275EB5C88855F6E8A159BF26F57D494240382E8D056B",
+      "reviewedCandidateMatch": true
+    },
+    {
+      "path": "tests/unit/combatGreybox.test.ts",
+      "sha256": "32620E88F6F06B47577A250A146A6351B938819DA5125EC1503EA7562F4EA052",
+      "reviewedCandidateMatch": true
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "01-ready.png",
+      "bytes": 81717,
+      "sha256": "B0153A8BCEE5AC58867DC13E567970915058E80A29B76BAD3208D0368817EE75"
+    },
+    {
+      "path": "02-sword-interrupt-guard.png",
+      "bytes": 87511,
+      "sha256": "047D666F2FBEAE750566A672EEA755A78BA41629B4F6AF526481D98CFCFB4885"
+    },
+    {
+      "path": "03-companion.png",
+      "bytes": 84081,
+      "sha256": "522772924F9EA983E27352E128A07C601AADB2519689E99E6CC3213614F3DD30"
+    },
+    {
+      "path": "04-mage-cast.png",
+      "bytes": 81069,
+      "sha256": "DF43468381BBB9FD72959D4F8CCF3E2C524F4455369541527EA3ED8CA2B0C6EE"
+    },
+    {
+      "path": "05-cover.png",
+      "bytes": 87003,
+      "sha256": "C91948BA0E6545E90519C3327547BE46C057CDF93BDCD42BA41DD1FC64347B9A"
+    },
+    {
+      "path": "06-cover-blocked.png",
+      "bytes": 86281,
+      "sha256": "0994C0FCDF2C4388163AEA27CB88C14F2432492608F7A173EE7C5DF36DA21D4A"
+    },
+    {
+      "path": "07-timeout.png",
+      "bytes": 87393,
+      "sha256": "1CB5F02A8590EF69435CA0A72376020601A59D1E5FAA5234711FB97CE4F179A6"
+    }
+  ],
+  "documents": [
+    {
+      "path": "docs/current_task.md",
+      "sha256": "4307E706E2597B6D07039E14A88D0AB1011E5BDD861701258CAAEA3B98E4D62F"
+    },
+    {
+      "path": "docs/gdd/08_combat_greybox.md",
+      "sha256": "0FED1B4633A62FE4C4F966670C311D047B91C50B95CD1F547ADC64ABA01BD9F3"
+    },
+    {
+      "path": "docs/qa/combat-greybox-20261021/inputs/current-task-before.md",
+      "sha256": "AFDCF78243E07B159C579943DFF07E75A961BE9F1C8A1CFE88AE3E6A01ED8B17"
+    },
+    {
+      "path": "docs/qa/combat-greybox-20261021/README.md",
+      "sha256": "9A8CD3D5C8D014B75B0C59320EEAB9E1DE4358C6030E5950EE04D14AE5A41962"
+    }
+  ],
+  "verification": {
+    "vitest": {
+      "status": "PASS",
+      "tests": 182,
+      "files": 11
+    },
+    "toolTests": {
+      "status": "PASS",
+      "tests": 3,
+      "scope": "unchanged baseline"
+    },
+    "build": {
+      "status": "PASS",
+      "command": "npm run build",
+      "outputs": [
+        "dist/index.html",
+        "dist/combat.html"
+      ]
+    },
+    "diffCheck": "PASS",
+    "independentSourceReview": {
+      "status": "ACCEPT",
+      "reviewer": "/root/greybox_delivery_review",
+      "independentTests": 10
+    },
+    "visibleCoreControls": "PASS",
+    "audioAudibility": "UNVERIFIED",
+    "overallAcceptance": "HELD"
+  },
+  "performance": {
+    "source": "Observed CUA tool responses, summarized in README.md",
+    "gateFps": 60,
+    "gateStatus": "FAIL",
+    "running": {
+      "elapsedMs": 6012.1,
+      "intervals": 87,
+      "meanIntervalMs": 68.7747,
+      "p50Ms": 33.3,
+      "p95Ms": 216.8,
+      "approxFps": 14.5
+    },
+    "paused": {
+      "elapsedMs": 3029.2,
+      "intervals": 90,
+      "meanIntervalMs": 33.3333,
+      "p50Ms": 33.3,
+      "p95Ms": 33.4
+    },
+    "controlSample": "NOT_OBTAINED",
+    "finalSample": "NOT_OBTAINED",
+    "rootCause": "UNVERIFIED"
+  },
+  "toolBlocker": {
+    "classification": "TOOL_FAILURE",
+    "issue": "CUA Chrome CDP control and timing timeout",
+    "recoveryRoundsUsed": 2,
+    "recoveryRoundsRemaining": 0,
+    "independentDiagnosis": "/root/greybox_browser_diagnosis",
+    "lastFailure": "Runtime.evaluate short timing sample timed out after 5000ms",
+    "nextCondition": "Healthy Chrome control channel and explicitly extended retry budget"
+  },
+  "preservedMain": {
+    "agentsSha256": "606C36CA9D446969E5245A7F26F7C740747B2FA63A730FF04D1403DE215C5139",
+    "handoffHtmlSha256": "846C72533CC81EA3D505FE737F60DD3696A912ED123A141CC43460491986918A",
+    "sharedDependencyFilesChecked": 829,
+    "sharedDependencyMismatches": 0,
+    "inventorySha256": "30579638F56475D8FB8D0AFC5F92C9C5C2C253FF77F6578A9B2F75C13B15BCB1"
+  },
+  "deferred": [
+    "formal rewards integration",
+    "save integration"
+  ],
+  "externalDelivery": "NOT_RUN"
+}

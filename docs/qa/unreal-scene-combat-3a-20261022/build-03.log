@@ -1,0 +1,131 @@
+Log started at 10/23/2026 10:12:32 (2026-10-23T02:12:32Z)
+Resolved project argument D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Setting temp directory to 'C:\Users\IOT\AppData\Local\Temp\UnrealBuildTool\a1aafa2e'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "D:\Epic Games\UE_5.8\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -gather -WaitMutex -NoHotReload -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Deleting old log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log-backup-2026.10.22-09.15.53.txt
+Deleting old log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log-backup-2026.10.22-09.15.53.json
+
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Invalidating makefile for RunehavenEditor (source file added)
+Compiler: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe
+Linker: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Library Manager: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Resource Compiler: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe
+Resource Converter: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cvtres.exe
+Using EngineIncludeOrderVersion.Unreal5_8 for target RunehavenEditor.Target.cs
+Building UnrealEditor - RunehavenEditor - Win64 - Development
+VerseVMBytecodeGenerator.Generate, generating CPP headers in: 'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodeOps.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodesAndCaptures.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMMakeCapturesFuncs.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMCaptureSwitch.gen.h'
+Generated code is up to date.
+Found 5 shared PCH headers (listed in order of preference):
+	UnrealEd
+	Engine
+	Slate
+	CoreUObject
+	Core
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib.rsp: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib.rsp.old.
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.dll.rsp: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.dll.rsp.old.
+Checking for live coding mutex: Global\LiveCoding_D++Epic Games+UE_5.8+UE_5.8+Engine+Binaries+Win64+UnrealEditor.exe
+Deleting outdated item: D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Binaries\Win64\UnrealEditor-Runehaven.pdb
+Deleting outdated item: D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 6 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 57.69 GB/135.06 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 3585043502 used. Action: Compile [x64] DuelScene.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-Runehaven.dll ()
+All processes queued
+[1/6] Compile [x64] DuelSceneHUD.cpp [NoUba]
+[2/6] Compile [x64] DuelSceneTests.cpp [NoUba]
+[3/6] Compile [x64] DuelScene.cpp [NoUba]
+[4/6] Link [x64] UnrealEditor-Runehaven.lib [NoUba]
+   ￦ﾭﾣ￥ﾜﾨ￥ﾻﾺ￧ﾫﾋ￧ﾨﾋ￥ﾼﾏ￥ﾺﾫ D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/UnrealEditor-Runehaven.lib ￥ﾒﾌ￧ﾉﾩ￤ﾻﾶ D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/UnrealEditor-Runehaven.exp
+[5/6] Link [x64] UnrealEditor-Runehaven.dll [NoUba]
+[6/6] WriteMetadata RunehavenEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 6.21 seconds
+Output binary: D:\Epic Games\UE_5.8\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.325 Main
+   0.012          [  0.011]  +0.074 Apply XmlConfig
+   0.088          [  0.088]  +0.079 AddTelemetry
+   0.186          [  0.185]  +0.139 RegisterPlatforms
+[  0.347]  +0.022 ParseCommandLine
+[  0.419]  +0.350 LoadMakefile
+   0.431          [  0.011]  +0.028 EngineRulesPlugins
+   0.463          [  0.043]  +0.003 EngineRulesFetchDirs
+   0.474          [  0.054]  +0.010 EngineRulesAssembly
+   0.484          [  0.064]  +0.001 ProgramRulesAssembly
+   0.485          [  0.066]  +0.003 ProjectRulesAssembly
+   0.489          [  0.069]  +0.286 CreateTargetRules
+   0.489             0.069          [  0.000]  +0.282 <unknown>
+   0.772             0.352          [  0.282]  +0.000 FindPlugins
+[  0.778]  +0.008 MakefileValid
+[  0.834]  +0.005 CppDependencyCache
+[  0.851]  +1.061 RunehavenEditor Win64 Development
+   0.851          [  0.000]  +0.408 <unknown>
+   1.260          [  0.408]  +0.052 UHTModules
+   1.403          [  0.551]  +0.021 UHTManifest
+   1.424          [  0.573]  +0.014 UHTTimestamps
+   1.438          [  0.587]  +0.466 <unknown>
+   1.905          [  1.053]  +0.000 WaitOnWrites
+[  1.913]  +0.100 SavingMakefile
+   1.914          [  0.000]  +0.001 UHTWait
+   1.940          [  0.027]  +0.004 CppDependencyCache
+   1.944          [  0.031]  +0.109 Preparing ActionGraph
+   1.963             0.050          [  0.018]  +0.008 LinkActions
+   1.972             0.059          [  0.028]  +0.000 GatherPrerequisiteActions
+   1.975             0.062          [  0.030]  +0.000 CppDependencyCacheWait
+   1.976             0.063          [  0.031]  +0.046 GatherOutdatedActions
+   2.026             0.113          [  0.082]  +0.009 LinkActions
+   2.038             0.125          [  0.094]  +0.009 DeleteOutdatedProducedItems
+   2.048             0.135          [  0.103]  +0.004 SaveActionHistory
+   2.053             0.140          [  0.108]  +0.000 CreateDirectoriesForProducedItems
+[  2.071]  +0.111 GarbageCollect
+[  2.182]  +6.100 <unknown>
+[  8.283]  +0.000 Deploying targets
+[  8.285]  +0.000 DisconnectCache
+[  8.288]  +0.000 SaveCasTable
+[  8.291]  +0.083 Saving caches
+[  8.377]  +0.003 TelemetryService.FlushEvents
+[  8.382]
+
+Result: Succeeded
+Total execution time: 8.38 seconds

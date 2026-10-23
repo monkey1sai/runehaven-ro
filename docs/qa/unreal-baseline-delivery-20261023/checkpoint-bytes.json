@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "input": "input-inventory.json",
+  "files": 1942,
+  "lfs": 192,
+  "plain": 1750,
+  "bytes": 476909493,
+  "attributesRevision": {
+    "reason": "Preserve six additional raw files and portable source checkout line endings",
+    "sha256": "8EF8DCC0B3F8F151A4E1F1850CAE1C6E95FE638F9458324D2841CA6BBE47D46E"
+  },
+  "checkedAt": "2026-10-23T14:33:57.385Z"
+}

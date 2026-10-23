@@ -1,0 +1,274 @@
+# Current Task: A0／S0 PR、CI 與 main 合併（2026-10-21）
+
+## Objective / Authorization
+使用者明確要求將 `feat/early-validation-20261021` 建立 PR，確認 CI 通過且無阻斷問題後合併到 `main`。目的地限 `monkey1sai/runehaven-ro`；普通 push／PR／squash merge 已授權。保留其他 worktree 與 main 既有修改；不含部署、分支刪除、權限變更或 C0／D01–D06 核定。
+
+## Plan / Context / Handoff
+- [x] 重新核對 origin/main `248031de62c35cafa3611e9de612903ae9e2b3be` 與已推送候選 `cb423d9b02e8a427075ec1e56d746b182a93199f`，writer 乾淨、無同分支既存 PR。
+- [x] 沿用同一產品版本的雙軸 ACCEPT、172 Vitest／3 tools／build、Chrome storage 實驗與全新空 LFS cache 還原 PASS；不將技術實驗當成完整遊戲驗收。
+- [x] PR #5 已建立；第一輪 Windows／data-repro PASS，Linux 因 Vite 6.4.3 高風險 advisory 在 audit gate 失敗。Vite 固定升至 6.4.5，隔離安裝後 audit 0／172 tests／3 tools／build／Chrome storage PASS，詳見 `docs/qa/early-merge-20261021/README.md`。
+- [ ] 修復後精確 PR head 的獨立審查、全部 CI、討論、遠端規則及 mergeability；沿用原始失敗與重試計數，未降低 CI 門檻。
+- [ ] 以綁定完整 head 的普通 squash merge 合入 main，讀回 MERGED／base main／merge commit，fetch 後驗證 ancestry。
+
+前輪補充 validation.json 中 `docs/current_task.md` 的歷史 hash 對應 `docs/qa/early-merge-20261021/current-task-before.md`；舊收據不改。最終 PR／CI／合併結果保存在本次對話、PR 及 `.local/early-merge-20261021/`，此提交前入口不預宣稱成功。下方「PR／merge 未授權」為當時歷史，已由本次使用者明確指示取代。
+
+---
+
+# Previous Task: A0／S0獨立審查與已授權分支推送（2026-10-21，Codex接手）
+
+## Objective / Authorization
+依使用者指定的 Runehaven handoff 接續：以 base `248031de62c35cafa3611e9de612903ae9e2b3be`、候選 `cf374d97f0a39ac084fe315c2b4e705c33344156` 完成 Standards／Spec 兩路原生唯讀獨審，核實並修正本次範圍內問題，再普通推送 `origin` 的 `feat/early-validation-20261021`。沿用已授權工程、commit／push 與最新 subagent 獨審要求；不含 PR、merge、deploy、C0 或 D01–D06 核定。
+
+## Plan / Context
+- [x] writer 分支、exact HEAD、乾淨 index／工作樹與 origin 目的地已核對；保留 main 及其他 worktree。
+- [x] fresh-context、唯讀、無 fanout 的 Standards／Spec 初審；由 Codex 原生 collaboration 工具執行，兩軸初判 reject，各自報告保留。
+- [x] 主控單一 writer 核實並修正 recovery 競態與 job 型別問題，補事件 ruleRefs／最早合法反制證據；172 Vitest／3 tools／build／實際 headless Chrome storage 檢查 PASS。
+- [x] 本輪 disposition 與原始紀錄保全結果另存 `docs/qa/early-review-codex-20261021/`。
+- 最終 exact-head 複核、普通 non-force push、遠端 SHA／獨立空 LFS cache 還原及 CI 狀態，依本次對話與 `.local/early-review-codex/delivery.json` 的後續交付收據核對；此提交前記錄不預先宣稱完成。
+
+## Handoff Note / 歷史狀態更正
+下方與既有 QA 收據保留原樣。其中 no-new-review 已由使用者最新獨審指示取代；先獨審再推送是最新工作順序，不是額外建立所有 feature branch push 的門檻。先前 Pi 的 native-tool exposure 問題不表示本次 Codex 缺少原生 subagent。本對話已實際呼叫 REA `binary_session`：6.4.0、170 tools／6 prompts、client/catalog aligned；無分析目標，亦不把連線當成 A0/S0 的 REA 分析或 runtime parity。初審後目前為第一批修正；其他候選的歷史失敗／UNKNOWN 預算不重設也不挪用。原作者 tests/runtime 與獨審判定分開；CI 未觸發維持 NOT_RUN。
+
+---
+
+# Current Task: A0／S0本機checkpoint提交；push受獨審門檻暫停（2026-10-21）
+
+## Objective / Authorization
+使用者「提交,推送」授權目前feat/early-validation-20261021的本機提交與對origin同名分支推送；不含其他worktree、PR／merge／部署或新review。依現行必要獨審門檻，先形成可回復的本機checkpoint；push仍HELD，不以草稿／備份改名繞過。
+
+## Plan / Context / Handoff
+A0、S0程式與QA證據拆開提交；精確結果見docs/qa/early-validation-checkpoint-20261021/README.md與Git歷史。原105個artifact與receipt已核對零漂移、327受保護檔不變，重新164 Vitest／3 tools／build PASS。原作者receipt不改，原current_task bytes另存checkpoint inputs並以preflight記錄對應；下方保留當時未授權commit的歷史敘述。
+
+下一步push缺適用獨立review；既有no-new-review限制與native工具未暴露仍成立，不啟動fallback模型、不重設預算、不要求不存在run的receipt。沒有remote mutation／CI；本機commit不是產品核定或merge-ready。
+
+---
+
+# Previous Task: A0架構／S0保存技術實驗（2026-10-21）
+
+## Objective / Authorization
+使用者「依照spec 開工」授權v0.3.1 A0/S0本機實作與驗證；C0及D01–D06不因此核定。新worktree feat/early-validation-20261021，base248031d。不stage/commit/外部Git/deploy/安裝/新review。保存僅study namespace。
+
+## Plan / Context
+見docs/superpowers/plans/2026-10-21-early-validation.md；固定輸入docs/qa/early-validation-20261021/inputs/v031。採用15個封存source/tests/lock bytes，原source與main保全327檔；基線134 Vitest/build PASS。
+- [x] A0真RO profile/私有book → core/geometry/clock/BT，五案作者證據；direct/30/60/144Hz full snapshot一致。
+- [x] S0領域真repository/coordinator、fault/recover/death，四案及stale generation/revision反例。
+- [x] S0真IndexedDB/雙頁Web Locks互斥，Chrome155實驗PASS；不代表正式保存採用。
+- [x] 164 Vitest／3 tools／build PASS；真LOS及receipt mutation被assertion抓到。原始失敗保留。
+- [ ] 必要獨審HELD（新review未授權，native tools未暴露），不能自證整體A0或產品完成。
+
+## Handoff Note
+目前實作及本機實驗見docs/qa/early-validation-20261021/README.md及validation.json；所有新檔未提交，產品main入口未接study。下一必要交付步驟是適用獨立唯讀審查，受既有no-new-review／tool exposure限制而HELD；不藉此擴C0。舊classic review HELD/NOT_STARTED與未知budget不重設。不等待完整內容，也不修改來源取消GCD語義。本次local logs與rulings在.local/early/progress.md。以下保留歷史交接，不沿用其已失效外部授權。
+
+---
+
+# Previous Task: A／B 收斂成果 commit／push／PR 交付（2026-10-20）
+
+## Objective / Authorization
+使用者回覆「ok」，同意前一則具名提議：commit、push並建立PR；**不包含merge、auto-merge或M1**。沿用隔離分支fix/ab-review-convergence-20261020與base 696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd。保留原A/B、所有原receipt／reviews、main dirty AGENTS與交接.html，不改產品、套件／lock、Actions、安全設定或規格核定。
+
+## Plan / Handoff
+- [ ] 重新執行33項Node檢查、main25／3工具／build；新restore重跑199payload、候選136／23工具／source／build，不覆寫原證據。
+- [ ] 核對原23個review inputs的SHA不變、原始34 source records／14 logs／16 protected main檔／185 candidate檔；只stage具名docs，讀完整staged diff後commit。
+- [ ] 綁定既有雙軸review到完整commit SHA，做有界唯讀交付覆核；不把作者測試當reviewer獨立重跑。
+- [ ] 正常push任務分支，開往main的PR；以同head必要CI與實際API讀回報告，另以空LFS cache clone核對資產及可攜檢查。
+- [ ] 回報PR／完整head／checks與未完成項，停在PR OPEN，等待另行merge授權。
+
+此段為提交前固定交接；commit後的實際PR URL、head、CI與clone結果以該PR說明／comment及本輪.local/ab-delivery-20261020收據為準。以下收斂文件中的「未commit/push／本地／PENDING_REVIEW」是各自封存當時的狀態，不為了交付改寫已審bytes。owner核定仍PENDING、M0仍PARTIAL、M1未開始。
+
+---
+
+# Previous Task: A／B 本地收斂已完成／雙軸ACCEPT_SCOPE（2026-10-20）
+
+## Objective / Authorization
+使用者要求「你對A,B做審查與收斂」。以main `696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd`為固定基線，唯讀凍結A/B實際dirty檔與證據，在本隔離worktree整合／補漏／測試；本輪不自動commit/push/PR/merge、產品實作、來源下載、部署或刪除既有資料。原A/B與B的timeout HELD receipt不改寫。
+
+## Plan
+- [x] 建立writer `.worktrees/ab-convergence-20261020` / `fix/ab-review-convergence-20261020`，固定base與具名task-a/task-b。
+- [x] 唯讀初審與hash凍結：A核心gate符合GD-T1；B缺receipt／ignored logs為交付阻斷，共用入口是主控整合缺口，原16工具披露正確但留完整套件缺口。詳細Standards／Spec分軸見docs/qa/ab-convergence-20261020/INITIAL-REVIEW.md。
+- [x] 本地匯入非重疊A/B檔，補B新receipt、原14個stdout/stderr的非ignored文字副本／原SHA映射，原B的HELD/no-final仍保留。交付檢查先RED 6/6失敗、補完後GREEN 6/6；新verifier正常／負面12/12、A設計15/15，合計33 Node tests PASS。
+- [x] 新建自有archive副本與兩個restore，SHA仍c309573535cc6427908bffe9e094ac07b41a750f9f50c7521a7045f618e62a89；199payload／6407408bytes、208members核對。新候選136 Vitest、完整23 tools、6blob8span source check與build PASS；main25／3／build PASS，原資料不動。
+- [x] 最終Standards／Spec兩個新唯讀context並行：bundle `251861f4a4e10d8c4ba508a49195dd9d8a11b1a247f3f215cff7e53c388b6905`，兩軸ACCEPT_SCOPE、最終各0 finding；gpt-6.1-sol/xhigh均完整回覆退出0、無逾時／fallback、輸入無漂移。不是整份SPEC或owner核定，也不是reviewer獨立重跑tests。
+- [x] 統一入口docs/specs/README.md；完整收斂報告docs/qa/ab-convergence-20261020/FINAL-REVIEW.md、B收據docs/qa/m0-portable-20261020/receipt.json。所有結果只在此worktree，未commit/push/merge；A/B原工作樹與B timeout receipt不改寫。
+- [ ] owner D01–D06、天堂版本／合法來源與素材權利、異地目的地／新機restore、F1/DB/rebind runtime仍待；M0仍PARTIAL，M1未開工。
+
+## Ownership / Handoff
+本worktree為唯一收斂writer；原A=`spec-rebind-p2-20261020`、B=`m0-portable-20261020`、舊coordinator與其.raw/logs只讀。docs/specs/three-foundation-v1、原reviews bytes、src/tests/tools/package/lock/AGENTS/Actions不改。允許在本輪ignored scratch建立新的測試fixture並使用既有suite對其自行產生的temp fixture做正常teardown；這不授權刪除任何原檔／既有archive／worktree。
+
+---
+
+# Previous Task: v0.2.1 未核定文件存檔交付，merge後兩個並行writer（2026-10-20）
+
+## Objective / Authorization
+使用者本chat明確要求「commit push merge之後，開兩個agents並行work」。本輪先交付既有docs候選／審查／M0紀錄：經短期分支PR、同head必要CI、適用獨立唯讀交付審查及正常squash merge至main。不是產品／規格核准，不關GD-T1，也不把CI當runtime。沒有force/admin/auto-merge、公開／付費／部署／刪分支／刪worktree授權。主checkout的AGENTS dirty與交接.html、原候選保留。
+
+## Plan / Handoff
+- [ ] 明確stage docs路徑，重新執行文件14測試、main25／3工具與build，讀完整staged diff；commit/push任務分支、建立文件存檔PR。
+- [ ] 獨立唯讀exact-head交付審查只判斷「可否保存未核定文件與finding」，不改寫兩職能設計退修；必要CI、threads及遠端實際保護以讀回為準。
+- [ ] 條件齊全才正常squash merge，確認PR=MERGED、merge SHA可由origin/main到達；不預填未發生結果。
+- [ ] merge確認後才啟動兩個新隔離writer：A修GD-T1（pendingDurableBatch）及新候選身份；B補M0可攜還原證據／來源缺口，檔案ownership不交疊。
+
+## Constraints
+兩個writer分開worktree、沿用目前模型／thinking、只收各自具名上下文，不聯絡／resume既有session，不擅自push/merge或修改產品。A只寫新版SPEC文件工作包，B只寫獨立M0保全工作包；主控維護交接並整合。M1產品實作與D01–D06核定仍不在本輪範圍。所有舊檢查與review receipts保留其精確版本與歷史狀態。
+
+---
+
+# Previous Task: SPEC v0.2.1 修訂與 M0 盤點／仍待一項 P2（2026-10-20）
+
+## Objective / Authorization
+使用者於本chat同意「SPEC修訂＋M0盤點」。本輪只寫隔離worktree的docs與其ignored scratch；保留v0.1.0與原始findings。沒有產品、package/lock、generated、AGENTS或其他writer修改，沒有commit/push/PR/merge/deploy；沒有核准F1或開始M1。
+
+## Plan / Actual
+- [x] 固定main/origin/main `2e78892d8da58ee8dfb0caaf37cae4729045f335`；writer `.worktrees/spec-revision-m0-20261020` / `docs/spec-revision-m0-20261020`。
+- [x] 文件計畫與RED→GREEN記錄：初修10項缺口檢查，覆核後增加4項；最終14個設計參考測試PASS、21組文件檢查、56需求／44組AT。它們不是F1／IndexedDB產品測試，且未覆蓋剩餘GD-T1。
+- [x] 保留原v0.1七finding，建立v0.2.0；雙職能退修後一次針對性修至v0.2.1，補mode、death、rebind、DR。
+- [x] M0作者實測：52檔產品與Q1讀回；185檔4,357,138bytes raw backup＋restore；AC6完整blob／8excerpt；RO ETL本機重現。main 25 Vitest＋3 tools＋build PASS，還原候選136 Vitest＋23 tools＋build PASS；原候選沒跑測試／安裝。
+- [x] 兩輪獨立新Pi context沿用gpt-6.1-sol/xhigh，四份完整最終報告、退出0且未逾時。最後精確bundle `38be60c41e35d7c0970c1256ab3dcc921e4a7de6173522a5575b59a289729e4f`：研發ACCEPT_DESIGN_REVISION（針對四缺口），總監CHANGES_REQUESTED。
+- [ ] **GD-T1 P2未關閉**：design-checks.mjs的canRebind漏檢pendingDurableBatch，與CONTRACTS要求不一致。已達有界修審額度，本輪不繼續第三回合，也不自證CLOSED。
+- [ ] owner指定版本／digest核定D01–D06；天堂來源版本／合法artifact、持久異地保全與M1授權仍待。
+
+## Context / Handoff Note
+入口 `docs/specs/three-foundation-v2/README.md`；精確狀態 `REVIEW-STATUS.md`；原報告／session／模型／hash／退出在reviews/round-02及round-03-targeted，receipt為準。作者main/v1／候選hash保全與底座tests不能替代reviewer獨立重跑或runtime。
+
+主checkout AGENTS.md dirty與交接.html、v0.1全14tracked檔及原候選185檔已核對保留；最新產品定位不因新worktree的較舊AGENTS而撤回。本輪backup只在本機ignored .local/m0，未異地備份，無刪除／搬移。瀏覽器、FPS、人耳、候選Python、原作artifact REA、F1/M4 runtime與十萬玩家模擬NOT_RUN。
+
+下一個小工作包先針對GD-T1補RED→GREEN、標新candidate身份，再處理owner核定；不能直接開始M1。規格仍CHANGES_REQUESTED，以下保留歷史紀錄。
+
+---
+
+# Previous Task: SPEC／退修報告提交與 origin/main 文件存檔（2026-10-20）
+
+## Objective / Authorization
+Owner在本chat明確要求「commit push to origin main」。本次範圍只包含docs/specs/的完整草案、作者自檢、兩職能退修報告與本交接；不混入主checkout的AGENTS.md或其他writer的產品候選。依既有main＋短期分支＋PR流程交付，不直接push main、不force/admin bypass、不刪分支或worktree、不部署。
+
+這是保存**未核定、CHANGES_REQUESTED**文件，不是修正或核准F1／獎勵／存檔契約；既有P1 finding仍阻擋相應產品實作。只有文件存檔範圍適用審查、必要CI及實際遠端規則均滿足，才正常PR合入main；失敗則保留已push分支與PR並回報，不能藉「存檔」冒充核准規格或略過失敗檢查。
+
+## Plan / Handoff
+- [x] 新增docs/specs/入口，明示草案退修狀態與歷史validation的範圍；9個凍結檔及兩份原始報告hash無漂移。
+- [x] 明確stage並讀完整diff；15個spec檔的連結／JSON／草案關閉旗標／憑證型態掃描與whitespace PASS。本工作樹npm ci、25 Vitest、3 tools及build PASS；沒有產品或依賴版本變更。
+- [ ] 建立docs commit、推任務分支、建立文件存檔PR；同head文件交付審查／CI／threads結果以實際PR和.local/delivery/讀回為準，本提交不預填尚未發生的結果。
+- [ ] 條件滿足才正常squash merge至main並讀回；否則具體列HELD。main保護本次GET實際403（private方案限制），branch讀回protected=false；不改public/方案/保護以繞過。主工作區AGENTS dirty保留，沒有實作／規格批准或遠端刪除授權。
+
+---
+
+# Previous Task: 遊戲總監＋研發主管獨立 SPEC 審批（2026-10-20）
+
+## Objective / Plan
+使用者明確要求指派兩職能審批前一輪SPEC。凍結 `docs/specs/three-foundation-v1/` 的固定輸入，兩個全新Pi唯讀獨立context並行審查：遊戲總監（producer）檢視產品/三系/PvP決策/長期體驗；研發主管（lead-programmer）檢視狀態/公式/儲存/接口/測試與開發順序。
+
+- [x] 凍結18輸入及授權封套，bundleDigest=8b4e583276975a5ff82d646bf76a00ec1b63d11312dac04eefe89d725884d6d7；期間不修SPEC，結束讀回無漂移。
+- [x] 依Pi官方獨立子程序方式並行派發，繼承openai-codex/gpt-6.1-sol及max；首輪read-only讀取逾300秒未出結論，保留HELD。一次有界重審提供同18份完整逐行輸入並禁全部工具，不改模型/範圍；未安裝框架、不改全域設定/憑證、不聯繫既有threads。
+- [x] 兩份完整內容均CHANGES_REQUESTED：總監GD-01/02為P1、GD-03為P2；研發RD-01/02/03為P1、RD-04為P2。總監正常退出；研發最終stop及全文已收到，但程序收尾逾420秒，原HELD與退出1完整保留，不冒稱正常完成。
+- [x] 原始報告、輸入manifest、receipt與彙整保存docs/specs/three-foundation-v1/reviews/2026-10-20-round-01/。主控另核對反例定位/紙面數值，非新增獨立審查；owner approval仍PENDING，無修稿/實作/遠端授權。
+
+## Context / Handoff
+原生define_subagent/invoke_subagent工具未暴露，但本機Pi0.85.1官方subagent示例支持新Pi子程序隔離context；本次使用者已明確授權兩個角色審查。這不是繞過缺少原生跨session傳訊的CLI resume／SDK代送。原遊戲程式與主checkout dirty保留，工具配置前任務仍保留其暫停交接。已收到兩份退修內容；完整摘要見reviews/2026-10-20-round-01/SUMMARY.md。下一步若獲修訂範圍，先關閉跨戰重載成本、reward receipt重試順序、同刻phase與F1對抗驗收等P1，再以新version/digest覆核；不把本次指派審查當作已授權修稿或產品開工。
+
+---
+
+# Previous Task: 三系複合基底完整開發 SPEC（2026-10-20）
+
+## Objective
+依本次使用者明確需求，設計可用於後續遊戲開發的完整 SPEC：WotLK 3.3.5a/AzerothCore 負責戰鬥決策與反制；RO 負責六素質、職業/技能/裝備/卡片成長；天堂負責長期練功、常規收益與稀有掉落期待。AI 同時涵蓋開發創新與遊戲內角色/事件。
+
+## Plan
+- [x] 讀取 AGENTS、CONTRIBUTING、Git workflow、目前來源與 P2 審查設計，核對遠端 main 與本機固定點。
+- [x] 建立唯一文件 writer 隔離工作樹 `.worktrees/three-foundation-spec` / `docs/three-foundation-spec-20261020`，base `82b1644f081dd23d993139a12084dfb1487d86f7`。
+- [x] 交付總 SPEC、資料/模組契約、可計算候選配置、驗收矩陣與分期工程計畫：docs/specs/three-foundation-v1/。
+- [x] 作者自檢20項PASS：56需求唯一且全部覆蓋34組AT、相對連結、JSON、兩build成本/量值、一次取整、掉落分位、RNG golden、F1時序數學域與跨戰狀態邊界。52產品檔與Q1設計hash只讀核對未漂移；node語法與diff whitespace PASS。
+
+## Context
+- 只設計文件；不改 src、tests、package/lockfile、generated、AGENTS、看板或其他 writer 檔案，不做 push/PR/merge/deploy。
+- 主 checkout 的 AGENTS.md dirty 修改保留；最新方向以本次 user 與已載入 AGENTS 為準，不因隔離工作樹中的較舊 AGENTS 缺節而捨棄。
+- WoW/RO/天堂三系不是全量 REA 已完成；REA 安裝與自製測試檔反編譯通過不代表原遊戲規則已逆向。來源閱讀、資料匯入、artifact REA、runtime、原創映射分列。
+- 現有 PvP/P1b/P2 候選在另一個 detached dirty worktree，未進 main。只能引用核對過的文件/manifest，不覆蓋或搬移該候選。
+- P2 Q1 仍待核定，不能把本次「要求完整 SPEC」當作既有 Q1 量值、正式 PvP 模式或新係數已批准。
+- 此 session 無可用 define/invoke_subagent 或獨立 reviewer 工具；不偽稱多職能代理/獨立審查完成。新公式/存檔契約交實作前仍需獨立唯讀 review。
+- Windows 工具配置已完成的測試與剩餘待辦保存在 `C:/Users/IOT/.local/share/pi-workbench/current-task.md`；本次優先切換至使用者新 SPEC 要求，沒有宣稱工具配置全部完成。
+
+## Handoff
+本節與 docs/specs/three-foundation-v1/ 為本次唯一 writer 範圍。已完成完整設計草案與自檢；入口README.md，主檔SPEC.md。候選配置SHA256=9dfd4d7085fa4889442cd9ebf4d0025a962113179f5307e68705b8505e8ad708。新增F1/經濟/存檔為未核定原創；下一步是D01–D05核定與適用獨立唯讀review，再依M0–M6拆工，不自動開工程。此設計交付不宣稱產品已實作、全系已平衡、原作REA、multiplayer/runtime/FPS/人耳已驗收。未commit或遠端操作；原main與其他writer未改。
+
+---
+
+# Previous Task: Runehaven RO — Git 規範、初始化與 GitHub 交付
+
+## 本次目標與完成條件（2026-10-16，來源：使用者本次明確授權）
+- 名稱：Runehaven RO（盧恩棲地）；GitHub repo：`monkey1sai/runehaven-ro`，預設 private。
+- 保存目前底座、資產與校準證據；建立 Git/LFS、開發規範、PR 模板與 CI。
+- 初始 main 快照為唯一 bootstrap 直接提交例外；治理變更在隔離 worktree/任務分支整合，經獨立審查與必要 checks 後交付 main。
+- 使用既有 gh/provider 認證；本次授權涵蓋新 repo 建立、commit/push/PR/合併與採納建議的 repo 設定。不授權其他 repo 寫入、公開切換、部署、購買、破壞性刪除或全域安全變更。
+- 完成以 GitHub 同一 head、CI、設定讀回與乾淨 clone 的 Git/LFS 還原證據判定。主分支保護若受方案/API 限制，須回報實際狀態，不把文件當 enforcement。
+
+## 本次進度
+- [x] 確認尚未初始化 Git；gh 登入帳號為 monkey1sai；repo 名稱未存在。
+- [x] 盤點美術：3 張 runtime PNG 約 5.15 MB，納入 Git LFS；QA 截圖以一般 Git 保存。
+- [x] 建立初始快照 `afb1786a1b454d605b5452384f6d73b47ad49889` 與隔離治理 worktree `.worktrees/github-bootstrap`。
+- [x] 完成規範、CI 與固定版本的 rAthena source 下載/雙雜湊換行驗證；24來源檔與3生成檔一致，25 Vitest＋3工具測試、build PASS。
+- [x] 獨立審查、本地驗證與GitHub PR/CI/設定讀回；修補head `ad011968b954e975dfb0f0cb842eb540ae698b54` 的三項CI PASS。保護為HELD_PLAN_LIMIT，未冒稱啟用。
+- [x] 乾淨clone＋獨立起初為空LFS storage還原三張圖，長度/SHA256全符，共5,147,205 bytes；clean npm ci/build PASS。
+- 最終正常合併、main同步與合併後CI由交付末段執行，結果以PR #1事件、GitHub Actions及本機 `.local/github-delivery-final.json` 完整SHA讀回為準；本提交不預填尚未發生的合併結果。
+
+## 本次 Context / Handoff
+- 既有 sandbox launcher 啟動前失敗；窄 host fallback 可用，不變更 sandbox/ACL/ownership。
+- GitHub 已解析來源 e985006 為完整 SHA `e985006171d2eb320ee512a653f4c83aea3d81b6`；仍須逐檔與舊 manifest 比對，才可宣稱來源內容一致。
+- 主控負責唯一 writer 與交付；必要風險審查使用獨立唯讀 reviewer。Jev 工具未在本 session 可用，採 native 靜態角色，不外傳任務給其他路由服務。
+- 來源診斷：YAML原始bytes符合manifest；LICENSE/C++在既有Windows來源為CRLF，公開commit為LF。source-lock明記12項upstream LF hashes，下載先驗LF再明示轉CRLF並驗舊manifest。交付LICENSE輸出統一LF；不變更歷史來源雜湊。
+- 外部操作的具體範圍見 `docs/agents/github-delivery-authorization.md`。本文件為候選準備checkpoint，後續遠端狀態須讀GitHub PR/Actions與本次最終交付證據，不能由未勾選步驟推定操作完成。
+- 新repo已private建立、bootstrap main已推送、治理PR為 `https://github.com/monkey1sai/runehaven-ro/pull/1`；初始CI三項PASS後發現既有依賴告警，已固定Vite6.4.3/Vitest4.1.11並本地重驗25+3/build PASS、audit0，待最後head的CI。
+- GitHub protection PUT實際回403（private需要Pro或公開）；保留private且不付費，遠端強制保護未啟用。詳見 `docs/qa/github-setup-status.md`，不可宣稱文件=protection。
+- 以下保留先前校準歷史；歷史 PASS 不替代本次 GitHub 交付驗收。
+
+---
+
+# Previous Task: rAthena Pre-Renewal 資料與公式校準
+
+## 本次 Objective / 完成條件（2026-10-16，來源：使用者本次委託）
+- 從 `D:\rathena-ref` 實際 YAML 建立可重跑、可查核來源的 ETL；匯入屬性四等級、武器體型、現有代表魔物與七職業資料。
+- 校準 HIT/FLEE、VIT 軟防、CRI 抗性與指定五項技能；UI 消耗、戰鬥結算共用規則。
+- 執行來源一致性、Vitest、TypeScript/Vite build 與可見瀏覽器互動驗證；缺證明示，不宣稱完整 rAthena 引擎相容。
+- 不同來源：rAthena 是開源模擬伺服器，本次為 source/database 對照；不是 REA 逆向，也不把此 fork 等同 Gravity 官方伺服器。
+
+## 本次 Plan
+- [x] 盤點目前來源、測試與工作區。`D:\agyGame` 非 Git repository，無 Git head/dirty/worktree 證據。
+- [x] 核對 YAML loader、公式與技能 source，保存來源雜湊及 GPL 授權註記。
+- [x] 建立 ETL、接入資料與技能/公式規則、加入回歸測試。
+- [x] 執行資料重現性、25/25 測試與 TypeScript/Vite 建置，全部 PASS。
+- [x] 可見 Chrome 驗證 Canvas、戰鬥、素質/技能/裝備面板、狂擊5→6消耗跳階與車重控制。音訊context running；人耳/FPS/MVP全程平衡未驗，詳見 QA。
+
+## 本次 Context / Handoff
+- 交付結果與全部證據範圍：`docs/qa/pre_re_calibration_report.md`、`docs/qa/pre_re_validation.json`；本次校準已實作，不代表完整引擎或60fps驗收完成。
+- 來源進一步修正 Prompt：CRI千分率實為 `10+trunc(LUK*10/3)`，Flee2千分率=`10+LUK`；Cart有二次Neutral屬性修正；Pre-RE暴擊不乘1.4。
+- 最終 checks 因 sandbox啟動器故障，以窄host fallback PASS；未改全域保護。獨立QA修正後僅覆核主控提供的實際片段，未重新全檔讀取或獨立重跑。
+- 本次啟動的Vite保留在 `127.0.0.1:5173`。後續若擴大至全量魔法/精煉/卡片/AI或MVP平衡，需另行定義可觀察驗收；不把它們默認為本次已完成。
+- `D:\rathena-ref` 可唯讀；Git version 查核被 dubious ownership 保護阻擋，保留保護，不採用 safe.directory 例外。使用者提供的 commit `e985006` 暫為未驗證版本標籤，以 source SHA256 為本次可定位證據。
+- 工作分工：主控單一 writer 負責公式/技能/應用整合；lead-programmer 子任務只寫 ETL/generated 與對應測試；game-designer 唯讀核對 source。
+- 以下保留先前交接紀錄，歷史完成勾選不代表本次校準已完成。
+
+---
+
+## Objective
+針對目前 `D:\agyGame` 建立的 RO 單機基礎底座進行全面性源碼級真偽查核（比對 `D:\rathena-ref` / `monkey1sai/rathena`），整理核心差異並生成給 Codex 接手的專業交接 Prompt，確保底座數值與邏輯完全對齊正統 rAthena Pre-Renewal 規範。
+
+## Plan
+- [x] 初始化 7 大遊戲開發創作團隊 Subagents 與專案目錄結構
+- [x] 建立 RO 單機原型系統與 UI/沙盒介面
+- [x] 拉取 `monkey1sai/rathena` 原始碼 (`D:\rathena-ref`) 進行真實架構對照
+- [x] 查核並釐清「REA 逆向」之誤稱（確認當前版本為手工模擬與近似值，而非 REA 反編譯產物）
+- [x] 完成核心差異對比分析（素質、公式、魔物血量、屬性修正、技能倍率）
+- [x] 產出專案交接 Prompt 給 Codex CLI / Codex Agent
+
+## Context & Thoughts
+### 查核與對比核心發現：
+1. **逆向事實釐清**：
+   - 專案未曾對 RO 執行檔進行 REA 逆向，現存檔案為手寫 TS 近似值。
+   - rAthena 為開源 C++ 伺服器，標準做法應為「資料庫提取與解析器對接 (ETL)」，而非逆向工程。
+2. **公式混用 (Pre-RE vs Renewal)**：
+   - 目前 `roFormula.ts` 混入了 Renewal 的 HIT / FLEE 計算基數（+175 / +100）及 LUK 影響，正統 Pre-RE 公式為 `HIT = BaseLv + DEX`、`FLEE = BaseLv + AGI`。
+   - `def2` (軟防) Pre-RE 僅受 VIT 影響，目前混雜了複雜計算。
+3. **數值與資料庫規模落差**：
+   - **魔物 HP**：手寫巴風特為 22,000 HP，rAthena Pre-RE 官方設定為 668,000 HP。
+   - **屬性表 (`attr_fix.yml`)**：水打火、水打風等相剋倍率與官方矩陣有出入。
+   - **技能倍率**：二連矢、箭雨、手推車攻擊等與 rAthena 原始碼 (`src/map/skills/`) 存在係數差異。
+
+## Handoff Note
+- 後續交接給 Codex 的首要任務為：撰寫轉換腳本將 `D:\rathena-ref\db\pre-re` 中的 YAML/TXT 資料自動轉換為專案 TypeScript 型別定義與 JSON 配置，使數值與公式達到 100% 正統對齊。

@@ -1,0 +1,202 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "E637E9F04D35315DFC75F180B2466BDF",
+			"instanceName": "DESKTOP-7VF1E3D-40212",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-11.57.54",
+	"succeeded": 9,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 100.05142211914062,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClockAndRoute",
+			"fullTestPath": "Runehaven.AI.Adapter.ClockAndRoute",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 0.75322979688644409,
+			"dateTime": "2026.10.23-11.56.13",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Exchange",
+			"fullTestPath": "Runehaven.AI.Adapter.Exchange",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 0.013868700712919235,
+			"dateTime": "2026.10.23-11.56.14",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Observation",
+			"fullTestPath": "Runehaven.AI.Adapter.Observation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 0.015540298074483871,
+			"dateTime": "2026.10.23-11.56.14",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Contracts",
+			"fullTestPath": "Runehaven.AI.Contracts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 0.016341201961040497,
+			"dateTime": "2026.10.23-11.56.14",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FakeCast",
+			"fullTestPath": "Runehaven.AI.FakeCast",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 0.0159434974193573,
+			"dateTime": "2026.10.23-11.56.14",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Memory",
+			"fullTestPath": "Runehaven.AI.Memory",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 0.015967998653650284,
+			"dateTime": "2026.10.23-11.56.14",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Tactics",
+			"fullTestPath": "Runehaven.AI.Tactics",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 0.016228701919317245,
+			"dateTime": "2026.10.23-11.56.14",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MovementRates",
+			"fullTestPath": "Runehaven.Scene.MovementRates",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 13.571573257446289,
+			"dateTime": "2026.10.23-11.56.14",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Actual engine nav/sweep tested at requested 30/60/144 caps; observed FPS recorded separately, VSync/cap restored",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.56.28"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TacticalAI",
+			"fullTestPath": "Runehaven.Scene.TacticalAI",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E637E9F04D35315DFC75F180B2466BDF"
+			],
+			"duration": 85.632728576660156,
+			"dateTime": "2026.10.23-11.56.28",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Navigation final position: X=100.000 Y=100.000 Z=102.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.56.34"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Six visible UE scripted bouts; real navigation, rules and observations. Not human OS / audible-output acceptance.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-11.57.54"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

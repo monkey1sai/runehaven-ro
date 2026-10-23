@@ -1,0 +1,12 @@
+2026-10-21, Chrome browser 3 / tab 1345573796
+URL: http://127.0.0.1:5186/duel.html
+Last attempted normal interaction: pressKey(null,'5'), then getAXState.
+Tool failure: Timed out after 10000ms waiting for CDP command DOMSnapshot.captureSnapshot.
+The input outcome and state after this call are UNKNOWN. The planned 09-sword-late.txt write did not complete.
+Recovery budget inherited: 5 total / 5 used / 0 remaining.
+No recovery, rebind, reload, fresh tab, service restart or alternative control tool was attempted.
+Tab marked deliverable before failure; current preserved state is not reverified.
+Sword observations before failure are saved separately; mage / defensive / deceptive / comparison visible UI acceptance remains NOT_RUN.
+Performance already observed FAIL: 180 samples, 8.1 FPS, p50 33.3 ms, p95 1016.5 ms, page work mean 0.9 ms, visible/focused (05-sword-recover.txt).
+Possible host contention remains INFERRED, not a demonstrated cause. No performance recovery was attempted.
+Control+L attempt did not establish focus loss; blur acceptance is UNVERIFIED. Explicit pause/resume was observed.

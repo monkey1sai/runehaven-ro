@@ -1,0 +1,45 @@
+{
+  "checkedAt": "2026-10-22T21:51:34.5488063+08:00",
+  "status": "PASS",
+  "manifests": [
+    {
+      "scope": "unreal-controls-20261022",
+      "files": 12,
+      "mismatches": 0
+    },
+    {
+      "scope": "unreal-rules-2a-20261022",
+      "files": 10,
+      "mismatches": 0
+    },
+    {
+      "scope": "unreal-rules-2b-20261022",
+      "files": 7,
+      "mismatches": 0
+    }
+  ],
+  "tsOriginalAndCopyCount": 15,
+  "protectedRoot": [
+    {
+      "sha256": "606C36CA9D446969E5245A7F26F7C740747B2FA63A730FF04D1403DE215C5139",
+      "path": "D:\\agyGame\\AGENTS.md"
+    },
+    {
+      "sha256": "846C72533CC81EA3D505FE737F60DD3696A912ED123A141CC43460491986918A",
+      "path": "D:\\agyGame\\交接.html"
+    },
+    {
+      "sha256": "B2C91AF8446691AE914092D340FDA1C60A93076D2079C539CD8DFB4BB5A95631",
+      "path": "D:\\agyGame\\.codex\\config.toml"
+    }
+  ],
+  "rulesPassed": 4,
+  "rulesDuration": 5.179530620574951,
+  "sourceManifestSha256": "E96775651070E4559B2FE0EE7957DA91ED944106A19894C2E10CCAF0E37DB32D",
+  "binary": {
+    "sha256": "1253413D52CC32A5AC60A2E5137038556F2BC56939FD25C80538DC5DE555F8CE",
+    "path": "unreal/Runehaven/Binaries/Win64/UnrealEditor-Runehaven.dll"
+  },
+  "previewPid": 2012,
+  "previewAcceptance": "Launch only; no new visual/manual gameplay claim"
+}

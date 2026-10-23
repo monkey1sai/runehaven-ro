@@ -1,0 +1,15 @@
+{
+  "version": "RH-UE-ATTACK-v2",
+  "hitBaseBp": 9000,
+  "hitPerPointBp": 20,
+  "hitMinBp": 7500,
+  "hitMaxBp": 9900,
+  "critMaxBp": 1500,
+  "critMultiplier": 1.5,
+  "targetLukSuppression": 0.2,
+  "parryBaseBp": 200,
+  "parryScaleBp": 800,
+  "parryDivisor": 100,
+  "parryMaxBp": 1000,
+  "avoidMaxBp": 3000
+}

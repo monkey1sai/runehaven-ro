@@ -1,0 +1,216 @@
+(node:3244) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "out": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-long-duel-20261023\\comparison-396",
+  "all": {
+    "n": 396,
+    "playerDeaths": 132,
+    "enemyDeaths": 245,
+    "timeouts": 19,
+    "priorTimeouts": 323,
+    "meanDurationMs": 49177.81060606061,
+    "actors": {
+      "player": {
+        "aliveMs": 19474413,
+        "lowResourceMs": 8717329,
+        "lowResourceFraction": 0.4476298720788144,
+        "spent": 901950,
+        "restored": 566000,
+        "recoverStarted": 2107,
+        "recoverCompleted": 1415,
+        "recoverCancelled": 681,
+        "recoverInterrupted": 534,
+        "windows": 2347,
+        "followedWindows": 1973,
+        "fullWindows": 2082,
+        "fullEmptyWindows": 354
+      },
+      "enemy": {
+        "aliveMs": 19474413,
+        "lowResourceMs": 7188348,
+        "lowResourceFraction": 0.3691175698081375,
+        "spent": 737650,
+        "restored": 428400,
+        "recoverStarted": 2616,
+        "recoverCompleted": 1071,
+        "recoverCancelled": 1538,
+        "recoverInterrupted": 714,
+        "windows": 1924,
+        "followedWindows": 1612,
+        "fullWindows": 1755,
+        "fullEmptyWindows": 303
+      }
+    }
+  },
+  "jobs": [
+    {
+      "player": "swordsman",
+      "enemy": "swordsman",
+      "n": 99,
+      "playerDeaths": 35,
+      "enemyDeaths": 64,
+      "timeouts": 0,
+      "priorTimeouts": 75,
+      "meanDurationMs": 31690.68686868687,
+      "actors": {
+        "player": {
+          "aliveMs": 3137378,
+          "lowResourceMs": 1015314,
+          "lowResourceFraction": 0.32361863951363207,
+          "spent": 163800,
+          "restored": 75600,
+          "recoverStarted": 284,
+          "recoverCompleted": 189,
+          "recoverCancelled": 95,
+          "recoverInterrupted": 62,
+          "windows": 433,
+          "followedWindows": 423,
+          "fullWindows": 335,
+          "fullEmptyWindows": 0
+        },
+        "enemy": {
+          "aliveMs": 3137378,
+          "lowResourceMs": 683234,
+          "lowResourceFraction": 0.21777229265966677,
+          "spent": 138800,
+          "restored": 53200,
+          "recoverStarted": 320,
+          "recoverCompleted": 133,
+          "recoverCancelled": 187,
+          "recoverInterrupted": 187,
+          "windows": 280,
+          "followedWindows": 279,
+          "fullWindows": 222,
+          "fullEmptyWindows": 0
+        }
+      }
+    },
+    {
+      "player": "swordsman",
+      "enemy": "magician",
+      "n": 99,
+      "playerDeaths": 0,
+      "enemyDeaths": 99,
+      "timeouts": 0,
+      "priorTimeouts": 60,
+      "meanDurationMs": 30937.121212121212,
+      "actors": {
+        "player": {
+          "aliveMs": 3062775,
+          "lowResourceMs": 1585914,
+          "lowResourceFraction": 0.5178029727942797,
+          "spent": 160150,
+          "restored": 76000,
+          "recoverStarted": 357,
+          "recoverCompleted": 190,
+          "recoverCancelled": 167,
+          "recoverInterrupted": 167,
+          "windows": 479,
+          "followedWindows": 461,
+          "fullWindows": 429,
+          "fullEmptyWindows": 18
+        },
+        "enemy": {
+          "aliveMs": 3062775,
+          "lowResourceMs": 294319,
+          "lowResourceFraction": 0.09609553427855458,
+          "spent": 131450,
+          "restored": 60800,
+          "recoverStarted": 262,
+          "recoverCompleted": 152,
+          "recoverCancelled": 110,
+          "recoverInterrupted": 66,
+          "windows": 299,
+          "followedWindows": 297,
+          "fullWindows": 289,
+          "fullEmptyWindows": 0
+        }
+      }
+    },
+    {
+      "player": "magician",
+      "enemy": "swordsman",
+      "n": 99,
+      "playerDeaths": 55,
+      "enemyDeaths": 44,
+      "timeouts": 0,
+      "priorTimeouts": 89,
+      "meanDurationMs": 38614.48484848485,
+      "actors": {
+        "player": {
+          "aliveMs": 3822834,
+          "lowResourceMs": 1177401,
+          "lowResourceFraction": 0.3079916627297968,
+          "spent": 199050,
+          "restored": 118400,
+          "recoverStarted": 364,
+          "recoverCompleted": 296,
+          "recoverCancelled": 68,
+          "recoverInterrupted": 27,
+          "windows": 453,
+          "followedWindows": 432,
+          "fullWindows": 397,
+          "fullEmptyWindows": 18
+        },
+        "enemy": {
+          "aliveMs": 3822834,
+          "lowResourceMs": 1262806,
+          "lowResourceFraction": 0.3303324183053724,
+          "spent": 143450,
+          "restored": 78400,
+          "recoverStarted": 407,
+          "recoverCompleted": 196,
+          "recoverCancelled": 211,
+          "recoverInterrupted": 208,
+          "windows": 431,
+          "followedWindows": 430,
+          "fullWindows": 392,
+          "fullEmptyWindows": 0
+        }
+      }
+    },
+    {
+      "player": "magician",
+      "enemy": "magician",
+      "n": 99,
+      "playerDeaths": 42,
+      "enemyDeaths": 38,
+      "timeouts": 19,
+      "priorTimeouts": 99,
+      "meanDurationMs": 95468.9494949495,
+      "actors": {
+        "player": {
+          "aliveMs": 9451426,
+          "lowResourceMs": 4938700,
+          "lowResourceFraction": 0.5225349063728585,
+          "spent": 378950,
+          "restored": 296000,
+          "recoverStarted": 1102,
+          "recoverCompleted": 740,
+          "recoverCancelled": 351,
+          "recoverInterrupted": 278,
+          "windows": 982,
+          "followedWindows": 657,
+          "fullWindows": 921,
+          "fullEmptyWindows": 318
+        },
+        "enemy": {
+          "aliveMs": 9451426,
+          "lowResourceMs": 4947989,
+          "lowResourceFraction": 0.5235177210296097,
+          "spent": 323950,
+          "restored": 236000,
+          "recoverStarted": 1627,
+          "recoverCompleted": 590,
+          "recoverCancelled": 1030,
+          "recoverInterrupted": 253,
+          "windows": 914,
+          "followedWindows": 606,
+          "fullWindows": 852,
+          "fullEmptyWindows": 303
+        }
+      }
+    }
+  ],
+  "manifestSha256": "A63468DA0A81D2FCE7759200387F4EBE313EA240819A122344E77F5650528BF9"
+}

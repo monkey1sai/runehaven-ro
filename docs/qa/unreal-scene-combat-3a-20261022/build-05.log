@@ -1,0 +1,152 @@
+Log started at 10/23/2026 10:22:00 (2026-10-23T02:22:00Z)
+Resolved project argument D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Setting temp directory to 'C:\Users\IOT\AppData\Local\Temp\UnrealBuildTool\a1aafa2e'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "D:\Epic Games\UE_5.8\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -gather -WaitMutex -NoHotReload -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Deleting old log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log-backup-2026.10.22-09.15.53.txt
+Deleting old log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log-backup-2026.10.22-09.15.53.json
+
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Building UnrealEditor - RunehavenEditor - Win64 - Development
+Generated code is up to date.
+Checking for live coding mutex: Global\LiveCoding_D++Epic Games+UE_5.8+UE_5.8+Engine+Binaries+Win64+UnrealEditor.exe
+Deleting outdated item: D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Binaries\Win64\UnrealEditor-Runehaven.pdb
+Deleting outdated item: D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 7 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 60.16 GB/135.06 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 3585043502 used. Action: Compile [x64] DuelScene.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-Runehaven.dll ()
+All processes queued
+[1/7] Compile [x64] DuelSceneTests.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneTests.cpp(288,64): error C2039: 'ToSharedRef': ￤ﾸﾦ￩ﾝﾞ 'TSharedRef<FJsonObject,ESPMode::ThreadSafe>' ￧ﾚﾄ￦ﾈﾐ￥ﾓﾡ
+                FString Json;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/TEXT("ScenePerformance.json")));
+                                                               ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\SharedPointer.h(153,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'TSharedRef<FJsonObject,ESPMode::ThreadSafe>' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class TSharedRef
+      ^
+ Compile [x64] DuelSceneTests.cpp [NoUba]: Exited with error code 2 . The build will fail.
+ Compile [x64] DuelSceneTests.cpp [NoUba]: WorkingDirectory D:\Epic Games\UE_5.8\UE_5.8\Engine\Source
+ Compile [x64] DuelSceneTests.cpp [NoUba]: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe @"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelSceneTests.cpp.obj.rsp" 
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneTests.cpp(288,47): error C2672: 'TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize': ￦ﾉﾾ￤ﾸﾍ￥ﾈﾰ￧ﾛﾸ￧ﾬﾦ￧ﾚﾄ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ
+                FString Json;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/TEXT("ScenePerformance.json")));
+                                              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(620,14): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const TSharedRef<FJsonSerializerPolicy_JsonObject::FElement,ESPMode::ThreadSafe> &,TJsonWriter<CharType,PrintPolicy> &,bool)'
+	static bool Serialize(const TSharedRef<typename Policy::FElement>& StartingElement, TJsonWriter<CharType, PrintPolicy>& Writer, bool bCloseWriter)
+	            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneTests.cpp(288,47): note: 'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const TSharedRef<FJsonSerializerPolicy_JsonObject::FElement,ESPMode::ThreadSafe> &,TJsonWriter<CharType,PrintPolicy> &,bool)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 3 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+                FString Json;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/TEXT("ScenePerformance.json")));
+                                              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(487,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FMapOfValues &,TJsonWriter<CharType,PrintPolicy> &,bool)'
+	static bool Serialize(const typename Policy::FMapOfValues& Object, TJsonWriter<CharType, PrintPolicy>& Writer, bool bCloseWriter = true)
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(467,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FMapOfValues &,const TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> &,bool)'
+	static bool Serialize(const typename Policy::FMapOfValues& Object, const TSharedRef<TJsonWriter<CharType, PrintPolicy>>& Writer, bool bCloseWriter = true )
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(446,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FArrayOfValues &,TJsonWriter<CharType,PrintPolicy> &,bool)'
+	static bool Serialize(const typename Policy::FArrayOfValues& Array, TJsonWriter<CharType, PrintPolicy>& Writer, bool bCloseWriter = true )
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(426,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FArrayOfValues &,const TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> &,bool)'
+	static bool Serialize(const typename Policy::FArrayOfValues& Array, const TSharedRef<TJsonWriter<CharType, PrintPolicy>>& Writer, bool bCloseWriter = true)
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(405,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FValue &,const FString &,TJsonWriter<CharType,PrintPolicy> &,bool)'
+	static bool Serialize(const typename Policy::FValue& Value, const FString& Identifier, TJsonWriter<CharType, PrintPolicy>& Writer, bool bCloseWriter = true)
+	            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneTests.cpp(288,47): note: 'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FValue &,const FString &,TJsonWriter<CharType,PrintPolicy> &,bool)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 4 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+                FString Json;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/TEXT("ScenePerformance.json")));
+                                              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(377,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FValue &,const FString &,const TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> &,bool)'
+	static bool Serialize(const typename Policy::FValue& Value, const FString& Identifier, const TSharedRef<TJsonWriter<CharType, PrintPolicy>>& Writer, bool bCloseWriter = true)
+	            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneTests.cpp(288,47): note: 'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FValue &,const FString &,const TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> &,bool)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 4 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+                FString Json;FJsonSerializer::Serialize(Report.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/TEXT("ScenePerformance.json")));
+                                              ^
+[2/7] Compile [x64] DuelSceneHUD.cpp [NoUba]
+[3/7] Compile [x64] ForestGame.cpp [NoUba]
+[4/7] Compile [x64] DuelScene.cpp [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 17.53 seconds
+CompilationResultException: OtherCompilationError
+   at UnrealBuildTool.ActionGraph.InternalExecuteActions(ActionExecutor Executor, List`1 ActionsToExecute, ILogger Logger)
+   at UnrealBuildTool.ActionGraph.ExecuteActionsAsync(BuildConfiguration BuildConfiguration, List`1 ActionsToExecute, List`1 TargetDescriptors, ILogger Logger, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.BuildAsync(List`1 Targets, BuildConfiguration BuildConfiguration, BuildOptions Options, FileReference WriteOutdatedActionsFile, CppDependencyCache cppDependencyCache, ILogger Logger, String ActionTypeFilter, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.UnrealBuildTool.Main(String[] ArgumentsArray)
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.320 Main
+   0.013          [  0.013]  +0.074 Apply XmlConfig
+   0.090          [  0.090]  +0.066 AddTelemetry
+   0.174          [  0.174]  +0.145 RegisterPlatforms
+[  0.421]  +0.021 ParseCommandLine
+[  0.486]  +0.288 LoadMakefile
+   0.497          [  0.010]  +0.030 EngineRulesPlugins
+   0.530          [  0.043]  +0.002 EngineRulesFetchDirs
+   0.538          [  0.052]  +0.009 EngineRulesAssembly
+   0.548          [  0.061]  +0.001 ProgramRulesAssembly
+   0.549          [  0.062]  +0.003 ProjectRulesAssembly
+   0.552          [  0.065]  +0.239 CreateTargetRules
+   0.552             0.065          [  0.000]  +0.224 <unknown>
+   0.777             0.290          [  0.224]  +0.000 FindPlugins
+   0.785             0.298          [  0.232]  +0.017 MakefileValid
+[  0.851]  +0.004 CppDependencyCache
+[  0.873]  +0.046 RunehavenEditor Win64 Development
+[  0.922]  +0.023 UHTWait
+   0.922          [  0.000]  +0.020 UHTManifest
+   0.944          [  0.021]  +0.014 UHTTimestamps
+[  0.966]  +0.003 CppDependencyCache
+[  0.970]  +0.076 Preparing ActionGraph
+   0.983          [  0.013]  +0.004 LinkActions
+   0.987             0.017          [  0.004]  +0.000 DetectActionGraphCycles
+   0.988          [  0.018]  +0.000 GatherPrerequisiteActions
+   0.990          [  0.020]  +0.000 CppDependencyCacheWait
+   0.991          [  0.021]  +0.030 GatherOutdatedActions
+   1.025          [  0.054]  +0.007 LinkActions
+   1.025             0.054          [  0.000]  +0.000 DetectActionGraphCycles
+   1.035          [  0.065]  +0.009 DeleteOutdatedProducedItems
+   1.044          [  0.074]  +0.001 SaveActionHistory
+   1.046          [  0.076]  +0.000 CreateDirectoriesForProducedItems
+[  1.058]  +0.110 GarbageCollect
+[  1.168] +17.427 <unknown>
+[ 18.595]  +0.000 DisconnectCache
+[ 18.600]  +0.001 SaveCasTable
+[ 18.606]  +0.064 Saving caches
+[ 18.687]  +0.003 TelemetryService.FlushEvents
+[ 18.692]
+
+Result: Failed (OtherCompilationError)
+Total execution time: 18.69 seconds

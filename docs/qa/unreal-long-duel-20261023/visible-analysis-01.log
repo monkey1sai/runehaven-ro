@@ -1,0 +1,87 @@
+(node:47788) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "out": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-long-duel-20261023\\visible-six",
+  "bouts": [
+    {
+      "bout": 0,
+      "player": "magician",
+      "enemy": "magician",
+      "style": "aggressive",
+      "durationMs": 116493,
+      "terminal": "enemy",
+      "screenshots": [
+        "bout-0-start.png",
+        "bout-0-30000ms.png",
+        "bout-0-60000ms.png",
+        "bout-0-result.png"
+      ]
+    },
+    {
+      "bout": 1,
+      "player": "magician",
+      "enemy": "magician",
+      "style": "defensive",
+      "durationMs": 120000,
+      "terminal": "timeout",
+      "screenshots": [
+        "bout-1-start.png",
+        "bout-1-30000ms.png",
+        "bout-1-60000ms.png",
+        "bout-1-result.png"
+      ]
+    },
+    {
+      "bout": 2,
+      "player": "magician",
+      "enemy": "magician",
+      "style": "deceptive",
+      "durationMs": 92191,
+      "terminal": "enemy",
+      "screenshots": [
+        "bout-2-start.png",
+        "bout-2-30000ms.png",
+        "bout-2-60000ms.png",
+        "bout-2-result.png"
+      ]
+    },
+    {
+      "bout": 3,
+      "player": "swordsman",
+      "enemy": "magician",
+      "style": "aggressive",
+      "durationMs": 31602,
+      "terminal": "enemy",
+      "screenshots": [
+        "bout-3-start.png",
+        "bout-3-30000ms.png",
+        "bout-3-result.png"
+      ]
+    },
+    {
+      "bout": 4,
+      "player": "swordsman",
+      "enemy": "magician",
+      "style": "defensive",
+      "durationMs": 41002,
+      "terminal": "enemy",
+      "screenshots": [
+        "bout-4-start.png",
+        "bout-4-30000ms.png",
+        "bout-4-result.png"
+      ]
+    },
+    {
+      "bout": 5,
+      "player": "swordsman",
+      "enemy": "magician",
+      "style": "deceptive",
+      "durationMs": 27008,
+      "terminal": "enemy",
+      "screenshots": [
+        "bout-5-start.png",
+        "bout-5-result.png"
+      ]
+    }
+  ]
+}

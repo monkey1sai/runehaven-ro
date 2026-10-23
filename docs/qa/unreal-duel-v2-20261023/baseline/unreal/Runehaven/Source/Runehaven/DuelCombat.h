@@ -1,0 +1,51 @@
+#pragma once
+#include "CoreMinimal.h"
+
+class FDuelProfile;
+
+struct FDuelDamageResult
+{
+    double Amount=0;
+    FString Outcome=TEXT("hit");
+};
+using FDuelEligibility=TFunction<FString(const FString&,const FString&,const FString&,int64)>;
+using FDuelDamagePolicy=TFunction<FDuelDamageResult(const FString&,const FString&,const FString&,double)>;
+
+// v1 pure rules. Neither rendering nor animation advances this clock.
+class FDuelCombat final
+{
+public:
+    ~FDuelCombat();
+    static TUniquePtr<FDuelCombat> Create(const FString& ConfigJson,FString& Error,
+        FDuelEligibility Eligibility={},FDuelDamagePolicy DamagePolicy={});
+    FString Execute(const FString& CommandJson);
+    bool AdvanceTo(double TimeMs,FString& Error);
+    FString Snapshot(bool IncludeEvents=true) const;
+    FString EventsSince(double Cursor,FString& Error) const;
+    FString EligibilityTrace() const;
+    int64 Time() const;
+    int32 EventCount() const;
+    const FString& Fault() const;
+private:
+    struct FState;
+    explicit FDuelCombat(TUniquePtr<FState> InState);
+    TUniquePtr<FState> State;
+};
+
+// Scoped counterpart of DuelWorld's two-actor owner/whitelist adapter, without arena/AI.
+// Profile IDs must have been issued as player and enemy by the 2A factory.
+class FDuelV1Session final
+{
+public:
+    ~FDuelV1Session();
+    static TUniquePtr<FDuelV1Session> Create(const FString& CatalogJson,
+        TSharedPtr<const FDuelProfile> Player,TSharedPtr<const FDuelProfile> Enemy,
+        FString& Error,FDuelEligibility SpatialQuery={});
+    FDuelCombat& Core() { return *Combat; }
+    FString RngSnapshot() const;
+private:
+    FDuelV1Session();
+    struct FPolicy;
+    TSharedPtr<FPolicy> Policy;
+    TUniquePtr<FDuelCombat> Combat;
+};

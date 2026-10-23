@@ -1,0 +1,121 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "E10E4085436CD853E5BF2CA8BC9DF295",
+			"instanceName": "DESKTOP-7VF1E3D-46100",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-02.45.21",
+	"succeeded": 2,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 31.323150634765625,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Interaction",
+			"fullTestPath": "Runehaven.Scene.Interaction",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E10E4085436CD853E5BF2CA8BC9DF295"
+			],
+			"duration": 21.7283935546875,
+			"dateTime": "2026.10.23-02.44.50",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible engine scripted interaction: clock 6560 ms, inputs 33, sound requests 18; not OS/manual/audio proof",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.45.11"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Visuals",
+			"fullTestPath": "Runehaven.Scene.Visuals",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E10E4085436CD853E5BF2CA8BC9DF295"
+			],
+			"duration": 9.594757080078125,
+			"dateTime": "2026.10.23-02.45.11",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Capture-window pause observed; frozen state verified, explicit Enter resumes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.45.13"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Capture-window pause observed; frozen state verified, explicit Enter resumes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.45.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Capture-window pause observed; frozen state verified, explicit Enter resumes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.45.17"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Capture-window pause observed; frozen state verified, explicit Enter resumes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.45.18"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

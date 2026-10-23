@@ -1,0 +1,50 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -WaitMutex -NoHotReload -NoUBTMakefiles -gather -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 5 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 58.3 GB/135.06 GB committed
+  UBA Storage capacity 40 GB
+[1/5] Compile [x64] DuelScene.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(320,71): error C2663: 'UNavigationSystemV1::GetDefaultNavDataInstance': ￦ﾲﾒ￦ﾜﾉ￤ﾻﾻ￤ﾽﾕ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￥ﾅﾷ￦ﾜﾉ 'this' ￦ﾌﾇ￦ﾨﾙ￧ﾚﾄ￦ﾜﾉ￦ﾕﾈ￨ﾽﾉ￦ﾏﾛ
+        {FNavLocation From;const auto* Data=Cast<ARecastNavMesh>(Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate));const bool Projected=Nav->ProjectPointToNavigation(A->GetNavAgentLocation(),From,FVector(25,25,150),Data);FVector SeedHit;const bool SeedBlocked=!Projected||!Data||ARecastNavMesh::NavMeshRaycast(Data,From.NodeRef,From.Location,Ground.Location,SeedHit,Data->GetDefaultQueryFilter(),A);UE_LOG(LogTemp,Display,TEXT("Duel nav probe feet=%s ground=%s groundRef=%llu hit=%s projected=%d from=%s fromRef=%llu seededBlocked=%d seededHit=%s"),*A->GetNavAgentLocation().ToString(),*Ground.Location.ToString(),uint64(Ground.NodeRef),*NavHit.ToString(),int32(Projected),*From.Location.ToString(),uint64(From.NodeRef),int32(SeedBlocked),*SeedHit.ToString());}
+                                                                      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\NavigationSystem\Public\NavigationSystem.h(743,40): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'ANavigationData *UNavigationSystemV1::GetDefaultNavDataInstance(FNavigationSystem::ECreateIfMissing)'
+	NAVIGATIONSYSTEM_API ANavigationData* GetDefaultNavDataInstance(FNavigationSystem::ECreateIfMissing CreateNewIfNoneFound);
+	                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(320,71): note: 'ANavigationData *UNavigationSystemV1::GetDefaultNavDataInstance(FNavigationSystem::ECreateIfMissing)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ 'this' ￦ﾌﾇ￦ﾨﾙ￥ﾾﾞ 'const TNavSys' ￨ﾽﾉ￦ﾏﾛ￦ﾈﾐ 'UNavigationSystemV1 &'
+        with
+        [
+            TNavSys=UNavigationSystemV1
+        ]
+        {FNavLocation From;const auto* Data=Cast<ARecastNavMesh>(Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate));const bool Projected=Nav->ProjectPointToNavigation(A->GetNavAgentLocation(),From,FVector(25,25,150),Data);FVector SeedHit;const bool SeedBlocked=!Projected||!Data||ARecastNavMesh::NavMeshRaycast(Data,From.NodeRef,From.Location,Ground.Location,SeedHit,Data->GetDefaultQueryFilter(),A);UE_LOG(LogTemp,Display,TEXT("Duel nav probe feet=%s ground=%s groundRef=%llu hit=%s projected=%d from=%s fromRef=%llu seededBlocked=%d seededHit=%s"),*A->GetNavAgentLocation().ToString(),*Ground.Location.ToString(),uint64(Ground.NodeRef),*NavHit.ToString(),int32(Projected),*From.Location.ToString(),uint64(From.NodeRef),int32(SeedBlocked),*SeedHit.ToString());}
+                                                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(320,66): note: ￨ﾽﾉ￦ﾏﾛ￩ﾁﾺ￥ﾤﾱ￩ﾙﾐ￥ﾮﾚ￨ﾩﾞ
+        {FNavLocation From;const auto* Data=Cast<ARecastNavMesh>(Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate));const bool Projected=Nav->ProjectPointToNavigation(A->GetNavAgentLocation(),From,FVector(25,25,150),Data);FVector SeedHit;const bool SeedBlocked=!Projected||!Data||ARecastNavMesh::NavMeshRaycast(Data,From.NodeRef,From.Location,Ground.Location,SeedHit,Data->GetDefaultQueryFilter(),A);UE_LOG(LogTemp,Display,TEXT("Duel nav probe feet=%s ground=%s groundRef=%llu hit=%s projected=%d from=%s fromRef=%llu seededBlocked=%d seededHit=%s"),*A->GetNavAgentLocation().ToString(),*Ground.Location.ToString(),uint64(Ground.NodeRef),*NavHit.ToString(),int32(Projected),*From.Location.ToString(),uint64(From.NodeRef),int32(SeedBlocked),*SeedHit.ToString());}
+                                                                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(320,71): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(FNavigationSystem::ECreateIfMissing)' ￦ﾙﾂ
+        {FNavLocation From;const auto* Data=Cast<ARecastNavMesh>(Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate));const bool Projected=Nav->ProjectPointToNavigation(A->GetNavAgentLocation(),From,FVector(25,25,150),Data);FVector SeedHit;const bool SeedBlocked=!Projected||!Data||ARecastNavMesh::NavMeshRaycast(Data,From.NodeRef,From.Location,Ground.Location,SeedHit,Data->GetDefaultQueryFilter(),A);UE_LOG(LogTemp,Display,TEXT("Duel nav probe feet=%s ground=%s groundRef=%llu hit=%s projected=%d from=%s fromRef=%llu seededBlocked=%d seededHit=%s"),*A->GetNavAgentLocation().ToString(),*Ground.Location.ToString(),uint64(Ground.NodeRef),*NavHit.ToString(),int32(Projected),*From.Location.ToString(),uint64(From.NodeRef),int32(SeedBlocked),*SeedHit.ToString());}
+                                                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(320,229): error C3536: 'Data': ￧ﾄﾡ￦ﾳﾕ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ￤ﾹﾋ￥ﾉﾍ￤ﾽ﾿￧ﾔﾨ
+        {FNavLocation From;const auto* Data=Cast<ARecastNavMesh>(Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate));const bool Projected=Nav->ProjectPointToNavigation(A->GetNavAgentLocation(),From,FVector(25,25,150),Data);FVector SeedHit;const bool SeedBlocked=!Projected||!Data||ARecastNavMesh::NavMeshRaycast(Data,From.NodeRef,From.Location,Ground.Location,SeedHit,Data->GetDefaultQueryFilter(),A);UE_LOG(LogTemp,Display,TEXT("Duel nav probe feet=%s ground=%s groundRef=%llu hit=%s projected=%d from=%s fromRef=%llu seededBlocked=%d seededHit=%s"),*A->GetNavAgentLocation().ToString(),*Ground.Location.ToString(),uint64(Ground.NodeRef),*NavHit.ToString(),int32(Projected),*From.Location.ToString(),uint64(From.NodeRef),int32(SeedBlocked),*SeedHit.ToString());}
+                                                                                                                                                                                                                                    ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(320,140): error C2737: 'Projected': ￥﾿ﾅ￩ﾠﾈ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ const ￧ﾉﾩ￤ﾻﾶ
+        {FNavLocation From;const auto* Data=Cast<ARecastNavMesh>(Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate));const bool Projected=Nav->ProjectPointToNavigation(A->GetNavAgentLocation(),From,FVector(25,25,150),Data);FVector SeedHit;const bool SeedBlocked=!Projected||!Data||ARecastNavMesh::NavMeshRaycast(Data,From.NodeRef,From.Location,Ground.Location,SeedHit,Data->GetDefaultQueryFilter(),A);UE_LOG(LogTemp,Display,TEXT("Duel nav probe feet=%s ground=%s groundRef=%llu hit=%s projected=%d from=%s fromRef=%llu seededBlocked=%d seededHit=%s"),*A->GetNavAgentLocation().ToString(),*Ground.Location.ToString(),uint64(Ground.NodeRef),*NavHit.ToString(),int32(Projected),*From.Location.ToString(),uint64(From.NodeRef),int32(SeedBlocked),*SeedHit.ToString());}
+                                                                                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(320,262): error C2737: 'SeedBlocked': ￥﾿ﾅ￩ﾠﾈ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ const ￧ﾉﾩ￤ﾻﾶ
+        {FNavLocation From;const auto* Data=Cast<ARecastNavMesh>(Nav->GetDefaultNavDataInstance(FNavigationSystem::DontCreate));const bool Projected=Nav->ProjectPointToNavigation(A->GetNavAgentLocation(),From,FVector(25,25,150),Data);FVector SeedHit;const bool SeedBlocked=!Projected||!Data||ARecastNavMesh::NavMeshRaycast(Data,From.NodeRef,From.Location,Ground.Location,SeedHit,Data->GetDefaultQueryFilter(),A);UE_LOG(LogTemp,Display,TEXT("Duel nav probe feet=%s ground=%s groundRef=%llu hit=%s projected=%d from=%s fromRef=%llu seededBlocked=%d seededHit=%s"),*A->GetNavAgentLocation().ToString(),*Ground.Location.ToString(),uint64(Ground.NodeRef),*NavHit.ToString(),int32(Projected),*From.Location.ToString(),uint64(From.NodeRef),int32(SeedBlocked),*SeedHit.ToString());}
+                                                                                                                                                                                                                                                                     ^
+[2/5] Compile [x64] DuelSceneAITests.cpp [NoUba]
+Total time in Unreal Build Accelerator local executor: 5.90 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 7.10 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 12.2kb

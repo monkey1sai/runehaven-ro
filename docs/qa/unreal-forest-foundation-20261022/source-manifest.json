@@ -1,0 +1,207 @@
+{
+  "Schema": "runehaven.unreal-forest-source-manifest.v1",
+  "Engine": "5.8.4",
+  "Scope": "Local source and generated UE assets, not remote restore proof",
+  "Files": [
+    {
+      "Path": "tools/terrain/import_unreal_forest.py",
+      "Bytes": 19002,
+      "SHA256": "58CFB798111E7DCA02B2BEB3662AE2DA910E8DF77DD3D95B5E2B0729D4B78E43"
+    },
+    {
+      "Path": "tools/terrain/launch_unreal_forest.ps1",
+      "Bytes": 1155,
+      "SHA256": "2DED5703029AB3AB889C3A650497AC9A7C1EBC8FBD8629B8BF9B09FA7C4EE68A"
+    },
+    {
+      "Path": "unreal/Runehaven/Config/DefaultEngine.ini",
+      "Bytes": 792,
+      "SHA256": "E00BF961495B271CF7EEE1FBF3CF1D0ACB31C542A69F4CF6C5CA5DC72C7EFE1E"
+    },
+    {
+      "Path": "unreal/Runehaven/Config/DefaultGame.ini",
+      "Bytes": 317,
+      "SHA256": "D165B930BE991E5909FEB3AFFA4E0A2A339CB0A957A135AF4F9E0752B978E9A0"
+    },
+    {
+      "Path": "unreal/Runehaven/Config/DefaultInput.ini",
+      "Bytes": 10149,
+      "SHA256": "12CB2B947E78FECFB7C754F69C1A0F1D104095A2A90F35D0DDFBF077397D256F"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Audio/S_Footstep.uasset",
+      "Bytes": 6494,
+      "SHA256": "EEA62FEC4ABF5504A54510569DC492DE255BA9C3D252BDC01A19229BAB6435CA"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Maps/ForestEdge.umap",
+      "Bytes": 754760,
+      "SHA256": "A6387DA4A5C19191DB72B8B4A08FD87C8CB8B29493C22F01BDB39C55EF7D81F2"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Atlas.uasset",
+      "Bytes": 7076,
+      "SHA256": "ADB5B52A6C54E90EE0D0B4405A482379298A44D46A99B786A952B49D8B7992E5"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Bark.uasset",
+      "Bytes": 5168,
+      "SHA256": "23796F7ED7844E9B542AE6029A19A6FB1727676DF0E596F7278F5F5C7EFC2703"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Boot.uasset",
+      "Bytes": 5168,
+      "SHA256": "2391C9F7000C80FCBB6172E05B2D1E5DDF49225F90F33AA55191EE14CB174293"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Boundary.uasset",
+      "Bytes": 5192,
+      "SHA256": "7101A2E2924A3C05D516453F0F2ABA90B5151C84628B88C3677810C3B83307FD"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Coat.uasset",
+      "Bytes": 5168,
+      "SHA256": "CCC7DCD849FFBD043B45C4A1E80BD24DFEE0F733D0F7C975CC056A5A0405E6B8"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Flow.uasset",
+      "Bytes": 9127,
+      "SHA256": "76D7CE5039D054B77B5A4FBF78A39E4C4A2FDD6B9DEF0A0D50CBC527FCF54C99"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Foliage.uasset",
+      "Bytes": 8433,
+      "SHA256": "CEE49A21E9C69F0232B0793D4F1757B75B2826BECD7DBEADFA57D5AEA7DE54D9"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_GrassBlade_Dark.uasset",
+      "Bytes": 5234,
+      "SHA256": "CE4A477E212DE52537E951713DED4612453A1E5C298B61DF49A2706DC3F2E8A1"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_GrassBlade_Light.uasset",
+      "Bytes": 5240,
+      "SHA256": "154338A145DC9BCACC8C065F38E981010F8B245569DF8B347FF87D056A31010F"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Ground.uasset",
+      "Bytes": 7082,
+      "SHA256": "48DEF1801F31A4B1B6A28758DB5D8C4E7F30380D87DF66DA2989DD8869D52A60"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Path.uasset",
+      "Bytes": 7070,
+      "SHA256": "E9DB4CAB8AE2907AB88B5B1C8E8CADA13BC1BC2453E93A1CD119AFDBFF527208"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_PathShoulder.uasset",
+      "Bytes": 5216,
+      "SHA256": "F0FC46E25AB7E1D7B044306665CB691FD63FAA84083829B296FED23A0C92617E"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Rock.uasset",
+      "Bytes": 7070,
+      "SHA256": "A2F81059FA6A50C719765AC811F481B008B4B7BABC1FD326CB9BFC117556A597"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_ScaleReference.uasset",
+      "Bytes": 5228,
+      "SHA256": "9D40B5BB9BB5ED8FFD7B04EE758FABFF15CD2950F2363E4D2C2A1262F88EFECF"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Materials/M_Skin.uasset",
+      "Bytes": 5168,
+      "SHA256": "9810EEAEC90A13EA5E1916A48F4D9B217E53CB39F980BFF5EBAD5D51163FB41E"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_DirtPath.uasset",
+      "Bytes": 30344,
+      "SHA256": "0978A136D07E4C2BBDFAE0B79D8CED3CEDC6D311CF120971CAD5940A2F5AD179"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_GrassClump.uasset",
+      "Bytes": 15202,
+      "SHA256": "8D84BB8C7CED0D238AB5C1B79965637273AD18A70F9BFFC66954C863F8292C91"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_Ground.uasset",
+      "Bytes": 20373,
+      "SHA256": "C3A396396643087C7D45D491C24FEF931D5DAC743D14003F3D611379BBDC225F"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_01.uasset",
+      "Bytes": 61823,
+      "SHA256": "EA4F69A5418F21B694C1EB60C8F61B94CCDCF3FFDE38245C6CD6666A1BED4202"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_02.uasset",
+      "Bytes": 62054,
+      "SHA256": "FC427AEBB2BBB8C5C5C2DDF690D51FA6ACDA661A60287642FB97A1CCBA3E4E4E"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_03.uasset",
+      "Bytes": 62064,
+      "SHA256": "A43812E94795F7D4A2002B5C1C5F315C30D5A99ED72904935FBED953289E277A"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_Rock_01.uasset",
+      "Bytes": 15465,
+      "SHA256": "16CE392623E4DDD4E58D96DA02B29010E1AD69A4E9705D7CACFB53B495CF1F30"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_Rock_02.uasset",
+      "Bytes": 15478,
+      "SHA256": "27613D69FBC7C8FC72954761B4B36C71C5BC9802A05EBC03B0B6BF47BD1A9D1D"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Meshes/SM_ScaleCube_1m.uasset",
+      "Bytes": 12104,
+      "SHA256": "A4BEA7D6EA0A65F2CE9B5C50E4C4881EC61B2EBFD185E8345806B3C08EDCE69F"
+    },
+    {
+      "Path": "unreal/Runehaven/Content/Forest/Textures/T_ForestAtlas.uasset",
+      "Bytes": 3387655,
+      "SHA256": "7506BBEDCD031D4450BDF5562C477DBEA7EB8300E6D9F23B00D9D27B23FC48B6"
+    },
+    {
+      "Path": "unreal/Runehaven/Runehaven.uproject",
+      "Bytes": 467,
+      "SHA256": "88405304F30FF6AFDE585907B59F5F9E63F83DEE9363F4A8205406416A7607B3"
+    },
+    {
+      "Path": "unreal/Runehaven/Source/Runehaven.Target.cs",
+      "Bytes": 341,
+      "SHA256": "5E7C9A71248CEA62546676C52C24CD3EE3E519936152F5D3104B8E20FE27CDCC"
+    },
+    {
+      "Path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+      "Bytes": 9209,
+      "SHA256": "73B95DA29706C82788A22CEC51F071B9C6F03A87BE30DE3CF6336FAB55006FA1"
+    },
+    {
+      "Path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+      "Bytes": 2934,
+      "SHA256": "20E41549E62CBF01B0DF63EBEF18D311ADC27D99EFD0C3F45F7CABC735851D15"
+    },
+    {
+      "Path": "unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+      "Bytes": 13538,
+      "SHA256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A"
+    },
+    {
+      "Path": "unreal/Runehaven/Source/Runehaven/Runehaven.Build.cs",
+      "Bytes": 329,
+      "SHA256": "D2FCCB5D6F3E4A9020BCE7F83B5E682223EB4870BAE4C21C5FBD417FFE3875AE"
+    },
+    {
+      "Path": "unreal/Runehaven/Source/Runehaven/Runehaven.cpp",
+      "Bytes": 114,
+      "SHA256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34"
+    },
+    {
+      "Path": "unreal/Runehaven/Source/RunehavenEditor.Target.cs",
+      "Bytes": 355,
+      "SHA256": "F87FDACD08CBD66F5693F81BF7B5DFDE3E224E87042D25644B7AD627173469C4"
+    }
+  ]
+}

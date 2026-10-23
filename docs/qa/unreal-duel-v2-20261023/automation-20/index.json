@@ -1,0 +1,84 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "6100BBC54F7E41848B31C7B8624C3BC4",
+			"instanceName": "DESKTOP-7VF1E3D-16644",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-12.01.49",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 67.119140625,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Geometry",
+			"fullTestPath": "Runehaven.Comparison.Geometry",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"6100BBC54F7E41848B31C7B8624C3BC4"
+			],
+			"duration": 0.0097296983003616333,
+			"dateTime": "2026.10.23-12.00.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Performance",
+			"fullTestPath": "Runehaven.Scene.Performance",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"6100BBC54F7E41848B31C7B8624C3BC4"
+			],
+			"duration": 67.109413146972656,
+			"dateTime": "2026.10.23-12.00.42",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(195): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-12.00.44"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Combat performance stopped early: Defeated - F3 for a new round",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneTests.cpp",
+					"lineNumber": 277,
+					"timestamp": "2026.10.23-12.01.49"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		}
+	]
+}

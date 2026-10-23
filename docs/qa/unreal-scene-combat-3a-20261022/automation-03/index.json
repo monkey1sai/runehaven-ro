@@ -1,0 +1,268 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "FA34098245391B65D919D6A773947AEF",
+			"instanceName": "DESKTOP-7VF1E3D-37276",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-02.24.06",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 2,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 27.463346481323242,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Interaction",
+			"fullTestPath": "Runehaven.Scene.Interaction",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"FA34098245391B65D919D6A773947AEF"
+			],
+			"duration": 15.416509628295898,
+			"dateTime": "2026.10.23-02.23.38",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"ScenePrepare\" taken with size: 1920 x 1080",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.42"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(194): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.42"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel frame stall: delta=400.000ms wall=2.113ms clock=0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.43"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Screenshot readback caused safe pause in phase 3 at 0ms; explicit Enter resumes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.43"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"SceneCasting\" taken with size: 1920 x 1080",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.44"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"SceneImpact\" taken with size: 1920 x 1080",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.48"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel frame stall: delta=304.878ms wall=305.240ms clock=4160",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.48"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Screenshot readback caused safe pause in phase 12 at 4160ms; explicit Enter resumes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.48"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'LOS rejection feedback: Frame stall - paused safely. Enter to continue' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneTests.cpp",
+					"lineNumber": 144,
+					"timestamp": "2026.10.23-02.23.48"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"SceneOccluded\" taken with size: 1920 x 1080",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.48"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel frame stall: delta=293.912ms wall=254.515ms clock=4520",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.49"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Screenshot readback caused safe pause in phase 14 at 4520ms; explicit Enter resumes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.49"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel frame stall: delta=16.213ms wall=277.578ms clock=9560",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.54"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Unexpected stall in phase 22: Frame stall - paused safely. Enter to continue",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneTests.cpp",
+					"lineNumber": 67,
+					"timestamp": "2026.10.23-02.23.54"
+				}
+			],
+			"warnings": 0,
+			"errors": 2,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Performance",
+			"fullTestPath": "Runehaven.Scene.Performance",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"FA34098245391B65D919D6A773947AEF"
+			],
+			"duration": 12.030046463012695,
+			"dateTime": "2026.10.23-02.23.54",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogTemp: Duel frame stall: delta=400.000ms wall=2.991ms clock=0",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-02.23.57"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Warmup stays running and focused' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneTests.cpp",
+					"lineNumber": 272,
+					"timestamp": "2026.10.23-02.24.06"
+				}
+			],
+			"warnings": 0,
+			"errors": 1,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Selection",
+			"fullTestPath": "Runehaven.Scene.Selection",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"FA34098245391B65D919D6A773947AEF"
+			],
+			"duration": 0.016790099442005157,
+			"dateTime": "2026.10.23-02.24.06",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

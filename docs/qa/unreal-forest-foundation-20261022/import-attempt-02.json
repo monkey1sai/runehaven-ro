@@ -1,0 +1,7 @@
+{
+  "status": "FAIL",
+  "source": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\assets_raw\\terrain-study\\forest-edge-20261022",
+  "modules": {},
+  "manual_input": "NOT_RUN",
+  "error": "AttributeError(\"'NoneType' object has no attribute 'get_convex_collision_count'\")"
+}

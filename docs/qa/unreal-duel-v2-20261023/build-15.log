@@ -1,0 +1,76 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -WaitMutex -NoHotReload -NoUBTMakefiles -gather -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Invalidating makefile for RunehavenEditor (source file added)
+UHT compiled-in object format Default
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 18 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 58.7 GB/135.06 GB committed
+  UBA Storage capacity 40 GB
+[1/18] Compile [x64] DuelSceneAITests.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(62,236): error C2039: 'ToSharedRef': ￤ﾸﾦ￩ﾝﾞ 'TSharedRef<FJsonObject,ESPMode::ThreadSafe>' ￧ﾚﾄ￦ﾈﾐ￥ﾓﾡ
+                TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);Evidence->SetArrayField(TEXT("training"),Trace);FString Json;FJsonSerializer::Serialize(Evidence.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("AITactics-%d.json"),Bout)));
+                                                                                                                                                                                                                                           ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\SharedPointer.h(153,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'TSharedRef<FJsonObject,ESPMode::ThreadSafe>' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class TSharedRef
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(62,217): error C2672: 'TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize': ￦ﾉﾾ￤ﾸﾍ￥ﾈﾰ￧ﾛﾸ￧ﾬﾦ￧ﾚﾄ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ
+                TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);Evidence->SetArrayField(TEXT("training"),Trace);FString Json;FJsonSerializer::Serialize(Evidence.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("AITactics-%d.json"),Bout)));
+                                                                                                                                                                                                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(620,14): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const TSharedRef<FJsonSerializerPolicy_JsonObject::FElement,ESPMode::ThreadSafe> &,TJsonWriter<CharType,PrintPolicy> &,bool)'
+	static bool Serialize(const TSharedRef<typename Policy::FElement>& StartingElement, TJsonWriter<CharType, PrintPolicy>& Writer, bool bCloseWriter)
+	            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(62,217): note: 'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const TSharedRef<FJsonSerializerPolicy_JsonObject::FElement,ESPMode::ThreadSafe> &,TJsonWriter<CharType,PrintPolicy> &,bool)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 3 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+                TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);Evidence->SetArrayField(TEXT("training"),Trace);FString Json;FJsonSerializer::Serialize(Evidence.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("AITactics-%d.json"),Bout)));
+                                                                                                                                                                                                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(487,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FMapOfValues &,TJsonWriter<CharType,PrintPolicy> &,bool)'
+	static bool Serialize(const typename Policy::FMapOfValues& Object, TJsonWriter<CharType, PrintPolicy>& Writer, bool bCloseWriter = true)
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(467,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FMapOfValues &,const TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> &,bool)'
+	static bool Serialize(const typename Policy::FMapOfValues& Object, const TSharedRef<TJsonWriter<CharType, PrintPolicy>>& Writer, bool bCloseWriter = true )
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(446,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FArrayOfValues &,TJsonWriter<CharType,PrintPolicy> &,bool)'
+	static bool Serialize(const typename Policy::FArrayOfValues& Array, TJsonWriter<CharType, PrintPolicy>& Writer, bool bCloseWriter = true )
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(426,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FArrayOfValues &,const TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> &,bool)'
+	static bool Serialize(const typename Policy::FArrayOfValues& Array, const TSharedRef<TJsonWriter<CharType, PrintPolicy>>& Writer, bool bCloseWriter = true)
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(405,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FValue &,const FString &,TJsonWriter<CharType,PrintPolicy> &,bool)'
+	static bool Serialize(const typename Policy::FValue& Value, const FString& Identifier, TJsonWriter<CharType, PrintPolicy>& Writer, bool bCloseWriter = true)
+	            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(62,217): note: 'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FValue &,const FString &,TJsonWriter<CharType,PrintPolicy> &,bool)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 4 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+                TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);Evidence->SetArrayField(TEXT("training"),Trace);FString Json;FJsonSerializer::Serialize(Evidence.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("AITactics-%d.json"),Bout)));
+                                                                                                                                                                                                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonSerializer.h(377,14): note: ￦ﾈﾖ       'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FValue &,const FString &,const TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> &,bool)'
+	static bool Serialize(const typename Policy::FValue& Value, const FString& Identifier, const TSharedRef<TJsonWriter<CharType, PrintPolicy>>& Writer, bool bCloseWriter = true)
+	            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(62,217): note: 'bool TJsonSerializer<FJsonSerializerPolicy_JsonObject>::Serialize(const FJsonSerializerPolicy_JsonObject::FValue &,const FString &,const TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> &,bool)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 4 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+                TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);Evidence->SetArrayField(TEXT("training"),Trace);FString Json;FJsonSerializer::Serialize(Evidence.ToSharedRef(),TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("AITactics-%d.json"),Bout)));
+                                                                                                                                                                                                                        ^
+[2/18] Compile [x64] DuelBrainTests.cpp [NoUba]
+[3/18] Compile [x64] DuelBrain.cpp [NoUba]
+[4/18] Compile [x64] DuelSceneAcceptanceTests.cpp [NoUba]
+[5/18] Compile [x64] DuelScene.cpp [NoUba]
+[6/18] Compile [x64] DuelSceneHUD.cpp [NoUba]
+[7/18] Compile [x64] DuelSceneRateTests.cpp [NoUba]
+[8/18] Compile [x64] DuelSceneV2Tests.cpp [NoUba]
+[9/18] Compile [x64] DuelSceneTests.cpp [NoUba]
+[10/18] Compile [x64] DuelTrainingAI.cpp [NoUba]
+[11/18] Compile [x64] DuelTraining.cpp [NoUba]
+[12/18] Compile [x64] DuelTrainingAITests.cpp [NoUba]
+[13/18] Compile [x64] DuelTrainingTests.cpp [NoUba]
+[14/18] Compile [x64] ForestGame.cpp [NoUba]
+[15/18] Compile [x64] Module.Runehaven.gen.cpp [NoUba]
+Total time in Unreal Build Accelerator local executor: 14.54 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 17.70 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 14.8kb

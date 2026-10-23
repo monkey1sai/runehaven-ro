@@ -1,0 +1,70 @@
+[
+  {
+    "path": "docs/gdd/17_unreal_scene_combat_3a.md",
+    "sha256": "A64CC481EE8B7B0A9A28F64C4441F6127BB6B6E65BF51C10F9E7F7D0D2A414BA"
+  },
+  {
+    "path": "tools/unreal/create-duel-material.py",
+    "sha256": "5474B1A3E6C69D9F8FA28669A0301C9C8D88EC498D9A5631111A15168911B853"
+  },
+  {
+    "path": "unreal/Runehaven/Config/DefaultGame.ini",
+    "sha256": "F367B8510AE64F7AE5CF3C1B55487AE26DDE14C0B737530CCC586981B8F59200"
+  },
+  {
+    "path": "unreal/Runehaven/Config/DefaultInput.ini",
+    "sha256": "0F46351DFAA79174107C43D14D29623E743956E2827EDAD51B997B19935D93B5"
+  },
+  {
+    "path": "unreal/Runehaven/Content/Rules/M_DuelPulse.uasset",
+    "sha256": "9FEBEFF7430A28A1A601A6F7D19AEABC0FB5895C83893D91E7036BEA213098CC"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+    "sha256": "522E107558500D48648BF32720749E3591F193E8BFFAC3648E495D57467519B1"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+    "sha256": "D7E47BE27E66FEF1D05B48AFE9A958F014FB243C705FD157A86C705E982D3F0E"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+    "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelScene.cpp",
+    "sha256": "19EB564F2C9855AA81228129283211CDC685E097DD6C4A9E92B3F0B114ABA8FA"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelScene.h",
+    "sha256": "0600FF7890B733F556FDC3D7D548333BA1066B91C6AC9538390CEA7B84ABFED4"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAcceptanceTests.cpp",
+    "sha256": "7A7D822FA39748F5268B9FA50D0458893453A0E23B9F56826EE0B0D7D969B4BE"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp",
+    "sha256": "BF425FBB07EB0FB3AC2778EC669B514DD07BB806435DCFD449F947C16657F0E0"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/DuelSceneTests.cpp",
+    "sha256": "E1F1BA76DF86CCBFE1AFFCF63BEC1A2C0149C2DB76F896421C87538915015637"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+    "sha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+    "sha256": "FE0B88B2CB79A554DD71E8667C64BA730F62BBF3E2A3BC03E449B9F3835431C0"
+  },
+  {
+    "path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+    "sha256": "522679008FCB2631DFEEB19DE3AD4515EDD0D7C4CF617445F397F204A429A5DC"
+  },
+  {
+    "path": "unreal/Runehaven/SourceData/catalog.json",
+    "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47"
+  }
+]

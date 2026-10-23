@@ -1,0 +1,120 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "3AF0E1714D40916D111629935A4804CF",
+			"instanceName": "DESKTOP-7VF1E3D-46352",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.22-09.45.18",
+	"succeeded": 2,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 68.024200439453125,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Directions",
+			"fullTestPath": "Runehaven.Forest.Directions",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"3AF0E1714D40916D111629935A4804CF"
+			],
+			"duration": 0.0072680003941059113,
+			"dateTime": "2026.10.22-09.44.10",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "LiveTraversal",
+			"fullTestPath": "Runehaven.Forest.LiveTraversal",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"3AF0E1714D40916D111629935A4804CF"
+			],
+			"duration": 68.016929626464844,
+			"dateTime": "2026.10.22-09.44.10",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Camera location=X=2828.427 Y=-2828.427 Z=5812.592 rotation=P=-55.000000 Y=135.000000 R=-0.000000 OrthoWidth=3200.0 Projection=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-09.44.11"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Cardinal speed 481.06 cm/s, duration 0.616 s",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-09.44.11"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Diagonal speed 480.60 cm/s; footsteps 2",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-09.44.12"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Collision variants 5; boundaries 4; flow actors 128",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-09.44.13"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Rendered idle sample: 3600 frames, mean 16.67 ms (60.0 FPS), p95 17.75 ms, focused 3600/3600. Synthetic test; not manual comfort/audio proof.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-09.45.18"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

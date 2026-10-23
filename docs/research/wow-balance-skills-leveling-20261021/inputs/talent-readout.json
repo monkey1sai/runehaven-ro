@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "observer": "/root/wow_skills_research",
+  "evidenceKind": "SQL export parsing and pinned source reading; no SQL execution or native acceptance",
+  "coreCommit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+  "archiveSha256": "2085d3fd22f7cf1b8810999567dbd531a473511cb4462fef75bc42f4dce51b2d",
+  "members": [
+    {
+      "path": "AzerothcoreDBCToSQL/talent_dbc.sql",
+      "sha256": "05b6e0cdd3175de12484ba56bb7ba527571ac601ff492d0a522f59b8c7698148"
+    },
+    {
+      "path": "AzerothcoreDBCToSQL/talenttab_dbc.sql",
+      "sha256": "745f9e5fc1c3f0561141c39fbe823842323b53e489dcc356185acb0d4d95851f"
+    }
+  ],
+  "rows": [
+    {
+      "name": "Shatter",
+      "id": 67,
+      "tab": 61,
+      "tier": 3,
+      "column": 2,
+      "flags": 0,
+      "rankSpellIds": [
+        11170,
+        12982,
+        12983
+      ],
+      "prereqTalent": [
+        0,
+        0,
+        0
+      ],
+      "prereqRank": [
+        0,
+        0,
+        0
+      ],
+      "requiredSpellId": 0,
+      "pointsBefore": 15,
+      "minTotalPointsPerRank": [
+        16,
+        17,
+        18
+      ]
+    },
+    {
+      "name": "Fingers of Frost",
+      "id": 1853,
+      "tab": 61,
+      "tier": 7,
+      "column": 2,
+      "flags": 0,
+      "rankSpellIds": [
+        44543,
+        44545
+      ],
+      "prereqTalent": [
+        0,
+        0,
+        0
+      ],
+      "prereqRank": [
+        0,
+        0,
+        0
+      ],
+      "requiredSpellId": 0,
+      "pointsBefore": 35,
+      "minTotalPointsPerRank": [
+        36,
+        37
+      ]
+    },
+    {
+      "name": "Deep Freeze",
+      "id": 1857,
+      "tab": 61,
+      "tier": 10,
+      "column": 1,
+      "flags": 1,
+      "rankSpellIds": [
+        44572
+      ],
+      "prereqTalent": [
+        0,
+        0,
+        0
+      ],
+      "prereqRank": [
+        0,
+        0,
+        0
+      ],
+      "requiredSpellId": 0,
+      "pointsBefore": 50,
+      "minTotalPointsPerRank": [
+        51
+      ]
+    },
+    {
+      "name": "Improved Spell Reflection",
+      "id": 2247,
+      "tab": 163,
+      "tier": 3,
+      "column": 0,
+      "flags": 0,
+      "rankSpellIds": [
+        59088,
+        59089
+      ],
+      "prereqTalent": [
+        0,
+        0,
+        0
+      ],
+      "prereqRank": [
+        0,
+        0,
+        0
+      ],
+      "requiredSpellId": 0,
+      "pointsBefore": 15,
+      "minTotalPointsPerRank": [
+        16,
+        17
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "id": 61,
+      "name": "Frost",
+      "classMask": 128,
+      "raceMask": 2047,
+      "petTalentMask": 0,
+      "orderIndex": 2,
+      "background": "MageFrost"
+    },
+    {
+      "id": 163,
+      "name": "Protection",
+      "classMask": 1,
+      "raceMask": 2047,
+      "petTalentMask": 0,
+      "orderIndex": 2,
+      "background": "WarriorProtection"
+    }
+  ],
+  "assumptions": [
+    "normal non-DK point rule level minus 9 above level 9",
+    "Rate.Talent=1",
+    "no extra points or hooks",
+    "raw tables are not fully audited effective DB"
+  ],
+  "result": "Level 20 with 11 points cannot buy any of these four talents under these assumptions",
+  "notVerified": [
+    "all lower-tier allocations",
+    "trainer learnability",
+    "DB update overlays",
+    "native runtime"
+  ]
+}

@@ -1,0 +1,93 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -WaitMutex -NoHotReload -NoUBTMakefiles -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Invalidating makefile for RunehavenEditor (source file added)
+UHT compiled-in object format Default
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 16 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 59.7 GB/135.06 GB committed
+  UBA Storage capacity 40 GB
+[1/16] Compile [x64] DuelAttackTests.cpp [NoUba]
+[2/16] Compile [x64] DuelCombatTests.cpp [NoUba]
+[3/16] Compile [x64] DuelAttack.cpp [NoUba]
+[4/16] Compile [x64] DuelCombat.cpp [NoUba]
+[5/16] Compile [x64] DuelSceneHUD.cpp [NoUba]
+[6/16] Compile [x64] DuelSceneAcceptanceTests.cpp [NoUba]
+[7/16] Compile [x64] DuelScene.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(123,62): error C3535: ￧ﾄﾡ￦ﾳﾕ￦ﾎﾨ￧ﾮﾗ 'const auto *' (￤ﾾﾆ￨ﾇﾪ 'TObjectPtr<APawn>') ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ
+    Arena.Position=[this](const FString& A){const auto* Actor=A==TEXT("player")?PC->GetPawn():Enemy.Get();return FVector2D(Actor->GetActorLocation());};
+                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(123,62): error C2440: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'TObjectPtr<APawn>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const <error type> *'
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(123,62): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+[8/16] Compile [x64] DuelTraining.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,48): error C2679: ￤ﾺﾌ￥ﾅﾃ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ '=': ￦ﾉﾾ￤ﾸﾍ￥ﾈﾰ￤ﾽ﾿￧ﾔﾨ￥ﾏﾳ￦ﾖﾹ￩ﾁﾋ￧ﾮﾗ￥ﾅﾃ￩ﾡﾞ￥ﾞﾋ 'TrainingData::Obj' ￧ﾚﾄ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ (￦ﾈﾖ￦ﾘﾯ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￦ﾎﾥ￥ﾏﾗ￧ﾚﾄ￨ﾽﾉ￦ﾏﾛ)
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+                                               ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\SharedPointer.h(377,25): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(TSharedRef<FJsonObject,ESPMode::ThreadSafe> &&)'
+	UE_REWRITE TSharedRef& operator=( TSharedRef&& InSharedRef )
+	                       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,48): note: 'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(TSharedRef<FJsonObject,ESPMode::ThreadSafe> &&)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 2 ￥ﾾﾞ 'TrainingData::Obj' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &&'
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+                                               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,55): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'TrainingData::Obj'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'TSharedRef<FJsonObject,ESPMode::ThreadSafe>'
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+                                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,55): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\SharedPointer.h(370,32): note: ￦ﾈﾖ       'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(const TSharedRef<FJsonObject,ESPMode::ThreadSafe> &)'
+	UE_NODEBUG inline TSharedRef& operator=( TSharedRef const& InSharedRef )
+	                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,48): note: 'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(const TSharedRef<FJsonObject,ESPMode::ThreadSafe> &)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 2 ￥ﾾﾞ 'TrainingData::Obj' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const TSharedRef<FJsonObject,ESPMode::ThreadSafe> &'
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+                                               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,55): note: ￥ﾎﾟ￥ﾛﾠ: ￧ﾄﾡ￦ﾳﾕ￥ﾾﾞ 'TrainingData::Obj'￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const TSharedRef<FJsonObject,ESPMode::ThreadSafe>'
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+                                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,55): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\SharedPointer.h(441,32): note: ￦ﾈﾖ       'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(SharedPointerInternals::TRawPtrProxyWithDeleter<OtherType,DeleterType> &&)'
+	UE_NODEBUG inline TSharedRef& operator=( SharedPointerInternals::TRawPtrProxyWithDeleter< OtherType, DeleterType >&& InRawPtrProxy )
+	                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,48): note: 'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(SharedPointerInternals::TRawPtrProxyWithDeleter<OtherType,DeleterType> &&)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'SharedPointerInternals::TRawPtrProxyWithDeleter<OtherType,DeleterType> &&' ￥ﾾﾞ 'TrainingData::Obj' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+                                               ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\SharedPointer.h(418,32): note: ￦ﾈﾖ       'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(const SharedPointerInternals::TRawPtrProxyWithDeleter<OtherType,DeleterType> &)'
+	UE_NODEBUG inline TSharedRef& operator=( SharedPointerInternals::TRawPtrProxyWithDeleter< OtherType, DeleterType > const& InRawPtrProxy )
+	                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,48): note: 'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(const SharedPointerInternals::TRawPtrProxyWithDeleter<OtherType,DeleterType> &)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const SharedPointerInternals::TRawPtrProxyWithDeleter<OtherType,DeleterType> &' ￥ﾾﾞ 'TrainingData::Obj' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+                                               ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\SharedPointer.h(395,32): note: ￦ﾈﾖ       'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(const SharedPointerInternals::TRawPtrProxy<OtherType> &)'
+	UE_NODEBUG inline TSharedRef& operator=( SharedPointerInternals::TRawPtrProxy< OtherType > const& InRawPtrProxy )
+	                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,48): note: 'TSharedRef<FJsonObject,ESPMode::ThreadSafe> &TSharedRef<FJsonObject,ESPMode::ThreadSafe>::operator =(const SharedPointerInternals::TRawPtrProxy<OtherType> &)': ￧ﾄﾡ￦ﾳﾕ￩ﾇﾝ￥ﾰﾍ 'const SharedPointerInternals::TRawPtrProxy<OtherType> &' ￥ﾾﾞ 'TrainingData::Obj' ￦ﾎﾨ￧ﾮﾗ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ
+        const int32 Cursor=Core().EventCount();R=Parse(Core().Execute(Encode(C)));
+                                               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTraining.cpp(104,48): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(TSharedRef<FJsonObject,ESPMode::ThreadSafe>, TrainingData::Obj)' ￦ﾙﾂ
+[9/16] Compile [x64] DuelSceneTests.cpp [NoUba]
+[10/16] Compile [x64] ForestGame.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(169,14): error C4458: 'Pawn' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ￦ﾜﾃ￩ﾚﾱ￨ﾗﾏ￩ﾡﾞ￥ﾈﾥ￦ﾈﾐ￥ﾓﾡ
+    if(auto* Pawn=GetPawn())Pawn->AddMovementInput(GetCombatMoveIntent(DeltaSeconds));
+             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Engine\Classes\GameFramework\Controller.h(71,20): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'AController::Pawn' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+	TObjectPtr<APawn> Pawn;
+	                  ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(169,18): error C3535: ￧ﾄﾡ￦ﾳﾕ￦ﾎﾨ￧ﾮﾗ 'auto *' (￤ﾾﾆ￨ﾇﾪ 'TObjectPtr<APawn>') ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ
+    if(auto* Pawn=GetPawn())Pawn->AddMovementInput(GetCombatMoveIntent(DeltaSeconds));
+                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(169,18): error C2440: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'TObjectPtr<APawn>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ '<error type> *'
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(169,18): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+[11/16] Compile [x64] Module.Runehaven.gen.cpp [NoUba]
+[12/16] Compile [x64] ForestTests.cpp [NoUba]
+[13/16] Compile [x64] ForestControlTests.cpp [NoUba]
+Total time in Unreal Build Accelerator local executor: 41.51 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 44.89 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 18.8kb

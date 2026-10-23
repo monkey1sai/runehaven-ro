@@ -1,0 +1,107 @@
+{
+  "status": "PASS",
+  "blender_version": "5.2.2 LTS",
+  "checks": {
+    "saved_scene_triangles": 46472,
+    "collision_footprints_enclosed": true,
+    "character_reference_z_bounds_m": [
+      0.0,
+      1.7999999523162842
+    ],
+    "navigation_4_neighbor_path_for_0p4m_actor": true,
+    "road_clearance_radius_m": 2.8716206821336367,
+    "fixed_orthographic_camera": true,
+    "fbx_roundtrip_modules": 9
+  },
+  "modules": {
+    "SM_Ground": {
+      "status": "PASS",
+      "bound_error_m": 1.9073486328125e-06,
+      "triangles": 512,
+      "objects": [
+        "SM_Ground",
+        "UCX_SM_Ground_00"
+      ],
+      "texture_connected": true
+    },
+    "SM_DirtPath": {
+      "status": "PASS",
+      "bound_error_m": 9.5367431640625e-07,
+      "triangles": 1024,
+      "objects": [
+        "SM_DirtPath"
+      ],
+      "texture_connected": true
+    },
+    "SM_Oak_01": {
+      "status": "PASS",
+      "bound_error_m": 0.0,
+      "triangles": 1932,
+      "objects": [
+        "SM_Oak_01",
+        "UCX_SM_Oak_01_00"
+      ],
+      "texture_connected": true
+    },
+    "SM_Oak_02": {
+      "status": "PASS",
+      "bound_error_m": 0.0,
+      "triangles": 1932,
+      "objects": [
+        "SM_Oak_02",
+        "UCX_SM_Oak_02_00"
+      ],
+      "texture_connected": true
+    },
+    "SM_Oak_03": {
+      "status": "PASS",
+      "bound_error_m": 0.0,
+      "triangles": 1932,
+      "objects": [
+        "SM_Oak_03",
+        "UCX_SM_Oak_03_00"
+      ],
+      "texture_connected": true
+    },
+    "SM_Rock_01": {
+      "status": "PASS",
+      "bound_error_m": 0.0,
+      "triangles": 72,
+      "objects": [
+        "SM_Rock_01",
+        "UCX_SM_Rock_01_00"
+      ],
+      "texture_connected": true
+    },
+    "SM_Rock_02": {
+      "status": "PASS",
+      "bound_error_m": 0.0,
+      "triangles": 72,
+      "objects": [
+        "SM_Rock_02",
+        "UCX_SM_Rock_02_00"
+      ],
+      "texture_connected": true
+    },
+    "SM_GrassClump": {
+      "status": "PASS",
+      "bound_error_m": 1.4901161193847656e-08,
+      "triangles": 40,
+      "objects": [
+        "SM_GrassClump"
+      ],
+      "texture_connected": false
+    },
+    "SM_ScaleCube_1m": {
+      "status": "PASS",
+      "bound_error_m": 5.960464477539063e-08,
+      "triangles": 12,
+      "objects": [
+        "SM_ScaleCube_1m"
+      ],
+      "texture_connected": false
+    }
+  },
+  "unreal_runtime": "NOT_RUN; Blender round-trip does not prove Unreal import",
+  "render_visual_review": "separate from this deterministic report"
+}

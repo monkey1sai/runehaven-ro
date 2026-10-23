@@ -1,0 +1,31 @@
+Browser tab: 1345573774, Title: "Runehaven · 六素質 PvP 練習", URL: "http://127.0.0.1:5186/combat.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 71, 169-183
+~			15 button 繼續練習, ID: start
+~			156 text 已暫停
+~			157 text 1.4 / 120 秒
+~				161 text 減傷 50% · 2.9s
+~				36 text 青：玩家　紅：對手　綠：夥伴
+~				168 container overlay
++					169 text 已暫停
++					170 text 移動已釋放。按「繼續練習」返回。
++				171 text 同一場地 · 柱子阻擋移動與視線
++				172 text 位置 24.0, 14.0 m
+~				43 button (disabled) 1 破擊 消耗 200 · 冷卻 4.6s, ID: skill-1
++					173 text 破擊
++					174 text 消耗 200 · 冷卻 4.6s
+~				47 button (disabled) 2 打斷 消耗 100 · 立即, ID: skill-2
++					175 text 打斷
++					176 text 消耗 100 · 立即
+~				51 button (disabled) 3 防禦 消耗 0 · 冷卻 29.9s, ID: skill-3
++					177 text 防禦
++					178 text 消耗 0 · 冷卻 29.9s
+~				55 button (disabled) X 取消施法, ID: cancel
+~				58 checkbox (disabled) T 普攻：開, Value: 1, ID: auto
++					179 text  普攻：開
++				180 text 本局 base STR40 / AGI1 / VIT1 / INT1 / DEX1 / LUK1 · 普攻 1498ms · 對手命中率 90.2%／暴擊 1.1% · 物防 0.19%／魔防 0.19% · RNG 0
++			181 text 已暫停。按「繼續練習」回到戰鬥。
++				182 text 畫面回呼 11.2 FPS · p95 866.7ms · 本頁處理均值 1.1ms · 38 樣本
+~			111 button (disabled) C 優先打斷對手, ID: companion
++			183 text 指令：優先打斷 · 怒氣 1000 · 打斷就緒 · 本機行為
+The focused UI element is 15 button 繼續練習, ID: start

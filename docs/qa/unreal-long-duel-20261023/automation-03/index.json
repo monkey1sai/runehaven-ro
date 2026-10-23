@@ -1,0 +1,117 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "A199961B43C9DE0CCFC31CB6A528E7A4",
+			"instanceName": "DESKTOP-7VF1E3D-65332",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-13.13.50",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 453.94265747070312,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "LongDuels",
+			"fullTestPath": "Runehaven.Scene.LongDuels",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"A199961B43C9DE0CCFC31CB6A528E7A4"
+			],
+			"duration": 453.94265747070312,
+			"dateTime": "2026.10.23-13.06.16",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible bout 0 retained at 116493ms: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/LongDuels/C1E03DD341CE03A348EF3AAB1D5AB4FA",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-13.08.20"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible bout 1 retained at 120000ms: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/LongDuels/C1E03DD341CE03A348EF3AAB1D5AB4FA",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-13.10.25"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible bout 2 retained at 92191ms: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/LongDuels/C1E03DD341CE03A348EF3AAB1D5AB4FA",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-13.12.01"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible bout 3 retained at 31602ms: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/LongDuels/C1E03DD341CE03A348EF3AAB1D5AB4FA",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-13.12.36"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible bout 4 retained at 41002ms: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/LongDuels/C1E03DD341CE03A348EF3AAB1D5AB4FA",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-13.13.21"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible bout 5 retained at 27008ms: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/LongDuels/C1E03DD341CE03A348EF3AAB1D5AB4FA",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-13.13.50"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

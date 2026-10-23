@@ -1,0 +1,79 @@
+(node:56636) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:66924) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> runehaven-ro@1.0.0 test:tools
+> node --test tools/rathena/test-fetch-source.mjs tools/jev/test-image-acceptance.mjs
+
+(node:67956) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:60736) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: multipart references image once; box accompanied by presence judgment
+ok 1 - multipart references image once; box accompanied by presence judgment
+  ---
+  duration_ms: 1.6024
+  type: 'test'
+  ...
+# Subtest: detect JPEG bytes instead of trusting screenshot extension
+ok 2 - detect JPEG bytes instead of trusting screenshot extension
+  ---
+  duration_ms: 0.6695
+  type: 'test'
+  ...
+# Subtest: fixed endpoint, image header, no redirects or automatic retries
+ok 3 - fixed endpoint, image header, no redirects or automatic retries
+  ---
+  duration_ms: 4.8564
+  type: 'test'
+  ...
+# Subtest: missing key never calls provider; response cannot invent executable action
+ok 4 - missing key never calls provider; response cannot invent executable action
+  ---
+  duration_ms: 0.4873
+  type: 'test'
+  ...
+# Subtest: absent target remains absent even with valid returned box; invalid coordinates rejected
+ok 5 - absent target remains absent even with valid returned box; invalid coordinates rejected
+  ---
+  duration_ms: 0.198
+  type: 'test'
+  ...
+# Subtest: non-success HTTP not retried; no raw response in error
+ok 6 - non-success HTTP not retried; no raw response in error
+  ---
+  duration_ms: 0.6952
+  type: 'test'
+  ...
+# (node:32420) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: source paths cannot traverse, use Windows separators, or target unrelated files
+ok 7 - source paths cannot traverse, use Windows separators, or target unrelated files
+  ---
+  duration_ms: 1.3964
+  type: 'test'
+  ...
+# Subtest: source digests reject malformed metadata and tampered bytes
+ok 8 - source digests reject malformed metadata and tampered bytes
+  ---
+  duration_ms: 0.9658
+  type: 'test'
+  ...
+# Subtest: explicit CRLF materialization verifies both upstream and historical bytes
+ok 9 - explicit CRLF materialization verifies both upstream and historical bytes
+  ---
+  duration_ms: 0.4655
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 116.9764

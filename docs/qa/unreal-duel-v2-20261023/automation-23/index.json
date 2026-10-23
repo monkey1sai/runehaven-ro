@@ -1,0 +1,124 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "E7A4B451485E726E0553C0AB600322AC",
+			"instanceName": "DESKTOP-7VF1E3D-17584",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-12.14.23",
+	"succeeded": 3,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 72.612777709960938,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Contracts",
+			"fullTestPath": "Runehaven.Comparison.Contracts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E7A4B451485E726E0553C0AB600322AC"
+			],
+			"duration": 0.010632302612066269,
+			"dateTime": "2026.10.23-12.13.10",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "PerformanceFailureEvidence",
+			"fullTestPath": "Runehaven.Comparison.PerformanceFailureEvidence",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E7A4B451485E726E0553C0AB600322AC"
+			],
+			"duration": 0.058447502553462982,
+			"dateTime": "2026.10.23-12.13.10",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Tactical performance evidence: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/TacticalPerformance-63BE3E8C4552B21F59B47384821F68B3.json",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-12.13.10"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Continuous AI sample: 3 frames 54.545455 FPS p95 22.000000 ms focus 0; 0 rounds",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-12.13.10"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TacticalPerformance",
+			"fullTestPath": "Runehaven.Scene.TacticalPerformance",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E7A4B451485E726E0553C0AB600322AC"
+			],
+			"duration": 72.543701171875,
+			"dateTime": "2026.10.23-12.13.10",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Tactical performance evidence: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/TacticalPerformance-8EA28CA14815661A5E7A55A7BEFF0CF1.json",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-12.14.22"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Continuous AI sample: 3601 frames 60.000099 FPS p95 17.862100 ms focus 3601; 2 rounds",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-12.14.22"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

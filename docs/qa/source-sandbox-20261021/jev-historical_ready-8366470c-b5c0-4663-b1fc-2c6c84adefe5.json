@@ -1,0 +1,24 @@
+{
+  "image": "docs/qa/combat-greybox-20261021/01-ready.png",
+  "imageSha256": "b0153a8bcee5ac58867dc13e567970915058e80a29b76bad3208d0368817ee75",
+  "observedAt": "2026-10-21T10:21:55.875Z",
+  "elapsedMs": 435,
+  "imageHeader": true,
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "model": "jev-1.14.0",
+  "visibleProbability": 0.95,
+  "phase": "ready",
+  "phaseConfidence": 0.97,
+  "box": {
+    "left": 0.2,
+    "right": 0.28,
+    "top": 0.13,
+    "bottom": 0.19
+  },
+  "boxConfidence": 0.78,
+  "usage": {
+    "input_tokens": 3384,
+    "output_tokens": 86
+  },
+  "verdict": "MODEL_OBSERVATION_ONLY"
+}

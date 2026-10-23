@@ -1,0 +1,177 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "B60AD4484E26DCA15C87CBA8414C15A4",
+			"instanceName": "DESKTOP-7VF1E3D-68156",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.22-10.13.07",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 7.6682581901550293,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MouseControls",
+			"fullTestPath": "Runehaven.Forest.MouseControls",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"B60AD4484E26DCA15C87CBA8414C15A4"
+			],
+			"duration": 7.6682581901550293,
+			"dateTime": "2026.10.22-10.13.00",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Nav radius matches capsule' to be 40.000000, but it was 35.000000 and outside tolerance 0.000100.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\ForestControlTests.cpp",
+					"lineNumber": 56,
+					"timestamp": "2026.10.22-10.13.00"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Nav height matches capsule' to be 180.000000, but it was 144.000000 and outside tolerance 0.000100.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\ForestControlTests.cpp",
+					"lineNumber": 56,
+					"timestamp": "2026.10.22-10.13.00"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Arrival distance 17.34 cm; status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.13.02"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Full 360 orbit returns yaw and pitch' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\ForestControlTests.cpp",
+					"lineNumber": 113,
+					"timestamp": "2026.10.22-10.13.03"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Orbit preserves centered camera offset' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\ForestControlTests.cpp",
+					"lineNumber": 114,
+					"timestamp": "2026.10.22-10.13.03"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Released mouse does not keep rotating' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\ForestControlTests.cpp",
+					"lineNumber": 124,
+					"timestamp": "2026.10.22-10.13.04"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"ControlsClose\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.13.04"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"ControlsWide\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.13.04"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour SM_Oak_01_Instance_002: 3 points, 639.7 cm, direct sweep blocked by StaticMeshActor_307",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.13.05"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour final distance 12.33 cm, status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.13.06"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"ControlsMoving\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.22-10.13.07"
+				}
+			],
+			"warnings": 0,
+			"errors": 5,
+			"artifacts": []
+		}
+	]
+}

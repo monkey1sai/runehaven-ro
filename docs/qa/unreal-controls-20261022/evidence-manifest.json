@@ -1,0 +1,38 @@
+[
+  {
+    "path": "docs/qa/unreal-controls-20261022/source-manifest.json",
+    "sha256": "9AF7D6CE2115D936B811C60F19C727C1E696511D5C025F383E64B48C51DC0FF0"
+  },
+  {
+    "path": "docs/qa/unreal-controls-20261022/build-final.txt",
+    "sha256": "E6355673D820B1204CC4C153399400E571FC5AFE3ABC75876E14F75DF4247647"
+  },
+  {
+    "path": "docs/qa/unreal-controls-20261022/navigation-setup.json",
+    "sha256": "87783856CCF5D48D45ABF2C30386DC8A52B6365A81AF31C6F8AD7ADCF57AF188"
+  },
+  {
+    "path": "docs/qa/unreal-controls-20261022/callback-tests.txt",
+    "sha256": "44E460DA1630AC53991CDCFCAA830FE346EBF9F7AB5E3852700DE2C42C2B5DDC"
+  },
+  {
+    "path": "docs/qa/unreal-controls-20261022/automation-06/index.json",
+    "sha256": "7B6921A3093323158B413BC86887EF40991CD195D7D1078F40787949C39E0DC5"
+  },
+  {
+    "path": "docs/qa/unreal-controls-20261022/close.png",
+    "sha256": "DEBAC8C1DBEED1E3D9C255AE995922F66E9D794C02F7C27C5141E6A13AC2EC65"
+  },
+  {
+    "path": "docs/qa/unreal-controls-20261022/wide.png",
+    "sha256": "793E8347938DF6C9E5CE82531914EC3E1F89BC6794AE781628BCDD71A85F6EED"
+  },
+  {
+    "path": "docs/qa/unreal-controls-20261022/moving.png",
+    "sha256": "B3EBA6DD5A5089256BF60C8B0A68A44EEEB4A84B35E8C8A8D413DF873E15BCAF"
+  },
+  {
+    "path": "docs/qa/unreal-controls-20261022/independent-review.md",
+    "sha256": "C179BB39180CF77E301D740C3022E3577C34FDF4F5E8D4E61EB966510C6F0A3E"
+  }
+]

@@ -1,0 +1,58 @@
+[
+  {
+    "path": "docs/current_task.md",
+    "sha256": "71FDDD1755BE55B7270CDD45D3D19D1BFAAC30317030083BA1C36A026235B4DC"
+  },
+  {
+    "path": "docs/gdd/20_unreal_long_duel.md",
+    "sha256": "C623160F4A98495BE6D0A186009E4321646FF3CA18CD29C96EF469A5DEDB12EB"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/README.md",
+    "sha256": "D51CC9CEA4B7ED9CDABB793CC57638A24D1C4ED3DAAA7D35E7D2257E932C027F"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/review.md",
+    "sha256": "1D8478B64638DBC335472D30BE42F7A04B9380E4D7CE312169FE5ED8A146EB1C"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/balance-findings.md",
+    "sha256": "B24A5E3A629C668A8F583A812134DB5DE2244A20FC34BB8EAA64A74B99849ACA"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/execution-notes.md",
+    "sha256": "5C33C49C9DE00973F8E8BAC241C04E3D06F4B2C48DA82D3A33647171EC1600A1"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/source-baseline-manifest.json",
+    "sha256": "7D3361AA6D4E743B0EB73E4653DB18BAAF5B5B1AFB714DBB6C5511D0EC7B147A"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/source-visible-manifest.json",
+    "sha256": "8A43DE4F739BCFAEA9C340149C71061094F68277434543E7E1437144C6E7627A"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/comparison-396/manifest.json",
+    "sha256": "A63468DA0A81D2FCE7759200387F4EBE313EA240819A122344E77F5650528BF9"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/visible-six/manifest.json",
+    "sha256": "AFCC9C56FEA90068DA5305DA93B3120BF44B8F0EB093171EB58E62AF594195F6"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/automation-01/index.json",
+    "sha256": "11FDA41D68981FA2CEF2C8D2A6D48782C14B1B21CDE9260B385CE88C739ED167"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/automation-03/index.json",
+    "sha256": "2965DF2A8AA83BC18DBD8A7E6E0557DDB1305DD88973A9C4685B513E7FDB05AF"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/interactive-restored.json",
+    "sha256": "E4B13D88AC095FF1AD51E6326CED3570DE15E48D2FFADF54A8E5F6748206CF34"
+  },
+  {
+    "path": "docs/qa/unreal-long-duel-20261023/gameplay-unchanged.json",
+    "sha256": "15DCED9EF9CF502DAF18C8B689DC321502501778B896A259C831F0687BA77BCA"
+  }
+]

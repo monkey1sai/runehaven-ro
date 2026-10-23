@@ -1,0 +1,44 @@
+Browser tab: 1345573796, Title: "Runehaven · 雙職業攻防對練", URL: "http://127.0.0.1:5186/duel.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 82, 189-191
+~			168 text 1.8 / 120 秒
+~				171 text 戰意 450 / 1000
+~				172 text 爆發 3.2s · 減傷 3.0s
+~				173 text 恢復 · 剩 1.2 秒
+~				175 text HP 2084 / 2333
+~				176 text 法力 879 / 1029
+~				177 text 減傷 2.0s · frost鎖 4.0s
+~				37 button 1 破擊 冷卻 6.0s, Help: 消耗 200 · 讀條 0ms · 冷卻 6s, ID: skill-break
+~					180 text 冷卻 6.0s
+~				41 button 2 打斷 冷卻 10.0s, Help: 消耗 100 · 讀條 0ms · 冷卻 10s, ID: skill-interrupt
+~					181 text 冷卻 10.0s
+~				45 button 3 格擋 冷卻 24.0s, Help: 消耗 0 · 讀條 0ms · 冷卻 24s, ID: skill-guard
+~					182 text 冷卻 24.0s
+~				49 button 4 震懾 冷卻 12.2s, Help: 消耗 150 · 讀條 0ms · 冷卻 14s, ID: skill-control
+~					183 text 冷卻 12.2s
+~				65 button E 奮戰 冷卻 23.2s, Help: 消耗 100 · 讀條 0ms · 冷卻 25s, ID: skill-burst
+~					187 text 冷卻 23.2s
+~				188 text T
++				189 text  普攻：開
++			190 text 使用集氣。
++				191 text 14.0 FPS · p50 33.3ms · p95 166.5ms · 本頁 0.8ms · 50 樣本 · visible/focused
++			192 text 本局 劍士／STR · 135/139 點。物理 222／魔法 200 · 普攻 1498ms · 命中 90.2%／暴擊 1.1% · 物防 0.19%／魔防 0.19%。
++			193 text 進攻型：創造控制窗口。反應延遲 300ms；失去視線後僅短暫追蹤。
++			194 text 你 硬控DR 0/3 · 對手 硬控DR 1/3
++				195 container
++					196 text 1.8s 你 開始打斷
++				197 container
++					198 text 1.8s 你 打斷生效
++				199 container
++					200 text 1.8s 對手 取消硬控（打斷）
++				201 container
++					202 text 1.8s 你 打斷對手，鎖定 frost 4 秒
++				203 container
++					204 text 1.8s 你 開始防禦
++				205 container
++					206 text 1.8s 你 防禦生效
++				207 container
++					208 text 1.8s 你 防禦：defense:0.5
++				209 container
++					210 text 1.8s 你 開始恢復
+The focused UI element is 30 image Description: 對練場地。WASD 或方向鍵移動，數字及 Q E R 使用技能，X 取消，T 普攻。, ID: arena

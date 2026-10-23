@@ -1,0 +1,39 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" -ProjectFiles -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -game -engine
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log_GPF.txt
+
+Generating VisualStudio project files:
+Discovering modules, targets and source code for project...
+Visual Studio 2022 does not support .NET 10.0 C# projects, these projects will not be added to the generated solution.
+Please generate the Visual Studio 2026 solution if .NET 10.0 C# project support is required.
+Visual Studio 2022 does not support .NET 10.0 C# projects, and the current dotnet runtime version is '.NET 10.0.7'. Compiling with an older dotnet SDK from Visual Studio can cause errors.
+The Automation_Runehaven solution will be generated for Visual Studio 2026.
+Writing 'D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Automation_Runehaven.sln'...
+Writing 'D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Automation_Runehaven.slnx'...
+Writing automation project files took 0.22s
+Adding projects for all targets...
+Adding projects for all targets took 0.26s
+Adding projects for all game projects took 0.00s
+Adding projects for all modules took 0.73s
+Compiling Rules Assemblies 100%
+Creating Build Targets 100%
+Binding IntelliSense data...
+Creating Build Targets took 1.73s
+Binding IntelliSense data... 100%
+Binding IntelliSense data took 8.05s
+Writing project files...
+Writing 'D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.sln'...
+Writing 'D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.slnx'...
+Writing project files... 100%
+Writing solution file took 0.13s
+Writing project files took 4.40s
+Compiling Rules Assemblies
+
+Generating QueryTargets data for editor...
+Compiling Rules Assemblies 100%
+Writing Query Target Info 100%
+Generating QueryTargets data for editor took 0.02s
+
+Result: Succeeded
+Total execution time: 19.49 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 131.3kb

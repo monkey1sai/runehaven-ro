@@ -1,0 +1,167 @@
+{
+	"now": 6549,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2445,
+			"resource": 950,
+			"gcdUntil": 4320,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/player/shift": 12700,
+				"rh:duel/v1/player/break": 7220,
+				"rh:duel/v1/player/control": 16820,
+				"rh:duel/v1/player/recover": 10216,
+				"rh:duel/v1/player/basic": 7516
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2033,
+			"resource": 1029,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": [
+				{
+					"group": "stun",
+					"level": 1,
+					"activeCount": 0,
+					"resetAt": 5820
+				}
+			]
+		}
+	],
+	"events": [
+		{
+			"at": 700,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/shift",
+			"targetId": "enemy"
+		},
+		{
+			"at": 700,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/shift",
+			"targetId": "enemy"
+		},
+		{
+			"at": 1220,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/break",
+			"targetId": "enemy"
+		},
+		{
+			"at": 1220,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/break",
+			"targetId": "enemy"
+		},
+		{
+			"at": 1220,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/break",
+			"targetId": "enemy",
+			"detail": "200"
+		},
+		{
+			"at": 2820,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/control",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2820,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/control",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2820,
+			"type": "control-applied",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/control",
+			"targetId": "enemy",
+			"detail": "stun:3000"
+		},
+		{
+			"at": 3020,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player"
+		},
+		{
+			"at": 4216,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player"
+		},
+		{
+			"at": 4216,
+			"type": "resource-restored",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player",
+			"detail": "400"
+		},
+		{
+			"at": 5820,
+			"type": "aura-removed",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/player/control",
+			"targetId": "enemy",
+			"detail": "expired:control:stun"
+		},
+		{
+			"at": 6018,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 6018,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 6018,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy",
+			"detail": "100"
+		}
+	]
+}

@@ -1,0 +1,20 @@
+{
+  "defaults": "[{can_crouch: False, can_jump: False, can_walk: False, can_swim: False, can_fly: False, agent_radius: 40.000000, agent_height: 180.000000, agent_step_height: 35.000000, nav_walking_search_height_scale: 0.500000, preferred_nav_data: {}, name: \"Forest\", color: {b: 0, g: 75, r: 38, a: 164}, default_query_extent: {x: 50.000000, y: 50.000000, z: 250.000000}, nav_data_class: \"/Script/NavigationSystem.RecastNavMesh\"}]",
+  "world_agents": "[{can_crouch: False, can_jump: False, can_walk: False, can_swim: False, can_fly: False, agent_radius: 40.000000, agent_height: 180.000000, agent_step_height: 35.000000, nav_walking_search_height_scale: 0.500000, preferred_nav_data: {}, name: \"Forest\", color: {b: 0, g: 75, r: 38, a: 164}, default_query_extent: {x: 50.000000, y: 50.000000, z: 250.000000}, nav_data_class: \"/Script/NavigationSystem.RecastNavMesh\"}]",
+  "actors": [
+    {
+      "name": "NavMeshBoundsVolume_0",
+      "class": "NavMeshBoundsVolume",
+      "properties": "<Struct 'NavAgentSelector' (0x00000157C722A4B0) {}>"
+    },
+    {
+      "name": "RecastNavMesh-Forest",
+      "class": "RecastNavMesh",
+      "properties": {
+        "radius": 40.0,
+        "height": 180.0,
+        "runtime_generation": "<RuntimeGenerationType.DYNAMIC: 2>"
+      }
+    }
+  ]
+}

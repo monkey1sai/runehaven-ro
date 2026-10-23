@@ -1,0 +1,390 @@
+{
+  "manifestSha256": "26C7FA960538AD4EFD7FDD6DC8EB978E7F6243B0B10DEBA33A0921441FD22B04",
+  "candidateAndArtifactCount": 61,
+  "mismatches": [],
+  "checks": [
+    {
+      "path": "combat.html",
+      "expected": "03652DA0D65ACB06A4F9076A9E684D0E7FCCB7D09AA93B374CA58002F8AB6651",
+      "actual": "03652DA0D65ACB06A4F9076A9E684D0E7FCCB7D09AA93B374CA58002F8AB6651",
+      "match": true
+    },
+    {
+      "path": "docs/gdd/10_six_stat_pvp.md",
+      "expected": "5064F6695E12D80907E718839F43F4C28B64AA88C7029FC484D296D00106F392",
+      "actual": "5064F6695E12D80907E718839F43F4C28B64AA88C7029FC484D296D00106F392",
+      "match": true
+    },
+    {
+      "path": "docs/gdd/11_duel_training.md",
+      "expected": "A1DD9C4ECC95BA67AFA7A3E7504AA514CD2DFF64F8338C92326E08E7335B8E75",
+      "actual": "A1DD9C4ECC95BA67AFA7A3E7504AA514CD2DFF64F8338C92326E08E7335B8E75",
+      "match": true
+    },
+    {
+      "path": "duel.html",
+      "expected": "EC7F828401199EC9B6CDAAEE737C29C0BCF2895D8EEE54616B4E45FE5D09AA76",
+      "actual": "EC7F828401199EC9B6CDAAEE737C29C0BCF2895D8EEE54616B4E45FE5D09AA76",
+      "match": true
+    },
+    {
+      "path": "index.html",
+      "expected": "D2B695E27B2F06FE5A4557A0BCA504B66178D687381380BB89CEEAFAC3BACD21",
+      "actual": "D2B695E27B2F06FE5A4557A0BCA504B66178D687381380BB89CEEAFAC3BACD21",
+      "match": true
+    },
+    {
+      "path": "src/audio/roSoundEngine.ts",
+      "expected": "799222880065E9E259031B6778A24F91621272DDF20003CC8D806A1CD47523D5",
+      "actual": "799222880065E9E259031B6778A24F91621272DDF20003CC8D806A1CD47523D5",
+      "match": true
+    },
+    {
+      "path": "src/config/archStudy.ts",
+      "expected": "926DABE1B3E86050AA8045F67A9BE297B4A5DEA4CCD9FED4745F91B2DE17BCB9",
+      "actual": "926DABE1B3E86050AA8045F67A9BE297B4A5DEA4CCD9FED4745F91B2DE17BCB9",
+      "match": true
+    },
+    {
+      "path": "src/config/duel.ts",
+      "expected": "91A0CC4110363FC385A2542E59392D58B21800B1DA8483DB4846D162FAA372AD",
+      "actual": "91A0CC4110363FC385A2542E59392D58B21800B1DA8483DB4846D162FAA372AD",
+      "match": true
+    },
+    {
+      "path": "src/config/sixStatPvp.ts",
+      "expected": "4258B371A9316F84F0F6FEC42C284AA50B8BB1BAF96EDD3EFE1B59B5022F170F",
+      "actual": "4258B371A9316F84F0F6FEC42C284AA50B8BB1BAF96EDD3EFE1B59B5022F170F",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/events.ts",
+      "expected": "AA584464FA89E8D1758C1A97C87D73B3EE7501F3785A229FDD5FDCEAA700720A",
+      "actual": "AA584464FA89E8D1758C1A97C87D73B3EE7501F3785A229FDD5FDCEAA700720A",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/profile.ts",
+      "expected": "BFC4072D0663121BF63506DE04EC42ABFD4210D6E10D160C97499087FD9BBFDF",
+      "actual": "BFC4072D0663121BF63506DE04EC42ABFD4210D6E10D160C97499087FD9BBFDF",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/sixStatPolicy.ts",
+      "expected": "94EB19183A334198E86DECB842FFCBF1268F97638034C08A910103A6CB0E75F3",
+      "actual": "94EB19183A334198E86DECB842FFCBF1268F97638034C08A910103A6CB0E75F3",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/space.ts",
+      "expected": "9188FA51E976BD08442EBF7727776D6F4170DACA7A0FF17476F576D135C0852F",
+      "actual": "9188FA51E976BD08442EBF7727776D6F4170DACA7A0FF17476F576D135C0852F",
+      "match": true
+    },
+    {
+      "path": "src/systems/archStudy/world.ts",
+      "expected": "069EC2F8EF28FD2E37E210536EE08C3EA99D10D425681BB31E5D61973CD07508",
+      "actual": "069EC2F8EF28FD2E37E210536EE08C3EA99D10D425681BB31E5D61973CD07508",
+      "match": true
+    },
+    {
+      "path": "src/systems/duel/ai.ts",
+      "expected": "08EF0E05BB5536ABC99D67BF0F644084F91E28A77DD6A6D7EA14A6C73251DC11",
+      "actual": "08EF0E05BB5536ABC99D67BF0F644084F91E28A77DD6A6D7EA14A6C73251DC11",
+      "match": true
+    },
+    {
+      "path": "src/systems/duel/comparison.ts",
+      "expected": "F09D0F116A783EDC951431D6F5FFCCE4C946EA1A8D2D10323822551DDBCA8C86",
+      "actual": "F09D0F116A783EDC951431D6F5FFCCE4C946EA1A8D2D10323822551DDBCA8C86",
+      "match": true
+    },
+    {
+      "path": "src/systems/duel/kit.ts",
+      "expected": "9DAF44A3FAB5F237431CD72C4265449E28172B402A6518C07C62556310ACCDFA",
+      "actual": "9DAF44A3FAB5F237431CD72C4265449E28172B402A6518C07C62556310ACCDFA",
+      "match": true
+    },
+    {
+      "path": "src/systems/duel/world.ts",
+      "expected": "B155991EF2F592653298774C48F40429C8D8892A11A2D8DEB5B71D9A9352DB6D",
+      "actual": "B155991EF2F592653298774C48F40429C8D8892A11A2D8DEB5B71D9A9352DB6D",
+      "match": true
+    },
+    {
+      "path": "src/systems/pvp/index.ts",
+      "expected": "78294379FE62084522EED7371CE53F28650FEA07560A6878105B25B159F59C92",
+      "actual": "78294379FE62084522EED7371CE53F28650FEA07560A6878105B25B159F59C92",
+      "match": true
+    },
+    {
+      "path": "src/ui/combat-greybox/main.ts",
+      "expected": "3E45330E37232CB99D190BC1E0D1CE6CCDA1CFA071D30A039DDDC1A618AE5BF5",
+      "actual": "3E45330E37232CB99D190BC1E0D1CE6CCDA1CFA071D30A039DDDC1A618AE5BF5",
+      "match": true
+    },
+    {
+      "path": "src/ui/combat-greybox/session.ts",
+      "expected": "A3F698C34046F072444EFE3B2BC47C33D63A301434B76BF66D11F49E92EDD4F7",
+      "actual": "A3F698C34046F072444EFE3B2BC47C33D63A301434B76BF66D11F49E92EDD4F7",
+      "match": true
+    },
+    {
+      "path": "src/ui/combat-greybox/style.css",
+      "expected": "56A665C9BBD11DC7DCE45FD3599549594EC5D39050882643C344A8C6821A0856",
+      "actual": "56A665C9BBD11DC7DCE45FD3599549594EC5D39050882643C344A8C6821A0856",
+      "match": true
+    },
+    {
+      "path": "src/ui/duel/main.ts",
+      "expected": "DE91A5A284B736AB8C47FA4B2FEC98193170F69AE6B5BC0039432D97DCC01074",
+      "actual": "DE91A5A284B736AB8C47FA4B2FEC98193170F69AE6B5BC0039432D97DCC01074",
+      "match": true
+    },
+    {
+      "path": "src/ui/duel/session.ts",
+      "expected": "8093001E0EE1CAB3EAA36D984C398B7A6B4B74AD0710DA5712B23CEBF66684DE",
+      "actual": "8093001E0EE1CAB3EAA36D984C398B7A6B4B74AD0710DA5712B23CEBF66684DE",
+      "match": true
+    },
+    {
+      "path": "src/ui/duel/style.css",
+      "expected": "AA16C8A921EF751D27D05F0A3BB276BB5BD451FC949F34472DFBD98C407B4F19",
+      "actual": "AA16C8A921EF751D27D05F0A3BB276BB5BD451FC949F34472DFBD98C407B4F19",
+      "match": true
+    },
+    {
+      "path": "src/ui/pvp-clock.ts",
+      "expected": "A2D680471616C31C3E0DDFB742089DAD5B92E5422F699F7DD73F07D27535A239",
+      "actual": "A2D680471616C31C3E0DDFB742089DAD5B92E5422F699F7DD73F07D27535A239",
+      "match": true
+    },
+    {
+      "path": "tests/unit/duel.test.ts",
+      "expected": "B5828014C8C24DF5D93D6056ADB9C02FB22D64A83F8B925A7F094C120E69D09D",
+      "actual": "B5828014C8C24DF5D93D6056ADB9C02FB22D64A83F8B925A7F094C120E69D09D",
+      "match": true
+    },
+    {
+      "path": "tests/unit/sixStatPvp.test.ts",
+      "expected": "74B9D141E90400144FA4CC7AD55880D921B061F1250D2539F00AB5AAFCC6723D",
+      "actual": "74B9D141E90400144FA4CC7AD55880D921B061F1250D2539F00AB5AAFCC6723D",
+      "match": true
+    },
+    {
+      "path": "vite.config.ts",
+      "expected": "9353F49004EFC58BEC20BB53714058063797AFCABD6A5C6C1144AEB3C5EFBD6B",
+      "actual": "9353F49004EFC58BEC20BB53714058063797AFCABD6A5C6C1144AEB3C5EFBD6B",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/benchmark-events.json",
+      "expected": "D1532B525ED7022E996E0505B4B73AFA6B202D36B9D71D6DB2C5EA956A528A29",
+      "actual": "D1532B525ED7022E996E0505B4B73AFA6B202D36B9D71D6DB2C5EA956A528A29",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/benchmark-summary.json",
+      "expected": "C3E5FA53AE33A895415D441EE621CC641E4ADA602BBE907E7A7F3693F9304EF7",
+      "actual": "C3E5FA53AE33A895415D441EE621CC641E4ADA602BBE907E7A7F3693F9304EF7",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/benchmark-before-retreat-stop.json",
+      "expected": "031E4068987B615EDE2AAE75A18B728A759CAF0A0B417460F2C670FB102D7A76",
+      "actual": "031E4068987B615EDE2AAE75A18B728A759CAF0A0B417460F2C670FB102D7A76",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/benchmark-summary-before-retreat-stop.json",
+      "expected": "C3E5FA53AE33A895415D441EE621CC641E4ADA602BBE907E7A7F3693F9304EF7",
+      "actual": "C3E5FA53AE33A895415D441EE621CC641E4ADA602BBE907E7A7F3693F9304EF7",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/current-task-before.md",
+      "expected": "2EBA12A1DC4B81B432EF35987A58AB43087BCC28D08B30C5178C7481DA274EA3",
+      "actual": "2EBA12A1DC4B81B432EF35987A58AB43087BCC28D08B30C5178C7481DA274EA3",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/index-before.html.txt",
+      "expected": "FD7EF57E0B7E9C026DD8DD35D281BC3EF92A7352F200596422829FBA1C7C0CA4",
+      "actual": "FD7EF57E0B7E9C026DD8DD35D281BC3EF92A7352F200596422829FBA1C7C0CA4",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/pvp-before.ts.txt",
+      "expected": "29D33710A2DE3ECEB72FF52C867EAE8D05C808E5729AE5AE158C9BE14620C75A",
+      "actual": "29D33710A2DE3ECEB72FF52C867EAE8D05C808E5729AE5AE158C9BE14620C75A",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/space-before.ts.txt",
+      "expected": "6E96AEE3431C4D064FD94886829BC05CBBBBDFEF5A87B015DA0F9C3E7CBD7E89",
+      "actual": "6E96AEE3431C4D064FD94886829BC05CBBBBDFEF5A87B015DA0F9C3E7CBD7E89",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/inputs/vite-before.ts.txt",
+      "expected": "0CE95A0E3F413BAD7CB40A4B8FD9BC4ACCA199B675354398D380EA37FAE5A803",
+      "actual": "0CE95A0E3F413BAD7CB40A4B8FD9BC4ACCA199B675354398D380EA37FAE5A803",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/ai-review-fix-2.txt",
+      "expected": "2155A3295B08135903D365911DFE9EAF4535E638FFB1B556197197693CBDA948",
+      "actual": "2155A3295B08135903D365911DFE9EAF4535E638FFB1B556197197693CBDA948",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/ai-review-fix.txt",
+      "expected": "252478B9DB37AE4C3347400979671B244F571E07E2771FE897C99CAAECC8A2C5",
+      "actual": "252478B9DB37AE4C3347400979671B244F571E07E2771FE897C99CAAECC8A2C5",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/baseline.txt",
+      "expected": "8A45A21B50652CD661CD4D6E8EBBF66A2E72C0DD0071940FD0156BE916DFFC7F",
+      "actual": "8A45A21B50652CD661CD4D6E8EBBF66A2E72C0DD0071940FD0156BE916DFFC7F",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/benchmark-final.txt",
+      "expected": "22424FD255F60C7022D90C8BB5F47508D17D4D02B9C2EFCF8161850D010A89C2",
+      "actual": "22424FD255F60C7022D90C8BB5F47508D17D4D02B9C2EFCF8161850D010A89C2",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/build-delivery.txt",
+      "expected": "76030CFD2D182E7D0F35D93BE392FFB8168505857E05FBF06B93BF6DA83AB190",
+      "actual": "76030CFD2D182E7D0F35D93BE392FFB8168505857E05FBF06B93BF6DA83AB190",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/build-final.txt",
+      "expected": "B024604DC6B6013401910286B2D54A49A6BEB508BFCA4A7E3D45DE169DD00ADA",
+      "actual": "B024604DC6B6013401910286B2D54A49A6BEB508BFCA4A7E3D45DE169DD00ADA",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/build.txt",
+      "expected": "3A0F0D7446705E8428F3E4BC427863A798BCE212AF27C90AAE7CB0D262CF2DC3",
+      "actual": "3A0F0D7446705E8428F3E4BC427863A798BCE212AF27C90AAE7CB0D262CF2DC3",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/tests-delivery.txt",
+      "expected": "52851898A7EEC9A6B26B29360BDC3291A8485732B1AF16B57D2669CD391C6603",
+      "actual": "52851898A7EEC9A6B26B29360BDC3291A8485732B1AF16B57D2669CD391C6603",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/tests-final.txt",
+      "expected": "C90831E4B653E07C54B5B272CD95774EE2B4E203A85742DA5B2762DC0C0C0551",
+      "actual": "C90831E4B653E07C54B5B272CD95774EE2B4E203A85742DA5B2762DC0C0C0551",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/logs/tests.txt",
+      "expected": "AF49300F32A09CA3D8DAC6B8409B303A73057AFEB809837D6C6EF5A5D782BEFC",
+      "actual": "AF49300F32A09CA3D8DAC6B8409B303A73057AFEB809837D6C6EF5A5D782BEFC",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/01-ready.txt",
+      "expected": "8C2AEFF6AF83350A0D9884709119E66000B0FE732E8ABA738F941CEA60A2D0BB",
+      "actual": "8C2AEFF6AF83350A0D9884709119E66000B0FE732E8ABA738F941CEA60A2D0BB",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/02-sword-control-burst.txt",
+      "expected": "1A79A674A6D337B15FA96C6025A28BA7B89357983EA9BC74F0ACA82B3BADBC9C",
+      "actual": "1A79A674A6D337B15FA96C6025A28BA7B89357983EA9BC74F0ACA82B3BADBC9C",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/03-sword-exchange.txt",
+      "expected": "64E026CA7968C02CD2BC2FC9D5D3E5B64A7A5356836D7E20AD2CFD618B1C6A5E",
+      "actual": "64E026CA7968C02CD2BC2FC9D5D3E5B64A7A5356836D7E20AD2CFD618B1C6A5E",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/04-sword-shift-release.txt",
+      "expected": "1F4984301B98787B9CB7D2C5F46BAAADAC2F49FF402665F6F701660E6162632B",
+      "actual": "1F4984301B98787B9CB7D2C5F46BAAADAC2F49FF402665F6F701660E6162632B",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/05-sword-recover.txt",
+      "expected": "E830E8AD4CA4CD5BBE40F6D16249222DC33387C238EC9528F25981ED1659B1C7",
+      "actual": "E830E8AD4CA4CD5BBE40F6D16249222DC33387C238EC9528F25981ED1659B1C7",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/06-blur.txt",
+      "expected": "D184ECD796FCE53B54C89B53CD85968DDB771A3B69DAE1635FA295232F28A083",
+      "actual": "D184ECD796FCE53B54C89B53CD85968DDB771A3B69DAE1635FA295232F28A083",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/07-paused.txt",
+      "expected": "8D6C593862DD7A9EE6698B860CCDD1928B65B229EB03FA27FE0C9945A9CE01F6",
+      "actual": "8D6C593862DD7A9EE6698B860CCDD1928B65B229EB03FA27FE0C9945A9CE01F6",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/08-resume-recover.txt",
+      "expected": "85CEA07F5E22D8D8571D3C9F0A681C1291833A65A99C76885DEDA37483E1F9A6",
+      "actual": "85CEA07F5E22D8D8571D3C9F0A681C1291833A65A99C76885DEDA37483E1F9A6",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/observations/10-browser-stop.txt",
+      "expected": "43B8FA8368078C2249DACBB6762FCE3F23126DE391197EEE8048FCA18AE688EC",
+      "actual": "43B8FA8368078C2249DACBB6762FCE3F23126DE391197EEE8048FCA18AE688EC",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/README.md",
+      "expected": "E2418E62EA8D0640AF11088F2CCEE3B1D128C7A522B20D38F06A0347B1BB6899",
+      "actual": "E2418E62EA8D0640AF11088F2CCEE3B1D128C7A522B20D38F06A0347B1BB6899",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/reproduce-benchmark.cjs",
+      "expected": "3997D2A9836A3E03E3F7CA89E4B06769DAF480803FE5C8FA8EFAF4502C658876",
+      "actual": "3997D2A9836A3E03E3F7CA89E4B06769DAF480803FE5C8FA8EFAF4502C658876",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/screenshots/01-ready.jpg",
+      "expected": "DDC8266E69644BF0B677407A4D498282A9EBB40AB83567E0E0317018309C855F",
+      "actual": "DDC8266E69644BF0B677407A4D498282A9EBB40AB83567E0E0317018309C855F",
+      "match": true
+    },
+    {
+      "path": "docs/qa/duel-training-20261021/screenshots/02-sword-exchange.jpg",
+      "expected": "C95CA095CA6DF49D26B50E93A3AFEA27DE080B5F3020DE27AB439BD290B7F83E",
+      "actual": "C95CA095CA6DF49D26B50E93A3AFEA27DE080B5F3020DE27AB439BD290B7F83E",
+      "match": true
+    }
+  ],
+  "protectedMain": [
+    {
+      "path": "D:\\agyGame\\AGENTS.md",
+      "expected": "606C36CA9D446969E5245A7F26F7C740747B2FA63A730FF04D1403DE215C5139",
+      "actual": "606C36CA9D446969E5245A7F26F7C740747B2FA63A730FF04D1403DE215C5139",
+      "match": true
+    },
+    {
+      "path": "D:\\agyGame\\交接.html",
+      "expected": "846C72533CC81EA3D505FE737F60DD3696A912ED123A141CC43460491986918A",
+      "actual": "846C72533CC81EA3D505FE737F60DD3696A912ED123A141CC43460491986918A",
+      "match": true
+    }
+  ],
+  "currentTaskSha256": "AB8562B2655A9E61F8DA2EDCA213F8D74729389A067E5FDA1DFD2C8E5B9C81EB",
+  "codeReviewReceiptSha256": "BFADD785EE3A4734B05BE89B02786397F559FED41476FEDAC0DC64C443A2AB97",
+  "overall": "HELD"
+}

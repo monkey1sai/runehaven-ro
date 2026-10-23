@@ -1,0 +1,36 @@
+Browser tab: 1345573774, Title: "Runehaven · 六素質 PvP 練習", URL: "http://127.0.0.1:5186/combat.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 197, 246-248
+~				11 pop up button (disabled, collapsed, settable) 你的職業, Value: 法師 · 雙學派施法, ID: job, Secondary Actions: Expand
+~			15 button 繼續練習, ID: start
+~			224 text 已暫停
+~			225 text 0.1 / 120 秒
+~				229 text 公共冷卻 1.4s
+~				230 text 寒冰 · 剩餘 1.8 秒
+~					236 text 已暫停
+~					237 text 移動已釋放。按「繼續練習」返回。
+~				43 button (disabled) 1 寒冰 消耗 200 · 公共 1.4s, ID: skill-1
+~					240 text 消耗 200 · 公共 1.4s
+~				47 button (disabled) 2 火焰 消耗 250 · 公共 1.4s, ID: skill-2
+~					242 text 消耗 250 · 公共 1.4s
+~					245 text T
++					246 text  普攻：關
++				247 text 本局 base STR1 / AGI1 / VIT1 / INT1 / DEX40 / LUK1 · 普攻 1498ms · 對手命中率 98.2%／暴擊 1.1% · 物防 0.09%／魔防 0.19% · RNG 0
++			248 text 已暫停。按「繼續練習」回到戰鬥。
++				249 text 畫面回呼 9.0 FPS · p95 1000.1ms · 本頁處理均值 1.7ms · 180 樣本
+~			77 pop up button (disabled, collapsed, settable) 同成本模板, Value: DEX 命中／讀條, ID: preset, Secondary Actions: Expand
+~				88 stepper (disabled, settable, integer) STR, Value: 1, ID: stat-str
+~				91 stepper (disabled, settable, integer) AGI, Value: 1, ID: stat-agi
+~				94 stepper (disabled, settable, integer) VIT, Value: 1, ID: stat-vit
+~				97 stepper (disabled, settable, integer) INT, Value: 1, ID: stat-int
+~				100 stepper (disabled, settable, integer) DEX, Value: 40, ID: stat-dex
+~				103 stepper (disabled, settable, integer) LUK, Value: 1, ID: stat-luk
+~			105 button (disabled) 套用配點並建立新局, ID: apply-build
++			250 text 尚未下令 · 怒氣 1000 · 打斷就緒 · 本機行為
++				251 container
++					252 text 0.0s 你開始寒冰
++				253 container
++					254 text 0.0s 你施法取消：主動取消
++				255 container
++					256 text 0.0s 你開始寒冰
+The focused UI element is 15 button 繼續練習, ID: start

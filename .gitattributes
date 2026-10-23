@@ -35,3 +35,82 @@ assets_raw/**/.gitkeep text eol=lf !filter !diff !merge
 *.psd filter=lfs diff=lfs merge=lfs -text
 *.fbx filter=lfs diff=lfs merge=lfs -text
 *.glb filter=lfs diff=lfs merge=lfs -text
+*.uasset filter=lfs diff=lfs merge=lfs -text
+*.umap filter=lfs diff=lfs merge=lfs -text
+# Frozen pre-delivery evidence: preserve original bytes and manifest hashes.
+docs/qa/combat-greybox-20261021/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/duel-training-20261021/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/six-stat-chrome-final-20261021/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/six-stat-pvp-20261021/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/source-sandbox-20261021/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/terrain-study-20261022/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-controls-20261022/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-duel-design-20261022/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-duel-v2-20261023/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-forest-foundation-20261022/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-long-duel-20261023/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-rules-2a-20261022/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-rules-2b-20261022/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-scene-combat-3a-20261022/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Large immutable evidence and native assets use LFS; reports remain readable.
+unreal/Runehaven/SourceData/combat-fixtures.json filter=lfs diff=lfs merge=lfs -text
+docs/qa/combat-greybox-20261021/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/combat-greybox-20261021/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/combat-greybox-20261021/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/duel-training-20261021/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/duel-training-20261021/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/duel-training-20261021/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/six-stat-chrome-final-20261021/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/six-stat-chrome-final-20261021/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/six-stat-chrome-final-20261021/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/six-stat-pvp-20261021/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/six-stat-pvp-20261021/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/six-stat-pvp-20261021/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/source-sandbox-20261021/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/source-sandbox-20261021/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/source-sandbox-20261021/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/terrain-study-20261022/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/terrain-study-20261022/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/terrain-study-20261022/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-controls-20261022/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-controls-20261022/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-controls-20261022/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-duel-design-20261022/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-duel-design-20261022/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-duel-design-20261022/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-duel-v2-20261023/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-duel-v2-20261023/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-duel-v2-20261023/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-forest-foundation-20261022/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-forest-foundation-20261022/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-forest-foundation-20261022/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-long-duel-20261023/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-long-duel-20261023/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-long-duel-20261023/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-rules-2a-20261022/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-rules-2a-20261022/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-rules-2a-20261022/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-rules-2b-20261022/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-rules-2b-20261022/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-rules-2b-20261022/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-scene-combat-3a-20261022/**/*.png filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-scene-combat-3a-20261022/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-scene-combat-3a-20261022/**/*.dll filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-long-duel-20261023/**/combat-fixtures.json filter=lfs diff=lfs merge=lfs -text
+docs/qa/unreal-long-duel-20261023/visible-six/bout-*.json filter=lfs diff=lfs merge=lfs -text
+# Preserve additional frozen research receipts and native configuration bytes.
+docs/research/wow-balance-skills-leveling-20261021/inputs/cached-source-manifest.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/research/wow-balance-skills-leveling-20261021/inputs/level-player-source.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/research/wow-balance-skills-leveling-20261021/manifest.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unreal/Runehaven/.vsconfig -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unreal/Runehaven/Config/DefaultEngine.ini -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+unreal/Runehaven/Config/DefaultInput.ini -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+# Keep source hashes portable across Windows and Linux checkouts.
+unreal/**/*.cpp text eol=lf
+unreal/**/*.h text eol=lf
+unreal/**/*.cs text eol=lf
+unreal/**/*.uproject text eol=lf
+unreal/Runehaven/Config/DefaultGame.ini text eol=lf
+tools/terrain/*.py text eol=lf
+tools/unreal/*.py text eol=lf
+tools/terrain/launch_unreal_forest.ps1 text eol=lf

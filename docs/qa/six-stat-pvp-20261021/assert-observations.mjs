@@ -1,0 +1,17 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
+const str=read('str-observation.txt'),combat=read('combat-observation.txt'),dex=read('dex-cast-observation.txt'),move=read('movement-observation.txt'),los=read('los-observation.txt'),foreground=read('foreground-observation.txt');
+assert.match(str,/STR40 \/ AGI1 \/ VIT1/);
+assert.match(str,/減傷 50%/);
+assert.match(str,/普攻：開/);
+assert.match(combat,/你 → 對手：110 傷害/);
+assert.match(combat,/優先打斷 · 怒氣 900/);
+assert.match(dex,/DEX40/);
+assert.match(dex,/button \(disabled\) 套用配點/);
+assert.match(dex,/施法取消：主動取消/);
+assert.match(move,/施法取消：移動/);
+assert.match(los,/柱子遮擋視線，換個角度/);
+assert.match(foreground,/60\.0 FPS · p95 16\.8ms/);
+assert.match(foreground,/HP 0 \/ 2333/);
+console.log(JSON.stringify({status:'PASS',scope:'12 assertions on saved visible AX observations only; not full browser acceptance',assertions:12},null,2));

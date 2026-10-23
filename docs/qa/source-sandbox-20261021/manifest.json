@@ -1,0 +1,142 @@
+{
+  "base": "bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f",
+  "candidate": "uncommitted isolated worktree",
+  "createdAt": "2026-10-21T10:29:35.0016894Z",
+  "files": [
+    {
+      "path": "docs/current_task.md",
+      "sha256": "e88e97cf919d104f4ff78093b36c9f31c4db4a90e66f8290ca02fff5211350b1",
+      "bytes": 37312
+    },
+    {
+      "path": "docs/gdd/09_source_study.md",
+      "sha256": "56a3e74396b412f36474bbc953751314c869b6686f5e2adc1509c03e22670cb6",
+      "bytes": 2625
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/build.txt",
+      "sha256": "3b76227c3b3b4c62a47b44d6a4424eeff1591e0baa744efbb6133ac8efc77f4c",
+      "bytes": 1601
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/combat.png",
+      "sha256": "8fec0c81e315bbdee2a129b6b8b32f0d082b4c5efcea65f911857a9fd18babce",
+      "bytes": 65699
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/combinations.png",
+      "sha256": "9c1d718ac6d7532ced3c57acb7331e61a57bbc6b6d96f2eaa95c7b07ada72eaa",
+      "bytes": 84365
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/inputs/current-task-before.md",
+      "sha256": "c7d00317abe538ab86d5bf1f3b56d3dab8e779cacc69440faddcebf9e65e03fe",
+      "bytes": 34643
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/jev-authorization.md",
+      "sha256": "0d121000efc1e1db1f73800563e027db8caf511826d34391959bc752550e010c",
+      "bytes": 2354
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/jev-historical_ready-8366470c-b5c0-4663-b1fc-2c6c84adefe5.json",
+      "sha256": "3ca351172bb9bc2689bab0eb29a37092da63bb22f6cede1b67b6ed3bb3d93645",
+      "bytes": 610
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/jev-sandbox_ready-23398727-4b91-4eb7-a0a8-4c226606e20a.json",
+      "sha256": "8bfa002fbadca1495db69dcef5b986fbe90c03a1e74bed10d0071fd9d87a1196",
+      "bytes": 608
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/README.md",
+      "sha256": "b30c5e9e0577cf8e0a248bd3ebe9394600b0c7e146d7d09d1ce82cd7b7bba115",
+      "bytes": 3544
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/ready.png",
+      "sha256": "c7852e5d744dc114dae7e28320efa6d064a84ec5a90d4c401e35b228c7cc5e70",
+      "bytes": 64312
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/stats.png",
+      "sha256": "3c0dde228babf8249e1ac77780543de8a20772bb9eca55b3d70b42ab2db9472c",
+      "bytes": 70485
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/tools-test.txt",
+      "sha256": "922f35541ab2716753f585bf3cb9ad07df4ff691493ce6ec2f03350a4d75e118",
+      "bytes": 3165
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/visible-assertions.json",
+      "sha256": "58cc04ae2d45363924dc6d537bcb69a5b0955155090c679b9509345eb7d02909",
+      "bytes": 345
+    },
+    {
+      "path": "docs/qa/source-sandbox-20261021/vitest.txt",
+      "sha256": "51e1da1e876b514350e90b3847c3cfb96d955690338e14a8e30315a2ea664c11",
+      "bytes": 3089
+    },
+    {
+      "path": "docs/research/jev-images-20261021.md",
+      "sha256": "eb787fdd2f7059ccf30e0a6c3db3bc402c8aeb8b2a53ff4f5899d8dc26c3a398",
+      "bytes": 4286
+    },
+    {
+      "path": "docs/research/six-stats-20261021.md",
+      "sha256": "3d651f6e7f6e2e8f930535abf18ef4ff269304064b977b2e1b0e8959eb63f36b",
+      "bytes": 6618
+    },
+    {
+      "path": "index.html",
+      "sha256": "fd7ef57e0b7e9c026dd8dd35d281bc3ef92a7352f200596422829fba1c7c0ca4",
+      "bytes": 9531
+    },
+    {
+      "path": "package.json",
+      "sha256": "e5a67d93ee91a6744e4221f28afb47b88eb04e7ce99a88c9ee2d01fa682d8fda",
+      "bytes": 879
+    },
+    {
+      "path": "source-study.html",
+      "sha256": "953d09f78c4ce1b269379ef344eaaf74aef82401f6da8a2657d277f408f37002",
+      "bytes": 5322
+    },
+    {
+      "path": "src/systems/sourceStudy/index.ts",
+      "sha256": "603821cf02bf42e8648adff3be7b0b77352b5cdda25535de863ac185c48eea88",
+      "bytes": 11873
+    },
+    {
+      "path": "src/ui/source-study/main.ts",
+      "sha256": "1621f2cc8df93c8fdeb074201542abf3e42e3435e4ee4b837ca5ea57669dbf41",
+      "bytes": 7708
+    },
+    {
+      "path": "src/ui/source-study/style.css",
+      "sha256": "b0bdb0b7951b7cb54614632aaa7e3d24f44938b98ff29b65bf9ddc76ea6e765d",
+      "bytes": 3249
+    },
+    {
+      "path": "tests/unit/sourceStudy.test.ts",
+      "sha256": "389c40c1f04393b0b4939b38ae30a52a953dc4ffd307ce1963393491c614a044",
+      "bytes": 9647
+    },
+    {
+      "path": "tools/jev/image-acceptance.mjs",
+      "sha256": "601fdd303c2c27a0c8e7bb65250da6329b35c90e61cf770cd5faa8ce50751292",
+      "bytes": 6140
+    },
+    {
+      "path": "tools/jev/test-image-acceptance.mjs",
+      "sha256": "aadcdd68f08d854d1337cbfc853f1001bebcd1866338f713e38e45ce4783e9ae",
+      "bytes": 2483
+    },
+    {
+      "path": "vite.config.ts",
+      "sha256": "0ce95a0e3f413bad7cb40a4b8fd9bc4acca199b675354398d380ea37fae5a803",
+      "bytes": 294
+    }
+  ]
+}

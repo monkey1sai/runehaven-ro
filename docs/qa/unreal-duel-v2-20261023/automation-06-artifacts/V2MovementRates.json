@@ -1,0 +1,74 @@
+[
+	{
+		"requestedFpsCap": 30,
+		"observedFps": 29.966533232488604,
+		"case": 0,
+		"distanceCm": 200,
+		"x": 0,
+		"y": -100
+	},
+	{
+		"requestedFpsCap": 30,
+		"observedFps": 29.992273875555043,
+		"case": 1,
+		"distanceCm": 199.99999999999997,
+		"x": 141.42135623730948,
+		"y": -158.57864376269049
+	},
+	{
+		"requestedFpsCap": 30,
+		"observedFps": 29.948273311054393,
+		"case": 2,
+		"distanceCm": 169.90000009536743,
+		"x": 0,
+		"y": -130.09999990463257
+	},
+	{
+		"requestedFpsCap": 60,
+		"observedFps": 59.958752754633572,
+		"case": 0,
+		"distanceCm": 200,
+		"x": 0,
+		"y": -100
+	},
+	{
+		"requestedFpsCap": 60,
+		"observedFps": 59.956017916593936,
+		"case": 1,
+		"distanceCm": 199.99999999999997,
+		"x": 141.42135623730948,
+		"y": -158.57864376269049
+	},
+	{
+		"requestedFpsCap": 60,
+		"observedFps": 59.954849540519206,
+		"case": 2,
+		"distanceCm": 169.90000009536743,
+		"x": 0,
+		"y": -130.09999990463257
+	},
+	{
+		"requestedFpsCap": 144,
+		"observedFps": 143.80413312144782,
+		"case": 0,
+		"distanceCm": 200,
+		"x": 0,
+		"y": -100
+	},
+	{
+		"requestedFpsCap": 144,
+		"observedFps": 143.76040656172466,
+		"case": 1,
+		"distanceCm": 199.99999999999997,
+		"x": 141.42135623730948,
+		"y": -158.57864376269049
+	},
+	{
+		"requestedFpsCap": 144,
+		"observedFps": 143.76748306242135,
+		"case": 2,
+		"distanceCm": 169.90000009536743,
+		"x": 0,
+		"y": -130.09999990463257
+	}
+]

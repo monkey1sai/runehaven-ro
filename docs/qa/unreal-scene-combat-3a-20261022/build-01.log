@@ -1,0 +1,437 @@
+Log started at 10/23/2026 10:06:44 (2026-10-23T02:06:44Z)
+Resolved project argument D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject
+No config file at C:\ProgramData\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\AppData\Local\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+No config file at C:\Users\IOT\Documents\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Configuration will be read from:
+  C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Roaming\Unreal Engine\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Saved\UnrealBuildTool\BuildConfiguration.xml
+Reading configuration file from cache (D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\XmlConfigCache.bin): C:\Users\IOT\AppData\Local\UnrealEngine\Intermediate\Build\UnrealBuildTool.Env.BuildConfiguration.xml
+Setting temp directory to 'C:\Users\IOT\AppData\Local\Temp\UnrealBuildTool\a1aafa2e'
+    Registering build platform: UnrealBuildTool.AndroidPlatformFactory
+    Registering build platform: UnrealBuildTool.IOSPlatformFactory
+    Registering build platform: UnrealBuildTool.LinuxPlatformFactory
+    Registering build platform: UnrealBuildTool.MacPlatformFactory
+    Registering build platform: UnrealBuildTool.TVOSPlatformFactory
+    Registering build platform: UnrealBuildTool.WindowsPlatformFactory
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (1)
+Found Windows 10 SDK root at C:\Program Files (x86)\Windows Kits\10 (2)
+Found Windows 10 SDK version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Found Universal CRT version 10.0.26100.0 at C:\Program Files (x86)\Windows Kits\10
+Win64 Installed SDK(s): MinVersion_Sdk=10.0.19041.0, MaxVersion_Sdk=10.9.99999.0, CurrentVersion_Sdk=10.0.26100.0, Version_AutoSdk=10.0.22621.0, CurrentVersion_AutoSdk=
+        Registering build platform: Win64 - buildable: True
+    Registering build platform: UnrealBuildTool.VisionOSPlatformFactory
+Command line: "D:\Epic Games\UE_5.8\UE_5.8\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -gather -WaitMutex -NoHotReload -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Deleting old log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log-backup-2026.10.22-09.15.53.txt
+Deleting old log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log-backup-2026.10.22-09.15.53.json
+
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5Rules.dll: File is installed
+Skipping D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\BuildRules\UE5ProgramRules.dll: File is installed
+Invalidating makefile for RunehavenEditor (source file added)
+Compiler: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe
+Linker: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Library Manager: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\link.exe
+Resource Compiler: C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\rc.exe
+Resource Converter: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cvtres.exe
+Using EngineIncludeOrderVersion.Unreal5_8 for target RunehavenEditor.Target.cs
+Building UnrealEditor - RunehavenEditor - Win64 - Development
+VerseVMBytecodeGenerator.Generate, generating CPP headers in: 'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodeOps.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMBytecodesAndCaptures.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMMakeCapturesFuncs.gen.h'
+	Writing out generated header file. Changed:False Path:'D:\Epic Games\UE_5.8\UE_5.8\Engine\Intermediate\Build\Win64\UnrealEditor\Inc\CoreUObject\VerseVMBytecode\VVMCaptureSwitch.gen.h'
+UnrealHeaderTool needs to run because module Runehaven had different hash than what was found in timestamps file
+Found 5 shared PCH headers (listed in order of preference):
+	UnrealEd
+	Engine
+	Slate
+	CoreUObject
+	Core
+Parsing headers for RunehavenEditor
+  Running Internal UnrealHeaderTool D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\RunehavenEditor\RunehavenEditor.uhtmanifest -WarningsAsErrors -installed
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\Module.Runehaven.gen.cpp: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\Module.Runehaven.gen.cpp.old.
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\LiveCodingInfo.json: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\LiveCodingInfo.json.old.
+UHT compiled-in object format Default
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib.rsp: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib.rsp.old.
+Updating D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.dll.rsp: contents have changed. Saving previous version to D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.dll.rsp.old.
+Step - Parse Headers
+Reading engine version from file: D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Launch\Resources\Version.h
+Got engine version 5.8.4
+Step - Populate symbol table
+Step - Exports
+       Exporter Stats skipped
+       Exporter Json skipped
+       Running exporter CodeGen
+UHT processed RunehavenEditor in 12.2397541 seconds (5 generated files written)
+Checking for live coding mutex: Global\LiveCoding_D++Epic Games+UE_5.8+UE_5.8+Engine+Binaries+Win64+UnrealEditor.exe
+Deleting outdated item: D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Binaries\Win64\UnrealEditor-Runehaven.pdb
+Deleting outdated item: D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\x64\UnrealEditor\Development\Runehaven\UnrealEditor-Runehaven.lib
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 9 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 57.17 GB/135.06 GB committed
+  UBA Storage capacity 40 GB
+  UBA RootDir C:\ProgramData\Epic\UnrealBuildAccelerator
+Cache bucket 3585043502 used. Action: Compile [x64] DuelScene.cpp ()
+Cache bucket 1707363179 used. Action: Compile [x64] Module.Runehaven.gen.cpp ()
+Cache bucket 416513229 used. Action: Link [x64] UnrealEditor-Runehaven.dll ()
+All processes queued
+[1/9] Compile [x64] DuelScene.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(143,21): error C3535: ￧ﾄﾡ￦ﾳﾕ￦ﾎﾨ￧ﾮﾗ 'const auto *' (￤ﾾﾆ￨ﾇﾪ 'TObjectPtr<APawn>') ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ
+    const auto* Pawn=PC?PC->GetPawn():nullptr;
+                    ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(143,21): error C2440: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'TObjectPtr<APawn>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const <error type> *'
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(143,21): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(144,138): error C2664: 'bool UDuelSceneComponent::HasLineOfSight(const AActor *,const AActor *) const': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const <error type> *' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const AActor *'
+    return Enemy&&Pawn&&FVector::Dist2D(Pawn->GetActorLocation(),Enemy->GetActorLocation())<=GetDefault<UDuelSceneSettings>()->VisionCm&&HasLineOfSight(Pawn,Enemy);
+                                                                                                                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(144,153): note: ￦ﾌﾇ￥ﾐﾑ￧ﾚﾄ￥ﾞﾋ￥ﾈﾥ￦ﾲﾒ￦ﾜﾉ￧ﾛﾸ￩ﾗﾜ; ￨ﾽﾉ￦ﾏﾛ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ reinterpret_cast￣ﾀﾁC-Style ￨ﾽﾉ￦ﾏﾛ￦ﾈﾖ￥ﾰﾏ￦ﾋﾬ￨ﾙﾟ￥ﾅﾧ￧ﾚﾄ￥ﾇﾽ￥ﾼﾏ￦ﾨﾣ￥ﾼﾏ￨ﾽﾉ￦ﾏﾛ
+    return Enemy&&Pawn&&FVector::Dist2D(Pawn->GetActorLocation(),Enemy->GetActorLocation())<=GetDefault<UDuelSceneSettings>()->VisionCm&&HasLineOfSight(Pawn,Enemy);
+                                                                                                                                                        ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(135,27): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::HasLineOfSight' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+bool UDuelSceneComponent::HasLineOfSight(const AActor* A,const AActor* B) const
+                          ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(144,138): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const <error type> *, const TObjectPtr<AForestCharacter>)' ￦ﾙﾂ
+    return Enemy&&Pawn&&FVector::Dist2D(Pawn->GetActorLocation(),Enemy->GetActorLocation())<=GetDefault<UDuelSceneSettings>()->VisionCm&&HasLineOfSight(Pawn,Enemy);
+                                                                                                                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(148,21): error C3535: ￧ﾄﾡ￦ﾳﾕ￦ﾎﾨ￧ﾮﾗ 'const auto *' (￤ﾾﾆ￨ﾇﾪ 'TObjectPtr<APawn>') ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ
+    const auto* Pawn=Actor==TEXT("player")?PC->GetPawn():Enemy.Get();
+                    ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(148,21): error C2440: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'TObjectPtr<APawn>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'const <error type> *'
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(148,21): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(179,16): error C3535: ￧ﾄﾡ￦ﾳﾕ￦ﾎﾨ￧ﾮﾗ 'auto *' (￤ﾾﾆ￨ﾇﾪ 'TObjectPtr<APawn>') ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ
+        auto* A=Actor==TEXT("player")?PC->GetPawn():Enemy.Get();auto* T=Actor==TEXT("player")?Enemy.Get():PC->GetPawn();
+               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(179,16): error C2440: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'TObjectPtr<APawn>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ '<error type> *'
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(179,16): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(179,72): error C3535: ￧ﾄﾡ￦ﾳﾕ￦ﾎﾨ￧ﾮﾗ 'auto *' (￤ﾾﾆ￨ﾇﾪ 'TObjectPtr<APawn>') ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ
+        auto* A=Actor==TEXT("player")?PC->GetPawn():Enemy.Get();auto* T=Actor==TEXT("player")?Enemy.Get():PC->GetPawn();
+                                                                       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(179,72): error C2440: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'TObjectPtr<APawn>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ '<error type> *'
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(179,72): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(230,128): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    if(PlayerTint)PlayerTint->SetVectorParameterValue(TEXT("BaseColor"),PlayerFlash>0?FLinearColor(2,2,2):FLinearColor(.12,.45,.55));
+                                                                                                                               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(230,124): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    if(PlayerTint)PlayerTint->SetVectorParameterValue(TEXT("BaseColor"),PlayerFlash>0?FLinearColor(2,2,2):FLinearColor(.12,.45,.55));
+                                                                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(230,120): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    if(PlayerTint)PlayerTint->SetVectorParameterValue(TEXT("BaseColor"),PlayerFlash>0?FLinearColor(2,2,2):FLinearColor(.12,.45,.55));
+                                                                                                                       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(231,124): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    if(EnemyTint)EnemyTint->SetVectorParameterValue(TEXT("BaseColor"),EnemyFlash>0?FLinearColor(2,2,2):FLinearColor(.7,.22,.12));
+                                                                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(231,120): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    if(EnemyTint)EnemyTint->SetVectorParameterValue(TEXT("BaseColor"),EnemyFlash>0?FLinearColor(2,2,2):FLinearColor(.7,.22,.12));
+                                                                                                                       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(231,117): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    if(EnemyTint)EnemyTint->SetVectorParameterValue(TEXT("BaseColor"),EnemyFlash>0?FLinearColor(2,2,2):FLinearColor(.7,.22,.12));
+                                                                                                                    ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(295,44): error C2664: 'bool UNavigationSystemV1::NavigationRaycast(UObject *,const FVector &,const FVector &,FVector &,TSubclassOf<UNavigationQueryFilter>,AController *)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'const UDuelSceneComponent *' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'UObject *'
+    FVector NavHit;if(UNavigationSystemV1::NavigationRaycast(this,A->GetNavAgentLocation(),Ground.Location,NavHit))return false;
+                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(295,62): note: ￨ﾽﾉ￦ﾏﾛ￩ﾁﾺ￥ﾤﾱ￩ﾙﾐ￥ﾮﾚ￨ﾩﾞ
+    FVector NavHit;if(UNavigationSystemV1::NavigationRaycast(this,A->GetNavAgentLocation(),Ground.Location,NavHit))return false;
+                                                             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\NavigationSystem\Public\NavigationSystem.h(548,35): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UNavigationSystemV1::NavigationRaycast' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+	static NAVIGATIONSYSTEM_API bool NavigationRaycast(UObject* WorldContextObject, const FVector& RayStart, const FVector& RayEnd, FVector& HitLocation, TSubclassOf<UNavigationQueryFilter> FilterClass = {}, AController* Querier = NULL);
+	                                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(295,44): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const UDuelSceneComponent *, FVector, FVector, FVector)' ￦ﾙﾂ
+    FVector NavHit;if(UNavigationSystemV1::NavigationRaycast(this,A->GetNavAgentLocation(),Ground.Location,NavHit))return false;
+                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(300,59): error C3535: ￧ﾄﾡ￦ﾳﾕ￦ﾎﾨ￧ﾮﾗ 'auto *' (￤ﾾﾆ￨ﾇﾪ 'TObjectPtr<APawn>') ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ
+    const auto* Plan=ShiftDestinations.Find(Actor);auto* A=Actor==TEXT("player")?PC->GetPawn():Enemy.Get();if(!Plan||!A)return;
+                                                          ^
+ Compile [x64] DuelScene.cpp [NoUba]: Exited with error code 2 . The build will fail.
+ Compile [x64] DuelScene.cpp [NoUba]: WorkingDirectory D:\Epic Games\UE_5.8\UE_5.8\Engine\Source
+ Compile [x64] DuelScene.cpp [NoUba]: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe @"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelScene.cpp.obj.rsp" 
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(300,59): error C2440: '￦ﾭﾣ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ': ￧ﾄﾡ￦ﾳﾕ￧ﾔﾱ 'TObjectPtr<APawn>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ '<error type> *'
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.cpp(300,59): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+[2/9] Compile [x64] ForestGame.cpp [NoUba]
+[3/9] Compile [x64] ForestControlTests.cpp [NoUba]
+ Compile [x64] Module.Runehaven.gen.cpp [NoUba]: Exited with error code 2 . The build will fail.
+ Compile [x64] Module.Runehaven.gen.cpp [NoUba]: WorkingDirectory D:\Epic Games\UE_5.8\UE_5.8\Engine\Source
+ Compile [x64] Module.Runehaven.gen.cpp [NoUba]: C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe @"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/Module.Runehaven.gen.cpp.obj.rsp" 
+[4/9] Compile [x64] Module.Runehaven.gen.cpp [NoUba]
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\UniquePtr.h(63,3): error C4150: ￥ﾈﾪ￩ﾙﾤ￦ﾌﾇ￥ﾐﾑ￤ﾸﾍ￥ﾮﾌ￦ﾕﾴ￩ﾡﾞ￥ﾞﾋ 'FDuelV1Session' ￧ﾚﾄ￦ﾌﾇ￦ﾨﾙ; ￦ﾲﾒ￦ﾜﾉ￨ﾧﾣ￦ﾧﾋ￥ﾇﾽ￥ﾼﾏ￥ﾏﾯ￥ﾑﾼ￥ﾏﾫ
+		delete Ptr;
+		^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(10,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'FDuelV1Session' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class FDuelV1Session;
+      ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\UniquePtr.h(63,3): note: ￧ﾯﾄ￦ﾜﾬ￥ﾅﾷ￧ﾏﾾ￥ﾌﾖ￥ﾅﾧ￥ﾮﾹ (￩ﾦﾖ￥ﾅﾈ￦ﾘﾯ￦ﾜﾀ￨ﾈﾊ￧ﾚﾄ) ￦ﾘﾯ
+		delete Ptr;
+		^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(90,32): note: ￨ﾫﾋ￥ﾏﾃ￨ﾀﾃ￦ﾭﾣ￥ﾜﾨ￩ﾀﾲ￨ﾡﾌ￧ﾷﾨ￨ﾭﾯ￧ﾚﾄ ￩ﾡﾞ￥ﾈﾥ ￦ﾨﾣ￦ﾝ﾿ ￥ﾅﾷ￧ﾏﾾ￥ﾌﾖ 'TUniquePtr<FDuelV1Session,TDefaultDelete<T>>'
+        with
+        [
+            T=FDuelV1Session
+        ]
+    TUniquePtr<FDuelV1Session> Session;
+                               ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\UniquePtr.h(97,28): note: ￨ﾫﾋ￥ﾏﾃ￨ﾀﾃ￦ﾭﾣ￥ﾜﾨ￩ﾀﾲ￨ﾡﾌ￧ﾷﾨ￨ﾭﾯ￧ﾚﾄ ￩ﾡﾞ￥ﾈﾥ ￦ﾨﾣ￦ﾝ﾿ ￥ﾅﾷ￧ﾏﾾ￥ﾌﾖ 'TDefaultDelete<T>'
+        with
+        [
+            T=FDuelV1Session
+        ]
+class TUniquePtr : private Deleter
+                           ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\UniquePtr.h(50,7): note: ￧ﾷﾨ￨ﾭﾯ ￩ﾡﾞ￥ﾈﾥ ￦ﾨﾣ￦ﾝ﾿ ￦ﾈﾐ￥ﾓﾡ￥ﾇﾽ￥ﾼﾏ 'void TDefaultDelete<T>::operator ()(T *) const' ￦ﾜﾟ￩ﾖﾓ
+        with
+        [
+            T=FDuelV1Session
+        ]
+	void operator()(T* Ptr) const
+	     ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Templates\UniquePtr.h(242,15): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'TUniquePtr<FDuelV1Session,TDefaultDelete<T>>::~TUniquePtr' ￤ﾸﾭ 'TDefaultDelete<T>::operator ()' ￧ﾚﾄ￧ﾬﾬ￤ﾸﾀ￥ﾀﾋ￥ﾏﾃ￨ﾀﾃ
+        with
+        [
+            T=FDuelV1Session
+        ]
+		GetDeleter()(Ptr);
+		            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Intermediate\Build\Win64\UnrealEditor\Inc\Runehaven\UHT\DuelScene.gen.cpp(275,1): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::UDuelSceneComponent' ￤ﾸﾭ 'TUniquePtr<FDuelV1Session,TDefaultDelete<T>>::~TUniquePtr' ￧ﾚﾄ￧ﾬﾬ￤ﾸﾀ￥ﾀﾋ￥ﾏﾃ￨ﾀﾃ
+        with
+        [
+            T=FDuelV1Session
+        ]
+DEFINE_VTABLE_PTR_HELPER_CTOR_NS(, UDuelSceneComponent);
+^
+[5/9] Compile [x64] ForestTests.cpp [NoUba]
+[6/9] Compile [x64] DuelSceneHUD.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,44): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,39): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,35): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                  ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,30): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,62): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,58): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,54): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                     ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,80): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                                               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,76): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,72): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                                       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,98): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                                                                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,94): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(62,90): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    const FLinearColor Panel(.015,.04,.045,.91),Gold(.98,.84,.44),Mint(.35,.94,.8),Muted(.63,.74,.76);
+                                                                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(67,78): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    {Rect(FBox2D(FVector2D(X,Y),FVector2D(X+Width,Y+10)),FLinearColor(.1,.15,.17));Rect(FBox2D(FVector2D(X,Y),FVector2D(X+Width*FMath::Clamp(Ratio,0.0,1.0),Y+10)),Color);};
+                                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(67,74): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    {Rect(FBox2D(FVector2D(X,Y),FVector2D(X+Width,Y+10)),FLinearColor(.1,.15,.17));Rect(FBox2D(FVector2D(X,Y),FVector2D(X+Width*FMath::Clamp(Ratio,0.0,1.0),Y+10)),Color);};
+                                                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(67,71): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    {Rect(FBox2D(FVector2D(X,Y),FVector2D(X+Width,Y+10)),FLinearColor(.1,.15,.17));Rect(FBox2D(FVector2D(X,Y),FVector2D(X+Width*FMath::Clamp(Ratio,0.0,1.0),Y+10)),Color);};
+                                                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(69,77): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    Text(TEXT("WASD / ground click: move    Right drag: orbit"),40,64,Muted,.82);
+                                                                            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(70,79): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    Text(TEXT("Wheel: zoom    Home: reset    Esc / Enter: pause"),40,86,Muted,.82);
+                                                                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(71,82): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    Text(TEXT("Tab / click: select    X: cancel    T: auto attack"),40,108,Muted,.82);
+                                                                                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(72,159): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    Text(FString::Printf(TEXT("F2: flow %s    F6: partner attacks %s"),PC->IsLightEnabled()?TEXT("ON"):TEXT("OFF"),bDrill?TEXT("ON"):TEXT("OFF")),40,140,Mint,.82);
+                                                                                                                                                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(75,154): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        const auto R=L.Prepare();Rect(R,Panel);Text(Phase==TEXT("ready")?TEXT("PREPARE YOUR TRAINING"):TEXT("ROUND FINISHED"),R.Min.X+22,R.Min.Y+18,Gold,1.12);
+                                                                                                                                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(78,131): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        Text(FString::Printf(TEXT("%s 40 / other stats 1    135 points    120 seconds"),Stats[Preset]),R.Min.X+22,R.Min.Y+83,Mint,.86);
+                                                                                                                                  ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(79,110): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        Text(TEXT("Partner is stationary. F6 enables a fixed practice attack."),R.Min.X+22,R.Min.Y+112,Muted,.78);
+                                                                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(81,90): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12,.36,.32):FLinearColor(.08,.14,.16));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
+                                                                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(81,86): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12,.36,.32):FLinearColor(.08,.14,.16));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
+                                                                                     ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(81,82): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12,.36,.32):FLinearColor(.08,.14,.16));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
+                                                                                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(81,116): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12,.36,.32):FLinearColor(.08,.14,.16));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
+                                                                                                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(81,112): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12,.36,.32):FLinearColor(.08,.14,.16));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
+                                                                                                               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(81,108): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12,.36,.32):FLinearColor(.08,.14,.16));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
+                                                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(81,188): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12,.36,.32):FLinearColor(.08,.14,.16));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
+                                                                                                                                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(88,78): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(L.Player(),Panel);Text(TEXT("YOU / ")+PlayerJob,40,191,Mint,.85);
+                                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(92,109): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Bar(40,256,274,MaxResource>0?P->GetNumberField(TEXT("resource"))/MaxResource:0,FLinearColor(.32,.65,1));
+                                                                                                            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(92,105): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Bar(40,256,274,MaxResource>0?P->GetNumberField(TEXT("resource"))/MaxResource:0,FLinearColor(.32,.65,1));
+                                                                                                        ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(93,125): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Text(FString::Printf(TEXT("Resource %.0f / %.0f"),P->GetNumberField(TEXT("resource")),MaxResource),40,270,Muted,.68);
+                                                                                                                            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(95,121): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        Rect(L.Enemy(),Panel);Text(Selected.IsEmpty()?TEXT("NO TARGET"):TEXT("PARTNER / ")+EnemyJob,L.Width-314,36,Gold,.85);
+                                                                                                                        ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(98,113): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            const double HP=E->GetNumberField(TEXT("healthRatio"));Bar(L.Width-314,64,274,HP,FLinearColor(1,.47,.29));
+                                                                                                                ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(98,109): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            const double HP=E->GetNumberField(TEXT("healthRatio"));Bar(L.Width-314,64,274,HP,FLinearColor(1,.47,.29));
+                                                                                                            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(99,81): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Text(FString::Printf(TEXT("HP %.0f%%"),HP*100),L.Width-314,81,Muted,.8);
+                                                                                ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(102,254): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            {const auto C=Cast->AsObject();Bar(L.Width-314,119,274,(Clock()-C->GetNumberField(TEXT("startedAt")))/(C->GetNumberField(TEXT("endsAt"))-C->GetNumberField(TEXT("startedAt"))),Gold);Text(TEXT("Casting - interrupt window"),L.Width-314,99,Gold,.72);}
+                                                                                                                                                                                                                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(104,127): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+        else Text(Selected.IsEmpty()?TEXT("Tab or click a visible partner"):TEXT("Out of sight / range"),L.Width-314,76,Muted,.78);
+                                                                                                                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(108,318): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            {const auto C=Cast->AsObject();const double End=C->GetNumberField(TEXT("endsAt")),Start=C->GetNumberField(TEXT("startedAt"));Bar(L.Width*.5-180,L.Height-216,360,(Clock()-Start)/(End-Start),Gold);Text(FString::Printf(TEXT("CASTING  %.2fs   [X cancel]"),(End-Clock())/1000),L.Width*.5-160,L.Height-242,Gold,.9);}
+                                                                                                                                                                                                                                                                                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(113,49): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(B,CD>0?FLinearColor(.07,.1,.12,.97):FLinearColor(.06,.22,.24,.97));
+                                                ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(113,45): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(B,CD>0?FLinearColor(.07,.1,.12,.97):FLinearColor(.06,.22,.24,.97));
+                                            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(113,42): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(B,CD>0?FLinearColor(.07,.1,.12,.97):FLinearColor(.06,.22,.24,.97));
+                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(113,38): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(B,CD>0?FLinearColor(.07,.1,.12,.97):FLinearColor(.06,.22,.24,.97));
+                                     ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(113,79): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(B,CD>0?FLinearColor(.07,.1,.12,.97):FLinearColor(.06,.22,.24,.97));
+                                                                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(113,75): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(B,CD>0?FLinearColor(.07,.1,.12,.97):FLinearColor(.06,.22,.24,.97));
+                                                                          ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(113,71): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(B,CD>0?FLinearColor(.07,.1,.12,.97):FLinearColor(.06,.22,.24,.97));
+                                                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(113,67): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Rect(B,CD>0?FLinearColor(.07,.1,.12,.97):FLinearColor(.06,.22,.24,.97));
+                                                                  ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(114,91): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            Text(Skill->GetStringField(TEXT("hotkey")).ToUpper(),B.Min.X+8,B.Min.Y+6,Gold,.8);
+                                                                                          ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(116,92): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            if(CD>0)Text(FString::Printf(TEXT("%.1fs"),CD/1000),B.Min.X+8,B.Min.Y+44,Muted,.7);
+                                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(117,117): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+            else Text(K==TEXT("basic")?(bAutoAttack?TEXT("ON"):TEXT("OFF")):TEXT("Ready"),B.Min.X+8,B.Min.Y+44,Mint,.7);
+                                                                                                                    ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(125,61): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    Rect(L.Status(),Panel);Text(Status,40,L.Height-174,Gold,.85);
+                                                            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(126,57): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    if(FeedbackAge<3)Text(Feedback,40,L.Height-147,Mint,.8);
+                                                        ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneHUD.cpp(127,122): warning C4305: '￥ﾼﾕ￦ﾕﾸ': ￥ﾾﾞ 'double' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'float'￯ﾼﾌ￦ﾘﾯ￧ﾔﾱ￨ﾼﾃ￥ﾤﾧ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ￨ﾼﾃ￥ﾰﾏ￧ﾚﾄ￩ﾡﾞ￥ﾞﾋ￯ﾼﾌ￥ﾏﾯ￨ﾃﾽ￥ﾰﾎ￨ﾇﾴ￨ﾳﾇ￦ﾖﾙ￩ﾁﾺ￥ﾤﾱ
+    Text(FString::Printf(TEXT("%s   %.1f / 120s   %s"),*Phase,Clock()/1000.0,*PC->GetMoveStatus()),40,L.Height-119,Muted,.72);
+                                                                                                                         ^
+
+Total time in Unreal Build Accelerator local executor: 7.67 seconds
+CompilationResultException: OtherCompilationError
+   at UnrealBuildTool.ActionGraph.InternalExecuteActions(ActionExecutor Executor, List`1 ActionsToExecute, ILogger Logger)
+   at UnrealBuildTool.ActionGraph.ExecuteActionsAsync(BuildConfiguration BuildConfiguration, List`1 ActionsToExecute, List`1 TargetDescriptors, ILogger Logger, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.BuildAsync(List`1 Targets, BuildConfiguration BuildConfiguration, BuildOptions Options, FileReference WriteOutdatedActionsFile, CppDependencyCache cppDependencyCache, ILogger Logger, String ActionTypeFilter, ActionExecutor executor)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.BuildMode.ExecuteAsync(CommandLineArguments Arguments, ILogger Logger)
+   at UnrealBuildTool.UnrealBuildTool.Main(String[] ArgumentsArray)
+WriteFileIfChanged() wrote 0 changed files of 1 requested writes.
+
+Timeline:
+[  0.000]  +0.253 Main
+   0.013          [  0.013]  +0.077 Apply XmlConfig
+   0.093          [  0.093]  +0.049 AddTelemetry
+   0.156          [  0.156]  +0.096 RegisterPlatforms
+[  0.280]  +0.030 ParseCommandLine
+[  0.359]  +3.950 LoadMakefile
+   0.359          [  0.000]  +3.898 <unknown>
+   4.258          [  3.898]  +0.041 EngineRulesPlugins
+   4.302          [  3.943]  +0.002 EngineRulesFetchDirs
+[  4.311]  +0.008 EngineRulesAssembly
+   4.312          [  0.001]  +0.000 FindPlugins
+   4.318          [  0.007]  +0.012 MakefileValid
+   4.320             0.008          [  0.001]  +0.000 ProgramRulesAssembly
+   4.321             0.009          [  0.002]  +0.002 ProjectRulesAssembly
+   4.323             0.012          [  0.004]  +0.231 CreateTargetRules
+[  4.320]  +0.278 <unknown>
+[  4.599]  +0.004 CppDependencyCache
+[  4.615]  +1.193 RunehavenEditor Win64 Development
+   4.615          [  0.000]  +0.406 <unknown>
+   5.021          [  0.406]  +0.051 UHTModules
+   5.164          [  0.548]  +0.143 UHTManifest
+   5.308          [  0.692] +12.244 UHT
+   5.308             0.692          [  0.000]  +0.488 <unknown>
+   5.796             1.180          [  0.488]  +0.000 WaitOnWrites
+   5.809             1.193          [  0.501]  +0.129 SavingMakefile
+   5.938             1.322          [  0.630] +11.614 <unknown>
+[  5.809] +11.745 <unknown>
+[ 17.554]  +0.020 UHTTimestamps
+[ 17.588]  +0.004 CppDependencyCache
+[ 17.592]  +0.101 Preparing ActionGraph
+  17.608          [  0.016]  +0.007 LinkActions
+  17.616             0.023          [  0.007]  +0.000 DetectActionGraphCycles
+  17.617          [  0.024]  +0.000 GatherPrerequisiteActions
+  17.619          [  0.026]  +0.000 CppDependencyCacheWait
+  17.620          [  0.027]  +0.050 GatherOutdatedActions
+  17.674          [  0.081]  +0.004 LinkActions
+  17.674             0.081          [  0.000]  +0.000 DetectActionGraphCycles
+  17.680          [  0.088]  +0.007 DeleteOutdatedProducedItems
+  17.688          [  0.096]  +0.004 SaveActionHistory
+  17.693          [  0.101]  +0.000 CreateDirectoriesForProducedItems
+[ 17.709]  +0.232 GarbageCollect
+[ 17.941]  +7.438 <unknown>
+[ 25.379]  +0.000 DisconnectCache
+[ 25.383]  +0.000 SaveCasTable
+[ 25.386]  +0.077 Saving caches
+[ 25.534]  +0.003 TelemetryService.FlushEvents
+[ 25.539]
+
+Result: Failed (OtherCompilationError)
+Total execution time: 25.54 seconds

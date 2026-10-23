@@ -1,0 +1,33 @@
+Browser tab: 1345573796, Title: "Runehaven · 雙職業攻防對練", URL: "http://127.0.0.1:5186/duel.html".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+~			168 text 14.4 / 120 秒
+~				170 text HP 976 / 2445
+~				172 text 可行動
+~				173 text 恢復 · 剩 1.2 秒
+~				175 text HP 1169 / 2333
+~				176 text 法力 229 / 1029
+~				178 text 沒有讀條
+~				41 button 2 打斷 100 資源 · 瞬發, Help: 消耗 100 · 讀條 0ms · 冷卻 10s, ID: skill-interrupt
+~					181 text 100 資源 · 瞬發
+~				45 button 3 格擋 冷卻 11.4s, Help: 消耗 0 · 讀條 0ms · 冷卻 24s, ID: skill-guard
+~					182 text 冷卻 11.4s
+~				49 button 4 震懾 150 資源 · 瞬發, Help: 消耗 150 · 讀條 0ms · 冷卻 14s, ID: skill-control
+~					183 text 150 資源 · 瞬發
+~				57 button 6 突進 冷卻 2.4s, Help: 消耗 100 · 讀條 0ms · 冷卻 12s, ID: skill-shift
+~					185 text 冷卻 2.4s
+~				61 button Q 解控 冷卻 20.4s, Help: 消耗 0 · 讀條 0ms · 冷卻 30s, ID: skill-release
+~					186 text 冷卻 20.4s
+~				65 button E 奮戰 冷卻 10.6s, Help: 消耗 100 · 讀條 0ms · 冷卻 25s, ID: skill-burst
+~					187 text 冷卻 10.6s
+~			190 text 使用集氣。
+~				191 text 7.9 FPS · p50 33.3ms · p95 1016.6ms · 本頁 0.9ms · 180 樣本 · visible/focused
+~			193 text 進攻型：合法傷害技能（反應中）。反應延遲 300ms；失去視線後僅短暫追蹤。
+~					196 text 14.0s 你 普攻生效
+~					198 text 14.0s 你 命中對手 111 傷害
+~					200 text 14.2s 對手 寒冰生效
+~					202 text 14.2s 對手 命中你 229 傷害
+~					204 text 14.2s 對手 開始普攻
+~					206 text 14.2s 對手 普攻生效
+~					208 text 14.2s 對手 普攻未命中
+~					210 text 14.4s 你 開始恢復
+The focused UI element is 30 image Description: 對練場地。WASD 或方向鍵移動，數字及 Q E R 使用技能，X 取消，T 普攻。, ID: arena

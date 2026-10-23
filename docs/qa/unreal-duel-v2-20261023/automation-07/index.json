@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "3B3A49864B5A2FA3096174A84A4BE837",
+			"instanceName": "DESKTOP-7VF1E3D-33152",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.23-05.59.59",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 90.600845336914062,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Terminal",
+			"fullTestPath": "Runehaven.Scene.Terminal",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"3B3A49864B5A2FA3096174A84A4BE837"
+			],
+			"duration": 90.600845336914062,
+			"dateTime": "2026.10.23-05.58.28",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Both deaths reached through legal skills; no direct HP writes",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.23-05.59.59"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

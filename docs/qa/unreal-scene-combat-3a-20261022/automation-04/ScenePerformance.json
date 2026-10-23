@@ -1,0 +1,11 @@
+{
+	"width": 1920,
+	"height": 1080,
+	"frames": 3600,
+	"focusedFrames": 3600,
+	"sampleSeconds": 60.000837001949549,
+	"fps": 59.999163009726495,
+	"p95Ms": 17.781700938940048,
+	"scope": "visible engine scripted combat; no OS/manual claim",
+	"passed": false
+}
