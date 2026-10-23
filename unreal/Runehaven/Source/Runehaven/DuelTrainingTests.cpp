@@ -92,4 +92,48 @@ bool FTrainingBoundaries::RunTest(const FString&)
     TestTrue(TEXT("Visible to hidden independent of render chunk"),VisibilityRun(60,true)==VisibilityRun(7,true));
     return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTrainingCastStatus,"Runehaven.Rules.CastStatus",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FTrainingCastStatus::RunTest(const FString&)
+{
+    using namespace TrainingTests;FString Error;FArena A,B;auto X=Make(A,Error,TEXT("magician")),Y=Make(B,Error,TEXT("magician"));if(!TestTrue(TEXT("Factories"),X&&Y))return false;
+    auto Check=[&](const TCHAR* Key,const TCHAR* Expected)
+    {
+        const auto Core=X->Core().Snapshot(),Trace=X->Trace(),Rng=X->RngSnapshot(),Queries=X->Core().EligibilityTrace();const auto Positions=A.Positions;
+        for(int I=0;I<3;++I)TestEqual(TEXT("Current qualification"),X->CastBlockReason(TEXT("player"),Key),FString(Expected));
+        TestEqual(TEXT("Probe preserves core"),X->Core().Snapshot(),Core);TestEqual(TEXT("Probe preserves trace"),X->Trace(),Trace);TestEqual(TEXT("Probe preserves RNG"),X->RngSnapshot(),Rng);TestEqual(TEXT("Probe preserves queries"),X->Core().EligibilityTrace(),Queries);TestTrue(TEXT("Probe preserves positions"),A.Positions.OrderIndependentCompareEqual(Positions));
+        FDuelAction Action;Action.Key=Key;const auto Actual=Parse(X->Execute(TEXT("player"),Action));FString Reason;Actual->TryGetStringField(TEXT("reason"),Reason);TestEqual(TEXT("Actual command agrees with preview"),Reason,FString(Expected));TestEqual(TEXT("Admission agrees"),Actual->GetBoolField(TEXT("ok")),FString(Expected).IsEmpty());
+    };
+    Check(TEXT("frost"),TEXT("target"));Check(TEXT("recover"),TEXT("resource-full"));X->SetTarget(TEXT("player"),TEXT("enemy"));
+    A.Positions[TEXT("enemy")]={0,4000};Check(TEXT("frost"),TEXT("range"));A.Positions[TEXT("enemy")]={0,200};A.Visible=false;Check(TEXT("frost"),TEXT("line-of-sight"));A.Visible=true;
+    X->Execute(TEXT("player"),Move({1,0}));Check(TEXT("frost"),TEXT("moving"));X->StopMovement();
+    A.Blocked=true;Check(TEXT("shift"),TEXT("path-blocked"));A.Blocked=false;
+    // Both worlds execute the same shift; only X receives extra speculative probes.
+    Y->SetTarget(TEXT("player"),TEXT("enemy"));for(int I=0;I<10;++I)X->CastBlockReason(TEXT("player"),TEXT("shift"));
+    X->Execute(TEXT("player"),Cast(TEXT("shift")));Y->Execute(TEXT("player"),Cast(TEXT("shift")));TestTrue(TEXT("No hidden shift-plan effect"),A.Positions.OrderIndependentCompareEqual(B.Positions));TestEqual(TEXT("Shift core unchanged by extra probes"),X->Core().Snapshot(),Y->Core().Snapshot());TestEqual(TEXT("Shift RNG unchanged"),X->RngSnapshot(),Y->RngSnapshot());
+    Check(TEXT("shift"),TEXT("cooldown"));
+    X->AdvanceTo(2000,Error);Check(TEXT("frost"),TEXT(""));Check(TEXT("fire"),TEXT("casting"));
+    X->AdvanceTo(5000,Error);
+    // Exhaust mana only through legal attacks and real deadlines; no state mutation.
+    for(int I=0;I<10&&!X->Ended();++I){auto R=Parse(X->Execute(TEXT("player"),Cast(TEXT("fire"))));X->AdvanceTo(X->Time()+3000,Error);if(!R->GetBoolField(TEXT("ok")))break;}
+    Check(TEXT("fire"),TEXT("resource"));X->End();Check(TEXT("frost"),TEXT("ended"));
+    return true;
+}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTrainingMoveDeadline,"Runehaven.Rules.MovementDeadline",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FTrainingMoveDeadline::RunTest(const FString&)
+{
+    using namespace TrainingTests;FString Error;
+    for(const int64 Duration:{1800,2500})
+    {
+        FArena A;A.Blocked=true;auto S=Make(A,Error,TEXT("magician"));S->SetTarget(TEXT("player"),TEXT("enemy"));
+        S->AdvanceTo(400,Error);auto M=Move({1,0});M.MoveUntil=400+Duration;S->Execute(TEXT("player"),M);
+        S->Queue(500,TEXT("player"),Cast(TEXT("guard")));S->Queue(600,TEXT("player"),Cast(TEXT("interrupt")));
+        for(int64 At=500;At<M.MoveUntil;At+=100){TestTrue(TEXT("Continuous tick with intervening casts"),S->AdvanceTo(At,Error));TestTrue(TEXT("Move remains active before committed deadline"),!S->Direction(TEXT("player")).IsNearlyZero());}
+        S->AdvanceTo(M.MoveUntil,Error);TestTrue(TEXT("Stops exactly on deadline despite guard/interrupt"),S->Direction(TEXT("player")).IsNearlyZero());const auto Trace=S->Trace();
+        S->AdvanceTo(M.MoveUntil+500,Error);TestTrue(TEXT("No expired move reactivation"),S->Direction(TEXT("player")).IsNearlyZero());TestEqual(TEXT("No movement records after expiry"),S->Trace(),Trace);
+        M.MoveUntil=S->Time();TestEqual(TEXT("Expired move rejected"),Parse(S->Execute(TEXT("player"),M))->GetStringField(TEXT("reason")),FString(TEXT("movement-deadline")));
+    }
+    // A newer explicit input owns movement and invalidates the previous timer.
+    FArena B;auto T=Make(B,Error);auto M=Move({1,0});M.MoveUntil=100;T->Execute(TEXT("player"),M);T->Queue(80,TEXT("player"),Move({0,1}));T->AdvanceTo(100,Error);TestTrue(TEXT("Old deadline does not stop replacement input"),T->Direction(TEXT("player")).Equals({0,1}));
+    return true;
+}
 #endif

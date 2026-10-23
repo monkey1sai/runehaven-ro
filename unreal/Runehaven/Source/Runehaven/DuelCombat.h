@@ -32,6 +32,7 @@ public:
     FDuelDefenseState DefenseState(const FString& Actor) const;
     // Own state only: no movement, target, range, LOS query or trace side effect.
     bool OwnReady(const FString& Actor,const FString& Skill) const;
+    FString OwnBlockReason(const FString& Actor,const FString& Skill) const;
     int64 NextDeadline() const;
     void ObserveCastStarts(FDuelCastStarted Observer);
     void ObserveEvents(TFunction<void(int32,const FString&,const FString&)> Observer);

@@ -66,13 +66,14 @@ public:
             {
                 const auto View=Decode(D->Snapshot());int32 Damage=0;for(const auto& V:View->GetArrayField(TEXT("events")))if(V->AsObject()->GetStringField(TEXT("type"))==TEXT("damage"))++Damage;
                 Test->TestTrue(TEXT("Live bout produces legal damage"),Damage>0);Test->TestTrue(TEXT("Live bout records AI decisions"),D->TrainingTrace().Contains(TEXT("ai-execute")));Test->TestTrue(TEXT("Live bout has no training fault"),D->Session->Fault().IsEmpty());
-                auto Evidence=MakeShared<FJsonObject>();Evidence->SetObjectField(TEXT("core"),View);Evidence->SetObjectField(TEXT("rng"),Decode(D->RngSnapshot()));Evidence->SetStringField(TEXT("style"),FDuelTactics::Name(D->AIStyle));Evidence->SetStringField(TEXT("enemyJob"),D->EnemyJob);Evidence->SetNumberField(TEXT("clock"),D->Clock());
+                auto Evidence=MakeShared<FJsonObject>();Evidence->SetObjectField(TEXT("core"),View);Evidence->SetObjectField(TEXT("rng"),Decode(D->RngSnapshot()));Evidence->SetStringField(TEXT("style"),FDuelTactics::Name(D->AIStyle));Evidence->SetStringField(TEXT("enemyJob"),D->EnemyJob);Evidence->SetNumberField(TEXT("clock"),D->Clock());Evidence->SetStringField(TEXT("policy"),D->Tactics->PressurePolicy()?TEXT("RH-UE-TACTICS-v2-experimental"):TEXT("RH-UE-TACTICS-v1"));
                 TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);Evidence->SetArrayField(TEXT("training"),Trace);FString Json;FJsonSerializer::Serialize(Evidence,TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("AITactics-%d.json"),Bout)));
                 D->HandleKey(EKeys::F8);Test->TestFalse(TEXT("End clears enemy brain"),D->Session->AIEnabled(TEXT("enemy")));Test->TestFalse(TEXT("End clears player pending"),D->Session->PendingAI(TEXT("player")).IsSet());
-                if(++Bout==6){Test->AddInfo(TEXT("Six visible UE scripted bouts; real navigation, rules and observations. Not human OS / audible-output acceptance."));return true;}Phase=4;
+                if(++Bout==6){if(D->bPressureExperiment)Tap(PC,EKeys::F11);Phase=77;AtWall=Now;return false;}Phase=4;
             }
         }
         else if(Phase==6&&Now>CaptureUntil){PC->Resume();Phase=5;}
+        else if(Phase==77&&Now-AtWall>.2){Test->TestTrue(TEXT("End-of-round native F11 returns to Classic"),!D->bPressureExperiment&&D->Tactics&&!D->Tactics->PressurePolicy());Test->AddInfo(TEXT("Six visible UE scripted bouts; real navigation, rules and observations. Not human OS / audible-output acceptance."));return true;}
         return false;
     }
 private:
@@ -84,4 +85,78 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneTacticalAI,"Runehaven.Scene.TacticalAI",E
 bool FSceneTacticalAI::RunTest(const FString&){AddCommand(new FSceneAICommand(this));return true;}
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneTrainingNav,"Runehaven.Scene.TrainingNavigation",EAutomationTestFlags::ClientContext|EAutomationTestFlags::EngineFilter)
 bool FSceneTrainingNav::RunTest(const FString&){AddCommand(new FSceneAICommand(this,true));return true;}
+class FMageStatusCommand : public IAutomationLatentCommand
+{
+public:
+    explicit FMageStatusCommand(FAutomationTestBase* In):Test(In),Started(FPlatformTime::Seconds()){}
+    bool Update() override
+    {
+        const double Now=FPlatformTime::Seconds();AForestController* PC=nullptr;
+        for(const auto& C:GEngine->GetWorldContexts())if(C.WorldType==EWorldType::Game||C.WorldType==EWorldType::PIE)PC=Cast<AForestController>(UGameplayStatics::GetPlayerController(C.World(),0));
+        if(!PC||!PC->Duel)return false;auto* D=PC->Duel.Get();
+        if(Now-Started>70){Test->AddError(FString::Printf(TEXT("Mage status timeout phase=%d spend=%d status=%s"),Phase,Spend,*D->Status));return true;}
+        if(Phase>0&&D->Phase==TEXT("fault")){Test->AddError(D->Status);return true;}
+        if(Phase==0&&Now-Started>3){PC->Resume();if(D->IsRunning())D->HandleKey(EKeys::F8);PC->ResetView();
+            Test->TestTrue(TEXT("Classic policy is the startup default"),D->Tactics&&!D->Tactics->PressurePolicy()&&!D->bPressureExperiment);
+            Tap(PC,EKeys::F11);Wait=Now+.2;Phase=30;}
+        else if(Phase==30&&Now>Wait){Test->TestTrue(TEXT("Native F11 opts into experimental pressure"),D->bPressureExperiment&&D->Tactics&&D->Tactics->PressurePolicy());D->PlayerJob=TEXT("magician");D->EnemyJob=TEXT("swordsman");D->Preset=1;D->StartRound();Tap(PC,EKeys::F11);Phase=1;}
+        else if(Phase==1&&D->Clock()>400)
+        {
+            Test->TestTrue(TEXT("Live scene loads v2 policy"),D->Tactics&&D->Tactics->PressurePolicy());
+            Test->TestTrue(TEXT("Cannot change policy during a live round"),D->bPressureExperiment);
+            Test->TestEqual(TEXT("HUD has no target instead of ready"),D->SkillStatus(TEXT("frost")),FString(TEXT("No target")));
+            Test->TestEqual(TEXT("Full resource cannot recover"),D->SkillStatus(TEXT("recover")),FString(TEXT("Full")));
+            Capture(D,TEXT("no-target"));Wait=Now+1;Phase=2;
+        }
+        else if(Phase==2&&Now>Wait)
+        {
+            Tap(PC,EKeys::Tab);Wait=Now+.2;Phase=20;
+        }
+        else if(Phase==20&&Now>Wait)
+        {
+            if(!Test->TestEqual(TEXT("Actual selection restores readiness"),D->SkillStatus(TEXT("frost")),FString(TEXT("Ready"))))return true;
+            D->Enemy->SetActorLocation(FVector(0,4000,92));Test->TestEqual(TEXT("Actual distance blocks HUD"),D->SkillStatus(TEXT("frost")),FString(TEXT("Range")));
+            PC->GetPawn()->SetActorLocation(FVector(100,100,92));D->Enemy->SetActorLocation(FVector(600,100,92));Test->TestEqual(TEXT("Actual pillar LOS blocks HUD"),D->SkillStatus(TEXT("frost")),FString(TEXT("No LOS")));
+            Capture(D,TEXT("no-los"));Wait=Now+1;Phase=3;
+        }
+        else if(Phase==3&&Now>Wait)
+        {PC->GetPawn()->SetActorLocation(FVector(0,-300,92));D->Enemy->SetActorLocation(FVector(0,500,92));Phase=4;}
+        else if(Phase==4)
+        {
+            const TArray<FString> Keys={TEXT("guard"),TEXT("shift"),TEXT("burst"),TEXT("interrupt"),TEXT("control"),TEXT("fire"),TEXT("frost")};
+            if(Spend<Keys.Num()&&D->Session->CastBlockReason(TEXT("player"),Keys[Spend]).IsEmpty())
+            {const auto Result=D->Issue(TEXT("player"),Keys[Spend++]);Test->TestTrue(TEXT("Resource spent through legal live command"),Result.IsEmpty());}
+            if(Spend>0&&D->Session->CastBlockReason(TEXT("player"),TEXT("frost"))==TEXT("resource"))
+            {
+                Test->TestEqual(TEXT("HUD displays actual resource rejection"),D->SkillStatus(TEXT("frost")),FString(TEXT("Resource")));
+                const auto Before=D->Snapshot(),Rng=D->RngSnapshot(),Trace=D->TrainingTrace(),Queries=D->QueryTrace();
+                for(const auto& S:D->PlayerSkills())D->SkillStatus(S->GetStringField(TEXT("key")));
+                Test->TestEqual(TEXT("Rendering probes preserve core"),D->Snapshot(),Before);Test->TestEqual(TEXT("Rendering probes preserve RNG"),D->RngSnapshot(),Rng);Test->TestEqual(TEXT("Rendering probes preserve training"),D->TrainingTrace(),Trace);Test->TestEqual(TEXT("Rendering probes preserve eligibility events"),D->QueryTrace(),Queries);
+                Capture(D,TEXT("resource"));Wait=Now+1;Phase=5;
+            }
+        }
+        else if(Phase==5&&Now>Wait&&D->Session->CastBlockReason(TEXT("player"),TEXT("recover")).IsEmpty()){Tap(PC,EKeys::Six);Phase=6;}
+        else if(Phase==6&&D->SkillStatus(TEXT("frost"))==TEXT("Ready"))
+        {Capture(D,TEXT("recovered"));Wait=Now+1;Phase=7;}
+        else if(Phase==7&&Now>Wait)
+        {
+            PC->PauseForFocusLoss();Test->TestEqual(TEXT("Pause does not claim ready"),D->SkillStatus(TEXT("frost")),FString(TEXT("Paused")));PC->Resume();
+            Tap(PC,EKeys::One);Phase=8;
+        }
+        else if(Phase==8&&D->Session->Core().DefenseState(TEXT("player")).Casting)
+        {Test->TestEqual(TEXT("Real input starts cast and HUD shows busy"),D->SkillStatus(TEXT("fire")),FString(TEXT("Casting")));D->HandleKey(EKeys::F8);return true;}
+        return false;
+    }
+private:
+    void Capture(UDuelSceneComponent* D,const TCHAR* Name)
+    {
+        const FString Prefix=TEXT("MageStatus-")+FString(Name);
+        FFileHelper::SaveStringToFile(D->Snapshot(),*(FPaths::ProjectSavedDir()/(Prefix+TEXT(".json"))));
+        FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/TEXT("Screenshots")/(Prefix+TEXT(".png")),true,false);
+    }
+    static void Tap(AForestController* PC,FKey Key){for(const auto Event:{IE_Pressed,IE_Released})PC->InputKey(FInputKeyEventArgs(GEngine->GameViewport->Viewport,INPUTDEVICEID_NONE,Key,Event,Event==IE_Pressed?1.f:0.f,false,FPlatformTime::Cycles64()));}
+    FAutomationTestBase* Test;double Started,Wait=0;int Phase=0,Spend=0;
+};
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneMageStatus,"Runehaven.Scene.MageStatus",EAutomationTestFlags::ClientContext|EAutomationTestFlags::EngineFilter)
+bool FSceneMageStatus::RunTest(const FString&){AddCommand(new FMageStatusCommand(this));return true;}
 #endif

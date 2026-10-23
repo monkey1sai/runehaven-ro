@@ -1,0 +1,50 @@
+(node:28384) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:64260) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact affordability, zero resource, same-time spending and actual capped restoration
+ok 1 - exact affordability, zero resource, same-time spending and actual capped restoration
+  ---
+  duration_ms: 1.1542
+  type: 'test'
+  ...
+# Subtest: recover interruption is a cancellation subset, not a second failure
+ok 2 - recover interruption is a cancellation subset, not a second failure
+  ---
+  duration_ms: 0.2232
+  type: 'test'
+  ...
+# Subtest: overlapping windows retain indices, include 5000ms boundary and cap lethal overkill
+ok 3 - overlapping windows retain indices, include 5000ms boundary and cap lethal overkill
+  ---
+  duration_ms: 0.4003
+  type: 'test'
+  ...
+# Subtest: no pursuit is null; shortened window is retained, death truncates alive time
+ok 4 - no pursuit is null; shortened window is retained, death truncates alive time
+  ---
+  duration_ms: 0.1688
+  type: 'test'
+  ...
+# Subtest: invalid ledger, unknown skill, time order, and final HP are rejected
+ok 5 - invalid ledger, unknown skill, time order, and final HP are rejected
+  ---
+  duration_ms: 1.0502
+  type: 'test'
+  ...
+# Subtest: 30-second prefix includes boundary events in original order; rejects drift
+ok 6 - 30-second prefix includes boundary events in original order; rejects drift
+  ---
+  duration_ms: 1.723
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 110.2517

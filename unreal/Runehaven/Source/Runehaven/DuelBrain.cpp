@@ -5,13 +5,17 @@
 TSharedPtr<const FDuelTactics> FDuelTactics::Load(const FString& Json,FString& Error)
 {
     Error.Reset();TSharedPtr<FJsonObject> O;
-    auto Fail=[&]()->TSharedPtr<const FDuelTactics>{Error=TEXT("Invalid RH-UE-TACTICS-v1 data");return {};};
+    auto Fail=[&]()->TSharedPtr<const FDuelTactics>{Error=TEXT("Invalid versioned RH-UE-TACTICS data");return {};};
     if(!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),O)||!O||O->Values.Num()!=4)return Fail();
     FString Version,Arena;const TSharedPtr<FJsonObject>* N=nullptr;const TSharedPtr<FJsonObject>* P=nullptr;
-    if(!O->TryGetStringField(TEXT("version"),Version)||Version!=TEXT("RH-UE-TACTICS-v1")||!O->TryGetStringField(TEXT("arenaVersion"),Arena)||Arena!=TEXT("forest-training-v1")||!O->TryGetObjectField(TEXT("numbers"),N)||!O->TryGetObjectField(TEXT("points"),P))return Fail();
-    const TArray<FString> Keys={TEXT("observeMs"),TEXT("memoryMs"),TEXT("aggressiveMs"),TEXT("defensiveMs"),TEXT("deceptiveMs"),TEXT("fakeAfterMs"),TEXT("baitHoldMs"),TEXT("baitCooldownMs"),TEXT("patrolPeriodMs"),TEXT("guardDefaultBp"),TEXT("guardDefensiveBp"),TEXT("recoverDefaultBp"),TEXT("recoverDefensiveBp"),TEXT("retreatHpBp"),TEXT("swordEngageCm"),TEXT("mageEngageCm"),TEXT("defensiveKiteCm"),TEXT("blinkNearCm"),TEXT("baitNearCm"),TEXT("shiftRangeCm"),TEXT("retreatDistanceCm"),TEXT("arrivalCm"),TEXT("visionCm"),TEXT("boundaryCm"),TEXT("pillarHalfCm")};
+    if(!O->TryGetStringField(TEXT("version"),Version)||(Version!=TEXT("RH-UE-TACTICS-v1")&&Version!=TEXT("RH-UE-TACTICS-v2"))||!O->TryGetStringField(TEXT("arenaVersion"),Arena)||Arena!=TEXT("forest-training-v1")||!O->TryGetObjectField(TEXT("numbers"),N)||!O->TryGetObjectField(TEXT("points"),P))return Fail();
+    TArray<FString> Keys={TEXT("observeMs"),TEXT("memoryMs"),TEXT("aggressiveMs"),TEXT("defensiveMs"),TEXT("deceptiveMs"),TEXT("fakeAfterMs"),TEXT("baitHoldMs"),TEXT("baitCooldownMs"),TEXT("patrolPeriodMs"),TEXT("guardDefaultBp"),TEXT("guardDefensiveBp"),TEXT("recoverDefaultBp"),TEXT("recoverDefensiveBp"),TEXT("retreatHpBp"),TEXT("swordEngageCm"),TEXT("mageEngageCm"),TEXT("defensiveKiteCm"),TEXT("blinkNearCm"),TEXT("baitNearCm"),TEXT("shiftRangeCm"),TEXT("retreatDistanceCm"),TEXT("arrivalCm"),TEXT("visionCm"),TEXT("boundaryCm"),TEXT("pillarHalfCm")};
+    const bool Pressure=Version==TEXT("RH-UE-TACTICS-v2");
+    const TMap<FString,double> Extra={{TEXT("pressureNearCm"),700},{TEXT("pressureSafeCm"),1400},{TEXT("pressureKiteMs"),1800},{TEXT("pressureCycleMs"),5000},{TEXT("recoveryTravelMs"),2500}};
+    if(Pressure)for(const auto& Pair:Extra)Keys.Add(Pair.Key);
     if((*N)->Values.Num()!=Keys.Num()||(*P)->Values.Num()!=5)return Fail();auto C=MakeShared<FDuelTactics>();
     for(const auto& Key:Keys){double V=0;if(!(*N)->TryGetNumberField(Key,V)||!FMath::IsFinite(V)||V<=0||V>10000||V!=FMath::FloorToDouble(V))return Fail();C->Numbers.Add(Key,V);}
+    C->bPressure=Pressure;if(Pressure)for(const auto& Pair:Extra)if(C->Number(*Pair.Key)!=Pair.Value)return Fail();
     if(C->Number(TEXT("observeMs"))!=100||C->Number(TEXT("memoryMs"))!=1000||C->Number(TEXT("aggressiveMs"))!=300||C->Number(TEXT("defensiveMs"))!=500||C->Number(TEXT("deceptiveMs"))!=400||C->Number(TEXT("visionCm"))!=3000)return Fail();
     const TMap<FString,int32> Counts={{TEXT("playerSpawn"),1},{TEXT("enemySpawn"),1},{TEXT("pillar"),1},{TEXT("patrol"),2},{TEXT("cover"),4}};
     for(const auto& Pair:Counts)
@@ -25,10 +29,11 @@ int64 FDuelTactics::Reaction(EDuelStyle S) const{return int64(Number(S==EDuelSty
 FString FDuelTactics::Name(EDuelStyle S){return S==EDuelStyle::Aggressive?TEXT("aggressive"):S==EDuelStyle::Defensive?TEXT("defensive"):TEXT("deceptive");}
 FDuelBrain::FDuelBrain(EDuelStyle S,TSharedPtr<const FDuelTactics> C):Style(S),Config(MoveTemp(C))
 {if(!Config||(S!=EDuelStyle::Aggressive&&S!=EDuelStyle::Defensive&&S!=EDuelStyle::Deceptive))Error=TEXT("Invalid AI configuration");}
-void FDuelBrain::Reset(){PendingDecision.Reset();LastSeen.Reset();CoverDestination.Reset();LastSeenAt=0;LastNow=CastSeen=-1;BaitUntil=NextBaitAt=0;DamageCasts=0;Fake=false;NextSchool=TEXT("frost");}
+void FDuelBrain::Reset(){PendingDecision.Reset();LastSeen.Reset();CoverDestination.Reset();RecoveryGoal.Reset();KiteGoal.Reset();RecoveryUntil=KiteUntil=NextKiteAt=0;LastSeenAt=0;LastNow=CastSeen=-1;BaitUntil=NextBaitAt=0;DamageCasts=0;Fake=false;NextSchool=TEXT("frost");}
 TOptional<FDuelDecision> FDuelBrain::Tick(const FDuelObservation& O)
 {
     if(!Error.IsEmpty())return {};
+    if(Config->PressurePolicy()&&(!FMath::IsFinite(O.Resource)||O.Resource<0)){Error=TEXT("Invalid own resource observation");return {};}
     if(O.Now<LastNow||O.Now<0||O.Now%100||O.Position.ContainsNaN()||O.Direction.ContainsNaN()||!FMath::IsFinite(O.HealthRatio)||!FMath::IsFinite(O.ResourceRatio)||O.HealthRatio<0||O.HealthRatio>1||O.ResourceRatio<0||O.ResourceRatio>1||(O.Enemy&&O.Enemy->Position.ContainsNaN())){Error=TEXT("Invalid AI observation");return {};}
     if(O.Now==LastNow)return {};LastNow=O.Now;
     if(O.Enemy){LastSeen=O.Enemy->Position;LastSeenAt=O.Now;}else if(LastSeen&&O.Now-LastSeenAt>Config->Number(TEXT("memoryMs")))LastSeen.Reset();
@@ -48,11 +53,14 @@ TOptional<FDuelDecision> FDuelBrain::Choose(const FDuelObservation& O)
     if(Style==EDuelStyle::Deceptive&&O.Cast)
     {
         const auto& C=O.Cast.GetValue();if((C.Key==TEXT("frost")||C.Key==TEXT("fire"))&&C.StartedAt!=CastSeen){CastSeen=C.StartedAt;Fake=(++DamageCasts%2)==1;NextSchool=C.Key==TEXT("frost")?TEXT("fire"):TEXT("frost");}
-        if(Fake&&O.Now-C.StartedAt>=Config->Number(TEXT("fakeAfterMs"))){auto D=Stop(TEXT("fake-cast-switch-school"));D.Action.Type=TEXT("cancel");return D;}
+        const auto* Frost=O.Skills.Find(TEXT("frost"));const auto* Fire=O.Skills.Find(TEXT("fire"));
+        const bool PreserveCast=Config->PressurePolicy()&&!O.Sword&&((E&&Distance<Config->Number(TEXT("pressureNearCm")))||!Frost||!Fire||O.Resource<2*FMath::Min(Frost->Cost,Fire->Cost));
+        if(Fake&&!PreserveCast&&O.Now-C.StartedAt>=Config->Number(TEXT("fakeAfterMs"))){auto D=Stop(TEXT("fake-cast-switch-school"));D.Action.Type=TEXT("cancel");return D;}
     }
     if(E&&E->Cast&&E->Cast->Interruptible&&Can(TEXT("interrupt"))&&Distance<=Range(TEXT("interrupt")))return Cast(TEXT("interrupt"),TEXT("observed-cast-interrupt"));
     if(Can(TEXT("guard"))&&(O.HealthRatio*10000<Config->Number(Defensive?TEXT("guardDefensiveBp"):TEXT("guardDefaultBp"))||(E&&E->Burst)))return Cast(TEXT("guard"),TEXT("defensive-exchange"));
     if(O.Cast)return {};
+    if(Config->PressurePolicy()&&!O.Sword)return ChooseMagePressure(O);
     if(O.ResourceRatio*10000<Config->Number(Defensive?TEXT("recoverDefensiveBp"):TEXT("recoverDefaultBp"))&&Can(TEXT("recover")))return Moving?Stop(TEXT("stop-for-recovery")):Cast(TEXT("recover"),TEXT("recover-resource"));
     if(!O.Auto){auto D=Stop(TEXT("enable-basic"));D.Action.Type=TEXT("auto");D.Action.Enabled=true;return D;}
     if(Defensive&&O.HealthRatio*10000<Config->Number(TEXT("retreatHpBp")))
@@ -82,4 +90,83 @@ TOptional<FDuelDecision> FDuelBrain::Choose(const FDuelObservation& O)
     if(Can(TEXT("burst"))&&!(Defensive&&E->Guard))return Cast(TEXT("burst"),TEXT("burst-window"));
     const TArray<FString> Keys=O.Sword?TArray<FString>{TEXT("break")}:NextSchool==TEXT("fire")?TArray<FString>{TEXT("fire"),TEXT("frost")}:TArray<FString>{TEXT("frost"),TEXT("fire")};
     for(const auto& Key:Keys)if(Can(*Key)&&Distance<=Range(*Key))return Cast(*Key,TEXT("legal-damage"));return {};
+}
+
+TOptional<FDuelDecision> FDuelBrain::ChooseMagePressure(const FDuelObservation& O)
+{
+    auto Can=[&](const TCHAR* K){const auto* S=O.Skills.Find(K);return S&&S->Ready;};
+    auto Cost=[&](const TCHAR* K){const auto* S=O.Skills.Find(K);return S?S->Cost:MAX_dbl;};
+    auto Range=[&](const TCHAR* K){const auto* S=O.Skills.Find(K);return S?S->RangeCm:0;};
+    auto Cast=[](const TCHAR* K,const TCHAR* Why){FDuelDecision D;D.Action.Key=K;D.Reason=Why;return D;};
+    auto Stop=[](const TCHAR* Why){FDuelDecision D;D.Action.Type=TEXT("move");D.Reason=Why;return D;};
+    auto Clamp=[&](FVector2D P){const double B=Config->Number(TEXT("boundaryCm"));return FVector2D(FMath::Clamp(P.X,-B,B),FMath::Clamp(P.Y,-B,B));};
+    auto Move=[&](FVector2D P,const TCHAR* Why){auto D=Stop(Why);D.Action.Destination=Clamp(P);D.Action.Direction=(*D.Action.Destination-O.Position).GetSafeNormal();return D;};
+    const auto& E=O.Enemy;const bool Moving=!O.Direction.IsNearlyZero();
+    const double Distance=E?FVector2D::Distance(O.Position,E->Position):MAX_dbl;
+    const double DamageCost=FMath::Min(Cost(TEXT("frost")),Cost(TEXT("fire")));
+    auto Reserved=[&](const TCHAR* K){return Can(K)&&O.Resource-Cost(K)>=DamageCost;};
+    const int64 Due=O.Now+Config->Reaction(Style);
+    const double Arrival=Config->Number(TEXT("arrivalCm"));
+    const bool Low=O.Resource<DamageCost||O.ResourceRatio*10000<Config->Number(Style==EDuelStyle::Defensive?TEXT("recoverDefensiveBp"):TEXT("recoverDefaultBp"));
+    if(!O.Auto){auto D=Stop(TEXT("enable-basic"));D.Action.Type=TEXT("auto");D.Action.Enabled=true;return D;}
+
+    if(E&&E->Controlled)
+    {
+        const TArray<FString> Keys=NextSchool==TEXT("fire")?TArray<FString>{TEXT("fire"),TEXT("frost")}:TArray<FString>{TEXT("frost"),TEXT("fire")};
+        for(const auto& K:Keys)if(Can(*K)&&Distance<=Range(*K))
+        {
+            RecoveryUntil=KiteUntil=0;RecoveryGoal.Reset();KiteGoal.Reset();
+            return Moving?Stop(TEXT("pressure-stop-counter")):Cast(*K,TEXT("pressure-counter-damage"));
+        }
+    }
+    // One bounded recovery attempt. A delayed decision never starts another move
+    // after its travel deadline; the next actions finish stop -> legal recovery.
+    if(!RecoveryUntil&&Low&&Can(TEXT("recover")))
+    {
+        RecoveryUntil=Due+int64(Config->Number(TEXT("recoveryTravelMs")));KiteUntil=0;KiteGoal.Reset();
+        if(E){double Best=-MAX_dbl;const auto Pillar=Config->Points(TEXT("pillar"))[0];
+            for(const auto P:Config->Points(TEXT("cover"))){const bool Opposite=FVector2D::DotProduct(P-Pillar,E->Position-Pillar)<0;
+                const double Score=(Opposite?10000:0)-FVector2D::Distance(O.Position,P);if(Score>Best){Best=Score;RecoveryGoal=P;}}}
+    }
+    if(RecoveryUntil)
+    {
+        if(E&&RecoveryGoal&&Due<RecoveryUntil&&FVector2D::Distance(O.Position,*RecoveryGoal)>Arrival){auto D=Move(*RecoveryGoal,TEXT("pressure-recovery-cover"));D.Action.MoveUntil=RecoveryUntil;return D;}
+        if(Moving)return Stop(TEXT("pressure-stop-recovery"));
+        RecoveryUntil=0;RecoveryGoal.Reset();
+        if(Can(TEXT("recover")))return Cast(TEXT("recover"),TEXT("pressure-recover"));
+    }
+    if(E&&E->Controlled){KiteUntil=0;KiteGoal.Reset();}
+    if(E&&!E->Controlled&&Distance<Config->Number(TEXT("pressureNearCm"))&&Reserved(TEXT("control"))&&Distance<=Range(TEXT("control")))
+        return Moving?Stop(TEXT("pressure-stop-control")):Cast(TEXT("control"),TEXT("pressure-control-reserve"));
+    if(E&&!E->Controlled&&!KiteUntil&&O.Now>=NextKiteAt&&Distance<Config->Number(TEXT("pressureNearCm")))
+    {
+        const auto Away=(O.Position-E->Position).GetSafeNormal();const auto Side=FVector2D(-Away.Y,Away.X);
+        double Best=-1;for(const auto D:TArray<FVector2D>{Away,(Away+Side).GetSafeNormal(),(Away-Side).GetSafeNormal()})
+        {const auto P=Clamp(O.Position+D*Config->Number(TEXT("retreatDistanceCm")));const double Travel=FVector2D::Distance(O.Position,P);if(Travel<=Arrival)continue;
+            const double Score=FVector2D::Distance(P,E->Position)+Travel*.1;if(Score>Best){Best=Score;KiteGoal=P;}}
+        KiteUntil=Due+int64(Config->Number(TEXT("pressureKiteMs")));NextKiteAt=Due+int64(Config->Number(TEXT("pressureCycleMs")));
+    }
+    if(KiteUntil)
+    {
+        if(E&&KiteGoal&&Due<KiteUntil&&Distance<Config->Number(TEXT("pressureSafeCm"))&&FVector2D::Distance(O.Position,*KiteGoal)>Arrival)
+        {
+            const auto Toward=(*KiteGoal-O.Position).GetSafeNormal();
+            if(Distance<Config->Number(TEXT("blinkNearCm"))&&Moving&&O.Direction.GetSafeNormal().Equals(Toward,.1)&&Can(TEXT("shift")))return Cast(TEXT("shift"),TEXT("pressure-escape-shift"));
+            auto D=Move(*KiteGoal,TEXT("pressure-kite"));D.Action.MoveUntil=KiteUntil;return D;
+        }
+        KiteUntil=0;KiteGoal.Reset();if(Moving)return Stop(TEXT("pressure-kite-complete"));
+    }
+    if(!E)
+    {
+        const auto& Patrol=Config->Points(TEXT("patrol"));const auto Goal=LastSeen?*LastSeen:Patrol[(O.Now/int64(Config->Number(TEXT("patrolPeriodMs"))))%Patrol.Num()];
+        if(FVector2D::Distance(O.Position,Goal)<=Arrival)return Moving?TOptional<FDuelDecision>(Stop(TEXT("hold-known-position"))):TOptional<FDuelDecision>();
+        return Move(Goal,LastSeen?TEXT("last-visible-position"):TEXT("known-patrol"));
+    }
+    if(Distance>Config->Number(TEXT("mageEngageCm")))return Move(E->Position-(E->Position-O.Position).GetSafeNormal()*Config->Number(TEXT("mageEngageCm"))*.9,TEXT("approach-visible-enemy"));
+    if(Moving)return Stop(TEXT("stop-for-combat"));
+    if(!E->Controlled&&Reserved(TEXT("control"))&&Distance<=Range(TEXT("control")))return Cast(TEXT("control"),TEXT("pressure-control-reserve"));
+    if(!E->Controlled&&Reserved(TEXT("burst"))&&!(Style==EDuelStyle::Defensive&&E->Guard))return Cast(TEXT("burst"),TEXT("pressure-burst-reserve"));
+    const TArray<FString> Keys=NextSchool==TEXT("fire")?TArray<FString>{TEXT("fire"),TEXT("frost")}:TArray<FString>{TEXT("frost"),TEXT("fire")};
+    for(const auto& K:Keys)if(Can(*K)&&Distance<=Range(*K))return Cast(*K,E->Controlled?TEXT("pressure-counter-damage"):TEXT("legal-damage"));
+    return {};
 }

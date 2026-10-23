@@ -1,0 +1,6 @@
+{
+  "pid": 54440,
+  "startedAt": "2026-10-23T15:14:35.2140260Z",
+  "command": "\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject\" /Game/Forest/Maps/ForestEdge -game -windowed -ResX=1280 -ResY=720 -WinX=100 -WinY=80 -ExecCmds=\"Automation RunTests Runehaven.Scene.MageStatus+Runehaven.Scene.TacticalAI+Runehaven.Forest.MouseControls\" -TestExit=\"Automation Test Queue Empty\" -ReportExportPath=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-mage-pressure-20261023\\visible01\" -abslog=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-mage-pressure-20261023\\visible01.txt\"",
+  "dllSha256": "B91D6142DF1D51FD3358A7F68C1A79962D87185E617DE18D4EA74341178B6449"
+}

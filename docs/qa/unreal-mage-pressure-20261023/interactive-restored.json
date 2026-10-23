@@ -1,0 +1,9 @@
+{
+  "pid": 64688,
+  "startedAt": "2026-10-23T15:42:37.5754644Z",
+  "responding": true,
+  "executable": "D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "commandLine": "\"D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe\" \"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject\" /Game/Forest/Maps/ForestEdge -game -windowed -ResX=1280 -ResY=720 -WinX=100 -WinY=80 -NoSplash -NoP4",
+  "dllSha256": "24C2CDB6495949EC149C11C20FC6149D18714382D27C3CFE50F18D702B22D181",
+  "note": "Interactive game restored; no Automation RunTests arguments; startup policy Classic. This process readback is not new input or audio acceptance."
+}

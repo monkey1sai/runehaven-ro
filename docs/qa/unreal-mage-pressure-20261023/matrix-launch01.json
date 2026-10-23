@@ -1,0 +1,6 @@
+{
+  "pid": 40404,
+  "startedAt": "2026-10-23T15:23:12.1701091Z",
+  "command": "\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject\" /Game/Forest/Maps/ForestEdge -game -nullrhi -nosound -unattended -ExecCmds=\"Automation RunTests Runehaven.Comparison.MagePressure144\" -TestExit=\"Automation Test Queue Empty\" -ReportExportPath=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-mage-pressure-20261023\\matrix01\" -abslog=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-mage-pressure-20261023\\matrix01.txt\"",
+  "dllSha256": "29414C83EBD955D4EEC7DA6E5EE19EB69ACF864A435399B143AA390969B588C7"
+}
