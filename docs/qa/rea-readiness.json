@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-19",
+  "scope": "REA CLI and native provider readiness only; no target selected or analyzed",
+  "package": { "name": "rea-agents", "version": "6.4.0", "acquisition": "npx with task-local cache" },
+  "operations": [
+    { "command": "npx --cache .local/rea-check/npm-cache -y rea-agents@6.4.0 --version", "exit_code": 0, "status": "PASS" },
+    { "command": "npx --cache .local/rea-check/npm-cache --offline -y rea-agents@6.4.0 --help", "exit_code": 0, "status": "PASS" },
+    { "command": "npx --cache .local/rea-check/npm-cache --offline -y rea-agents@6.4.0 doctor --client codex --json", "exit_code": 1, "status": "FAIL", "meaning": "Readiness diagnostic completed and reported unavailable registration/providers" }
+  ],
+  "observed": {
+    "cli_version": "6.4.0",
+    "doctor_healthy": false,
+    "doctor_environment_healthy": false,
+    "node_check_ok": true,
+    "codex_registration_check_ok": false,
+    "session_rea_mcp_tools_advertised": false,
+    "providers": [
+      { "id": "ghidra", "configured": false, "available": false, "version": null },
+      { "id": "ida", "configured": false, "available": false, "version": null }
+    ]
+  },
+  "local_evidence": [
+    { "path": ".local/rea-check/version.log", "sha256": "0A10BBD98EE80D5D177B9C9A12FE318B0D421A889F39F11EE4FA670840F28C65" },
+    { "path": ".local/rea-check/help.log", "sha256": "68A0BCF225F9FC37A39B4002F23897E8059336FB57BCC7C4541F40AE2390FC9A" },
+    { "path": ".local/rea-check/doctor.json", "sha256": "F62B15292A83055A7A7AB234DB34E33E784EC1D7A9DEE5604BFFE4443B43E365", "handling": "Complete local-only diagnostic; do not publish raw output" }
+  ],
+  "environment": {
+    "sandbox_workspace_write_attempt": "DENIED before REA launch",
+    "narrow_host_fallback": "Approved for exact fixed-version readiness commands",
+    "git_status": "HELD: dubious ownership in sandbox; safe.directory unchanged"
+  },
+  "not_run": ["setup", "global installation", "analysis engine installation", "native target analysis", "runtime capture", "original game behavior verification"],
+  "gaps": ["User-selected native AzerothCore artifact and build identity are absent", "Codex REA registration is not ready", "Native analysis provider is not available", "CLI readiness and source inspection do not establish original WoW runtime behavior"],
+  "next_step": "Continue pinned AzerothCore source research and deterministic reconstruction separately. For native REA, first identify an authorized exact artifact; any configuration repair or engine installation requires its own concrete authorization."
+}

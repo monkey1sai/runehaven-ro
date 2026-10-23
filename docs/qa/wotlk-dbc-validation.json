@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "state": "PASS_APPROVED_FIXED_SUBSET_LOCAL_DELIVERY",
+  "observedAt": "2026-10-19T07:26:07.443306+00:00",
+  "base": "82b1644f081dd23d993139a12084dfb1487d86f7",
+  "productManifest": {
+    "path": "docs/qa/wotlk-dbc-product-manifest.json",
+    "sha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da",
+    "files": 52
+  },
+  "artifacts": {
+    "src/data/pvp/generated/ac-sql.json": "37b1450ea13b997905859d2fe0f7a9ab2682a2a44147f9c0052e86110e28b4a8",
+    "src/data/pvp/generated/effective-catalog.json": "b92bdc889dca91f0d3a2649623187f4b3c6ec71013fd8c8d8a40d73be5bbdef0",
+    "tools/azerothcore/effective-source-lock.json": "8cd9ab83e25b389084c4687d1be01fdff8f261105e2595d5496a02765a6c173b",
+    "tools/azerothcore/db-update-audit.json": "3e2fa7ffb08e4d187cb2da24c9ba2a2d7fe593370aec94c21814a9edac7b282f"
+  },
+  "source": {
+    "cachedFiles": 607,
+    "cachedBytes": 54891939,
+    "updatesVerified": 949,
+    "relatedUpdateBodies": 534,
+    "sourceKind": "AC_SQL_EXPORT",
+    "client12340Attested": false,
+    "sqlExecuted": false
+  },
+  "checks": [
+    {
+      "command": "npm test -- --maxWorkers=2",
+      "status": "PASS",
+      "tests": 136,
+      "files": 8,
+      "phase": "post HoJ aura-exclusion repair; only formal tests collected"
+    },
+    {
+      "command": "npm run test:tools",
+      "status": "PASS",
+      "tests": 23,
+      "phase": "post spec repair"
+    },
+    {
+      "command": "python -B -m unittest discover -s tools/azerothcore -p test_import_sql.py",
+      "status": "PASS",
+      "tests": 10,
+      "phase": "unchanged importer hash-bound prior run"
+    },
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "entries": [
+        "index.html",
+        "pvp.html",
+        "pvp-data.html"
+      ],
+      "phase": "post spec repair"
+    },
+    {
+      "command": "npm run generate:pvp-data; second output; byte SHA256 equality",
+      "status": "PASS",
+      "sha256": "b92bdc889dca91f0d3a2649623187f4b3c6ec71013fd8c8d8a40d73be5bbdef0"
+    },
+    {
+      "command": "npm run check:pvp-data -- --verify-sources",
+      "status": "PASS",
+      "cacheFilesVerified": 607
+    },
+    {
+      "command": "npm run check:pvp-source",
+      "status": "PASS",
+      "gitBlobs": 6,
+      "sourceSpans": 8
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    },
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "phase": "after area annotation metadata correction",
+      "entries": [
+        "index.html",
+        "pvp.html",
+        "pvp-data.html"
+      ]
+    },
+    {
+      "command": "npm run build",
+      "status": "PASS",
+      "phase": "post HoJ aura-exclusion repair",
+      "entries": [
+        "index.html",
+        "pvp.html",
+        "pvp-data.html"
+      ]
+    }
+  ],
+  "reviews": {
+    "finalSpec": "PASS_TWO_BLOCKERS_RESOLVED_LOW_METADATA_CORRECTED",
+    "freshArchitectureAndQuality": "PASS_AFTER_HOJ_OVERLAP_REPAIR",
+    "architectureIndependentCounterexamples": "PASS:same-id/cross-rank overlap;15000/15001 reset;fourth immunity preserves live aura;synthetic refcount",
+    "frozenManifestSha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da"
+  },
+  "runtime": {
+    "visibleChrome": "PASS_19_CHECKPOINTS_PLUS_RO_ENTRY_AND_SYNTHETIC_EXCHANGE",
+    "nativeREA": "NOT_RUN",
+    "originalClient": "NOT_RUN",
+    "fps60": "NOT_RUN",
+    "humanAudio": "NOT_RUN",
+    "endpoint": "http://127.0.0.1:5188/pvp-data.html",
+    "manifestSha256": "e09c7c567fb4b33044a52a4b4c036352ba16c7f6026b6429e756507a361f98da",
+    "evidence": "docs/qa/wotlk-dbc-runtime/evidence-manifest.json",
+    "consoleWarnErrorCount": 0,
+    "cleanup": "PASS_HOST_PORT0_MATCHING_COMMAND0_OWN_TAB_CLOSED",
+    "resourceCoordinatorStatus": "DONE",
+    "resourceCoordinatorVerifiedAt": "2026-10-19T15:51:37+08:00",
+    "resourceCoordinatorVerified": "52 product files,7 evidence files,19 visible records,4JPEG; independent host port/process readback"
+  },
+  "authorization": {
+    "extraZipAttemptsRemaining": 0,
+    "localDevelopment": true,
+    "stagingCommitPushPrMergeDeploy": false
+  },
+  "routingLimitations": [
+    "Profile implementation and initial final-spec dispatch used static roles without a prospective governed ledger; do not claim ledger conformance for these dispatches. Required independent reviews are still performed."
+  ],
+  "reviewRepairWitnesses": [
+    {
+      "issue": "conditions/area prerequisites and necessary receipt/audit enforcement",
+      "round": 1,
+      "resolved": true
+    },
+    {
+      "issue": "area update annotation count8->14",
+      "round": 1,
+      "resolved": true
+    },
+    {
+      "issue": "HoJ rank-chain aura exclusion across casters",
+      "round": 1,
+      "red": "3 failed/25 passed",
+      "green": "136 full tests passed",
+      "independentRecheck": "PASS"
+    }
+  ],
+  "completedAt": "2026-10-19T07:44:59.061250+00:00"
+}

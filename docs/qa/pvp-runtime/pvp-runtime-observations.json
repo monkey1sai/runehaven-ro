@@ -1,0 +1,107 @@
+[
+  {
+    "name": "after-action-batch-timeout",
+    "at": "2026-10-19T04:58:26.167Z",
+    "state": {
+      "arcanist": "\n    生命 HEALTH200 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "clock": "18.0s",
+      "feedback": [
+        "秘法彈：操作已接受（時間暫停中）。",
+        "對局已重置，生命與資源恢復。"
+      ],
+      "sentinel": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE550 / 1000\n    秘法彈2.0s\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 1.5s",
+      "status": "已暫停",
+      "timeline": "18.0sSentinel → Arcanist · 開始施放 · 秘法彈18.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20018.0sSentinel → Arcanist · 技能生效 · 秘法彈16.0sSentinel → Arcanist · 開始施放 · 秘法彈16.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20016.0sSentinel → Arcanist · 技能生效 · 秘法彈14.0sSentinel → Arcanist · 開始施放 · 秘法彈14.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20014.0sSentinel → Arcanist · 技能生效 · 秘法彈12.0sSentinel → Arcanist · 開始施放 · 秘法彈12.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20012.0sSentinel → Arcanist · 技能生效 · 秘法彈10.0sSentinel → Arcanist · 開始施放 · 秘法彈10.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20010.0sSentinel → Arcanist · 技能生效 · 秘法彈8.0sSentinel → Arcanist · 開始施放 · 秘法彈8.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2008.0sSentinel → Arcanist · 技能生效 · 秘法彈6.0sSentinel → Arcanist · 開始施放 · 秘法彈6.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2006.0sSentinel → Arcanist · 技能生效 · 秘法彈4.0sSentinel → Arcanist · 開始施放 · 秘法彈4.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2004.0sSentinel → Arcanist · 技能生效 · 秘法彈2.0sSentinel → Arcanist · 開始施放 · 秘法彈2.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2002.0sSentinel → Arcanist · 技能生效 · 秘法彈0.0sSentinel → Arcanist · 開始施放 · 秘法彈"
+    }
+  },
+  {
+    "name": "duel-ended",
+    "at": "2026-10-19T04:58:36.081Z",
+    "state": {
+      "arcanist": "\n    生命 HEALTH0 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "clock": "20.0s",
+      "feedback": [
+        "秘法彈：操作已接受（時間暫停中）。",
+        "對局已重置，生命與資源恢復。"
+      ],
+      "sentinel": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE500 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "status": "Sentinel 獲勝 · 對局結束",
+      "timeline": "20.0sArcanist · 倒下20.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20020.0sSentinel → Arcanist · 技能生效 · 秘法彈18.0sSentinel → Arcanist · 開始施放 · 秘法彈18.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20018.0sSentinel → Arcanist · 技能生效 · 秘法彈16.0sSentinel → Arcanist · 開始施放 · 秘法彈16.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20016.0sSentinel → Arcanist · 技能生效 · 秘法彈14.0sSentinel → Arcanist · 開始施放 · 秘法彈14.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20014.0sSentinel → Arcanist · 技能生效 · 秘法彈12.0sSentinel → Arcanist · 開始施放 · 秘法彈12.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20012.0sSentinel → Arcanist · 技能生效 · 秘法彈10.0sSentinel → Arcanist · 開始施放 · 秘法彈10.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 20010.0sSentinel → Arcanist · 技能生效 · 秘法彈8.0sSentinel → Arcanist · 開始施放 · 秘法彈8.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2008.0sSentinel → Arcanist · 技能生效 · 秘法彈6.0sSentinel → Arcanist · 開始施放 · 秘法彈6.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2006.0sSentinel → Arcanist · 技能生效 · 秘法彈4.0sSentinel → Arcanist · 開始施放 · 秘法彈4.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2004.0sSentinel → Arcanist · 技能生效 · 秘法彈2.0sSentinel → Arcanist · 開始施放 · 秘法彈2.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 2002.0sSentinel → Arcanist · 技能生效 · 秘法彈0.0sSentinel → Arcanist · 開始施放 · 秘法彈"
+    }
+  },
+  {
+    "name": "duel-reset-clean",
+    "at": "2026-10-19T04:58:37.032Z",
+    "state": {
+      "arcanist": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "clock": "0.0s",
+      "feedback": [
+        "對局已重置，生命與資源恢復。",
+        "對局已重置，生命與資源恢復。"
+      ],
+      "sentinel": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "status": "已暫停",
+      "timeline": "0.0s對局已準備。選擇技能或開始時間。"
+    }
+  },
+  {
+    "name": "play-resumed",
+    "at": "2026-10-19T04:58:42.154Z",
+    "state": {
+      "arcanist": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "clock": "0.0s",
+      "feedback": [
+        "對局已重置，生命與資源恢復。",
+        "對局已重置，生命與資源恢復。"
+      ],
+      "sentinel": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "status": "時間推進中",
+      "timeline": "0.0s對局已準備。選擇技能或開始時間。"
+    }
+  },
+  {
+    "name": "play-resumed-progress-and-pause",
+    "at": "2026-10-19T04:58:47.823Z",
+    "state": {
+      "arcanist": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "clock": "0.8s",
+      "feedback": [
+        "對局已重置，生命與資源恢復。",
+        "對局已重置，生命與資源恢復。"
+      ],
+      "sentinel": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "status": "已暫停",
+      "timeline": "0.0s對局已準備。選擇技能或開始時間。"
+    }
+  },
+  {
+    "name": "audio-toggle-action-no-hearing-claim",
+    "at": "2026-10-19T04:58:49.160Z",
+    "state": {
+      "arcanist": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS沒有攻防效果\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "clock": "0.8s",
+      "feedback": [
+        "爆發：操作已接受（時間暫停中）。",
+        "對局已重置，生命與資源恢復。"
+      ],
+      "sentinel": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS爆發 · 攻擊 ×1.5 · 8.0s\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "status": "已暫停",
+      "timeline": "0.8sSentinel · 攻防效果生效 · 爆發 · attack:1.50.8sSentinel · 技能生效 · 爆發0.8sSentinel · 開始施放 · 爆發"
+    }
+  },
+  {
+    "name": "final-exchange-150",
+    "at": "2026-10-19T04:59:19.342Z",
+    "state": {
+      "arcanist": "\n    生命 HEALTH1850 / 2000\n    資源 RESOURCE1000 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS防禦 · 承傷 ×0.5 · 4.0s\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "clock": "2.0s",
+      "feedback": [
+        "秘法彈：操作已接受（時間暫停中）。",
+        "防禦：操作已接受（時間暫停中）。"
+      ],
+      "sentinel": "\n    生命 HEALTH2000 / 2000\n    資源 RESOURCE950 / 1000\n    沒有讀條READY\n    控制 / CONTROL未受控制\n    攻防效果 / MODIFIERS爆發 · 攻擊 ×1.5 · 6.0s\n    控制遞減 / DR GROUP尚無控制紀錄\n    公共冷卻 / 學派鎖定GCD 0.0s",
+      "status": "已暫停",
+      "timeline": "2.0sSentinel → Arcanist · 造成傷害 · 秘法彈 · 1502.0sSentinel → Arcanist · 技能生效 · 秘法彈0.0sSentinel → Arcanist · 開始施放 · 秘法彈0.0sArcanist · 攻防效果生效 · 防禦 · defense:0.50.0sArcanist · 技能生效 · 防禦0.0sArcanist · 開始施放 · 防禦0.0sSentinel · 攻防效果生效 · 爆發 · attack:1.50.0sSentinel · 技能生效 · 爆發0.0sSentinel · 開始施放 · 爆發"
+    }
+  }
+]

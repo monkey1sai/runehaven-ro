@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-19",
+  "scope_status": "PASS_BOUNDED_SOURCE_RECONSTRUCTION",
+  "base_commit": "82b1644f081dd23d993139a12084dfb1487d86f7",
+  "worktree": "C:/Users/IOT/.codex/worktrees/wotlk-pvp-core/agyGame",
+  "source": {
+    "repository": "monkey1sai/azerothcore-wotlk",
+    "commit": "1b4717c9310a1e686064e63ebed1e80f1c61ced7",
+    "git_blobs": 6,
+    "sha256_spans": 8,
+    "verification": "PASS",
+    "native_rea": "NOT_RUN",
+    "original_runtime": "NOT_RUN",
+    "dbc_bundle": "MISSING",
+    "fixture": "SYNTHETIC"
+  },
+  "checks": [
+    { "command": "npm test -- --maxWorkers=2", "status": "PASS", "files": 5, "tests": 65, "exit_code": 0 },
+    { "command": "npm run test:tools", "status": "PASS", "tests": 8, "exit_code": 0 },
+    { "command": "npm run check:pvp-source", "status": "PASS", "exit_code": 0 },
+    { "command": "npm run build", "status": "PASS", "exit_code": 0 },
+    { "command": "git diff --check", "status": "PASS", "exit_code": 0 }
+  ],
+  "independent_review": {
+    "role": "architecture_reviewer",
+    "initial": "reject",
+    "closed_findings": ["P1 fractional rAF time", "P2 inherited dictionary keys", "R01 non-render-frame death input window", "R02 GDD GCD contradiction and cross-school expectation"],
+    "final": "accept",
+    "own_checks": ["TypeScript", "actual-core in-memory targeted traces", "UI clock wiring", "source hashes"],
+    "browser_run_by": "main agent",
+    "separate_session_followup": {
+      "session": "01a143a4-8144-7950-9e6b-eca662f32f54",
+      "result": "accept_bounded_r01_r02",
+      "findings": { "R01": "CLOSED", "R02": "CLOSED" },
+      "manifest_sha256": "13bfe4dd2c18cb37ba797a0aa770a3f9487bff06fbbf84c2c5657b21b99b29be",
+      "independent_checks": ["19 file hashes and patch", "actual UI in-memory button-first and keyboard-first death/reset", "cross-school GCD trace", "strict TypeScript four product modules", "two pinned full Git blobs"],
+      "full_test_suite_rerun": false,
+      "browser_rerun": false,
+      "model_conformance": "NOT_CERTIFIED"
+    }
+  },
+  "routing_evidence": {
+    "decision": "pvp-before-delivery-20261019",
+    "selection": "DETERMINISTIC_SINGLE_ELIGIBLE",
+    "external_provider_called": false,
+    "role_matches": true,
+    "requested_model": "gpt-6-astra",
+    "observed_native_model": "gpt-6.1-sol",
+    "observed_native_effort": "high",
+    "selection_conformance": "FAIL_MODEL_MISMATCH",
+    "outcome": "completed",
+    "caller_validated_review_result": "PASS",
+    "ledger_rework_count": 1,
+    "actual_review_rework_count": 2,
+    "followup_outcome_update": "HELD_DUPLICATE_OUTCOME_IMMUTABLE",
+    "token_measurement": null
+  },
+  "visible_runtime": {
+    "status": "PASS_SCOPED_SCENARIOS",
+    "browser": "visible Chrome",
+    "url": "http://127.0.0.1:5187/pvp.html",
+    "queue": "pvp-lab-runtime-01",
+    "server_pids": [43404, 53168],
+    "scenarios": ["keyboard fake cast and empty interrupt", "interrupt and school lock with physical response", "control and cleanse", "DR 8000/4000/2000/immune", "category cooldown", "normal damage 200", "burst and defense damage 150", "death and disabled commands", "reset", "realtime resume/pause", "audio toggle", "original-entry smoke"],
+    "final_captured_warn_error_count": 0,
+    "pre_fix_error": "Invalid time at 2026-10-19T04:53:52.368Z",
+    "screenshots": ["pvp-runtime/pvp-exchange-final.png", "pvp-runtime/pvp-r01-ended.png", "pvp-runtime/pvp-exchange.png", "pvp-runtime/ro-entry-smoke.png"],
+    "final_version_repeat": ["realtime lethal cast and duel finish", "post-finish keyboard guard has identical DOM state", "disabled guard and time control", "reset button guard and keyboard burst", "150 damage with target 1850 HP"],
+    "exact_non_render_window": "VERIFIED_BY_REAL_UI_MODULE_UNIT_TEST_AND_INDEPENDENT_MEMORY_TRACE",
+    "full_page_screenshot": "NOT_RUN_SUCCESSFULLY_CDP_TIMEOUT",
+    "human_hearing": "NOT_RUN",
+    "fps": "NOT_RUN",
+    "cleanup": { "server_stopped": true, "listener_5187_count": 0, "former_pid_exists": false, "own_tab_closed": true }
+  },
+  "not_run": ["native artifact analysis", "original WoW runtime", "full DBC/class data", "channels", "movement/range/LOS", "damage-break control", "full resilience/armor/resistance", "network synchronization", "RO stat integration", "Lineage progression integration", "in-game AI", "push/PR/merge/deploy"],
+  "preserved_main": { "branch": "main", "only_dirty_path": "AGENTS.md", "insertions": 42 },
+  "details": "pvp-foundation-report.md"
+}

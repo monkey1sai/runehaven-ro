@@ -21,6 +21,23 @@ npm run dev
 
 ## 驗證與來源
 
+### WotLK PvP 研究場與技能資料
+
+`npm run dev` 後開啟 `/pvp.html`，可操作合成技能的讀條、取消、打斷、控制遞減、解控與攻防交換。`/pvp-data.html` 使用固定 AC 相容 SQL 匯出的 10 筆技能資料，啟用 Hammer of Justice 四階、Kick 與 Pummel；Polymorph 四階仍停用，法師讀條仍是合成探針。來源與情境限制見 [PvP 基底](docs/gdd/03_wotlk_pvp_foundation.md)、[資料映射設計](docs/gdd/04_wotlk_dbc_spell_mapping_design.md) 與 [驗證報告](docs/qa/wotlk-dbc-mapping-report.md)。
+
+```powershell
+npm run check:pvp-data
+npm run check:pvp-data -- --verify-sources --cache C:/path/to/azerothcore-effective
+npm run generate:pvp-data
+& 'C:\Program Files\Python312\python.exe' -B -m unittest discover -s tools/azerothcore -p test_import_sql.py
+```
+
+一般 `check:pvp-data` 唯讀比對提交的資料、正規化程式、來源鎖與 digest；`--verify-sources` 另核對離線快取，生成前也必須核對全部 607 個必要來源檔。`npm run build` 先檢查生成物漂移，並建置三個入口。來源工具與離線匯入方式見 [工具說明](tools/azerothcore/README.md)。這些結果不代表原始 client DBC、原生伺服器或官方遊戲行為已驗證。
+
+RO 六素質接入 PvP 的 [P2 GDD v1.1](docs/gdd/05_ro_stats_pvp_mapping_design.md) 是尚待產品核定的歷史設計成果；本 PR 保存其來源與獨立審查證據，沒有因此開始該設計的產品實作。後續 A0／S0 實驗與目前 main 的改動保留。這次整合的實際檢查與歷史證據界線見 [交付紀錄](docs/qa/pvp-delivery-20261022/README.md)。
+
+### 既有 RO 底座
+
 ```powershell
 npm test -- --maxWorkers=2
 npm run test:tools

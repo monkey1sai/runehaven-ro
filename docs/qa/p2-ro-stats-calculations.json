@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "phase": "P2_DESIGN_ONLY",
+  "method": "Existing pure TS derivation loaded through TypeScript transpileModule in memory; no product tests/core simulation/runtime; original mapping equations evaluated in task-local memory.",
+  "jobBasePoints": {
+    "hp": 3999,
+    "sp": 208
+  },
+  "jobBonuses": {
+    "str": 7,
+    "agi": 2,
+    "vit": 4,
+    "int": 0,
+    "dex": 3,
+    "luk": 2
+  },
+  "originalStudyBudgetAt99": 1292,
+  "builds": [
+    {
+      "id": "M",
+      "job": "swordsman",
+      "baseLv": 99,
+      "jobLv": 50,
+      "baseStats": {
+        "str": 80,
+        "agi": 30,
+        "vit": 70,
+        "int": 20,
+        "dex": 40,
+        "luk": 10
+      },
+      "pointSpendFromAllOnes": 1059,
+      "derived": {
+        "totalStats": {
+          "str": 87,
+          "agi": 32,
+          "vit": 74,
+          "int": 20,
+          "dex": 43,
+          "luk": 12
+        },
+        "bonusStats": {
+          "str": 7,
+          "agi": 2,
+          "vit": 4,
+          "int": 0,
+          "dex": 3,
+          "luk": 2
+        },
+        "maxHp": 6958,
+        "maxSp": 249,
+        "statusAtk": 161,
+        "weaponAtk": 0,
+        "weaponLevel": 0,
+        "refineAtk": 0,
+        "cardAtkFlat": 0,
+        "matkMin": 24,
+        "matkMax": 36,
+        "hardDef": 0,
+        "softDef": 74,
+        "hardMdef": 0,
+        "softMdef": 57,
+        "hit": 142,
+        "flee": 131,
+        "perfectDodge": 2.2,
+        "cri": 5,
+        "aspd": 183.4,
+        "attackIntervalMs": 332,
+        "castTimeReductionRatio": 0.2866666666666667,
+        "armorElement": "neutral",
+        "weaponElement": "neutral",
+        "splashAttackRadiusPx": 0,
+        "raceDamageMods": {},
+        "sizeDamageMods": {},
+        "elementDamageMods": {}
+      },
+      "mapped": {
+        "health": 3748,
+        "manaCapacity": 17134,
+        "physicalPower": 161,
+        "magicalPower": 30,
+        "physicalProbe": 244,
+        "magicalProbe": 213
+      }
+    },
+    {
+      "id": "C",
+      "job": "swordsman",
+      "baseLv": 99,
+      "jobLv": 50,
+      "baseStats": {
+        "str": 20,
+        "agi": 30,
+        "vit": 40,
+        "int": 80,
+        "dex": 70,
+        "luk": 10
+      },
+      "pointSpendFromAllOnes": 1059,
+      "derived": {
+        "totalStats": {
+          "str": 27,
+          "agi": 32,
+          "vit": 44,
+          "int": 80,
+          "dex": 73,
+          "luk": 12
+        },
+        "bonusStats": {
+          "str": 7,
+          "agi": 2,
+          "vit": 4,
+          "int": 0,
+          "dex": 3,
+          "luk": 2
+        },
+        "maxHp": 5758,
+        "maxSp": 374,
+        "statusAtk": 47,
+        "weaponAtk": 0,
+        "weaponLevel": 0,
+        "refineAtk": 0,
+        "cardAtkFlat": 0,
+        "matkMin": 201,
+        "matkMax": 336,
+        "hardDef": 0,
+        "softDef": 44,
+        "hardMdef": 0,
+        "softMdef": 102,
+        "hit": 172,
+        "flee": 131,
+        "perfectDodge": 2.2,
+        "cri": 5,
+        "aspd": 184,
+        "attackIntervalMs": 320,
+        "castTimeReductionRatio": 0.4866666666666667,
+        "armorElement": "neutral",
+        "weaponElement": "neutral",
+        "splashAttackRadiusPx": 0,
+        "raceDamageMods": {},
+        "sizeDamageMods": {},
+        "elementDamageMods": {}
+      },
+      "mapped": {
+        "health": 3704,
+        "manaCapacity": 17890,
+        "physicalPower": 47,
+        "magicalPower": 268,
+        "physicalProbe": 219,
+        "magicalProbe": 257
+      }
+    }
+  ],
+  "hydra": {
+    "derived": {
+      "totalStats": {
+        "str": 91,
+        "agi": 32,
+        "vit": 74,
+        "int": 20,
+        "dex": 43,
+        "luk": 12
+      },
+      "bonusStats": {
+        "str": 11,
+        "agi": 2,
+        "vit": 4,
+        "int": 0,
+        "dex": 3,
+        "luk": 2
+      },
+      "maxHp": 6958,
+      "maxSp": 249,
+      "statusAtk": 182,
+      "weaponAtk": 145,
+      "weaponLevel": 3,
+      "refineAtk": 74,
+      "cardAtkFlat": 32,
+      "matkMin": 24,
+      "matkMax": 36,
+      "hardDef": 0,
+      "softDef": 74,
+      "hardMdef": 0,
+      "softMdef": 57,
+      "hit": 142,
+      "flee": 131,
+      "perfectDodge": 2.2,
+      "cri": 5,
+      "aspd": 170.95,
+      "attackIntervalMs": 581,
+      "castTimeReductionRatio": 0.2866666666666667,
+      "armorElement": "neutral",
+      "weaponElement": "neutral",
+      "splashAttackRadiusPx": 0,
+      "raceDamageMods": {
+        "demihuman": 0.8,
+        "undead": 0.6
+      },
+      "sizeDamageMods": {},
+      "elementDamageMods": {}
+    },
+    "mapped": {
+      "health": 3748,
+      "manaCapacity": 17134,
+      "physicalPower": 433,
+      "magicalPower": 30,
+      "physicalProbe": 268,
+      "magicalProbe": 213
+    },
+    "activeRaceMultiplier": "DEFERRED",
+    "sourceRaceMultiplier": 1.8
+  },
+  "threshold": [
+    {
+      "kind": "nonbow-total-str",
+      "n": 99,
+      "statusAtk": 192,
+      "mappedProbe": 248
+    },
+    {
+      "kind": "nonbow-total-str",
+      "n": 100,
+      "statusAtk": 212,
+      "mappedProbe": 251
+    }
+  ],
+  "magicThreshold": [
+    {
+      "int": 34,
+      "matkMin": 50,
+      "matkMax": 70,
+      "magicalPower": 60,
+      "mappedProbe": 223
+    },
+    {
+      "int": 35,
+      "matkMin": 60,
+      "matkMax": 84,
+      "magicalPower": 72,
+      "mappedProbe": 226
+    }
+  ],
+  "timing": [
+    {
+      "dex": 143,
+      "sourceROBoltActualCastMs": 65,
+      "sourceROCreatesCast": true,
+      "proposedGrowthProbeCastMs": 2000,
+      "gcdMs": 1500
+    },
+    {
+      "dex": 144,
+      "sourceROBoltActualCastMs": 56,
+      "sourceROCreatesCast": false,
+      "proposedGrowthProbeCastMs": 2000,
+      "gcdMs": 1500
+    },
+    {
+      "dex": 149,
+      "sourceROBoltActualCastMs": 9,
+      "sourceROCreatesCast": false,
+      "proposedGrowthProbeCastMs": 2000,
+      "gcdMs": 1500
+    },
+    {
+      "dex": 150,
+      "sourceROBoltActualCastMs": 0,
+      "sourceROCreatesCast": false,
+      "proposedGrowthProbeCastMs": 2000,
+      "gcdMs": 1500
+    },
+    {
+      "dex": 151,
+      "sourceROBoltActualCastMs": 0,
+      "sourceROCreatesCast": false,
+      "proposedGrowthProbeCastMs": 2000,
+      "gcdMs": 1500
+    }
+  ],
+  "agi": [
+    {
+      "agi": 1,
+      "sourceIntervalMs": 387,
+      "sourceAspd": 180.65,
+      "proposedProbeCastMs": 2000,
+      "gcdMs": 1500,
+      "domain": "legal-base"
+    },
+    {
+      "agi": 99,
+      "sourceIntervalMs": 230,
+      "sourceAspd": 188.5,
+      "proposedProbeCastMs": 2000,
+      "gcdMs": 1500,
+      "domain": "legal-base"
+    },
+    {
+      "agi": 200,
+      "sourceIntervalMs": 200,
+      "sourceAspd": 190,
+      "proposedProbeCastMs": 2000,
+      "gcdMs": 1500,
+      "domain": "total-only-boundary-probe"
+    },
+    {
+      "agi": 1000,
+      "sourceIntervalMs": 200,
+      "sourceAspd": 190,
+      "proposedProbeCastMs": 2000,
+      "gcdMs": 1500,
+      "domain": "total-only-boundary-probe"
+    }
+  ],
+  "upper": {
+    "health": 3999,
+    "mana": 19999,
+    "probe": 299
+  },
+  "sourceHpSpBounds": {
+    "maxHp": 10000000,
+    "maxSp": 1000000,
+    "maxPower": 1000000
+  },
+  "comparison": [
+    {
+      "id": "M",
+      "targetHealth": 3748,
+      "magicUnmodifiedDamage": 213,
+      "magicBurstDamage": 320,
+      "magicBurstAndGuardDamage": 160,
+      "capacityHoJLaunches": 57
+    },
+    {
+      "id": "C",
+      "targetHealth": 3704,
+      "magicUnmodifiedDamage": 257,
+      "magicBurstDamage": 386,
+      "magicBurstAndGuardDamage": 193,
+      "capacityHoJLaunches": 59
+    }
+  ],
+  "counterplay": {
+    "reactionBudgetMs": 1000,
+    "castMs": 2000,
+    "maxConcurrentAttackers": 1,
+    "maxDamageEffectsPerLaunch": 1,
+    "maxConcurrentAttackAuras": 1,
+    "attackMultiplier": 1.5,
+    "minHealth": 2000,
+    "maxConservativeDamagePerHit": 450,
+    "worstHealthAfterOneHit": 1550,
+    "earliestUnansweredDeathMs": 10000,
+    "maxHealth": 4000,
+    "minProbeDamage": 200,
+    "maxUnansweredDeathMs": 40000,
+    "assumptions": "Repeated cost0 probes every2000ms, no CC, no defense, no heal/regen; finite synthetic window proof only, no team balance or native behavior claim."
+  },
+  "designArithmeticChecks": [
+    {
+      "id": "two-builds-equal-cost",
+      "result": "PASS"
+    },
+    {
+      "id": "build-M",
+      "result": "PASS"
+    },
+    {
+      "id": "build-C",
+      "result": "PASS"
+    },
+    {
+      "id": "hydra-flat-once",
+      "result": "PASS"
+    },
+    {
+      "id": "str-step",
+      "result": "PASS"
+    },
+    {
+      "id": "matk-step",
+      "result": "PASS"
+    },
+    {
+      "id": "caps",
+      "result": "PASS"
+    },
+    {
+      "id": "counterplay-one-hit-survival",
+      "result": "PASS"
+    },
+    {
+      "id": "finite-upper-and-lower-TTK",
+      "result": "PASS"
+    },
+    {
+      "id": "bounded-integer-products",
+      "result": "PASS"
+    },
+    {
+      "id": "signed-deferred-example",
+      "result": "PASS"
+    }
+  ],
+  "revision11": {
+    "studyIdentity": {
+      "builds": ["M", "C"],
+      "studyRole": "quantity-mana",
+      "scenarioId": "Q1-W1",
+      "qualificationRef": "q1-quantity-v1",
+      "powerType": 0,
+      "stance": 0,
+      "baseMana": 10000,
+      "sourceSpellbook": [],
+      "capacityHoJCountIsConditionalOnRole": "paladin-study/Q1-HOJ with same RO template; quantity-mana cannot cast HoJ"
+    },
+    "timingSemantics": {
+      "noticeAt": 0,
+      "earliestLegalInputAt": 0,
+      "assumedResponseAt": 1000,
+      "inputDelayGate": false,
+      "lateResponse1001StillBeforeImpact": true
+    },
+    "signedDeferredExample": {
+      "job": "novice",
+      "baseLv": 1,
+      "jobLv": 1,
+      "allBaseStats": 1,
+      "pointSpend": 0,
+      "item": "W_KNIFE",
+      "refine": 0,
+      "cards": ["CARD_BAPHOMET"],
+      "sourceHitFlat": -10,
+      "sourceHit": -8,
+      "splashPx": 135,
+      "mapped": {
+        "health": 2076,
+        "manaCapacity": 10990,
+        "physicalPower": 43,
+        "magicalPower": 1,
+        "physicalProbe": 217,
+        "magicalProbe": 200
+      },
+      "hitStatus": "deferred-signed-preserved"
+    }
+  }
+}

@@ -1,7 +1,9 @@
-# Runehaven — Unreal 林緣原型
+# Runehaven — Unreal 林緣對練
 
 原生 Unreal 林緣切片：WASD／左鍵尋路、右鍵環繞、滾輪縮放、碰撞、失焦暫停與可關閉的流光。
-此版尚無可玩戰鬥、六素質介面、獎勵或保存；六素質與技能資料已開始移植，舊 Web 對練程式與規則留在原處。
+目前已接入劍士／法師技能、STR／AGI／VIT／INT／DEX／LUK 同成本流派、迴避／招架、三種戰術 AI、控制遞減／解控、打斷／假唱及資源回復。正式升級、裝備卡片、獎勵與保存尚未接入。
+
+當前規格依序見 GDD17–20；最新交付入口為 `docs/qa/unreal-baseline-delivery-20261023/README.md`。歷史 QA 與原始資產 README 記錄的是當時階段，未完成文字不代表目前狀態。
 
 ## 開啟遊戲
 
@@ -47,9 +49,9 @@
 本次 QA、失敗歷史、來源雜湊與獨立審查見 `docs/qa/unreal-forest-foundation-20261022/`。
 自動測試與引擎截圖不代表真人按鍵、實際喇叭輸出或不頭暈已驗收。
 
-## 規則資料 2A
+## 規則資料 2A（歷史移植入口）
 
-`DuelRules.h/.cpp` 提供驗證後的規則目錄與不可變 profile 工廠；目前只計算合法 Base20／Job10 裸裝配點、衍生數值、PvP 量值、traits 與兩職完整技能。時序事件、AI、v2 招架及場景戰鬥尚未接入。
+`DuelRules.h/.cpp` 提供驗證後的規則目錄與不可變 profile 工廠，處理合法 Base20／Job10 裸裝配點、衍生數值、PvP 量值、traits 與兩職完整技能。後續 `DuelCombat`、`DuelAttack`、`DuelTraining`、`DuelBrain` 與 `DuelScene` 已接合時序、攻防、AI 及實際場景；下列命令只驗證最初的資料層。
 
 1. 在 repo 執行 `node tools/unreal/export-rule-baseline.mjs`，從既有 TS 產生 `SourceData/catalog.json`、對照 fixtures 與來源 hash；`--check` 比對重現性而不改檔。
 2. 建置後，以完整 Editor 的 `-ExecutePythonScript="<repo>\tools\unreal\import_rule_catalog.py" -unattended -nop4 -nullrhi -nosound` 產生 `/Game/Rules/DA_DuelRules2A`。資料資產是生成物，數值修改須回到來源並重新驗證。

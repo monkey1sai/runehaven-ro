@@ -393,6 +393,20 @@ PR #6 是較早的 WotLK 來源工具／研究頁／P2 設計封存，不含本 
 驗收契約見 `docs/gdd/08_combat_greybox.md`，實際結果與限制見 `docs/qa/combat-greybox-20261021/README.md`。目前功能已實作、獨審ACCEPT，整體驗收 HELD：running rAF mean68.77ms／p95 216.8ms，paused對照33.33ms；未符合60FPS。CUA量測逾時/reset後，原target首次恢復失敗，獨立debugger診斷後最後一次同target恢復成功，但後續3秒Runtime.evaluate再次逾時，恢復預算已耗盡。無遊戲迴圈對照與最終效能樣本未取得，不可歸因或填PASS。診斷instrumentation已移除，7個source/test候選hash還原一致。下一步需恢復健康Chrome控制與明確新增本問題重試額度，再依同條件短測隔離效能原因／補音訊證據；沒有授權外部交付。
 
 先前 PR #5 已合併及本機清理完成，後續結果見主工作區 `.local/early-validation-cleanup-20261021/result.json` 與該目錄 archive；以下為歷史提交時的快照，不把未勾選舊項目視為本輪仍未完成。
+---
+
+# Previous Task: PvP 來源工具、研究頁與 P2 設計交付（2026-10-22）
+
+## Objective / Authorization
+使用者明確要求「先commit push openPR」；交付目的地為既有 private `monkey1sai/runehaven-ro`，以最新 `origin/main` 為 PR base。授權包含本任務成果的本機整合、必要檢查、獨立審查、commit、普通 push 與建立 PR；不包含 merge、deploy、公開切換、付費、新來源 ZIP 取回或 P2 產品方案核定。
+
+## Plan / Context / Handoff
+- [x] 確認 main／遠端 base `bd6e2b6a1ae2eff1020298e1d4195d3c4077e12f`，另建專屬 `feat/wotlk-pvp-source-delivery-20261022` worktree。原 detached 候選與 main 的 `AGENTS.md`／其他未追蹤檔保持原狀。
+- [x] 比對舊候選與 main；保留 main 已採用的 PvP core eligibility／movement 擴充、A0／S0、Vite 6.4.5 及來源檔 bytes 保護。補入缺少的研究頁、工具閉包、GDD 與原始 QA 證據，納入使用者先前要求的產品定位。
+- [x] 整合版本 174 Vitest／23 tools／10 Python／三入口 build PASS；607 份既有離線來源核對 PASS、無新增來源取回；67 個封存輸入 byte-identical，三個 main 保留輸入已記錄。`git lfs fsck` PASS。
+- [ ] 獨立完整 diff review、完成 commit／push／open PR，讀回完整 SHA／PR 與 checks 狀態。
+
+歷史 P1／P1b runtime 與 P2 設計 review 保留其原始版本與狀態；本次 commit／PR 授權不將 P2 `ownerApproval=PENDING` 改成產品核定。原候選任務檔另存 [source-current-task.md](qa/pvp-delivery-20261022/source-current-task.md)，本次檢查與範圍見 [交付紀錄](qa/pvp-delivery-20261022/README.md)。下方完整保留 main 原任務歷史。
 
 ---
 
