@@ -138,9 +138,10 @@ describe('session and equal-cost benchmark',()=>{
   const w=world();w.advanceTo(120000);expect(w.time).toBe(120000);expect(cast(w,'player','break').reason).toBe('ended');
   const s=new DuelSession();s.start();s.frame(0);for(let t=100;t<=120000;t+=100)s.frame(t);expect(s.snapshot().phase).toBe('ended');const before=s.snapshot();s.frame(1e9);expect(s.snapshot()).toEqual(before);
  });
+ // This executes 19 full simulations; shared CI runners can exceed Vitest's 5s default.
  it('compares all 18 bouts at the same 135/139 cost, seed and policy; deterministic replay',()=>{
   const rows=compareMatrix('swordsman','magician');expect(rows).toHaveLength(18);expect(new Set(rows.map(r=>`${r.spent}/${r.budget}/${r.seed}`))).toEqual(new Set(['135/139/1']));
   expect(rows.every(r=>r.duration<=30000)).toBe(true);expect(rows[0]).toEqual(compareBout('swordsman','magician','str','aggressive'));
   expect(rows[0].snapshot.core.events.every(e=>!e.skillId||e.skillId.startsWith('rh:duel/v1/'))).toBe(true);
- });
+ },15000);
 });

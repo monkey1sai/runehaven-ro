@@ -10,4 +10,6 @@ Reviewer：`/root/unreal_delivery_review`，唯讀 `architecture_reviewer`，未
 
 Reviewer已獨立核對六入口／來源檢查／tools聯集；30秒402條、120秒403條、可見六局27條manifest全符，792個gzip解壓hash全符。獨立Jev mock＋diagnostics 12/12 PASS，沒有外部API或.env讀取。
 
-最終修補head、新運行證據與遠端還原待增量複核；尚未填最終ACCEPT。
+`4167946872d58be7154010ae68f20f7a72fc3fb3` 最終增量審查 ACCEPT，三項P2解除、無阻斷。Reviewer獨立重算82筆runtime binding與13筆visible manifest全部符合；遊戲來源及DLL未變。Automation的0warnings只限測試報告，原始engine啟動log仍有warning。
+
+PR7首輪Linux CI 241/242通過；18局完整比較加1局重播花5070ms，撞Vitest預設5000ms，沒有assertion mismatch。原始log保留ci-linux-first.txt。只對該case設定15000ms執行上限，沒有更動模擬數、斷言、全域timeout或遊戲規則；本機22項相關測試通過。此小修及遠端還原收據另送增量複核，修正head CI待執行。

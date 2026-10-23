@@ -6,12 +6,14 @@
 ## Plan / Context
 - [x] 核對專屬 worktree、歷史證據、宿主 jacks 身分；沒有修改 ACL 或 safe.directory。主工作區 AGENTS.md／交接.html 既有修改保留。
 - [x] fetch 確認 origin/main 為 410ffff40cb4185ee66ade2facb69a2dd39eb0d9（PR6 已合併），本 worktree 仍基於 bd6e2b6，先處理整合落差。
-- [ ] 已完成基底的檔案／來源／證據盤點、保存及獨立交付審查；保留 PR6 的研究入口與工具。
+- [x] 已完成基底的檔案／來源／證據盤點、保存及獨立交付審查；保留 PR6 的研究入口與工具。4167946獨立ACCEPT，13項可見UE測試與空cache遠端還原PASS。
 - [ ] 啟動整合後 Unreal 驗收，完成必要 CI、正常 PR 合併並讀回 main；完成前不啟動新玩法切片。
 - [ ] 法師策略與技能資格提示：規格、實作、比較、獨立審查、可見遊戲驗收及 PR 合併。
 
 ## Handoff Note
 交付入口 `docs/qa/unreal-baseline-delivery-20261023/README.md`。既有來源／QA／失敗紀錄原樣保留；不把之前的歷史測試當作整合 head 的新 runtime 證據。GitHub 目的地限 private `monkey1sai/runehaven-ro`，base=main；本次授權涵蓋必要 commit/push/PR/merge，沒有遠端刪除、公開切換、保護變更、付費或部署授權。
+
+PR7已開draft；首輪Linux只有完整18局＋重播的5000ms timeout，無數值assertion失敗；該case改15000ms後本機22項PASS，保留失敗log並續跑同head CI。遠端保護讀回403，未改方案或公開狀態。原生automation測試報告0warnings不等於整份引擎啟動log零warning。
 
 ---
 

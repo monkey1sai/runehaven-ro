@@ -22,11 +22,11 @@
 | 項目 | 狀態 |
 |---|---|
 | PR6 整合／完整 scope | PASS：六入口及來源檢查／AC測試保留；整合 head 5266c2d0d7211daaecd5d9943351ec15eaed4513 |
-| 來源、資產及證據還原 | 本機1942檔index／LFS bytes PASS；遠端空cache還原待執行 |
+| 來源、資產及證據還原 | 本機1942檔index／LFS bytes PASS；遠端新clone的201 LFS與1812原始檔bytes PASS，見remote-restore.json |
 | Web 測試／工具／build | PASS：242 Vitest、35 tools、六入口build、65 combat scenarios／1578 steps／39 invalid configs重現 |
 | Unreal 來源／實際遊戲驗收 | PASS：build up-to-date；可見原生13項Success、0errors／0warnings，包含六局真實導航／合法技能AI對練 |
-| 獨立完整 diff review | 首輪3個P2已修，兩項材質guard mock PASS；最終增量複核待回覆 |
-| 同 head CI | NOT_RUN |
+| 獨立完整 diff review | 4167946增量ACCEPT、三P2解除；CI timeout小修另送增量複核 |
+| 同 head CI | PR7首輪Linux長比較5000ms timeout；僅該case改15000ms，本機22項PASS，修正head待CI |
 | PR 合併與 main 可達性讀回 | NOT_RUN |
 
 自然 OS 鍵鼠、人耳音效、新舒適度與平衡不由舊 scripted 測試自動視為通過；本次實際驗收使用何種操作與觀測方法將明確記錄。
@@ -38,3 +38,5 @@
 `input-inventory.json` 保留1942個整合前原件及34項留本機周邊；`checkpoint-bytes.json` 記錄192 LFS／1750普通blob的完整核對。首次index檢查早於stage完成無效；stage完成後定位六個CRLF差異（3research收據、2ini、vsconfig），精確-text及scoped renormalize後全符，原件未改。原QA的raw log／末行空白仍保留；整體whitespace告警未冒稱零，CR識別只用既有cr-at-eol且其餘檢查保留。原憑證形狀掃描1942檔0命中，不等同完整資安審計。
 
 歷史產製工具不是可攜重生入口；目前支援還原已提交Content後建置／啟動。詳見Unreal README與本目錄review.md。任何新生成結果應另建新目錄，不改寫本批歷史QA。
+
+PR：<https://github.com/monkey1sai/runehaven-ro/pull/7>。2026-10-23分支保護API仍回403（私有庫方案限制），不宣稱遠端強制保護已啟用，未更改可見性或方案。空cache還原位於 `D:/agyGame/.local/unreal-baseline-restore-20261023-416794`，原先路徑不存在；LFS objects在該clone內，無reference／alternates，2440 tracked檔、工作樹乾淨、LFS fsck PASS，共核對492036206 bytes。收據綁定4167946；後續只有測試timeout與文字／收據變更，既有LFS／凍結檔未改。
