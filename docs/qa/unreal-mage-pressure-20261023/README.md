@@ -36,6 +36,8 @@ WoW 式反應與反制窗口、RO 六素質 Base20／Job10 同成本模板保持
 
 三個早期P2（移動期限額外等待反應、低比例但足額資源錯過控制追擊、報表case身分綁定）修正後獨立ACCEPT。後來的策略品質退步保留為實驗限制；獨立reviewer ACCEPT Classic預設／EXP選用的有界交付決策。最終接線與證據審查、CI及遠端還原另記交付收據。
 
+最終本機技術sign-off **ACCEPT**，詳見 `review.md`。PR：[8](https://github.com/monkey1sai/runehaven-ro/pull/8)。`remote-restore.json` 記錄2fc3777全新clone的365 LFS／1874 raw，共538110350 bytes全符；2673 tracked clean、獨立cache、無reference/alternates、fsck PASS。後續僅封存審查與還原收據，程式及驗收產物未再改。CI及最終合併狀態以PR實際讀回為準，不能用本機PASS代替。
+
 ## 授權與交付
 
 Destination：既有private `monkey1sai/runehaven-ro`，base main；Purpose：依使用者逐片真實驗收後合併。Allowed：本機範圍編輯／測試／可見UE、commit／push任務分支、建立更新PR、必要CI、空cache完整clone/LFS還原、精確head正常squash merge及fetch讀回。Data：本作程式、原創資產與測試證據，不含.env、憑證、工具安裝或cache。Forbidden：force/admin bypass、公開切換、全域權限變更、部署、付費與未授權刪除。Stop：必要驗證失敗、未解阻斷問題、base/head漂移或實際平台限制。
