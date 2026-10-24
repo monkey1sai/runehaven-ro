@@ -1,0 +1,44 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "FB85C1684B12E0526218CB839C1221A9",
+			"instanceName": "DESKTOP-7VF1E3D-50140",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.24-10.31.29",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 19.555654525756836,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "Exercises",
+			"fullTestPath": "Runehaven.Scene.Exercises",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"FB85C1684B12E0526218CB839C1221A9"
+			],
+			"duration": 19.555654525756836,
+			"dateTime": "2026.10.24-10.31.09",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

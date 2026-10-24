@@ -1,0 +1,105 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "0D4D3902427DC775C2FC799E56BB5B82",
+			"instanceName": "DESKTOP-7VF1E3D-69256",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.24-10.29.00",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 15.041325569152832,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MageStatus",
+			"fullTestPath": "Runehaven.Scene.MageStatus",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0D4D3902427DC775C2FC799E56BB5B82"
+			],
+			"duration": 15.041325569152832,
+			"dateTime": "2026.10.24-10.28.45",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Resume after MageStatus screenshot at 416",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.28.49"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Resume after MageStatus screenshot at 1000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.28.50"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Resume after MageStatus screenshot at 4466",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.28.55"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Resume after MageStatus screenshot at 6415",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.28.57"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Resume after MageStatus screenshot at 8197",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.29.00"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

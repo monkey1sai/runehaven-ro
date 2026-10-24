@@ -1,0 +1,14 @@
+{
+	"exercise": "cover-recover",
+	"outcome": "pass",
+	"reason": "Recovered mana after moving behind cover",
+	"finishedAt": 2512,
+	"lastShiftGainCm": 0,
+	"counterUntil": -1,
+	"recent": [
+		"0.28s  You cast-started guard",
+		"0.72s  You cast-started recover",
+		"2.51s  You resource-restored recover",
+		"2.51s  Recovered mana after moving behind cover"
+	]
+}

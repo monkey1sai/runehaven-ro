@@ -1,0 +1,16 @@
+{
+	"exercise": "interrupt-recover",
+	"outcome": "incomplete",
+	"reason": "Time expired before the objective",
+	"finishedAt": 45000,
+	"lastShiftGainCm": 0,
+	"counterUntil": -1,
+	"recent": [
+		"34.00s  Partner cast-started recover",
+		"35.79s  Partner resource-restored recover",
+		"41.00s  Partner cast-started frost",
+		"42.99s  Partner damage frost",
+		"44.00s  Partner cast-started recover",
+		"45.00s  Time expired before the objective"
+	]
+}

@@ -1,4 +1,24 @@
-# Current Task: 掩體與逃生依序交付（2026-10-24）
+# Current Task: 玩家演練、反擊診斷與流派入口（2026-10-24）
+
+## Objective / Plan / Context
+
+使用者同意依建議順序執行第 1–3 片；第 4–6 片仍為後續候選。依 [GDD23](gdd/23_combat_practice_slices.md)，每片必須完成獨立審查、可見 Unreal 驗收、同 head CI／完整遠端還原、正常合併 main 後，才開始下一片。正式成長、XP、裝備卡片、獎勵與保存排除。
+
+- [x] PR10 已確認 MERGED，main `cda8a040e3e31da5ab16fdd0524f018e3f57eb74`；最終 head `54fa4709cd08ba4c5aa216509c3afa34a0cef489` 的三 CI、獨立審查、完整還原 PASS，合併 tree 相同。
+- [x] 沿用本 session 專屬 worktree，從 origin/main 建立 `feat/combat-exercises-20261024`；shared main 既有變更與未追蹤檔保留。
+- 配置比對：兩份config檔案hash不同；完整內容讀取被自動核准審查拒絕（未證明無秘密），停止該操作，不改設定／不繞過。本輪有效配置一致性未重新核實；沿用既有引擎、隔離環境與已載入工具完成不受影響工作。
+- [ ] 片 1：規格獨立預審、可重玩演練／戰後摘要、確定性與可見驗收、交付合併。
+- 片1本機進度：GDD23／source及最終本機交付獨立ACCEPT；28確定性測試與Web build PASS；最終visible09三演練、未完成／重玩／暫停／縮放入口PASS；舊逃生visible05、法師visible07、V2 visible08 PASS。visible01/02/04/06失敗保全並獨立診斷；55來源／136產物及164 staged檔逐byte獨立核對通過。精確head CI／完整還原／合併仍待，不開始片2。
+- [ ] 片 2：依實際反制窗口先診斷；有證據才修改單一策略原因，完成對照與交付合併。
+- [ ] 片 3：重用九個合法同成本配置，接上遊戲內選擇與收益說明，驗收交付合併。
+
+## Handoff Note
+
+本輪片 1 開始。沿用 DuelTraining、DuelScene、規則事件及既有 HUD，不另建戰鬥模型。獨立 reviewer 負責設計／內容及證據審查，主控單一 writer。新版演練只由合法核心事件與實際空間結果判定；自然 OS 操作、人耳與 FPS 分別記錄，未驗不能算 PASS。授權與停止條件見 GDD23。
+
+---
+
+# Previous Task: 掩體與逃生依序交付（2026-10-24）
 
 ## Objective / Plan / Context
 

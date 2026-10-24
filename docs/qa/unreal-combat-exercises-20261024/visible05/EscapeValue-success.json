@@ -1,0 +1,24 @@
+{
+	"at": 6300,
+	"kind": "ai-escape-result",
+	"actor": "player",
+	"beforePosition": [
+		0,
+		-500
+	],
+	"afterPosition": [
+		0,
+		-900
+	],
+	"enemyPosition": [
+		0,
+		-100
+	],
+	"resourceBefore": 830,
+	"resourceAfter": 680,
+	"result":
+	{
+		"ok": true
+	},
+	"auditedGainCm": 400
+}

@@ -1,0 +1,24 @@
+{
+  "version": "RH-UE-EXERCISES-v1",
+  "limitMs": 45000,
+  "escapeGainCm": 200,
+  "counterMs": 5000,
+  "coverMoveCm": 100,
+  "exercises": [
+    {
+      "id": "interrupt-recover", "title": "Interrupt recovery", "hint": "Tab to select. Wait for Recover, then press 5 to interrupt.",
+      "enemyJob": "magician", "playerSpawn": [0, -300], "enemySpawn": [0, 500], "periodMs": 10000,
+      "steps": [{"at": 1000, "key": "frost"}, {"at": 4000, "key": "recover"}]
+    },
+    {
+      "id": "escape-counter", "title": "Escape and counter", "hint": "Move away, E to Shift; select and land Frost / Fire within 5s.",
+      "enemyJob": "swordsman", "playerSpawn": [0, -300], "enemySpawn": [0, -100], "periodMs": 4000,
+      "steps": [{"at": 1000, "key": "break"}]
+    },
+    {
+      "id": "cover-recover", "title": "Recover behind cover", "hint": "Spend mana, move behind the pillar, stop and press 6 to Recover.",
+      "enemyJob": "magician", "playerSpawn": [500, 100], "enemySpawn": [0, -657], "periodMs": 4000,
+      "steps": [{"at": 1000, "key": "frost"}]
+    }
+  ]
+}

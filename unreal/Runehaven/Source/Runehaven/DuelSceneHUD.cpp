@@ -17,12 +17,14 @@ struct FLayout
     FBox2D Player() const{return FBox2D(FVector2D(24,180),FVector2D(330,282));}
     FBox2D Enemy() const{return FBox2D(FVector2D(Width-330,24),FVector2D(Width-24,140));}
     FBox2D Status() const{return FBox2D(FVector2D(24,Height-185),FVector2D(Width-24,Height-94));}
+    FBox2D Exercise() const{return FBox2D(FVector2D(Width-490,160),FVector2D(Width-24,246));}
 };
 }
 
 bool UDuelSceneComponent::HudClick(FVector2D Screen,FVector2D Size)
 {
     if(Size.X<=0||Size.Y<=0)return false;const DuelLayout::FLayout L(Size);const auto P=Screen/L.Scale;
+    if(L.Exercise().IsInsideOrOn(P)){HandleKey(EKeys::F12);return true;}
     if(!IsRunning()&&L.Prepare().IsInsideOrOn(P))
     {
         const FKey Keys[]={EKeys::F4,EKeys::F5,EKeys::F7,EKeys::F3};
@@ -71,15 +73,21 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     Text(TEXT("Wheel: zoom    Home: reset    Esc / Enter: pause"),40,78,Muted,.82);
     Text(TEXT("Tab / click: select    X: cancel    T: auto attack"),40,98,Muted,.82);
     Text(FString::Printf(TEXT("F6: drill %s   F10: AI %s   F8: end   F2: flow"),bDrill?TEXT("ON"):TEXT("OFF"),bTactical?TEXT("ON"):TEXT("OFF")),40,118,Mint,.82);
+    const auto Practice=L.Exercise();Rect(Practice,Panel);
+    Text(TEXT("F12  ")+ExerciseName(),Practice.Min.X+12,Practice.Min.Y+10,Gold,.86);
+    const FString Hint=ExerciseHint();
+    Text(Hint.Left(64),Practice.Min.X+12,Practice.Min.Y+35,Mint,.72);
+    Text(Hint.Mid(64,64),Practice.Min.X+12,Practice.Min.Y+53,Mint,.72);
+    if(ExerciseMode>0&&IsRunning())Text(FString::Printf(TEXT("Fixed INT mage / stationary partner | %.1fs left"),FMath::Max(0.0,(Exercise.Limit()-Clock())/1000.0)),Practice.Min.X+12,Practice.Min.Y+70,Muted,.62);
     if(!IsRunning())
     {
         const auto R=L.Prepare();Rect(R,Panel);Text(Phase==TEXT("ready")?TEXT("PREPARE YOUR TRAINING"):TEXT("ROUND FINISHED"),R.Min.X+22,R.Min.Y+18,Gold,1.12);
         const TCHAR* Stats[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK")};
         Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob,R.Min.X+22,R.Min.Y+55);
-        Text(FString::Printf(TEXT("%s 40 / other stats 1    135 points    120 seconds"),Stats[Preset]),R.Min.X+22,R.Min.Y+83,Mint,.86);
-        Text(TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+112,Gold,.78);
+        Text(FString::Printf(TEXT("%s 40 / other stats 1    135 points    %d seconds"),Stats[Preset],ExerciseMode?45:120),R.Min.X+22,R.Min.Y+83,Mint,.86);
+        Text(ExerciseMode?FString(TEXT("Fixed exercise setup / stationary partner / F12 to change")):TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+112,Gold,.78);
         const TCHAR* Labels[]={TEXT("F4  Your class"),TEXT("F5  Partner"),TEXT("F7  Stat build"),TEXT("F3  Start")};
-        for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);const bool Locked=ExerciseMode&&I<3;Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Locked?TEXT("Fixed setup"):Labels[I],B.Min.X+10,B.Min.Y+9,Locked?Muted:I==3?Gold:FLinearColor::White,.85);}
     }
     else
     {
@@ -144,8 +152,11 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
         Auras(P,PC->GetPawn());if(bEnemyVisible)Auras(E,Enemy);
     }
     Rect(L.Status(),Panel);Text(Status,40,L.Height-174,Gold,.85);
-    if(FeedbackAge<3)Text(Feedback,40,L.Height-147,Mint,.8);
-    Text(FString::Printf(TEXT("%s   %.1f / 120s   %s   |   AI: %s / %s"),*Phase,Clock()/1000.0,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF"),bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),40,L.Height-119,Muted,.72);
+    if(Exercise.Finished())
+    {const auto& Lines=Exercise.Recent();Text(FString::Printf(TEXT("Result at %.2fs | F3 replay / F12 choose exercise"),Exercise.CompletedAt()/1000.0),40,L.Height-147,Mint,.76);if(Lines.Num()>1)Text(Lines[Lines.Num()-2],40,L.Height-123,Muted,.72);}
+    else
+    {if(FeedbackAge<3)Text(Feedback,40,L.Height-147,Mint,.8);
+     Text(FString::Printf(TEXT("%s   %.1f / %ds   %s   |   AI: %s / %s"),*Phase,Clock()/1000.0,ExerciseMode?45:120,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF"),bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),40,L.Height-119,Muted,.72);}
     if(PC->IsClickMoving())
     {FVector2D Point;if(PC->ProjectWorldLocationToScreen(PC->GetMoveDestination()+FVector(0,0,5),Point)){HUD.DrawLine(Point.X-10,Point.Y,Point.X+10,Point.Y,Mint,2);HUD.DrawLine(Point.X,Point.Y-10,Point.X,Point.Y+10,Mint,2);}}
     if(PC->IsPaused())

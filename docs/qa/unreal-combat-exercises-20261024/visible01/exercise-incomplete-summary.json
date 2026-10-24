@@ -1,0 +1,12 @@
+{
+	"exercise": "interrupt-recover",
+	"outcome": "incomplete",
+	"reason": "Training stopped - change your build or press F3",
+	"finishedAt": 667,
+	"lastShiftGainCm": 0,
+	"counterUntil": -1,
+	"recent": [
+		"0.42s  You cast-started interrupt",
+		"0.67s  Training stopped - change your build or press F3"
+	]
+}

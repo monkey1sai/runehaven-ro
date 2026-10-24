@@ -1,0 +1,219 @@
+[
+	{
+		"at": 266,
+		"kind": "target",
+		"actor": "player",
+		"target": "enemy"
+	},
+	{
+		"at": 1000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 5000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": false,
+			"reason": "cooldown"
+		}
+	},
+	{
+		"at": 9000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 13000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": false,
+			"reason": "cooldown"
+		}
+	},
+	{
+		"at": 17000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 21000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": false,
+			"reason": "cooldown"
+		}
+	},
+	{
+		"at": 25000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 29000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": false,
+			"reason": "cooldown"
+		}
+	},
+	{
+		"at": 33000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 37000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": false,
+			"reason": "cooldown"
+		}
+	},
+	{
+		"at": 41000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": false,
+			"reason": "resource"
+		}
+	},
+	{
+		"at": 45000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": false,
+			"reason": "resource"
+		}
+	}
+]

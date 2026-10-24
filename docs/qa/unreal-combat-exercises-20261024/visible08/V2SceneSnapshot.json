@@ -1,0 +1,328 @@
+{
+	"now": 19738,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 1446,
+			"resource": 1000,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2445,
+			"resource": 1000,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/enemy/basic": 19903
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 367,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 367,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 367,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 1867,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 1867,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 1867,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 3383,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 3383,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 3383,
+			"type": "attack-dodged",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 4888,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 4888,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 4888,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 6388,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 6388,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 6388,
+			"type": "attack-dodged",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 7888,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 7888,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 7888,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 9388,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 9388,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 9388,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 10889,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 10889,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 10889,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 12405,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 12405,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 12405,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 13905,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 13905,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 13905,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 15405,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 15405,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 15405,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player",
+			"detail": "111"
+		},
+		{
+			"at": 16905,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 16905,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 16905,
+			"type": "attack-dodged",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 18405,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 18405,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		},
+		{
+			"at": 18405,
+			"type": "attack-parried",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/basic",
+			"targetId": "player"
+		}
+	]
+}

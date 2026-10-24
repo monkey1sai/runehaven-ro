@@ -94,6 +94,7 @@ public:
         const double Now=FPlatformTime::Seconds();AForestController* PC=nullptr;
         for(const auto& C:GEngine->GetWorldContexts())if(C.WorldType==EWorldType::Game||C.WorldType==EWorldType::PIE)PC=Cast<AForestController>(UGameplayStatics::GetPlayerController(C.World(),0));
         if(!PC||!PC->Duel)return false;auto* D=PC->Duel.Get();
+        if(CaptureResumeAt>0){if(Now<CaptureResumeAt)return false;Test->TestEqual(TEXT("Mage screenshot preserves paused clock"),D->Clock(),CaptureClock);Test->AddInfo(FString::Printf(TEXT("Resume after MageStatus screenshot at %lld"),CaptureClock));PC->Resume();CaptureResumeAt=0;}
         if(Now-Started>70){Test->AddError(FString::Printf(TEXT("Mage status timeout phase=%d spend=%d status=%s"),Phase,Spend,*D->Status));return true;}
         if(Phase>0&&D->Phase==TEXT("fault")){Test->AddError(D->Status);return true;}
         if(Phase==0&&Now-Started>3){PC->Resume();if(D->IsRunning())D->HandleKey(EKeys::F8);PC->ResetView();
@@ -176,12 +177,13 @@ public:
 private:
     void Capture(UDuelSceneComponent* D,const TCHAR* Name)
     {
+        D->PC->PauseForFocusLoss();CaptureClock=D->Clock();CaptureResumeAt=FPlatformTime::Seconds()+.6;
         const FString Prefix=TEXT("MageStatus-")+FString(Name);
         FFileHelper::SaveStringToFile(D->Snapshot(),*(FPaths::ProjectSavedDir()/(Prefix+TEXT(".json"))));
         FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/TEXT("Screenshots")/(Prefix+TEXT(".png")),true,false);
     }
     static void Tap(AForestController* PC,FKey Key){for(const auto Event:{IE_Pressed,IE_Released})PC->InputKey(FInputKeyEventArgs(GEngine->GameViewport->Viewport,INPUTDEVICEID_NONE,Key,Event,Event==IE_Pressed?1.f:0.f,false,FPlatformTime::Cycles64()));}
-    FAutomationTestBase* Test;double Started,Wait=0;int Phase=0,Spend=0;
+    FAutomationTestBase* Test;double Started,Wait=0,CaptureResumeAt=0;int Phase=0,Spend=0;int64 CaptureClock=0;
 };
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneMageStatus,"Runehaven.Scene.MageStatus",EAutomationTestFlags::ClientContext|EAutomationTestFlags::EngineFilter)
 bool FSceneMageStatus::RunTest(const FString&){AddCommand(new FMageStatusCommand(this));return true;}
@@ -205,10 +207,10 @@ public:
             const auto O=D->Session->Observation(TEXT("player"),*D->Tactics);
             Test->TestTrue(TEXT("Pillar check has visible enemy and ready skill"),O.Enemy.IsSet()&&O.Skills[TEXT("shift")].Ready);
             Test->TestFalse(TEXT("Pillar obstructed preview rejected"),O.EscapeDestination.IsSet());Test->TestFalse(TEXT("Pillar obstruction cannot escape"),D->Tactics->EscapeWorthwhile(O));
-            auto E=MakeShared<FJsonObject>();E->SetStringField(TEXT("policy"),D->Tactics->Version());E->SetArrayField(TEXT("position"),Point(O.Position));E->SetStringField(TEXT("blockReason"),D->Session->CastBlockReason(TEXT("player"),TEXT("shift")));E->SetBoolField(TEXT("previewPresent"),O.EscapeDestination.IsSet());Save(E,TEXT("EscapeValue-blocked.json"));Capture(TEXT("EscapeValue-blocked.png"));Wait=Now+1;Phase=20;
+            auto E=MakeShared<FJsonObject>();E->SetStringField(TEXT("policy"),D->Tactics->Version());E->SetArrayField(TEXT("position"),Point(O.Position));E->SetStringField(TEXT("blockReason"),D->Session->CastBlockReason(TEXT("player"),TEXT("shift")));E->SetBoolField(TEXT("previewPresent"),O.EscapeDestination.IsSet());Save(E,TEXT("EscapeValue-blocked.json"));PC->PauseForFocusLoss();CaptureClock=D->Clock();Capture(TEXT("EscapeValue-blocked.png"));Wait=Now+1;Phase=20;
         }
         else if(Phase==20&&Now>Wait)
-        {PC->GetPawn()->SetActorLocation(FVector(0,-300,92));D->Enemy->SetActorLocation(FVector(350,-300,92));Wait=Now+.3;Phase=21;}
+        {Test->TestEqual(TEXT("Blocked screenshot preserves paused clock"),D->Clock(),CaptureClock);PC->Resume();PC->GetPawn()->SetActorLocation(FVector(0,-300,92));D->Enemy->SetActorLocation(FVector(350,-300,92));Wait=Now+.3;Phase=21;}
         else if(Phase==21&&Now>Wait)
         {
             const auto Core=D->Snapshot(),Rng=D->RngSnapshot(),Trace=D->TrainingTrace(),Query=D->QueryTrace();
@@ -223,12 +225,13 @@ public:
             Test->TestEqual(TEXT("Native preview preserves trace"),D->TrainingTrace(),Trace);Test->TestEqual(TEXT("Native preview preserves queries"),D->QueryTrace(),Query);
             auto E=MakeShared<FJsonObject>();E->SetStringField(TEXT("policy"),D->Tactics->Version());E->SetArrayField(TEXT("position"),Point(O.Position));E->SetArrayField(TEXT("lastMove"),Point(D->Session->LastMove(TEXT("player"))));
             if(O.Enemy)E->SetArrayField(TEXT("enemyPosition"),Point(O.Enemy->Position));if(O.EscapeDestination)E->SetArrayField(TEXT("preview"),Point(*O.EscapeDestination));else E->SetField(TEXT("preview"),MakeShared<FJsonValueNull>());
-            E->SetNumberField(TEXT("resource"),O.Resource);E->SetBoolField(TEXT("worthwhile"),D->Tactics->EscapeWorthwhile(O));Save(E,TEXT("EscapeValue-short.json"));Capture(TEXT("EscapeValue-short.png"));Wait=Now+1;Phase=3;
+            E->SetNumberField(TEXT("resource"),O.Resource);E->SetBoolField(TEXT("worthwhile"),D->Tactics->EscapeWorthwhile(O));Save(E,TEXT("EscapeValue-short.json"));PC->PauseForFocusLoss();CaptureClock=D->Clock();Capture(TEXT("EscapeValue-short.png"));Wait=Now+1;Phase=3;
         }
         else if(Phase==3&&Now>Wait)
         {
-            D->HandleKey(EKeys::F8);D->StartRound();PC->GetPawn()->SetActorLocation(FVector(0,-300,92));D->Enemy->SetActorLocation(FVector(0,-100,92));D->CycleTarget();
-            Test->TestTrue(TEXT("Control cooldown prepared through normal live skill"),D->Issue(TEXT("player"),TEXT("control")).IsEmpty());Phase=4;
+            Test->TestEqual(TEXT("Short screenshot preserves paused clock"),D->Clock(),CaptureClock);Test->AddInfo(FString::Printf(TEXT("Resume after screenshot: paused=%d clock=%lld status=%s"),PC->IsPaused(),D->Clock(),*D->Status));PC->Resume();
+            D->HandleKey(EKeys::F8);if(!Test->TestFalse(TEXT("Old round stopped before replay"),D->IsRunning()))return Failure(D);D->StartRound();if(!Test->TestTrue(TEXT("New escape round started"),D->IsRunning()&&D->Clock()==0))return Failure(D);PC->GetPawn()->SetActorLocation(FVector(0,-300,92));D->Enemy->SetActorLocation(FVector(0,-100,92));D->CycleTarget();
+            if(!Test->TestTrue(TEXT("Control cooldown prepared through normal live skill"),D->Issue(TEXT("player"),TEXT("control")).IsEmpty()))return Failure(D);Phase=4;
         }
         else if(Phase==4&&D->Clock()>5100){Test->TestTrue(TEXT("Actual live player AI enabled"),D->Session->SetAI(TEXT("player"),EDuelStyle::Aggressive,D->Tactics,true));Phase=5;}
         else if(Phase==5&&D->TrainingTrace().Contains(TEXT("ai-escape-result")))
@@ -249,11 +252,11 @@ public:
     }
 private:
     static TArray<TSharedPtr<FJsonValue>> Point(FVector2D P){return {MakeShared<FJsonValueNumber>(P.X),MakeShared<FJsonValueNumber>(P.Y)};}
-    static bool Failure(UDuelSceneComponent* D){if(D->IsRunning())D->HandleKey(EKeys::F8);if(D->bPressureExperiment)D->HandleKey(EKeys::F11);return true;}
+    static bool Failure(UDuelSceneComponent* D){D->PC->Resume();if(D->IsRunning())D->HandleKey(EKeys::F8);if(D->bPressureExperiment)D->HandleKey(EKeys::F11);return true;}
     static void Save(const TSharedPtr<FJsonObject>& E,const TCHAR* Name){FString S;FJsonSerializer::Serialize(E,TJsonWriterFactory<>::Create(&S));FFileHelper::SaveStringToFile(S,*(FPaths::ProjectSavedDir()/Name));}
     static void Capture(const TCHAR* Name){FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/TEXT("Screenshots")/Name,true,false);}
     static void Tap(AForestController* PC,FKey K){for(const auto Event:{IE_Pressed,IE_Released})PC->InputKey(FInputKeyEventArgs(GEngine->GameViewport->Viewport,INPUTDEVICEID_NONE,K,Event,Event==IE_Pressed?1.f:0.f,false,FPlatformTime::Cycles64()));}
-    FAutomationTestBase* Test;double Started,Wait=0;int Phase=0;
+    FAutomationTestBase* Test;double Started,Wait=0;int Phase=0;int64 CaptureClock=0;
 };
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneEscapeValue,"Runehaven.Scene.EscapeValue",EAutomationTestFlags::ClientContext|EAutomationTestFlags::EngineFilter)
 bool FSceneEscapeValue::RunTest(const FString&){AddCommand(new FEscapeValueCommand(this));return true;}

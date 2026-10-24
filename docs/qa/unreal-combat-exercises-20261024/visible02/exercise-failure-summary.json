@@ -1,0 +1,16 @@
+{
+	"exercise": "escape-counter",
+	"outcome": "incomplete",
+	"reason": "Time expired before the objective",
+	"finishedAt": 45000,
+	"lastShiftGainCm": 0,
+	"counterUntil": -1,
+	"recent": [
+		"9.00s  Partner damage break",
+		"17.00s  Partner cast-started break",
+		"25.00s  Partner cast-started break",
+		"25.00s  Partner damage break",
+		"33.00s  Partner cast-started break",
+		"45.00s  Time expired before the objective"
+	]
+}
