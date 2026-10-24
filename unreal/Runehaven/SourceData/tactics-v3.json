@@ -1,0 +1,22 @@
+{
+  "version": "RH-UE-TACTICS-v3",
+  "arenaVersion": "forest-training-v1",
+  "numbers": {
+    "observeMs": 100, "memoryMs": 1000,
+    "aggressiveMs": 300, "defensiveMs": 500, "deceptiveMs": 400,
+    "fakeAfterMs": 600, "baitHoldMs": 1200, "baitCooldownMs": 8000,
+    "patrolPeriodMs": 5000, "guardDefaultBp": 4500, "guardDefensiveBp": 8500,
+    "recoverDefaultBp": 2500, "recoverDefensiveBp": 5500, "retreatHpBp": 3000,
+    "swordEngageCm": 270, "mageEngageCm": 2500, "defensiveKiteCm": 800,
+    "blinkNearCm": 400, "baitNearCm": 330, "shiftRangeCm": 1200,
+    "retreatDistanceCm": 600, "arrivalCm": 15, "visionCm": 3000,
+    "boundaryCm": 1500, "pillarHalfCm": 80,
+    "pressureNearCm": 700, "pressureSafeCm": 1400, "pressureKiteMs": 1800,
+    "pressureCycleMs": 5000, "recoveryTravelMs": 2500, "coverInsetCm": 1
+  },
+  "points": {
+    "playerSpawn": [[0,-300]], "enemySpawn": [[0,500]], "pillar": [[350,100]],
+    "patrol": [[0,-800],[0,800]],
+    "cover": [[600,100],[100,100],[350,-150],[350,350]]
+  }
+}

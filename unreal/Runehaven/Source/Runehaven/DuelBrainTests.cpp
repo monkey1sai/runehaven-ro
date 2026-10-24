@@ -95,4 +95,44 @@ bool FMagePressure::RunTest(const FString&)
     {FDuelBrain B(EDuelStyle::Deceptive,C);O=View();O.Resource=250;O.Skills={{TEXT("frost"),{false,3000,150}},{TEXT("fire"),{false,3000,200}}};O.Cast=FDuelObservedCast{TEXT("frost"),0,2000,true};B.Tick(O);O.Now=600;B.Tick(O);TestFalse(TEXT("Low resource / close pressure does not fake"),B.Pending().IsSet());}
     return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMageCover,"Runehaven.AI.MageCover",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FMageCover::RunTest(const FString&)
+{
+    using namespace BrainTests;FString Text,Error;FFileHelper::LoadFileToString(Text,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v3.json")));
+    const auto C=FDuelTactics::Load(Text,Error);if(!TestTrue(TEXT("Cover version accepted"),C&&C->CoverPolicy()&&C->Version()==TEXT("RH-UE-TACTICS-v3")))return false;
+    TestFalse(TEXT("Inset drift rejected"),bool(FDuelTactics::Load(Text.Replace(TEXT("\"coverInsetCm\": 1"),TEXT("\"coverInsetCm\": 2")),Error)));
+    TestFalse(TEXT("Historical false cover rejected"),C->CoverOccludes({0,-657},{600,100}));
+    TestTrue(TEXT("Known upper cover crosses pillar"),C->CoverOccludes({0,-657},{350,350}));
+    TestTrue(TEXT("Horizontal slab blocks"),C->CoverOccludes({100,100},{600,100}));
+    TestTrue(TEXT("Vertical slab blocks"),C->CoverOccludes({350,-150},{350,350}));
+    TestFalse(TEXT("Parallel outside is clear"),C->CoverOccludes({100,181},{600,181}));
+    TestFalse(TEXT("Original edge tangent is not safe"),C->CoverOccludes({100,180},{600,180}));
+    TestFalse(TEXT("Original corner tangent is not safe"),C->CoverOccludes({190,100},{350,260}));
+    TestFalse(TEXT("Zero length is clear"),C->CoverOccludes({600,100},{600,100}));
+    TestFalse(TEXT("Inside-pillar goal rejected"),C->CoverOccludes({0,100},{350,100}));
+    auto O=View();O.Resource=40;O.ResourceRatio=.04;O.Position={500,100};O.Enemy->Position={0,-657};O.Skills={{TEXT("recover"),{true,0,0}},{TEXT("frost"),{false,3000,150}}};
+    FString Old;FFileHelper::LoadFileToString(Old,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v2.json")));
+    {FDuelBrain B(EDuelStyle::Aggressive,FDuelTactics::Load(Old,Error));B.Tick(O);TestTrue(TEXT("Reproduce preserved v2 wrong-side baseline"),B.Pending()->Action.Destination&&B.Pending()->Action.Destination->Equals({600,100}));}
+    {FDuelBrain B(EDuelStyle::Aggressive,C);B.Tick(O);TestTrue(TEXT("Select actual predicted occlusion"),B.Pending()->Action.Destination&&B.Pending()->Action.Destination->Equals({350,350}));TestEqual(TEXT("Unchanged absolute cutoff"),B.Pending()->Action.MoveUntil,int64(2800));
+        O.Now=100;O.Enemy->Position={600,350};B.Tick(O);TestTrue(TEXT("Pending stays frozen despite new enemy position"),B.Pending()->Action.Destination->Equals({350,350}));
+        O.Now=300;B.Tick(O);O.Now=400;O.Direction={-1,1};B.Tick(O);TestEqual(TEXT("New public exposure schedules delayed stop"),B.Pending()->Reason,FString(TEXT("pressure-stop-recovery")));TestEqual(TEXT("Stop keeps reaction delay"),B.Pending()->Due,int64(700));
+        O.Now=700;B.Tick(O);O.Now=800;O.Direction={0,0};B.Tick(O);TestEqual(TEXT("Canceled cover does not reselect before recovery"),B.Pending()->Action.Key,FString(TEXT("recover")));}
+    O.Now=0;O.Enemy->Position={0,-657};
+    {FDuelBrain B(EDuelStyle::Aggressive,C);B.Tick(O);O.Now=300;B.Tick(O);O.Now=400;O.Direction={-1,1};O.Enemy.Reset();B.Tick(O);
+        TestEqual(TEXT("Loss of sight commits delayed recovery stop"),B.Pending()->Reason,FString(TEXT("pressure-stop-recovery")));
+        O.Now=700;B.Tick(O);O.Now=800;O.Direction={0,0};O.Enemy=FDuelPublicEnemy();O.Enemy->Position={0,-657};B.Tick(O);
+        TestEqual(TEXT("Reappearing enemy cannot restart canceled cover"),B.Pending()->Action.Key,FString(TEXT("recover")));}
+    O.Now=0;O.Enemy.Reset();
+    {FDuelBrain B(EDuelStyle::Aggressive,C);B.Tick(O);TestEqual(TEXT("Hidden enemy uses own legal recovery"),B.Pending()->Action.Key,FString(TEXT("recover")));}
+    O.Enemy=FDuelPublicEnemy();O.Enemy->Position={600,300};
+    const auto Empty=FDuelTactics::Load(Text.Replace(TEXT("[[600,100],[100,100],[350,-150],[350,350]]"),TEXT("[[600,100],[600,100],[600,100],[600,100]]")),Error);
+    if(!TestTrue(TEXT("No-cover fixture valid"),bool(Empty)))return false;
+    {FDuelBrain B(EDuelStyle::Aggressive,Empty);B.Tick(O);TestEqual(TEXT("No eligible candidate avoids travel"),B.Pending()->Action.Key,FString(TEXT("recover")));}
+    // Both candidates block the horizontal ray and are equidistant from the actor.
+    const auto Tie=FDuelTactics::Load(Text.Replace(TEXT("[[600,100],[100,100],[350,-150],[350,350]]"),TEXT("[[600,110],[600,90],[100,100],[100,100]]")),Error);
+    O.Position={600,0};O.Enemy->Position={0,100};
+    if(!TestTrue(TEXT("Tie fixture valid"),bool(Tie)))return false;
+    O.Position={700,100};{FDuelBrain B(EDuelStyle::Aggressive,Tie);B.Tick(O);TestTrue(TEXT("Equal distance respects data order"),B.Pending()->Action.Destination&&B.Pending()->Action.Destination->Equals({600,110}));}
+    return true;
+}
 #endif

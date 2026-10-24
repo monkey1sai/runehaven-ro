@@ -13,7 +13,7 @@ Obj Observe(const FDuelObservation& O)
     if(auto C=Cast(O.Cast))R->SetObjectField(TEXT("cast"),C);else R->SetField(TEXT("cast"),MakeShared<FJsonValueNull>());
     auto Skills=MakeShared<FJsonObject>();TArray<FString> Keys;O.Skills.GetKeys(Keys);Keys.Sort();
     for(const auto& K:Keys){const auto S=O.Skills[K];auto V=MakeShared<FJsonObject>();V->SetBoolField(TEXT("ready"),S.Ready);V->SetNumberField(TEXT("rangeCm"),S.RangeCm);if(O.PressurePolicy)V->SetNumberField(TEXT("cost"),S.Cost);Skills->SetObjectField(K,V);}R->SetObjectField(TEXT("skills"),Skills);
-    if(O.PressurePolicy){R->SetStringField(TEXT("policy"),TEXT("RH-UE-TACTICS-v2"));R->SetNumberField(TEXT("resource"),O.Resource);}
+    if(O.PressurePolicy){R->SetStringField(TEXT("policy"),O.PolicyVersion);R->SetNumberField(TEXT("resource"),O.Resource);}
     if(O.Enemy){const auto& E=*O.Enemy;auto V=MakeShared<FJsonObject>();V->SetArrayField(TEXT("position"),Point(E.Position));V->SetNumberField(TEXT("healthRatio"),E.HealthRatio);V->SetBoolField(TEXT("controlled"),E.Controlled);V->SetBoolField(TEXT("burst"),E.Burst);V->SetBoolField(TEXT("guard"),E.Guard);if(auto C=Cast(E.Cast))V->SetObjectField(TEXT("cast"),C);else V->SetField(TEXT("cast"),MakeShared<FJsonValueNull>());R->SetObjectField(TEXT("enemy"),V);}
     else R->SetField(TEXT("enemy"),MakeShared<FJsonValueNull>());return R;
 }
@@ -41,7 +41,7 @@ FDuelObservation FDuelTraining::Observation(const FString& A,const FDuelTactics&
     auto ReadCast=[this](const TSharedPtr<FJsonObject>& Actor)->TOptional<FDuelObservedCast>
     {const auto V=Actor->TryGetField(TEXT("cast"));if(!V||V->IsNull())return {};const auto C=V->AsObject();const auto* S=Skills.Find(C->GetStringField(TEXT("skillId")));if(!S)return {};return FDuelObservedCast{(*S)->GetStringField(TEXT("key")),int64(C->GetNumberField(TEXT("startedAt"))),int64(C->GetNumberField(TEXT("endsAt"))),(*S)->GetBoolField(TEXT("interruptible"))};};
     O.Cast=ReadCast(Self);
-    O.PressurePolicy=Config.PressurePolicy();O.Resource=Self->GetNumberField(TEXT("resource"));
+    O.PressurePolicy=Config.PressurePolicy();O.PolicyVersion=Config.Version();O.Resource=Self->GetNumberField(TEXT("resource"));
     for(const auto& V:(*P)->GetArrayField(TEXT("skills"))){const auto S=V->AsObject();O.Skills.Add(S->GetStringField(TEXT("key")),{Session->Core().OwnReady(A,S->GetStringField(TEXT("id"))),S->GetNumberField(TEXT("range"))*.1,S->GetNumberField(TEXT("cost"))});}
     const FString Other=A==TEXT("player")?TEXT("enemy"):TEXT("player");const auto Position=Arena.Position(Other);
     // No enemy rule-state is read before public visibility is established.

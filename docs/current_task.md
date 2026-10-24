@@ -1,4 +1,22 @@
-# Current Task: 逐片實機驗收與 main 交付（2026-10-23）
+# Current Task: 掩體與逃生依序交付（2026-10-24）
+
+## Objective / Plan / Context
+
+使用者要求「按照順序執行每一個切片」。依 GDD21 的實測缺口及 [GDD22](gdd/22_mage_cover_and_escape_slices.md)，先 A 實際遮蔽掩體，再 B 逃生資源／距離收益；各片獨立實作、審查、可見 Unreal 驗收、CI／LFS 還原、PR 合併 main 後才開始下一片。正式升級、裝備卡片、獎勵保存仍排除。
+
+- [x] PR8 已確認 MERGED，main `577c29f361d2750443d667df2e6510c75adde59d`；最終 head `aba29bfde2082b1edc96b7db880decb177541d79` 的三項 CI PASS，main 可達性已核對。
+- [x] 沿用 session 專屬 worktree，從該 main 建立 `feat/mage-cover-20261024`；主區既有修改保留，非秘密有效專案設定相符。
+- [x] A 規格與source獨立ACCEPT、實作及確定性回歸；144完整重播、72歷史v2一致、1002掩體計畫稽核，矩陣獨立ACCEPT。
+- [ ] A 固定比較、可見 Unreal、獨立交付審查、CI／還原／合併讀回。
+- [ ] A 合併後才啟動 B，補齊規格／獨立審查並完成同樣交付。
+
+## Handoff Note
+
+本輪不宣稱 AI 或平衡已改善；Classic 維持預設，歷史 v2 負面結果保留。新證據尚未執行，不能以 PR8 的 PASS 代替。授權目的地與停止條件見 GDD22。
+
+---
+
+# Previous Task: 逐片實機驗收與 main 交付（2026-10-23）
 
 ## 本片續行
 PR7 已 MERGED 到 main `b29b437beb64ddb62d2973141ddece4ffe15f0bd`，精確head8dc16d2獨立ACCEPT、三CI PASS、可見UE與遠端LFS還原PASS。其後才開始 GDD21 法師壓力／技能資格切片，沿用此session專屬worktree，分支 `feat/mage-pressure-20261023` 由該main建立。HUD已完成；144局顯示v2退步，因此Classic維持預設，F11選用Pressure EXP。21原生回歸、39工具、144重播／36歷史一致、最終可見三項含六場EXP皆PASS；build05、43來源／21產物綁定、獨立sign-off ACCEPT與空cache遠端還原完成。交付PR為 https://github.com/monkey1sai/runehaven-ro/pull/8 ，最終CI／MERGED狀態以PR讀回為準；下一片必須等本PR合併確認。主工作區既有修改及本機周邊檔保留。

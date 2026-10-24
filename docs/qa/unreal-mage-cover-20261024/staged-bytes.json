@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-24T03:27:21.087Z",
+  "files": 210,
+  "lfsFiles": 155,
+  "checkedBytes": 32419715,
+  "scope": "Exact staged paths; byte equality includes LFS pointer OIDs; bounded credential-shape scan is not a complete security audit."
+}
