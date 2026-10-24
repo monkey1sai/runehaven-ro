@@ -13,7 +13,8 @@ F11 在開局前切換 Classic／Cover v3 EXP；Classic 仍預設。v1／v2 資�
 - `matrix01/index.json`：最新9項AI回歸與固定144局，共10項Success、0 failed／notRun／test warnings。144重播全符，72歷史v2六區塊完全一致；1002筆v3掩體計畫獨立稽核PASS。148檔／144gzip與41來源hash已經獨立reviewer核對。
 - `visible01/index.json`：可見 Unreal MouseControls／MageStatus／TacticalAI 三項 Success，0 failed／notRun／test warnings。實際繞柱停點 `(433.750,270.288,102)` 的引擎 LOS=false，合法回復成功；六場兩職業三風格對練皆v3，原生F11局中拒絕更換及局後切回Classic通過。
 - `delivery-binding.json`：45來源／25份新鮮產物hash；純矩陣與可見UE的C++／資料／DLL完全相同。主控檢視實際cover-recover及法師保守對練截圖。測試透過原生 InputKey／同一合法 AI adapter，沒有冒稱自然OS鍵鼠。
-- 最終獨立審查、CI與還原待各自收據，不由本機測試推定遠端交付。
+- 最終本機獨立技術sign-off **ACCEPT**，見 `review.md`；同head CI／合併狀態仍以後續PR讀回為準。
+- `remote-restore.json`：內容head `cadd7af4e4f07bc0cf2892321230fef5e8a83523` 由遠端完整clone至新路徑 `D:/agyGame/.local/mage-cover-restore-20261024-cadd7af`，2874 tracked clean；520 LFS＋1913原始bytes檔，共570819568 bytes全符，獨立LFS cache、無reference／alternates、fsck PASS。後續收據commit僅更新文件；提交前不自稱最終head遠端驗證。
 
 |固定樣本指標|v2|v3|
 |---|---:|---:|

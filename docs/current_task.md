@@ -7,7 +7,8 @@
 - [x] PR8 已確認 MERGED，main `577c29f361d2750443d667df2e6510c75adde59d`；最終 head `aba29bfde2082b1edc96b7db880decb177541d79` 的三項 CI PASS，main 可達性已核對。
 - [x] 沿用 session 專屬 worktree，從該 main 建立 `feat/mage-cover-20261024`；主區既有修改保留，非秘密有效專案設定相符。
 - [x] A 規格與source獨立ACCEPT、實作及確定性回歸；144完整重播、72歷史v2一致、1002掩體計畫稽核，矩陣獨立ACCEPT。
-- [ ] A 固定比較、可見 Unreal、獨立交付審查、CI／還原／合併讀回。
+- [x] A 固定比較、可見 Unreal三項含六場對練、獨立本機sign-off ACCEPT；內容head cadd7af完整遠端520LFS／1913raw還原PASS。
+- [ ] A 最終同head CI、精確head正常PR合併及main讀回。
 - [ ] A 合併後才啟動 B，補齊規格／獨立審查並完成同樣交付。
 
 ## Handoff Note
