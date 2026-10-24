@@ -1,0 +1,127 @@
+[
+  {
+    "name": "AITactics-0.json",
+    "sha256": "EF01B91223D269258A5CBEF6B8382C83759C61024F2CAC0EB7C78A0C7BD67007",
+    "bytes": 421504
+  },
+  {
+    "name": "AITactics-1.json",
+    "sha256": "49B75DCFCC7A78FC6267634A5B4CA5E1079737E6582AD55068329374F22FCE6F",
+    "bytes": 596678
+  },
+  {
+    "name": "AITactics-2.json",
+    "sha256": "BFFFEB38B7C671288DA1F72225AF4BBD502F5B9AD3C5812AD0CEEE1F3F915AF0",
+    "bytes": 393005
+  },
+  {
+    "name": "AITactics-3.json",
+    "sha256": "99768353EBEDCF453C39BAEBFEDD8E7CF8569714873D82272A131DD44D02FE26",
+    "bytes": 422106
+  },
+  {
+    "name": "AITactics-4.json",
+    "sha256": "9F1748D5F5565EB67432DA0C1DFF6818CFACA46F0D7BA596C29D25F5C64361AC",
+    "bytes": 458273
+  },
+  {
+    "name": "AITactics-5.json",
+    "sha256": "C5F22FE941B13FF1222DBF478A4EAFFE1D9CDD3675EAEB6D12BBCD0E9C9ED987",
+    "bytes": 486121
+  },
+  {
+    "name": "AITactics-Nav.json",
+    "sha256": "CF1E22F9D7B030EE12EFC74BD9E78DCDAC4D57A0F4BE3DE71A39EF0AE9640493",
+    "bytes": 17866
+  },
+  {
+    "name": "MageStatus-cover-position.json",
+    "sha256": "9E166659A2E3E3784C5676BDC52FA11A623E29D97FA3CDD05FB92927BA5F28C6",
+    "bytes": 136
+  },
+  {
+    "name": "MageStatus-cover-recover.json",
+    "sha256": "3C696457F3158B0F636D4A6F6F7F935B53186C3DE3189FB9974717EC9776C10B",
+    "bytes": 4423
+  },
+  {
+    "name": "MageStatus-cover-trace.json",
+    "sha256": "0811D8D349A8D1D9C0A4B2F40378CF8AF328D6C278F80F917E3280A7E619D882",
+    "bytes": 32659
+  },
+  {
+    "name": "MageStatus-no-los.json",
+    "sha256": "F77B4B0C1DEC73C55D4E8384C2A3BA822D8E84AEB5111E1A2318B37A6CAAD8EB",
+    "bytes": 573
+  },
+  {
+    "name": "MageStatus-no-target.json",
+    "sha256": "851F31B57C71B026DF3809B13E2C97D36C30C68F5A90AC3E121196B063D7C63D",
+    "bytes": 572
+  },
+  {
+    "name": "MageStatus-recovered.json",
+    "sha256": "9CBBFB33594D5A12D56CC1866BD109ED3CE7B12A6C23B31EB3516C687CA6C96D",
+    "bytes": 4646
+  },
+  {
+    "name": "MageStatus-resource.json",
+    "sha256": "F0E1B049B3AAD9AA4C1221FD28AC47B7C446F38823041A521D51B45CB2A8E827",
+    "bytes": 4130
+  },
+  {
+    "name": "AITactics-0.png",
+    "sha256": "951908B288970BE32DC014EFC6CC171CA71529F2ED793521F4239A02FA595635",
+    "bytes": 1303943
+  },
+  {
+    "name": "AITactics-1.png",
+    "sha256": "39511AAA53221480E9A50BCEA3221DE2FEC9F8D66C29FFCF1ADF24B0BE8EA1FA",
+    "bytes": 1216547
+  },
+  {
+    "name": "AITactics-2.png",
+    "sha256": "FA9E0ACD7B4BFA5E9C731FED811C2C80CF03BD7994147ECE331CFFA0CB198472",
+    "bytes": 1304342
+  },
+  {
+    "name": "AITactics-3.png",
+    "sha256": "72780893AE31CD446BB84E81CE1AAD6E5A794BD266C447A456AE5DCDC5DD321E",
+    "bytes": 1304617
+  },
+  {
+    "name": "AITactics-4.png",
+    "sha256": "E3BAAD1D31590D365F7DDBD4350C4064390140400C1C227AE96314E0D0074EA0",
+    "bytes": 1299834
+  },
+  {
+    "name": "AITactics-5.png",
+    "sha256": "B14F40D33D6D66F896B2D80AE678F69EAA652335FBFCA76B7C2C071F36478C12",
+    "bytes": 1301066
+  },
+  {
+    "name": "MageStatus-cover-recover.png",
+    "sha256": "D30580AECE08C02F4C4D774E1AA88988063641E9B2322157F2DCE02AEF9C07BF",
+    "bytes": 1333113
+  },
+  {
+    "name": "MageStatus-no-los.png",
+    "sha256": "018B4D930CD3076A091EC370579F7B855E1EAFE29155875171B8349905BB6373",
+    "bytes": 1342933
+  },
+  {
+    "name": "MageStatus-no-target.png",
+    "sha256": "BF1A64B8DED4588101FDA85DA57A188D24CBC1B4E05DAF549E2E95681AE05BD9",
+    "bytes": 1339636
+  },
+  {
+    "name": "MageStatus-recovered.png",
+    "sha256": "63D05FDFAE252280DCFB795EE030BA7BECCD8F40E56F06B65BE9EC3F3D59E82E",
+    "bytes": 1340408
+  },
+  {
+    "name": "MageStatus-resource.png",
+    "sha256": "73D6C358D50F188D25ED9511E735DF16BCCEED18731CAA2B5CE633DEA3B03A77",
+    "bytes": 1348864
+  }
+]

@@ -1,0 +1,9 @@
+{
+	"policy": "RH-UE-TACTICS-v4",
+	"position": [
+		350,
+		-150
+	],
+	"blockReason": "path-blocked",
+	"previewPresent": false
+}

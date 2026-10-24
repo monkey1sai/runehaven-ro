@@ -1,0 +1,6 @@
+{
+	"policy": "RH-UE-TACTICS-v1",
+	"stoppedPosition": "X=500.000 Y=100.000 Z=92.000",
+	"engineLOS": true,
+	"recoverStartsAt": 7100
+}

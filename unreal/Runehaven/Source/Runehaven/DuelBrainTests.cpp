@@ -135,4 +135,24 @@ bool FMageCover::RunTest(const FString&)
     O.Position={700,100};{FDuelBrain B(EDuelStyle::Aggressive,Tie);B.Tick(O);TestTrue(TEXT("Equal distance respects data order"),B.Pending()->Action.Destination&&B.Pending()->Action.Destination->Equals({600,110}));}
     return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMageEscape,"Runehaven.AI.MageEscape",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FMageEscape::RunTest(const FString&)
+{
+    using namespace BrainTests;FString Text,Error;FFileHelper::LoadFileToString(Text,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v4.json")));
+    const auto C=FDuelTactics::Load(Text,Error);if(!TestTrue(TEXT("Escape version and inherited cover"),C&&C->EscapePolicy()&&C->CoverPolicy()))return false;
+    TestFalse(TEXT("Unversioned escape threshold rejected"),bool(FDuelTactics::Load(Text.Replace(TEXT("\"escapeMinGainCm\": 200"),TEXT("\"escapeMinGainCm\": 199")),Error)));
+    auto O=View();O.Resource=300;O.ResourceRatio=.8;O.Skills={{TEXT("frost"),{true,3000,150}},{TEXT("fire"),{true,3000,200}},{TEXT("shift"),{true,0,150}}};O.EscapeDestination=FVector2D(0,-200);
+    TestTrue(TEXT("Exact 200cm and exact retained spell budget admitted"),C->EscapeWorthwhile(O));
+    O.Resource=299;TestFalse(TEXT("One less resource rejected"),C->EscapeWorthwhile(O));O.Resource=300;
+    O.EscapeDestination=FVector2D(0,-199);TestFalse(TEXT("Short gain rejected"),C->EscapeWorthwhile(O));O.EscapeDestination=FVector2D(0,400);TestFalse(TEXT("Travel without gain rejected"),C->EscapeWorthwhile(O));
+    O.EscapeDestination.Reset();TestFalse(TEXT("Missing legal preview rejected"),C->EscapeWorthwhile(O));O.EscapeDestination=FVector2D(0,-400);
+    O.Enemy.Reset();TestFalse(TEXT("No hidden enemy inference"),C->EscapeWorthwhile(O));O.Enemy=FDuelPublicEnemy();O.Enemy->Position={0,200};
+    O.Skills[TEXT("shift")].Ready=false;TestFalse(TEXT("CD/control/GCD admission required"),C->EscapeWorthwhile(O));O.Skills[TEXT("shift")].Ready=true;
+    FString Old;FFileHelper::LoadFileToString(Old,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v3.json")));
+    for(bool New:{false,true}){FDuelBrain B(EDuelStyle::Aggressive,New?C:FDuelTactics::Load(Old,Error));O.Now=0;O.Direction={0,0};O.Resource=250;B.Tick(O);O.Now=300;B.Tick(O);O.Now=400;O.Direction={0,-1};B.Tick(O);
+        TestEqual(TEXT("v3 expensive blink retained; v4 keeps walking"),B.Pending()->Action.Key,New?FString():FString(TEXT("shift")));}
+    O.Now=0;O.Direction={0,0};O.Resource=300;FDuelBrain B(EDuelStyle::Aggressive,C);B.Tick(O);O.Now=300;B.Tick(O);O.Now=400;O.Direction={0,-1};B.Tick(O);
+    TestEqual(TEXT("Worthwhile escape scheduled after normal reaction"),B.Pending()->Due,int64(700));TestEqual(TEXT("Worthwhile escape key"),B.Pending()->Action.Key,FString(TEXT("shift")));
+    O.Now=500;O.Enemy.Reset();B.Tick(O);TestEqual(TEXT("Pending action does not instantly change on loss of sight"),B.Pending()->Action.Key,FString(TEXT("shift")));return true;
+}
 #endif

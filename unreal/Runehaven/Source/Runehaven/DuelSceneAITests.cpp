@@ -102,7 +102,7 @@ public:
         else if(Phase==30&&Now>Wait){Test->TestTrue(TEXT("Native F11 opts into experimental pressure"),D->bPressureExperiment&&D->Tactics&&D->Tactics->PressurePolicy());D->PlayerJob=TEXT("magician");D->EnemyJob=TEXT("swordsman");D->Preset=1;D->StartRound();Tap(PC,EKeys::F11);Phase=1;}
         else if(Phase==1&&D->Clock()>400)
         {
-            Test->TestTrue(TEXT("Live scene loads v3 policy"),D->Tactics&&D->Tactics->Version()==TEXT("RH-UE-TACTICS-v3"));
+            Test->TestTrue(TEXT("Live scene loads v4 policy"),D->Tactics&&D->Tactics->Version()==TEXT("RH-UE-TACTICS-v4"));
             Test->TestTrue(TEXT("Cannot change policy during a live round"),D->bPressureExperiment);
             Test->TestEqual(TEXT("HUD has no target instead of ready"),D->SkillStatus(TEXT("frost")),FString(TEXT("No target")));
             Test->TestEqual(TEXT("Full resource cannot recover"),D->SkillStatus(TEXT("recover")),FString(TEXT("Full")));
@@ -185,4 +185,76 @@ private:
 };
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneMageStatus,"Runehaven.Scene.MageStatus",EAutomationTestFlags::ClientContext|EAutomationTestFlags::EngineFilter)
 bool FSceneMageStatus::RunTest(const FString&){AddCommand(new FMageStatusCommand(this));return true;}
+class FEscapeValueCommand : public IAutomationLatentCommand
+{
+public:
+    explicit FEscapeValueCommand(FAutomationTestBase* In):Test(In),Started(FPlatformTime::Seconds()){}
+    bool Update() override
+    {
+        const double Now=FPlatformTime::Seconds();AForestController* PC=nullptr;
+        for(const auto& C:GEngine->GetWorldContexts())if(C.WorldType==EWorldType::Game||C.WorldType==EWorldType::PIE)PC=Cast<AForestController>(UGameplayStatics::GetPlayerController(C.World(),0));
+        if(!PC||!PC->Duel)return false;auto* D=PC->Duel.Get();
+        if(Now-Started>45){Test->AddError(FString::Printf(TEXT("Escape value timeout phase=%d status=%s"),Phase,*D->Status));return Failure(D);}
+        if(Phase>0&&D->Phase==TEXT("fault")){Test->AddError(D->Status);return Failure(D);}
+        if(Phase==0&&Now-Started>2){PC->Resume();if(D->IsRunning())D->HandleKey(EKeys::F8);PC->ResetView();
+            Test->TestFalse(TEXT("Escape test begins with Classic"),D->bPressureExperiment);Tap(PC,EKeys::F11);Wait=Now+.2;Phase=1;}
+        else if(Phase==1&&Now>Wait){D->PlayerJob=TEXT("magician");D->EnemyJob=TEXT("swordsman");D->Preset=1;D->StartRound();
+            PC->GetPawn()->SetActorLocation(FVector(350,-150,92));D->Enemy->SetActorLocation(FVector(350,-350,92));Wait=Now+.3;Phase=2;}
+        else if(Phase==2&&Now>Wait)
+        {
+            const auto O=D->Session->Observation(TEXT("player"),*D->Tactics);
+            Test->TestTrue(TEXT("Pillar check has visible enemy and ready skill"),O.Enemy.IsSet()&&O.Skills[TEXT("shift")].Ready);
+            Test->TestFalse(TEXT("Pillar obstructed preview rejected"),O.EscapeDestination.IsSet());Test->TestFalse(TEXT("Pillar obstruction cannot escape"),D->Tactics->EscapeWorthwhile(O));
+            auto E=MakeShared<FJsonObject>();E->SetStringField(TEXT("policy"),D->Tactics->Version());E->SetArrayField(TEXT("position"),Point(O.Position));E->SetStringField(TEXT("blockReason"),D->Session->CastBlockReason(TEXT("player"),TEXT("shift")));E->SetBoolField(TEXT("previewPresent"),O.EscapeDestination.IsSet());Save(E,TEXT("EscapeValue-blocked.json"));Capture(TEXT("EscapeValue-blocked.png"));Wait=Now+1;Phase=20;
+        }
+        else if(Phase==20&&Now>Wait)
+        {PC->GetPawn()->SetActorLocation(FVector(0,-300,92));D->Enemy->SetActorLocation(FVector(350,-300,92));Wait=Now+.3;Phase=21;}
+        else if(Phase==21&&Now>Wait)
+        {
+            const auto Core=D->Snapshot(),Rng=D->RngSnapshot(),Trace=D->TrainingTrace(),Query=D->QueryTrace();
+            const auto O=D->Session->Observation(TEXT("player"),*D->Tactics);
+            Test->TestTrue(TEXT("Escape experiment loaded"),D->Tactics->EscapePolicy());Test->TestTrue(TEXT("Short preview uses visible enemy"),O.Enemy.IsSet());
+            Test->TestTrue(TEXT("Short preview skill is own-ready"),O.Skills[TEXT("shift")].Ready);Test->TestTrue(TEXT("Short preview has sufficient reserve"),O.Resource-O.Skills[TEXT("shift")].Cost>=O.Skills[TEXT("frost")].Cost);
+            if(!Test->TestTrue(TEXT("Actual lateral path preview exists"),O.EscapeDestination.IsSet())||!O.Enemy){auto Diagnostic=MakeShared<FJsonObject>();Diagnostic->SetArrayField(TEXT("position"),Point(O.Position));Diagnostic->SetArrayField(TEXT("lastMove"),Point(D->Session->LastMove(TEXT("player"))));Diagnostic->SetStringField(TEXT("reason"),D->Session->CastBlockReason(TEXT("player"),TEXT("shift")));Save(Diagnostic,TEXT("EscapeValue-failure.json"));return Failure(D);}
+            const double ShortGain=FVector2D::Distance(*O.EscapeDestination,O.Enemy->Position)-FVector2D::Distance(O.Position,O.Enemy->Position);
+            Test->TestTrue(TEXT("Lateral escape yields positive gain below 200cm"),ShortGain>0&&ShortGain<200);
+            Test->TestFalse(TEXT("Legal lateral escape is not worthwhile"),D->Tactics->EscapeWorthwhile(O));
+            Test->TestEqual(TEXT("Native preview preserves core"),D->Snapshot(),Core);Test->TestEqual(TEXT("Native preview preserves RNG"),D->RngSnapshot(),Rng);
+            Test->TestEqual(TEXT("Native preview preserves trace"),D->TrainingTrace(),Trace);Test->TestEqual(TEXT("Native preview preserves queries"),D->QueryTrace(),Query);
+            auto E=MakeShared<FJsonObject>();E->SetStringField(TEXT("policy"),D->Tactics->Version());E->SetArrayField(TEXT("position"),Point(O.Position));E->SetArrayField(TEXT("lastMove"),Point(D->Session->LastMove(TEXT("player"))));
+            if(O.Enemy)E->SetArrayField(TEXT("enemyPosition"),Point(O.Enemy->Position));if(O.EscapeDestination)E->SetArrayField(TEXT("preview"),Point(*O.EscapeDestination));else E->SetField(TEXT("preview"),MakeShared<FJsonValueNull>());
+            E->SetNumberField(TEXT("resource"),O.Resource);E->SetBoolField(TEXT("worthwhile"),D->Tactics->EscapeWorthwhile(O));Save(E,TEXT("EscapeValue-short.json"));Capture(TEXT("EscapeValue-short.png"));Wait=Now+1;Phase=3;
+        }
+        else if(Phase==3&&Now>Wait)
+        {
+            D->HandleKey(EKeys::F8);D->StartRound();PC->GetPawn()->SetActorLocation(FVector(0,-300,92));D->Enemy->SetActorLocation(FVector(0,-100,92));D->CycleTarget();
+            Test->TestTrue(TEXT("Control cooldown prepared through normal live skill"),D->Issue(TEXT("player"),TEXT("control")).IsEmpty());Phase=4;
+        }
+        else if(Phase==4&&D->Clock()>5100){Test->TestTrue(TEXT("Actual live player AI enabled"),D->Session->SetAI(TEXT("player"),EDuelStyle::Aggressive,D->Tactics,true));Phase=5;}
+        else if(Phase==5&&D->TrainingTrace().Contains(TEXT("ai-escape-result")))
+        {
+            TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);bool Found=false;
+            for(const auto& V:Trace){const auto E=V->AsObject();if(E->GetStringField(TEXT("kind"))!=TEXT("ai-escape-result"))continue;
+                const auto P=[](const TSharedPtr<FJsonObject>& J,const TCHAR* K){const auto& A=J->GetArrayField(K);return FVector2D(A[0]->AsNumber(),A[1]->AsNumber());};
+                const auto Enemy=P(E,TEXT("enemyPosition"));const double Gain=FVector2D::Distance(P(E,TEXT("afterPosition")),Enemy)-FVector2D::Distance(P(E,TEXT("beforePosition")),Enemy);
+                Test->TestTrue(TEXT("Native escape command succeeded"),E->GetObjectField(TEXT("result"))->GetBoolField(TEXT("ok")));Test->TestTrue(TEXT("Native escape gained at least 200cm"),Gain>=200-.001);
+                Test->TestEqual(TEXT("Native escape paid skill cost"),E->GetNumberField(TEXT("resourceBefore"))-E->GetNumberField(TEXT("resourceAfter")),150.0);Test->TestTrue(TEXT("Native escape reserved main damage"),E->GetNumberField(TEXT("resourceAfter"))>=150);
+                E->SetNumberField(TEXT("auditedGainCm"),Gain);Save(E,TEXT("EscapeValue-success.json"));Found=true;break;}
+            Test->TestTrue(TEXT("Native escape result found"),Found);FFileHelper::SaveStringToFile(D->TrainingTrace(),*(FPaths::ProjectSavedDir()/TEXT("EscapeValue-trace.json")));FFileHelper::SaveStringToFile(D->Snapshot(),*(FPaths::ProjectSavedDir()/TEXT("EscapeValue-core.json")));
+            PC->PauseForFocusLoss();Capture(TEXT("EscapeValue-success.png"));Wait=Now+1;Phase=6;
+        }
+        else if(Phase==6&&Now>Wait){PC->Resume();D->HandleKey(EKeys::F8);Tap(PC,EKeys::F11);Wait=Now+.2;Phase=7;}
+        else if(Phase==7&&Now>Wait){Test->TestFalse(TEXT("Escape test restores Classic"),D->bPressureExperiment);return true;}
+        return false;
+    }
+private:
+    static TArray<TSharedPtr<FJsonValue>> Point(FVector2D P){return {MakeShared<FJsonValueNumber>(P.X),MakeShared<FJsonValueNumber>(P.Y)};}
+    static bool Failure(UDuelSceneComponent* D){if(D->IsRunning())D->HandleKey(EKeys::F8);if(D->bPressureExperiment)D->HandleKey(EKeys::F11);return true;}
+    static void Save(const TSharedPtr<FJsonObject>& E,const TCHAR* Name){FString S;FJsonSerializer::Serialize(E,TJsonWriterFactory<>::Create(&S));FFileHelper::SaveStringToFile(S,*(FPaths::ProjectSavedDir()/Name));}
+    static void Capture(const TCHAR* Name){FScreenshotRequest::RequestScreenshot(FPaths::ProjectSavedDir()/TEXT("Screenshots")/Name,true,false);}
+    static void Tap(AForestController* PC,FKey K){for(const auto Event:{IE_Pressed,IE_Released})PC->InputKey(FInputKeyEventArgs(GEngine->GameViewport->Viewport,INPUTDEVICEID_NONE,K,Event,Event==IE_Pressed?1.f:0.f,false,FPlatformTime::Cycles64()));}
+    FAutomationTestBase* Test;double Started,Wait=0;int Phase=0;
+};
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSceneEscapeValue,"Runehaven.Scene.EscapeValue",EAutomationTestFlags::ClientContext|EAutomationTestFlags::EngineFilter)
+bool FSceneEscapeValue::RunTest(const FString&){AddCommand(new FEscapeValueCommand(this));return true;}
 #endif

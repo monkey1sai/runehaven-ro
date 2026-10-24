@@ -1,0 +1,74 @@
+(node:14176) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:36348) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: accepts complete bound inventory, rejects changed header and duplicate artifact
+ok 1 - accepts complete bound inventory, rejects changed header and duplicate artifact
+  ---
+  duration_ms: 10.4778
+  type: 'test'
+  ...
+# Subtest: cover experiment binds the complete v2/v3 pair and rejects other policy inventory
+ok 2 - cover experiment binds the complete v2/v3 pair and rejects other policy inventory
+  ---
+  duration_ms: 4.3827
+  type: 'test'
+  ...
+# Subtest: escape experiment binds complete v3/v4 inventory
+ok 3 - escape experiment binds complete v3/v4 inventory
+  ---
+  duration_ms: 2.506
+  type: 'test'
+  ...
+# Subtest: escape audit checks reserve and actual gain boundaries from public observations
+ok 4 - escape audit checks reserve and actual gain boundaries from public observations
+  ---
+  duration_ms: 0.3804
+  type: 'test'
+  ...
+# Subtest: escape evidence binds plan, due observation, legal debit and actual endpoint
+ok 5 - escape evidence binds plan, due observation, legal debit and actual endpoint
+  ---
+  duration_ms: 2.5584
+  type: 'test'
+  ...
+# Subtest: rejects duplicated 145th case and rehashed semantic input or policy drift
+ok 6 - rejects duplicated 145th case and rehashed semantic input or policy drift
+  ---
+  duration_ms: 16.5121
+  type: 'test'
+  ...
+# Subtest: independent cover audit rejects historical false cover and tangents
+ok 7 - independent cover audit rejects historical false cover and tangents
+  ---
+  duration_ms: 0.4135
+  type: 'test'
+  ...
+# Subtest: rejects header/summary input mismatch even after recomputing header hash
+ok 8 - rejects header/summary input mismatch even after recomputing header hash
+  ---
+  duration_ms: 8.6115
+  type: 'test'
+  ...
+# Subtest: rejects a different legitimate bout with a matching cryptographic hash
+ok 9 - rejects a different legitimate bout with a matching cryptographic hash
+  ---
+  duration_ms: 1.2396
+  type: 'test'
+  ...
+# Subtest: accepts Unreal UTF16LE BOM JSON while binding original bytes
+ok 10 - accepts Unreal UTF16LE BOM JSON while binding original bytes
+  ---
+  duration_ms: 3.0698
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 145.4516

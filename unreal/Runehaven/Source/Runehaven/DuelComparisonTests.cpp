@@ -216,4 +216,6 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FPressureComparisonMatrix,"Runehaven.Comparison
 bool FPressureComparisonMatrix::RunTest(const FString&){AddCommand(new FComparisonRun(this,true,true));return true;}
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCoverComparisonMatrix,"Runehaven.Comparison.MageCover144",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
 bool FCoverComparisonMatrix::RunTest(const FString&){AddCommand(new FComparisonRun(this,true,true,2));return true;}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FEscapeComparisonMatrix,"Runehaven.Comparison.MageEscape144",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FEscapeComparisonMatrix::RunTest(const FString&){AddCommand(new FComparisonRun(this,true,true,3));return true;}
 #endif
