@@ -12,7 +12,7 @@
 - visible03：4 Success，0 failed/notRun/test warnings；MouseControls、EscapeValue、MageStatus、TacticalAI（六場）。實際側移preview(0,-300)→(0,100)、敵(350,-300)，距離收益181.507cm被AI政策拒絕但玩家HUD仍Ready；成功逃生at6300，(0,-500)→(0,-900)、敵(0,-100)，距離增益400cm、資源830→680。真實掩體LOS及恢復回歸通過。原生scripted，不是自然OS驗收。
 - matrix01以同DLL `955AF01DA51B5E5EB1CE630B504A8F60EE2C47D377E8020E8A97BFDFA4E72CAC` 執行，12項Success（11 AI＋144局比較），0 failed/notRun/test warnings。144完整重播、72歷史v3的core/RNG/training/attack/eligibility/finalPositions完全一致。
 - `comparison-144/analysis.json`：2009個掩體計畫公開敵位稽核，82個v4逃生plan／execute／command／result／launch唯一配對與反應deadline、實際增益／保留資源全通過；固定矩陣沒有到期拒絕，該分支由adapter六種情境驗證，不能冒稱矩陣涵蓋。
-- `delivery-binding.json`：46來源／33新鮮可見產物hash；矩陣和可見執行的來源／DLL相同。最終獨立交付審查、遠端還原與CI／merge尚待完成。
+- `delivery-binding.json`：46來源／33新鮮可見產物hash；矩陣和可見執行的來源／DLL相同。內容head的獨立交付審查、同head三項CI及完整遠端還原均PASS；最終交付版本與merge讀回見 [delivery.md](delivery.md) 與 PR10。
 
 ## 固定樣本結果
 

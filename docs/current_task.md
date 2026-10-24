@@ -12,11 +12,13 @@
 - [x] A 合併後從main建立 `feat/mage-escape-20261024`，補齊 GDD22 B 門檻與驗收。
 - [x] B 獨立預審／核心source與報表稽核ACCEPT，build05、25原生回歸、45工具與Web build PASS；visible03四項含三個逃生情境與六場v4對練Success。失敗兩輪完整保留，未改門檻。
 - [x] B 同DLL固定144局與72歷史v3完全一致、2009掩體／82逃生逐筆稽核；46來源／33可見產物綁定PASS。v4成本下降但勝場10→8，保留EXP，不宣稱平衡改善。
-- [ ] B 獨立交付審查、CI／還原、正常合併main後完成本輪。
+- [x] B 內容 head `aadde0bc27e759029d8304d89b316b3a9d4172b7` 獨立交付／逐 blob 審查 ACCEPT；同 head 三項 CI PASS（run40061724117）。
+- [x] 使用者明確核准新還原目的地後完成空 cache clone／LFS：3152 tracked、701 LFS／2005 raw、642846845 bytes 全符，fsck OK；證據 `docs/qa/unreal-mage-escape-20261024/remote-restore-content.json`。
+- 本提交封存 B 合併前證據；最終文件 head 的獨立核對、CI、同一 clone 還原與 MERGED／main 可達性，以 [PR10](https://github.com/monkey1sai/runehaven-ro/pull/10) 最終讀回為準。完成後本輪 GDD22 A／B 即結束，不新增玩法切片。
 
 ## Handoff Note
 
-本輪不宣稱 AI 或平衡已改善；Classic 維持預設，歷史負面結果保留。A 已完成並合併；B 可見驗收／固定對照完成，進入最終獨立審查與交付。授權目的地與停止條件見 GDD22。
+本輪不宣稱 AI 或平衡已改善；Classic 維持預設，歷史負面結果保留。A 已完成並合併；B 程式、可見驗收、固定對照、內容獨立審查、CI 與完整遠端還原完成，PR10 封存本輪證據後正常合併。交付與保留原因見 `docs/qa/unreal-mage-escape-20261024/delivery.md`；授權目的地與停止條件見 GDD22。
 
 ---
 
