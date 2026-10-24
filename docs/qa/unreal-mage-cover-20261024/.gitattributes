@@ -1,0 +1,8 @@
+# Raw engine receipts and compressed replays retain their original bytes.
+*.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.txt -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.png filter=lfs diff=lfs merge=lfs -text
+*.gz filter=lfs diff=lfs merge=lfs -text
+automation*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+visible*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+matrix*/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

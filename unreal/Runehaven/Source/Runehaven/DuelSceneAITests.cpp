@@ -66,7 +66,7 @@ public:
             {
                 const auto View=Decode(D->Snapshot());int32 Damage=0;for(const auto& V:View->GetArrayField(TEXT("events")))if(V->AsObject()->GetStringField(TEXT("type"))==TEXT("damage"))++Damage;
                 Test->TestTrue(TEXT("Live bout produces legal damage"),Damage>0);Test->TestTrue(TEXT("Live bout records AI decisions"),D->TrainingTrace().Contains(TEXT("ai-execute")));Test->TestTrue(TEXT("Live bout has no training fault"),D->Session->Fault().IsEmpty());
-                auto Evidence=MakeShared<FJsonObject>();Evidence->SetObjectField(TEXT("core"),View);Evidence->SetObjectField(TEXT("rng"),Decode(D->RngSnapshot()));Evidence->SetStringField(TEXT("style"),FDuelTactics::Name(D->AIStyle));Evidence->SetStringField(TEXT("enemyJob"),D->EnemyJob);Evidence->SetNumberField(TEXT("clock"),D->Clock());Evidence->SetStringField(TEXT("policy"),D->Tactics->PressurePolicy()?TEXT("RH-UE-TACTICS-v2-experimental"):TEXT("RH-UE-TACTICS-v1"));
+                auto Evidence=MakeShared<FJsonObject>();Evidence->SetObjectField(TEXT("core"),View);Evidence->SetObjectField(TEXT("rng"),Decode(D->RngSnapshot()));Evidence->SetStringField(TEXT("style"),FDuelTactics::Name(D->AIStyle));Evidence->SetStringField(TEXT("enemyJob"),D->EnemyJob);Evidence->SetNumberField(TEXT("clock"),D->Clock());Evidence->SetStringField(TEXT("policy"),D->Tactics->Version()+(D->Tactics->PressurePolicy()?TEXT("-experimental"):TEXT("")));
                 TArray<TSharedPtr<FJsonValue>> Trace;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(D->TrainingTrace()),Trace);Evidence->SetArrayField(TEXT("training"),Trace);FString Json;FJsonSerializer::Serialize(Evidence,TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/FString::Printf(TEXT("AITactics-%d.json"),Bout)));
                 D->HandleKey(EKeys::F8);Test->TestFalse(TEXT("End clears enemy brain"),D->Session->AIEnabled(TEXT("enemy")));Test->TestFalse(TEXT("End clears player pending"),D->Session->PendingAI(TEXT("player")).IsSet());
                 if(++Bout==6){if(D->bPressureExperiment)Tap(PC,EKeys::F11);Phase=77;AtWall=Now;return false;}Phase=4;
@@ -102,7 +102,7 @@ public:
         else if(Phase==30&&Now>Wait){Test->TestTrue(TEXT("Native F11 opts into experimental pressure"),D->bPressureExperiment&&D->Tactics&&D->Tactics->PressurePolicy());D->PlayerJob=TEXT("magician");D->EnemyJob=TEXT("swordsman");D->Preset=1;D->StartRound();Tap(PC,EKeys::F11);Phase=1;}
         else if(Phase==1&&D->Clock()>400)
         {
-            Test->TestTrue(TEXT("Live scene loads v2 policy"),D->Tactics&&D->Tactics->PressurePolicy());
+            Test->TestTrue(TEXT("Live scene loads v3 policy"),D->Tactics&&D->Tactics->Version()==TEXT("RH-UE-TACTICS-v3"));
             Test->TestTrue(TEXT("Cannot change policy during a live round"),D->bPressureExperiment);
             Test->TestEqual(TEXT("HUD has no target instead of ready"),D->SkillStatus(TEXT("frost")),FString(TEXT("No target")));
             Test->TestEqual(TEXT("Full resource cannot recover"),D->SkillStatus(TEXT("recover")),FString(TEXT("Full")));
@@ -135,9 +135,35 @@ public:
                 Capture(D,TEXT("resource"));Wait=Now+1;Phase=5;
             }
         }
-        else if(Phase==5&&Now>Wait&&D->Session->CastBlockReason(TEXT("player"),TEXT("recover")).IsEmpty()){Tap(PC,EKeys::Six);Phase=6;}
-        else if(Phase==6&&D->SkillStatus(TEXT("frost"))==TEXT("Ready"))
-        {Capture(D,TEXT("recovered"));Wait=Now+1;Phase=7;}
+        else if(Phase==5&&Now>Wait&&D->Session->CastBlockReason(TEXT("player"),TEXT("recover")).IsEmpty())
+        {
+            D->Enemy->SetActorLocation(FVector(0,-657,92));PC->GetPawn()->SetActorLocation(FVector(600,100,92));
+            Test->TestTrue(TEXT("Historical dot-product goal is actually exposed in UE"),D->CanSeeEnemy());
+            PC->GetPawn()->SetActorLocation(FVector(500,100,92));
+            Test->TestTrue(TEXT("Live cover uses the actual policy adapter"),D->Session->SetAI(TEXT("player"),EDuelStyle::Aggressive,D->Tactics,true));Phase=50;
+        }
+        else if(Phase==50)
+        {
+            const auto O=D->Session->Observation(TEXT("player"),*D->Tactics);
+            if(O.Cast&&O.Cast->Key==TEXT("recover"))
+            {
+                Test->TestFalse(TEXT("Real stopped recovery is occluded in this fixed scenario"),D->CanSeeEnemy());
+                Test->TestTrue(TEXT("Recovery actor stopped"),D->Session->Direction(TEXT("player")).IsNearlyZero());
+                Test->TestTrue(TEXT("Actual AI cover route executed"),D->TrainingTrace().Contains(TEXT("pressure-recovery-cover")));
+                auto Evidence=MakeShared<FJsonObject>();Evidence->SetStringField(TEXT("policy"),D->Tactics->Version());Evidence->SetStringField(TEXT("stoppedPosition"),PC->GetPawn()->GetActorLocation().ToString());Evidence->SetBoolField(TEXT("engineLOS"),D->CanSeeEnemy());Evidence->SetNumberField(TEXT("recoverStartsAt"),O.Cast->StartedAt);
+                FString Json;FJsonSerializer::Serialize(Evidence,TJsonWriterFactory<>::Create(&Json));FFileHelper::SaveStringToFile(Json,*(FPaths::ProjectSavedDir()/TEXT("MageStatus-cover-position.json")));
+                Capture(D,TEXT("cover-recover"));Phase=6;
+            }
+        }
+        else if(Phase==6&&D->Session->Core().OwnReady(TEXT("player"),D->PlayerSkills()[0]->GetStringField(TEXT("id")))&&!D->Session->Observation(TEXT("player"),*D->Tactics).Cast)
+        {
+            FFileHelper::SaveStringToFile(D->TrainingTrace(),*(FPaths::ProjectSavedDir()/TEXT("MageStatus-cover-trace.json")));
+            Test->TestTrue(TEXT("Live cover recovery restored resource"),D->Snapshot().Contains(TEXT("resource-restored")));
+            D->Session->SetAI(TEXT("player"),EDuelStyle::Aggressive,D->Tactics,false);
+            PC->GetPawn()->SetActorLocation(FVector(0,-300,92));D->Enemy->SetActorLocation(FVector(0,500,92));D->CycleTarget();
+            Test->TestEqual(TEXT("Recovered mana permits a main spell"),D->SkillStatus(TEXT("frost")),FString(TEXT("Ready")));
+            Capture(D,TEXT("recovered"));Wait=Now+1;Phase=7;
+        }
         else if(Phase==7&&Now>Wait)
         {
             PC->PauseForFocusLoss();Test->TestEqual(TEXT("Pause does not claim ready"),D->SkillStatus(TEXT("frost")),FString(TEXT("Paused")));PC->Resume();

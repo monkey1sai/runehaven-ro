@@ -2,20 +2,40 @@
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonSerializer.h"
 
+// Same slab intersection used by the fixed comparison arena. No world queries.
+bool DuelGeometry::SegmentBox(FVector2D A,FVector2D B,FVector2D C,double H,double& Enter)
+{
+    double Lo=0,Hi=1;const auto D=B-A;
+    for(int Axis=0;Axis<2;++Axis)
+    {const double P=Axis?A.Y:A.X,V=Axis?D.Y:D.X,M=Axis?C.Y:C.X;
+        if(FMath::Abs(V)<1.e-12){if(P<M-H||P>M+H)return false;}
+        else{double X=(M-H-P)/V,Y=(M+H-P)/V;if(X>Y)Swap(X,Y);Lo=FMath::Max(Lo,X);Hi=FMath::Min(Hi,Y);if(Lo>Hi)return false;}}
+    Enter=Lo;return Hi>=0&&Lo<=1;
+}
+bool FDuelTactics::CoverOccludes(FVector2D Enemy,FVector2D Goal) const
+{
+    if(!CoverPolicy())return false;
+    const auto Center=Points(TEXT("pillar"))[0];const double Half=Number(TEXT("pillarHalfCm"));
+    if(Enemy.ContainsNaN()||Goal.ContainsNaN()||FMath::Abs(Goal.X)>Number(TEXT("boundaryCm"))||FMath::Abs(Goal.Y)>Number(TEXT("boundaryCm")))return false;
+    for(const auto P:{Enemy,Goal})if(FMath::Abs(P.X-Center.X)<=Half&&FMath::Abs(P.Y-Center.Y)<=Half)return false;
+    double Enter;return DuelGeometry::SegmentBox(Enemy,Goal,Center,Half-Number(TEXT("coverInsetCm")),Enter);
+}
 TSharedPtr<const FDuelTactics> FDuelTactics::Load(const FString& Json,FString& Error)
 {
     Error.Reset();TSharedPtr<FJsonObject> O;
     auto Fail=[&]()->TSharedPtr<const FDuelTactics>{Error=TEXT("Invalid versioned RH-UE-TACTICS data");return {};};
     if(!FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Json),O)||!O||O->Values.Num()!=4)return Fail();
     FString Version,Arena;const TSharedPtr<FJsonObject>* N=nullptr;const TSharedPtr<FJsonObject>* P=nullptr;
-    if(!O->TryGetStringField(TEXT("version"),Version)||(Version!=TEXT("RH-UE-TACTICS-v1")&&Version!=TEXT("RH-UE-TACTICS-v2"))||!O->TryGetStringField(TEXT("arenaVersion"),Arena)||Arena!=TEXT("forest-training-v1")||!O->TryGetObjectField(TEXT("numbers"),N)||!O->TryGetObjectField(TEXT("points"),P))return Fail();
+    if(!O->TryGetStringField(TEXT("version"),Version)||(Version!=TEXT("RH-UE-TACTICS-v1")&&Version!=TEXT("RH-UE-TACTICS-v2")&&Version!=TEXT("RH-UE-TACTICS-v3"))||!O->TryGetStringField(TEXT("arenaVersion"),Arena)||Arena!=TEXT("forest-training-v1")||!O->TryGetObjectField(TEXT("numbers"),N)||!O->TryGetObjectField(TEXT("points"),P))return Fail();
     TArray<FString> Keys={TEXT("observeMs"),TEXT("memoryMs"),TEXT("aggressiveMs"),TEXT("defensiveMs"),TEXT("deceptiveMs"),TEXT("fakeAfterMs"),TEXT("baitHoldMs"),TEXT("baitCooldownMs"),TEXT("patrolPeriodMs"),TEXT("guardDefaultBp"),TEXT("guardDefensiveBp"),TEXT("recoverDefaultBp"),TEXT("recoverDefensiveBp"),TEXT("retreatHpBp"),TEXT("swordEngageCm"),TEXT("mageEngageCm"),TEXT("defensiveKiteCm"),TEXT("blinkNearCm"),TEXT("baitNearCm"),TEXT("shiftRangeCm"),TEXT("retreatDistanceCm"),TEXT("arrivalCm"),TEXT("visionCm"),TEXT("boundaryCm"),TEXT("pillarHalfCm")};
-    const bool Pressure=Version==TEXT("RH-UE-TACTICS-v2");
+    const bool Cover=Version==TEXT("RH-UE-TACTICS-v3"),Pressure=Version!=TEXT("RH-UE-TACTICS-v1");
     const TMap<FString,double> Extra={{TEXT("pressureNearCm"),700},{TEXT("pressureSafeCm"),1400},{TEXT("pressureKiteMs"),1800},{TEXT("pressureCycleMs"),5000},{TEXT("recoveryTravelMs"),2500}};
     if(Pressure)for(const auto& Pair:Extra)Keys.Add(Pair.Key);
+    if(Cover)Keys.Add(TEXT("coverInsetCm"));
     if((*N)->Values.Num()!=Keys.Num()||(*P)->Values.Num()!=5)return Fail();auto C=MakeShared<FDuelTactics>();
     for(const auto& Key:Keys){double V=0;if(!(*N)->TryGetNumberField(Key,V)||!FMath::IsFinite(V)||V<=0||V>10000||V!=FMath::FloorToDouble(V))return Fail();C->Numbers.Add(Key,V);}
     C->bPressure=Pressure;if(Pressure)for(const auto& Pair:Extra)if(C->Number(*Pair.Key)!=Pair.Value)return Fail();
+    C->PolicyVersion=Cover?3:Pressure?2:1;if(Cover&&(C->Number(TEXT("coverInsetCm"))!=1||C->Number(TEXT("pillarHalfCm"))<=1))return Fail();
     if(C->Number(TEXT("observeMs"))!=100||C->Number(TEXT("memoryMs"))!=1000||C->Number(TEXT("aggressiveMs"))!=300||C->Number(TEXT("defensiveMs"))!=500||C->Number(TEXT("deceptiveMs"))!=400||C->Number(TEXT("visionCm"))!=3000)return Fail();
     const TMap<FString,int32> Counts={{TEXT("playerSpawn"),1},{TEXT("enemySpawn"),1},{TEXT("pillar"),1},{TEXT("patrol"),2},{TEXT("cover"),4}};
     for(const auto& Pair:Counts)
@@ -125,11 +145,12 @@ TOptional<FDuelDecision> FDuelBrain::ChooseMagePressure(const FDuelObservation& 
     {
         RecoveryUntil=Due+int64(Config->Number(TEXT("recoveryTravelMs")));KiteUntil=0;KiteGoal.Reset();
         if(E){double Best=-MAX_dbl;const auto Pillar=Config->Points(TEXT("pillar"))[0];
-            for(const auto P:Config->Points(TEXT("cover"))){const bool Opposite=FVector2D::DotProduct(P-Pillar,E->Position-Pillar)<0;
+            for(const auto P:Config->Points(TEXT("cover"))){if(Config->CoverPolicy()&&!Config->CoverOccludes(E->Position,P))continue;const bool Opposite=!Config->CoverPolicy()&&FVector2D::DotProduct(P-Pillar,E->Position-Pillar)<0;
                 const double Score=(Opposite?10000:0)-FVector2D::Distance(O.Position,P);if(Score>Best){Best=Score;RecoveryGoal=P;}}}
     }
     if(RecoveryUntil)
     {
+        if(Config->CoverPolicy()&&RecoveryGoal&&(!E||!Config->CoverOccludes(E->Position,*RecoveryGoal)))RecoveryGoal.Reset();
         if(E&&RecoveryGoal&&Due<RecoveryUntil&&FVector2D::Distance(O.Position,*RecoveryGoal)>Arrival){auto D=Move(*RecoveryGoal,TEXT("pressure-recovery-cover"));D.Action.MoveUntil=RecoveryUntil;return D;}
         if(Moving)return Stop(TEXT("pressure-stop-recovery"));
         RecoveryUntil=0;RecoveryGoal.Reset();

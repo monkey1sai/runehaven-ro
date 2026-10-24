@@ -1,0 +1,6 @@
+{
+  "pid": 50300,
+  "startedAt": "2026-10-24T03:16:52.9375070Z",
+  "arguments": "\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject\" /Game/Forest/Maps/ForestEdge -game -nullrhi -nosound -unattended -ExecCmds=\"Automation RunTests Runehaven.AI+Runehaven.Comparison.MageCover144\" -TestExit=\"Automation Test Queue Empty\" -ReportExportPath=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-mage-cover-20261024\\matrix01\" -abslog=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-mage-cover-20261024\\matrix01.txt\"",
+  "dllSha256": "0B58CFFAC472C1B725A814867BE14C7E40150C1BDECE58D4DAA2F289E6F974D8"
+}

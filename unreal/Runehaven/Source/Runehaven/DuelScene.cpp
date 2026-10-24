@@ -61,9 +61,9 @@ void UDuelSceneComponent::BeginPlay()
     const auto* Classic=LoadObject<UDuelTacticsDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelTacticsV1.DA_DuelTacticsV1"));
     ClassicTactics=Classic?FDuelTactics::Load(Classic->TacticsJson,Error):nullptr;
     if(ClassicTactics&&ClassicTactics->PressurePolicy())ClassicTactics.Reset();
-    FFileHelper::LoadFileToString(TacticsJson,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v2.json")));
+    FFileHelper::LoadFileToString(TacticsJson,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v3.json")));
     PressureTactics=FDuelTactics::Load(TacticsJson,Error);
-    if(PressureTactics&&!PressureTactics->PressurePolicy())PressureTactics.Reset();
+    if(PressureTactics&&PressureTactics->Version()!=TEXT("RH-UE-TACTICS-v3"))PressureTactics.Reset();
     Tactics=ClassicTactics;
     if(!Tactics){Status=TEXT("Tactics data unavailable: ")+Error;return;}
     TrainingPillar=GetWorld()->SpawnActor<AStaticMeshActor>();
@@ -89,7 +89,7 @@ void UDuelSceneComponent::HandleKey(FKey Key)
         const auto Next=bPressureExperiment?ClassicTactics:PressureTactics;
         if(!Next){Status=TEXT("Selected tactics data unavailable");return;}
         bPressureExperiment=!bPressureExperiment;Tactics=Next;
-        Status=bPressureExperiment?TEXT("Pressure experiment - balance not approved"):TEXT("Classic tactics selected");return;
+        Status=bPressureExperiment?TEXT("Cover v3 experiment - balance not approved"):TEXT("Classic tactics selected");return;
     }
     if(Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F7||Key==EKeys::F9)
     {
