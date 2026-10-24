@@ -1,0 +1,2114 @@
+[
+	{
+		"at": 1417,
+		"kind": "target",
+		"actor": "player",
+		"target": "enemy"
+	},
+	{
+		"at": 2649,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "guard",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 2666,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "shift",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 2683,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "burst",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 2700,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "interrupt",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 2716,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "control",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 4216,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "fire",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 6733,
+		"kind": "ai-toggle",
+		"actor": "player",
+		"enabled": true,
+		"style": "aggressive"
+	},
+	{
+		"at": 6800,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 6800,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"reason": "recover-resource",
+		"perceivedAt": 6800,
+		"due": 7100,
+		"type": "cast",
+		"key": "recover",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"at": 6800,
+		"kind": "ai-plan",
+		"actor": "player"
+	},
+	{
+		"at": 6900,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 6900,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7000,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7000,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7100,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7100,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"reason": "recover-resource",
+		"perceivedAt": 6800,
+		"due": 7100,
+		"type": "cast",
+		"key": "recover",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"at": 7100,
+		"kind": "ai-execute",
+		"actor": "player"
+	},
+	{
+		"at": 7100,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "recover",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 7200,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7200,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7300,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7300,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7400,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7400,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7500,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7500,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7600,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7600,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7700,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7700,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7800,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7800,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 7900,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 7900,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8000,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8000,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8100,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8100,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8200,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8200,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8300,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8300,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8400,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8400,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8500,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8500,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8600,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8600,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8700,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8700,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 8800,
+		"kind": "ai-observe",
+		"actor": "player",
+		"observation":
+		{
+			"now": 8800,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.1326530612244898,
+			"position": [
+				500,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast":
+			{
+				"key": "recover",
+				"startedAt": 7100,
+				"endsAt": 8892,
+				"interruptible": true
+			},
+			"skills":
+			{
+				"basic":
+				{
+					"ready": false,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-657
+				],
+				"healthRatio": 0.90184049079754602,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	}
+]

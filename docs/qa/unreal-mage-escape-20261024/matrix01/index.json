@@ -1,0 +1,234 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "7871B0204EF27EDBCB0ADE95A75236EF",
+			"instanceName": "DESKTOP-7VF1E3D-23828",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.24-04.08.35",
+	"succeeded": 12,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 315.82986450195312,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClockAndRoute",
+			"fullTestPath": "Runehaven.AI.Adapter.ClockAndRoute",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 1.1457879543304443,
+			"dateTime": "2026.10.24-04.03.19",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EscapeValue",
+			"fullTestPath": "Runehaven.AI.Adapter.EscapeValue",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.45207780599594116,
+			"dateTime": "2026.10.24-04.03.20",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Exchange",
+			"fullTestPath": "Runehaven.AI.Adapter.Exchange",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.012542199343442917,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Observation",
+			"fullTestPath": "Runehaven.AI.Adapter.Observation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.014045197516679764,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Contracts",
+			"fullTestPath": "Runehaven.AI.Contracts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.0023624002933502197,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FakeCast",
+			"fullTestPath": "Runehaven.AI.FakeCast",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.00065749883651733398,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MageCover",
+			"fullTestPath": "Runehaven.AI.MageCover",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.001122400164604187,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MageEscape",
+			"fullTestPath": "Runehaven.AI.MageEscape",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.00081259757280349731,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MagePressure",
+			"fullTestPath": "Runehaven.AI.MagePressure",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.00057839974761009216,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Memory",
+			"fullTestPath": "Runehaven.AI.Memory",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.00065119937062263489,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Tactics",
+			"fullTestPath": "Runehaven.AI.Tactics",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 0.00075919926166534424,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MageEscape144",
+			"fullTestPath": "Runehaven.Comparison.MageEscape144",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7871B0204EF27EDBCB0ADE95A75236EF"
+			],
+			"duration": 314.19845581054688,
+			"dateTime": "2026.10.24-04.03.21",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Comparison output: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/PressureComparisons/20261024-040321-577B215E4CBAEEE2864CFDAF8BD6A7C3",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.03.21"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Fixed comparisons retained; chunk replay tests determinism, not an independent oracle or human win rate.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.08.35"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

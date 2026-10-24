@@ -77,7 +77,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
         const TCHAR* Stats[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK")};
         Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob,R.Min.X+22,R.Min.Y+55);
         Text(FString::Printf(TEXT("%s 40 / other stats 1    135 points    120 seconds"),Stats[Preset]),R.Min.X+22,R.Min.Y+83,Mint,.86);
-        Text(TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Cover v3 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+112,Gold,.78);
+        Text(TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+112,Gold,.78);
         const TCHAR* Labels[]={TEXT("F4  Your class"),TEXT("F5  Partner"),TEXT("F7  Stat build"),TEXT("F3  Start")};
         for(int32 I=0;I<4;++I){const auto B=L.Button(I);Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Labels[I],B.Min.X+10,B.Min.Y+9,I==3?Gold:FLinearColor::White,.85);}
     }
@@ -145,7 +145,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     }
     Rect(L.Status(),Panel);Text(Status,40,L.Height-174,Gold,.85);
     if(FeedbackAge<3)Text(Feedback,40,L.Height-147,Mint,.8);
-    Text(FString::Printf(TEXT("%s   %.1f / 120s   %s   |   AI: %s / %s"),*Phase,Clock()/1000.0,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF"),bPressureExperiment?TEXT("Cover v3 EXP"):TEXT("Classic")),40,L.Height-119,Muted,.72);
+    Text(FString::Printf(TEXT("%s   %.1f / 120s   %s   |   AI: %s / %s"),*Phase,Clock()/1000.0,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF"),bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),40,L.Height-119,Muted,.72);
     if(PC->IsClickMoving())
     {FVector2D Point;if(PC->ProjectWorldLocationToScreen(PC->GetMoveDestination()+FVector(0,0,5),Point)){HUD.DrawLine(Point.X-10,Point.Y,Point.X+10,Point.Y,Mint,2);HUD.DrawLine(Point.X,Point.Y-10,Point.X,Point.Y+10,Mint,2);}}
     if(PC->IsPaused())

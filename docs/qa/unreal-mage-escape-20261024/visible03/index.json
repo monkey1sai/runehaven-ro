@@ -1,0 +1,223 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "B37613744EAADB029451F1A828B04AB5",
+			"instanceName": "DESKTOP-7VF1E3D-63988",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.24-04.02.30",
+	"succeeded": 4,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 120.938720703125,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MouseControls",
+			"fullTestPath": "Runehaven.Forest.MouseControls",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"B37613744EAADB029451F1A828B04AB5"
+			],
+			"duration": 8.3057136535644531,
+			"dateTime": "2026.10.24-04.00.29",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav diagnostic main=RecastNavMesh-Forest building=0 center=1 at=X=-0.000 Y=-0.000 Z=10.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Broad nav projection 1 at=X=-0.000 Y=-0.000 Z=10.000 paused=0 default=Forest",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav actor RecastNavMesh-Forest config=Forest radius=40.0 height=180.0 registered=1 runtime=2 tiles=48",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav polygons=177 bounds=IsValid=true, Min=(X=-1976.000 Y=-1976.000 Z=10.000), Max=(X=1976.000 Y=1976.000 Z=100.000) mainEligible=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Arrival distance 20.16 cm; status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.31"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Quarter orbit actual P=-55.000000 Y=-135.000000 R=0.000000; initial P=-55.000000 Y=135.000000 R=-0.000000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.32"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Full orbit actual P=-55.000000 Y=135.000000 R=0.000000; offset error 0.0000 cm",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.32"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour SM_Oak_02_Instance_003: 5 points, 650.3 cm, direct sweep blocked by StaticMeshActor_333",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.35"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour final distance 19.23 cm, status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.00.36"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EscapeValue",
+			"fullTestPath": "Runehaven.Scene.EscapeValue",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"B37613744EAADB029451F1A828B04AB5"
+			],
+			"duration": 12.399747848510742,
+			"dateTime": "2026.10.24-04.00.37",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MageStatus",
+			"fullTestPath": "Runehaven.Scene.MageStatus",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"B37613744EAADB029451F1A828B04AB5"
+			],
+			"duration": 14.399996757507324,
+			"dateTime": "2026.10.24-04.00.49",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TacticalAI",
+			"fullTestPath": "Runehaven.Scene.TacticalAI",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"B37613744EAADB029451F1A828B04AB5"
+			],
+			"duration": 85.833267211914062,
+			"dateTime": "2026.10.24-04.01.04",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Navigation final position: X=100.000 Y=100.000 Z=102.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.01.10"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Six visible UE scripted bouts; real navigation, rules and observations. Not human OS / audible-output acceptance.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-04.02.30"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

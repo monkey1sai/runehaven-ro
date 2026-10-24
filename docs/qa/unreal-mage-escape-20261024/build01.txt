@@ -1,0 +1,136 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -WaitMutex -NoHotReload -MaxParallelActions=4 -NoUBA -NoXGE
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 4 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+UHT compiled-in object format Default
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from Runehaven unity file: DuelAttack.cpp, DuelAttackTests.cpp, DuelBrain.cpp, DuelBrainTests.cpp, DuelCombat.cpp, DuelCombatTests.cpp, DuelComparisonTests.cpp, DuelRules.cpp, DuelRuleTests.cpp, DuelScene.cpp, DuelSceneAcceptanceTests.cpp, DuelSceneAITests.cpp, DuelSceneHUD.cpp, DuelSceneLongTests.cpp, DuelScenePerfTests.cpp, DuelSceneRateTests.cpp, DuelSceneTests.cpp, DuelSceneV2Tests.cpp, DuelTraining.cpp, DuelTrainingAI.cpp, DuelTrainingAITests.cpp, DuelTrainingTests.cpp, ForestControlTests.cpp, ForestGame.cpp, ForestTests.cpp, Runehaven.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 21 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 59.76 GB/135.06 GB committed
+  UBA Storage capacity 40 GB
+[1/21] Compile [x64] DuelBrainTests.cpp [NoUba]
+[2/21] Compile [x64] DuelBrain.cpp [NoUba]
+[3/21] Compile [x64] DuelSceneAITests.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(206,27): error C2248: 'UDuelSceneComponent::Session': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+            const auto O=D->Session->Observation(TEXT("player"),*D->Tactics);
+                          ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(108,31): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Session' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TUniquePtr<FDuelTraining> Session;
+                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(206,67): error C2248: 'UDuelSceneComponent::Tactics': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+            const auto O=D->Session->Observation(TEXT("player"),*D->Tactics);
+                                                                  ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(105,36): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Tactics' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TSharedPtr<const FDuelTactics> Tactics;
+                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(207,62): error C2248: 'UDuelSceneComponent::Tactics': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+            Test->TestTrue(TEXT("Escape experiment loaded"),D->Tactics->EscapePolicy());Test->TestTrue(TEXT("Short preview uses visible enemy"),O.Enemy.IsSet());
+                                                             ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(105,36): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Tactics' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TSharedPtr<const FDuelTactics> Tactics;
+                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(208,85): error C2248: 'UDuelSceneComponent::Tactics': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+            Test->TestFalse(TEXT("Actual pillar-limited escape is not worthwhile"),D->Tactics->EscapeWorthwhile(O));
+                                                                                    ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(105,36): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Tactics' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TSharedPtr<const FDuelTactics> Tactics;
+                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(211,80): error C2248: 'UDuelSceneComponent::Tactics': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+            auto E=MakeShared<FJsonObject>();E->SetStringField(TEXT("policy"),D->Tactics->Version());E->SetArrayField(TEXT("position"),Point(O.Position));E->SetArrayField(TEXT("lastMove"),Point(D->Session->LastMove(TEXT("player"))));
+                                                                               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(105,36): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Tactics' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TSharedPtr<const FDuelTactics> Tactics;
+                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(211,196): error C2248: 'UDuelSceneComponent::Session': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+            auto E=MakeShared<FJsonObject>();E->SetStringField(TEXT("policy"),D->Tactics->Version());E->SetArrayField(TEXT("position"),Point(O.Position));E->SetArrayField(TEXT("lastMove"),Point(D->Session->LastMove(TEXT("player"))));
+                                                                                                                                                                                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(108,31): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Session' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TUniquePtr<FDuelTraining> Session;
+                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(213,96): error C2248: 'UDuelSceneComponent::Tactics': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+            E->SetNumberField(TEXT("resource"),O.Resource);E->SetBoolField(TEXT("worthwhile"),D->Tactics->EscapeWorthwhile(O));Save(E,TEXT("EscapeValue-short.json"));Capture(TEXT("EscapeValue-short.png"));Wait=Now+1;Phase=3;
+                                                                                               ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(105,36): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Tactics' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TSharedPtr<const FDuelTactics> Tactics;
+                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(218,91): error C2248: 'UDuelSceneComponent::Issue': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+            Test->TestTrue(TEXT("Control cooldown prepared through normal live skill"),D->Issue(TEXT("player"),TEXT("control")).IsEmpty());Phase=4;
+                                                                                          ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(91,13): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Issue' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    FString Issue(const FString& Actor,const FString& Key);
+            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(220,98): error C2248: 'UDuelSceneComponent::Session': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+        else if(Phase==4&&D->Clock()>5100){Test->TestTrue(TEXT("Actual live player AI enabled"),D->Session->SetAI(TEXT("player"),EDuelStyle::Aggressive,D->Tactics,true));Phase=5;}
+                                                                                                 ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(108,31): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Session' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TUniquePtr<FDuelTraining> Session;
+                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneAITests.cpp(220,154): error C2248: 'UDuelSceneComponent::Tactics': ￧ﾄﾡ￦ﾳﾕ￥ﾭﾘ￥ﾏﾖ private ￦ﾈﾐ￥ﾓﾡ (￥ﾮﾣ￥ﾑﾊ￥ﾜﾨ￩ﾡﾞ￥ﾈﾥ 'UDuelSceneComponent' ￤ﾸﾭ)
+        else if(Phase==4&&D->Clock()>5100){Test->TestTrue(TEXT("Actual live player AI enabled"),D->Session->SetAI(TEXT("player"),EDuelStyle::Aggressive,D->Tactics,true));Phase=5;}
+                                                                                                                                                         ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(105,36): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent::Tactics' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+    TSharedPtr<const FDuelTactics> Tactics;
+                                   ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelScene.h(40,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UDuelSceneComponent' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UDuelSceneComponent : public UActorComponent
+      ^
+[4/21] Compile [x64] DuelComparisonTests.cpp [NoUba]
+[5/21] Compile [x64] DuelSceneAcceptanceTests.cpp [NoUba]
+[6/21] Compile [x64] DuelScene.cpp [NoUba]
+[7/21] Compile [x64] DuelSceneHUD.cpp [NoUba]
+[8/21] Compile [x64] DuelSceneLongTests.cpp [NoUba]
+[9/21] Compile [x64] DuelSceneRateTests.cpp [NoUba]
+[10/21] Compile [x64] DuelScenePerfTests.cpp [NoUba]
+[11/21] Compile [x64] DuelSceneV2Tests.cpp [NoUba]
+[12/21] Compile [x64] DuelSceneTests.cpp [NoUba]
+[13/21] Compile [x64] DuelTrainingAI.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTrainingAI.cpp(72,29): error C4456: 'R' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ￦ﾜﾃ￩ﾚﾱ￨ﾗﾏ￥ﾅﾈ￥ﾉﾍ￧ﾚﾄ￥ﾍﾀ￥ﾟﾟ￥ﾮﾣ￥ﾑﾊ
+            if(Escape){auto R=MakeShared<FJsonObject>();R->SetNumberField(TEXT("at"),Time());R->SetStringField(TEXT("kind"),TEXT("ai-escape-result"));R->SetStringField(TEXT("actor"),A);R->SetArrayField(TEXT("beforePosition"),TrainingAI::Point(O.Position));R->SetArrayField(TEXT("afterPosition"),TrainingAI::Point(Arena.Position(A)));R->SetArrayField(TEXT("enemyPosition"),TrainingAI::Point(O.Enemy->Position));R->SetNumberField(TEXT("resourceBefore"),O.Resource);R->SetNumberField(TEXT("resourceAfter"),Actor(A)->GetNumberField(TEXT("resource")));TSharedPtr<FJsonObject> Outcome;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Result),Outcome);R->SetObjectField(TEXT("result"),Outcome);Record(R);}}
+                            ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelTrainingAI.cpp(64,54): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'R' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+        const auto O=Observation(A,*Tactics[A]);auto R=MakeShared<FJsonObject>();R->SetNumberField(TEXT("at"),Time());R->SetStringField(TEXT("kind"),TEXT("ai-observe"));R->SetStringField(TEXT("actor"),A);R->SetObjectField(TEXT("observation"),TrainingAI::Observe(O));Record(R);
+                                                     ^
+[14/21] Compile [x64] DuelTraining.cpp [NoUba]
+[15/21] Compile [x64] DuelTrainingAITests.cpp [NoUba]
+[16/21] Compile [x64] DuelTrainingTests.cpp [NoUba]
+[17/21] Compile [x64] Module.Runehaven.cpp [NoUba]
+[18/21] Compile [x64] ForestGame.cpp [NoUba]
+Total time in Unreal Build Accelerator local executor: 28.30 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 31.21 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 20.3kb

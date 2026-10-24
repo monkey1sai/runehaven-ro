@@ -8,12 +8,15 @@
 - [x] 沿用 session 專屬 worktree，從該 main 建立 `feat/mage-cover-20261024`；主區既有修改保留，非秘密有效專案設定相符。
 - [x] A 規格與source獨立ACCEPT、實作及確定性回歸；144完整重播、72歷史v2一致、1002掩體計畫稽核，矩陣獨立ACCEPT。
 - [x] A 固定比較、可見 Unreal三項含六場對練、獨立本機sign-off ACCEPT；內容head cadd7af完整遠端520LFS／1913raw還原PASS。
-- [ ] A 最終同head CI、精確head正常PR合併及main讀回。
-- [ ] A 合併後才啟動 B，補齊規格／獨立審查並完成同樣交付。
+- [x] A PR9已MERGED，最終head be7de6e0c7f731c115f8ac195729d3544813695e／同head三CI PASS（run40058696848），合併main 03fcc685c657ee09d6dca43704954d7eaa668e50可達。最終520LFS／1914raw／571410348bytes還原全符並獨立重算ACCEPT。
+- [x] A 合併後從main建立 `feat/mage-escape-20261024`，補齊 GDD22 B 門檻與驗收。
+- [x] B 獨立預審／核心source與報表稽核ACCEPT，build05、25原生回歸、45工具與Web build PASS；visible03四項含三個逃生情境與六場v4對練Success。失敗兩輪完整保留，未改門檻。
+- [x] B 同DLL固定144局與72歷史v3完全一致、2009掩體／82逃生逐筆稽核；46來源／33可見產物綁定PASS。v4成本下降但勝場10→8，保留EXP，不宣稱平衡改善。
+- [ ] B 獨立交付審查、CI／還原、正常合併main後完成本輪。
 
 ## Handoff Note
 
-本輪不宣稱 AI 或平衡已改善；Classic 維持預設，歷史 v2 負面結果保留。新證據尚未執行，不能以 PR8 的 PASS 代替。授權目的地與停止條件見 GDD22。
+本輪不宣稱 AI 或平衡已改善；Classic 維持預設，歷史負面結果保留。A 已完成並合併；B 可見驗收／固定對照完成，進入最終獨立審查與交付。授權目的地與停止條件見 GDD22。
 
 ---
 

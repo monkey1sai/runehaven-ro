@@ -1,0 +1,137 @@
+[
+  {
+    "name": "AITactics-0.json",
+    "sha256": "8C9A85F3A2AD7DC4025CF463950C5340611C861A5DB12C5BDA07575DA39D0102",
+    "bytes": 421241
+  },
+  {
+    "name": "AITactics-1.json",
+    "sha256": "68D2A58ACF2D870D108564D353D8268F3ED0356B7352BFE61FB1B4C29F1E13E3",
+    "bytes": 596678
+  },
+  {
+    "name": "AITactics-2.json",
+    "sha256": "F7936372D4F95190197C65F7602743EB5D874C571657EF451C99473E49D83CEA",
+    "bytes": 393005
+  },
+  {
+    "name": "AITactics-3.json",
+    "sha256": "ACFF9CBE57AB8FBF7169F35F83331ED175E1E355BEC4DD965729F66B6EFC3C87",
+    "bytes": 422106
+  },
+  {
+    "name": "AITactics-4.json",
+    "sha256": "95A349B27EED814504097A0E37AB1990B027E921C7E3B1727F36372F0FE8BF36",
+    "bytes": 458273
+  },
+  {
+    "name": "AITactics-5.json",
+    "sha256": "E9C324ECB2F565502FD2C2D0139E5801227BEA4910E5B5E26784D2BBD1FEADD5",
+    "bytes": 486121
+  },
+  {
+    "name": "AITactics-Nav.json",
+    "sha256": "2D5ADB4C6C7A59788F45E7C975D69623146DF425DA7BADA04DA1632E494D69A9",
+    "bytes": 17866
+  },
+  {
+    "name": "EscapeValue-blocked.json",
+    "sha256": "B70904A465223A9602BDCAC5EB535B1D28A514D66443FF8E079B0FBFE9F6DD77",
+    "bytes": 132
+  },
+  {
+    "name": "MageStatus-cover-position.json",
+    "sha256": "9E166659A2E3E3784C5676BDC52FA11A623E29D97FA3CDD05FB92927BA5F28C6",
+    "bytes": 136
+  },
+  {
+    "name": "MageStatus-cover-recover.json",
+    "sha256": "1932402C281B4E75C44B8F1014BE902BA9DBE13CB63ADF47E4A978CF06AC69AE",
+    "bytes": 4423
+  },
+  {
+    "name": "MageStatus-cover-trace.json",
+    "sha256": "AAEF30160298AFA851D640BD8026B525DD0BF20AD59D1F0E38A037260FFD7861",
+    "bytes": 31142
+  },
+  {
+    "name": "MageStatus-no-los.json",
+    "sha256": "F77B4B0C1DEC73C55D4E8384C2A3BA822D8E84AEB5111E1A2318B37A6CAAD8EB",
+    "bytes": 573
+  },
+  {
+    "name": "MageStatus-no-target.json",
+    "sha256": "C3EB9CC301AEF53FC44BD0FDBAC2D334CA52B3700789B3662C292F0F7835F7FA",
+    "bytes": 572
+  },
+  {
+    "name": "MageStatus-recovered.json",
+    "sha256": "5E27DD3632EF8AFED88B533594B0D52A9D72918EE0B4C4B222FF57A6254FB8D5",
+    "bytes": 4646
+  },
+  {
+    "name": "MageStatus-resource.json",
+    "sha256": "9B2317333FBE4C0C447868AAD68A378F3BB4A370B2D604D747441F4E530D5657",
+    "bytes": 4130
+  },
+  {
+    "name": "AITactics-0.png",
+    "sha256": "C70C6B49BC2218EE2C169178439807475AEAF2555D4DA1CF364FFFB66E4DF880",
+    "bytes": 1305008
+  },
+  {
+    "name": "AITactics-1.png",
+    "sha256": "21BB6B0FD669B4F89F9F213DC3F412C9D2D56B8C32115D068F2270964A1F5EC0",
+    "bytes": 1215861
+  },
+  {
+    "name": "AITactics-2.png",
+    "sha256": "04196D7442A607E87D31D3C0544A1B29C99B75DB6E0786E5E7F2A98E144BDBED",
+    "bytes": 1304818
+  },
+  {
+    "name": "AITactics-3.png",
+    "sha256": "946CAA04E1711CCF2F6A0D1025E092AEFF4847517003F91A6A035530E4DD0896",
+    "bytes": 1304363
+  },
+  {
+    "name": "AITactics-4.png",
+    "sha256": "A0D90A4BD1E2AC2AAB2573BBB9C2C5C4D762A3AFE3E1EB3E4D711D5665C21F7E",
+    "bytes": 1299349
+  },
+  {
+    "name": "AITactics-5.png",
+    "sha256": "3D488B5F988B2A2B04D56EAC9F9D7C87C1C749112242F0AFB6A8F77DE012B733",
+    "bytes": 1301245
+  },
+  {
+    "name": "EscapeValue-blocked.png",
+    "sha256": "1781F93ED539D1AD9B0DDFF80655BA1908E8E6AB900E68048E31A702949CA728",
+    "bytes": 1340832
+  },
+  {
+    "name": "MageStatus-cover-recover.png",
+    "sha256": "08B14C35F97C9E77AB1A723EB79E42F048B51F84157DB2FCC29CA5A10C2EA5B9",
+    "bytes": 1333167
+  },
+  {
+    "name": "MageStatus-no-los.png",
+    "sha256": "7332E113B6CF56773A098D4FD838A4932D45836E32A536571EAD1C0A99227D43",
+    "bytes": 1343465
+  },
+  {
+    "name": "MageStatus-no-target.png",
+    "sha256": "60D1F434E86D053172A539E80DEC0544F483FEA59F5B25CC2B56D3D397C84C8B",
+    "bytes": 1339691
+  },
+  {
+    "name": "MageStatus-recovered.png",
+    "sha256": "80C69B4EC535009B573C5EFD80176FF1039DAC4248FDBF0E786B64F82CBE862F",
+    "bytes": 1339700
+  },
+  {
+    "name": "MageStatus-resource.png",
+    "sha256": "FB4792D2542A596088031BBC43A0FEC3B878CCAC28B8CFE454039969C7FD1AD3",
+    "bytes": 1348500
+  }
+]

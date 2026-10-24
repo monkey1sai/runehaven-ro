@@ -1,0 +1,483 @@
+{
+  "status": "PASS",
+  "generatedAt": "2026-10-24T04:09:47.138Z",
+  "base": "03fcc685c657ee09d6dca43704954d7eaa668e50",
+  "build": "build05.txt",
+  "visibleReport": "visible03/index.json",
+  "matrixReport": "matrix01/index.json",
+  "matrixChanges": [],
+  "sources": [
+    {
+      "path": "unreal/Runehaven/Binaries/Win64/UnrealEditor-Runehaven.dll",
+      "bytes": 1791488,
+      "sha256": "955AF01DA51B5E5EB1CE630B504A8F60EE2C47D377E8020E8A97BFDFA4E72CAC",
+      "matrixSha256": "955AF01DA51B5E5EB1CE630B504A8F60EE2C47D377E8020E8A97BFDFA4E72CAC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp",
+      "bytes": 10595,
+      "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D",
+      "matrixSha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.h",
+      "bytes": 1865,
+      "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E",
+      "matrixSha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttackTests.cpp",
+      "bytes": 17468,
+      "sha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2",
+      "matrixSha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.cpp",
+      "bytes": 19525,
+      "sha256": "1FDE645D890DAECCC541896F371D3A8DC72593B07B068D2AC7942F79EE26E9D5",
+      "matrixSha256": "1FDE645D890DAECCC541896F371D3A8DC72593B07B068D2AC7942F79EE26E9D5"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.h",
+      "bytes": 3502,
+      "sha256": "1CD57F655E24667C802394301E2C26213FA9CAD253A474272BEB1ABB11199800",
+      "matrixSha256": "1CD57F655E24667C802394301E2C26213FA9CAD253A474272BEB1ABB11199800"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrainTests.cpp",
+      "bytes": 20016,
+      "sha256": "ACDA567501EAB9B8F49FA94F26FED279E4A7C98DB00B270C9CD52297A4A9DF66",
+      "matrixSha256": "ACDA567501EAB9B8F49FA94F26FED279E4A7C98DB00B270C9CD52297A4A9DF66"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+      "bytes": 29378,
+      "sha256": "083F1C12A254686F2B1BFB43A72804327FADF00BA3B478674CF67E897D02ADC7",
+      "matrixSha256": "083F1C12A254686F2B1BFB43A72804327FADF00BA3B478674CF67E897D02ADC7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+      "bytes": 2467,
+      "sha256": "242C195F29A004A3DB92BE2B090E015505EAB4D50372AC85B3C7F6AE321EED1D",
+      "matrixSha256": "242C195F29A004A3DB92BE2B090E015505EAB4D50372AC85B3C7F6AE321EED1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+      "bytes": 13929,
+      "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA",
+      "matrixSha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelComparisonTests.cpp",
+      "bytes": 29202,
+      "sha256": "082A701355711825EF3FEA093016F7AAF8DB3AD3F3862E4B316420693048C954",
+      "matrixSha256": "082A701355711825EF3FEA093016F7AAF8DB3AD3F3862E4B316420693048C954"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+      "bytes": 14420,
+      "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237",
+      "matrixSha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.h",
+      "bytes": 1123,
+      "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2",
+      "matrixSha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRuleTests.cpp",
+      "bytes": 7413,
+      "sha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A",
+      "matrixSha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.cpp",
+      "bytes": 31878,
+      "sha256": "85EFFFCDF3CC1D35067CE85493E2810DC09BD707E624B62975C647863C36B07F",
+      "matrixSha256": "85EFFFCDF3CC1D35067CE85493E2810DC09BD707E624B62975C647863C36B07F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.h",
+      "bytes": 4652,
+      "sha256": "1359076CF76AD858AB95D910BBB5A836F6785EC86D10C8ED6E1DBAF9F77BA71E",
+      "matrixSha256": "1359076CF76AD858AB95D910BBB5A836F6785EC86D10C8ED6E1DBAF9F77BA71E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAcceptanceTests.cpp",
+      "bytes": 13816,
+      "sha256": "98C255F27171A86AA180609841B798B63DF512EB2391364AB2AA0EE81E8AFED6",
+      "matrixSha256": "98C255F27171A86AA180609841B798B63DF512EB2391364AB2AA0EE81E8AFED6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAITests.cpp",
+      "bytes": 26112,
+      "sha256": "0483FB806D6770248969F21E1259D5274CCC04C8059D7EB1013EE023A2052651",
+      "matrixSha256": "0483FB806D6770248969F21E1259D5274CCC04C8059D7EB1013EE023A2052651"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp",
+      "bytes": 10953,
+      "sha256": "890586C5483AA522F1903F44E9687CF6DEA1898F43425CA96BC2DD9B7290CF11",
+      "matrixSha256": "890586C5483AA522F1903F44E9687CF6DEA1898F43425CA96BC2DD9B7290CF11"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneLongTests.cpp",
+      "bytes": 6655,
+      "sha256": "7B78C253E573C38111ACCAB933F56DB1F647C87C3EC058CD38E462EC4810FC2A",
+      "matrixSha256": "7B78C253E573C38111ACCAB933F56DB1F647C87C3EC058CD38E462EC4810FC2A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScenePerfTests.cpp",
+      "bytes": 7504,
+      "sha256": "75E9E6ADE311C82AA2A0A01760BE1959ED27FB29A9C93449909A7CEF5CAED591",
+      "matrixSha256": "75E9E6ADE311C82AA2A0A01760BE1959ED27FB29A9C93449909A7CEF5CAED591"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneRateTests.cpp",
+      "bytes": 5067,
+      "sha256": "582A84D1D1BD9F478CF122AA26440040865068C992ADA946759A77B626EDF87E",
+      "matrixSha256": "582A84D1D1BD9F478CF122AA26440040865068C992ADA946759A77B626EDF87E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneTests.cpp",
+      "bytes": 19826,
+      "sha256": "5A7407E332339917130A07995A5AF51F13318EF7D6F43DC0457C2C1C3375937F",
+      "matrixSha256": "5A7407E332339917130A07995A5AF51F13318EF7D6F43DC0457C2C1C3375937F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneV2Tests.cpp",
+      "bytes": 4254,
+      "sha256": "4404532A32E6A43045B963A741E07847648A9AEDA53CC0C91310594B996EC8D7",
+      "matrixSha256": "4404532A32E6A43045B963A741E07847648A9AEDA53CC0C91310594B996EC8D7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.cpp",
+      "bytes": 16520,
+      "sha256": "C462940B976C54A5D2985D7F9A645CA3C6AF6DE0E07483DE04976A624ECAA91F",
+      "matrixSha256": "C462940B976C54A5D2985D7F9A645CA3C6AF6DE0E07483DE04976A624ECAA91F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.h",
+      "bytes": 4213,
+      "sha256": "0A0CEE4AA52D2F09355A987060E94470FD68CEE2051324C7672C78C64EB71EC8",
+      "matrixSha256": "0A0CEE4AA52D2F09355A987060E94470FD68CEE2051324C7672C78C64EB71EC8"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAI.cpp",
+      "bytes": 9418,
+      "sha256": "5F563EA4C449D4604FA860FA5BC8357C7188F64B07285DD0C2A9C8F7F855EC75",
+      "matrixSha256": "5F563EA4C449D4604FA860FA5BC8357C7188F64B07285DD0C2A9C8F7F855EC75"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAITests.cpp",
+      "bytes": 12170,
+      "sha256": "E4F817929C189FB6382D0D1179325C5EE5B4D19AA8C7819F9DA6BDB80F4C64EF",
+      "matrixSha256": "E4F817929C189FB6382D0D1179325C5EE5B4D19AA8C7819F9DA6BDB80F4C64EF"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingTests.cpp",
+      "bytes": 14524,
+      "sha256": "2344C045187217CD8D0A691A326879090A6258D3F866C789C083451E433B588B",
+      "matrixSha256": "2344C045187217CD8D0A691A326879090A6258D3F866C789C083451E433B588B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+      "bytes": 17028,
+      "sha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C",
+      "matrixSha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+      "bytes": 18600,
+      "sha256": "629C38899A45C8CD81FBEAE329E79D20564DFF0E44E1F561885C37E88AB4360F",
+      "matrixSha256": "629C38899A45C8CD81FBEAE329E79D20564DFF0E44E1F561885C37E88AB4360F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+      "bytes": 5183,
+      "sha256": "96539BFE14AAE2F51B5E9FA06A826CE11D18476C4D32D9B14148A8D4C999C4F6",
+      "matrixSha256": "96539BFE14AAE2F51B5E9FA06A826CE11D18476C4D32D9B14148A8D4C999C4F6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+      "bytes": 13538,
+      "sha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A",
+      "matrixSha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.cpp",
+      "bytes": 114,
+      "sha256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34",
+      "matrixSha256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2.json",
+      "bytes": 308,
+      "sha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF",
+      "matrixSha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/catalog.json",
+      "bytes": 15012,
+      "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47",
+      "matrixSha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-long-v1.json",
+      "bytes": 1659,
+      "sha256": "D123042C59D3C0EAB93D83C806481B10513743DDF8BD0B4B8ABB2D888AB17B19",
+      "matrixSha256": "D123042C59D3C0EAB93D83C806481B10513743DDF8BD0B4B8ABB2D888AB17B19"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-v1.json",
+      "bytes": 852,
+      "sha256": "CF3EA86611F9F0BB29879B15100C84C8F57BE06E87D88B4E2CAA20F1EA24A799",
+      "matrixSha256": "CF3EA86611F9F0BB29879B15100C84C8F57BE06E87D88B4E2CAA20F1EA24A799"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v1.json",
+      "bytes": 931,
+      "sha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1",
+      "matrixSha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v2.json",
+      "bytes": 989,
+      "sha256": "B16376A155ADCAE50796B9DFC85A0EAE459238C38C41AFECBD9C17295999A763",
+      "matrixSha256": "B16376A155ADCAE50796B9DFC85A0EAE459238C38C41AFECBD9C17295999A763"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v3.json",
+      "bytes": 1008,
+      "sha256": "33C4079D54AE2334282D34DFA3059CDE900E1B81BF9E669298F23E3FB484F1F7",
+      "matrixSha256": "33C4079D54AE2334282D34DFA3059CDE900E1B81BF9E669298F23E3FB484F1F7"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v4.json",
+      "bytes": 1036,
+      "sha256": "C143C4E35AC9B155801BDE9582699FA93DB1D81BFF3E09E043ED1BF9BFAAF94C",
+      "matrixSha256": "C143C4E35AC9B155801BDE9582699FA93DB1D81BFF3E09E043ED1BF9BFAAF94C"
+    },
+    {
+      "path": "tools/unreal/report-mage-pressure.mjs",
+      "bytes": 16218,
+      "sha256": "8F29790A2DB10D13A53F54E853CD76E1D586421EA893777A1415A287A4E21755"
+    },
+    {
+      "path": "tools/unreal/report-mage-pressure.test.mjs",
+      "bytes": 8187,
+      "sha256": "86865B9B881B701F09C9862B01159E1E780550122739E72196B3F74D13F5E8D0"
+    },
+    {
+      "path": "tools/unreal/duel-diagnostics.mjs",
+      "bytes": 5519,
+      "sha256": "2ABDBE0AB1438DEE3D0D2E34C4289FA7DE2238B1BFBFAD5D545FE70076AB2B65"
+    },
+    {
+      "path": "package.json",
+      "bytes": 1341,
+      "sha256": "27F1E74624A706917D957363EB7C0818355677BC9D1E3A2A5920BC0582D42292"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "visible-artifacts/AITactics-0.json",
+      "bytes": 548218,
+      "sha256": "8E9E3C09BC9643762886E67A74EA25BA3858F9CFAD35CD473B0167899F8A4DD7",
+      "modifiedAt": "2026-10-24T04:01:24.572Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-1.json",
+      "bytes": 536083,
+      "sha256": "68886CBA31DFBA89CE323BB8BEB3913C694AEF8438DC49601BD22B4131A0FAF0",
+      "modifiedAt": "2026-10-24T04:01:37.673Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-2.json",
+      "bytes": 542211,
+      "sha256": "4A119DA0D35978DCBD94AF68840ED3315A1EBA4F51BBCB081C66E3AB1C42761E",
+      "modifiedAt": "2026-10-24T04:01:50.771Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-3.json",
+      "bytes": 541838,
+      "sha256": "753E244A8CFE76BE349525385CAF332982094D964976E0E5E53EE2B54A82604E",
+      "modifiedAt": "2026-10-24T04:02:03.872Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-4.json",
+      "bytes": 561283,
+      "sha256": "E300138B54794E927C990CA0D33FF3C7807F3BB3066F0C63BE28515C00F96883",
+      "modifiedAt": "2026-10-24T04:02:16.960Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-5.json",
+      "bytes": 637424,
+      "sha256": "F3E11BDD42B1E8B114DDC662AF3E3F8E1D4E6717406EFB2C458A3D3A2698E8DF",
+      "modifiedAt": "2026-10-24T04:02:30.063Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-Nav.json",
+      "bytes": 17866,
+      "sha256": "2D5ADB4C6C7A59788F45E7C975D69623146DF425DA7BADA04DA1632E494D69A9",
+      "modifiedAt": "2026-10-24T04:01:10.862Z"
+    },
+    {
+      "path": "visible-artifacts/EscapeValue-blocked.json",
+      "bytes": 132,
+      "sha256": "B70904A465223A9602BDCAC5EB535B1D28A514D66443FF8E079B0FBFE9F6DD77",
+      "modifiedAt": "2026-10-24T04:00:40.094Z"
+    },
+    {
+      "path": "visible-artifacts/EscapeValue-core.json",
+      "bytes": 1713,
+      "sha256": "AFBC326CAB7AEB638CB485A6BB3B9CB9032234262F1BBFEC86162CC8EE0FEF5B",
+      "modifiedAt": "2026-10-24T04:00:48.747Z"
+    },
+    {
+      "path": "visible-artifacts/EscapeValue-short.json",
+      "bytes": 219,
+      "sha256": "3C1F7B6FD069DDA572EBA34CDEE56632D38DF7029175A616A53228AA8DDF29FD",
+      "modifiedAt": "2026-10-24T04:00:41.411Z"
+    },
+    {
+      "path": "visible-artifacts/EscapeValue-success.json",
+      "bytes": 297,
+      "sha256": "0A829FBCFF3C421449EEBE1C4435E844786FC1C6BAE780217E8C3771C0892E5A",
+      "modifiedAt": "2026-10-24T04:00:48.747Z"
+    },
+    {
+      "path": "visible-artifacts/EscapeValue-trace.json",
+      "bytes": 25305,
+      "sha256": "024AB8D361D2DB40DF252A6428B7C4A866281B2082B1D2FF9150B40D55359658",
+      "modifiedAt": "2026-10-24T04:00:48.747Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-cover-position.json",
+      "bytes": 138,
+      "sha256": "87C778F6380F1C15BF3AC0EF1D8D672409D6CB7B9426AC0905D2E3CDC1C22B28",
+      "modifiedAt": "2026-10-24T04:01:01.529Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-cover-recover.json",
+      "bytes": 4425,
+      "sha256": "3693EDAD6F02C439F382D70260453FB498B153160EE4B87C2E71EA7352834CD1",
+      "modifiedAt": "2026-10-24T04:01:01.529Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-cover-trace.json",
+      "bytes": 80464,
+      "sha256": "CB6D6001334F8D457E42CA605615B0C5E7BC2AC9935E0C29F070781DE8601AEC",
+      "modifiedAt": "2026-10-24T04:01:03.330Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-no-los.json",
+      "bytes": 573,
+      "sha256": "1159395634B43B1457D37FF26719DE75F25D527469EC1BBEBCA7609EB5AFC381",
+      "modifiedAt": "2026-10-24T04:00:54.847Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-no-target.json",
+      "bytes": 572,
+      "sha256": "CE16F3C8AA615006AFA3A444B522908238BAECA0FB61B53ED47BCE24EF8171F1",
+      "modifiedAt": "2026-10-24T04:00:53.629Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-recovered.json",
+      "bytes": 4649,
+      "sha256": "563E1970615E6A210479DD7B959B1045D9DDB1B8806C1EB8750D4E969C8319C7",
+      "modifiedAt": "2026-10-24T04:01:03.330Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-resource.json",
+      "bytes": 4130,
+      "sha256": "4136A07E505975FC12959A70F08383227A292916B336549BE82A05DF0E79A215",
+      "modifiedAt": "2026-10-24T04:00:58.945Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-0.png",
+      "bytes": 1240424,
+      "sha256": "94D5F121F90529355C463037483F55EC8AC2406CD7F8E6210FEC1CB3EC52EC74",
+      "modifiedAt": "2026-10-24T04:01:18.172Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-1.png",
+      "bytes": 1306189,
+      "sha256": "B81D7445EB4733057256FD36C6ED38059E63E83E05745D2E7EB406D088E0A264",
+      "modifiedAt": "2026-10-24T04:01:31.258Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-2.png",
+      "bytes": 1298010,
+      "sha256": "5659197B133D89FCB9E6D86D20C74A92F93CD69E0D6D7F65E6F9918BDCDC0456",
+      "modifiedAt": "2026-10-24T04:01:44.356Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-3.png",
+      "bytes": 1270388,
+      "sha256": "169E431CD6FEAE1FC9A2C1A4E7A91BC0CEA00656DEDED17D97099DC44DD6DFEF",
+      "modifiedAt": "2026-10-24T04:01:57.457Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-4.png",
+      "bytes": 1268573,
+      "sha256": "1B5595CDF189DA66D3711C316E6411D5A93314C8E15C5A8564526B61B2C7CCD5",
+      "modifiedAt": "2026-10-24T04:02:10.556Z"
+    },
+    {
+      "path": "visible-artifacts/AITactics-5.png",
+      "bytes": 1266729,
+      "sha256": "6DC290DDAAE62405DCC6EA6A2A47CB2F86FBF5D53348B7BF157D37F94F71FB47",
+      "modifiedAt": "2026-10-24T04:02:23.648Z"
+    },
+    {
+      "path": "visible-artifacts/EscapeValue-blocked.png",
+      "bytes": 1340780,
+      "sha256": "F0E444E034A75D87C9AAFE69D368239E4CDD63309FE4D3E721AFD17F4D28EC5E",
+      "modifiedAt": "2026-10-24T04:00:40.262Z"
+    },
+    {
+      "path": "visible-artifacts/EscapeValue-short.png",
+      "bytes": 1340959,
+      "sha256": "5D2D974727745410FBCE62D7CB099A25E16D1592E9CE27566082E3E0AE2CCF2B",
+      "modifiedAt": "2026-10-24T04:00:41.576Z"
+    },
+    {
+      "path": "visible-artifacts/EscapeValue-success.png",
+      "bytes": 1269473,
+      "sha256": "52A6D35B4124A5068E2E2F051EB3AD45BC7C06195A390FA812C9E982EBF7F977",
+      "modifiedAt": "2026-10-24T04:00:48.906Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-cover-recover.png",
+      "bytes": 1324823,
+      "sha256": "2B56397391D2DF4E1C195EE85394EC07E8649B3FB3ACD49339B1AF46B67FD5BB",
+      "modifiedAt": "2026-10-24T04:01:01.691Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-no-los.png",
+      "bytes": 1343261,
+      "sha256": "B0C9EA18F309F37187E7365C5897D6DEAE1112040D63888DA6664AF06146B73B",
+      "modifiedAt": "2026-10-24T04:00:55.012Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-no-target.png",
+      "bytes": 1340041,
+      "sha256": "23977DED0054A3EE144E0BBAB3952E1706D8DF3AA2FE0A21C28E6599CED69663",
+      "modifiedAt": "2026-10-24T04:00:53.791Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-recovered.png",
+      "bytes": 1340372,
+      "sha256": "7827C0B84C7FC0851C63A912C1D34934A7751E4F41F68DDDE98F412EC58C6383",
+      "modifiedAt": "2026-10-24T04:01:03.493Z"
+    },
+    {
+      "path": "visible-artifacts/MageStatus-resource.png",
+      "bytes": 1349394,
+      "sha256": "130AF776B8B1A83F4C0F1EDE692A94A0991676677F19D94B74BAD9FC99002528",
+      "modifiedAt": "2026-10-24T04:00:59.107Z"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "pid": 39488,
+  "startedAt": "2026-10-24T03:49:53.7059256Z",
+  "arguments": "\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject\" /Game/Forest/Maps/ForestEdge -game -nullrhi -nosound -unattended -ExecCmds=\"Automation RunTests Runehaven.AI+Runehaven.Rules+Runehaven.Comparison.Contracts+Runehaven.Comparison.Geometry\" -TestExit=\"Automation Test Queue Empty\" -ReportExportPath=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-mage-escape-20261024\\automation01\" -abslog=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-mage-escape-20261024\\automation01.txt\"",
+  "dllSha256": "74C1E0C16FDC61BD8AA7FCDF4D692E0F7B5101E0EEB99F4FFB7C0413B0681715"
+}

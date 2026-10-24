@@ -1,0 +1,430 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "E6C8A1864CCAE2B005CFF1BE2651BF84",
+			"instanceName": "DESKTOP-7VF1E3D-49404",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.24-03.52.47",
+	"succeeded": 25,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 7.381319522857666,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClockAndRoute",
+			"fullTestPath": "Runehaven.AI.Adapter.ClockAndRoute",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 1.1985101699829102,
+			"dateTime": "2026.10.24-03.52.39",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EscapeValue",
+			"fullTestPath": "Runehaven.AI.Adapter.EscapeValue",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.3575764000415802,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Exchange",
+			"fullTestPath": "Runehaven.AI.Adapter.Exchange",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.021347299218177795,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Observation",
+			"fullTestPath": "Runehaven.AI.Adapter.Observation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.022362701594829559,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Contracts",
+			"fullTestPath": "Runehaven.AI.Contracts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.000903300940990448,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "FakeCast",
+			"fullTestPath": "Runehaven.AI.FakeCast",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.00075450167059898376,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MageCover",
+			"fullTestPath": "Runehaven.AI.MageCover",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.00097810104489326477,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MageEscape",
+			"fullTestPath": "Runehaven.AI.MageEscape",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.00076549872756004333,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MagePressure",
+			"fullTestPath": "Runehaven.AI.MagePressure",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.00076320022344589233,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Memory",
+			"fullTestPath": "Runehaven.AI.Memory",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.00053479894995689392,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Tactics",
+			"fullTestPath": "Runehaven.AI.Tactics",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.00054220110177993774,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Contracts",
+			"fullTestPath": "Runehaven.Comparison.Contracts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.012382097542285919,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Geometry",
+			"fullTestPath": "Runehaven.Comparison.Geometry",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.00042279809713363647,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AttackV2Contract",
+			"fullTestPath": "Runehaven.Rules.AttackV2Contract",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.0033143013715744019,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AttackV2Integration",
+			"fullTestPath": "Runehaven.Rules.AttackV2Integration",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.061501599848270416,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "AttackV2Parity",
+			"fullTestPath": "Runehaven.Rules.AttackV2Parity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.17253069579601288,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CastStatus",
+			"fullTestPath": "Runehaven.Rules.CastStatus",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.16898760199546814,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CatalogReject",
+			"fullTestPath": "Runehaven.Rules.CatalogReject",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.015443701297044754,
+			"dateTime": "2026.10.24-03.52.41",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CombatGuards",
+			"fullTestPath": "Runehaven.Rules.CombatGuards",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.93577849864959717,
+			"dateTime": "2026.10.24-03.52.42",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "CombatParity",
+			"fullTestPath": "Runehaven.Rules.CombatParity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 3.5536525249481201,
+			"dateTime": "2026.10.24-03.52.42",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "C++ replayed 65 scenarios, 1578 steps, 39 rejected configs; exact snapshots/events/query traces/RNG",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-03.52.46"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MovementDeadline",
+			"fullTestPath": "Runehaven.Rules.MovementDeadline",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.077429205179214478,
+			"dateTime": "2026.10.24-03.52.46",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "ProfileParity",
+			"fullTestPath": "Runehaven.Rules.ProfileParity",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.26944580674171448,
+			"dateTime": "2026.10.24-03.52.46",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "TS/C++ complete snapshots: 187 accepted, 42 rejected; exact numeric and all kit fields checked",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-03.52.46"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TrainingBoundaries",
+			"fullTestPath": "Runehaven.Rules.TrainingBoundaries",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.4258514940738678,
+			"dateTime": "2026.10.24-03.52.46",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TrainingFacing",
+			"fullTestPath": "Runehaven.Rules.TrainingFacing",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.027545098215341568,
+			"dateTime": "2026.10.24-03.52.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "TrainingScheduler",
+			"fullTestPath": "Runehaven.Rules.TrainingScheduler",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"E6C8A1864CCAE2B005CFF1BE2651BF84"
+			],
+			"duration": 0.051996201276779175,
+			"dateTime": "2026.10.24-03.52.47",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

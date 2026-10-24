@@ -1,5 +1,6 @@
 #include "DuelTraining.h"
 #include "Dom/JsonObject.h"
+#include "Serialization/JsonSerializer.h"
 
 namespace TrainingAI
 {
@@ -14,6 +15,7 @@ Obj Observe(const FDuelObservation& O)
     auto Skills=MakeShared<FJsonObject>();TArray<FString> Keys;O.Skills.GetKeys(Keys);Keys.Sort();
     for(const auto& K:Keys){const auto S=O.Skills[K];auto V=MakeShared<FJsonObject>();V->SetBoolField(TEXT("ready"),S.Ready);V->SetNumberField(TEXT("rangeCm"),S.RangeCm);if(O.PressurePolicy)V->SetNumberField(TEXT("cost"),S.Cost);Skills->SetObjectField(K,V);}R->SetObjectField(TEXT("skills"),Skills);
     if(O.PressurePolicy){R->SetStringField(TEXT("policy"),O.PolicyVersion);R->SetNumberField(TEXT("resource"),O.Resource);}
+    if(O.PolicyVersion==TEXT("RH-UE-TACTICS-v4")){if(O.EscapeDestination)R->SetArrayField(TEXT("escapeDestination"),Point(*O.EscapeDestination));else R->SetField(TEXT("escapeDestination"),MakeShared<FJsonValueNull>());}
     if(O.Enemy){const auto& E=*O.Enemy;auto V=MakeShared<FJsonObject>();V->SetArrayField(TEXT("position"),Point(E.Position));V->SetNumberField(TEXT("healthRatio"),E.HealthRatio);V->SetBoolField(TEXT("controlled"),E.Controlled);V->SetBoolField(TEXT("burst"),E.Burst);V->SetBoolField(TEXT("guard"),E.Guard);if(auto C=Cast(E.Cast))V->SetObjectField(TEXT("cast"),C);else V->SetField(TEXT("cast"),MakeShared<FJsonValueNull>());R->SetObjectField(TEXT("enemy"),V);}
     else R->SetField(TEXT("enemy"),MakeShared<FJsonValueNull>());return R;
 }
@@ -50,6 +52,8 @@ FDuelObservation FDuelTraining::Observation(const FString& A,const FDuelTactics&
         const auto Enemy=Actor(Other);if(Enemy->GetNumberField(TEXT("health"))>0)
         {FDuelPublicEnemy E;E.Position=Position;E.HealthRatio=Enemy->GetNumberField(TEXT("health"))/Profiles[Other]->GetObjectField(TEXT("profile"))->GetObjectField(TEXT("quantities"))->GetNumberField(TEXT("health"));E.Cast=ReadCast(Enemy);for(const auto& V:Enemy->GetArrayField(TEXT("auras"))){const auto Kind=V->AsObject()->GetStringField(TEXT("kind"));E.Controlled|=Kind==TEXT("control");E.Burst|=Kind==TEXT("attack");E.Guard|=Kind==TEXT("defense");}O.Enemy=E;}
     }
+    if(Config.EscapePolicy()&&!O.Sword&&O.Enemy&&O.Skills.Contains(TEXT("shift"))&&O.Skills[TEXT("shift")].Ready)
+    {const auto Shift=Skill(A,TEXT("shift"));const auto Preview=SpatialEligibility(A,Shift->GetStringField(TEXT("id")),A);if(Preview.Reason.IsEmpty())O.EscapeDestination=Preview.Shift;}
     return O;
 }
 void FDuelTraining::AIStep()
@@ -61,7 +65,10 @@ void FDuelTraining::AIStep()
         const auto Before=Brain->Pending();const auto Due=Brain->Tick(O);
         if(!Brain->Fault().IsEmpty()){RuntimeFault=Brain->Fault();End();return;}
         const auto Planned=Brain->Pending();const auto Decision=Due?Due:!Before?Planned:TOptional<FDuelDecision>();
-        if(Decision){auto E=TrainingAI::Decision(*Decision);E->SetNumberField(TEXT("at"),Time());E->SetStringField(TEXT("kind"),Due?TEXT("ai-execute"):TEXT("ai-plan"));E->SetStringField(TEXT("actor"),A);Record(E);}
-        if(Due){FDuelAction Action;Action.Type=Due->Action.Type;Action.Key=Due->Action.Key;Action.Direction=Due->Action.Direction;Action.Destination=Due->Action.Destination;Action.Enabled=Due->Action.Enabled;Action.MoveUntil=Due->Action.MoveUntil;Action.Target=A==TEXT("player")?TEXT("enemy"):TEXT("player");Execute(A,Action);}
+        const bool Escape=Due&&Tactics[A]->EscapePolicy()&&Due->Reason==TEXT("pressure-escape-shift");
+        const bool Rejected=Escape&&!Tactics[A]->EscapeWorthwhile(O);
+        if(Decision){auto E=TrainingAI::Decision(*Decision);E->SetNumberField(TEXT("at"),Time());E->SetStringField(TEXT("kind"),Due?(Rejected?TEXT("ai-reject"):TEXT("ai-execute")):TEXT("ai-plan"));E->SetStringField(TEXT("actor"),A);if(Rejected)E->SetStringField(TEXT("rejection"),TEXT("escape-value-changed"));Record(E);}
+        if(Due&&!Rejected){FDuelAction Action;Action.Type=Due->Action.Type;Action.Key=Due->Action.Key;Action.Direction=Due->Action.Direction;Action.Destination=Due->Action.Destination;Action.Enabled=Due->Action.Enabled;Action.MoveUntil=Due->Action.MoveUntil;Action.Target=A==TEXT("player")?TEXT("enemy"):TEXT("player");const auto Result=Execute(A,Action);
+            if(Escape){auto Receipt=MakeShared<FJsonObject>();Receipt->SetNumberField(TEXT("at"),Time());Receipt->SetStringField(TEXT("kind"),TEXT("ai-escape-result"));Receipt->SetStringField(TEXT("actor"),A);Receipt->SetArrayField(TEXT("beforePosition"),TrainingAI::Point(O.Position));Receipt->SetArrayField(TEXT("afterPosition"),TrainingAI::Point(Arena.Position(A)));Receipt->SetArrayField(TEXT("enemyPosition"),TrainingAI::Point(O.Enemy->Position));Receipt->SetNumberField(TEXT("resourceBefore"),O.Resource);Receipt->SetNumberField(TEXT("resourceAfter"),Actor(A)->GetNumberField(TEXT("resource")));TSharedPtr<FJsonObject> Outcome;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Result),Outcome);Receipt->SetObjectField(TEXT("result"),Outcome);Record(Receipt);}}
     }
 }

@@ -1,0 +1,29 @@
+{
+  "rawCheckExit": 2,
+  "rawTrailingWhitespaceLines": 21,
+  "authoredFilesCheck": "PASS",
+  "policy": "Preserve raw engine stdout byte-for-byte; no scanner or attribute changes",
+  "locations": [
+    "docs/qa/unreal-mage-escape-20261024/build01.txt:10: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/build02.txt:10: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/build03.txt:9: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/build04.txt:9: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/build05.txt:9: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible01.txt:925: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible01.txt:1640: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible01.txt:1657: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible01.txt:1658: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible01.txt:1659: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible01.txt:1662: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible01.txt:1663: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible02.txt:925: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible02.txt:1641: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible02.txt:1642: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible02.txt:1659: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible02.txt:1660: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible02.txt:1661: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible02.txt:1664: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible02.txt:1665: trailing whitespace.",
+    "docs/qa/unreal-mage-escape-20261024/visible03.txt:925: trailing whitespace."
+  ]
+}

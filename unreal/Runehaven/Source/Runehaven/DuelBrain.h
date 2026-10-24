@@ -13,6 +13,7 @@ public:
 
 enum class EDuelStyle:uint8 {Aggressive,Defensive,Deceptive};
 namespace DuelGeometry {bool SegmentBox(FVector2D A,FVector2D B,FVector2D Center,double Half,double& Enter);}
+struct FDuelObservation;
 class FDuelTactics final
 {
 public:
@@ -22,7 +23,9 @@ public:
     int64 Reaction(EDuelStyle Style) const;
     static FString Name(EDuelStyle Style);
     bool PressurePolicy() const{return bPressure;}
-    bool CoverPolicy() const{return PolicyVersion==3;}
+    bool CoverPolicy() const{return PolicyVersion>=3;}
+    bool EscapePolicy() const{return PolicyVersion==4;}
+    bool EscapeWorthwhile(const FDuelObservation& O) const;
     FString Version() const{return FString::Printf(TEXT("RH-UE-TACTICS-v%d"),PolicyVersion);}
     bool CoverOccludes(FVector2D Enemy,FVector2D Goal) const;
 private:
@@ -49,6 +52,7 @@ struct FDuelObservation
     double Resource=0;
     bool PressurePolicy=false;
     FString PolicyVersion;
+    TOptional<FVector2D> EscapeDestination;
     FVector2D Position=FVector2D::ZeroVector,Direction=FVector2D::ZeroVector;
     TOptional<FDuelObservedCast> Cast;
     TMap<FString,FDuelOwnSkill> Skills;

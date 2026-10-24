@@ -88,6 +88,7 @@ private:
     friend class FTacticalPerfCommand;
     friend class FLongDuelCommand;
     friend class FMageStatusCommand;
+    friend class FEscapeValueCommand;
     FString Issue(const FString& Actor,const FString& Key);
     void Refresh();
     void ConsumeEvents();

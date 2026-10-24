@@ -1,0 +1,21 @@
+{
+	"policy": "RH-UE-TACTICS-v4",
+	"position": [
+		0,
+		-300
+	],
+	"lastMove": [
+		0,
+		1
+	],
+	"enemyPosition": [
+		350,
+		-300
+	],
+	"preview": [
+		0,
+		100
+	],
+	"resource": 980,
+	"worthwhile": false
+}
