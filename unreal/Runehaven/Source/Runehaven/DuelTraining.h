@@ -58,6 +58,10 @@ public:
     bool AIEnabled(const FString& Actor) const;
     FDuelObservation Observation(const FString& Actor,const FDuelTactics& Config) const;
     TOptional<FDuelDecision> PendingAI(const FString& Actor) const;
+    int32 TraceCount() const { return Records.Num(); } // number of existing records, not last index
+    // Optional diagnostic sink: after ai-observe Record, before Brain.Tick. No commands/reentry.
+    // The const public observation is valid only for this synchronous call.
+    TFunction<void(const FString&,const FDuelObservation&)> AIProbe;
     // Called only at movement boundaries; adapts current local input/path to a direction.
     TFunction<TOptional<FVector2D>(const FString&,int64)> MovementInput;
     // Reserved deterministic decision boundary for the next AI slice (no frame ticking).

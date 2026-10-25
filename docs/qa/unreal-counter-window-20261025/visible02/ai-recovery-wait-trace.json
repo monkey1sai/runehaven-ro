@@ -1,0 +1,695 @@
+[
+	{
+		"at": 282,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "guard",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 300,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "shift",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 314,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "burst",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 332,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "interrupt",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 350,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "control",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 1865,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "fire",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 3365,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "frost",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 5365,
+		"kind": "ai-toggle",
+		"actor": "enemy",
+		"enabled": true,
+		"style": "aggressive"
+	},
+	{
+		"at": 5400,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 5400,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.028182701652089408,
+			"position": [
+				0,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300,
+					"cost": 0
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 100
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 200
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 100
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				}
+			},
+			"policy": "RH-UE-TACTICS-v4",
+			"resource": 29,
+			"escapeDestination": null,
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 0.79427402862985685,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"reason": "enable-basic",
+		"perceivedAt": 5400,
+		"due": 5700,
+		"type": "auto",
+		"key": "",
+		"enabled": true,
+		"direction": [
+			0,
+			0
+		],
+		"at": 5400,
+		"kind": "ai-plan",
+		"actor": "enemy"
+	},
+	{
+		"at": 5500,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 5500,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.028182701652089408,
+			"position": [
+				0,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300,
+					"cost": 0
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 100
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 200
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 100
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				}
+			},
+			"policy": "RH-UE-TACTICS-v4",
+			"resource": 29,
+			"escapeDestination": null,
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 0.79427402862985685,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 5600,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 5600,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.028182701652089408,
+			"position": [
+				0,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300,
+					"cost": 0
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 100
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 200
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 100
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				}
+			},
+			"policy": "RH-UE-TACTICS-v4",
+			"resource": 29,
+			"escapeDestination": null,
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 0.79427402862985685,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"at": 5700,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 5700,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 0.028182701652089408,
+			"position": [
+				0,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300,
+					"cost": 0
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 100
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 200
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 100
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				}
+			},
+			"policy": "RH-UE-TACTICS-v4",
+			"resource": 29,
+			"escapeDestination": null,
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 0.79427402862985685,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"reason": "enable-basic",
+		"perceivedAt": 5400,
+		"due": 5700,
+		"type": "auto",
+		"key": "",
+		"enabled": true,
+		"direction": [
+			0,
+			0
+		],
+		"at": 5700,
+		"kind": "ai-execute",
+		"actor": "enemy"
+	},
+	{
+		"at": 5700,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "auto",
+		"key": "",
+		"target": "player",
+		"enabled": true,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 5800,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 5800,
+			"sword": false,
+			"controlled": false,
+			"auto": true,
+			"healthRatio": 1,
+			"resourceRatio": 0.028182701652089408,
+			"position": [
+				0,
+				100
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300,
+					"cost": 0
+				},
+				"burst":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 100
+				},
+				"control":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"fire":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 200
+				},
+				"frost":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 150
+				},
+				"guard":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				},
+				"interrupt":
+				{
+					"ready": false,
+					"rangeCm": 3000,
+					"cost": 100
+				},
+				"recover":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0
+				},
+				"shift":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 150
+				}
+			},
+			"policy": "RH-UE-TACTICS-v4",
+			"resource": 29,
+			"escapeDestination": null,
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 0.79427402862985685,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"reason": "pressure-recover",
+		"perceivedAt": 5800,
+		"due": 6100,
+		"type": "cast",
+		"key": "recover",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"at": 5800,
+		"kind": "ai-plan",
+		"actor": "enemy"
+	}
+]

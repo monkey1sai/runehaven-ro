@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "0DC5F5E043DFCCD5238DA494BB7D5798",
+			"instanceName": "DESKTOP-7VF1E3D-65876",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.25-14.19.57",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 218.66619873046875,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "CounterDiagnosis72",
+			"fullTestPath": "Runehaven.Comparison.CounterDiagnosis72",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0DC5F5E043DFCCD5238DA494BB7D5798"
+			],
+			"duration": 218.66619873046875,
+			"dateTime": "2026.10.25-14.16.19",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Comparison output: ../../../../../../agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Saved/CounterDiagnostics/20261025-141619-7C2C23E6481417C79FCFF79F8D6B2D9F",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.25-14.16.19"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Fixed comparisons retained; chunk replay tests determinism, not an independent oracle or human win rate.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.25-14.19.57"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

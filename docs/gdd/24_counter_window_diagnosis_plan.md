@@ -1,6 +1,6 @@
 # 下一片計畫：反制後的有效反擊
 
-狀態：2026-10-25規劃完成，實作未開始。使用者最新要求為先合併PR11，再規劃下一片；本輪只整理計畫，不修改策略或戰鬥程式。此為GDD23片2的具體執行計畫。獨立architecture reviewer已完成預審及修正版複核ACCEPT。
+狀態：2026-10-25規劃已由PR12合併，使用者最新授權push、合併並開始下一片；現在執行步驟1–3。此為GDD23片2的具體執行計畫。獨立architecture reviewer已完成預審及修正版複核ACCEPT。
 
 PR11已正常合併，基線main為 `ec7f467aa0f73d6cdba2191a13cf29fa2e1a42c5`；最終head `ad8ec7eabb7aaa7fbea983789b04c4d7ad5c7fd8` 的獨立審查、同head三CI、完整Git／LFS還原均通過，合併tree與驗證版本相同。證據見[交付結果](../qa/unreal-combat-exercises-20261024/postmerge.md)。
 
@@ -33,4 +33,6 @@ PR11已正常合併，基線main為 `ec7f467aa0f73d6cdba2191a13cf29fa2e1a42c5`�
 
 ## 本輪狀態與後續入口
 
-本計畫不預先宣稱反擊AI有bug、v5一定較好、真玩家平衡已通過。若歷史trace不足，資料補強需求須先明示。下一個執行單位是步驟1–3的完整離線診斷，再依證據決定是否需要步驟4；目前只完成規劃，沒有進行片2實作或新實玩驗收。
+新增觀測契約經獨立預審ACCEPT：`AIProbe`在原ai-observe記錄後、Brain.Tick前同步複製公開觀測；cursor為已存在項目數，引用項目用count−1。法師非basic命令後各一筆、完成AI邊界各一筆，終局邊界不補造；當刻own／admission各僅是首個返回原因，敵人不可見時admission為UNKNOWN。診斷輸出不餵回Brain，probed／unprobed及歷史九欄必須一致。可見輸入與預期見[驗收計畫](../qa/unreal-counter-window-20261025/acceptance-plan.md)。
+
+最終72局與歷史九欄一致，219窗口／82次shift重現；兩個完整空窗未證實持續合法的候選錯失，因此步驟4決策為保留Classic／v4，不新增v5。可見CounterWindows已驗AI控制後229傷害、資源29時自行回能400及真實柱體遮蔽UNKNOWN；三演練與劍士回歸、同DLL來源綁定、獨立審查與遠端門檻分別核對。完整結果與限制見[片2交付](../qa/unreal-counter-window-20261025/delivery.md)。固定AI樣本與scripted驗收不代表真人平衡已通過。

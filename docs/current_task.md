@@ -1,4 +1,22 @@
-# Current Task: PR11 合併與下一片規劃（2026-10-25）
+# Current Task: 反制後的有效反擊診斷（2026-10-25）
+
+## Objective / Plan / Context
+
+最新使用者要求「可push,合併，開始下一個切片」。規劃PR12已正常合併至main `6effceec24b9ea0c0f698c8f612a52f7f5ba2ddb`，同head三CI、獨立還原與文件審查ACCEPT，合併tree與驗證head一致。現在依[GDD24](gdd/24_counter_window_diagnosis_plan.md)執行片2，正式成長、XP、裝備卡片、獎勵和保存排除。
+
+- [x] 沿用本session專屬worktree，從已核對origin/main建立 `feat/counter-window-diagnosis-20261025`；共享checkout及既有未追蹤內容保留。
+- [x] 固定72局v4輸入，重現219反制窗／82次shift，分開198完整與21截尾窗口。
+- [x] 補足最小唯讀觀測及因果時間表；probed／unprobed及歷史九欄完全一致，完整原始case／manifest保留。
+- [x] 證據不足以證明可合法持續反擊卻錯失的策略缺陷；交付診斷，Classic／v4與公式／成本／反應時間不變，不新增v5。
+- [ ] 確定性檢查、可見Unreal代表情境與受影響回歸、獨立審查、同head CI／完整還原、正常PR合併及main可達性。
+
+## Handoff Note
+
+目前為片2執行入口。既有配置內容讀取拒絕未繞過，有效配置一致性未重新核實；沿用已載入工具及隔離引擎環境。觀測須記原事件／trace序號與行動前後階段，點時own-ready、完整資格、窗口內完成與實際傷害分層；資訊不足列UNKNOWN。先完成本片交付與真實引擎驗收才開始片3。PR12還原使用已核准 `D:\agyGame\.local\combat-exercises-restore-20261024-0f80bc0`，3321tracked／729LFS／2132raw／683505556bytes，獨立重算ACCEPT；收據保存在本session `.local/counter-window-delivery-20261025`。
+
+---
+
+# Previous Task: PR11 合併與下一片規劃（2026-10-25）
 
 ## Objective / Plan / Context
 

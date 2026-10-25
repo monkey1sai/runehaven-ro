@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "DE795F434A362681B453D39F76663580",
+			"instanceName": "DESKTOP-7VF1E3D-25800",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.25-14.36.04",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 23.243255615234375,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "V2",
+			"fullTestPath": "Runehaven.Scene.V2",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"DE795F434A362681B453D39F76663580"
+			],
+			"duration": 23.243255615234375,
+			"dateTime": "2026.10.25-14.35.41",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible UE scripted avoidance and pause controls; no natural OS or audible-output claim",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.25-14.36.04"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

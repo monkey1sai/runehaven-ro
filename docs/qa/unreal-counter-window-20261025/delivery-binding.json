@@ -1,0 +1,1445 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-25T14:37:24.726Z",
+  "base": "6effceec24b9ea0c0f698c8f612a52f7f5ba2ddb",
+  "dllSha256": "ED5B96D9DB864A6BFFC53BEF1B8DBA685FB537F79ACBE24D35241BD9AB79CD0C",
+  "runs": [
+    {
+      "name": "matrix02",
+      "succeeded": 31,
+      "tests": [
+        "Runehaven.AI.Adapter.ClockAndRoute",
+        "Runehaven.AI.Adapter.EscapeValue",
+        "Runehaven.AI.Adapter.Exchange",
+        "Runehaven.AI.Adapter.Observation",
+        "Runehaven.AI.Contracts",
+        "Runehaven.AI.FakeCast",
+        "Runehaven.AI.MageCover",
+        "Runehaven.AI.MageEscape",
+        "Runehaven.AI.MagePressure",
+        "Runehaven.AI.Memory",
+        "Runehaven.AI.Tactics",
+        "Runehaven.Comparison.Contracts",
+        "Runehaven.Comparison.CounterDiagnosis72",
+        "Runehaven.Comparison.Geometry",
+        "Runehaven.Exercise.Cover",
+        "Runehaven.Exercise.Escape",
+        "Runehaven.Exercise.Interrupt",
+        "Runehaven.Exercise.StrictData",
+        "Runehaven.Exercise.TerminalOrder",
+        "Runehaven.Rules.AttackV2Contract",
+        "Runehaven.Rules.AttackV2Integration",
+        "Runehaven.Rules.AttackV2Parity",
+        "Runehaven.Rules.CastStatus",
+        "Runehaven.Rules.CatalogReject",
+        "Runehaven.Rules.CombatGuards",
+        "Runehaven.Rules.CombatParity",
+        "Runehaven.Rules.MovementDeadline",
+        "Runehaven.Rules.ProfileParity",
+        "Runehaven.Rules.TrainingBoundaries",
+        "Runehaven.Rules.TrainingFacing",
+        "Runehaven.Rules.TrainingScheduler"
+      ],
+      "launchSha256": "88E83948542F80032B60A85CA881CBF4A12B493AAA8D94905D3B5DA2BCE8E025"
+    },
+    {
+      "name": "visible03",
+      "succeeded": 1,
+      "tests": [
+        "Runehaven.Scene.CounterWindows"
+      ],
+      "launchSha256": "FDA3D7DFDA037E4234DD3400DD7D82B2ABB111BA7E32524FF94FC1D701914D65"
+    },
+    {
+      "name": "visible04",
+      "succeeded": 1,
+      "tests": [
+        "Runehaven.Scene.Exercises"
+      ],
+      "launchSha256": "50192B47A2AB0905CA6EB01837297B81AA16FFF9D86B3E99FEBB7671279CA1F1"
+    },
+    {
+      "name": "visible05",
+      "succeeded": 1,
+      "tests": [
+        "Runehaven.Scene.V2"
+      ],
+      "launchSha256": "38794B90B1660E01659459F8E313C4CA5DFE48E1D7DDBDFA8A076FA4DBEE4BDF"
+    }
+  ],
+  "counter": [
+    {
+      "name": "ai-counter-success",
+      "key": "counter",
+      "planAt": 2500,
+      "executeAt": 2800,
+      "effectAt": 4791,
+      "effect": 229,
+      "indices": {
+        "key": "frost",
+        "reason": "pressure-counter-damage",
+        "planIndex": 52,
+        "executeIndex": 71,
+        "commandIndex": 72,
+        "castStartIndex": 3,
+        "castLaunchIndex": 5,
+        "effectIndex": 6,
+        "controlIndex": 2
+      }
+    },
+    {
+      "name": "ai-recovery-result",
+      "key": "recovery",
+      "planAt": 5800,
+      "executeAt": 6100,
+      "effectAt": 7892,
+      "effect": 400,
+      "indices": {
+        "key": "recover",
+        "reason": "pressure-recover",
+        "planIndex": 17,
+        "executeIndex": 21,
+        "commandIndex": 22,
+        "castStartIndex": 23,
+        "castLaunchIndex": 24,
+        "effectIndex": 25
+      }
+    }
+  ],
+  "diagnosis": {
+    "historicalExactMatches": 72,
+    "windows": 219,
+    "fullWindows": 198,
+    "truncatedWindows": 21,
+    "successfulShifts": 82,
+    "classifications": {
+      "observed-damage": 209,
+      "truncated-no-damage": 8,
+      "no-observed-full-admission": 2
+    }
+  },
+  "exercises": [
+    {
+      "exercise": "interrupt-recover",
+      "outcome": "pass",
+      "reason": "Recovery interrupted by your counter",
+      "finishedAt": 4020,
+      "lastShiftGainCm": 0,
+      "counterUntil": -1,
+      "recent": [
+        "2.99s  Partner damage frost",
+        "4.00s  Partner cast-started recover",
+        "4.02s  You cast-started interrupt",
+        "4.02s  Partner cast-cancelled recover",
+        "4.02s  You interrupted interrupt",
+        "4.02s  Recovery interrupted by your counter"
+      ]
+    },
+    {
+      "exercise": "escape-counter",
+      "outcome": "pass",
+      "reason": "Escape gained space; spell counter landed in time",
+      "finishedAt": 2651,
+      "lastShiftGainCm": 399.77210869845976,
+      "counterUntil": 5640,
+      "recent": [
+        "0.64s  You cast-started shift",
+        "0.64s  Shift distance gain 399.8 cm",
+        "0.66s  You cast-started frost",
+        "2.65s  You damage frost",
+        "2.65s  Escape gained space; spell counter landed in time"
+      ]
+    },
+    {
+      "exercise": "cover-recover",
+      "outcome": "pass",
+      "reason": "Recovered mana after moving behind cover",
+      "finishedAt": 2512,
+      "lastShiftGainCm": 0,
+      "counterUntil": -1,
+      "recent": [
+        "0.28s  You cast-started guard",
+        "0.72s  You cast-started recover",
+        "2.51s  You resource-restored recover",
+        "2.51s  Recovered mana after moving behind cover"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "unreal/Runehaven/Source/Runehaven.Target.cs",
+      "sha256": "5E7C9A71248CEA62546676C52C24CD3EE3E519936152F5D3104B8E20FE27CDCC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/RunehavenEditor.Target.cs",
+      "sha256": "F87FDACD08CBD66F5693F81BF7B5DFDE3E224E87042D25644B7AD627173469C4"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp",
+      "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.h",
+      "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttackTests.cpp",
+      "sha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.cpp",
+      "sha256": "1FDE645D890DAECCC541896F371D3A8DC72593B07B068D2AC7942F79EE26E9D5"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.h",
+      "sha256": "1CD57F655E24667C802394301E2C26213FA9CAD253A474272BEB1ABB11199800"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrainTests.cpp",
+      "sha256": "ACDA567501EAB9B8F49FA94F26FED279E4A7C98DB00B270C9CD52297A4A9DF66"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+      "sha256": "083F1C12A254686F2B1BFB43A72804327FADF00BA3B478674CF67E897D02ADC7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+      "sha256": "242C195F29A004A3DB92BE2B090E015505EAB4D50372AC85B3C7F6AE321EED1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+      "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelComparisonTests.cpp",
+      "sha256": "4C4056B3965657DF5B4D00F55177D80ACA81290CC52136DB55DAFDD6E8C52DE1"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExercise.cpp",
+      "sha256": "046BBEABF002A4833EF67F47E703D69304A659738D0B0FFF5CE500EAD56607F1"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExercise.h",
+      "sha256": "F32F5469BA61583B44EB118B91AA01AFB010B056937431514CFDCB7D2747A9D4"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExerciseTests.cpp",
+      "sha256": "D7F40BA5BE4783970A2FCFAEC6C0C3F88987B0B33888D0D489782179EC9DA12A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+      "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.h",
+      "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRuleTests.cpp",
+      "sha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.cpp",
+      "sha256": "5D28F7FC7CB4A0D4B413CF4D0AC9BEB51DD1478534BFF43111C0E5B0A8E40B44"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.h",
+      "sha256": "4F65C7A0B39525608342A0D19DE6B81861B78E258C04E8B17D464DB9DE32E541"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAcceptanceTests.cpp",
+      "sha256": "98C255F27171A86AA180609841B798B63DF512EB2391364AB2AA0EE81E8AFED6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAITests.cpp",
+      "sha256": "9F1C4B024457F3F7932812D237A65DF70DFDCAE3BC092AA8E0E281380965A5FB"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneCounterTests.cpp",
+      "sha256": "538A6E8085A9AF145BE7B7B081666CC960C3758C47C71AACE5CDE23F8FF1902C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneExercises.cpp",
+      "sha256": "439DA77D7E0DA6ADC0520CE8076B4C2D8363CDD542AAC370C222414B436CAF5B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneExerciseTests.cpp",
+      "sha256": "E62F8300D815E2F70BA3404ECC5B61B4FFC43314F4F423EA41E15D3BAA0E146D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp",
+      "sha256": "801CDA350C6B54B3D3548B1D0446B610FB9E5B0B0CB375E2F74C8FD3A4E58A04"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneLongTests.cpp",
+      "sha256": "7B78C253E573C38111ACCAB933F56DB1F647C87C3EC058CD38E462EC4810FC2A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScenePerfTests.cpp",
+      "sha256": "75E9E6ADE311C82AA2A0A01760BE1959ED27FB29A9C93449909A7CEF5CAED591"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneRateTests.cpp",
+      "sha256": "582A84D1D1BD9F478CF122AA26440040865068C992ADA946759A77B626EDF87E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneTests.cpp",
+      "sha256": "5A7407E332339917130A07995A5AF51F13318EF7D6F43DC0457C2C1C3375937F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneV2Tests.cpp",
+      "sha256": "4404532A32E6A43045B963A741E07847648A9AEDA53CC0C91310594B996EC8D7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.cpp",
+      "sha256": "C462940B976C54A5D2985D7F9A645CA3C6AF6DE0E07483DE04976A624ECAA91F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.h",
+      "sha256": "650E4FC2F92E952E65A40035CECE0A096927897D1B3E8FA7661B6DF7EC98D9B1"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAI.cpp",
+      "sha256": "8ED5F81B4AC6C8F2121E1A8AD92006C3F8AB9AACA949C3190B98C6D614A2444D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAITests.cpp",
+      "sha256": "E4F817929C189FB6382D0D1179325C5EE5B4D19AA8C7819F9DA6BDB80F4C64EF"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingTests.cpp",
+      "sha256": "2344C045187217CD8D0A691A326879090A6258D3F866C789C083451E433B588B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+      "sha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+      "sha256": "629C38899A45C8CD81FBEAE329E79D20564DFF0E44E1F561885C37E88AB4360F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+      "sha256": "96539BFE14AAE2F51B5E9FA06A826CE11D18476C4D32D9B14148A8D4C999C4F6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+      "sha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.Build.cs",
+      "sha256": "63E9E9CBFFC90DDB104B812490CE69828F4205999EE777AFE1922204018A081B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.cpp",
+      "sha256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2-fixtures.json",
+      "sha256": "931AB191B9D5AEC11DA47250D118C146EE2D8AB3CB0207F4D130117B6C7AEB02"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2.json",
+      "sha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/catalog.json",
+      "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/combat-fixtures.json",
+      "sha256": "74FF6ED84F3AF77216A35BC19CC3D1D6E46AA0977E763AC6A8CB2BED03E2665F"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/combat-sources.json",
+      "sha256": "EA0ED55006340615DE6A5647A488EAF13397BD134B8ACF159C415684F52231F0"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-long-v1.json",
+      "sha256": "D123042C59D3C0EAB93D83C806481B10513743DDF8BD0B4B8ABB2D888AB17B19"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-v1.json",
+      "sha256": "CF3EA86611F9F0BB29879B15100C84C8F57BE06E87D88B4E2CAA20F1EA24A799"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/exercises-v1.json",
+      "sha256": "28CE53E5D3E30184A1B41D4E13E617B5EDDA64ACC9FA9000E10BED35A1AC3C0A"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/profile-fixtures.json",
+      "sha256": "1F3217F2C73291E1A9051F329AEC6C55514C106A2CA6BCF92BCCB0C494C91DA8"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/sources.json",
+      "sha256": "5F4ED1F985C0F6330CFFF4CF4433A022DCC546520543FD94E839FBEE1913AF42"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v1.json",
+      "sha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v2.json",
+      "sha256": "B16376A155ADCAE50796B9DFC85A0EAE459238C38C41AFECBD9C17295999A763"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v3.json",
+      "sha256": "33C4079D54AE2334282D34DFA3059CDE900E1B81BF9E669298F23E3FB484F1F7"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v4.json",
+      "sha256": "C143C4E35AC9B155801BDE9582699FA93DB1D81BFF3E09E043ED1BF9BFAAF94C"
+    },
+    {
+      "path": "tools/unreal/report-counter-windows.mjs",
+      "sha256": "102888A767F61FF7E0C8B1C57AF2072723B5F9531EF9BB3C2D3BF98795827381"
+    },
+    {
+      "path": "tools/unreal/report-counter-windows.test.mjs",
+      "sha256": "0EB7F20F084893A3A712C3AD0A01A31E0D71D310BB5D825A53F95680F448ED18"
+    },
+    {
+      "path": "package.json",
+      "sha256": "AE52B9F22D89854AC30F1824D61F1B7FB1E55E87947C488256239E2D21437596"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "acceptance-plan.md",
+      "sha256": "D0A2D03B879834D58CD266679690DA53750EBB2810C271CBB3724A7B5A4CECF5"
+    },
+    {
+      "path": "baseline01-launch.json",
+      "sha256": "EE48EE60C7B2593A00DD5207CCDFC3C92EE64AAD3760FA6A4505102921F0E5FE"
+    },
+    {
+      "path": "baseline01.txt",
+      "sha256": "7890048D2040FA94862DBB480B71475D5689E51461550D3F2D24121BC6E40F58"
+    },
+    {
+      "path": "build01.txt",
+      "sha256": "C7FA5168BFAEF01AAC90660E760E615EB425796DE0969487549FD32AB922373F"
+    },
+    {
+      "path": "build02.txt",
+      "sha256": "CE110FD8D5447089E07BF5745EFBD72407A86AE267ECF264B0E7ED363FA615FE"
+    },
+    {
+      "path": "build03.txt",
+      "sha256": "47DF394E7F903511CF1B60B48C69AB6E8DFD6FC5332B306B87D915520643046F"
+    },
+    {
+      "path": "build04.txt",
+      "sha256": "80477A3E4347FCC778DAFCE18B5416B09BFEFE7E5750F61D0BB6E34EB5BECC9F"
+    },
+    {
+      "path": "build05.txt",
+      "sha256": "74ACC7F73C2725588C727C868AC8AF81F6EB6F5F0C850349B9AFA2736A5822A5"
+    },
+    {
+      "path": "delivery.md",
+      "sha256": "CF5A31AA1775F5EB601930D419EB2B30291E210B90FE5A04949B3349D071D026"
+    },
+    {
+      "path": "matrix01-launch.json",
+      "sha256": "FC9C388DDEB25AA27A1E6456434E32D27570A46271D0567FE5AE4FDE2B4515A7"
+    },
+    {
+      "path": "matrix01.txt",
+      "sha256": "88CEF3D51CC008BA8CCDCD1B9DE7D0E273DD9A939D24684D6F0E34BD5A24A348"
+    },
+    {
+      "path": "matrix02-launch.json",
+      "sha256": "88E83948542F80032B60A85CA881CBF4A12B493AAA8D94905D3B5DA2BCE8E025"
+    },
+    {
+      "path": "matrix02.txt",
+      "sha256": "1F8B9CA1AE89CEFDDCDB7E7E67259E83A8CC9B7277C46449EA4FA632FFE9E861"
+    },
+    {
+      "path": "tool-tests.txt",
+      "sha256": "DC6EBE6AFD6F97E529304A60D891233A9A0ED004223806AD56181A6265566EDF"
+    },
+    {
+      "path": "visible01-launch.json",
+      "sha256": "1F9EED277F5AD23E585714F4AA1591FBF180BC853BDD0406E352B6B2FD75D042"
+    },
+    {
+      "path": "visible01.txt",
+      "sha256": "62F158A7E52BC367DDB5072E1ECC40AFBE6EBA78D0EB26D04B63A8A89CEFE11C"
+    },
+    {
+      "path": "visible02-launch.json",
+      "sha256": "281AF760012B15649D8B447AEC200029ECF1DF4F592BB02D8FF093F3B53AD521"
+    },
+    {
+      "path": "visible02.txt",
+      "sha256": "54E84F58861C95AAA64F3B01FA7ACF52A2BDFAD03184BE7EAAB09B9386ED6E30"
+    },
+    {
+      "path": "visible03-launch.json",
+      "sha256": "FDA3D7DFDA037E4234DD3400DD7D82B2ABB111BA7E32524FF94FC1D701914D65"
+    },
+    {
+      "path": "visible03.txt",
+      "sha256": "5424ADB7357E7388DEDF093822DC53595191EDA33F90D7BD1C9FFC7F0B22B897"
+    },
+    {
+      "path": "visible04-launch.json",
+      "sha256": "50192B47A2AB0905CA6EB01837297B81AA16FFF9D86B3E99FEBB7671279CA1F1"
+    },
+    {
+      "path": "visible04.txt",
+      "sha256": "5616E3331FEC52F1E0AEE08431987E0CAA3BEBA8C9CE707A48768FF1B3685595"
+    },
+    {
+      "path": "visible05-launch.json",
+      "sha256": "38794B90B1660E01659459F8E313C4CA5DFE48E1D7DDBDFA8A076FA4DBEE4BDF"
+    },
+    {
+      "path": "visible05.txt",
+      "sha256": "9EE93040F0C55C3CBA2C34DFBCBF009DB72830D19B5405C47183EB8987FA99B8"
+    },
+    {
+      "path": "web-build.txt",
+      "sha256": "73B8D38B00C7813409365A8D51AE0160BF323CE11E6158D98E4384334F40FB89"
+    },
+    {
+      "path": "baseline01/index.json",
+      "sha256": "11F489EBD56361B28E2B4639B33C250A05C2A740842967E855B036E78A809E95"
+    },
+    {
+      "path": "diagnosis-72/analysis.json",
+      "sha256": "3A30356B6DA6E5C9CE5DF015D54A29DA766D866050706EDD8D7714FEC92D479A"
+    },
+    {
+      "path": "diagnosis-72/header.json",
+      "sha256": "A330CE48D14B2BB8843C6C4C15E117779F4929C796FACCE9D5E4D5A0F5D705C0"
+    },
+    {
+      "path": "diagnosis-72/manifest.json",
+      "sha256": "841075F2865D50CAB81415631F37EC14A5F39C58A6707E8C86CD179E7538F419"
+    },
+    {
+      "path": "diagnosis-72/summary.json",
+      "sha256": "485B272853DC4E2ACE5DB2A2CBB2716EEF186D5D4DDEBE821A6187C7D6E0901D"
+    },
+    {
+      "path": "diagnosis-final-72/analysis.json",
+      "sha256": "3A30356B6DA6E5C9CE5DF015D54A29DA766D866050706EDD8D7714FEC92D479A"
+    },
+    {
+      "path": "diagnosis-final-72/header.json",
+      "sha256": "00CDBA9C80A8880FA92C0828E1A9A9C0E32D09F360F662CABE4C0F14501F9A8A"
+    },
+    {
+      "path": "diagnosis-final-72/manifest.json",
+      "sha256": "4D77DE0DA4B04A25168F72B02610410D904A75CD94AB51B3B91E1DFB157C5BB4"
+    },
+    {
+      "path": "diagnosis-final-72/summary.json",
+      "sha256": "25DD2EE05F2D31CC2EB0C931E8AC175721F9FDB7E391F3EB1A993BA4D31144EA"
+    },
+    {
+      "path": "matrix01/index.json",
+      "sha256": "48E0CF9433AF241B06CA4B6E2E6A6C25B366473FA42B7F939D7732D0CA95A848"
+    },
+    {
+      "path": "matrix02/index.json",
+      "sha256": "EEEFDE9AE22F1BC8B6B2F43B2F50C8D20D2E11C6F69D496013389E40CB397F0E"
+    },
+    {
+      "path": "visible02/ai-counter-success-core.json",
+      "sha256": "495A05FF8A37F77E853235BBAC6DD2BE0BAE0D637184F0A6F4BAEC795AA5EB85"
+    },
+    {
+      "path": "visible02/ai-counter-success-probes.json",
+      "sha256": "E654FCEAA4B8B1A7F2D4856F423725853C85EC79B1ED2FF748F277980AF5B139"
+    },
+    {
+      "path": "visible02/ai-counter-success-trace.json",
+      "sha256": "EEC3C949049C6011855808DE4AF8329A7CF5A4DF9D475378C2A6751BD06DC850"
+    },
+    {
+      "path": "visible02/ai-counter-success.png",
+      "sha256": "A0498985A273695819870CF2F4ABA6CBE8234CB33EA09F20D2D029DA9C3A3263"
+    },
+    {
+      "path": "visible02/ai-recovery-result-core.json",
+      "sha256": "FEBCD798116A8C3BBF36AE6DE3A09C248A3FF72C9A2F6DA1FCAAD52481A16E99"
+    },
+    {
+      "path": "visible02/ai-recovery-result-probes.json",
+      "sha256": "0B425567F9116AF8102D94C06FCFCD7E1FA4C246AF374CD809AAECB18F3D3EC5"
+    },
+    {
+      "path": "visible02/ai-recovery-result-trace.json",
+      "sha256": "F08365446EFD68BBF9E60647157CEAE0E212A86042C5FED346BAC9EB09267371"
+    },
+    {
+      "path": "visible02/ai-recovery-result.png",
+      "sha256": "563487F1088B0F73DE255384D1F990E6B2ACC5CE66B5B0BC809C2FCB508554B7"
+    },
+    {
+      "path": "visible02/ai-recovery-wait-core.json",
+      "sha256": "F7848368F95056698B1AF12A255FF1841714ECEFF4A5B6F6EA367CD0B8F6EC07"
+    },
+    {
+      "path": "visible02/ai-recovery-wait-probes.json",
+      "sha256": "712B8DA272F7D13BA893BA076341F940EF7ADC84705FE60F986CD7F476E0520A"
+    },
+    {
+      "path": "visible02/ai-recovery-wait-trace.json",
+      "sha256": "AAFBABE970C9642DCF444917785520549187CC28F60CDFE8A17D0FB0AE30AA4D"
+    },
+    {
+      "path": "visible02/ai-recovery-wait.png",
+      "sha256": "3F418CAB1F0AF87B8826902CF582A9D7254B6658E99CA24C66B1224351C8CC45"
+    },
+    {
+      "path": "visible02/geometry-unknown-core.json",
+      "sha256": "94651D873381B567CB0A91278C3310FFF8B640A8C1D6671A48C47168D8262BCB"
+    },
+    {
+      "path": "visible02/geometry-unknown-probes.json",
+      "sha256": "A38A1116268DEB4A83909E4CEB6022E99DF98291ADFAEAAC962A25DB0D29EC3E"
+    },
+    {
+      "path": "visible02/geometry-unknown-trace.json",
+      "sha256": "B7FA82EE55DEA178C216A0D48C680C933181F62D522720D7F4DE061F779FB3E3"
+    },
+    {
+      "path": "visible02/geometry-unknown.png",
+      "sha256": "18B58E204C2128A3F375196665E7496765ADF364FA15413B6AA196321DD284F4"
+    },
+    {
+      "path": "visible02/geometry-visible-core.json",
+      "sha256": "80723167304109CCB6EB4E87B3518C597DDB330AB2C0AEA551EFC176E88629C5"
+    },
+    {
+      "path": "visible02/geometry-visible-probes.json",
+      "sha256": "BDDB63AC64AF8C5AFCD0AACF30B087D27F99AD1939ECDABB7AB6D6D173264182"
+    },
+    {
+      "path": "visible02/geometry-visible-trace.json",
+      "sha256": "08419FE3D71F99754F821EA8321BF153C3D926BB62846676A50B6B3C2ABF37C6"
+    },
+    {
+      "path": "visible02/geometry-visible.png",
+      "sha256": "0E3F1C9881F7F959E8B45EBDEF56E3494A1326FE6495787B907E14A0A052769D"
+    },
+    {
+      "path": "visible02/index.json",
+      "sha256": "B9FFDA88DECCB4C6827648BE4B945E72EBB71EBB5B0F6072877008EF34F89637"
+    },
+    {
+      "path": "visible02/resource-limited-core.json",
+      "sha256": "4B9407DBFE478BEF3EE028AD1EB056B11FCE5A6000F47AC63790EAD42746300C"
+    },
+    {
+      "path": "visible02/resource-limited-probes.json",
+      "sha256": "44CCE9690E2F9007A9AADEFDF9365AA8839BCA174FCB628A8ED77F345A54A5F6"
+    },
+    {
+      "path": "visible02/resource-limited-trace.json",
+      "sha256": "131568D345996B053A49D651A54BA936F4FB856D9309016DF2E8A22B758B56EE"
+    },
+    {
+      "path": "visible02/resource-limited.png",
+      "sha256": "BFEE7EE1237A67AEFB1D09F5BF40AB046A6350C12DC2EC9BECCF4401706327CD"
+    },
+    {
+      "path": "visible03/ai-counter-success-core.json",
+      "sha256": "958570B6E25ADB7234312B0BC5EE9B78BC2083CE78811FEDE9108403C3A82EFA"
+    },
+    {
+      "path": "visible03/ai-counter-success-probes.json",
+      "sha256": "2CB4F269AB78CFE6B98B75E949FF64C5C562B4563EDEBE79B09FF1DA9E68B17E"
+    },
+    {
+      "path": "visible03/ai-counter-success-trace.json",
+      "sha256": "8B8312A91E8359B2B630A0CFCCA3D0F3C3C9C2B29E52FE5A407D75EFEA3894EF"
+    },
+    {
+      "path": "visible03/ai-counter-success.png",
+      "sha256": "85C4A3D8DB536CF1F84189030229A63A866A72C5CE40311B32A10786E6E18C25"
+    },
+    {
+      "path": "visible03/ai-recovery-result-core.json",
+      "sha256": "E9D61C33F29B9B0BCA0DB7CD9047F853EC2C791C00AFE9B63E8C0DDF2D715A46"
+    },
+    {
+      "path": "visible03/ai-recovery-result-probes.json",
+      "sha256": "574D132BADA91929FDBD57AF333A7301B43BCEC8CC1DAD948A216F99893BA17D"
+    },
+    {
+      "path": "visible03/ai-recovery-result-trace.json",
+      "sha256": "DC2BB33B26C0A9587A116301B0279CAD2A20672673CAB157D5DCB980362209EE"
+    },
+    {
+      "path": "visible03/ai-recovery-result.png",
+      "sha256": "91A08F84F8896B2A48827CC5479C7833996B3ACD5ACBA85C7F1FB686CD91323A"
+    },
+    {
+      "path": "visible03/ai-recovery-wait-core.json",
+      "sha256": "271E797566033D3E7212A13DBE8CC9BF793FEBF6FC242DC4808E3292040F2F3D"
+    },
+    {
+      "path": "visible03/ai-recovery-wait-probes.json",
+      "sha256": "785FB72721828D12F28CCD6AB75BDADABE28BC4D618030A628A2473D3EDB6955"
+    },
+    {
+      "path": "visible03/ai-recovery-wait-trace.json",
+      "sha256": "67467BF1E40207651FFBFC10CA5FA994415225E5D7238C710A594A18180DE2BA"
+    },
+    {
+      "path": "visible03/ai-recovery-wait.png",
+      "sha256": "8302B9EDAB00C35273D0981721D20B826CA8B11AB4567F1DF2348C823A4FECBE"
+    },
+    {
+      "path": "visible03/geometry-unknown-core.json",
+      "sha256": "F9BC239A5E81752FCB9F274FFC917043984DC8885219C683163A5105150ECD99"
+    },
+    {
+      "path": "visible03/geometry-unknown-probes.json",
+      "sha256": "0D9F9E490DBB4027864A5BFCF06EA81AEFAEC81B85BF2EA725A78BF400E74051"
+    },
+    {
+      "path": "visible03/geometry-unknown-trace.json",
+      "sha256": "B7FA82EE55DEA178C216A0D48C680C933181F62D522720D7F4DE061F779FB3E3"
+    },
+    {
+      "path": "visible03/geometry-unknown.png",
+      "sha256": "764F8F24FC317B38F8D58AE66BC89C3323295C0365E66382E19025108B06C4F7"
+    },
+    {
+      "path": "visible03/geometry-visible-core.json",
+      "sha256": "B51B7766A79F2764D123B907B2F5F696BB5044624088336CCA1DD2FCE6B229BA"
+    },
+    {
+      "path": "visible03/geometry-visible-probes.json",
+      "sha256": "E208020075CF4BAC22EE050776B5BE8D5161CEF3828F6AFC67D81C0E372E428A"
+    },
+    {
+      "path": "visible03/geometry-visible-trace.json",
+      "sha256": "CE6127CB3CD057EFBC64267998FB70BD5382A7FC415BF956128C3D8FC8C0EC4E"
+    },
+    {
+      "path": "visible03/geometry-visible.png",
+      "sha256": "E551D06442C44ED74A82F497D5C64451ADE3ACD51E80C428E03A0CE7E5F5F6F4"
+    },
+    {
+      "path": "visible03/index.json",
+      "sha256": "D87E71D93A6F1588D05A7A0FD6474EA4EAA6D224749330BDE91E340AE0CFED59"
+    },
+    {
+      "path": "visible03/resource-limited-core.json",
+      "sha256": "17AD0878582AF9B11D099AB87C8413E06A21F52386110B82594E9AB4B0537BBB"
+    },
+    {
+      "path": "visible03/resource-limited-probes.json",
+      "sha256": "55E6251213580B5C1187EA871529899333ACAB165D2079FCFEBDC37AB3B26327"
+    },
+    {
+      "path": "visible03/resource-limited-trace.json",
+      "sha256": "0FC413ED38DFDAB15BAD6A848370E19CF66BDA3E50D87D034F3DC57CD6F6C9D1"
+    },
+    {
+      "path": "visible03/resource-limited.png",
+      "sha256": "2F38DD3A8F829F96330E8A1FA47B874822D94EEE874B124DE1D3AA36C29CEBF9"
+    },
+    {
+      "path": "visible04/exercise-cover-result-core.json",
+      "sha256": "7F1AF0EBA00EED7129AA8C4F77B1BF672D99758763991E664534E1C4EBDA042C"
+    },
+    {
+      "path": "visible04/exercise-cover-result-summary.json",
+      "sha256": "74B7761B045E9E5159C9B7936A875F4E0207CBC6CFBDF8A3D6C22CCE95D07FEA"
+    },
+    {
+      "path": "visible04/exercise-cover-result-trace.json",
+      "sha256": "7108A5EA52F8757D83EF133CE8DE78C669E9EBDA743E049E9AF405FD2F03F29E"
+    },
+    {
+      "path": "visible04/exercise-cover-result.png",
+      "sha256": "5C065A9492BFE8AFB038B31B7A26093F27C4B19349678805DCAB877D9C2F9C99"
+    },
+    {
+      "path": "visible04/exercise-escape-result-core.json",
+      "sha256": "642F1D09ED6952D135A048EDB8096B89E2CD22FE359BAEA48D95A80AC8943542"
+    },
+    {
+      "path": "visible04/exercise-escape-result-summary.json",
+      "sha256": "88E52981399835841A9C4AC2111B2CF712B5D7AA733B24695B7D7762D8CEDB56"
+    },
+    {
+      "path": "visible04/exercise-escape-result-trace.json",
+      "sha256": "8A98B61CEE9F47843D19192451B859BD219AA55B4981BC0BD62FDF89CFF91D14"
+    },
+    {
+      "path": "visible04/exercise-escape-result.png",
+      "sha256": "A79AF7C641C90C00FD3B12F192B2636551F305FF0C72BC997254DBA74B043995"
+    },
+    {
+      "path": "visible04/exercise-incomplete-core.json",
+      "sha256": "9AACC22EC58EB3349C4C7DA7994AA023A03BDBC2A6827AB7D791DD88C882EB3E"
+    },
+    {
+      "path": "visible04/exercise-incomplete-summary.json",
+      "sha256": "B0D97A00DA62935FA68C8164C2F2F4EA0B19DC185498B91615A57B28EBB48E86"
+    },
+    {
+      "path": "visible04/exercise-incomplete-trace.json",
+      "sha256": "3008192E48207632236CD2ADEFE25E7D57C61D843FBA322925992919924E58D1"
+    },
+    {
+      "path": "visible04/exercise-incomplete.png",
+      "sha256": "FADFD644FB0819523F5510E84115F7E3A6ECA3DE3270D60574CBCCCA9C298E8D"
+    },
+    {
+      "path": "visible04/exercise-interrupt-result-core.json",
+      "sha256": "D8507E490CA0BB7F87798CDD7919469DA0DCB56E2EE42086567D440C185098A4"
+    },
+    {
+      "path": "visible04/exercise-interrupt-result-summary.json",
+      "sha256": "00BE4F4D6AF9C310275A7FD9D9C70179BFFB495FA811E1BED44AACAFDEF9B800"
+    },
+    {
+      "path": "visible04/exercise-interrupt-result-trace.json",
+      "sha256": "736259A13D70E5944EB4E9209036393EC397DC7D51243CEF0A131A3963B0EFBD"
+    },
+    {
+      "path": "visible04/exercise-interrupt-result.png",
+      "sha256": "6FB73A5BB2ACA6FB2EF868561C9DAFA5E6D751741E6F632AA7A3D201D0FCC1A0"
+    },
+    {
+      "path": "visible04/exercise-scaled-selection-core.json",
+      "sha256": "9671ABC63995A230354BADEE273CB01555827C3DB1EC8FF965F2F075F1FFB329"
+    },
+    {
+      "path": "visible04/exercise-scaled-selection-summary.json",
+      "sha256": "D76D8B3A015126781C08B3C9AC435891C1D630E6E66987922907D64CB0076DB1"
+    },
+    {
+      "path": "visible04/exercise-scaled-selection-trace.json",
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "visible04/exercise-scaled-selection.png",
+      "sha256": "26F8423ADDEB967D66F45C39C22124FF7B079B6EFD39A48B94CFFEC554D62625"
+    },
+    {
+      "path": "visible04/index.json",
+      "sha256": "8402B4D319B1326986D27055ED817752320999CD9778AAC7B386D7C392486082"
+    },
+    {
+      "path": "visible05/index.json",
+      "sha256": "07A63ECCB462B649C076A6A7FD586A0D2E5E09D76B2DE214A1185522BA297B2A"
+    },
+    {
+      "path": "visible05/V2Dodge.png",
+      "sha256": "AD40A647D74E7B20D0B0281A6EEA78A31A183357424E6B6CA287EC8E94154ED3"
+    },
+    {
+      "path": "visible05/V2Parry.png",
+      "sha256": "FCCA2B60070403C42C1842C47EF9EADB2CCD8E9BA75D78AA35D066D234C73889"
+    },
+    {
+      "path": "visible05/V2SceneAttacks.json",
+      "sha256": "01823D29E53F011EDE49E3232A02B1A4745B97CDCE5AA5F1617F365C49447230"
+    },
+    {
+      "path": "visible05/V2SceneSnapshot.json",
+      "sha256": "70D2E74D939E816637459EE48129168926B1CE0D0F23EF3969328B1DBB12DC45"
+    },
+    {
+      "path": "visible05/V2SceneTraining.json",
+      "sha256": "EE1B47B85D8E49D613C4248022334A9F9DC6A6C72191E4A0ECC19ED85FA9EA45"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-aggressive-agi.json.gz",
+      "sha256": "B3F5FD39FC38DDBAE7F542B863DB951FE097371A6763D3FCD0299FD6B1AABE3B"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-aggressive-dex.json.gz",
+      "sha256": "7C31DD474011723C53F909BCBE6D6109084E062ECEEAD79CB78C1C819EC7B9A6"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-aggressive-int.json.gz",
+      "sha256": "DB3FA328508148076B68A5A3E0E093F516349DAF7BDD6FBC8B5848EF70D4DDC4"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-aggressive-luk.json.gz",
+      "sha256": "F762C0EADC399F3F649ED1FEB82927247F2B07D4945A86A273DD481CA5C9A634"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-aggressive-str.json.gz",
+      "sha256": "F9888E7F6B3B5E2EBB25EFFE28D5D3122E0554B01FF340AB26931CC93BFA0559"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-aggressive-vit.json.gz",
+      "sha256": "52F04E9244F45622DE9A4709487277A88F4EAD66CF6FA38E50D8E4133E8BC1F3"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-deceptive-agi.json.gz",
+      "sha256": "1A9828E82EE2D1F4F77F5CD793DC1E70A5FF931A93D63A8C50E3666CD081D022"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-deceptive-dex.json.gz",
+      "sha256": "D499465723C7A5E788AE966B293D212DB8732DCB00E4ED985AB2BBDAD0AACFB1"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-deceptive-int.json.gz",
+      "sha256": "F3DE2AC6FFC15620E7D8F61F793EA41928495BA1D24249B17E726A49EE8E2DAA"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-deceptive-luk.json.gz",
+      "sha256": "606FCA17B48B4C7ECD07804EE7EC75AAFCD0B2A37E5DC82696F9264820EDAB3B"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-deceptive-str.json.gz",
+      "sha256": "C8D647C08A24AA24B74592FB2AC29BE91458E195F907A429FB9CFAC88E67C98C"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-deceptive-vit.json.gz",
+      "sha256": "EC478267F36B71EC3E5AFAA605983C70C470454FDE61915921D27D86AB448E80"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-defensive-agi.json.gz",
+      "sha256": "40F26A4D4D84C4BFF502506CC6E6747C56D0771141BD69A59F18073A67494001"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-defensive-dex.json.gz",
+      "sha256": "72B63CD277DF4E478952FF7EC38FEDC490E3A30D03A9DD547FDC9FDFD06304E8"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-defensive-int.json.gz",
+      "sha256": "64B4B6893DC65798077D2CC223D588AC955E87D833AF56BB510E954F398FA774"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-defensive-luk.json.gz",
+      "sha256": "60038D7096034EC39DBE71CC3438F780AC36DF80F33AE7E786BBE8AF4B11EBCD"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-defensive-str.json.gz",
+      "sha256": "8CEEFFEBD697BCD82CDD88BDD5127E5B853BC13E1BF7C53091895746BDFF7AB2"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat0-defensive-vit.json.gz",
+      "sha256": "D3582437B9984CB69586252095467F7A844AA4D79AB6A055A3E803D2B540CF35"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-aggressive-agi.json.gz",
+      "sha256": "E093A980DEEA29247809EFDE979E70CEC58F951EE2873D7E89B7CAD0A5913877"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-aggressive-dex.json.gz",
+      "sha256": "268593AA598343600E765771520D04A8B0DBC7197634E67DBE585F347B170442"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-aggressive-int.json.gz",
+      "sha256": "58D47B1B8B100521DBBEB9977D44A9BEF7803DC786417DF2F8BED36BC44010B4"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-aggressive-luk.json.gz",
+      "sha256": "F15BFFA7E2941A6F887D84704EB764F9C240AB373644449D7712406EB42AF582"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-aggressive-str.json.gz",
+      "sha256": "24EEE26641F22F2B4A81FDDDF997A79F00BD3D90206EFCC78B0D4561CFA1C932"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-aggressive-vit.json.gz",
+      "sha256": "2D67A74B2AD53F619F826818FB3BBD1BDEB514656368EE9A6E051BAFED8EFEA0"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-deceptive-agi.json.gz",
+      "sha256": "626A45A7346E3BCCD5D161E400C5A50DB506AB6E9F6B14AB45B5E0F550B896EA"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-deceptive-dex.json.gz",
+      "sha256": "D366957158D20121CCD2D547A9D105179C6E8211F12F406FEE3F749AF50F860F"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-deceptive-int.json.gz",
+      "sha256": "7EE3730A527208D8B3404821124D35E8E53BBFB10597FC1FB9E4790AEEC07974"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-deceptive-luk.json.gz",
+      "sha256": "C93B93F6BB550AB76071FCC089B0422919531BE822DF64BECC742B5205A599A6"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-deceptive-str.json.gz",
+      "sha256": "AF3088B024E99CF3038DFE7A026C601905E95ABA91D18E08BAD8D8960E9D9803"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-deceptive-vit.json.gz",
+      "sha256": "253D1F30F716B1C7255A95871C65D892DF140A084F8BDBB192E06C301F92FA0F"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-defensive-agi.json.gz",
+      "sha256": "B6E122115439A81665879F62613795A790EDC1E186B0E937173B8A7BCF3CDBBC"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-defensive-dex.json.gz",
+      "sha256": "FC4C8C16F222A9D3808C13839430F148BDCBD00CA9F2879E1FA4BFE1A12AA5CC"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-defensive-int.json.gz",
+      "sha256": "5AD851B24AE1002520F77FBB97120E7582A3CC232C955FF0D0949E0B6BADE134"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-defensive-luk.json.gz",
+      "sha256": "3CE1995ED63E6CE6DD416E45AB6A06E8318994A9F7BB36D71285B767E5E7E483"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-defensive-str.json.gz",
+      "sha256": "AC11ACA17A0A993652684A915D6AA6289ECC8FD9104190B1C2DEC49A054251B1"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed1-seat1-defensive-vit.json.gz",
+      "sha256": "A68E835C41CC14E4A7A61CCC5E05FCCD102313C75CC68E925F95B920DAA000BC"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-aggressive-agi.json.gz",
+      "sha256": "E0C9E7C20AC19B87F117177A2312EAEF4B1CD9072C3FE5CCFB7A179ABB5C66D0"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-aggressive-dex.json.gz",
+      "sha256": "880A3271D16C842753788641031D2309EE9DD7237DF884C99D44FEEE6928864E"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-aggressive-int.json.gz",
+      "sha256": "4DEEC74006654ACF78BD08ACA926207058354FA742DD57C679C292B1CBC2758D"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-aggressive-luk.json.gz",
+      "sha256": "EFEA0B1A6C1859B370AB8108E54106B937A4E40B9F32C0C6A411C0900F4DA7E8"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-aggressive-str.json.gz",
+      "sha256": "582886C0008C5844C95A6F2335EFE9F7A1423EEA07CEE1E8B0B56874818F8CE1"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-aggressive-vit.json.gz",
+      "sha256": "A2B1302228952E53FF7F017E716E37F71074F38457DA82598D64C4B74110A1FD"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-deceptive-agi.json.gz",
+      "sha256": "43FDEE5F753B5E1812FD47EFC2899CD22D322229C0D8911A03F8468ADC7970E2"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-deceptive-dex.json.gz",
+      "sha256": "C413B7EFC83B115EC7618EA98ABE4415AAF65185A2229BCC875CA83FDEB5E93B"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-deceptive-int.json.gz",
+      "sha256": "A26E14242E2C2FFD08CB1A1A3630600355E2805A640C6CE1143788F81CB159DC"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-deceptive-luk.json.gz",
+      "sha256": "FFB85D8CF8415404A642FDF1DAFE8C81621896DF3A7F5CD1920A9F1397778465"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-deceptive-str.json.gz",
+      "sha256": "C0D9CA365756CCE661CEB49DEE8B8705E7BC17293828FFB7CBF99C680756019C"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-deceptive-vit.json.gz",
+      "sha256": "48920A4430EF822515C4E673A00A020C9A7D4A1534A9C5A8DBD4FF8833F56DF1"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-defensive-agi.json.gz",
+      "sha256": "A1117F999834A9809D1F126266866F2BE1D49D9FDEDD2D7F8C4EFCFC03B84052"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-defensive-dex.json.gz",
+      "sha256": "9F6D99B8381B52940071304968CC3345366DF012FC9A09E427084C48A25A4B59"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-defensive-int.json.gz",
+      "sha256": "909A5AB567E56704F918657FA97DC5EFBCF3A5FE8F7F98F6032DC1CCEC9253B3"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-defensive-luk.json.gz",
+      "sha256": "E6F80AF60D96BA63F7A469F3CB72E26443C399A977B68CA5820AC50B7C5683AD"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-defensive-str.json.gz",
+      "sha256": "BAC1E591EF92FDFA820B964A4B32217B4D5D671EADF477B9BF952431A44A1F53"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat0-defensive-vit.json.gz",
+      "sha256": "C1FEB1A6A053C0F4D3C386394520C91E3C2E955706B338AD500CEBF7CCE00AA9"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-aggressive-agi.json.gz",
+      "sha256": "07A5B7E66D4054321055F9106B94EB88A649FAC12FD7B60203D428458A96171D"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-aggressive-dex.json.gz",
+      "sha256": "56BA5B986F4644DF7BF4CAE32DB7DE50F780D7E9B75AAD710E6E16A6DA39CA1C"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-aggressive-int.json.gz",
+      "sha256": "66FF1C7FEEDBCEC1ADCE613058FE22E48F489698463B1D92FAFAB768181A0143"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-aggressive-luk.json.gz",
+      "sha256": "43D81A362C89B179F64F87A05016D3179131F6836B9DAB4312A22204C417AB68"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-aggressive-str.json.gz",
+      "sha256": "2081A1A1C90E64DE8678E2E2D63E518EC0553EDEF05B16C67C90E5B9DC31715C"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-aggressive-vit.json.gz",
+      "sha256": "5314CBDC10470614FF9769E047305F691F0E6FD86DE5194924F0DCEF80E9A69C"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-deceptive-agi.json.gz",
+      "sha256": "406F6606471EC2956393D3D5591CE173BC857FFC7B820BE054DD53CE9D68C0A9"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-deceptive-dex.json.gz",
+      "sha256": "63357E42F4A1531F0B57AFA47DE31BAE4DAA2A71FFC127EAF2FB7D3F98CEF005"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-deceptive-int.json.gz",
+      "sha256": "80C6BE39CB98A6D12C53BC7C48BAE5B9F242FC70EDF4F620AA009E8C4CFE9A6F"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-deceptive-luk.json.gz",
+      "sha256": "84EC81DF3301E0589E6D56D2969ED8AE98AE14E9AEB613836752A3C505D8A7B2"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-deceptive-str.json.gz",
+      "sha256": "6BBC99788B9B10FB4A4E345A3B5A6CB627E1DFC2CDB318C0196A7EAC49F51D5D"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-deceptive-vit.json.gz",
+      "sha256": "A4BCADD3B7F1B180D78664A24C17301147C6242BB3BEE7771A4C9D7D8FBD9531"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-defensive-agi.json.gz",
+      "sha256": "894AD05D49852C725E38BDFA7C38B76D603F251BE5E0CF75836B5F894E1E6365"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-defensive-dex.json.gz",
+      "sha256": "EC6BB18C556383576FFD2EAEC4113C5E20C241F642CE6DA506B822F40D465B64"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-defensive-int.json.gz",
+      "sha256": "EF72282B93DD5CDDA9DC70E306E76E357DA6C4D785B969D0C648B5B0F175DCE5"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-defensive-luk.json.gz",
+      "sha256": "1582132847B97E99A12BB7D60CD67A6A64543A6FB673B80E33E18ABF0D79B828"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-defensive-str.json.gz",
+      "sha256": "027FB420F29563DA4D718425D6BB959DB412F0F18AF9361D750A174FEA0FD592"
+    },
+    {
+      "path": "diagnosis-72/cases/v4-seed7-seat1-defensive-vit.json.gz",
+      "sha256": "447724B2607E4130C16DF1A2818C2A327B81451E940FD461B0B49373586093FC"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-aggressive-agi.json.gz",
+      "sha256": "B3F5FD39FC38DDBAE7F542B863DB951FE097371A6763D3FCD0299FD6B1AABE3B"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-aggressive-dex.json.gz",
+      "sha256": "7C31DD474011723C53F909BCBE6D6109084E062ECEEAD79CB78C1C819EC7B9A6"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-aggressive-int.json.gz",
+      "sha256": "DB3FA328508148076B68A5A3E0E093F516349DAF7BDD6FBC8B5848EF70D4DDC4"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-aggressive-luk.json.gz",
+      "sha256": "F762C0EADC399F3F649ED1FEB82927247F2B07D4945A86A273DD481CA5C9A634"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-aggressive-str.json.gz",
+      "sha256": "F9888E7F6B3B5E2EBB25EFFE28D5D3122E0554B01FF340AB26931CC93BFA0559"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-aggressive-vit.json.gz",
+      "sha256": "52F04E9244F45622DE9A4709487277A88F4EAD66CF6FA38E50D8E4133E8BC1F3"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-deceptive-agi.json.gz",
+      "sha256": "1A9828E82EE2D1F4F77F5CD793DC1E70A5FF931A93D63A8C50E3666CD081D022"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-deceptive-dex.json.gz",
+      "sha256": "D499465723C7A5E788AE966B293D212DB8732DCB00E4ED985AB2BBDAD0AACFB1"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-deceptive-int.json.gz",
+      "sha256": "F3DE2AC6FFC15620E7D8F61F793EA41928495BA1D24249B17E726A49EE8E2DAA"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-deceptive-luk.json.gz",
+      "sha256": "606FCA17B48B4C7ECD07804EE7EC75AAFCD0B2A37E5DC82696F9264820EDAB3B"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-deceptive-str.json.gz",
+      "sha256": "C8D647C08A24AA24B74592FB2AC29BE91458E195F907A429FB9CFAC88E67C98C"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-deceptive-vit.json.gz",
+      "sha256": "EC478267F36B71EC3E5AFAA605983C70C470454FDE61915921D27D86AB448E80"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-defensive-agi.json.gz",
+      "sha256": "40F26A4D4D84C4BFF502506CC6E6747C56D0771141BD69A59F18073A67494001"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-defensive-dex.json.gz",
+      "sha256": "72B63CD277DF4E478952FF7EC38FEDC490E3A30D03A9DD547FDC9FDFD06304E8"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-defensive-int.json.gz",
+      "sha256": "64B4B6893DC65798077D2CC223D588AC955E87D833AF56BB510E954F398FA774"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-defensive-luk.json.gz",
+      "sha256": "60038D7096034EC39DBE71CC3438F780AC36DF80F33AE7E786BBE8AF4B11EBCD"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-defensive-str.json.gz",
+      "sha256": "8CEEFFEBD697BCD82CDD88BDD5127E5B853BC13E1BF7C53091895746BDFF7AB2"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat0-defensive-vit.json.gz",
+      "sha256": "D3582437B9984CB69586252095467F7A844AA4D79AB6A055A3E803D2B540CF35"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-aggressive-agi.json.gz",
+      "sha256": "E093A980DEEA29247809EFDE979E70CEC58F951EE2873D7E89B7CAD0A5913877"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-aggressive-dex.json.gz",
+      "sha256": "268593AA598343600E765771520D04A8B0DBC7197634E67DBE585F347B170442"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-aggressive-int.json.gz",
+      "sha256": "58D47B1B8B100521DBBEB9977D44A9BEF7803DC786417DF2F8BED36BC44010B4"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-aggressive-luk.json.gz",
+      "sha256": "F15BFFA7E2941A6F887D84704EB764F9C240AB373644449D7712406EB42AF582"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-aggressive-str.json.gz",
+      "sha256": "24EEE26641F22F2B4A81FDDDF997A79F00BD3D90206EFCC78B0D4561CFA1C932"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-aggressive-vit.json.gz",
+      "sha256": "2D67A74B2AD53F619F826818FB3BBD1BDEB514656368EE9A6E051BAFED8EFEA0"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-deceptive-agi.json.gz",
+      "sha256": "626A45A7346E3BCCD5D161E400C5A50DB506AB6E9F6B14AB45B5E0F550B896EA"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-deceptive-dex.json.gz",
+      "sha256": "D366957158D20121CCD2D547A9D105179C6E8211F12F406FEE3F749AF50F860F"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-deceptive-int.json.gz",
+      "sha256": "7EE3730A527208D8B3404821124D35E8E53BBFB10597FC1FB9E4790AEEC07974"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-deceptive-luk.json.gz",
+      "sha256": "C93B93F6BB550AB76071FCC089B0422919531BE822DF64BECC742B5205A599A6"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-deceptive-str.json.gz",
+      "sha256": "AF3088B024E99CF3038DFE7A026C601905E95ABA91D18E08BAD8D8960E9D9803"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-deceptive-vit.json.gz",
+      "sha256": "253D1F30F716B1C7255A95871C65D892DF140A084F8BDBB192E06C301F92FA0F"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-defensive-agi.json.gz",
+      "sha256": "B6E122115439A81665879F62613795A790EDC1E186B0E937173B8A7BCF3CDBBC"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-defensive-dex.json.gz",
+      "sha256": "FC4C8C16F222A9D3808C13839430F148BDCBD00CA9F2879E1FA4BFE1A12AA5CC"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-defensive-int.json.gz",
+      "sha256": "5AD851B24AE1002520F77FBB97120E7582A3CC232C955FF0D0949E0B6BADE134"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-defensive-luk.json.gz",
+      "sha256": "3CE1995ED63E6CE6DD416E45AB6A06E8318994A9F7BB36D71285B767E5E7E483"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-defensive-str.json.gz",
+      "sha256": "AC11ACA17A0A993652684A915D6AA6289ECC8FD9104190B1C2DEC49A054251B1"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed1-seat1-defensive-vit.json.gz",
+      "sha256": "A68E835C41CC14E4A7A61CCC5E05FCCD102313C75CC68E925F95B920DAA000BC"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-aggressive-agi.json.gz",
+      "sha256": "E0C9E7C20AC19B87F117177A2312EAEF4B1CD9072C3FE5CCFB7A179ABB5C66D0"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-aggressive-dex.json.gz",
+      "sha256": "880A3271D16C842753788641031D2309EE9DD7237DF884C99D44FEEE6928864E"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-aggressive-int.json.gz",
+      "sha256": "4DEEC74006654ACF78BD08ACA926207058354FA742DD57C679C292B1CBC2758D"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-aggressive-luk.json.gz",
+      "sha256": "EFEA0B1A6C1859B370AB8108E54106B937A4E40B9F32C0C6A411C0900F4DA7E8"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-aggressive-str.json.gz",
+      "sha256": "582886C0008C5844C95A6F2335EFE9F7A1423EEA07CEE1E8B0B56874818F8CE1"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-aggressive-vit.json.gz",
+      "sha256": "A2B1302228952E53FF7F017E716E37F71074F38457DA82598D64C4B74110A1FD"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-deceptive-agi.json.gz",
+      "sha256": "43FDEE5F753B5E1812FD47EFC2899CD22D322229C0D8911A03F8468ADC7970E2"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-deceptive-dex.json.gz",
+      "sha256": "C413B7EFC83B115EC7618EA98ABE4415AAF65185A2229BCC875CA83FDEB5E93B"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-deceptive-int.json.gz",
+      "sha256": "A26E14242E2C2FFD08CB1A1A3630600355E2805A640C6CE1143788F81CB159DC"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-deceptive-luk.json.gz",
+      "sha256": "FFB85D8CF8415404A642FDF1DAFE8C81621896DF3A7F5CD1920A9F1397778465"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-deceptive-str.json.gz",
+      "sha256": "C0D9CA365756CCE661CEB49DEE8B8705E7BC17293828FFB7CBF99C680756019C"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-deceptive-vit.json.gz",
+      "sha256": "48920A4430EF822515C4E673A00A020C9A7D4A1534A9C5A8DBD4FF8833F56DF1"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-defensive-agi.json.gz",
+      "sha256": "A1117F999834A9809D1F126266866F2BE1D49D9FDEDD2D7F8C4EFCFC03B84052"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-defensive-dex.json.gz",
+      "sha256": "9F6D99B8381B52940071304968CC3345366DF012FC9A09E427084C48A25A4B59"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-defensive-int.json.gz",
+      "sha256": "909A5AB567E56704F918657FA97DC5EFBCF3A5FE8F7F98F6032DC1CCEC9253B3"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-defensive-luk.json.gz",
+      "sha256": "E6F80AF60D96BA63F7A469F3CB72E26443C399A977B68CA5820AC50B7C5683AD"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-defensive-str.json.gz",
+      "sha256": "BAC1E591EF92FDFA820B964A4B32217B4D5D671EADF477B9BF952431A44A1F53"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat0-defensive-vit.json.gz",
+      "sha256": "C1FEB1A6A053C0F4D3C386394520C91E3C2E955706B338AD500CEBF7CCE00AA9"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-aggressive-agi.json.gz",
+      "sha256": "07A5B7E66D4054321055F9106B94EB88A649FAC12FD7B60203D428458A96171D"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-aggressive-dex.json.gz",
+      "sha256": "56BA5B986F4644DF7BF4CAE32DB7DE50F780D7E9B75AAD710E6E16A6DA39CA1C"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-aggressive-int.json.gz",
+      "sha256": "66FF1C7FEEDBCEC1ADCE613058FE22E48F489698463B1D92FAFAB768181A0143"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-aggressive-luk.json.gz",
+      "sha256": "43D81A362C89B179F64F87A05016D3179131F6836B9DAB4312A22204C417AB68"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-aggressive-str.json.gz",
+      "sha256": "2081A1A1C90E64DE8678E2E2D63E518EC0553EDEF05B16C67C90E5B9DC31715C"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-aggressive-vit.json.gz",
+      "sha256": "5314CBDC10470614FF9769E047305F691F0E6FD86DE5194924F0DCEF80E9A69C"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-deceptive-agi.json.gz",
+      "sha256": "406F6606471EC2956393D3D5591CE173BC857FFC7B820BE054DD53CE9D68C0A9"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-deceptive-dex.json.gz",
+      "sha256": "63357E42F4A1531F0B57AFA47DE31BAE4DAA2A71FFC127EAF2FB7D3F98CEF005"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-deceptive-int.json.gz",
+      "sha256": "80C6BE39CB98A6D12C53BC7C48BAE5B9F242FC70EDF4F620AA009E8C4CFE9A6F"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-deceptive-luk.json.gz",
+      "sha256": "84EC81DF3301E0589E6D56D2969ED8AE98AE14E9AEB613836752A3C505D8A7B2"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-deceptive-str.json.gz",
+      "sha256": "6BBC99788B9B10FB4A4E345A3B5A6CB627E1DFC2CDB318C0196A7EAC49F51D5D"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-deceptive-vit.json.gz",
+      "sha256": "A4BCADD3B7F1B180D78664A24C17301147C6242BB3BEE7771A4C9D7D8FBD9531"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-defensive-agi.json.gz",
+      "sha256": "894AD05D49852C725E38BDFA7C38B76D603F251BE5E0CF75836B5F894E1E6365"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-defensive-dex.json.gz",
+      "sha256": "EC6BB18C556383576FFD2EAEC4113C5E20C241F642CE6DA506B822F40D465B64"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-defensive-int.json.gz",
+      "sha256": "EF72282B93DD5CDDA9DC70E306E76E357DA6C4D785B969D0C648B5B0F175DCE5"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-defensive-luk.json.gz",
+      "sha256": "1582132847B97E99A12BB7D60CD67A6A64543A6FB673B80E33E18ABF0D79B828"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-defensive-str.json.gz",
+      "sha256": "027FB420F29563DA4D718425D6BB959DB412F0F18AF9361D750A174FEA0FD592"
+    },
+    {
+      "path": "diagnosis-final-72/cases/v4-seed7-seat1-defensive-vit.json.gz",
+      "sha256": "447724B2607E4130C16DF1A2818C2A327B81451E940FD461B0B49373586093FC"
+    }
+  ],
+  "limitations": [
+    "Classic/v4 unchanged; no v5 or balance-improvement claim",
+    "Visible UE scripted input; natural OS input NOT_RUN",
+    "Audible speaker output and this slice FPS NOT_RUN",
+    "Resource amounts are core/probe evidence; target HUD does not display enemy resource",
+    "Old V2 screenshots retain original CaptureUntil flow; no per-screenshot freeze claim",
+    "build01 compile failure and visible01 zero-tests discovery failure retained",
+    "Remote exact-head CI, restore and merge are separate delivery gates"
+  ]
+}

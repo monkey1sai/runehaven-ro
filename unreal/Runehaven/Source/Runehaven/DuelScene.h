@@ -95,6 +95,7 @@ private:
     friend class FMageStatusCommand;
     friend class FEscapeValueCommand;
     friend class FExerciseSceneCommand;
+    friend class FCounterWindowSceneCommand;
     const FDuelExerciseDefinition* ExerciseDefinition() const;
     void ObserveExercise(int32 Index);
     void CycleExercise();
