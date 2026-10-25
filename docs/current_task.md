@@ -8,13 +8,15 @@
 - [x] 沿用本 session 專屬 worktree，從 origin/main 建立 `feat/combat-exercises-20261024`；shared main 既有變更與未追蹤檔保留。
 - 配置比對：兩份config檔案hash不同；完整內容讀取被自動核准審查拒絕（未證明無秘密），停止該操作，不改設定／不繞過。本輪有效配置一致性未重新核實；沿用既有引擎、隔離環境與已載入工具完成不受影響工作。
 - [ ] 片 1：規格獨立預審、可重玩演練／戰後摘要、確定性與可見驗收、交付合併。
-- 片1本機進度：GDD23／source及最終本機交付獨立ACCEPT；28確定性測試與Web build PASS；最終visible09三演練、未完成／重玩／暫停／縮放入口PASS；舊逃生visible05、法師visible07、V2 visible08 PASS。visible01/02/04/06失敗保全並獨立診斷；55來源／136產物及164 staged檔逐byte獨立核對通過。精確head CI／完整還原／合併仍待，不開始片2。
+- 片1本機進度：GDD23／source及最終本機交付獨立ACCEPT；28確定性測試與Web build PASS；最終visible09三演練、未完成／重玩／暫停／縮放入口PASS；舊逃生visible05、法師visible07、V2 visible08 PASS。visible01/02/04/06失敗保全並獨立診斷；55來源／136產物及164 staged檔逐byte獨立核對通過。遠端gate最新狀態見下，不開始片2實作。
+- [x] 片1內容head `0f80bc07ad8188c436cb5126b0d0d0dd934e113b` 精確內容獨立ACCEPT、PR11同head三CI SUCCESS（run40086842738）；使用者明確核准指定目錄後完成全新完整clone，729LFS／2126raw／682117370bytes核對PASS，收據見 `docs/qa/unreal-combat-exercises-20261024/remote-restore-content.json`。
+- 本提交只封存還原／交付文件，最終文件head的CI／還原獨立複核及MERGED／main可達性仍待讀回。2026-10-25最新範圍為「可合併，在規劃下一個切片」：合併後整理片2已獨立ACCEPT的規劃，不開始片2程式實作。先前新clone的自動審批拒絕在明確指定路徑許可後解除，未繞過限制。
 - [ ] 片 2：依實際反制窗口先診斷；有證據才修改單一策略原因，完成對照與交付合併。
 - [ ] 片 3：重用九個合法同成本配置，接上遊戲內選擇與收益說明，驗收交付合併。
 
 ## Handoff Note
 
-本輪片 1 開始。沿用 DuelTraining、DuelScene、規則事件及既有 HUD，不另建戰鬥模型。獨立 reviewer 負責設計／內容及證據審查，主控單一 writer。新版演練只由合法核心事件與實際空間結果判定；自然 OS 操作、人耳與 FPS 分別記錄，未驗不能算 PASS。授權與停止條件見 GDD23。
+本輪片1已完成內容及遠端還原候選，封存文件後完成最終gate再正常合併。沿用DuelTraining、DuelScene、規則事件及既有HUD，不另建戰鬥模型。獨立reviewer負責設計／內容及證據審查，主控單一writer。新版演練只由合法核心事件與實際空間結果判定；自然OS操作、人耳與FPS分別記錄，未驗不能算PASS。片2規劃已獨立ACCEPT；219總反制窗／198完整／21截尾與82次shift須分清，own-ready不等於完整施法資格，不強迫新增AI版本。PR11合併後才更新正式計畫；本輪止於規劃。授權與停止條件見GDD23及最新使用者指示。
 
 ---
 

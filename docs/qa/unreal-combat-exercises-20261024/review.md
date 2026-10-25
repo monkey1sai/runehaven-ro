@@ -19,3 +19,10 @@ Reviewer：本對話 `/root/unreal_delivery_review`，唯讀 architecture_review
 最終本機交付ACCEPT：reviewer獨立重算55 source/data、136原始產物、10個本片變更檔hash，全符；逐blob／LFS比對164 staged檔、28LFS、38,829,580bytes。核對visible09三個結果與核心事件、位移trace、四張畫面及各report；build06僅調整MageStatus一次性截圖恢復，沒有放寬斷言。未發現阻斷問題。
 
 此判定綁定候選來源與stage，尚未替代精確commit、遠端CI、完整獨立cache還原或merge。後續以delivery及PR讀回為準。
+
+## 2026-10-25 精確內容與完整還原
+
+- 內容head `0f80bc07ad8188c436cb5126b0d0d0dd934e113b` 獨立ACCEPT：164檔、28LFS、38,830,188bytes。55來源／136產物／10本片來源及DLL綁定全符；與前次stage差異只為三份Markdown補審查結果。
+- 指定clone `D:\agyGame\.local\combat-exercises-restore-20261024-0f80bc0` 的還原獨立ACCEPT：3313 tracked／729LFS／2126raw／682117370bytes全部重算，包含每筆工作樹及自有LFS cache物件SHA256；沒有reference dirs／alternates，checkout乾淨，`git fsck --full --no-reflogs`通過。
+- `remote-restore-content.json` SHA256 `ad4e74b4a603dab7cd13ea36ffbfc48cd98f3e171e10955224b372adb52930c6`。reviewer只讀核對、沒有重跑遊戲或修改clone；無阻斷問題。遠端CI／PR／保護採主控fresh讀回，未冒稱reviewer自行查詢遠端。
+- 本次ACCEPT只簽署精確內容head。最後文件提交產生後，另核對僅文件差異、final-head還原及同headCI；不能以內容head審查直接簽署未產生的未來版本。
