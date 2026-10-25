@@ -1,0 +1,259 @@
+{
+	"now": 45000,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 1228,
+			"resource": 1029,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2333,
+			"resource": 879,
+			"gcdUntil": 42500,
+			"cast":
+			{
+				"skillId": "rh:duel/v1/enemy/recover",
+				"targetId": "enemy",
+				"startedAt": 44000,
+				"endsAt": 45792,
+				"gcdToken": 10
+			},
+			"cooldowns":
+			{
+				"rh:duel/v1/enemy/frost": 42991,
+				"rh:duel/v1/enemy/recover": 43792
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 1000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 2991,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 2991,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player",
+			"detail": "221"
+		},
+		{
+			"at": 4000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 5792,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 5792,
+			"type": "resource-restored",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy",
+			"detail": "150"
+		},
+		{
+			"at": 11000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 12991,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 12991,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player",
+			"detail": "221"
+		},
+		{
+			"at": 14000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 15792,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 15792,
+			"type": "resource-restored",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy",
+			"detail": "150"
+		},
+		{
+			"at": 21000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 22991,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 22991,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player",
+			"detail": "221"
+		},
+		{
+			"at": 24000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 25792,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 25792,
+			"type": "resource-restored",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy",
+			"detail": "150"
+		},
+		{
+			"at": 31000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 32991,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 32991,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player",
+			"detail": "221"
+		},
+		{
+			"at": 34000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 35792,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 35792,
+			"type": "resource-restored",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy",
+			"detail": "150"
+		},
+		{
+			"at": 41000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 42991,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 42991,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player",
+			"detail": "221"
+		},
+		{
+			"at": 44000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		}
+	]
+}

@@ -1,0 +1,154 @@
+{
+	"now": 45000,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 1667,
+			"resource": 1029,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2445,
+			"resource": 0,
+			"gcdUntil": 34500,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/enemy/break": 39000
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 1000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 1000,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 1000,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player",
+			"detail": "222"
+		},
+		{
+			"at": 9000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 9000,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 9000,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player",
+			"detail": "222"
+		},
+		{
+			"at": 17000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 17000,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 17000,
+			"type": "attack-dodged",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 25000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 25000,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 25000,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player",
+			"detail": "222"
+		},
+		{
+			"at": 33000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 33000,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		},
+		{
+			"at": 33000,
+			"type": "attack-dodged",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/break",
+			"targetId": "player"
+		}
+	]
+}

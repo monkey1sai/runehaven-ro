@@ -1,0 +1,6 @@
+{
+  "pid": 50140,
+  "startedAt": "2026-10-24T10:30:50.0778936Z",
+  "arguments": "\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject\" /Game/Forest/Maps/ForestEdge -game -windowed -ResX=1280 -ResY=720 -WinX=100 -WinY=80 -ExecCmds=\"Automation RunTests Runehaven.Scene.Exercises\" -TestExit=\"Automation Test Queue Empty\" -ReportExportPath=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-combat-exercises-20261024\\visible09\" -abslog=\"D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-combat-exercises-20261024\\visible09.txt\"",
+  "dllSha256": "0D6617EE2CB7A6EB07701649CE7F6687DE7F72ADB9E4B59AE604F206786ED222"
+}

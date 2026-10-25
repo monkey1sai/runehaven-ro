@@ -1,0 +1,934 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-24T10:32:19.575Z",
+  "base": "cda8a040e3e31da5ab16fdd0524f018e3f57eb74",
+  "dllSha256": "0D6617EE2CB7A6EB07701649CE7F6687DE7F72ADB9E4B59AE604F206786ED222",
+  "results": [
+    {
+      "name": "baseline01",
+      "succeeded": 23,
+      "dllSha256": "955AF01DA51B5E5EB1CE630B504A8F60EE2C47D377E8020E8A97BFDFA4E72CAC",
+      "tests": [
+        "Runehaven.AI.Adapter.ClockAndRoute",
+        "Runehaven.AI.Adapter.EscapeValue",
+        "Runehaven.AI.Adapter.Exchange",
+        "Runehaven.AI.Adapter.Observation",
+        "Runehaven.AI.Contracts",
+        "Runehaven.AI.FakeCast",
+        "Runehaven.AI.MageCover",
+        "Runehaven.AI.MageEscape",
+        "Runehaven.AI.MagePressure",
+        "Runehaven.AI.Memory",
+        "Runehaven.AI.Tactics",
+        "Runehaven.Rules.AttackV2Contract",
+        "Runehaven.Rules.AttackV2Integration",
+        "Runehaven.Rules.AttackV2Parity",
+        "Runehaven.Rules.CastStatus",
+        "Runehaven.Rules.CatalogReject",
+        "Runehaven.Rules.CombatGuards",
+        "Runehaven.Rules.CombatParity",
+        "Runehaven.Rules.MovementDeadline",
+        "Runehaven.Rules.ProfileParity",
+        "Runehaven.Rules.TrainingBoundaries",
+        "Runehaven.Rules.TrainingFacing",
+        "Runehaven.Rules.TrainingScheduler"
+      ]
+    },
+    {
+      "name": "automation01",
+      "succeeded": 28,
+      "dllSha256": "60DD2117E9036178174F05C9AD35216D435A2D7901435D90A33817315B2BD8A6",
+      "tests": [
+        "Runehaven.AI.Adapter.ClockAndRoute",
+        "Runehaven.AI.Adapter.EscapeValue",
+        "Runehaven.AI.Adapter.Exchange",
+        "Runehaven.AI.Adapter.Observation",
+        "Runehaven.AI.Contracts",
+        "Runehaven.AI.FakeCast",
+        "Runehaven.AI.MageCover",
+        "Runehaven.AI.MageEscape",
+        "Runehaven.AI.MagePressure",
+        "Runehaven.AI.Memory",
+        "Runehaven.AI.Tactics",
+        "Runehaven.Exercise.Cover",
+        "Runehaven.Exercise.Escape",
+        "Runehaven.Exercise.Interrupt",
+        "Runehaven.Exercise.StrictData",
+        "Runehaven.Exercise.TerminalOrder",
+        "Runehaven.Rules.AttackV2Contract",
+        "Runehaven.Rules.AttackV2Integration",
+        "Runehaven.Rules.AttackV2Parity",
+        "Runehaven.Rules.CastStatus",
+        "Runehaven.Rules.CatalogReject",
+        "Runehaven.Rules.CombatGuards",
+        "Runehaven.Rules.CombatParity",
+        "Runehaven.Rules.MovementDeadline",
+        "Runehaven.Rules.ProfileParity",
+        "Runehaven.Rules.TrainingBoundaries",
+        "Runehaven.Rules.TrainingFacing",
+        "Runehaven.Rules.TrainingScheduler"
+      ]
+    },
+    {
+      "name": "visible03",
+      "succeeded": 1,
+      "dllSha256": "2A3F62D3BB568784B9EB047561736F981C13D2A422B7AEDDF91DA272A4C78417",
+      "tests": [
+        "Runehaven.Scene.Exercises"
+      ]
+    },
+    {
+      "name": "visible05",
+      "succeeded": 1,
+      "dllSha256": "3D42712AE701790B75F7472885AACA14468176964471F857AF7F48E239B130E7",
+      "tests": [
+        "Runehaven.Scene.EscapeValue"
+      ]
+    },
+    {
+      "name": "visible07",
+      "succeeded": 1,
+      "dllSha256": "0D6617EE2CB7A6EB07701649CE7F6687DE7F72ADB9E4B59AE604F206786ED222",
+      "tests": [
+        "Runehaven.Scene.MageStatus"
+      ]
+    },
+    {
+      "name": "visible08",
+      "succeeded": 1,
+      "dllSha256": "0D6617EE2CB7A6EB07701649CE7F6687DE7F72ADB9E4B59AE604F206786ED222",
+      "tests": [
+        "Runehaven.Scene.V2"
+      ]
+    },
+    {
+      "name": "visible09",
+      "succeeded": 1,
+      "dllSha256": "0D6617EE2CB7A6EB07701649CE7F6687DE7F72ADB9E4B59AE604F206786ED222",
+      "tests": [
+        "Runehaven.Scene.Exercises"
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "exercise": "interrupt-recover",
+      "outcome": "pass",
+      "reason": "Recovery interrupted by your counter",
+      "finishedAt": 4020,
+      "lastShiftGainCm": 0,
+      "counterUntil": -1,
+      "recent": [
+        "2.99s  Partner damage frost",
+        "4.00s  Partner cast-started recover",
+        "4.02s  You cast-started interrupt",
+        "4.02s  Partner cast-cancelled recover",
+        "4.02s  You interrupted interrupt",
+        "4.02s  Recovery interrupted by your counter"
+      ]
+    },
+    {
+      "exercise": "escape-counter",
+      "outcome": "pass",
+      "reason": "Escape gained space; spell counter landed in time",
+      "finishedAt": 2651,
+      "lastShiftGainCm": 399.77210869845976,
+      "counterUntil": 5640,
+      "recent": [
+        "0.64s  You cast-started shift",
+        "0.64s  Shift distance gain 399.8 cm",
+        "0.66s  You cast-started frost",
+        "2.65s  You damage frost",
+        "2.65s  Escape gained space; spell counter landed in time"
+      ]
+    },
+    {
+      "exercise": "cover-recover",
+      "outcome": "pass",
+      "reason": "Recovered mana after moving behind cover",
+      "finishedAt": 2512,
+      "lastShiftGainCm": 0,
+      "counterUntil": -1,
+      "recent": [
+        "0.28s  You cast-started guard",
+        "0.72s  You cast-started recover",
+        "2.51s  You resource-restored recover",
+        "2.51s  Recovered mana after moving behind cover"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "path": "unreal/Runehaven/Source/Runehaven.Target.cs",
+      "sha256": "5E7C9A71248CEA62546676C52C24CD3EE3E519936152F5D3104B8E20FE27CDCC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/RunehavenEditor.Target.cs",
+      "sha256": "F87FDACD08CBD66F5693F81BF7B5DFDE3E224E87042D25644B7AD627173469C4"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp",
+      "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.h",
+      "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttackTests.cpp",
+      "sha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.cpp",
+      "sha256": "1FDE645D890DAECCC541896F371D3A8DC72593B07B068D2AC7942F79EE26E9D5"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.h",
+      "sha256": "1CD57F655E24667C802394301E2C26213FA9CAD253A474272BEB1ABB11199800"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrainTests.cpp",
+      "sha256": "ACDA567501EAB9B8F49FA94F26FED279E4A7C98DB00B270C9CD52297A4A9DF66"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+      "sha256": "083F1C12A254686F2B1BFB43A72804327FADF00BA3B478674CF67E897D02ADC7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+      "sha256": "242C195F29A004A3DB92BE2B090E015505EAB4D50372AC85B3C7F6AE321EED1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+      "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelComparisonTests.cpp",
+      "sha256": "082A701355711825EF3FEA093016F7AAF8DB3AD3F3862E4B316420693048C954"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExercise.cpp",
+      "sha256": "046BBEABF002A4833EF67F47E703D69304A659738D0B0FFF5CE500EAD56607F1"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExercise.h",
+      "sha256": "F32F5469BA61583B44EB118B91AA01AFB010B056937431514CFDCB7D2747A9D4"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExerciseTests.cpp",
+      "sha256": "D7F40BA5BE4783970A2FCFAEC6C0C3F88987B0B33888D0D489782179EC9DA12A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+      "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.h",
+      "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRuleTests.cpp",
+      "sha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.cpp",
+      "sha256": "5D28F7FC7CB4A0D4B413CF4D0AC9BEB51DD1478534BFF43111C0E5B0A8E40B44"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.h",
+      "sha256": "0EDFE8BB320690B4F179DDDF3D67DD9148B11114E411E6CD0AD029925B0168DC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAcceptanceTests.cpp",
+      "sha256": "98C255F27171A86AA180609841B798B63DF512EB2391364AB2AA0EE81E8AFED6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAITests.cpp",
+      "sha256": "9F1C4B024457F3F7932812D237A65DF70DFDCAE3BC092AA8E0E281380965A5FB"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneExercises.cpp",
+      "sha256": "439DA77D7E0DA6ADC0520CE8076B4C2D8363CDD542AAC370C222414B436CAF5B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneExerciseTests.cpp",
+      "sha256": "E62F8300D815E2F70BA3404ECC5B61B4FFC43314F4F423EA41E15D3BAA0E146D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp",
+      "sha256": "801CDA350C6B54B3D3548B1D0446B610FB9E5B0B0CB375E2F74C8FD3A4E58A04"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneLongTests.cpp",
+      "sha256": "7B78C253E573C38111ACCAB933F56DB1F647C87C3EC058CD38E462EC4810FC2A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScenePerfTests.cpp",
+      "sha256": "75E9E6ADE311C82AA2A0A01760BE1959ED27FB29A9C93449909A7CEF5CAED591"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneRateTests.cpp",
+      "sha256": "582A84D1D1BD9F478CF122AA26440040865068C992ADA946759A77B626EDF87E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneTests.cpp",
+      "sha256": "5A7407E332339917130A07995A5AF51F13318EF7D6F43DC0457C2C1C3375937F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneV2Tests.cpp",
+      "sha256": "4404532A32E6A43045B963A741E07847648A9AEDA53CC0C91310594B996EC8D7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.cpp",
+      "sha256": "C462940B976C54A5D2985D7F9A645CA3C6AF6DE0E07483DE04976A624ECAA91F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.h",
+      "sha256": "0A0CEE4AA52D2F09355A987060E94470FD68CEE2051324C7672C78C64EB71EC8"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAI.cpp",
+      "sha256": "5F563EA4C449D4604FA860FA5BC8357C7188F64B07285DD0C2A9C8F7F855EC75"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAITests.cpp",
+      "sha256": "E4F817929C189FB6382D0D1179325C5EE5B4D19AA8C7819F9DA6BDB80F4C64EF"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingTests.cpp",
+      "sha256": "2344C045187217CD8D0A691A326879090A6258D3F866C789C083451E433B588B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+      "sha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+      "sha256": "629C38899A45C8CD81FBEAE329E79D20564DFF0E44E1F561885C37E88AB4360F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+      "sha256": "96539BFE14AAE2F51B5E9FA06A826CE11D18476C4D32D9B14148A8D4C999C4F6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+      "sha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.Build.cs",
+      "sha256": "63E9E9CBFFC90DDB104B812490CE69828F4205999EE777AFE1922204018A081B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.cpp",
+      "sha256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2-fixtures.json",
+      "sha256": "931AB191B9D5AEC11DA47250D118C146EE2D8AB3CB0207F4D130117B6C7AEB02"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2.json",
+      "sha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/catalog.json",
+      "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/combat-fixtures.json",
+      "sha256": "74FF6ED84F3AF77216A35BC19CC3D1D6E46AA0977E763AC6A8CB2BED03E2665F"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/combat-sources.json",
+      "sha256": "EA0ED55006340615DE6A5647A488EAF13397BD134B8ACF159C415684F52231F0"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-long-v1.json",
+      "sha256": "D123042C59D3C0EAB93D83C806481B10513743DDF8BD0B4B8ABB2D888AB17B19"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-v1.json",
+      "sha256": "CF3EA86611F9F0BB29879B15100C84C8F57BE06E87D88B4E2CAA20F1EA24A799"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/exercises-v1.json",
+      "sha256": "28CE53E5D3E30184A1B41D4E13E617B5EDDA64ACC9FA9000E10BED35A1AC3C0A"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/profile-fixtures.json",
+      "sha256": "1F3217F2C73291E1A9051F329AEC6C55514C106A2CA6BCF92BCCB0C494C91DA8"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/sources.json",
+      "sha256": "5F4ED1F985C0F6330CFFF4CF4433A022DCC546520543FD94E839FBEE1913AF42"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v1.json",
+      "sha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v2.json",
+      "sha256": "B16376A155ADCAE50796B9DFC85A0EAE459238C38C41AFECBD9C17295999A763"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v3.json",
+      "sha256": "33C4079D54AE2334282D34DFA3059CDE900E1B81BF9E669298F23E3FB484F1F7"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v4.json",
+      "sha256": "C143C4E35AC9B155801BDE9582699FA93DB1D81BFF3E09E043ED1BF9BFAAF94C"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "automation01-launch.json",
+      "sha256": "5DE5E3FD91321044FA83C67E623750D9CF9F26386AA03D2E7E099F79FECD54EC"
+    },
+    {
+      "path": "automation01.txt",
+      "sha256": "EBE287647CB83AEDA38D5706D620F0430FDAA7750FAF42A45D165FD769D71850"
+    },
+    {
+      "path": "baseline01-launch.json",
+      "sha256": "D1CCCE03D67C6F6F6170124E4E3960457EA8E1FA7587F9077F4BC382EE3FBC23"
+    },
+    {
+      "path": "baseline01.txt",
+      "sha256": "3BD3DAAF585999D67A282C43586352E2C5BBB33116DD355FF3EB51D99B504648"
+    },
+    {
+      "path": "build01.txt",
+      "sha256": "E43AF49DCB8C5FABE4C703F30A6D26416FE0DE4211FF4AF436801EF1EC54892D"
+    },
+    {
+      "path": "build02.txt",
+      "sha256": "06CBBC2547F7384719911766C5D92CEB602B5BF4D2E487771FE6A649E9E82919"
+    },
+    {
+      "path": "build03.txt",
+      "sha256": "00768DDF0EC179241C273DF625DF9867BEE4BE0AAE167C36F0B53550DA1459E3"
+    },
+    {
+      "path": "build04.txt",
+      "sha256": "143E57E399C88CCC6D99B668B1633B16AEC0598CB8F09318088189AE642CDC64"
+    },
+    {
+      "path": "build05.txt",
+      "sha256": "5FC943A8ED024E0F5CDC14D8490DD83A5EE1193D66A3D976FEE82535D45502A3"
+    },
+    {
+      "path": "build06.txt",
+      "sha256": "20BD7152079558C93F53948FC4430D982E09D357819F4D9F72EB0BB1D45CB63C"
+    },
+    {
+      "path": "source-binding.json",
+      "sha256": "1A07CEF530EBF41E77E1ADB83F8FEC33BE124078411A29641988C1E3F7D82CD1"
+    },
+    {
+      "path": "visible01-launch.json",
+      "sha256": "25899F594019ABF1A5CD7C06D7B8F605A6A4B812AE66CBB3FC8E66F8F2EFD68A"
+    },
+    {
+      "path": "visible01.txt",
+      "sha256": "B5AAF60EB4F1BA8CD7ABBA39BEAAFC97CE36102330FEE1B76B4A4A8BA1A7C27E"
+    },
+    {
+      "path": "visible02-launch.json",
+      "sha256": "8DBF29C438D19F64ECEB639556420D8285580256660A5A5F21BCDBE16AFEFF6B"
+    },
+    {
+      "path": "visible02.txt",
+      "sha256": "4B3157536B3B4C7B9F27FED45673F393F014886EA2F994310438BB79F6817F4F"
+    },
+    {
+      "path": "visible03-launch.json",
+      "sha256": "E58AE5674215C206A2E2450C24BE2263F6D377ABE1F49EA08264AC3C66CE9D2B"
+    },
+    {
+      "path": "visible03.txt",
+      "sha256": "514D06F42696F4A932794E4F0044056C1ECBE21FAAFD993D25CE532A9F986162"
+    },
+    {
+      "path": "visible04-launch.json",
+      "sha256": "56C5F5B4EBB4AEE5A41C011867DBE412341E7B71315F789F0FE52378003C02F2"
+    },
+    {
+      "path": "visible04.txt",
+      "sha256": "A58A1ABFB72F034CB4DD0A9EDC8140281DFE97C0CD0BB0B76C081D303C64B976"
+    },
+    {
+      "path": "visible05-launch.json",
+      "sha256": "8955CDC384B3B9D0AB674A7FD970BE1DFB16DD4A17FE636C793804FF3BDE45FA"
+    },
+    {
+      "path": "visible05.txt",
+      "sha256": "15DD23E4005386BA2B61D936B192B4715B36150644634C9098936770F7CF4AAE"
+    },
+    {
+      "path": "visible06-launch.json",
+      "sha256": "8C85FDC949233F2339A56591E758B2B6633A284266D1773E8A9977040D8563F8"
+    },
+    {
+      "path": "visible06.txt",
+      "sha256": "677D1D684D57CE64894FF34C4B0687BF4057B484DB76F04ABF9FB4C727B1D082"
+    },
+    {
+      "path": "visible07-launch.json",
+      "sha256": "A9D05F412E4AB0E0065E7A311ED2C377EB853DE4819E8610C55C45D90F676EF2"
+    },
+    {
+      "path": "visible07.txt",
+      "sha256": "26C14ED717ACE47D546F927233BE6BBD24BE799ACC1C46A146EDDEDD0C4DC8D5"
+    },
+    {
+      "path": "visible08-launch.json",
+      "sha256": "F65FE1460670F79AFAE7D963BC4D60FB4A61C8FAB760191B78D94EED9750D5FD"
+    },
+    {
+      "path": "visible08.txt",
+      "sha256": "38FA5CE477107974499C593FAA22A10109C7A30A53A184DB80788723763B2223"
+    },
+    {
+      "path": "visible09-launch.json",
+      "sha256": "90628B74BD105F5DC463E3B194F601C7A716650F4035BA3A7F2EDE63E1DF7016"
+    },
+    {
+      "path": "visible09.txt",
+      "sha256": "A4946B949AF65A966E387C2B6F2235F1CDCF15939566DE19662F1942CC0E613B"
+    },
+    {
+      "path": "web-build01.txt",
+      "sha256": "0699B65C4C3C718E197DC666E8B6C4DC8297F0F543B6757D00AC1C8BA1799510"
+    },
+    {
+      "path": "automation01/index.json",
+      "sha256": "D768BF955E57D8783F0151E26AFC1EDFAB3EC591000439008216A77B220B0648"
+    },
+    {
+      "path": "baseline01/index.json",
+      "sha256": "F3238753C4C816BAC0C478DF728A0AF79BA26BD805BE4E5ADE14C28FDEE4E104"
+    },
+    {
+      "path": "visible01/exercise-cover-pass-core.json",
+      "sha256": "7F1AF0EBA00EED7129AA8C4F77B1BF672D99758763991E664534E1C4EBDA042C"
+    },
+    {
+      "path": "visible01/exercise-cover-pass-summary.json",
+      "sha256": "74B7761B045E9E5159C9B7936A875F4E0207CBC6CFBDF8A3D6C22CCE95D07FEA"
+    },
+    {
+      "path": "visible01/exercise-cover-pass-trace.json",
+      "sha256": "7108A5EA52F8757D83EF133CE8DE78C669E9EBDA743E049E9AF405FD2F03F29E"
+    },
+    {
+      "path": "visible01/exercise-cover-pass.png",
+      "sha256": "F9C8757F70B14270E679FB1B90845443E80952B88F58043687D2569070C2C61B"
+    },
+    {
+      "path": "visible01/exercise-escape-pass-core.json",
+      "sha256": "642F1D09ED6952D135A048EDB8096B89E2CD22FE359BAEA48D95A80AC8943542"
+    },
+    {
+      "path": "visible01/exercise-escape-pass-summary.json",
+      "sha256": "88E52981399835841A9C4AC2111B2CF712B5D7AA733B24695B7D7762D8CEDB56"
+    },
+    {
+      "path": "visible01/exercise-escape-pass-trace.json",
+      "sha256": "8A98B61CEE9F47843D19192451B859BD219AA55B4981BC0BD62FDF89CFF91D14"
+    },
+    {
+      "path": "visible01/exercise-escape-pass.png",
+      "sha256": "402A1914907BCB63C1115BA31481CFEC8AB8A64074D7F96709810CC710633EDC"
+    },
+    {
+      "path": "visible01/exercise-incomplete-core.json",
+      "sha256": "4EE5703C58F58A8DB120CF16CC91E873900A632652760C4ED80BD218E15776A4"
+    },
+    {
+      "path": "visible01/exercise-incomplete-summary.json",
+      "sha256": "81033DAF2044F9111D0CA6D70617EA7D224192801E93423BD559BEFDD71C6AB1"
+    },
+    {
+      "path": "visible01/exercise-incomplete-trace.json",
+      "sha256": "3008192E48207632236CD2ADEFE25E7D57C61D843FBA322925992919924E58D1"
+    },
+    {
+      "path": "visible01/exercise-incomplete.png",
+      "sha256": "60599BCEA01AED6B9817D5579814BE8750135AF2B6D8FDB5F59DEF59B3392189"
+    },
+    {
+      "path": "visible01/exercise-interrupt-pass-core.json",
+      "sha256": "B46C19A54B5F6778C149502355B87385AB25CF8D30EAB90C25AFE1AED5E2F392"
+    },
+    {
+      "path": "visible01/exercise-interrupt-pass-summary.json",
+      "sha256": "5D7484627F9D29E83FD5B52DA8BCC09EE272BDBC978711C6E9388D5F91244444"
+    },
+    {
+      "path": "visible01/exercise-interrupt-pass-trace.json",
+      "sha256": "16D9CAD3850A304A38EE8989318D7A2F2A6F425E26D674584A415CC73A542930"
+    },
+    {
+      "path": "visible01/exercise-interrupt-pass.png",
+      "sha256": "0016EA1996F37ADCFDC352E4A4FB0E719FF0F37299F5692F722DF48FD2AB61B8"
+    },
+    {
+      "path": "visible01/exercise-scaled-selection-core.json",
+      "sha256": "E5B18F3B2D817F08B5CEB2C7008508713D5C3865F62FCCAD881F152D790FF417"
+    },
+    {
+      "path": "visible01/exercise-scaled-selection-summary.json",
+      "sha256": "D76D8B3A015126781C08B3C9AC435891C1D630E6E66987922907D64CB0076DB1"
+    },
+    {
+      "path": "visible01/exercise-scaled-selection-trace.json",
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "visible01/exercise-scaled-selection.png",
+      "sha256": "763C4A10132C04481B9C0CD8AE9483165742835007AEFA1AF3EE5D8F3E193081"
+    },
+    {
+      "path": "visible01/index.json",
+      "sha256": "99D1C9468F8D1FD32FA4B08833BFFD38BEACEEE3A79B47BFD899FB64E47FC791"
+    },
+    {
+      "path": "visible02/exercise-failure-core.json",
+      "sha256": "8C0ACC05A51EC9A4673E15DE5924C453DE9E06624086F30C6ED46FC3FA645ADD"
+    },
+    {
+      "path": "visible02/exercise-failure-summary.json",
+      "sha256": "0BC93A9191391585E2C4BEFE493B704E96569FE5DA50E2D28412608A44A5F4CA"
+    },
+    {
+      "path": "visible02/exercise-failure-trace.json",
+      "sha256": "A6714B6CDF2AB2A57A56FB6AFD1D35B94EE0FA81876629B9BC884E03189337BC"
+    },
+    {
+      "path": "visible02/exercise-failure.png",
+      "sha256": "C73CAA29F429F9B544C1BD25CBEEC55D6DAA642794F31CD225AB76DC959F8A23"
+    },
+    {
+      "path": "visible02/exercise-incomplete-core.json",
+      "sha256": "51970618A33CAEF9D4491FC5042486D5B674A0ECFACA191EC7D1CC5D3F87D1F1"
+    },
+    {
+      "path": "visible02/exercise-incomplete-summary.json",
+      "sha256": "6B5FB44BA58C9AF25FD5AC9C2A0383FC72DA52B3668587649E9463007856C0A8"
+    },
+    {
+      "path": "visible02/exercise-incomplete-trace.json",
+      "sha256": "5D4BAB0BAC2656D6827482CDDBE20BF43D965CA64A64A89C85688D93BA67D339"
+    },
+    {
+      "path": "visible02/exercise-incomplete.png",
+      "sha256": "B1BF38D489B308542F04376B20952000266B42B05DDE859520DB9239FF4BD6C6"
+    },
+    {
+      "path": "visible02/index.json",
+      "sha256": "56213F9B157D6C5775399E46AACA8B592B83A5BFB1243588A66FF2B4437630C5"
+    },
+    {
+      "path": "visible03/exercise-cover-result-core.json",
+      "sha256": "7F1AF0EBA00EED7129AA8C4F77B1BF672D99758763991E664534E1C4EBDA042C"
+    },
+    {
+      "path": "visible03/exercise-cover-result-summary.json",
+      "sha256": "74B7761B045E9E5159C9B7936A875F4E0207CBC6CFBDF8A3D6C22CCE95D07FEA"
+    },
+    {
+      "path": "visible03/exercise-cover-result-trace.json",
+      "sha256": "7108A5EA52F8757D83EF133CE8DE78C669E9EBDA743E049E9AF405FD2F03F29E"
+    },
+    {
+      "path": "visible03/exercise-cover-result.png",
+      "sha256": "A8A732C3322181BF81042662303B56732A886C7245B4A3750D76BBB53B51BD37"
+    },
+    {
+      "path": "visible03/exercise-escape-result-core.json",
+      "sha256": "642F1D09ED6952D135A048EDB8096B89E2CD22FE359BAEA48D95A80AC8943542"
+    },
+    {
+      "path": "visible03/exercise-escape-result-summary.json",
+      "sha256": "88E52981399835841A9C4AC2111B2CF712B5D7AA733B24695B7D7762D8CEDB56"
+    },
+    {
+      "path": "visible03/exercise-escape-result-trace.json",
+      "sha256": "8A98B61CEE9F47843D19192451B859BD219AA55B4981BC0BD62FDF89CFF91D14"
+    },
+    {
+      "path": "visible03/exercise-escape-result.png",
+      "sha256": "71CFF0595F3E33BFBA80FD45A3FE25D6C62B692D498249E37E6E01162998506C"
+    },
+    {
+      "path": "visible03/exercise-incomplete-core.json",
+      "sha256": "E5009E4CC5D19B65EF7637986A799D0F8FF08AE653FF1D7D7F5D8D2AD876D083"
+    },
+    {
+      "path": "visible03/exercise-incomplete-summary.json",
+      "sha256": "6EF4B0DF3CCABB123F31B9A18A13E0B6411F69970ECEFD7E0CB686D3713CBA6A"
+    },
+    {
+      "path": "visible03/exercise-incomplete-trace.json",
+      "sha256": "478122BCF730768FDB35EC2116BEA0C1F00444C099259312ACB61AFFEC7C7300"
+    },
+    {
+      "path": "visible03/exercise-incomplete.png",
+      "sha256": "8636E0C357F8B586ACCCD7D53CD3642CFECCFF0BC09B5274C3812F50A55BEE11"
+    },
+    {
+      "path": "visible03/exercise-interrupt-result-core.json",
+      "sha256": "D8507E490CA0BB7F87798CDD7919469DA0DCB56E2EE42086567D440C185098A4"
+    },
+    {
+      "path": "visible03/exercise-interrupt-result-summary.json",
+      "sha256": "00BE4F4D6AF9C310275A7FD9D9C70179BFFB495FA811E1BED44AACAFDEF9B800"
+    },
+    {
+      "path": "visible03/exercise-interrupt-result-trace.json",
+      "sha256": "421740C3364E2B2D3F7FC604F2DAA108AEADA9D60428D93BA45FF7917867CCE7"
+    },
+    {
+      "path": "visible03/exercise-interrupt-result.png",
+      "sha256": "A52B9D48295E2768EE1D9633A85BAB06C88CA603D854F70690428C99A5C4F906"
+    },
+    {
+      "path": "visible03/exercise-scaled-selection-core.json",
+      "sha256": "E5B18F3B2D817F08B5CEB2C7008508713D5C3865F62FCCAD881F152D790FF417"
+    },
+    {
+      "path": "visible03/exercise-scaled-selection-summary.json",
+      "sha256": "D76D8B3A015126781C08B3C9AC435891C1D630E6E66987922907D64CB0076DB1"
+    },
+    {
+      "path": "visible03/exercise-scaled-selection-trace.json",
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "visible03/exercise-scaled-selection.png",
+      "sha256": "130FCB8C1D4B979837D5295B363C5025D6B575A2C05E0B70A6EC3CC3BFFEE4DB"
+    },
+    {
+      "path": "visible03/index.json",
+      "sha256": "263D4AEC172869BA0D351A54E9FF42FEC897547394098487363AEE461E5D8647"
+    },
+    {
+      "path": "visible04/index.json",
+      "sha256": "1E2C1B4FAC97D14B8AD391ACF29BB160AAC51695461B64507F902DB293FE9054"
+    },
+    {
+      "path": "visible05/EscapeValue-blocked.json",
+      "sha256": "B70904A465223A9602BDCAC5EB535B1D28A514D66443FF8E079B0FBFE9F6DD77"
+    },
+    {
+      "path": "visible05/EscapeValue-blocked.png",
+      "sha256": "F5DC4D57A1FA46D60CAFCA272AA5A8E5B3D76203584D30B24C430CC837D3A246"
+    },
+    {
+      "path": "visible05/EscapeValue-core.json",
+      "sha256": "AFBC326CAB7AEB638CB485A6BB3B9CB9032234262F1BBFEC86162CC8EE0FEF5B"
+    },
+    {
+      "path": "visible05/EscapeValue-short.json",
+      "sha256": "3C1F7B6FD069DDA572EBA34CDEE56632D38DF7029175A616A53228AA8DDF29FD"
+    },
+    {
+      "path": "visible05/EscapeValue-short.png",
+      "sha256": "C450466DCCE0E33857B2E0E8F082D5809E81DCCE71A83189A1FCC5D84B1A2E41"
+    },
+    {
+      "path": "visible05/EscapeValue-success.json",
+      "sha256": "0A829FBCFF3C421449EEBE1C4435E844786FC1C6BAE780217E8C3771C0892E5A"
+    },
+    {
+      "path": "visible05/EscapeValue-success.png",
+      "sha256": "AF3E99436898C17AAA9C56310D514A62899B2D7793B4B838115DE57FDC0F3F23"
+    },
+    {
+      "path": "visible05/EscapeValue-trace.json",
+      "sha256": "024AB8D361D2DB40DF252A6428B7C4A866281B2082B1D2FF9150B40D55359658"
+    },
+    {
+      "path": "visible05/index.json",
+      "sha256": "E360EB57D2ADDD6E4BEDFE78CE95FB8356CA39CF1760465603F35EFEB87694CF"
+    },
+    {
+      "path": "visible06/index.json",
+      "sha256": "E65D326F7AC953B0DECD1B06463B8B71EF558A8F31BDE7ACCA96BCAE229C60C3"
+    },
+    {
+      "path": "visible07/index.json",
+      "sha256": "EFF2CF844DE7B083A25F17C14D2DEA17E5112FAFF7AFD46307F9AD1E4C4CA943"
+    },
+    {
+      "path": "visible07/MageStatus-cover-position.json",
+      "sha256": "7E940D820105D73EB88C1AE40E5750F99845B7C28836091A27FB90407B8D7393"
+    },
+    {
+      "path": "visible07/MageStatus-cover-recover.json",
+      "sha256": "FF3B907AB30B21B438C97D34A20D375AF87392B059AA028D77982E09B45A1833"
+    },
+    {
+      "path": "visible07/MageStatus-cover-recover.png",
+      "sha256": "3C98825D4D84D49447031335FD89E5475B0D44008625800F399AC546EF20D1C8"
+    },
+    {
+      "path": "visible07/MageStatus-cover-trace.json",
+      "sha256": "D7A828A021B47AE5F9B6FA33C8098DD8E746F0216E729BB45C5EBDB10B130701"
+    },
+    {
+      "path": "visible07/MageStatus-no-los.json",
+      "sha256": "1054CDD9BC9B60B1E68691318E9F2255961D092D834155AE3C77731035E3D2E5"
+    },
+    {
+      "path": "visible07/MageStatus-no-los.png",
+      "sha256": "68A5A71DBEB66DE527E1585F831C6C5F397C01A514459BF7AB530CE8929480E7"
+    },
+    {
+      "path": "visible07/MageStatus-no-target.json",
+      "sha256": "C3EB9CC301AEF53FC44BD0FDBAC2D334CA52B3700789B3662C292F0F7835F7FA"
+    },
+    {
+      "path": "visible07/MageStatus-no-target.png",
+      "sha256": "11C7DFB7AA08A649238A371A5D2B73C19820D6CD496D181A88B10035C303B399"
+    },
+    {
+      "path": "visible07/MageStatus-recovered.json",
+      "sha256": "DFA0EACEDC2C4480E9A8197993E1916D6C3CE3225BC9764399F4EE5EE79C7550"
+    },
+    {
+      "path": "visible07/MageStatus-recovered.png",
+      "sha256": "74E33E7CE940276BEDF5465EA48FBFB68138894D082AB20B72A502F2CC90F9C4"
+    },
+    {
+      "path": "visible07/MageStatus-resource.json",
+      "sha256": "477FBB987B2B91769DC0F41D546C1791E2DA0EB77A3ABFFD47A38BFE5F39C158"
+    },
+    {
+      "path": "visible07/MageStatus-resource.png",
+      "sha256": "115F56A325D32DE2526EC2552CC2D5933119C3305883FF7DAF43BA7115271E46"
+    },
+    {
+      "path": "visible08/index.json",
+      "sha256": "920E99778085800D6816D7D74E01ABE6BBF6176F1FB1E7B09AF17151C5B24768"
+    },
+    {
+      "path": "visible08/V2Dodge.png",
+      "sha256": "8CC3C3AF0C3B81D787A931B7247E344F394F3D39BCDAC6FAF165E3D7E40D4BF8"
+    },
+    {
+      "path": "visible08/V2Parry.png",
+      "sha256": "9FED0D7831515CFF46977BED79D30A028F103F41FDADDD1205BE89E2BA316E16"
+    },
+    {
+      "path": "visible08/V2SceneAttacks.json",
+      "sha256": "E277F52EFE092F35FAA66B9F7D087B5D778278BA66977C1F56F3F4805A46664B"
+    },
+    {
+      "path": "visible08/V2SceneSnapshot.json",
+      "sha256": "9F1E3CAD7185C556DD12CB9CBB421387298AA1582BCE6818904E734B6CF6DA49"
+    },
+    {
+      "path": "visible08/V2SceneTraining.json",
+      "sha256": "965FC35061C6FD51BBC2C10D832E4CAE4781B31121CB285D5E95379CD19932C8"
+    },
+    {
+      "path": "visible09/exercise-cover-result-core.json",
+      "sha256": "7F1AF0EBA00EED7129AA8C4F77B1BF672D99758763991E664534E1C4EBDA042C"
+    },
+    {
+      "path": "visible09/exercise-cover-result-summary.json",
+      "sha256": "74B7761B045E9E5159C9B7936A875F4E0207CBC6CFBDF8A3D6C22CCE95D07FEA"
+    },
+    {
+      "path": "visible09/exercise-cover-result-trace.json",
+      "sha256": "7108A5EA52F8757D83EF133CE8DE78C669E9EBDA743E049E9AF405FD2F03F29E"
+    },
+    {
+      "path": "visible09/exercise-cover-result.png",
+      "sha256": "7412985AE52828BC6592E6E2087933D38CCD6BA60A69818DD76684CD54B690EE"
+    },
+    {
+      "path": "visible09/exercise-escape-result-core.json",
+      "sha256": "642F1D09ED6952D135A048EDB8096B89E2CD22FE359BAEA48D95A80AC8943542"
+    },
+    {
+      "path": "visible09/exercise-escape-result-summary.json",
+      "sha256": "88E52981399835841A9C4AC2111B2CF712B5D7AA733B24695B7D7762D8CEDB56"
+    },
+    {
+      "path": "visible09/exercise-escape-result-trace.json",
+      "sha256": "A624CF69BEBA738A0B06BC2923103A2BF6B6D562B75174063E84A7A3A2BFFC86"
+    },
+    {
+      "path": "visible09/exercise-escape-result.png",
+      "sha256": "736241BA333A23AB1D23C75D00080349E44EABAE1194429FC415BCD036CEABCC"
+    },
+    {
+      "path": "visible09/exercise-incomplete-core.json",
+      "sha256": "E5009E4CC5D19B65EF7637986A799D0F8FF08AE653FF1D7D7F5D8D2AD876D083"
+    },
+    {
+      "path": "visible09/exercise-incomplete-summary.json",
+      "sha256": "6EF4B0DF3CCABB123F31B9A18A13E0B6411F69970ECEFD7E0CB686D3713CBA6A"
+    },
+    {
+      "path": "visible09/exercise-incomplete-trace.json",
+      "sha256": "478122BCF730768FDB35EC2116BEA0C1F00444C099259312ACB61AFFEC7C7300"
+    },
+    {
+      "path": "visible09/exercise-incomplete.png",
+      "sha256": "89967C5DA62480E49B05854C5448EFFF157E986700952137D370E3FC042884B9"
+    },
+    {
+      "path": "visible09/exercise-interrupt-result-core.json",
+      "sha256": "D8507E490CA0BB7F87798CDD7919469DA0DCB56E2EE42086567D440C185098A4"
+    },
+    {
+      "path": "visible09/exercise-interrupt-result-summary.json",
+      "sha256": "00BE4F4D6AF9C310275A7FD9D9C70179BFFB495FA811E1BED44AACAFDEF9B800"
+    },
+    {
+      "path": "visible09/exercise-interrupt-result-trace.json",
+      "sha256": "736259A13D70E5944EB4E9209036393EC397DC7D51243CEF0A131A3963B0EFBD"
+    },
+    {
+      "path": "visible09/exercise-interrupt-result.png",
+      "sha256": "97478588C9553F4878F2348F8CDAC0FF525B6C03365C0C4F0853A33DE26F1BA5"
+    },
+    {
+      "path": "visible09/exercise-scaled-selection-core.json",
+      "sha256": "9671ABC63995A230354BADEE273CB01555827C3DB1EC8FF965F2F075F1FFB329"
+    },
+    {
+      "path": "visible09/exercise-scaled-selection-summary.json",
+      "sha256": "D76D8B3A015126781C08B3C9AC435891C1D630E6E66987922907D64CB0076DB1"
+    },
+    {
+      "path": "visible09/exercise-scaled-selection-trace.json",
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "visible09/exercise-scaled-selection.png",
+      "sha256": "CB2303D346357DD50C493DACC40F1C6F92E75BE4CA17CAC5EFEDE08D636C6364"
+    },
+    {
+      "path": "visible09/index.json",
+      "sha256": "544D3A38AC31D83E70390E69552FAB5C60B0D37DFFF23E987B07A14528117414"
+    },
+    {
+      "path": "visible02/shared-world-evidence/ControlsMoving.png",
+      "sha256": "8C41D1A782B87E8769ADBBFEBE494190CA82648E35B088539678BFB62AE7215A"
+    },
+    {
+      "path": "visible02/shared-world-evidence/provenance.json",
+      "sha256": "E8D6F2673134DB5CD867977BA9D3CAF964A053DFA7546369E7E10BFA025A7CF6"
+    }
+  ],
+  "limitations": [
+    "Scripted visible UE; no natural OS input claim",
+    "No audible-output or FPS PASS",
+    "Combined UI suite remains FAIL; regression suites use fresh game processes",
+    "Remote CI and clone/merge are separate delivery gates"
+  ]
+}

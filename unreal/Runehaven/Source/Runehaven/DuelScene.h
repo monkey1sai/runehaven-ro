@@ -4,6 +4,7 @@
 #include "InputCoreTypes.h"
 #include "DuelCombat.h"
 #include "DuelTraining.h"
+#include "DuelExercise.h"
 #include "DuelScene.generated.h"
 
 class AForestController;
@@ -80,6 +81,10 @@ public:
     FString SkillBlockReason(const FString& Key) const;
     FString SkillStatus(const FString& Key) const;
     static FString SkillStatusLabel(const FString& Reason);
+    int32 ExerciseMode=0;
+    FString ExerciseName() const;
+    FString ExerciseHint() const;
+    FString ExerciseSnapshot() const{return Exercise.Snapshot();}
 private:
     friend class FSceneTerminalCommand;
     friend class FSceneV2Command;
@@ -89,6 +94,12 @@ private:
     friend class FLongDuelCommand;
     friend class FMageStatusCommand;
     friend class FEscapeValueCommand;
+    friend class FExerciseSceneCommand;
+    const FDuelExerciseDefinition* ExerciseDefinition() const;
+    void ObserveExercise(int32 Index);
+    void CycleExercise();
+    TSharedPtr<const FDuelExerciseBook> ExerciseBook;
+    FDuelExercise Exercise;
     FString Issue(const FString& Actor,const FString& Key);
     void Refresh();
     void ConsumeEvents();

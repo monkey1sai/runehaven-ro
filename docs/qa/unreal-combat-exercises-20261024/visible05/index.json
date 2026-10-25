@@ -1,0 +1,57 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "B3460EEA48B3B5FC90CF88A849543356",
+			"instanceName": "DESKTOP-7VF1E3D-49804",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.24-10.24.57",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 12.402776718139648,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "EscapeValue",
+			"fullTestPath": "Runehaven.Scene.EscapeValue",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"B3460EEA48B3B5FC90CF88A849543356"
+			],
+			"duration": 12.402776718139648,
+			"dateTime": "2026.10.24-10.24.44",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Resume after screenshot: paused=1 clock=566 status=Tab / click selects - F10 tactical AI, F6 fixed practice",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.24.49"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

@@ -1,0 +1,661 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "7FA2EE4A474DDD8F1FC86EBB0675D410",
+			"instanceName": "DESKTOP-7VF1E3D-12568",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.24-10.15.42",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 4,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 144.93315124511719,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MouseControls",
+			"fullTestPath": "Runehaven.Forest.MouseControls",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"7FA2EE4A474DDD8F1FC86EBB0675D410"
+			],
+			"duration": 8.7050437927246094,
+			"dateTime": "2026.10.24-10.13.17",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav diagnostic main=RecastNavMesh-Forest building=0 center=1 at=X=-0.000 Y=-0.000 Z=10.000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.19"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Broad nav projection 1 at=X=-0.000 Y=-0.000 Z=10.000 paused=0 default=Forest",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.19"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav actor RecastNavMesh-Forest config=Forest radius=40.0 height=180.0 registered=1 runtime=2 tiles=48",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.19"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Nav polygons=177 bounds=IsValid=true, Min=(X=-1976.000 Y=-1976.000 Z=10.000), Max=(X=1976.000 Y=1976.000 Z=100.000) mainEligible=1",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.19"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Arrival distance 12.14 cm; status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.19"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Quarter orbit actual P=-55.000000 Y=-135.000000 R=0.000000; initial P=-55.000000 Y=135.000000 R=-0.000000",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.20"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Full orbit actual P=-55.000000 Y=135.000000 R=0.000000; offset error 0.0000 cm",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.21"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour SM_Oak_02_Instance_003: 5 points, 835.8 cm, direct sweep blocked by StaticMeshActor_308",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.23"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Detour final distance 13.25 cm, status Arrived",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.25"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EscapeValue",
+			"fullTestPath": "Runehaven.Scene.EscapeValue",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"7FA2EE4A474DDD8F1FC86EBB0675D410"
+			],
+			"duration": 3.8655755519866943,
+			"dateTime": "2026.10.24-10.13.26",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(195): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.28"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"EscapeValue-blocked\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.28"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Escape experiment loaded' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 216,
+					"timestamp": "2026.10.24-10.13.30"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Actual lateral path preview exists' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 218,
+					"timestamp": "2026.10.24-10.13.30"
+				}
+			],
+			"warnings": 0,
+			"errors": 2,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Exercises",
+			"fullTestPath": "Runehaven.Scene.Exercises",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"7FA2EE4A474DDD8F1FC86EBB0675D410"
+			],
+			"duration": 95.178840637207031,
+			"dateTime": "2026.10.24-10.13.30",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Native mode selection' to be 1, but it was 2.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneExerciseTests.cpp",
+					"lineNumber": 30,
+					"timestamp": "2026.10.24-10.13.33"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Cannot switch live exercise' to be 1, but it was 2.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneExerciseTests.cpp",
+					"lineNumber": 34,
+					"timestamp": "2026.10.24-10.13.33"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"exercise-incomplete\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.13.34"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Exercise acceptance failed phase=9 clock=45000 status=INCOMPLETE: Time expired before the objective",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneExerciseTests.cpp",
+					"lineNumber": 26,
+					"timestamp": "2026.10.24-10.15.05"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"exercise-failure\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.05"
+				}
+			],
+			"warnings": 0,
+			"errors": 3,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "MageStatus",
+			"fullTestPath": "Runehaven.Scene.MageStatus",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"7FA2EE4A474DDD8F1FC86EBB0675D410"
+			],
+			"duration": 15.200132369995117,
+			"dateTime": "2026.10.24-10.15.05",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Native F11 opts into experimental pressure' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 102,
+					"timestamp": "2026.10.24-10.15.08"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(198): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.08"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Live scene loads v4 policy' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 105,
+					"timestamp": "2026.10.24-10.15.08"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Cannot change policy during a live round' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 107,
+					"timestamp": "2026.10.24-10.15.08"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"MageStatus-no-target\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.09"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"MageStatus-no-los\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.10"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"MageStatus-resource\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.16"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Real stopped recovery is occluded in this fixed scenario' to be false.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 151,
+					"timestamp": "2026.10.24-10.15.17"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Actual AI cover route executed' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneAITests.cpp",
+					"lineNumber": 152,
+					"timestamp": "2026.10.24-10.15.17"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"MageStatus-cover-recover\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.17"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"MageStatus-recovered\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.19"
+				}
+			],
+			"warnings": 0,
+			"errors": 5,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "V2",
+			"fullTestPath": "Runehaven.Scene.V2",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"7FA2EE4A474DDD8F1FC86EBB0675D410"
+			],
+			"duration": 21.983562469482422,
+			"dateTime": "2026.10.24-10.15.20",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(201): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.23"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.23"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.25"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.26"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.28"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.29"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.31"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.32"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.34"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.35"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.37"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.38"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.40"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal partner basic' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 43,
+					"timestamp": "2026.10.24-10.15.41"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Fixed seed produces visible dodge' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 48,
+					"timestamp": "2026.10.24-10.15.42"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Fixed seed produces visible parry' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneV2Tests.cpp",
+					"lineNumber": 49,
+					"timestamp": "2026.10.24-10.15.42"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Visible UE scripted avoidance and pause controls; no natural OS or audible-output claim",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.24-10.15.42"
+				}
+			],
+			"warnings": 0,
+			"errors": 15,
+			"artifacts": []
+		}
+	]
+}
