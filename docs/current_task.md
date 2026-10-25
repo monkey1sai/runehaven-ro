@@ -8,11 +8,13 @@
 - [x] 固定72局v4輸入，重現219反制窗／82次shift，分開198完整與21截尾窗口。
 - [x] 補足最小唯讀觀測及因果時間表；probed／unprobed及歷史九欄完全一致，完整原始case／manifest保留。
 - [x] 證據不足以證明可合法持續反擊卻錯失的策略缺陷；交付診斷，Classic／v4與公式／成本／反應時間不變，不新增v5。
-- [ ] 確定性檢查、可見Unreal代表情境與受影響回歸、獨立審查、同head CI／完整還原、正常PR合併及main可達性。
+- [x] 最終DLL的31原生測試、72完整重現、52工具與Web build PASS；可見Unreal CounterWindows／三演練／劍士V2各1 Success，獨立最終來源及runtime ACCEPT。
+- [x] 精確內容head `afe81699b5023e3dd6fd8a296d764faac8998403` 276檔逐blob獨立ACCEPT，[PR13](https://github.com/monkey1sai/runehaven-ro/pull/13)三CI SUCCESS（run40203504707），完整3589 tracked／748 LFS／2378 raw／732003138 bytes還原及獨立重算PASS。
+- [ ] 本提交封存內容版本證據；最終文件head的CI／還原／獨立核對、正常合併與main可達性仍須讀回，完成前不進入片3。
 
 ## Handoff Note
 
-目前為片2執行入口。既有配置內容讀取拒絕未繞過，有效配置一致性未重新核實；沿用已載入工具及隔離引擎環境。觀測須記原事件／trace序號與行動前後階段，點時own-ready、完整資格、窗口內完成與實際傷害分層；資訊不足列UNKNOWN。先完成本片交付與真實引擎驗收才開始片3。PR12還原使用已核准 `D:\agyGame\.local\combat-exercises-restore-20261024-0f80bc0`，3321tracked／729LFS／2132raw／683505556bytes，獨立重算ACCEPT；收據保存在本session `.local/counter-window-delivery-20261025`。
+片2內容已通過精確版本審查、CI與還原，完整證據見[交付結果](qa/unreal-counter-window-20261025/delivery.md)及[獨立審查](qa/unreal-counter-window-20261025/review.md)。正式成長、獎勵與保存仍排除；Classic／v4未改，未證實持續合法的候選錯失。自然OS輸入、人耳、FPS仍NOT_RUN。既有配置內容讀取拒絕未繞過，有效配置一致性未重新核實；沿用已載入工具及隔離引擎環境。PR12已合併；PR13最終文件head與MERGED／main可達性須fresh讀回，收據保存在本session `.local/counter-window-delivery-20261025`。已核准還原目錄續用且無共享cache。共享main、未追蹤QA與依賴保留；沒有本輪破壞性清理授權，worktree保留由主控管理。先完成片2交付才開始片3。
 
 ---
 
