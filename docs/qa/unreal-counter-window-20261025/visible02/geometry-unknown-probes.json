@@ -1,0 +1,32 @@
+{
+	"samples": [
+		{
+			"sequence": 0,
+			"at": 300,
+			"coreCount": 0,
+			"trainingCount": 2,
+			"enemyVisible": false,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": null
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": null
+				}
+			},
+			"pending": null
+		}
+	],
+	"bindings":
+	{
+	}
+}

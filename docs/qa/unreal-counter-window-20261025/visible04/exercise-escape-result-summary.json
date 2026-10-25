@@ -1,0 +1,15 @@
+{
+	"exercise": "escape-counter",
+	"outcome": "pass",
+	"reason": "Escape gained space; spell counter landed in time",
+	"finishedAt": 2651,
+	"lastShiftGainCm": 399.77210869845976,
+	"counterUntil": 5640,
+	"recent": [
+		"0.64s  You cast-started shift",
+		"0.64s  Shift distance gain 399.8 cm",
+		"0.66s  You cast-started frost",
+		"2.65s  You damage frost",
+		"2.65s  Escape gained space; spell counter landed in time"
+	]
+}

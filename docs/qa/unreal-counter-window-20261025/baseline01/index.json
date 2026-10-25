@@ -1,0 +1,104 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "2694C0214C3083E6E31414BE02ECB235",
+			"instanceName": "DESKTOP-7VF1E3D-44004",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.25-14.12.25",
+	"succeeded": 5,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 1.4949127435684204,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "ClockAndRoute",
+			"fullTestPath": "Runehaven.AI.Adapter.ClockAndRoute",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"2694C0214C3083E6E31414BE02ECB235"
+			],
+			"duration": 1.069732666015625,
+			"dateTime": "2026.10.25-14.12.24",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "EscapeValue",
+			"fullTestPath": "Runehaven.AI.Adapter.EscapeValue",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"2694C0214C3083E6E31414BE02ECB235"
+			],
+			"duration": 0.37711641192436218,
+			"dateTime": "2026.10.25-14.12.25",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Exchange",
+			"fullTestPath": "Runehaven.AI.Adapter.Exchange",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"2694C0214C3083E6E31414BE02ECB235"
+			],
+			"duration": 0.011416599154472351,
+			"dateTime": "2026.10.25-14.12.25",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Observation",
+			"fullTestPath": "Runehaven.AI.Adapter.Observation",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"2694C0214C3083E6E31414BE02ECB235"
+			],
+			"duration": 0.018699899315834045,
+			"dateTime": "2026.10.25-14.12.25",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Contracts",
+			"fullTestPath": "Runehaven.Comparison.Contracts",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"2694C0214C3083E6E31414BE02ECB235"
+			],
+			"duration": 0.017947200685739517,
+			"dateTime": "2026.10.25-14.12.25",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

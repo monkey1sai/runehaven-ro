@@ -112,6 +112,10 @@ unreal/**/*.h text eol=lf
 unreal/**/*.cs text eol=lf
 unreal/**/*.uproject text eol=lf
 unreal/Runehaven/Config/DefaultGame.ini text eol=lf
+
+# Frozen native diagnosis evidence; preserve original bytes and LFS images.
+docs/qa/unreal-counter-window-20261025/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-counter-window-20261025/**/*.png filter=lfs diff=lfs merge=lfs -text
 tools/terrain/*.py text eol=lf
 tools/unreal/*.py text eol=lf
 tools/terrain/launch_unreal_forest.ps1 text eol=lf

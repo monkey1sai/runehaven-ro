@@ -1,0 +1,25 @@
+[
+	{
+		"at": 217,
+		"kind": "target",
+		"actor": "player",
+		"target": "enemy"
+	},
+	{
+		"at": 420,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "interrupt",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	}
+]

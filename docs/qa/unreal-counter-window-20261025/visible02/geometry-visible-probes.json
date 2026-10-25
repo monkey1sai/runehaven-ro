@@ -1,0 +1,62 @@
+{
+	"samples": [
+		{
+			"sequence": 0,
+			"at": 300,
+			"coreCount": 0,
+			"trainingCount": 2,
+			"enemyVisible": false,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": null
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": null
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 1,
+			"at": 400,
+			"coreCount": 0,
+			"trainingCount": 4,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "enable-basic",
+				"due": 600,
+				"perceivedAt": 300
+			}
+		}
+	],
+	"bindings":
+	{
+	}
+}

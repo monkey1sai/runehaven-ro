@@ -1,4 +1,24 @@
-# Current Task: PR11 合併與下一片規劃（2026-10-25）
+# Current Task: 反制後的有效反擊診斷（2026-10-25）
+
+## Objective / Plan / Context
+
+最新使用者要求「可push,合併，開始下一個切片」。規劃PR12已正常合併至main `6effceec24b9ea0c0f698c8f612a52f7f5ba2ddb`，同head三CI、獨立還原與文件審查ACCEPT，合併tree與驗證head一致。現在依[GDD24](gdd/24_counter_window_diagnosis_plan.md)執行片2，正式成長、XP、裝備卡片、獎勵和保存排除。
+
+- [x] 沿用本session專屬worktree，從已核對origin/main建立 `feat/counter-window-diagnosis-20261025`；共享checkout及既有未追蹤內容保留。
+- [x] 固定72局v4輸入，重現219反制窗／82次shift，分開198完整與21截尾窗口。
+- [x] 補足最小唯讀觀測及因果時間表；probed／unprobed及歷史九欄完全一致，完整原始case／manifest保留。
+- [x] 證據不足以證明可合法持續反擊卻錯失的策略缺陷；交付診斷，Classic／v4與公式／成本／反應時間不變，不新增v5。
+- [x] 最終DLL的31原生測試、72完整重現、52工具與Web build PASS；可見Unreal CounterWindows／三演練／劍士V2各1 Success，獨立最終來源及runtime ACCEPT。
+- [x] 精確內容head `afe81699b5023e3dd6fd8a296d764faac8998403` 276檔逐blob獨立ACCEPT，[PR13](https://github.com/monkey1sai/runehaven-ro/pull/13)三CI SUCCESS（run40203504707），完整3589 tracked／748 LFS／2378 raw／732003138 bytes還原及獨立重算PASS。
+- [ ] 本提交封存內容版本證據；最終文件head的CI／還原／獨立核對、正常合併與main可達性仍須讀回，完成前不進入片3。
+
+## Handoff Note
+
+片2內容已通過精確版本審查、CI與還原，完整證據見[交付結果](qa/unreal-counter-window-20261025/delivery.md)及[獨立審查](qa/unreal-counter-window-20261025/review.md)。正式成長、獎勵與保存仍排除；Classic／v4未改，未證實持續合法的候選錯失。自然OS輸入、人耳、FPS仍NOT_RUN。既有配置內容讀取拒絕未繞過，有效配置一致性未重新核實；沿用已載入工具及隔離引擎環境。PR12已合併；PR13最終文件head與MERGED／main可達性須fresh讀回，收據保存在本session `.local/counter-window-delivery-20261025`。已核准還原目錄續用且無共享cache。共享main、未追蹤QA與依賴保留；沒有本輪破壞性清理授權，worktree保留由主控管理。先完成片2交付才開始片3。
+
+---
+
+# Previous Task: PR11 合併與下一片規劃（2026-10-25）
 
 ## Objective / Plan / Context
 

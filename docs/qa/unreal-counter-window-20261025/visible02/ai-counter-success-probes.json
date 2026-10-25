@@ -1,0 +1,1189 @@
+{
+	"samples": [
+		{
+			"sequence": 0,
+			"at": 300,
+			"coreCount": 0,
+			"trainingCount": 2,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 1,
+			"at": 400,
+			"coreCount": 0,
+			"trainingCount": 4,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "enable-basic",
+				"due": 600,
+				"perceivedAt": 300
+			}
+		},
+		{
+			"sequence": 2,
+			"at": 500,
+			"coreCount": 0,
+			"trainingCount": 5,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "enable-basic",
+				"due": 600,
+				"perceivedAt": 300
+			}
+		},
+		{
+			"sequence": 3,
+			"at": 600,
+			"coreCount": 0,
+			"trainingCount": 6,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "enable-basic",
+				"due": 600,
+				"perceivedAt": 300
+			}
+		},
+		{
+			"sequence": 4,
+			"at": 700,
+			"coreCount": 0,
+			"trainingCount": 9,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 5,
+			"at": 800,
+			"coreCount": 0,
+			"trainingCount": 11,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "pressure-control-reserve",
+				"due": 1000,
+				"perceivedAt": 700
+			}
+		},
+		{
+			"sequence": 6,
+			"at": 900,
+			"coreCount": 0,
+			"trainingCount": 12,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "pressure-control-reserve",
+				"due": 1000,
+				"perceivedAt": 700
+			}
+		},
+		{
+			"sequence": 7,
+			"at": 1000,
+			"coreCount": 0,
+			"trainingCount": 13,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "pressure-control-reserve",
+				"due": 1000,
+				"perceivedAt": 700
+			}
+		},
+		{
+			"sequence": 8,
+			"at": 1100,
+			"coreCount": 1,
+			"trainingCount": 16,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 9,
+			"at": 1200,
+			"coreCount": 1,
+			"trainingCount": 17,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 10,
+			"at": 1300,
+			"coreCount": 1,
+			"trainingCount": 18,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 11,
+			"at": 1400,
+			"coreCount": 1,
+			"trainingCount": 19,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 12,
+			"at": 1500,
+			"coreCount": 1,
+			"trainingCount": 20,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 13,
+			"at": 1600,
+			"coreCount": 1,
+			"trainingCount": 21,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 14,
+			"at": 1700,
+			"coreCount": 1,
+			"trainingCount": 22,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 15,
+			"at": 1800,
+			"coreCount": 1,
+			"trainingCount": 23,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 16,
+			"at": 1900,
+			"coreCount": 1,
+			"trainingCount": 24,
+			"enemyVisible": true,
+			"resource": 1029,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 17,
+			"at": 2000,
+			"coreCount": 3,
+			"trainingCount": 25,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 18,
+			"at": 2100,
+			"coreCount": 3,
+			"trainingCount": 27,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 19,
+			"at": 2200,
+			"coreCount": 3,
+			"trainingCount": 33,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 20,
+			"at": 2300,
+			"coreCount": 3,
+			"trainingCount": 39,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 21,
+			"at": 2400,
+			"coreCount": 3,
+			"trainingCount": 45,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "gcd",
+					"admissionFirstReason": "gcd"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 22,
+			"at": 2500,
+			"coreCount": 3,
+			"trainingCount": 51,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 23,
+			"at": 2600,
+			"coreCount": 3,
+			"trainingCount": 58,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "pressure-counter-damage",
+				"due": 2800,
+				"perceivedAt": 2500
+			}
+		},
+		{
+			"sequence": 24,
+			"at": 2700,
+			"coreCount": 3,
+			"trainingCount": 64,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "pressure-counter-damage",
+				"due": 2800,
+				"perceivedAt": 2500
+			}
+		},
+		{
+			"sequence": 25,
+			"at": 2800,
+			"coreCount": 3,
+			"trainingCount": 70,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				},
+				"fire":
+				{
+					"ownReady": true,
+					"ownFirstReason": "",
+					"admissionFirstReason": ""
+				}
+			},
+			"pending":
+			{
+				"reason": "pressure-counter-damage",
+				"due": 2800,
+				"perceivedAt": 2500
+			}
+		},
+		{
+			"sequence": 26,
+			"at": 2900,
+			"coreCount": 4,
+			"trainingCount": 78,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 27,
+			"at": 3000,
+			"coreCount": 4,
+			"trainingCount": 84,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 28,
+			"at": 3100,
+			"coreCount": 4,
+			"trainingCount": 90,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 29,
+			"at": 3200,
+			"coreCount": 4,
+			"trainingCount": 96,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 30,
+			"at": 3300,
+			"coreCount": 4,
+			"trainingCount": 102,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 31,
+			"at": 3400,
+			"coreCount": 4,
+			"trainingCount": 108,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 32,
+			"at": 3500,
+			"coreCount": 4,
+			"trainingCount": 114,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 33,
+			"at": 3600,
+			"coreCount": 4,
+			"trainingCount": 120,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 34,
+			"at": 3700,
+			"coreCount": 4,
+			"trainingCount": 126,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 35,
+			"at": 3800,
+			"coreCount": 4,
+			"trainingCount": 132,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 36,
+			"at": 3900,
+			"coreCount": 4,
+			"trainingCount": 138,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 37,
+			"at": 4000,
+			"coreCount": 5,
+			"trainingCount": 144,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 38,
+			"at": 4100,
+			"coreCount": 5,
+			"trainingCount": 150,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 39,
+			"at": 4200,
+			"coreCount": 5,
+			"trainingCount": 156,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 40,
+			"at": 4300,
+			"coreCount": 5,
+			"trainingCount": 162,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 41,
+			"at": 4400,
+			"coreCount": 5,
+			"trainingCount": 168,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 42,
+			"at": 4500,
+			"coreCount": 5,
+			"trainingCount": 174,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 43,
+			"at": 4600,
+			"coreCount": 5,
+			"trainingCount": 180,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		},
+		{
+			"sequence": 44,
+			"at": 4700,
+			"coreCount": 5,
+			"trainingCount": 186,
+			"enemyVisible": true,
+			"resource": 879,
+			"policy": "RH-UE-TACTICS-v4",
+			"skills":
+			{
+				"frost":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				},
+				"fire":
+				{
+					"ownReady": false,
+					"ownFirstReason": "casting",
+					"admissionFirstReason": "casting"
+				}
+			},
+			"pending": null
+		}
+	],
+	"bindings":
+	{
+		"counter":
+		{
+			"key": "frost",
+			"reason": "pressure-counter-damage",
+			"planIndex": 51,
+			"executeIndex": 70,
+			"commandIndex": 71,
+			"castStartIndex": 3,
+			"castLaunchIndex": 5,
+			"effectIndex": 6,
+			"controlIndex": 2
+		}
+	}
+}

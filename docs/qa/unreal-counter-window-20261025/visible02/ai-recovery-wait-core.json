@@ -1,0 +1,229 @@
+{
+	"now": 5815,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 1942,
+			"resource": 1000,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": [
+				{
+					"group": "stun",
+					"level": 1,
+					"activeCount": 0,
+					"resetAt": 3345
+				}
+			]
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2333,
+			"resource": 29,
+			"gcdUntil": 4865,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/enemy/guard": 24282,
+				"rh:duel/v1/enemy/shift": 12300,
+				"rh:duel/v1/enemy/burst": 25314,
+				"rh:duel/v1/enemy/interrupt": 12332,
+				"rh:duel/v1/enemy/control": 15345,
+				"rh:duel/v1/enemy/fire": 3358,
+				"rh:duel/v1/enemy/frost": 5356
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 282,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/guard",
+			"targetId": "enemy"
+		},
+		{
+			"at": 282,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/guard",
+			"targetId": "enemy"
+		},
+		{
+			"at": 282,
+			"type": "modifier-applied",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/guard",
+			"targetId": "enemy",
+			"detail": "defense:0.5"
+		},
+		{
+			"at": 300,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/shift",
+			"targetId": "enemy"
+		},
+		{
+			"at": 300,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/shift",
+			"targetId": "enemy"
+		},
+		{
+			"at": 314,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/burst",
+			"targetId": "enemy"
+		},
+		{
+			"at": 314,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/burst",
+			"targetId": "enemy"
+		},
+		{
+			"at": 314,
+			"type": "modifier-applied",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/burst",
+			"targetId": "enemy",
+			"detail": "attack:1.5"
+		},
+		{
+			"at": 332,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/interrupt",
+			"targetId": "player"
+		},
+		{
+			"at": 332,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/interrupt",
+			"targetId": "player"
+		},
+		{
+			"at": 332,
+			"type": "interrupt-missed",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/interrupt",
+			"targetId": "player",
+			"detail": "no-interruptible-cast"
+		},
+		{
+			"at": 350,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/control",
+			"targetId": "player"
+		},
+		{
+			"at": 1345,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/control",
+			"targetId": "player"
+		},
+		{
+			"at": 1345,
+			"type": "control-applied",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/control",
+			"targetId": "player",
+			"detail": "stun:2000"
+		},
+		{
+			"at": 1865,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/fire",
+			"targetId": "player"
+		},
+		{
+			"at": 3282,
+			"type": "aura-removed",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/guard",
+			"targetId": "enemy",
+			"detail": "expired:defense:"
+		},
+		{
+			"at": 3345,
+			"type": "aura-removed",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/enemy/control",
+			"targetId": "player",
+			"detail": "expired:control:stun"
+		},
+		{
+			"at": 3358,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/fire",
+			"targetId": "player"
+		},
+		{
+			"at": 3358,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/fire",
+			"targetId": "player",
+			"detail": "274"
+		},
+		{
+			"at": 3365,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 5314,
+			"type": "aura-removed",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/burst",
+			"targetId": "enemy",
+			"detail": "expired:attack:"
+		},
+		{
+			"at": 5356,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 5356,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player",
+			"detail": "229"
+		}
+	]
+}

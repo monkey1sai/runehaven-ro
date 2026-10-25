@@ -62,6 +62,7 @@ void FDuelTraining::AIStep()
     {
         if(Ended())break;const auto* Found=Brains.Find(A);if(!Found)continue;const auto Brain=*Found;
         const auto O=Observation(A,*Tactics[A]);auto R=MakeShared<FJsonObject>();R->SetNumberField(TEXT("at"),Time());R->SetStringField(TEXT("kind"),TEXT("ai-observe"));R->SetStringField(TEXT("actor"),A);R->SetObjectField(TEXT("observation"),TrainingAI::Observe(O));Record(R);
+        if(AIProbe)AIProbe(A,O);
         const auto Before=Brain->Pending();const auto Due=Brain->Tick(O);
         if(!Brain->Fault().IsEmpty()){RuntimeFault=Brain->Fault();End();return;}
         const auto Planned=Brain->Pending();const auto Decision=Due?Due:!Before?Planned:TOptional<FDuelDecision>();

@@ -1,0 +1,121 @@
+[
+	{
+		"at": 282,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "guard",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 300,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "shift",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 314,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "burst",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 332,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "interrupt",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 350,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "control",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 1865,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "fire",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 3365,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "frost",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	}
+]

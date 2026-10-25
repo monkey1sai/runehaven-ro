@@ -1,0 +1,106 @@
+{
+	"now": 4800,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2216,
+			"resource": 1000,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": [
+				{
+					"group": "stun",
+					"level": 1,
+					"activeCount": 0,
+					"resetAt": 3995
+				}
+			]
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2333,
+			"resource": 729,
+			"gcdUntil": 4300,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/enemy/control": 15995,
+				"rh:duel/v1/enemy/frost": 4791
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 1000,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/control",
+			"targetId": "player"
+		},
+		{
+			"at": 1995,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/control",
+			"targetId": "player"
+		},
+		{
+			"at": 1995,
+			"type": "control-applied",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/control",
+			"targetId": "player",
+			"detail": "stun:2000"
+		},
+		{
+			"at": 2800,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 3995,
+			"type": "aura-removed",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/enemy/control",
+			"targetId": "player",
+			"detail": "expired:control:stun"
+		},
+		{
+			"at": 4791,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 4791,
+			"type": "damage",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player",
+			"detail": "229"
+		}
+	]
+}
