@@ -1,4 +1,22 @@
-# Current Task: 玩家演練、反擊診斷與流派入口（2026-10-24）
+# Current Task: PR11 合併與下一片規劃（2026-10-25）
+
+## Objective / Plan / Context
+
+最新使用者要求為「可合併，在規劃下一個切片」，並明確批准指定新目錄完整clone／LFS還原。本輪完成PR11正常合併與片2規劃，不開始片2程式實作；正式成長、XP、裝備卡片、獎勵與保存仍排除。
+
+- [x] PR11最終head `ad8ec7eabb7aaa7fbea983789b04c4d7ad5c7fd8` 獨立ACCEPT，同head三CI SUCCESS（run40188036743），完整還原及獨立重算3315tracked／729LFS／2128raw／682808608bytes PASS。
+- [x] 正常squash合併PR11，main `ec7f467aa0f73d6cdba2191a13cf29fa2e1a42c5` 可達；合併tree與驗證head一致。完整收據見[合併核對](qa/unreal-combat-exercises-20261024/postmerge.md)。
+- [x] 從此origin/main建立本機文件分支 `docs/counter-window-plan-20261025`，沿用本session專屬worktree；既有未追蹤檔與共享checkout未改。
+- [x] 第二片[GDD24：反制後的有效反擊](gdd/24_counter_window_diagnosis_plan.md)已完成獨立預審與修正版ACCEPT，正式整理到任務入口。
+- 片2實作／新runtime：NOT_RUN。先完整診斷219個反制窗與82次shift，再依因果證據判定是否需要單一EXP策略修改，不能預先承諾v5；片3同成本九流派入口仍在片2交付後。
+
+## Handoff Note
+
+本輪完成條件是PR11合併及下一片規劃，沒有增加片2實作。下一個執行單位是GDD24步驟1–3：固定版本、重用事件帳、建立反擊時間表與原因分類。198為完整5秒窗、總數219，21個截尾另列；兩個完整空窗的179資源是打斷前，扣費後79不足主攻技能。own-ready、完整施法資格、窗口內完成與實際傷害須分層，資訊不足記UNKNOWN。現有配置內容讀取拒絕未被繞過，有效配置一致性本輪仍未重新核實。worktree及restore保留原因、證據／清理條件見postmerge；本機文件尚未隨新PR推送，不能說它們已在遠端main。
+
+---
+
+# Previous Task: 玩家演練、反擊診斷與流派入口（2026-10-24）
 
 ## Objective / Plan / Context
 

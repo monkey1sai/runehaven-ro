@@ -1,0 +1,95 @@
+{
+  "checkedAt": "2026-10-25T11:19:09.6329584Z",
+  "pr": {
+    "baseRefName": "main",
+    "baseRefOid": "cda8a040e3e31da5ab16fdd0524f018e3f57eb74",
+    "headRefName": "feat/combat-exercises-20261024",
+    "headRefOid": "ad8ec7eabb7aaa7fbea983789b04c4d7ad5c7fd8",
+    "mergeStateStatus": "CLEAN",
+    "mergeable": "MERGEABLE",
+    "number": 11,
+    "reviewDecision": "",
+    "state": "OPEN",
+    "statusCheckRollup": [
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-25T11:15:20Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/monkey1sai/runehaven-ro/actions/runs/40188036743/job/121152905841",
+        "name": "build-test (ubuntu-latest)",
+        "startedAt": "2026-10-25T11:14:41Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-25T11:16:06Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/monkey1sai/runehaven-ro/actions/runs/40188036743/job/121152905833",
+        "name": "build-test (windows-latest)",
+        "startedAt": "2026-10-25T11:14:42Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      },
+      {
+        "__typename": "CheckRun",
+        "completedAt": "2026-10-25T11:15:01Z",
+        "conclusion": "SUCCESS",
+        "detailsUrl": "https://github.com/monkey1sai/runehaven-ro/actions/runs/40188036743/job/121152905680",
+        "name": "data-repro",
+        "startedAt": "2026-10-25T11:14:41Z",
+        "status": "COMPLETED",
+        "workflowName": "CI"
+      }
+    ],
+    "url": "https://github.com/monkey1sai/runehaven-ro/pull/11"
+  },
+  "discussion": {
+    "data": {
+      "repository": {
+        "isPrivate": true,
+        "pullRequest": {
+          "headRefOid": "ad8ec7eabb7aaa7fbea983789b04c4d7ad5c7fd8",
+          "baseRefOid": "cda8a040e3e31da5ab16fdd0524f018e3f57eb74",
+          "reviewThreads": {
+            "totalCount": 0,
+            "pageInfo": {
+              "hasNextPage": false
+            },
+            "nodes": []
+          },
+          "reviews": {
+            "pageInfo": {
+              "hasNextPage": false
+            },
+            "nodes": []
+          },
+          "comments": {
+            "totalCount": 1,
+            "pageInfo": {
+              "hasNextPage": false
+            },
+            "nodes": [
+              {
+                "body": "<!-- codex-pull-request-review-summary -->\n<!-- codex-review-state:v1 {\"code_review\":{\"commit_sha\":null,\"has_any_findings\":null,\"has_unresolved_findings\":null,\"status\":null},\"security_review\":{\"commit_sha\":\"0f80bc07ad8188c436cb5126b0d0d0dd934e113b\",\"has_any_findings\":false,\"has_unresolved_findings\":false,\"status\":\"completed\"}} -->\n<!-- codex-security-review:v1 {\"blockingSeverityThreshold\":\"P0\",\"headSha\":\"0f80bc07ad8188c436cb5126b0d0d0dd934e113b\",\"mergeGateEnabled\":false,\"pullRequestNumber\":11,\"repository\":\"monkey1sai/runehaven-ro\",\"status\":\"completed\"} -->\n## Codex Review Summary\n\nThis comment shows the latest Codex review activity on this pull request.\n\n| Review | Status | Commit | Review trigger |\n| --- | --- | --- | --- |\n| 🔒 **Security Review** | ✅ **Completed** <relative-time datetime=\"2026-10-24T10:42:39.291940Z\">2026-10-24T10:42:39.291940Z</relative-time> | `0f80bc0` | PR opened |\n\n\n\n<details> <summary>ℹ️ About Codex in GitHub</summary>\n<br/>\n\n[Your team has set up Codex to review pull requests in this repo](https://chatgpt.com/codex/cloud/settings/general). Reviews are triggered when you\n- Open a pull request for review\n- Mark a draft as ready\n- Comment \"@codex review\" or \"@codex security review\".\n\nCodex reacts with 👀 while any review is running, comments if it has suggestions, and reacts with 👍 once all reviews finish with no findings.\n\n</details>",
+                "url": "https://github.com/monkey1sai/runehaven-ro/pull/11#issuecomment-6383218629",
+                "author": {
+                  "login": "chatgpt-codex-connector"
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  },
+  "main": {
+    "name": "main",
+    "protected": false,
+    "sha": "cda8a040e3e31da5ab16fdd0524f018e3f57eb74"
+  },
+  "independentReview": "ACCEPT exact final head",
+  "restore": "PASS independently verified exact final head",
+  "commentDisposition": "Historical automatic security summary has no findings; not counted approval or final-head proof",
+  "decision": "READY_SUBJECT_TO_COMMENT_READBACK"
+}
