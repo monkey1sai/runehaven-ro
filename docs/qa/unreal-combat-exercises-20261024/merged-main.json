@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-10-25T11:19:46.5194639Z",
+  "pr": {
+    "baseRefName": "main",
+    "headRefOid": "ad8ec7eabb7aaa7fbea983789b04c4d7ad5c7fd8",
+    "mergeCommit": {
+      "oid": "ec7f467aa0f73d6cdba2191a13cf29fa2e1a42c5"
+    },
+    "mergedAt": "2026-10-25T11:19:25Z",
+    "number": 11,
+    "state": "MERGED",
+    "url": "https://github.com/monkey1sai/runehaven-ro/pull/11"
+  },
+  "fetchedMain": "ec7f467aa0f73d6cdba2191a13cf29fa2e1a42c5",
+  "mergeReachable": true,
+  "candidateTree": "f90a011885ad046a426d04d9379b6e531449f972",
+  "mergeTree": "f90a011885ad046a426d04d9379b6e531449f972",
+  "treesEqual": true
+}
