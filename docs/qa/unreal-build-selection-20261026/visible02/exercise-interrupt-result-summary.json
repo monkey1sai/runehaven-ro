@@ -1,0 +1,16 @@
+{
+	"exercise": "interrupt-recover",
+	"outcome": "pass",
+	"reason": "Recovery interrupted by your counter",
+	"finishedAt": 4020,
+	"lastShiftGainCm": 0,
+	"counterUntil": -1,
+	"recent": [
+		"2.99s  Partner damage frost",
+		"4.00s  Partner cast-started recover",
+		"4.02s  You cast-started interrupt",
+		"4.02s  Partner cast-cancelled recover",
+		"4.02s  You interrupted interrupt",
+		"4.02s  Recovery interrupted by your counter"
+	]
+}

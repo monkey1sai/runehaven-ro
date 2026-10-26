@@ -3,6 +3,7 @@
 #include "Dom/JsonObject.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
+#include "Serialization/JsonSerializer.h"
 
 namespace DuelLayout
 {
@@ -11,8 +12,9 @@ struct FLayout
     double Scale,Width,Height;
     explicit FLayout(FVector2D Size):Scale(FMath::Min(Size.X/1280.0,Size.Y/720.0)),Width(Size.X/Scale),Height(Size.Y/Scale){}
     FBox2D Header() const{return FBox2D(FVector2D(24,24),FVector2D(540,142));}
-    FBox2D Prepare() const{return FBox2D(FVector2D(Width*.5-310,Height*.5-100),FVector2D(Width*.5+310,Height*.5+110));}
-    FBox2D Button(int32 Index) const{const auto O=Prepare().Min;return FBox2D(O+FVector2D(18+Index*148,152),O+FVector2D(158+Index*148,190));}
+    FBox2D Prepare() const{return FBox2D(FVector2D(Width*.5-450,Height*.5-100),FVector2D(Width*.5+450,Height*.5+240));}
+    FBox2D Button(int32 Index) const{const auto O=Prepare().Min;return FBox2D(O+FVector2D(18+Index*216,94),O+FVector2D(226+Index*216,130));}
+    FBox2D Build(int32 Index) const{const auto O=Prepare().Min;return FBox2D(O+FVector2D(18+Index*96,138),O+FVector2D(108+Index*96,166));}
     FBox2D Slot(int32 Index,int32 Count) const{const double X=(Width-Count*88)*.5+Index*88;return FBox2D(FVector2D(X,Height-88),FVector2D(X+82,Height-24));}
     FBox2D Player() const{return FBox2D(FVector2D(24,180),FVector2D(330,282));}
     FBox2D Enemy() const{return FBox2D(FVector2D(Width-330,24),FVector2D(Width-24,140));}
@@ -28,7 +30,9 @@ bool UDuelSceneComponent::HudClick(FVector2D Screen,FVector2D Size)
     if(!IsRunning()&&L.Prepare().IsInsideOrOn(P))
     {
         const FKey Keys[]={EKeys::F4,EKeys::F5,EKeys::F7,EKeys::F3};
-        if(P.Y>=L.Prepare().Min.Y+104&&P.Y<=L.Prepare().Min.Y+140){HandleKey(EKeys::F9);return true;}
+        EnsureBuildSelection();
+        if(P.Y>=L.Prepare().Min.Y+64&&P.Y<=L.Prepare().Min.Y+88){HandleKey(EKeys::F9);return true;}
+        for(int32 I=0;I<BuildCount();++I)if(L.Build(I).IsInsideOrOn(P)){SelectBuild(I);return true;}
         for(int32 I=0;I<4;++I)if(L.Button(I).IsInsideOrOn(P))HandleKey(Keys[I]);return true;
     }
     if(IsRunning())for(int32 I=0;I<OrderedPlayerSkills.Num();++I)if(L.Slot(I,OrderedPlayerSkills.Num()).IsInsideOrOn(P))
@@ -81,13 +85,32 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     if(ExerciseMode>0&&IsRunning())Text(FString::Printf(TEXT("Fixed INT mage / stationary partner | %.1fs left"),FMath::Max(0.0,(Exercise.Limit()-Clock())/1000.0)),Practice.Min.X+12,Practice.Min.Y+70,Muted,.62);
     if(!IsRunning())
     {
-        const auto R=L.Prepare();Rect(R,Panel);Text(Phase==TEXT("ready")?TEXT("PREPARE YOUR TRAINING"):TEXT("ROUND FINISHED"),R.Min.X+22,R.Min.Y+18,Gold,1.12);
-        const TCHAR* Stats[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK")};
-        Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob,R.Min.X+22,R.Min.Y+55);
-        Text(FString::Printf(TEXT("%s 40 / other stats 1    135 points    %d seconds"),Stats[Preset],ExerciseMode?45:120),R.Min.X+22,R.Min.Y+83,Mint,.86);
-        Text(ExerciseMode?FString(TEXT("Fixed exercise setup / stationary partner / F12 to change")):TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+112,Gold,.78);
+        EnsureBuildSelection();const auto R=L.Prepare();Rect(R,Panel);Text(Phase==TEXT("ready")?TEXT("PREPARE YOUR TRAINING"):TEXT("ROUND FINISHED"),R.Min.X+22,R.Min.Y+16,Gold,1.05);
+        Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob+TEXT("    Base 20 / Job 10"),R.Min.X+22,R.Min.Y+44,FLinearColor::White,.82);
+        Text(ExerciseMode?FString(TEXT("Fixed INT exercise / stationary partner / F12 to change")):TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+68,Gold,.78);
         const TCHAR* Labels[]={TEXT("F4  Your class"),TEXT("F5  Partner"),TEXT("F7  Stat build"),TEXT("F3  Start")};
         for(int32 I=0;I<4;++I){const auto B=L.Button(I);const bool Locked=ExerciseMode&&I<3;Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Locked?TEXT("Fixed setup"):Labels[I],B.Min.X+10,B.Min.Y+9,Locked?Muted:I==3?Gold:FLinearColor::White,.85);}
+        const TCHAR* Names[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK"),TEXT("S/A/D"),TEXT("V/I/D"),TEXT("A/V/L")};
+        for(int32 I=0;I<BuildCount();++I){const auto B=L.Build(I);Rect(B,I==Preset?FLinearColor(.15f,.4f,.33f):FLinearColor(.08f,.14f,.16f));Text(Names[I],B.Min.X+12,B.Min.Y+5,ExerciseMode?Muted:I==Preset?Gold:FLinearColor::White,.8);}
+        TSharedPtr<FJsonObject> Preview;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(BuildPreviewSnapshot()),Preview);
+        if(Preview)
+        {
+            const auto Profile=Preview->GetObjectField(TEXT("profile")),Stats=Profile->GetObjectField(TEXT("stats")),Q=Profile->GetObjectField(TEXT("quantities")),Ledger=Profile->GetObjectField(TEXT("ledger")),Traits=Preview->GetObjectField(TEXT("traits"));
+            Text(FString::Printf(TEXT("Base STR %.0f  AGI %.0f  VIT %.0f  INT %.0f  DEX %.0f  LUK %.0f"),Stats->GetNumberField(TEXT("str")),Stats->GetNumberField(TEXT("agi")),Stats->GetNumberField(TEXT("vit")),Stats->GetNumberField(TEXT("int")),Stats->GetNumberField(TEXT("dex")),Stats->GetNumberField(TEXT("luk"))),R.Min.X+22,R.Min.Y+176,Mint,.78);
+            Text(FString::Printf(TEXT("Spent %.0f / %.0f | remaining %.0f | job bonuses included below | %ds round"),Ledger->GetNumberField(TEXT("spent")),Ledger->GetNumberField(TEXT("budget")),Ledger->GetNumberField(TEXT("remaining")),ExerciseMode?45:120),R.Min.X+22,R.Min.Y+194,Muted,.7);
+            Text(FString::Printf(TEXT("HP %.0f | Resource %.0f | Basic interval %.0fms"),Q->GetNumberField(TEXT("health")),Preview->GetNumberField(TEXT("resourceMax")),Traits->GetNumberField(TEXT("attackMs"))),R.Min.X+22,R.Min.Y+214,Mint,.78);
+            Text(FString::Printf(TEXT("Physical %.1f / Magic %.1f | mitigation physical %.1f%% / magic %.1f%%"),Q->GetNumberField(TEXT("physical")),Q->GetNumberField(TEXT("magical")),Traits->GetNumberField(TEXT("physicalReductionBp"))/100,Traits->GetNumberField(TEXT("magicalReductionBp"))/100),R.Min.X+22,R.Min.Y+232,Muted,.72);
+            FString Main,Recover;for(const auto& V:Preview->GetArrayField(TEXT("skills")))
+            {const auto K=V->AsObject();const auto Key=K->GetStringField(TEXT("key"));if(Key!=TEXT("break")&&Key!=TEXT("frost")&&Key!=TEXT("fire")&&Key!=TEXT("recover"))continue;
+                double Damage=0;for(const auto& E:K->GetArrayField(TEXT("effects")))if(E->AsObject()->GetStringField(TEXT("type"))==TEXT("damage"))Damage+=E->AsObject()->GetNumberField(TEXT("amount"));
+                const FString Line=FString::Printf(TEXT("%s %.0fms / cost %.0f%s"),*Key,K->GetNumberField(TEXT("castMs")),K->GetNumberField(TEXT("cost")),Key==TEXT("recover")?TEXT(""):*FString::Printf(TEXT(" / dmg %.1f  "),Damage));if(Key==TEXT("recover"))Recover=Line;else Main+=Line;}
+            Text(Main,R.Min.X+22,R.Min.Y+250,FLinearColor::White,.72);Text(Recover+TEXT(" | damage before target / buffs; avoidance depends on opponent"),R.Min.X+22,R.Min.Y+268,Muted,.65);
+            if(!Exercise.Finished())Text(BuildBook->Get(Preset)->Note,R.Min.X+22,R.Min.Y+286,Mint,.65);
+        }
+        else Text(TEXT("Preview unavailable: ")+BuildError+TEXT(". Six legacy focus builds remain."),R.Min.X+22,R.Min.Y+194,Gold,.7);
+        const auto& Recent=Exercise.Recent();if(Exercise.Finished()&&Recent.Num()>1)Text(Recent[Recent.Num()-2],R.Min.X+22,R.Min.Y+286,Mint,.65);
+        Text(Status,R.Min.X+22,R.Min.Y+310,Gold,.75);
+        if(Exercise.Finished())Text(FString::Printf(TEXT("Result at %.2fs | F3 replay / F12 choose exercise"),Exercise.CompletedAt()/1000.0),R.Min.X+420,R.Min.Y+16,Mint,.72);
     }
     else
     {
@@ -151,14 +174,12 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
         };
         Auras(P,PC->GetPawn());if(bEnemyVisible)Auras(E,Enemy);
     }
-    Rect(L.Status(),Panel);Text(Status,40,L.Height-174,Gold,.85);
-    if(Exercise.Finished())
-    {const auto& Lines=Exercise.Recent();Text(FString::Printf(TEXT("Result at %.2fs | F3 replay / F12 choose exercise"),Exercise.CompletedAt()/1000.0),40,L.Height-147,Mint,.76);if(Lines.Num()>1)Text(Lines[Lines.Num()-2],40,L.Height-123,Muted,.72);}
-    else
-    {if(FeedbackAge<3)Text(Feedback,40,L.Height-147,Mint,.8);
+    if(IsRunning())
+    {Rect(L.Status(),Panel);Text(Status,40,L.Height-174,Gold,.85);
+     if(FeedbackAge<3)Text(Feedback,40,L.Height-147,Mint,.8);
      Text(FString::Printf(TEXT("%s   %.1f / %ds   %s   |   AI: %s / %s"),*Phase,Clock()/1000.0,ExerciseMode?45:120,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF"),bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),40,L.Height-119,Muted,.72);}
     if(PC->IsClickMoving())
     {FVector2D Point;if(PC->ProjectWorldLocationToScreen(PC->GetMoveDestination()+FVector(0,0,5),Point)){HUD.DrawLine(Point.X-10,Point.Y,Point.X+10,Point.Y,Mint,2);HUD.DrawLine(Point.X,Point.Y-10,Point.X,Point.Y+10,Mint,2);}}
     if(PC->IsPaused())
-    {const double X=L.Width*.5-210,Y=L.Height*.5-55;Rect(FBox2D(FVector2D(X,Y),FVector2D(X+420,Y+110)),Panel);Text(TEXT("PAUSED"),X+155,Y+18,Gold,1.25);Text(TEXT("Enter or Esc to continue"),X+80,Y+65);}
+    {const double X=L.Width*.5-210,Y=L.Height*.5-(IsRunning()?55:215);Rect(FBox2D(FVector2D(X,Y),FVector2D(X+420,Y+110)),Panel);Text(TEXT("PAUSED"),X+155,Y+18,Gold,1.25);Text(TEXT("Enter or Esc to continue"),X+80,Y+65);}
 }

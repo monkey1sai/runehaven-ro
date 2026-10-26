@@ -57,6 +57,13 @@ void UDuelSceneComponent::BeginPlay()
 {
     Super::BeginPlay();PC=Cast<AForestController>(GetOwner());
     AddTickPrerequisiteActor(GetOwner());LastWallTime=FPlatformTime::Seconds();
+    FString Templates,Metadata,RuleError;
+    const auto* RulesAsset=LoadObject<UDuelRulesDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelRules2A.DA_DuelRules2A"));
+    const auto Rules=RulesAsset?FDuelRuleBook::Load(RulesAsset->CatalogJson,RuleError):nullptr;
+    FFileHelper::LoadFileToString(Templates,*(FPaths::ProjectDir()/TEXT("SourceData/comparison-v1.json")));
+    FFileHelper::LoadFileToString(Metadata,*(FPaths::ProjectDir()/TEXT("SourceData/builds-v1.json")));
+    if(Rules)BuildBook=FDuelBuildBook::Load(Templates,Metadata,*Rules,BuildError);else BuildError=TEXT("Rules unavailable: ")+RuleError;
+    EnsureBuildSelection();
     FString ExerciseJson,ExerciseError;
     if(FFileHelper::LoadFileToString(ExerciseJson,*(FPaths::ProjectDir()/TEXT("SourceData/exercises-v1.json"))))ExerciseBook=FDuelExerciseBook::Load(ExerciseJson,ExerciseError);
     FString TacticsJson,Error;
@@ -101,7 +108,7 @@ void UDuelSceneComponent::HandleKey(FKey Key)
         if(IsRunning()){Status=TEXT("Finish this round before changing your build");return;}
         if(Key==EKeys::F4)PlayerJob=PlayerJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");
         if(Key==EKeys::F5)EnemyJob=EnemyJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");
-        if(Key==EKeys::F7)Preset=(Preset+1)%6;
+        if(Key==EKeys::F7){EnsureBuildSelection();SelectBuild((Preset+1)%BuildCount());return;}
         if(Key==EKeys::F9)AIStyle=EDuelStyle((int32(AIStyle)+1)%3);
         Status=TEXT("Build selected - F3 to start");return;
     }
@@ -128,6 +135,7 @@ void UDuelSceneComponent::HandleKey(FKey Key)
 void UDuelSceneComponent::StartRound()
 {
     if(!PC||PC->IsPaused()||IsRunning()){Status=TEXT("Cannot restart an active or paused round");return;}
+    EnsureBuildSelection();
     auto* Pawn=Cast<AForestCharacter>(PC->GetPawn());if(!Pawn){Status=TEXT("Player unavailable");return;}
     const auto* Settings=GetDefault<UDuelSceneSettings>();
     const auto* Practice=ExerciseDefinition();
@@ -148,7 +156,7 @@ void UDuelSceneComponent::StartRound()
         for(int32 I=0;I<6;++I)Stats->SetNumberField(SceneData::Stats[I],I==Focus?40:1);
         O->SetObjectField(TEXT("stats"),Stats);return SceneData::Encode(O);
     };
-    const auto P=Book->CreateProfile(ProfileInput(PlayerJob,Preset),TEXT("player"),Error);
+    const auto P=BuildBook?BuildBook->Profile(PlayerJob,Preset):Book->CreateProfile(ProfileInput(PlayerJob,Preset),TEXT("player"),Error);
     const auto E=Book->CreateProfile(ProfileInput(EnemyJob,EnemyJob==TEXT("swordsman")?0:3),TEXT("enemy"),Error);
     const auto* Attack=LoadObject<UDuelAttackDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelAttackV2.DA_DuelAttackV2"));
     if(!P||!E||!Attack){Phase=TEXT("fault");Status=TEXT("V2 profiles / rules unavailable: ")+Error;return;}

@@ -1,0 +1,14 @@
+{
+  "version": "RH-UE-BUILDS-v1",
+  "builds": [
+    {"id":"str","label":"STR focus","note":"Physical investment; check your class kit. Less budget remains for speed, casting and durability."},
+    {"id":"agi","label":"AGI focus","note":"Basic attack speed and physical avoidance investment; no guaranteed evasion against spells."},
+    {"id":"vit","label":"VIT focus","note":"Health and defense investment; stronger survival does not guarantee a finishing attack."},
+    {"id":"int","label":"INT focus","note":"Magic, resource and magic defense investment; physical pressure still needs positioning."},
+    {"id":"dex","label":"DEX focus","note":"Accuracy and casting investment; does not shorten GCD, control or independent cooldowns."},
+    {"id":"luk","label":"LUK focus","note":"Basic critical and anti-critical investment; active spells do not gain critical hits here."},
+    {"id":"str-agi-dex","label":"STR / AGI / DEX","note":"Shares the budget between physical pressure, basic speed and accuracy; less concentrated power."},
+    {"id":"vit-int-dex","label":"VIT / INT / DEX","note":"Shares the budget between durability, magic and casting; inspect the actual spell values above."},
+    {"id":"agi-vit-luk","label":"AGI / VIT / LUK","note":"Shares the budget between physical avoidance, durability and basic critical; not a spell shield."}
+  ]
+}
