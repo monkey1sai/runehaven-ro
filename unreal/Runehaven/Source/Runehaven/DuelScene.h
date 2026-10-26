@@ -5,6 +5,7 @@
 #include "DuelCombat.h"
 #include "DuelTraining.h"
 #include "DuelExercise.h"
+#include "DuelBuilds.h"
 #include "DuelScene.generated.h"
 
 class AForestController;
@@ -59,6 +60,9 @@ public:
     FString Phase=TEXT("ready"),Status=TEXT("Choose a class and start training");
     FString PlayerJob=TEXT("magician"),EnemyJob=TEXT("magician"),Selected;
     int32 Preset=3;
+    int32 BuildCount() const { return BuildBook?BuildBook->Count():6; }
+    bool SelectBuild(int32 Index);
+    FString BuildPreviewSnapshot() const;
     bool bEnemyVisible=false,bAutoAttack=false,bDrill=false;
     EDuelStyle AIStyle=EDuelStyle::Aggressive;
     bool bTactical=false;
@@ -96,6 +100,10 @@ private:
     friend class FEscapeValueCommand;
     friend class FExerciseSceneCommand;
     friend class FCounterWindowSceneCommand;
+    friend class FBuildSelectionSceneCommand;
+    void EnsureBuildSelection();
+    TSharedPtr<const FDuelBuildBook> BuildBook;
+    FString BuildError;
     const FDuelExerciseDefinition* ExerciseDefinition() const;
     void ObserveExercise(int32 Index);
     void CycleExercise();

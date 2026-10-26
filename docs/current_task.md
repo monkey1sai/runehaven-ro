@@ -1,4 +1,23 @@
-# Current Task: 反制後的有效反擊診斷（2026-10-25）
+# Current Task: 九流派遊戲內選擇與下一片規劃（2026-10-26）
+
+## Objective / Plan / Context
+
+使用者要求「執行此切片，同時並規劃下個切片」。執行GDD23片3，具體契約見[GDD25](gdd/25_equal_cost_build_selection.md)；下一片僅規劃[GDD26](gdd/26_post_duel_feedback_plan.md)。正式成長、XP、裝備卡片、獎勵、掉落與保存仍排除。
+
+- [x] PR13已MERGED；main `13eb5a93a9d61c811bef5953f5220919f1e6d0f1` tree與已驗head相同，PR及main三CI SUCCESS、獨立還原／審查ACCEPT。最新遠端main已核對相同。
+- [x] 沿用本session專屬worktree，從origin/main建立`feat/build-selection-20261026`；共享checkout與未追蹤QA保留。先前config讀取拒絕不繞過，不改設定／權限。
+- [x] GDD25與下一片規劃獨立預審ACCEPT；重用comparison九配置、RuleBook核發及既有HUD／操作／驗收runner。
+- [x] 九格／F7選擇、精確profile預覽與實際開始一致、局中／固定演練鎖定、雙職業四場實際技能結算及兩解析度回歸。可見BuildSelection與舊三演練各1 PASS。
+- [x] 最後DLL `A1BB62CD9100B0A6481C8C82CBB29AEA0EDC21CA458ADF6DF1FBA48767534534`，Unreal32／Web242／tools52 PASS及build PASS；詳[QA](qa/unreal-build-selection-20261026/README.md)。
+- [ ] 最終獨立審查、同head三CI與完整還原、正常PR合併及main確認。候選提交時遠端gate尚待本輪完成，最終結果依PR及`.local/build-selection-delivery-20261026`receipt確認。
+
+## Handoff Note
+
+主控單一writer，唯讀reviewer獨立審查。新slice先做最小baseline，保留舊六集中索引0–5，三混合接6–8，不改公式或策略。自然OS、人耳、FPS分列。沿用已明確核准的clone `D:\agyGame\.local\combat-exercises-restore-20261024-0f80bc0`，每次先核對乾淨與自有cache。先完成本片交付；GDD26只規劃不實作。
+
+---
+
+# Previous Task: 反制後的有效反擊診斷（2026-10-25）
 
 ## Objective / Plan / Context
 
