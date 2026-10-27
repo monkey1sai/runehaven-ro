@@ -111,7 +111,7 @@ void UDuelSceneComponent::HandleKey(FKey Key)
     if(Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F7||Key==EKeys::F9)
     {
         if(IsRunning()){Status=TEXT("Finish this round before changing your build");return;}
-        if(Key==EKeys::F4){CustomProfile.Reset();PlayerJob=PlayerJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");}
+        if(Key==EKeys::F4){CustomProfile.Reset();StatReference.Clear();PlayerJob=PlayerJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");}
         if(Key==EKeys::F5)EnemyJob=EnemyJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");
         if(Key==EKeys::F7){EnsureBuildSelection();SelectBuild((Preset+1)%BuildCount());return;}
         if(Key==EKeys::F9)AIStyle=EDuelStyle((int32(AIStyle)+1)%3);
@@ -145,7 +145,7 @@ void UDuelSceneComponent::StartRound()
     const auto* Settings=GetDefault<UDuelSceneSettings>();
     const auto* Practice=ExerciseDefinition();
     if(ExerciseMode>0&&!Practice){Status=TEXT("Exercise data unavailable - F12 returns to Free training");return;}
-    if(Practice){CustomProfile.Reset();PlayerJob=TEXT("magician");EnemyJob=Practice->EnemyJob;Preset=3;}
+    if(Practice){CustomProfile.Reset();StatReference.Clear();PlayerJob=TEXT("magician");EnemyJob=Practice->EnemyJob;Preset=3;}
     const FVector PlayerSpawn=Practice?FVector(Practice->PlayerSpawn,Settings->PlayerSpawn.Z):Settings->PlayerSpawn;
     const FVector EnemySpawn=Practice?FVector(Practice->EnemySpawn,Settings->EnemySpawn.Z):Settings->EnemySpawn;
     if(!Tactics||!TrainingPillar||Tactics->Number(TEXT("visionCm"))!=Settings->VisionCm||!Tactics->Points(TEXT("playerSpawn"))[0].Equals(FVector2D(Settings->PlayerSpawn))||!Tactics->Points(TEXT("enemySpawn"))[0].Equals(FVector2D(Settings->EnemySpawn)))

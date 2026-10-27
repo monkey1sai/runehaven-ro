@@ -1,0 +1,26 @@
+{
+  "pid": 58916,
+  "startedAt": "2026-10-27T06:13:54.093Z",
+  "exe": "D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "arguments": [
+    "D:\\agyGame\\.worktrees\\equal-cost-balance-20261027\\unreal\\Runehaven\\Runehaven.uproject",
+    "/Game/Forest/Maps/ForestEdge",
+    "-game",
+    "-unattended",
+    "-nosplash",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-ddc=InstalledNoZenLocalFallback",
+    "-LocalDataCachePath=D:\\agyGame\\.local\\equal-cost-balance-delivery-20261027\\ddc",
+    "-nullrhi",
+    "-nosound",
+    "-ExecCmds=Automation RunTests Runehaven.Comparison.CustomMatrix360",
+    "-TestExit=Automation Test Queue Empty",
+    "-ReportExportPath=D:\\agyGame\\.local\\equal-cost-balance-delivery-20261027\\matrix02",
+    "-abslog=D:\\agyGame\\.local\\equal-cost-balance-delivery-20261027\\matrix02.txt"
+  ],
+  "dllSha256": "8118A2478273C61AC7C92AB9BE0F5738D518EE090C340339B2735ABEB9DDB8F5",
+  "invocation": "Node MCP direct native process",
+  "acceptanceMode": "background nullrhi deterministic tests",
+  "foregroundActivationRequested": false
+}

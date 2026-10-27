@@ -13,3 +13,17 @@ private:
     TSharedPtr<const FDuelRuleBook> Book;
     TSharedPtr<const FDuelProfile> Issued;
 };
+
+// Memory-only comparison of issued quantities, never a battle outcome predictor.
+// The immutable book identity binds the fixed level and source catalog as well.
+class FDuelStatReference final
+{
+public:
+    bool Pin(TSharedPtr<const FDuelRuleBook> Rules,TSharedPtr<const FDuelProfile> Profile);
+    void Clear() { Book.Reset();Issued.Reset(); }
+    TSharedPtr<const FDuelProfile> Profile() const { return Issued; }
+    FString Compare(const TSharedPtr<const FDuelRuleBook>& Rules,const TSharedPtr<const FDuelProfile>& Candidate) const;
+private:
+    TSharedPtr<const FDuelRuleBook> Book;
+    TSharedPtr<const FDuelProfile> Issued;
+};

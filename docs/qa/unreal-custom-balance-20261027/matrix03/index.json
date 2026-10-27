@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "0E90DE214B3B9AC28ACC5497EED67DE6",
+			"instanceName": "DESKTOP-7VF1E3D-36392",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.27-06.37.17",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 1082.5899658203125,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "CustomMatrix360",
+			"fullTestPath": "Runehaven.Comparison.CustomMatrix360",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"0E90DE214B3B9AC28ACC5497EED67DE6"
+			],
+			"duration": 1082.5899658203125,
+			"dateTime": "2026.10.27-06.19.15",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Comparison output: ../../../../../../agyGame/.worktrees/equal-cost-balance-20261027/unreal/Runehaven/Saved/CustomComparisons/20261027-061915-A3C7791D47DB4868CABEC18C4A775882",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-06.19.15"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Fixed comparisons retained; chunk replay tests determinism, not an independent oracle or human win rate.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-06.37.17"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

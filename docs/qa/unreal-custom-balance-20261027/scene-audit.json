@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-27T06:15:45.149Z",
+  "attacks": [
+    {
+      "index": 0,
+      "job": "swordsman",
+      "stats": [
+        24,
+        15,
+        1,
+        1,
+        18,
+        1
+      ],
+      "spent": 135,
+      "castMs": 0,
+      "cost": 200,
+      "observedDamage": 213
+    },
+    {
+      "index": 1,
+      "job": "swordsman",
+      "stats": [
+        1,
+        24,
+        15,
+        1,
+        1,
+        18
+      ],
+      "spent": 135,
+      "castMs": 0,
+      "cost": 200,
+      "observedDamage": 202
+    },
+    {
+      "index": 2,
+      "job": "magician",
+      "stats": [
+        1,
+        1,
+        15,
+        24,
+        18,
+        1
+      ],
+      "spent": 135,
+      "castMs": 1951,
+      "cost": 150,
+      "observedDamage": 210
+    },
+    {
+      "index": 3,
+      "job": "magician",
+      "stats": [
+        1,
+        1,
+        24,
+        18,
+        15,
+        1
+      ],
+      "spent": 135,
+      "castMs": 1957,
+      "cost": 150,
+      "observedDamage": 204
+    }
+  ],
+  "equalReferencesUnchangedAcrossResolution": true,
+  "unequalCostLabelRejected": true,
+  "screenshotCount": 10,
+  "limitations": [
+    "Engine InputKey and product HUD handlers, not natural OS input",
+    "Attack position and optional source-unavailable injection are fixtures",
+    "Audible speakers and FPS NOT_RUN"
+  ]
+}

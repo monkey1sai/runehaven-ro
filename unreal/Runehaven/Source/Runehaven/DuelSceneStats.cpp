@@ -15,6 +15,8 @@ struct FLayout
     FBox2D Step(int32 I,int32 Delta) const{return Box(Delta<0?180:232,110+I*40,42,30);}
     FBox2D Apply() const{return Box(24,402,190,32);}
     FBox2D Cancel() const{return Box(230,402,190,32);}
+    FBox2D Pin() const{return Box(450,402,190,32);}
+    FBox2D Clear() const{return Box(650,402,190,32);}
 };
 TSharedPtr<FJsonObject> Parse(const FString& S){TSharedPtr<FJsonObject> O;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S),O);return O;}
 }
@@ -42,6 +44,24 @@ bool UDuelSceneComponent::CancelStats()
     if(!PC||PC->IsPaused()||!IsEditingStats())return false;
     StatDraft.Reset();Status=TEXT("Draft cancelled - previous build unchanged");return true;
 }
+bool UDuelSceneComponent::PinStatsReference()
+{
+    if(!PC||PC->IsPaused()||!IsEditingStats()||IsRunning()||ExerciseMode>0)return false;
+    const bool OK=StatReference.Pin(ProfileRules,StatDraft->Profile());Status=OK?TEXT("A pinned; edit B or Cancel. A is not changed by Apply."):TEXT("Reference unavailable - issued source mismatch");return OK;
+}
+bool UDuelSceneComponent::ClearStatsReference()
+{
+    if(!PC||PC->IsPaused()||!IsEditingStats()||IsRunning()||ExerciseMode>0)return false;
+    StatReference.Clear();Status=TEXT("Reference A cleared; draft and applied build unchanged");return true;
+}
+FString UDuelSceneComponent::StatComparisonSnapshot() const
+{
+    const auto P=StatDraft?StatDraft->Profile():CustomProfile?CustomProfile:BuildBook?BuildBook->Profile(PlayerJob,Preset):nullptr;
+    auto O=MakeShared<FJsonObject>();O->SetStringField(TEXT("status"),StatReference.Compare(ProfileRules,P));
+    if(StatReference.Profile())O->SetObjectField(TEXT("reference"),StatEditorUI::Parse(StatReference.Profile()->SnapshotJson()));else O->SetField(TEXT("reference"),MakeShared<FJsonValueNull>());
+    if(P)O->SetObjectField(TEXT("candidate"),StatEditorUI::Parse(P->SnapshotJson()));else O->SetField(TEXT("candidate"),MakeShared<FJsonValueNull>());
+    FString S;FJsonSerializer::Serialize(O,TJsonWriterFactory<>::Create(&S));return S;
+}
 bool UDuelSceneComponent::StatEditorClick(FVector2D Screen,FVector2D Size)
 {
     if(!IsEditingStats())return false;
@@ -49,6 +69,7 @@ bool UDuelSceneComponent::StatEditorClick(FVector2D Screen,FVector2D Size)
     const StatEditorUI::FLayout L(Size);const auto P=Screen/L.Scale;
     for(int32 I=0;I<6;++I)for(const int32 Delta:{-1,1})if(L.Step(I,Delta).IsInsideOrOn(P)){AdjustStat(I,Delta);return true;}
     if(L.Apply().IsInsideOrOn(P))ApplyStats();else if(L.Cancel().IsInsideOrOn(P))CancelStats();
+    else if(L.Pin().IsInsideOrOn(P))PinStatsReference();else if(L.Clear().IsInsideOrOn(P))ClearStatsReference();
     return true; // Modal owns every screen point, including blank world / other HUDs.
 }
 void UDuelSceneComponent::DrawStatEditor(AForestHUD& HUD)
@@ -63,16 +84,40 @@ void UDuelSceneComponent::DrawStatEditor(AForestHUD& HUD)
     Text(TEXT("CUSTOM STAT DRAFT"),24,16,Gold,1.05);
     Text(TEXT("Base 20 / Job 10 | ")+PlayerJob+TEXT(" | memory only"),24,46,Mint);
     Text(FString::Printf(TEXT("Spent %.0f / %.0f   Remaining %.0f"),Ledger->GetNumberField(TEXT("spent")),Ledger->GetNumberField(TEXT("budget")),Ledger->GetNumberField(TEXT("remaining"))),24,72,Gold,.88);
+    const auto Reference=StatReference.Profile()?StatEditorUI::Parse(StatReference.Profile()->SnapshotJson()):nullptr;
+    const auto A=Reference?Reference->GetObjectField(TEXT("profile")):nullptr;
+    const FString Comparison=StatReference.Compare(ProfileRules,StatDraft->Profile());
+    const FString Label=Comparison==TEXT("same-cost")?TEXT("SAME COST"):Comparison==TEXT("cost-mismatch")?TEXT("COST MISMATCH"):Comparison==TEXT("no-reference")?TEXT("Pin draft as A to compare"):TEXT("Reference incompatible");
+    Text(Label,550,16,Comparison==TEXT("same-cost")?Mint:Gold,.83);
+    if(A)Text(FString::Printf(TEXT("A spent %.0f | B spent %.0f | delta = B - A"),A->GetObjectField(TEXT("ledger"))->GetNumberField(TEXT("spent")),Ledger->GetNumberField(TEXT("spent"))),450,46,Muted,.7);
     const TCHAR* Names[]={TEXT("str"),TEXT("agi"),TEXT("vit"),TEXT("int"),TEXT("dex"),TEXT("luk")};
     const TCHAR* Notes[]={TEXT("Physical power"),TEXT("Basic speed / dodge"),TEXT("Health / mitigation"),TEXT("Magic / mana"),TEXT("Casting / accuracy"),TEXT("Critical / avoidance")};
     for(int32 I=0;I<6;++I)
     {
         const double Y=116+I*40;Text(FString(Names[I]).ToUpper(),24,Y,Mint);Text(FString::Printf(TEXT("%.0f"),Stats->GetNumberField(Names[I])),120,Y,FLinearColor::White);
         for(const int32 Delta:{-1,1}){FString Error;const bool Enabled=StatDraft->Candidate(I,Delta,Error).IsValid();const auto B=L.Step(I,Delta);Rect(B,Enabled?FLinearColor(.1f,.26f,.25f):FLinearColor(.05f,.08f,.09f));Text(Delta<0?TEXT("-"):TEXT("+"),B.Min.X-O.X+16,B.Min.Y-O.Y+3,Enabled?Gold:Muted,.9);}
-        Text(Notes[I],330,Y,Muted,.72);
+        if(A){const double N=A->GetObjectField(TEXT("stats"))->GetNumberField(Names[I]);Text(FString::Printf(TEXT("A %.0f  |  delta %+.0f"),N,Stats->GetNumberField(Names[I])-N),330,Y,Mint,.72);}
+        else Text(Notes[I],330,Y,Muted,.72);
     }
     Text(FString::Printf(TEXT("Issued HP %.0f | resource %.0f | basic %.0fms"),Q->GetNumberField(TEXT("health")),P->GetNumberField(TEXT("resourceMax")),Traits->GetNumberField(TEXT("attackMs"))),330,76,Mint,.72);
     Text(FString::Printf(TEXT("Physical %.0f / magic %.0f | mitigation %.1f%% / %.1f%%"),Q->GetNumberField(TEXT("physical")),Q->GetNumberField(TEXT("magical")),Traits->GetNumberField(TEXT("physicalReductionBp"))/100,Traits->GetNumberField(TEXT("magicalReductionBp"))/100),330,96,Muted,.65);
+    if(A)
+    {
+        const auto AQ=A->GetObjectField(TEXT("quantities")),AT=Reference->GetObjectField(TEXT("traits"));
+        Text(FString::Printf(TEXT("HP delta %+.0f | resource delta %+.0f"),Q->GetNumberField(TEXT("health"))-AQ->GetNumberField(TEXT("health")),P->GetNumberField(TEXT("resourceMax"))-Reference->GetNumberField(TEXT("resourceMax"))),540,116,Muted,.65);
+        Text(FString::Printf(TEXT("Basic interval delta %+.0fms"),Traits->GetNumberField(TEXT("attackMs"))-AT->GetNumberField(TEXT("attackMs"))),540,156,Muted,.65);
+        Text(FString::Printf(TEXT("Physical delta %+.0f | magic delta %+.0f"),Q->GetNumberField(TEXT("physical"))-AQ->GetNumberField(TEXT("physical")),Q->GetNumberField(TEXT("magical"))-AQ->GetNumberField(TEXT("magical"))),540,196,Muted,.65);
+        int32 Row=0;
+        for(const auto& V:P->GetArrayField(TEXT("skills")))
+        {
+            const auto K=V->AsObject();const auto Key=K->GetStringField(TEXT("key"));if(Key!=TEXT("break")&&Key!=TEXT("frost")&&Key!=TEXT("fire")&&Key!=TEXT("recover"))continue;
+            for(const auto& AV:Reference->GetArrayField(TEXT("skills")))if(AV->AsObject()->GetStringField(TEXT("key"))==Key)
+            {
+                const auto AK=AV->AsObject();auto Damage=[](const TSharedPtr<FJsonObject>& Skill){double D=0;for(const auto& E:Skill->GetArrayField(TEXT("effects")))if(E->AsObject()->GetStringField(TEXT("type"))==TEXT("damage"))D+=E->AsObject()->GetNumberField(TEXT("amount"));return D;};
+                Text(FString::Printf(TEXT("%s: %+.0fms / %+.0f cost / %+.0f dmg"),*Key,K->GetNumberField(TEXT("castMs"))-AK->GetNumberField(TEXT("castMs")),K->GetNumberField(TEXT("cost"))-AK->GetNumberField(TEXT("cost")),Damage(K)-Damage(AK)),540,236+Row++*40,Muted,.62);break;
+            }
+        }
+    }
     double Y=355;
     FString Main;
     for(const auto& V:P->GetArrayField(TEXT("skills")))
@@ -82,5 +127,6 @@ void UDuelSceneComponent::DrawStatEditor(AForestHUD& HUD)
     Text(Main.Left(110),24,Y,FLinearColor::White,.66);Text(Main.Mid(110),24,Y+18,FLinearColor::White,.66);
     Text(TEXT("Job bonuses included above. Damage before target / buffs; avoidance depends on opponent."),24,384,Muted,.63);
     for(const bool Apply:{true,false}){const auto B=Apply?L.Apply():L.Cancel();Rect(B,Apply?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Apply?TEXT("Apply CUSTOM"):TEXT("Cancel / C"),B.Min.X-O.X+18,B.Min.Y-O.Y+5,Gold);}
+    for(const bool Pin:{true,false}){const auto B=Pin?L.Pin():L.Clear();Rect(B,FLinearColor(.08f,.22f,.23f));Text(Pin?TEXT("Pin draft as A"):TEXT("Clear A"),B.Min.X-O.X+18,B.Min.Y-O.Y+5,Mint);}
     Text(Status.Left(116),24,442,Gold,.67);
 }

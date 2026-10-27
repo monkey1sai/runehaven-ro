@@ -14,7 +14,7 @@ void UDuelSceneComponent::CycleExercise()
     if(IsRunning()||IsEditingStats()||!PC||PC->IsPaused()){Status=TEXT("Finish the round or stat draft before changing exercise");return;}
     if(!ExerciseBook){ExerciseMode=0;Status=TEXT("Exercise data unavailable; Free training remains available");return;}
     ExerciseMode=(ExerciseMode+1)%4;Exercise=FDuelExercise();bShowSummary=false;
-    if(const auto* D=ExerciseDefinition()){CustomProfile.Reset();PlayerJob=TEXT("magician");EnemyJob=D->EnemyJob;Preset=3;}
+    if(const auto* D=ExerciseDefinition()){CustomProfile.Reset();StatReference.Clear();PlayerJob=TEXT("magician");EnemyJob=D->EnemyJob;Preset=3;}
     Status=ExerciseName()+TEXT(" selected - ")+(ExerciseMode?TEXT("custom stats cleared; "):TEXT(""))+TEXT("F3 to start");
 }
 void UDuelSceneComponent::ObserveExercise(int32 Index)

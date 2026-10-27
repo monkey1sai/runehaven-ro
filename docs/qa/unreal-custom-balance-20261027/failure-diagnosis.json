@@ -1,0 +1,12 @@
+{
+  "scope": "Preserve failed attempts; none counts as final runtime acceptance",
+  "attempts": [
+    {"name":"build-baseline","classification":"ENVIRONMENT_FAILURE","reason":"Sandbox UBT Trace.uba backup access denied","resolution":"Narrow host build approval, no ACL or config change; build-baseline-host passed"},
+    {"name":"build-01","classification":"SOURCE_FAILURE","reason":"Serialize TSharedRef incorrectly called ToSharedRef","resolution":"Pass TSharedRef directly; build-02 passed"},
+    {"name":"background01","classification":"TEST_FAILURE","reason":"Queued InputKey was assumed synchronous; null draft dereference before engine input tick","independentDiagnosis":"/root/comparison_scene_diagnosis","resolution":"All dependent C/Escape/Enter/F12 work moved to latent phases with draft guard; corrected runtime pending"},
+    {"name":"partial-audit-failure01","classification":"TEST_ENVIRONMENT_FAILURE","reason":"Node MCP cross-realm object prototypes differ under strict deep equality","resolution":"Run standalone Node CLI in one realm"},
+    {"name":"partial-cli-cast-tracking","classification":"ANALYZER_FAILURE","reason":"Actor-only tracking overwrote pending fire with legal instant interrupt; cast-failed also terminates pending cast","resolution":"Track actor+skill, terminate matching cancelled/failed events; exact windows/cadence retained;8 tests and277 real partial cases PASS"},
+    {"name":"matrix01","classification":"DIAGNOSTIC_ONLY","reason":"New test harness source changed after header capture","resolution":"Keep full attempt; final matrix must rerun with final source/DLL"},
+    {"name":"matrix02","classification":"EVIDENCE_FORMAT_FAILURE","reason":"New generated input had CRLF but existing Git attributes require LF, so original header bytes would not match restored candidate","resolution":"Stopped only task-owned PID58916 after exact receipt/path/selector check. Normalize new JSON to LF with parsed content identical; matrix03 uses same final DLL and correct final source bytes. Preserve matrix02 partial and stop history."}
+  ]
+}

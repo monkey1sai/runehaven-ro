@@ -67,4 +67,31 @@ bool FDraftHistory::RunTest(const FString&)
     Add(C);const auto V=Parse(H.Snapshot());TestTrue(TEXT("Only issued stat change compares different"),V->GetStringField(TEXT("comparison")).StartsWith(TEXT("Different setup")));
     TestEqual(TEXT("History preserved first profile"),Encode(V->GetArrayField(TEXT("rounds"))[0]->AsObject()->GetObjectField(TEXT("issued"))),A->SnapshotJson());return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FStatReferenceContracts,"Runehaven.Stats.ReferenceContracts",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FStatReferenceContracts::RunTest(const FString&)
+{
+    using namespace DraftTest;FString E;const auto Rules=FDuelRuleBook::Load(File(TEXT("catalog.json")),E),Other=FDuelRuleBook::Load(File(TEXT("catalog.json")),E);
+    if(!Rules||!Other)return false;
+    auto Issue=[&](const TCHAR* Job,TArray<int32> Values){auto I=MakeShared<FJsonObject>(),S=MakeShared<FJsonObject>();const TCHAR* N[]={TEXT("str"),TEXT("agi"),TEXT("vit"),TEXT("int"),TEXT("dex"),TEXT("luk")};for(int32 K=0;K<6;++K)S->SetNumberField(N[K],Values[K]);I->SetStringField(TEXT("job"),Job);I->SetObjectField(TEXT("stats"),S);return Rules->CreateProfile(Encode(I),TEXT("player"),E);};
+    for(const auto* Job:{TEXT("swordsman"),TEXT("magician")})
+    {
+        const auto A=Issue(Job,{40,1,1,1,1,1}),B=Issue(Job,{24,15,1,1,18,1}),Cost137=Issue(Job,{40,2,1,1,1,1});
+        if(!TestTrue(TEXT("Reference profiles issued"),A&&B&&Cost137))return false;
+        FDuelStatReference R;TestEqual(TEXT("No reference explicit"),R.Compare(Rules,A),FString(TEXT("no-reference")));
+        TestTrue(TEXT("Pin validated profile"),R.Pin(Rules,A));TestEqual(TEXT("Same snapshot same cost"),R.Compare(Rules,A),FString(TEXT("same-cost")));
+        TestEqual(TEXT("Different distribution exact cost135"),R.Compare(Rules,B),FString(TEXT("same-cost")));
+        TestEqual(TEXT("135vs137 rejected label"),R.Compare(Rules,Cost137),FString(TEXT("cost-mismatch")));
+        TestEqual(TEXT("Book reload invalidates reference identity"),R.Compare(Other,A),FString(TEXT("source-mismatch")));
+        TestEqual(TEXT("Missing source fails closed"),R.Compare({},A),FString(TEXT("source-mismatch")));
+        TestEqual(TEXT("Missing candidate explicit"),R.Compare(Rules,{}),FString(TEXT("no-candidate")));
+        const auto Opposite=Issue(FString(Job)==TEXT("magician")?TEXT("swordsman"):TEXT("magician"),{40,1,1,1,1,1});
+        TestEqual(TEXT("Same cost different job rejected"),R.Compare(Rules,Opposite),FString(TEXT("job-mismatch")));
+        const auto Frozen=R.Profile()->SnapshotJson();auto D=FDuelStatDraft::Begin(Rules,A,E);D->Adjust(1,1,E);
+        TestFalse(TEXT("Failed pin does not erase A"),R.Pin({},B));TestEqual(TEXT("Draft edits and failed pin preserve A"),R.Profile()->SnapshotJson(),Frozen);
+        R.Clear();TestEqual(TEXT("Clear releases reference"),R.Compare(Rules,B),FString(TEXT("no-reference")));
+        const auto X=Issue(Job,{21,1,1,1,1,1}),Y=Issue(Job,{11,11,1,1,1,1});R.Pin(Rules,X);
+        TestEqual(TEXT("Equal total stats different nonlinear cost"),R.Compare(Rules,Y),FString(TEXT("cost-mismatch")));
+    }
+    return true;
+}
 #endif

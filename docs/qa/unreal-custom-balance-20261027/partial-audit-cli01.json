@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "completedCasesAtSnapshot": 255,
+  "audited": [
+    {
+      "name": "custom-agi-magician-magician-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 2850,
+      "effectiveDamage": 1276
+    },
+    {
+      "name": "custom-agi-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 4100,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-magician-magician-defensive-1.json",
+      "outcome": "player-dead",
+      "paid": 3900,
+      "effectiveDamage": 1546
+    },
+    {
+      "name": "custom-agi-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1850,
+      "effectiveDamage": 2090
+    }
+  ],
+  "scope": "CLI same realm check of first4 cases; not final matrix acceptance"
+}

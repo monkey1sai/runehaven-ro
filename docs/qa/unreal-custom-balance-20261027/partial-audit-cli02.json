@@ -1,0 +1,1669 @@
+{
+  "status": "PASS",
+  "completedCasesAtSnapshot": 277,
+  "audited": [
+    {
+      "name": "custom-agi-magician-magician-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 2850,
+      "effectiveDamage": 1276
+    },
+    {
+      "name": "custom-agi-magician-magician-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 2850,
+      "effectiveDamage": 1276
+    },
+    {
+      "name": "custom-agi-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 4100,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-magician-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 4100,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-magician-magician-defensive-1.json",
+      "outcome": "player-dead",
+      "paid": 3900,
+      "effectiveDamage": 1546
+    },
+    {
+      "name": "custom-agi-magician-magician-defensive-7.json",
+      "outcome": "player-dead",
+      "paid": 3900,
+      "effectiveDamage": 1546
+    },
+    {
+      "name": "custom-agi-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1850,
+      "effectiveDamage": 2090
+    },
+    {
+      "name": "custom-agi-magician-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1850,
+      "effectiveDamage": 2090
+    },
+    {
+      "name": "custom-agi-magician-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 2000,
+      "effectiveDamage": 2310
+    },
+    {
+      "name": "custom-agi-magician-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 2000,
+      "effectiveDamage": 2435
+    },
+    {
+      "name": "custom-agi-magician-swordsman-defensive-1.json",
+      "outcome": "player-dead",
+      "paid": 1600,
+      "effectiveDamage": 1725
+    },
+    {
+      "name": "custom-agi-magician-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2450,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-agi-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1750,
+      "effectiveDamage": 2325
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1650,
+      "effectiveDamage": 2075
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1650,
+      "effectiveDamage": 2225
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-agi-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-magician-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 4800,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-magician-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 4800,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 3600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-magician-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 3600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-magician-magician-defensive-1.json",
+      "outcome": "timeout",
+      "paid": 4100,
+      "effectiveDamage": 1969
+    },
+    {
+      "name": "custom-baseline-magician-magician-defensive-7.json",
+      "outcome": "timeout",
+      "paid": 4100,
+      "effectiveDamage": 1969
+    },
+    {
+      "name": "custom-baseline-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1800,
+      "effectiveDamage": 2135
+    },
+    {
+      "name": "custom-baseline-magician-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1800,
+      "effectiveDamage": 2285
+    },
+    {
+      "name": "custom-baseline-magician-swordsman-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2100,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-magician-swordsman-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-magician-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2350,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-magician-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2350,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1300,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1500,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1500,
+      "effectiveDamage": 2329
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1300,
+      "effectiveDamage": 1831
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1300,
+      "effectiveDamage": 1997
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-baseline-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-magician-magician-aggressive-1.json",
+      "outcome": "timeout",
+      "paid": 4900,
+      "effectiveDamage": 2257
+    },
+    {
+      "name": "custom-custom-a-magician-magician-aggressive-7.json",
+      "outcome": "timeout",
+      "paid": 4900,
+      "effectiveDamage": 2257
+    },
+    {
+      "name": "custom-custom-a-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 3750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-magician-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 3750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-magician-magician-defensive-1.json",
+      "outcome": "timeout",
+      "paid": 4150,
+      "effectiveDamage": 1449
+    },
+    {
+      "name": "custom-custom-a-magician-magician-defensive-7.json",
+      "outcome": "timeout",
+      "paid": 4150,
+      "effectiveDamage": 1449
+    },
+    {
+      "name": "custom-custom-a-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1950,
+      "effectiveDamage": 2247
+    },
+    {
+      "name": "custom-custom-a-magician-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1950,
+      "effectiveDamage": 2398
+    },
+    {
+      "name": "custom-custom-a-magician-swordsman-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2100,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-magician-swordsman-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2100,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-magician-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2500,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-magician-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2200,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1300,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1500,
+      "effectiveDamage": 2336
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1650,
+      "effectiveDamage": 2044
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1300,
+      "effectiveDamage": 2017
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-a-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-magician-magician-aggressive-1.json",
+      "outcome": "timeout",
+      "paid": 4900,
+      "effectiveDamage": 2192
+    },
+    {
+      "name": "custom-custom-b-magician-magician-aggressive-7.json",
+      "outcome": "timeout",
+      "paid": 4900,
+      "effectiveDamage": 2192
+    },
+    {
+      "name": "custom-custom-b-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 3750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-magician-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 3750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-magician-magician-defensive-1.json",
+      "outcome": "timeout",
+      "paid": 4150,
+      "effectiveDamage": 1407
+    },
+    {
+      "name": "custom-custom-b-magician-magician-defensive-7.json",
+      "outcome": "timeout",
+      "paid": 4150,
+      "effectiveDamage": 1407
+    },
+    {
+      "name": "custom-custom-b-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1950,
+      "effectiveDamage": 2209
+    },
+    {
+      "name": "custom-custom-b-magician-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1950,
+      "effectiveDamage": 2359
+    },
+    {
+      "name": "custom-custom-b-magician-swordsman-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2100,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-magician-swordsman-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2100,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-magician-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 3200,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-magician-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2500,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1300,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1500,
+      "effectiveDamage": 2196
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1550,
+      "effectiveDamage": 1817
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1550,
+      "effectiveDamage": 1918
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-custom-b-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-magician-magician-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 2850,
+      "effectiveDamage": 1276
+    },
+    {
+      "name": "custom-dex-magician-magician-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 2850,
+      "effectiveDamage": 1276
+    },
+    {
+      "name": "custom-dex-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 4100,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-magician-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 4100,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-magician-magician-defensive-1.json",
+      "outcome": "timeout",
+      "paid": 4550,
+      "effectiveDamage": 1788
+    },
+    {
+      "name": "custom-dex-magician-magician-defensive-7.json",
+      "outcome": "timeout",
+      "paid": 4550,
+      "effectiveDamage": 1788
+    },
+    {
+      "name": "custom-dex-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1700,
+      "effectiveDamage": 2089
+    },
+    {
+      "name": "custom-dex-magician-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1700,
+      "effectiveDamage": 2242
+    },
+    {
+      "name": "custom-dex-magician-swordsman-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2000,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-magician-swordsman-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2000,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-magician-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-magician-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2500,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1300,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1500,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1550,
+      "effectiveDamage": 1886
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-deceptive-42.json",
+      "outcome": "player-dead",
+      "paid": 1650,
+      "effectiveDamage": 2318
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1300,
+      "effectiveDamage": 2293
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-dex-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-agi-magician-magician-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 2850,
+      "effectiveDamage": 1276
+    },
+    {
+      "name": "custom-swapped-agi-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 4100,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-magician-magician-defensive-1.json",
+      "outcome": "player-dead",
+      "paid": 3900,
+      "effectiveDamage": 1546
+    },
+    {
+      "name": "custom-swapped-agi-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1850,
+      "effectiveDamage": 2090
+    },
+    {
+      "name": "custom-swapped-agi-magician-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 2000,
+      "effectiveDamage": 2310
+    },
+    {
+      "name": "custom-swapped-agi-magician-swordsman-defensive-1.json",
+      "outcome": "player-dead",
+      "paid": 1600,
+      "effectiveDamage": 1725
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1750,
+      "effectiveDamage": 2325
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1650,
+      "effectiveDamage": 2075
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1650,
+      "effectiveDamage": 2225
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-agi-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-magician-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 4800,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-magician-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 4800,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 3600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-magician-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 3600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-magician-magician-defensive-1.json",
+      "outcome": "timeout",
+      "paid": 4100,
+      "effectiveDamage": 1969
+    },
+    {
+      "name": "custom-swapped-baseline-magician-magician-defensive-7.json",
+      "outcome": "timeout",
+      "paid": 4100,
+      "effectiveDamage": 1969
+    },
+    {
+      "name": "custom-swapped-baseline-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1800,
+      "effectiveDamage": 2135
+    },
+    {
+      "name": "custom-swapped-baseline-magician-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1800,
+      "effectiveDamage": 2285
+    },
+    {
+      "name": "custom-swapped-baseline-magician-swordsman-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2100,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-magician-swordsman-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-magician-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2350,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-magician-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 2350,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1300,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1500,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1500,
+      "effectiveDamage": 2329
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1300,
+      "effectiveDamage": 1831
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1300,
+      "effectiveDamage": 1997
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-baseline-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-a-magician-magician-aggressive-1.json",
+      "outcome": "timeout",
+      "paid": 4900,
+      "effectiveDamage": 2257
+    },
+    {
+      "name": "custom-swapped-custom-a-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 3750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-magician-magician-defensive-1.json",
+      "outcome": "timeout",
+      "paid": 4150,
+      "effectiveDamage": 1449
+    },
+    {
+      "name": "custom-swapped-custom-a-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1950,
+      "effectiveDamage": 2247
+    },
+    {
+      "name": "custom-swapped-custom-a-magician-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1950,
+      "effectiveDamage": 2398
+    },
+    {
+      "name": "custom-swapped-custom-a-magician-swordsman-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2100,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-a-magician-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2500,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1300,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1500,
+      "effectiveDamage": 2336
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1650,
+      "effectiveDamage": 2044
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1300,
+      "effectiveDamage": 2017
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-a-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-b-magician-magician-aggressive-1.json",
+      "outcome": "timeout",
+      "paid": 4900,
+      "effectiveDamage": 2192
+    },
+    {
+      "name": "custom-swapped-custom-b-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 3750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-magician-magician-defensive-1.json",
+      "outcome": "timeout",
+      "paid": 4150,
+      "effectiveDamage": 1407
+    },
+    {
+      "name": "custom-swapped-custom-b-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1950,
+      "effectiveDamage": 2209
+    },
+    {
+      "name": "custom-swapped-custom-b-magician-swordsman-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2100,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-b-magician-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 3200,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1300,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-aggressive-7.json",
+      "outcome": "player-dead",
+      "paid": 1500,
+      "effectiveDamage": 2196
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1550,
+      "effectiveDamage": 1817
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1750,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1550,
+      "effectiveDamage": 1918
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1800,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-custom-b-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-dex-magician-magician-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 2850,
+      "effectiveDamage": 1276
+    },
+    {
+      "name": "custom-swapped-dex-magician-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 4100,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-magician-magician-defensive-1.json",
+      "outcome": "timeout",
+      "paid": 4550,
+      "effectiveDamage": 1788
+    },
+    {
+      "name": "custom-swapped-dex-magician-swordsman-aggressive-1.json",
+      "outcome": "player-dead",
+      "paid": 1700,
+      "effectiveDamage": 2089
+    },
+    {
+      "name": "custom-swapped-dex-magician-swordsman-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2000,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-dex-magician-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 2700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-deceptive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-deceptive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-deceptive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1600,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1400,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-magician-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1300,
+      "effectiveDamage": 2333
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-aggressive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-aggressive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1650,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-aggressive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1500,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-deceptive-1.json",
+      "outcome": "player-dead",
+      "paid": 1550,
+      "effectiveDamage": 1886
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-deceptive-42.json",
+      "outcome": "player-dead",
+      "paid": 1650,
+      "effectiveDamage": 2318
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-deceptive-7.json",
+      "outcome": "player-dead",
+      "paid": 1300,
+      "effectiveDamage": 2293
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-defensive-1.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-defensive-42.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    },
+    {
+      "name": "custom-swapped-dex-swordsman-swordsman-defensive-7.json",
+      "outcome": "enemy-dead",
+      "paid": 1700,
+      "effectiveDamage": 2445
+    }
+  ],
+  "scope": "Diagnostic raw-event reduction only; source changed after matrix01 start, not final source-bound matrix acceptance"
+}
