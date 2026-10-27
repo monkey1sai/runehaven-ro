@@ -1,0 +1,467 @@
+(node:37984) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57996) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> runehaven-ro@1.0.0 test:tools
+> node --test tools/rathena/test-fetch-source.mjs tools/azerothcore/test-check-source.mjs tools/azerothcore/test-generate-catalog.mjs tools/jev/test-image-acceptance.mjs tools/unreal/duel-diagnostics.test.mjs tools/unreal/report-mage-pressure.test.mjs tools/unreal/report-counter-windows.test.mjs tools/unreal/custom-balance.test.mjs tools/unreal/mage-timing.test.mjs tools/unreal/mage-strategy.test.mjs
+
+(node:5496) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:70192) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: verifies the complete Git object before normalized inclusive line extraction
+ok 1 - verifies the complete Git object before normalized inclusive line extraction
+  ---
+  duration_ms: 2.4365
+  type: 'test'
+  ...
+# Subtest: rejects a changed excerpt digest and missing line range
+ok 2 - rejects a changed excerpt digest and missing line range
+  ---
+  duration_ms: 0.4591
+  type: 'test'
+  ...
+# Subtest: refuses repository substitution and moving/non-commit refs
+ok 3 - refuses repository substitution and moving/non-commit refs
+  ---
+  duration_ms: 0.4375
+  type: 'test'
+  ...
+# Subtest: refuses traversal and malformed line spans before network or writes
+ok 4 - refuses traversal and malformed line spans before network or writes
+  ---
+  duration_ms: 0.8281
+  type: 'test'
+  ...
+# Subtest: rejects duplicate evidence ids
+ok 5 - rejects duplicate evidence ids
+  ---
+  duration_ms: 1.0338
+  type: 'test'
+  ...
+# (node:59852) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: canonical JSON sorts object keys while preserving array order
+ok 6 - canonical JSON sorts object keys while preserving array order
+  ---
+  duration_ms: 2.125
+  type: 'test'
+  ...
+# Subtest: canonical JSON refuses numbers and values JSON would silently corrupt
+ok 7 - canonical JSON refuses numbers and values JSON would silently corrupt
+  ---
+  duration_ms: 0.6499
+  type: 'test'
+  ...
+# Subtest: hashes match published SHA256 empty input and Git hello blob identities
+ok 8 - hashes match published SHA256 empty input and Git hello blob identities
+  ---
+  duration_ms: 0.7683
+  type: 'test'
+  ...
+# Subtest: input validation binds raw bytes, canonical digest, commit, ids and executable coverage
+ok 9 - input validation binds raw bytes, canonical digest, commit, ids and executable coverage
+  ---
+  duration_ms: 63.4144
+  type: 'test'
+  ...
+# Subtest: lock validation rejects hostile paths, duplicates and oversized source receipts
+ok 10 - lock validation rejects hostile paths, duplicates and oversized source receipts
+  ---
+  duration_ms: 17.0373
+  type: 'test'
+  ...
+# Subtest: fixed dependency coverage refuses removing base spell data or any required receipt
+ok 11 - fixed dependency coverage refuses removing base spell data or any required receipt
+  ---
+  duration_ms: 47.7281
+  type: 'test'
+  ...
+# Subtest: audit identity and complete 949-file coverage are mandatory independently of source cache checks
+ok 12 - audit identity and complete 949-file coverage are mandatory independently of source cache checks
+  ---
+  duration_ms: 98.4106
+  type: 'test'
+  ...
+# Subtest: offline source verification checks bytes, SHA256 and Git blob and refuses missing files
+ok 13 - offline source verification checks bytes, SHA256 and Git blob and refuses missing files
+  ---
+  duration_ms: 56.0113
+  type: 'test'
+  ...
+# Subtest: source verification refuses symlinked ancestors and cache root
+ok 14 - source verification refuses symlinked ancestors and cache root
+  ---
+  duration_ms: 24.9755
+  type: 'test'
+  ...
+# Subtest: projection binds code/lock/raw identity and produces deterministic canonical bytes
+ok 15 - projection binds code/lock/raw identity and produces deterministic canonical bytes
+  ---
+  duration_ms: 36.624
+  type: 'test'
+  ...
+# Subtest: output check is read-only, reports mismatch and never creates missing directories
+ok 16 - output check is read-only, reports mismatch and never creates missing directories
+  ---
+  duration_ms: 17.1126
+  type: 'test'
+  ...
+# Subtest: offline CLI generates then checks without cache, with distinct source verification claims
+ok 17 - offline CLI generates then checks without cache, with distinct source verification claims
+  ---
+  duration_ms: 1035.2424
+  type: 'test'
+  ...
+# Subtest: CLI rejects unknown arguments, missing inputs and invalid sources before touching output
+ok 18 - CLI rejects unknown arguments, missing inputs and invalid sources before touching output
+  ---
+  duration_ms: 137.6734
+  type: 'test'
+  ...
+# Subtest: CLI supports explicit cache/output paths and a missing --check output stays absent
+ok 19 - CLI supports explicit cache/output paths and a missing --check output stays absent
+  ---
+  duration_ms: 496.0166
+  type: 'test'
+  ...
+# Subtest: CLI refuses missing or changed audit artifact in generation and --check without replacing output
+ok 20 - CLI refuses missing or changed audit artifact in generation and --check without replacing output
+  ---
+  duration_ms: 204.3248
+  type: 'test'
+  ...
+# (node:67800) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: multipart references image once; box accompanied by presence judgment
+ok 21 - multipart references image once; box accompanied by presence judgment
+  ---
+  duration_ms: 6.2559
+  type: 'test'
+  ...
+# Subtest: detect JPEG bytes instead of trusting screenshot extension
+ok 22 - detect JPEG bytes instead of trusting screenshot extension
+  ---
+  duration_ms: 0.8068
+  type: 'test'
+  ...
+# Subtest: fixed endpoint, image header, no redirects or automatic retries
+ok 23 - fixed endpoint, image header, no redirects or automatic retries
+  ---
+  duration_ms: 6.0904
+  type: 'test'
+  ...
+# Subtest: missing key never calls provider; response cannot invent executable action
+ok 24 - missing key never calls provider; response cannot invent executable action
+  ---
+  duration_ms: 0.6004
+  type: 'test'
+  ...
+# Subtest: absent target remains absent even with valid returned box; invalid coordinates rejected
+ok 25 - absent target remains absent even with valid returned box; invalid coordinates rejected
+  ---
+  duration_ms: 0.3736
+  type: 'test'
+  ...
+# Subtest: non-success HTTP not retried; no raw response in error
+ok 26 - non-success HTTP not retried; no raw response in error
+  ---
+  duration_ms: 1.3752
+  type: 'test'
+  ...
+# (node:33128) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: source paths cannot traverse, use Windows separators, or target unrelated files
+ok 27 - source paths cannot traverse, use Windows separators, or target unrelated files
+  ---
+  duration_ms: 3.1843
+  type: 'test'
+  ...
+# Subtest: source digests reject malformed metadata and tampered bytes
+ok 28 - source digests reject malformed metadata and tampered bytes
+  ---
+  duration_ms: 2.6838
+  type: 'test'
+  ...
+# Subtest: explicit CRLF materialization verifies both upstream and historical bytes
+ok 29 - explicit CRLF materialization verifies both upstream and historical bytes
+  ---
+  duration_ms: 0.8857
+  type: 'test'
+  ...
+# (node:60388) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: fixed inventory is360 unique and rejects changed seeds/cost
+ok 30 - fixed inventory is360 unique and rejects changed seeds/cost
+  ---
+  duration_ms: 14.1418
+  type: 'test'
+  ...
+# Subtest: raw historical events reconcile HP/resource and exact launched cast windows
+ok 31 - raw historical events reconcile HP/resource and exact launched cast windows
+  ---
+  duration_ms: 4.2799
+  type: 'test'
+  ...
+# Subtest: instant utility inside a pending cast preserves both exact windows
+ok 32 - instant utility inside a pending cast preserves both exact windows
+  ---
+  duration_ms: 0.9251
+  type: 'test'
+  ...
+# Subtest: reject tampered resource balances and skill timing/control templates
+ok 33 - reject tampered resource balances and skill timing/control templates
+  ---
+  duration_ms: 61.3089
+  type: 'test'
+  ...
+# Subtest: equal stat sums cannot disguise nonlinear price or issued stat drift
+ok 34 - equal stat sums cannot disguise nonlinear price or issued stat drift
+  ---
+  duration_ms: 27.5925
+  type: 'test'
+  ...
+# Subtest: 72 matched contexts yield288 pairs and separate24 style strata
+ok 35 - 72 matched contexts yield288 pairs and separate24 style strata
+  ---
+  duration_ms: 17.6636
+  type: 'test'
+  ...
+# Subtest: missing/duplicate bouts and unequal cost or changed opponents fail closed
+ok 36 - missing/duplicate bouts and unequal cost or changed opponents fail closed
+  ---
+  duration_ms: 17.9113
+  type: 'test'
+  ...
+# Subtest: source binding rejects missing DLL/cpp, duplicates and attack content drift
+ok 37 - source binding rejects missing DLL/cpp, duplicates and attack content drift
+  ---
+  duration_ms: 1.4299
+  type: 'test'
+  ...
+# Subtest: descriptive outcomes retain every bout and separate class/build/style
+ok 38 - descriptive outcomes retain every bout and separate class/build/style
+  ---
+  duration_ms: 6.5778
+  type: 'test'
+  ...
+# (node:64532) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: exact affordability, zero resource, same-time spending and actual capped restoration
+ok 39 - exact affordability, zero resource, same-time spending and actual capped restoration
+  ---
+  duration_ms: 2.3357
+  type: 'test'
+  ...
+# Subtest: recover interruption is a cancellation subset, not a second failure
+ok 40 - recover interruption is a cancellation subset, not a second failure
+  ---
+  duration_ms: 0.5171
+  type: 'test'
+  ...
+# Subtest: overlapping windows retain indices, include 5000ms boundary and cap lethal overkill
+ok 41 - overlapping windows retain indices, include 5000ms boundary and cap lethal overkill
+  ---
+  duration_ms: 0.8654
+  type: 'test'
+  ...
+# Subtest: no pursuit is null; shortened window is retained, death truncates alive time
+ok 42 - no pursuit is null; shortened window is retained, death truncates alive time
+  ---
+  duration_ms: 0.3872
+  type: 'test'
+  ...
+# Subtest: invalid ledger, unknown skill, time order, and final HP are rejected
+ok 43 - invalid ledger, unknown skill, time order, and final HP are rejected
+  ---
+  duration_ms: 1.8969
+  type: 'test'
+  ...
+# Subtest: 30-second prefix includes boundary events in original order; rejects drift
+ok 44 - 30-second prefix includes boundary events in original order; rejects drift
+  ---
+  duration_ms: 3.5871
+  type: 'test'
+  ...
+# (node:66124) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 360 strategy inventory,72 contexts,288 comparisons fail closed on missing/changed inputs
+ok 45 - 360 strategy inventory,72 contexts,288 comparisons fail closed on missing/changed inputs
+  ---
+  duration_ms: 23.6587
+  type: 'test'
+  ...
+# Subtest: burst effect excludes exact expiry and counts only main followup launches
+ok 46 - burst effect excludes exact expiry and counts only main followup launches
+  ---
+  duration_ms: 0.805
+  type: 'test'
+  ...
+# Subtest: death cutoff includes lethal effective damage and preserves overkill clipping
+ok 47 - death cutoff includes lethal effective damage and preserves overkill clipping
+  ---
+  duration_ms: 0.4805
+  type: 'test'
+  ...
+# Subtest: no followup remains explicit null and zero
+ok 48 - no followup remains explicit null and zero
+  ---
+  duration_ms: 0.2823
+  type: 'test'
+  ...
+# Subtest: trace audit rejects reserve violation without changing source events
+ok 49 - trace audit rejects reserve violation without changing source events
+  ---
+  duration_ms: 1.3182
+  type: 'test'
+  ...
+# (node:68592) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: mage inventory is exact108 historical-compatible inputs and rejects seed or price drift
+ok 50 - mage inventory is exact108 historical-compatible inputs and rejects seed or price drift
+  ---
+  duration_ms: 11.7207
+  type: 'test'
+  ...
+# Subtest: actual engine recovery and interrupt ledger matches final resource
+ok 51 - actual engine recovery and interrupt ledger matches final resource
+  ---
+  duration_ms: 269.9953
+  type: 'test'
+  ...
+# Subtest: same-ms interrupt must bind the immediately cancelled target cast
+ok 52 - same-ms interrupt must bind the immediately cancelled target cast
+  ---
+  duration_ms: 116.9768
+  type: 'test'
+  ...
+# Subtest: pairing keeps all36contexts and rejects missing duplicate or opponent drift
+ok 53 - pairing keeps all36contexts and rejects missing duplicate or opponent drift
+  ---
+  duration_ms: 4.9098
+  type: 'test'
+  ...
+# (node:33196) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: post-debit resource restriction retains simultaneous first query reasons
+ok 54 - post-debit resource restriction retains simultaneous first query reasons
+  ---
+  duration_ms: 2.1721
+  type: 'test'
+  ...
+# Subtest: point admission never promotes a candidate or continuous casting proof
+ok 55 - point admission never promotes a candidate or continuous casting proof
+  ---
+  duration_ms: 1.0201
+  type: 'test'
+  ...
+# Subtest: pre-event same-ms observations and post-command state cannot stand in for a decision
+ok 56 - pre-event same-ms observations and post-command state cannot stand in for a decision
+  ---
+  duration_ms: 0.6205
+  type: 'test'
+  ...
+# Subtest: truncated empty is separate and actual damage remains observed only
+ok 57 - truncated empty is separate and actual damage remains observed only
+  ---
+  duration_ms: 0.2816
+  type: 'test'
+  ...
+# Subtest: missing contemporary target admission stays unknown
+ok 58 - missing contemporary target admission stays unknown
+  ---
+  duration_ms: 0.5824
+  type: 'test'
+  ...
+# Subtest: sample audit rejects wrong sequence, pre-debit data, hidden geometry and misbound trace
+ok 59 - sample audit rejects wrong sequence, pre-debit data, hidden geometry and misbound trace
+  ---
+  duration_ms: 4.9624
+  type: 'test'
+  ...
+# Subtest: Classic opt-in binds ratio to independently reduced resource without relaxing v4
+ok 60 - Classic opt-in binds ratio to independently reduced resource without relaxing v4
+  ---
+  duration_ms: 2.1127
+  type: 'test'
+  ...
+# Subtest: non-basic post-command and AI boundary completeness reject missing, duplicate and same-ms misbinding
+ok 61 - non-basic post-command and AI boundary completeness reject missing, duplicate and same-ms misbinding
+  ---
+  duration_ms: 2.3295
+  type: 'test'
+  ...
+# (node:6696) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: accepts complete bound inventory, rejects changed header and duplicate artifact
+ok 62 - accepts complete bound inventory, rejects changed header and duplicate artifact
+  ---
+  duration_ms: 18.0308
+  type: 'test'
+  ...
+# Subtest: cover experiment binds the complete v2/v3 pair and rejects other policy inventory
+ok 63 - cover experiment binds the complete v2/v3 pair and rejects other policy inventory
+  ---
+  duration_ms: 7.2665
+  type: 'test'
+  ...
+# Subtest: escape experiment binds complete v3/v4 inventory
+ok 64 - escape experiment binds complete v3/v4 inventory
+  ---
+  duration_ms: 4.0898
+  type: 'test'
+  ...
+# Subtest: escape audit checks reserve and actual gain boundaries from public observations
+ok 65 - escape audit checks reserve and actual gain boundaries from public observations
+  ---
+  duration_ms: 0.9119
+  type: 'test'
+  ...
+# Subtest: escape evidence binds plan, due observation, legal debit and actual endpoint
+ok 66 - escape evidence binds plan, due observation, legal debit and actual endpoint
+  ---
+  duration_ms: 6.4822
+  type: 'test'
+  ...
+# Subtest: rejects duplicated 145th case and rehashed semantic input or policy drift
+ok 67 - rejects duplicated 145th case and rehashed semantic input or policy drift
+  ---
+  duration_ms: 29.2574
+  type: 'test'
+  ...
+# Subtest: independent cover audit rejects historical false cover and tangents
+ok 68 - independent cover audit rejects historical false cover and tangents
+  ---
+  duration_ms: 0.9734
+  type: 'test'
+  ...
+# Subtest: rejects header/summary input mismatch even after recomputing header hash
+ok 69 - rejects header/summary input mismatch even after recomputing header hash
+  ---
+  duration_ms: 13.7962
+  type: 'test'
+  ...
+# Subtest: rejects a different legitimate bout with a matching cryptographic hash
+ok 70 - rejects a different legitimate bout with a matching cryptographic hash
+  ---
+  duration_ms: 2.956
+  type: 'test'
+  ...
+# Subtest: accepts Unreal UTF16LE BOM JSON while binding original bytes
+ok 71 - accepts Unreal UTF16LE BOM JSON while binding original bytes
+  ---
+  duration_ms: 5.9732
+  type: 'test'
+  ...
+1..71
+# tests 71
+# suites 0
+# pass 71
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2446.3063

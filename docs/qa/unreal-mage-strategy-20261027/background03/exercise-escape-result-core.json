@@ -1,0 +1,83 @@
+{
+	"now": 2654,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2333,
+			"resource": 729,
+			"gcdUntil": 2160,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/player/shift": 12660,
+				"rh:duel/v1/player/frost": 2651
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2216,
+			"resource": 1000,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 660,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/shift",
+			"targetId": "player"
+		},
+		{
+			"at": 660,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/shift",
+			"targetId": "player"
+		},
+		{
+			"at": 660,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2651,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2651,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy",
+			"detail": "229"
+		}
+	]
+}

@@ -1,0 +1,260 @@
+{
+  "status": "PASS",
+  "mode": "Background GPU; native InputKey/HUD plus optional SetAI fixture",
+  "limitations": [
+    "No foreground or OS input/audio/FPS claim",
+    "HUD tactical toggle labels the product enemy controller; optional player strategy is an API fixture and has no new UI selector"
+  ],
+  "records": [
+    {
+      "build": 0,
+      "stage": "stale-interrupt-rejected",
+      "clock": 603,
+      "resource": 1011,
+      "hp": 2371,
+      "proof": {
+        "rejectedAt": 600,
+        "decision": {
+          "reason": "observed-cast-interrupt",
+          "perceivedAt": 300,
+          "due": 600,
+          "type": "cast",
+          "key": "interrupt",
+          "enabled": false,
+          "direction": [
+            0,
+            0
+          ],
+          "at": 600,
+          "kind": "ai-reject",
+          "actor": "player",
+          "mageStrategy": "reserve",
+          "followupDelay": 400,
+          "expectedCast": {
+            "key": "fire",
+            "startedAt": 284,
+            "endsAt": 1777,
+            "interruptible": true
+          },
+          "rejection": "visible-cast-changed"
+        },
+        "paidForInterrupt": 0
+      },
+      "pngSha256": "921EC02BD774EAA5DAEDA6CCC5416433B62524AD6FC2662DC45030A66EDA359E",
+      "coreSha256": "2AEF1764D99660C239763BE162AB0AE1815F959073CC91AB6F51CE9F71145466",
+      "traceSha256": "C0D6C5D157DCB7C50B7642016292499FF22342C91C7FA33D1D4634B5DC77A990"
+    },
+    {
+      "build": 0,
+      "stage": "burst-main-damage",
+      "clock": 5554,
+      "resource": 611,
+      "hp": 2371,
+      "proof": {
+        "burstAt": 3200,
+        "expiresAt": 8200,
+        "hits": [
+          {
+            "at": 5551,
+            "type": "damage",
+            "actorId": "player",
+            "skillId": "rh:duel/v1/player/frost",
+            "targetId": "enemy",
+            "detail": "314"
+          }
+        ]
+      },
+      "pngSha256": "5D64C5DDFFD502DDB378AEB927DE83A9AAE9D361BAEFCE93D9A2933184891A02",
+      "coreSha256": "F2169A4270DC2C0C585A7D5DCC6AE7A0564F46CACFD98C166D6BB0ED4ED784E9",
+      "traceSha256": "74B81A1C2E98DAE09BF65FD59295F0352A7B2BF5BFC4C15BF6A67ED31D6FA46B"
+    },
+    {
+      "build": 0,
+      "stage": "strategy-recovery-completed",
+      "clock": 12256,
+      "resource": 711,
+      "hp": 2371,
+      "proof": {
+        "decision": {
+          "reason": "strategy-recover",
+          "perceivedAt": 10200,
+          "due": 10500,
+          "type": "cast",
+          "key": "recover",
+          "enabled": false,
+          "direction": [
+            0,
+            0
+          ],
+          "at": 10500,
+          "kind": "ai-execute",
+          "actor": "player",
+          "mageStrategy": "combined",
+          "followupDelay": 400
+        },
+        "start": {
+          "at": 10500,
+          "type": "cast-started",
+          "actorId": "player",
+          "skillId": "rh:duel/v1/player/recover",
+          "targetId": "player"
+        },
+        "restored": {
+          "at": 12256,
+          "type": "resource-restored",
+          "actorId": "player",
+          "skillId": "rh:duel/v1/player/recover",
+          "targetId": "player",
+          "detail": "400"
+        }
+      },
+      "pngSha256": "079521223522B0CD70DF0D625B48F350544613B8A13B1BB42C7E7A673EADCBF9",
+      "coreSha256": "8BF845B5F9D2786F48A835CB8DA10E91672E1DA1F5E69206A22C8F0755A64A23",
+      "traceSha256": "FF9C6813CEC01C9C91C070CBBD80E1D905B422AD802DD00F7772EC3B57DFBE24"
+    },
+    {
+      "build": 0,
+      "stage": "classic-opponent",
+      "clock": 14756,
+      "resource": 461,
+      "hp": 2272,
+      "proof": {
+        "classicEnemyToggle": {
+          "at": 12256,
+          "kind": "ai-toggle",
+          "actor": "enemy",
+          "enabled": true,
+          "style": "aggressive"
+        }
+      },
+      "pngSha256": "988E07BE75253072997180E2F4F59690AA599FDC7BB53119F5B65500C13A2C67",
+      "coreSha256": "C68517DE431C4F3DD818C7C6EC11261770B8A664D26B1168E930DD44EAE6653C",
+      "traceSha256": "69AD6AA7B021C9C42DFEA5E4612B4A68EB01F543EF1375A72A05A73F24D4AD68"
+    },
+    {
+      "build": 1,
+      "stage": "stale-interrupt-rejected",
+      "clock": 600,
+      "resource": 1003,
+      "hp": 2394,
+      "proof": {
+        "rejectedAt": 600,
+        "decision": {
+          "reason": "observed-cast-interrupt",
+          "perceivedAt": 300,
+          "due": 600,
+          "type": "cast",
+          "key": "interrupt",
+          "enabled": false,
+          "direction": [
+            0,
+            0
+          ],
+          "at": 600,
+          "kind": "ai-reject",
+          "actor": "player",
+          "mageStrategy": "reserve",
+          "followupDelay": 400,
+          "expectedCast": {
+            "key": "fire",
+            "startedAt": 290,
+            "endsAt": 1783,
+            "interruptible": true
+          },
+          "rejection": "visible-cast-changed"
+        },
+        "paidForInterrupt": 0
+      },
+      "pngSha256": "CC758C10956CCB023380E94133199BA1E15703837FF7193446B3B9DD312E1216",
+      "coreSha256": "B305D109285E67C88524F0C31F7B5CF25FCFD848B82B4CBA75E74ACCD36464B5",
+      "traceSha256": "1A82200D2942880983237ECD59D0164BF22CC24BA5526CE9F51A2FFBABAB1559"
+    },
+    {
+      "build": 1,
+      "stage": "burst-main-damage",
+      "clock": 5558,
+      "resource": 603,
+      "hp": 2394,
+      "proof": {
+        "burstAt": 3200,
+        "expiresAt": 8200,
+        "hits": [
+          {
+            "at": 5557,
+            "type": "damage",
+            "actorId": "player",
+            "skillId": "rh:duel/v1/player/frost",
+            "targetId": "enemy",
+            "detail": "306"
+          }
+        ]
+      },
+      "pngSha256": "1D4B5CEF705491B95634EEDBF6AF9B62A2BDC0C45AE1B4BE36102370DAEA0131",
+      "coreSha256": "44E29BD5F82542AD1358D701B83AEDB5BBD41F703D90635C16431A72E436AB45",
+      "traceSha256": "3690F638CA619B31F5DC45089D7A23E7D9B9FA3E5112E918D77F32462F93D2EA"
+    },
+    {
+      "build": 1,
+      "stage": "strategy-recovery-completed",
+      "clock": 12262,
+      "resource": 703,
+      "hp": 2394,
+      "proof": {
+        "decision": {
+          "reason": "strategy-recover",
+          "perceivedAt": 10200,
+          "due": 10500,
+          "type": "cast",
+          "key": "recover",
+          "enabled": false,
+          "direction": [
+            0,
+            0
+          ],
+          "at": 10500,
+          "kind": "ai-execute",
+          "actor": "player",
+          "mageStrategy": "combined",
+          "followupDelay": 400
+        },
+        "start": {
+          "at": 10500,
+          "type": "cast-started",
+          "actorId": "player",
+          "skillId": "rh:duel/v1/player/recover",
+          "targetId": "player"
+        },
+        "restored": {
+          "at": 12261,
+          "type": "resource-restored",
+          "actorId": "player",
+          "skillId": "rh:duel/v1/player/recover",
+          "targetId": "player",
+          "detail": "400"
+        }
+      },
+      "pngSha256": "85F1AA5D3B86008DD53E0BEAFA3E279220A3F813AA4E2CD1FB234041B04F3C94",
+      "coreSha256": "9D8B768F99D0A1A2A067C9D116B753497F58A31F6B3A48AFA6B0578723771286",
+      "traceSha256": "34A96C9BBF5DAEB3A0C55625D2FDDBA68B154307C02740316818DDE168DCA227"
+    },
+    {
+      "build": 1,
+      "stage": "classic-opponent",
+      "clock": 14762,
+      "resource": 453,
+      "hp": 2296,
+      "proof": {
+        "classicEnemyToggle": {
+          "at": 12262,
+          "kind": "ai-toggle",
+          "actor": "enemy",
+          "enabled": true,
+          "style": "aggressive"
+        }
+      },
+      "pngSha256": "DB004AF29A3A283F1D9A27C37AFDBCD20FA8074F54A18FABCD9A1307F56D4666",
+      "coreSha256": "0AD54C463A97FCFE83E8742AA3B6CD35843D5A371B6CCE2E06DC435453B3A8E9",
+      "traceSha256": "C7DABB7D60BEDE83E79C054F2C56C5BEE8D8D223AF56C1BD14D67B463AA20169"
+    }
+  ]
+}

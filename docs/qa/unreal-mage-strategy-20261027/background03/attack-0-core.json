@@ -1,0 +1,68 @@
+{
+	"now": 544,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2445,
+			"resource": 800,
+			"gcdUntil": 1960,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/player/break": 6460
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2120,
+			"resource": 1029,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 460,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/break",
+			"targetId": "enemy"
+		},
+		{
+			"at": 460,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/break",
+			"targetId": "enemy"
+		},
+		{
+			"at": 460,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/break",
+			"targetId": "enemy",
+			"detail": "213"
+		}
+	]
+}

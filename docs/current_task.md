@@ -1,4 +1,24 @@
-# Current Task: 法師混合配點時機與資源平衡診斷（2026-10-27）
+# Current Task: 法師混合配點策略對照（2026-10-27）
+
+## Objective / Plan / Context
+
+依使用者本次要求及[GDD30](gdd/30_mage_strategy_comparison.md)，實作可選法師策略，比較打斷資源保留、回復時機與burst後續施法。獨立worktree／單一PR、背景真實UE無前景；獨立審查、同head CI、完整還原後合併並保全清理。正式獎勵保存與戰鬥公式不接。
+
+- [x] PR18已合併；fresh origin/main `1ecd1c697c926b2e607258caea89c24f7112329c`，建立`D:\agyGame\.worktrees\mage-strategy-20261027`／`codex/mage-strategy-20261027`，共享修改與依賴保留。
+- [x] 原生未改基線45項／規格獨立預審ACCEPT；沿用既有配置、RuleBook／Classic Brain／Training與分析器，非秘密MCP設定同步hash一致。
+- [x] 可選策略與原生邊界／合法行動測試：build07、regression03原生47項、Web242、tools71及Web build PASS；來源P1 metadata／P2停步guard獨立複審閉合。
+- [x] matrix02：360局＋360次137ms重播、72歷史control八欄相同／72設定288配對報告PASS。followup擊殺46但死亡20（control36／12），reserve空打斷0但死亡28，保留退步不調預設；詳[QA](qa/unreal-mage-strategy-20261027/README.md)。
+- [x] background02背景GPU兩混合配置8操作階段、實際資源／core／trace及8張PNG通過；background03既有MageTiming／StatComparison／Exercises三回歸PASS，無前景。
+- [ ] 獨立完整來源／runtime／固定候選審查。
+- [ ] 同head三CI／完整獨立還原與審查、正常合併／main核對，完整備份後非force清理。
+
+## Handoff Note
+
+主控唯一writer，獨立唯讀architecture reviewer審設計／來源／報告／runtime；安全reviewer審清理與還原。五策略中control為不傳策略的舊Classic，單因子與combined分開，預設產品行為不變。外部證據`.local/mage-strategy-delivery-20261027`；最終DLL `CC90BA119E18CA4C177E979BDEE230CB678A0EB62DDB9534F7E3BAF760267309`。GPU01第二配點fixture過去時間失敗與build06舊matrix鎖DLL失敗均保留；matrix01停止，不作PASS，最終matrix02另跑。fixture透過同SetAI開player策略，HUD的enemy AI toggle非新策略selector。PR18最終收據見`.local/mage-window-delivery-20261027/delivery-final.json`；下方checkbox為歷史提交時狀態。
+
+---
+
+# Previous Task: 法師混合配點時機與資源平衡診斷（2026-10-27）
 
 ## Objective / Plan / Context
 

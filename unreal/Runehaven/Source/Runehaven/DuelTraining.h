@@ -54,7 +54,7 @@ public:
     TSharedPtr<FJsonObject> Skill(const FString& Actor,const FString& Key) const;
     // Empty means a cast is legal now. No trace, RNG, resource or shift-plan writes.
     FString CastBlockReason(const FString& Actor,const FString& Key,const FString& Target=TEXT("")) const;
-    bool SetAI(const FString& Actor,EDuelStyle Style,TSharedPtr<const FDuelTactics> Config,bool Enabled);
+    bool SetAI(const FString& Actor,EDuelStyle Style,TSharedPtr<const FDuelTactics> Config,bool Enabled,TSharedPtr<const FDuelMageStrategy> Strategy=nullptr);
     bool AIEnabled(const FString& Actor) const;
     FDuelObservation Observation(const FString& Actor,const FDuelTactics& Config) const;
     TOptional<FDuelDecision> PendingAI(const FString& Actor) const;
@@ -84,6 +84,7 @@ private:
     TMap<FString,int64> MoveDeadlines;
     TMap<FString,TSharedPtr<FDuelBrain>> Brains;
     TMap<FString,TSharedPtr<const FDuelTactics>> Tactics;
+    TMap<FString,TSharedPtr<const FDuelMageStrategy>> MageStrategies;
     TMap<FString,FString> Targets;
     struct FAuto {bool Enabled=false;int64 Next=MAX_int64;};TMap<FString,FAuto> Autos;
     TArray<FDuelQueuedAction> Commands;

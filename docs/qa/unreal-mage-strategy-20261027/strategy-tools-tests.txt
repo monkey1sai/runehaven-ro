@@ -1,0 +1,44 @@
+(node:69692) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+(Use `node --trace-warnings ...` to show where the warning was created)
+TAP version 13
+# (node:32892) [UNDICI-EHPA] Warning: EnvHttpProxyAgent is experimental, expect them to change at any time.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: 360 strategy inventory,72 contexts,288 comparisons fail closed on missing/changed inputs
+ok 1 - 360 strategy inventory,72 contexts,288 comparisons fail closed on missing/changed inputs
+  ---
+  duration_ms: 11.2225
+  type: 'test'
+  ...
+# Subtest: burst effect excludes exact expiry and counts only main followup launches
+ok 2 - burst effect excludes exact expiry and counts only main followup launches
+  ---
+  duration_ms: 0.4242
+  type: 'test'
+  ...
+# Subtest: death cutoff includes lethal effective damage and preserves overkill clipping
+ok 3 - death cutoff includes lethal effective damage and preserves overkill clipping
+  ---
+  duration_ms: 0.3321
+  type: 'test'
+  ...
+# Subtest: no followup remains explicit null and zero
+ok 4 - no followup remains explicit null and zero
+  ---
+  duration_ms: 0.1693
+  type: 'test'
+  ...
+# Subtest: trace audit rejects reserve violation without changing source events
+ok 5 - trace audit rejects reserve violation without changing source events
+  ---
+  duration_ms: 0.6346
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 98.4757
