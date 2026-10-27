@@ -1,0 +1,68 @@
+{
+	"now": 658,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2333,
+			"resource": 929,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/player/interrupt": 12420
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2333,
+			"resource": 1029,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 420,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy"
+		},
+		{
+			"at": 420,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy"
+		},
+		{
+			"at": 420,
+			"type": "interrupt-missed",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy",
+			"detail": "no-interruptible-cast"
+		}
+	]
+}

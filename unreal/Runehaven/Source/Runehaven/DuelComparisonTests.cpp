@@ -8,6 +8,7 @@
 #include "Misc/Paths.h"
 #include "Misc/EngineVersion.h"
 #include "Serialization/JsonSerializer.h"
+#include "Policies/CondensedJsonPrintPolicy.h"
 #if PLATFORM_WINDOWS
 #include "Windows/WindowsHWrapper.h"
 #include <bcrypt.h>

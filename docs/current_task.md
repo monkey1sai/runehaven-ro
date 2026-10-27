@@ -1,4 +1,24 @@
-# Current Task: 九流派遊戲內選擇與下一片規劃（2026-10-26）
+# Current Task: 戰後戰術摘要與配點回饋（2026-10-26）
+
+## Objective / Plan / Context
+
+使用者要求「執行切片」，執行 [GDD26](gdd/26_post_duel_feedback_plan.md)。PR14 已 MERGED，最新 origin/main 為 `ea3951de6cfe93ae4f2244b3b8a5015b9c2ebf66`。目標是 Free 終局可查看至多兩局的唯讀摘要，理解實際支付、可見傷害與成功／空打斷；不加入正式成長、XP、裝備卡片、掉落、獎勵或保存。
+
+- [x] 核對最新 main，沿用本 session 專屬 worktree，建立 `feat/post-duel-feedback-20261026`；共享 main 的 AGENTS.md、交接.html、依賴及未追蹤 QA 保留。
+- [x] schema／事件來源／UNKNOWN／操作設計獨立預審 ACCEPT；修改前14原生 baseline PASS。
+- [x] 唯讀累計器、最多兩局記憶體歷史與終局 HUD；不影響戰鬥／固定演練。新6項原生測試PASS，visible01摘要事件帳獨立核對PASS；F1線框衝突已修正來源，最終runtime仍待重驗。
+- [x] 最終DLL的38原生、背景GPU Feedback／九流派／三演練各1 PASS，兩解析度與事件帳核對；依最新要求採MCP背景離屏，沒有前景視窗。來源／Feedback runtime獨立ACCEPT，整體精確版本審查隨封存完成。
+- [ ] 同 head CI、已核准獨立 clone 完整還原與獨立核對、正常 PR 合併及 main 驗證。
+
+## Handoff Note
+
+主控單一 writer，獨立唯讀 reviewer 作必要技術 sign-off。既有 config 內容讀取拒絕保留，不繞過或改設定；不影響現有引擎。還原沿用明確核准 `D:\agyGame\.local\combat-exercises-restore-20261024-0f80bc0`，先確認乾淨、獨立 .git／LFS cache。Free 摘要不得宣稱配點因果改善，不讀敵人隱藏資源／CD。完成本片後停止，不開始其他候選。
+
+2026-10-27最新使用者改要求MCP背景驗收，不再啟動前景。Unreal MCP runtime_report60秒逾時，不能冒稱已連線；ComputerUse輸入會activate，不用於背景。Node MCP背景native啟動先因引號exit1、再因sandbox無可寫預設DDC exit3，原始證據保留並獨立診斷；每程序改用支援的task-local cache後Writable及38/38測試確認，未改權限、全域或bridge。build07及最終測試／審查狀態詳[QA](qa/unreal-post-duel-feedback-20261026/README.md)。一般OS背景視窗與自然鍵鼠、人耳、FPS未驗。此提交記錄本機候選，最終remote gate／MERGED與main可達性以本session `.local/post-duel-feedback-delivery-20261026` receipt及PR讀回為準。
+
+---
+
+# Previous Task: 九流派遊戲內選擇與下一片規劃（2026-10-26）
 
 ## Objective / Plan / Context
 

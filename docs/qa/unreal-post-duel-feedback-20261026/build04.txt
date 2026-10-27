@@ -1,0 +1,57 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -WaitMutex -NoHotReload -gather -MaxParallelActions=2 -NoUBA -NoXGE -UBADetailedLog -NoPCH
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 2 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from Runehaven unity file: DuelAttack.cpp, DuelAttackTests.cpp, DuelBrain.cpp, DuelBrainTests.cpp, DuelBuilds.cpp, DuelBuildTests.cpp, DuelCombat.cpp, DuelCombatTests.cpp, DuelComparisonTests.cpp, DuelExercise.cpp, DuelExerciseTests.cpp, DuelFeedback.cpp, DuelFeedbackTests.cpp, DuelRules.cpp, DuelRuleTests.cpp, DuelScene.cpp, DuelSceneAcceptanceTests.cpp, DuelSceneAITests.cpp, DuelSceneBuilds.cpp, DuelSceneBuildTests.cpp, DuelSceneCounterTests.cpp, DuelSceneExercises.cpp, DuelSceneExerciseTests.cpp, DuelSceneFeedback.cpp, DuelSceneFeedbackTerminalTests.cpp, DuelSceneFeedbackTests.cpp, DuelSceneHUD.cpp, DuelSceneLongTests.cpp, DuelScenePerfTests.cpp, DuelSceneRateTests.cpp, DuelSceneTests.cpp, DuelSceneV2Tests.cpp, DuelTraining.cpp, DuelTrainingAI.cpp, DuelTrainingAITests.cpp, DuelTrainingTests.cpp, ForestControlTests.cpp, ForestGame.cpp, ForestTests.cpp, Runehaven.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 7 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 32.5 GB/73.25 GB committed
+  UBA Storage capacity 40 GB
+[1/7] Compile [x64] DuelSceneFeedback.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneFeedback.cpp(23,43): error C2027: ￤ﾽ﾿￧ﾔﾨ￦ﾜﾪ￥ﾮﾚ￧ﾾﾩ￩ﾡﾞ￥ﾞﾋ 'UWorld'
+    C->SetStringField(TEXT("map"),GetWorld()->GetMapName());C->SetStringField(TEXT("playerSpawn"),S->PlayerSpawn.ToString());C->SetStringField(TEXT("enemySpawn"),S->EnemySpawn.ToString());C->SetStringField(TEXT("pillar"),TrainingPillar->GetActorTransform().ToString());
+                                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\GenericPlatform\GenericPlatformMisc.h(1449,25): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UWorld' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+	static bool Exec(class UWorld* InWorld, const TCHAR* Cmd, FOutputDevice& Out)
+	                       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneFeedback.cpp(23,8): error C2661: 'UE::JSON::Private::FJsonObjectSharedStringStorage::SetStringField': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 1 ￥ﾼﾕ￦ﾕﾸ
+    C->SetStringField(TEXT("map"),GetWorld()->GetMapName());C->SetStringField(TEXT("playerSpawn"),S->PlayerSpawn.ToString());C->SetStringField(TEXT("enemySpawn"),S->EnemySpawn.ToString());C->SetStringField(TEXT("pillar"),TrainingPillar->GetActorTransform().ToString());
+       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneFeedback.cpp(23,8): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [4])' ￦ﾙﾂ
+[2/7] Compile [x64] DuelComparisonTests.cpp [NoUba]
+[3/7] Compile [x64] ForestGame.cpp [NoUba]
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\ConstructorHelpers.h(87,4): error C2664: 'void ConstructorHelpers::ValidateObject(UObject *,const FString &,const TCHAR *)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'TObjectPtr<UStaticMesh>' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'UObject *'
+			ValidateObject( Object, PathName, ObjectToFind );
+			^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\ConstructorHelpers.h(87,20): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￥ﾟﾷ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￤ﾽ﾿￧ﾔﾨ￨ﾀﾅ￥ﾮﾚ￧ﾾﾩ￨ﾽﾉ￦ﾏﾛ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ￦ﾈﾖ￧ﾄﾡ￦ﾳﾕ￥ﾑﾼ￥ﾏﾫ￩ﾁﾋ￧ﾮﾗ￥ﾭﾐ
+			ValidateObject( Object, PathName, ObjectToFind );
+			                ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\ConstructorHelpers.h(189,14): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'ConstructorHelpers::ValidateObject' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+	static void ValidateObject(UObject *Object, const FString& PathName, const TCHAR* ObjectToFind)
+	            ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\ConstructorHelpers.h(87,4): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(TObjectPtr<UStaticMesh>, FString, const TCHAR *)' ￦ﾙﾂ
+			ValidateObject( Object, PathName, ObjectToFind );
+			^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\ConstructorHelpers.h(87,4): note: ￧ﾯﾄ￦ﾜﾬ￥ﾅﾷ￧ﾏﾾ￥ﾌﾖ￥ﾅﾧ￥ﾮﾹ (￩ﾦﾖ￥ﾅﾈ￦ﾘﾯ￦ﾜﾀ￨ﾈﾊ￧ﾚﾄ) ￦ﾘﾯ
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(59,59): note: ￨ﾫﾋ￥ﾏﾃ￨ﾀﾃ￦ﾭﾣ￥ﾜﾨ￩ﾀﾲ￨ﾡﾌ￧ﾷﾨ￨ﾭﾯ￧ﾚﾄ ￩ﾡﾞ￥ﾈﾥ ￦ﾨﾣ￦ﾝ﾿ ￥ﾅﾷ￧ﾏﾾ￥ﾌﾖ 'ConstructorHelpers::FObjectFinder<UStaticMesh>'
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+                                                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\CoreUObject\Public\UObject\ConstructorHelpers.h(80,3): note: ￧ﾷﾨ￨ﾭﾯ ￩ﾡﾞ￥ﾈﾥ ￦ﾨﾣ￦ﾝ﾿ ￦ﾈﾐ￥ﾓﾡ￥ﾇﾽ￥ﾼﾏ 'ConstructorHelpers::FObjectFinder<UStaticMesh>::FObjectFinder(const TCHAR *,uint32)' ￦ﾜﾟ￩ﾖﾓ
+		FObjectFinder(const TCHAR* ObjectToFind, uint32 InLoadFlags = LOAD_None)
+		^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(59,65): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'AForestCharacter::AForestCharacter' ￤ﾸﾭ 'ConstructorHelpers::FObjectFinder<UStaticMesh>::FObjectFinder' ￧ﾚﾄ￧ﾬﾬ￤ﾸﾀ￥ﾀﾋ￥ﾏﾃ￨ﾀﾃ
+    static ConstructorHelpers::FObjectFinder<UStaticMesh> Sphere(TEXT("/Engine/BasicShapes/Sphere.Sphere"));
+                                                                ^
+[4/7] Compile [x64] DuelSceneFeedbackTerminalTests.cpp [NoUba]
+Total time in Unreal Build Accelerator local executor: 17.93 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 19.10 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 9.6kb

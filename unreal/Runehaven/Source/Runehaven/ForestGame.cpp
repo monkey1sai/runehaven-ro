@@ -1,4 +1,5 @@
 #include "ForestGame.h"
+#include "UObject/Package.h"
 #include "DuelScene.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -8,6 +9,7 @@
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/StaticMeshActor.h"
+#include "Engine/StaticMesh.h"
 #include "EngineUtils.h"
 #include "Framework/Application/SlateApplication.h"
 #include "InputKeyEventArgs.h"

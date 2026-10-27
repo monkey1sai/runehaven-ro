@@ -6,6 +6,7 @@
 #include "DuelTraining.h"
 #include "DuelExercise.h"
 #include "DuelBuilds.h"
+#include "DuelFeedback.h"
 #include "DuelScene.generated.h"
 
 class AForestController;
@@ -89,6 +90,8 @@ public:
     FString ExerciseName() const;
     FString ExerciseHint() const;
     FString ExerciseSnapshot() const{return Exercise.Snapshot();}
+    FString FeedbackSnapshot() const{return FeedbackHistory.Snapshot();}
+    bool bShowSummary=false;
 private:
     friend class FSceneTerminalCommand;
     friend class FSceneV2Command;
@@ -101,6 +104,12 @@ private:
     friend class FExerciseSceneCommand;
     friend class FCounterWindowSceneCommand;
     friend class FBuildSelectionSceneCommand;
+    friend class FFeedbackSceneCommand;
+    friend class FFeedbackTerminalCommand;
+    void BeginFeedback(const FString& Rules,const FString& Attack);
+    void ObserveFeedback(int32 Index,bool Visible);
+    FDuelFeedback RoundFeedback;
+    FDuelFeedbackHistory FeedbackHistory;
     void EnsureBuildSelection();
     TSharedPtr<const FDuelBuildBook> BuildBook;
     FString BuildError;
@@ -112,7 +121,7 @@ private:
     FString Issue(const FString& Actor,const FString& Key);
     void Refresh();
     void ConsumeEvents();
-    void Finish(const FString& Why);
+    void Finish(const FString& Why,const FString& Outcome=TEXT("stopped"));
     TOptional<FVector2D> MoveActor(const FString& Actor,FVector2D Delta,bool Commit);
     TArray<FVector2D> RouteActor(const FString& Actor,FVector2D Goal) const;
     void Tone(float Frequency);
@@ -125,6 +134,7 @@ private:
     UPROPERTY() TObjectPtr<AStaticMeshActor> TrainingPillar;
     TSharedPtr<const FDuelTactics> Tactics;
     TSharedPtr<const FDuelTactics> ClassicTactics,PressureTactics;
+    FString ClassicSource,PressureSource;
     TArray<TWeakObjectPtr<UAudioComponent>> ActiveSounds;
     TUniquePtr<FDuelTraining> Session;
     TSharedPtr<FJsonObject> View,PlayerProfile,EnemyProfile;

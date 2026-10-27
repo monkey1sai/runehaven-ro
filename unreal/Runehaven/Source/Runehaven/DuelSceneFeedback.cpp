@@ -1,0 +1,40 @@
+#include "DuelScene.h"
+#include "ForestGame.h"
+#include "Dom/JsonObject.h"
+#include "Engine/StaticMeshActor.h"
+#include "Engine/World.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonSerializer.h"
+
+namespace SceneFeedback
+{
+FString Encode(const TSharedPtr<FJsonObject>& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<>::Create(&S));return S;}
+TSharedPtr<FJsonObject> Parse(const FString& S){TSharedPtr<FJsonObject> O;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(S),O);return O;}
+}
+void UDuelSceneComponent::BeginFeedback(const FString& Rules,const FString& Attack)
+{
+    RoundFeedback=FDuelFeedback();if(ExerciseMode!=0)return;
+    const auto* S=GetDefault<UDuelSceneSettings>();auto C=MakeShared<FJsonObject>();
+    C->SetStringField(TEXT("playerJob"),PlayerJob);C->SetStringField(TEXT("enemyJob"),EnemyJob);C->SetStringField(TEXT("style"),FDuelTactics::Name(AIStyle));
+    const TCHAR* Focus[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK")};
+    C->SetStringField(TEXT("build"),BuildBook?BuildBook->Get(Preset)->Id:FString(TEXT("legacy-"))+Focus[FMath::Clamp(Preset,0,5)]);
+    C->SetStringField(TEXT("rules"),SceneFeedback::Parse(Rules)->GetStringField(TEXT("version")));C->SetStringField(TEXT("attack"),SceneFeedback::Parse(Attack)->GetStringField(TEXT("version")));C->SetStringField(TEXT("policy"),Tactics->Version());
+    C->SetNumberField(TEXT("seed"),1);C->SetNumberField(TEXT("limitMs"),S->LimitMs);C->SetNumberField(TEXT("stepMs"),S->StepMs);C->SetNumberField(TEXT("stallMs"),S->StallMs);C->SetNumberField(TEXT("visionCm"),S->VisionCm);C->SetNumberField(TEXT("shiftCm"),S->ShiftCm);C->SetNumberField(TEXT("drillMs"),S->DrillMs);
+    C->SetStringField(TEXT("map"),GetWorld()->GetMapName());C->SetStringField(TEXT("playerSpawn"),S->PlayerSpawn.ToString());C->SetStringField(TEXT("enemySpawn"),S->EnemySpawn.ToString());C->SetStringField(TEXT("pillar"),TrainingPillar->GetActorTransform().ToString());
+    // Free spawns may legally adjust around the previous pawn pose. Compare the
+    // actual starting positions as well as the configured spawn request.
+    for(const FString Id:{TEXT("player"),TEXT("enemy")})
+    {const auto V=Id==TEXT("player")?PC->GetPawn()->GetActorLocation():Enemy->GetActorLocation();auto P=MakeShared<FJsonObject>();P->SetNumberField(TEXT("x"),V.X);P->SetNumberField(TEXT("y"),V.Y);P->SetNumberField(TEXT("z"),V.Z);C->SetObjectField(Id+TEXT("ActualSpawn"),P);}
+    // Exact frozen content is only a private equality key, never opponent telemetry.
+    RoundFeedback.Begin(SceneFeedback::Encode(C),SceneFeedback::Encode(PlayerProfile),Rules+TEXT("\n")+Attack+TEXT("\n")+(bPressureExperiment?PressureSource:ClassicSource),Session->Actor(TEXT("player"))->GetNumberField(TEXT("resource")));
+}
+void UDuelSceneComponent::ObserveFeedback(int32 Index,bool Visible)
+{
+    if(!RoundFeedback.Active()||!Session)return;
+    FString Error;TArray<TSharedPtr<FJsonValue>> Events;
+    TSharedPtr<FJsonObject> E;
+    if(FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Session->Core().EventsSince(Index,Error)),Events)&&Events.Num()==1)E=Events[0]->AsObject();
+    else RoundFeedback.Invalidate();
+    RoundFeedback.Observe(Index,Clock(),FDuelFeedback::PublicEvent(E,Visible),Session->Actor(TEXT("player"))->GetNumberField(TEXT("resource")));
+}
