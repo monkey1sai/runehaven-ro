@@ -1,0 +1,28 @@
+{
+  "pid": 35120,
+  "startedAt": "2026-10-27T03:48:44.036Z",
+  "exe": "D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "arguments": [
+    "D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject",
+    "/Game/Forest/Maps/ForestEdge",
+    "-game",
+    "-unattended",
+    "-nosplash",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-ddc=InstalledNoZenLocalFallback",
+    "-LocalDataCachePath=D:\\agyGame\\.worktrees\\combat-greybox-20261021\\.local\\post-duel-feedback-delivery-20261026\\ddc",
+    "-RenderOffScreen",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-ExecCmds=Automation RunTests Runehaven.Scene.Feedback",
+    "-TestExit=Automation Test Queue Empty",
+    "-ReportExportPath=D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-post-duel-feedback-20261026\\background01",
+    "-abslog=D:\\agyGame\\.worktrees\\combat-greybox-20261021\\docs\\qa\\unreal-post-duel-feedback-20261026\\background01.txt"
+  ],
+  "dllSha256": "E177E9A2FE7D4055539EB9A3A82D33335CCC93EB076989F9FD07A6040989B30A",
+  "invocation": "Node MCP direct native process",
+  "acceptanceMode": "background rendered UE; no native OS window",
+  "foregroundActivationRequested": false
+}

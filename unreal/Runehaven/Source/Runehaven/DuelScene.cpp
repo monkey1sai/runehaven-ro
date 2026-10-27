@@ -68,10 +68,10 @@ void UDuelSceneComponent::BeginPlay()
     if(FFileHelper::LoadFileToString(ExerciseJson,*(FPaths::ProjectDir()/TEXT("SourceData/exercises-v1.json"))))ExerciseBook=FDuelExerciseBook::Load(ExerciseJson,ExerciseError);
     FString TacticsJson,Error;
     const auto* Classic=LoadObject<UDuelTacticsDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelTacticsV1.DA_DuelTacticsV1"));
-    ClassicTactics=Classic?FDuelTactics::Load(Classic->TacticsJson,Error):nullptr;
+    ClassicSource=Classic?Classic->TacticsJson:FString();ClassicTactics=Classic?FDuelTactics::Load(ClassicSource,Error):nullptr;
     if(ClassicTactics&&ClassicTactics->PressurePolicy())ClassicTactics.Reset();
     FFileHelper::LoadFileToString(TacticsJson,*(FPaths::ProjectDir()/TEXT("SourceData/tactics-v4.json")));
-    PressureTactics=FDuelTactics::Load(TacticsJson,Error);
+    PressureSource=TacticsJson;PressureTactics=FDuelTactics::Load(PressureSource,Error);
     if(PressureTactics&&PressureTactics->Version()!=TEXT("RH-UE-TACTICS-v4"))PressureTactics.Reset();
     Tactics=ClassicTactics;
     if(!Tactics){Status=TEXT("Tactics data unavailable: ")+Error;return;}
@@ -83,7 +83,7 @@ void UDuelSceneComponent::BeginPlay()
 }
 void UDuelSceneComponent::BindInput(UInputComponent* Input)
 {
-    for(const FKey Key:{EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::F11,EKeys::F12,EKeys::Tab,EKeys::X,EKeys::T,
+    for(const FKey Key:{EKeys::F1,EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::F11,EKeys::F12,EKeys::Tab,EKeys::X,EKeys::T,
         EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Q,EKeys::E,EKeys::R})
         Input->BindKey(Key,IE_Pressed,this,&UDuelSceneComponent::HandleKey).bExecuteWhenPaused=true;
 }
@@ -91,6 +91,8 @@ void UDuelSceneComponent::HandleKey(FKey Key)
 {
     ++ReceivedInputs;
     if(!PC||PC->IsPaused()){Status=TEXT("Paused - Enter to resume");return;}
+    if(Key==EKeys::F1)
+    {if(!IsRunning()&&ExerciseMode==0&&FeedbackHistory.Count()>0)bShowSummary=!bShowSummary;return;}
     if(Key==EKeys::F12){CycleExercise();return;}
     if(ExerciseMode>0&&(Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F7||Key==EKeys::F9||Key==EKeys::F11||Key==EKeys::F6||Key==EKeys::F10))
     {Status=TEXT("Fixed exercise setup - F12 selects Free training between rounds");return;}
@@ -116,8 +118,8 @@ void UDuelSceneComponent::HandleKey(FKey Key)
     if(Key==EKeys::Tab){CycleTarget();return;}
     if(Key==EKeys::F8){Finish(Exercise.Active()?TEXT("Exercise stopped - F3 replay / F12 choose"):TEXT("Training stopped - change your build or press F3"));return;}
     if(Key==EKeys::F10)
-    {if(!Session->SetAI(TEXT("enemy"),AIStyle,Tactics,!bTactical)){Status=TEXT("Tactical AI unavailable");return;}bTactical=!bTactical;bDrill=false;Status=bTactical?TEXT("Tactical partner: ")+FDuelTactics::Name(AIStyle):TEXT("Tactical partner off");return;}
-    if(Key==EKeys::F6){if(bTactical){Session->SetAI(TEXT("enemy"),AIStyle,Tactics,false);bTactical=false;}bDrill=!bDrill;NextDrill=Clock()+1000;Status=bDrill?TEXT("Partner will repeat a fixed attack"):TEXT("Partner practice attacks off");return;}
+    {if(!Session->SetAI(TEXT("enemy"),AIStyle,Tactics,!bTactical)){Status=TEXT("Tactical AI unavailable");return;}bTactical=!bTactical;bDrill=false;RoundFeedback.Mode(Clock(),bTactical,bDrill);Status=bTactical?TEXT("Tactical partner: ")+FDuelTactics::Name(AIStyle):TEXT("Tactical partner off");return;}
+    if(Key==EKeys::F6){if(bTactical){Session->SetAI(TEXT("enemy"),AIStyle,Tactics,false);bTactical=false;}bDrill=!bDrill;NextDrill=Clock()+1000;RoundFeedback.Mode(Clock(),bTactical,bDrill);Status=bDrill?TEXT("Partner will repeat a fixed attack"):TEXT("Partner practice attacks off");return;}
     if(Key==EKeys::X)
     {
         FDuelAction A;A.Type=TEXT("cancel");Session->Queue((Clock()/20+1)*20,TEXT("player"),A);Status=TEXT("Queued: cancel");return;
@@ -181,7 +183,8 @@ void UDuelSceneComponent::StartRound()
     for(auto* Character:{Pawn,Enemy.Get()}){Character->GetCharacterMovement()->StopMovementImmediately();Character->GetCharacterMovement()->SetComponentTickEnabled(false);Character->ConsumeMovementInputVector();}
     Session=MoveTemp(NewSession);PlayerProfile=SceneData::Parse(P->SnapshotJson());EnemyProfile=SceneData::Parse(E->SnapshotJson());
     Exercise=FDuelExercise();if(Practice)Exercise.Start(*ExerciseBook,*Practice,FVector2D(Pawn->GetActorLocation()));
-    EventVisibility.Reset();Session->Core().ObserveEvents([this](int32 Index,const FString& A,const FString& T){EventVisibility.Add(Index,(A!=TEXT("enemy")&&T!=TEXT("enemy"))||CanSeeEnemy());ObserveExercise(Index);});
+    BeginFeedback(Asset->CatalogJson,Attack->AttackJson);
+    EventVisibility.Reset();Session->Core().ObserveEvents([this](int32 Index,const FString& A,const FString& T){const bool Visible=(A!=TEXT("enemy")&&T!=TEXT("enemy"))||CanSeeEnemy();EventVisibility.Add(Index,Visible);ObserveFeedback(Index,Visible);ObserveExercise(Index);});
     Skills.Reset();OrderedPlayerSkills.Reset();
     for(const auto Profile:{PlayerProfile,EnemyProfile})for(const auto& V:Profile->GetArrayField(TEXT("skills")))
     {auto S=V->AsObject();Skills.Add(SceneData::Text(S,TEXT("id")),S);if(Profile==PlayerProfile)OrderedPlayerSkills.Add(S);}
@@ -200,7 +203,7 @@ void UDuelSceneComponent::StartRound()
      else if(bDrill&&At>=NextDrill){const FString Why=Issue(TEXT("enemy"),EnemyJob==TEXT("magician")?TEXT("frost"):TEXT("break"));if(Why==TEXT("resource"))Issue(TEXT("enemy"),TEXT("recover"));NextDrill=At+GetDefault<UDuelSceneSettings>()->DrillMs;}};
     AccumulatorMs=0;EventCursor=0;NextDrill=0;bAutoAttack=bDrill=bTactical=false;bFirstFrame=true;
     PlayerFlash=EnemyFlash=PlayerAvoid=EnemyAvoid=0;FeedbackAge=0;Feedback.Reset();Selected.Reset();
-    Phase=TEXT("running");Status=Practice?Practice->Hint:FString(TEXT("Tab / click selects - F10 tactical AI, F6 fixed practice"));
+    bShowSummary=false;Phase=TEXT("running");Status=Practice?Practice->Hint:FString(TEXT("Tab / click selects - F10 tactical AI, F6 fixed practice"));
     ClockReadyFrame=GFrameCounter+1;LastWallTime=FPlatformTime::Seconds();
     Refresh();
 }
@@ -251,12 +254,14 @@ void UDuelSceneComponent::Refresh()
     const auto P=SceneData::Actor(View,TEXT("player")),E=SceneData::Actor(View,TEXT("enemy"));
     bEnemyVisible=CanSeeEnemy()&&SceneData::Number(E,TEXT("health"))>0;
     if(Enemy)Enemy->SetActorHiddenInGame(!bEnemyVisible);
-    if(SceneData::Number(E,TEXT("health"))<=0||SceneData::Number(P,TEXT("health"))<=0)Finish(SceneData::Number(P,TEXT("health"))<=0?TEXT("Defeated - F3 for a new round"):TEXT("Training complete - F3 for a new round"));
-    if(!Session->Core().Fault().IsEmpty()){Phase=TEXT("fault");Status=Session->Core().Fault();bAutoAttack=bDrill=false;PC->StopTraversal();PC->PauseForFocusLoss();}
+    if(!Session->Fault().IsEmpty()){Phase=TEXT("fault");Status=Session->Fault();bAutoAttack=bDrill=false;PC->StopTraversal();PC->PauseForFocusLoss();return;}
+    if(SceneData::Number(E,TEXT("health"))<=0||SceneData::Number(P,TEXT("health"))<=0)Finish(SceneData::Number(P,TEXT("health"))<=0?TEXT("Defeated - F3 for a new round"):TEXT("Training complete - F3 for a new round"),SceneData::Number(P,TEXT("health"))<=0?TEXT("defeated"):TEXT("victory"));
 }
-void UDuelSceneComponent::Finish(const FString& Why)
+void UDuelSceneComponent::Finish(const FString& Why,const FString& Outcome)
 {
-    if(!IsRunning())return;Exercise.Stop(Clock(),Why);Phase=TEXT("ended");Status=Exercise.Active()?(Exercise.Passed()?TEXT("PASS: "):TEXT("INCOMPLETE: "))+Exercise.Reason():Why;bAutoAttack=bDrill=bTactical=false;Selected.Reset();PC->ClearCombatInput();if(Session)Session->End();
+    if(!IsRunning())return;
+    if(Session&&ExerciseMode==0&&Session->Fault().IsEmpty())FeedbackHistory.Add(RoundFeedback,Outcome,Clock(),Session->Actor(TEXT("player"))->GetNumberField(TEXT("resource")));
+    Exercise.Stop(Clock(),Why);Phase=TEXT("ended");Status=Exercise.Active()?(Exercise.Passed()?TEXT("PASS: "):TEXT("INCOMPLETE: "))+Exercise.Reason():Why;bAutoAttack=bDrill=bTactical=false;Selected.Reset();PC->ClearCombatInput();if(Session)Session->End();
     // Ended training has no movement. Keep its fixed-step pose; re-enabling frame
     // physics here would settle the capsule after death and move a frozen actor.
     for(auto* Character:{Cast<AForestCharacter>(PC->GetPawn()),Enemy.Get()})if(Character){Character->GetCharacterMovement()->StopMovementImmediately();Character->GetCharacterMovement()->SetComponentTickEnabled(false);}
@@ -297,7 +302,7 @@ void UDuelSceneComponent::TickComponent(float Delta,ELevelTick Tick,FActorCompon
     if(!Session->AdvanceTo(FMath::Min<int64>(Limit,Clock()+Advance),Error)){Exercise.Stop(Clock(),TEXT("Runtime fault: ")+Error);Phase=TEXT("fault");Status=Error;PC->StopTraversal();PC->PauseForFocusLoss();return;}
     Exercise.Advance(Clock());Refresh();ConsumeEvents();
     if(Exercise.Finished()&&IsRunning())Finish(Exercise.Reason());
-    if(!AllowsMovement())PC->StopTraversal();if(Clock()>=Limit)Finish(TEXT("Time limit - F3 for a new round"));
+    if(!AllowsMovement())PC->StopTraversal();if(Clock()>=Limit)Finish(TEXT("Time limit - F3 for a new round"),TEXT("timeout"));
 }
 void UDuelSceneComponent::ConsumeEvents()
 {

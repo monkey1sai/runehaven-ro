@@ -1,0 +1,51 @@
+{
+  "status": "ABORTED_NO_PROGRESS",
+  "checkedAt": "2026-10-27T03:12:14.2136711Z",
+  "reason": "Independent diagnosis: unchanged I/O on four own compiler workers; source held with sharing violation; no action complete",
+  "parent": {
+    "ProcessId": 8856,
+    "ParentProcessId": 24820,
+    "Name": "dotnet.exe",
+    "CommandLine": "dotnet  \"..\\..\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll\" RunehavenEditor Win64 Development -Project=D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject -WaitMutex -NoHotReload -gather -MaxParallelActions=4 -NoUBA -NoXGE",
+    "CreationDate": "2026-10-27T11:01:03.708906+08:00"
+  },
+  "children": [
+    {
+      "ProcessId": 32804,
+      "ParentProcessId": 8856,
+      "Name": "cl.exe",
+      "CommandLine": "\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\" @\"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelFeedback.cpp.obj.rsp\" ",
+      "CreationDate": "2026-10-27T11:04:39.78893+08:00",
+      "ReadTransferCount": 141234,
+      "WriteTransferCount": 27802
+    },
+    {
+      "ProcessId": 8712,
+      "ParentProcessId": 8856,
+      "Name": "cl.exe",
+      "CommandLine": "\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\" @\"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelFeedbackTests.cpp.obj.rsp\" ",
+      "CreationDate": "2026-10-27T11:04:39.78914+08:00",
+      "ReadTransferCount": 76911,
+      "WriteTransferCount": 27817
+    },
+    {
+      "ProcessId": 8276,
+      "ParentProcessId": 8856,
+      "Name": "cl.exe",
+      "CommandLine": "\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\" @\"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelScene.cpp.obj.rsp\" ",
+      "CreationDate": "2026-10-27T11:04:39.789266+08:00",
+      "ReadTransferCount": 99345,
+      "WriteTransferCount": 27793
+    },
+    {
+      "ProcessId": 4192,
+      "ParentProcessId": 8856,
+      "Name": "cl.exe",
+      "CommandLine": "\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\" @\"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelSceneAITests.cpp.obj.rsp\" ",
+      "CreationDate": "2026-10-27T11:04:39.78937+08:00",
+      "ReadTransferCount": 97997,
+      "WriteTransferCount": 27814
+    }
+  ],
+  "action": "Stop only these verified owned compiler processes; retry with two actions; no cache/config change"
+}

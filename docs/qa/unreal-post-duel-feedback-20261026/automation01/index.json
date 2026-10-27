@@ -1,0 +1,119 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "835B547C4071AA89797385A0E2839C73",
+			"instanceName": "DESKTOP-7VF1E3D-39616",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.27-03.31.12",
+	"succeeded": 6,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 4.9577112197875977,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "History",
+			"fullTestPath": "Runehaven.Feedback.History",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"835B547C4071AA89797385A0E2839C73"
+			],
+			"duration": 0.001761898398399353,
+			"dateTime": "2026.10.27-03.31.07",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Order",
+			"fullTestPath": "Runehaven.Feedback.Order",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"835B547C4071AA89797385A0E2839C73"
+			],
+			"duration": 0.00066279992461204529,
+			"dateTime": "2026.10.27-03.31.07",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "SceneTerminals",
+			"fullTestPath": "Runehaven.Feedback.SceneTerminals",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"835B547C4071AA89797385A0E2839C73"
+			],
+			"duration": 4.7895536422729492,
+			"dateTime": "2026.10.27-03.31.07",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Training",
+			"fullTestPath": "Runehaven.Feedback.Training",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"835B547C4071AA89797385A0E2839C73"
+			],
+			"duration": 0.16417419910430908,
+			"dateTime": "2026.10.27-03.31.12",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Unknown",
+			"fullTestPath": "Runehaven.Feedback.Unknown",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"835B547C4071AA89797385A0E2839C73"
+			],
+			"duration": 0.0010333992540836334,
+			"dateTime": "2026.10.27-03.31.12",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "Visibility",
+			"fullTestPath": "Runehaven.Feedback.Visibility",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"835B547C4071AA89797385A0E2839C73"
+			],
+			"duration": 0.00052560120820999146,
+			"dateTime": "2026.10.27-03.31.12",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

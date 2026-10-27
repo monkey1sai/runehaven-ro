@@ -13,6 +13,7 @@ struct FLayout
     explicit FLayout(FVector2D Size):Scale(FMath::Min(Size.X/1280.0,Size.Y/720.0)),Width(Size.X/Scale),Height(Size.Y/Scale){}
     FBox2D Header() const{return FBox2D(FVector2D(24,24),FVector2D(540,142));}
     FBox2D Prepare() const{return FBox2D(FVector2D(Width*.5-450,Height*.5-100),FVector2D(Width*.5+450,Height*.5+240));}
+    FBox2D Summary() const{const auto O=Prepare().Min;return FBox2D(O+FVector2D(600,8),O+FVector2D(880,38));}
     FBox2D Button(int32 Index) const{const auto O=Prepare().Min;return FBox2D(O+FVector2D(18+Index*216,94),O+FVector2D(226+Index*216,130));}
     FBox2D Build(int32 Index) const{const auto O=Prepare().Min;return FBox2D(O+FVector2D(18+Index*96,138),O+FVector2D(108+Index*96,166));}
     FBox2D Slot(int32 Index,int32 Count) const{const double X=(Width-Count*88)*.5+Index*88;return FBox2D(FVector2D(X,Height-88),FVector2D(X+82,Height-24));}
@@ -29,6 +30,8 @@ bool UDuelSceneComponent::HudClick(FVector2D Screen,FVector2D Size)
     if(L.Exercise().IsInsideOrOn(P)){HandleKey(EKeys::F12);return true;}
     if(!IsRunning()&&L.Prepare().IsInsideOrOn(P))
     {
+        if(ExerciseMode==0&&L.Summary().IsInsideOrOn(P)){HandleKey(EKeys::F1);return true;}
+        if(bShowSummary&&ExerciseMode==0){if(L.Button(3).IsInsideOrOn(P))HandleKey(EKeys::F3);return true;}
         const FKey Keys[]={EKeys::F4,EKeys::F5,EKeys::F7,EKeys::F3};
         EnsureBuildSelection();
         if(P.Y>=L.Prepare().Min.Y+64&&P.Y<=L.Prepare().Min.Y+88){HandleKey(EKeys::F9);return true;}
@@ -85,6 +88,33 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     if(ExerciseMode>0&&IsRunning())Text(FString::Printf(TEXT("Fixed INT mage / stationary partner | %.1fs left"),FMath::Max(0.0,(Exercise.Limit()-Clock())/1000.0)),Practice.Min.X+12,Practice.Min.Y+70,Muted,.62);
     if(!IsRunning())
     {
+      if(bShowSummary&&ExerciseMode==0)
+      {
+        const auto R=L.Prepare();Rect(R,Panel);Text(TEXT("TACTICAL ROUND NOTES"),R.Min.X+22,R.Min.Y+16,Gold,1.05);
+        TSharedPtr<FJsonObject> Summary;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(FeedbackSnapshot()),Summary);
+        const auto& Rounds=Summary->GetArrayField(TEXT("rounds"));
+        Text(Summary->GetStringField(TEXT("comparison")),R.Min.X+22,R.Min.Y+45,Mint,.8);
+        Text(TEXT("Last two Free rounds / memory only. Visible effects + own resource; no build ranking."),R.Min.X+22,R.Min.Y+66,Muted,.7);
+        const auto Start=L.Button(3);Rect(Start,FLinearColor(.12f,.36f,.32f));Text(TEXT("F3  New round"),Start.Min.X+10,Start.Min.Y+9,Gold,.85);
+        for(int32 I=0;I<Rounds.Num();++I)
+        {
+            const auto B=Rounds[I]->AsObject(),C=B->GetObjectField(TEXT("context")),M=B->GetObjectField(TEXT("metrics"));
+            const auto Stats=B->GetObjectField(TEXT("issued"))->GetObjectField(TEXT("profile"))->GetObjectField(TEXT("stats"));const double X=R.Min.X+22+I*438,Y=R.Min.Y+140;
+            auto Value=[&](const TCHAR* K){const auto V=M->TryGetField(K);return V&&V->Type==EJson::Number?FString::Printf(TEXT("%.0f"),V->AsNumber()):FString(TEXT("UNKNOWN"));};
+            Text(FString::Printf(TEXT("%s  /  %s  /  %s  %.2fs"),*C->GetStringField(TEXT("playerJob")),*C->GetStringField(TEXT("build")),*B->GetStringField(TEXT("outcome")),B->GetNumberField(TEXT("durationMs"))/1000),X,Y,Gold,.7);
+            Text(FString::Printf(TEXT("STR %.0f  AGI %.0f  VIT %.0f | INT %.0f  DEX %.0f  LUK %.0f"),Stats->GetNumberField(TEXT("str")),Stats->GetNumberField(TEXT("agi")),Stats->GetNumberField(TEXT("vit")),Stats->GetNumberField(TEXT("int")),Stats->GetNumberField(TEXT("dex")),Stats->GetNumberField(TEXT("luk"))),X,Y+21,Mint,.62);
+            Text(TEXT("Observed damage: ")+Value(TEXT("damage"))+TEXT(" (may include overkill)"),X,Y+43,FLinearColor::White,.68);
+            Text(TEXT("Resource paid ")+Value(TEXT("paid"))+TEXT(" / restored ")+Value(TEXT("restored")),X,Y+64,FLinearColor::White,.68);
+            Text(TEXT("Resource ")+Value(TEXT("resourceStart"))+TEXT(" -> ")+Value(TEXT("resourceEnd")),X,Y+84,Muted,.68);
+            Text(TEXT("Interrupt success ")+Value(TEXT("interrupts"))+TEXT(" / empty ")+Value(TEXT("emptyInterrupts")),X,Y+104,Mint,.68);
+            Text(TEXT("Controls applied ")+Value(TEXT("controls"))+TEXT(" / own casts cancelled ")+Value(TEXT("cancelled")),X,Y+124,Mint,.65);
+            Text(TEXT("Partner ")+C->GetStringField(TEXT("enemyJob"))+TEXT(" / ")+C->GetStringField(TEXT("style"))+TEXT(" | ")+C->GetStringField(TEXT("policy")),X,Y+145,Muted,.6);
+            Text(C->GetStringField(TEXT("rules"))+TEXT(" / ")+C->GetStringField(TEXT("attack")),X,Y+161,Muted,.56);
+            Text(FString::Printf(TEXT("Seed %.0f | %.0fs limit / %.0fms step | forest arena"),C->GetNumberField(TEXT("seed")),C->GetNumberField(TEXT("limitMs"))/1000,C->GetNumberField(TEXT("stepMs"))),X,Y+177,Muted,.6);
+        }
+      }
+      else
+      {
         EnsureBuildSelection();const auto R=L.Prepare();Rect(R,Panel);Text(Phase==TEXT("ready")?TEXT("PREPARE YOUR TRAINING"):TEXT("ROUND FINISHED"),R.Min.X+22,R.Min.Y+16,Gold,1.05);
         Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob+TEXT("    Base 20 / Job 10"),R.Min.X+22,R.Min.Y+44,FLinearColor::White,.82);
         Text(ExerciseMode?FString(TEXT("Fixed INT exercise / stationary partner / F12 to change")):TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+68,Gold,.78);
@@ -111,6 +141,8 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
         const auto& Recent=Exercise.Recent();if(Exercise.Finished()&&Recent.Num()>1)Text(Recent[Recent.Num()-2],R.Min.X+22,R.Min.Y+286,Mint,.65);
         Text(Status,R.Min.X+22,R.Min.Y+310,Gold,.75);
         if(Exercise.Finished())Text(FString::Printf(TEXT("Result at %.2fs | F3 replay / F12 choose exercise"),Exercise.CompletedAt()/1000.0),R.Min.X+420,R.Min.Y+16,Mint,.72);
+      }
+      if(ExerciseMode==0&&FeedbackHistory.Count()>0){const auto B=L.Summary();Rect(B,FLinearColor(.08f,.2f,.2f));Text(FString::Printf(TEXT("F1  %s (%d/2)"),bShowSummary?TEXT("Close notes"):TEXT("Round notes"),FeedbackHistory.Count()),B.Min.X+12,B.Min.Y+7,Gold,.78);}
     }
     else
     {

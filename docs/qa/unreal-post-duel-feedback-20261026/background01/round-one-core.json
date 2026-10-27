@@ -1,0 +1,107 @@
+{
+	"now": 3513,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2333,
+			"resource": 779,
+			"gcdUntil": 3020,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/player/interrupt": 13320,
+				"rh:duel/v1/player/frost": 3511
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2112,
+			"resource": 1029,
+			"gcdUntil": 1320,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+				"frost": 5320
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 1300,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player"
+		},
+		{
+			"at": 1320,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy"
+		},
+		{
+			"at": 1320,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy"
+		},
+		{
+			"at": 1320,
+			"type": "cast-cancelled",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/frost",
+			"targetId": "player",
+			"detail": "interrupt"
+		},
+		{
+			"at": 1320,
+			"type": "interrupted",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy",
+			"detail": "frost"
+		},
+		{
+			"at": 1520,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 3511,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 3511,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy",
+			"detail": "221"
+		}
+	]
+}

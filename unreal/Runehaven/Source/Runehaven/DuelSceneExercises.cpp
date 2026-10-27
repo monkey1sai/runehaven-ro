@@ -13,7 +13,7 @@ void UDuelSceneComponent::CycleExercise()
 {
     if(IsRunning()){Status=TEXT("Finish this round before changing exercise");return;}
     if(!ExerciseBook){ExerciseMode=0;Status=TEXT("Exercise data unavailable; Free training remains available");return;}
-    ExerciseMode=(ExerciseMode+1)%4;Exercise=FDuelExercise();
+    ExerciseMode=(ExerciseMode+1)%4;Exercise=FDuelExercise();bShowSummary=false;
     if(const auto* D=ExerciseDefinition()){PlayerJob=TEXT("magician");EnemyJob=D->EnemyJob;Preset=3;}
     Status=ExerciseName()+TEXT(" selected - F3 to start");
 }

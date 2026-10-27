@@ -1,0 +1,33 @@
+{
+  "status": "ABORTED_LONG_WAIT",
+  "checkedAt": "2026-10-27T03:17:25.9207601Z",
+  "reason": "Independent diagnosis: no completed action; very low compiler CPU and read progress, shared 2575040464-byte PCH",
+  "parent": {
+    "ProcessId": 17184,
+    "ParentProcessId": 37592,
+    "Name": "dotnet.exe",
+    "CommandLine": "dotnet  \"..\\..\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll\" RunehavenEditor Win64 Development -Project=D:\\agyGame\\.worktrees\\combat-greybox-20261021\\unreal\\Runehaven\\Runehaven.uproject -WaitMutex -NoHotReload -gather -MaxParallelActions=2 -NoUBA -NoXGE -UBADetailedLog",
+    "CreationDate": "2026-10-27T11:12:42.666695+08:00"
+  },
+  "children": [
+    {
+      "ProcessId": 34548,
+      "ParentProcessId": 17184,
+      "Name": "cl.exe",
+      "CommandLine": "\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\" @\"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelSceneExerciseTests.cpp.obj.rsp\" ",
+      "CreationDate": "2026-10-27T11:17:22.54869+08:00",
+      "ReadTransferCount": 719664,
+      "WriteTransferCount": 27832
+    },
+    {
+      "ProcessId": 37476,
+      "ParentProcessId": 17184,
+      "Name": "cl.exe",
+      "CommandLine": "\"C:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Tools\\MSVC\\14.44.35207\\bin\\Hostx64\\x64\\cl.exe\" @\"D:/agyGame/.worktrees/combat-greybox-20261021/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/DuelSceneExercises.cpp.obj.rsp\" ",
+      "CreationDate": "2026-10-27T11:17:25.665876+08:00",
+      "ReadTransferCount": 88995,
+      "WriteTransferCount": 27820
+    }
+  ],
+  "next": "Preserve PCH; one official -NoPCH invocation to isolate shared-PCH loading; no cache/config edits"
+}

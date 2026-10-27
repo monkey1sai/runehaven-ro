@@ -1,0 +1,110 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Runehaven.uproject -WaitMutex -NoHotReload -gather -MaxParallelActions=2 -NoUBA -NoXGE -UBADetailedLog -NoPCH
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 2 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Creating makefile for RunehavenEditor (command line arguments changed)
+UHT compiled-in object format Default
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from Runehaven unity file: DuelAttack.cpp, DuelAttackTests.cpp, DuelBrain.cpp, DuelBrainTests.cpp, DuelBuilds.cpp, DuelBuildTests.cpp, DuelCombat.cpp, DuelCombatTests.cpp, DuelComparisonTests.cpp, DuelExercise.cpp, DuelExerciseTests.cpp, DuelFeedback.cpp, DuelFeedbackTests.cpp, DuelRules.cpp, DuelRuleTests.cpp, DuelScene.cpp, DuelSceneAcceptanceTests.cpp, DuelSceneAITests.cpp, DuelSceneBuilds.cpp, DuelSceneBuildTests.cpp, DuelSceneCounterTests.cpp, DuelSceneExercises.cpp, DuelSceneExerciseTests.cpp, DuelSceneFeedback.cpp, DuelSceneFeedbackTerminalTests.cpp, DuelSceneFeedbackTests.cpp, DuelSceneHUD.cpp, DuelSceneLongTests.cpp, DuelScenePerfTests.cpp, DuelSceneRateTests.cpp, DuelSceneTests.cpp, DuelSceneV2Tests.cpp, DuelTraining.cpp, DuelTrainingAI.cpp, DuelTrainingAITests.cpp, DuelTrainingTests.cpp, ForestControlTests.cpp, ForestGame.cpp, ForestTests.cpp, Runehaven.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 44 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 31.56 GB/73.25 GB committed
+  UBA Storage capacity 40 GB
+[1/44] Compile [x64] DuelAttack.cpp [NoUba]
+[2/44] Compile [x64] DuelAttackTests.cpp [NoUba]
+[3/44] Compile [x64] DuelBrain.cpp [NoUba]
+[4/44] Compile [x64] DuelBrainTests.cpp [NoUba]
+[5/44] Compile [x64] DuelBuildTests.cpp [NoUba]
+[6/44] Compile [x64] DuelBuilds.cpp [NoUba]
+[7/44] Compile [x64] DuelCombat.cpp [NoUba]
+[8/44] Compile [x64] DuelCombatTests.cpp [NoUba]
+[9/44] Compile [x64] DuelComparisonTests.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelComparisonTests.cpp(20,108): error C7568: ￥ﾁﾇ￨ﾨﾭ￥ﾇﾽ￥ﾼﾏ￧ﾯﾄ￦ﾜﾬ 'TCondensedJsonPrintPolicy' ￥ﾾﾌ￩ﾁﾺ￥ﾤﾱ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&S));return S;}
+                                                                                                           ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelComparisonTests.cpp(20,143): error C2955: 'TJsonWriterFactory': ￤ﾽ﾿￧ﾔﾨ ￩ﾡﾞ￥ﾈﾥ ￦ﾨﾣ￦ﾝ﾿ ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ ￦ﾨﾣ￦ﾝ﾿ ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&S));return S;}
+                                                                                                                                              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonWriter.h(778,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'TJsonWriterFactory' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class TJsonWriterFactory
+      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelComparisonTests.cpp(20,143): error C2665: 'TJsonWriterFactory<CharType,PrintPolicy>::Create': ￦ﾲﾒ￦ﾜﾉ￤ﾻﾻ￤ﾽﾕ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￥ﾏﾯ￤ﾻﾥ￨ﾽﾉ￦ﾏﾛ￦ﾉﾀ￦ﾜﾉ￥ﾼﾕ￦ﾕﾸ￩ﾡﾞ￥ﾞﾋ
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&S));return S;}
+                                                                                                                                              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonWriter.h(788,56): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> TJsonWriterFactory<CharType,PrintPolicy>::Create(UE::Core::Private::TCharTypeToStringType<CharType>::Type *const ,int32)'
+	static TSharedRef<TJsonWriter<CharType, PrintPolicy>> Create(StringType* const Stream, int32 InitialIndent = 0)
+	                                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelComparisonTests.cpp(20,143): note: 'TJsonWriterFactory<CharType,PrintPolicy>::Create': ￥ﾇﾽ￥ﾼﾏ￦ﾨﾣ￦ﾝ﾿￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾏﾃ￦ﾕﾸ 1 ￥ﾾﾞ￩ﾡﾞ￥ﾞﾋ 'FString *' ￨ﾽﾉ￦ﾏﾛ
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&S));return S;}
+                                                                                                                                              ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Json\Public\Serialization\JsonWriter.h(783,56): note: ￦ﾈﾖ       'TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> TJsonWriterFactory<CharType,PrintPolicy>::Create(FArchive *const ,int32)'
+	static TSharedRef<TJsonWriter<CharType, PrintPolicy>> Create(FArchive* const Stream, int32 InitialIndent = 0)
+	                                                      ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelComparisonTests.cpp(20,143): note: 'TSharedRef<TJsonWriter<CharType,PrintPolicy>,ESPMode::ThreadSafe> TJsonWriterFactory<CharType,PrintPolicy>::Create(FArchive *const ,int32)': ￧ﾄﾡ￦ﾳﾕ￥ﾰﾇ￥ﾼﾕ￦ﾕﾸ 1 ￥ﾾﾞ 'FString *' ￨ﾽﾉ￦ﾏﾛ￧ﾂﾺ 'FArchive *const '
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&S));return S;}
+                                                                                                                                              ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelComparisonTests.cpp(20,150): note: ￦ﾌﾇ￥ﾐﾑ￧ﾚﾄ￥ﾞﾋ￥ﾈﾥ￦ﾲﾒ￦ﾜﾉ￧ﾛﾸ￩ﾗﾜ; ￨ﾽﾉ￦ﾏﾛ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ reinterpret_cast￣ﾀﾁC-Style ￨ﾽﾉ￦ﾏﾛ￦ﾈﾖ￥ﾰﾏ￦ﾋﾬ￨ﾙﾟ￥ﾅﾧ￧ﾚﾄ￥ﾇﾽ￥ﾼﾏ￦ﾨﾣ￥ﾼﾏ￨ﾽﾉ￦ﾏﾛ
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&S));return S;}
+                                                                                                                                                     ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelComparisonTests.cpp(20,143): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(FString *)' ￦ﾙﾂ
+FString Encode(const Obj& O){FString S;FJsonSerializer::Serialize(O.ToSharedRef(),TJsonWriterFactory<TCHAR,TCondensedJsonPrintPolicy<TCHAR>>::Create(&S));return S;}
+                                                                                                                                              ^
+[10/44] Compile [x64] DuelExercise.cpp [NoUba]
+[11/44] Compile [x64] DuelFeedback.cpp [NoUba]
+[12/44] Compile [x64] DuelExerciseTests.cpp [NoUba]
+[13/44] Compile [x64] DuelFeedbackTests.cpp [NoUba]
+[14/44] Compile [x64] DuelRuleTests.cpp [NoUba]
+[15/44] Compile [x64] DuelRules.cpp [NoUba]
+[16/44] Compile [x64] DuelSceneAITests.cpp [NoUba]
+[17/44] Compile [x64] DuelScene.cpp [NoUba]
+[18/44] Compile [x64] DuelSceneAcceptanceTests.cpp [NoUba]
+[19/44] Compile [x64] DuelSceneBuildTests.cpp [NoUba]
+[20/44] Compile [x64] DuelSceneBuilds.cpp [NoUba]
+[21/44] Compile [x64] DuelSceneCounterTests.cpp [NoUba]
+[22/44] Compile [x64] DuelSceneExerciseTests.cpp [NoUba]
+[23/44] Compile [x64] DuelSceneExercises.cpp [NoUba]
+[24/44] Compile [x64] DuelSceneFeedback.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneFeedback.cpp(23,43): error C2027: ￤ﾽ﾿￧ﾔﾨ￦ﾜﾪ￥ﾮﾚ￧ﾾﾩ￩ﾡﾞ￥ﾞﾋ 'UWorld'
+    C->SetStringField(TEXT("map"),GetWorld()->GetMapName());C->SetStringField(TEXT("playerSpawn"),S->PlayerSpawn.ToString());C->SetStringField(TEXT("enemySpawn"),S->EnemySpawn.ToString());C->SetStringField(TEXT("pillar"),TrainingPillar->GetActorTransform().ToString());
+                                          ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\GenericPlatform\GenericPlatformMisc.h(1449,25): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UWorld' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+	static bool Exec(class UWorld* InWorld, const TCHAR* Cmd, FOutputDevice& Out)
+	                       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneFeedback.cpp(23,8): error C2661: 'UE::JSON::Private::FJsonObjectSharedStringStorage::SetStringField': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 1 ￥ﾼﾕ￦ﾕﾸ
+    C->SetStringField(TEXT("map"),GetWorld()->GetMapName());C->SetStringField(TEXT("playerSpawn"),S->PlayerSpawn.ToString());C->SetStringField(TEXT("enemySpawn"),S->EnemySpawn.ToString());C->SetStringField(TEXT("pillar"),TrainingPillar->GetActorTransform().ToString());
+       ^
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\DuelSceneFeedback.cpp(23,8): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [4])' ￦ﾙﾂ
+[25/44] Compile [x64] DuelSceneFeedbackTerminalTests.cpp [NoUba]
+[26/44] Compile [x64] DuelSceneFeedbackTests.cpp [NoUba]
+[27/44] Compile [x64] DuelSceneHUD.cpp [NoUba]
+[28/44] Compile [x64] DuelSceneLongTests.cpp [NoUba]
+[29/44] Compile [x64] DuelScenePerfTests.cpp [NoUba]
+[30/44] Compile [x64] DuelSceneRateTests.cpp [NoUba]
+[31/44] Compile [x64] DuelSceneTests.cpp [NoUba]
+[32/44] Compile [x64] DuelSceneV2Tests.cpp [NoUba]
+[33/44] Compile [x64] DuelTraining.cpp [NoUba]
+[34/44] Compile [x64] DuelTrainingAI.cpp [NoUba]
+[35/44] Compile [x64] DuelTrainingAITests.cpp [NoUba]
+[36/44] Compile [x64] DuelTrainingTests.cpp [NoUba]
+[37/44] Compile [x64] ForestGame.cpp [NoUba]
+D:\agyGame\.worktrees\combat-greybox-20261021\unreal\Runehaven\Source\Runehaven\ForestGame.cpp(27,76): error C2027: ￤ﾽ﾿￧ﾔﾨ￦ﾜﾪ￥ﾮﾚ￧ﾾﾩ￩ﾡﾞ￥ﾞﾋ 'UPackage'
+    if (!World || World->WorldType!=EWorldType::Editor || World->GetPackage()->GetName()!=TEXT("/Game/Forest/Maps/ForestEdge")) return false;
+                                                                           ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\UObject\UObjectHierarchyFwd.h(19,8): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'UPackage' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class		UPackage;
+     		^
+[38/44] Compile [x64] ForestControlTests.cpp [NoUba]
+[39/44] Compile [x64] ForestTests.cpp [NoUba]
+[40/44] Compile [x64] Module.Runehaven.cpp [NoUba]
+[41/44] Compile [x64] Runehaven.cpp [NoUba]
+Total time in Unreal Build Accelerator local executor: 185.12 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 188.68 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 32.9kb
