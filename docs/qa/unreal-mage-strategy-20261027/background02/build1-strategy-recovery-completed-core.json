@@ -1,0 +1,306 @@
+{
+	"now": 12262,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2394,
+			"resource": 703,
+			"gcdUntil": 9700,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/player/control": 16378,
+				"rh:duel/v1/player/basic": 11670,
+				"rh:duel/v1/player/burst": 28200,
+				"rh:duel/v1/player/frost": 10157,
+				"rh:duel/v1/player/recover": 20261
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 1317,
+			"resource": 1029,
+			"gcdUntil": 400,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": [
+				{
+					"group": "stun",
+					"level": 1,
+					"activeCount": 0,
+					"resetAt": 4378
+				}
+			]
+		}
+	],
+	"events": [
+		{
+			"at": 290,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/fire",
+			"targetId": "player"
+		},
+		{
+			"at": 400,
+			"type": "cast-cancelled",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/fire",
+			"targetId": "player",
+			"detail": "manual"
+		},
+		{
+			"at": 1400,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/control",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2378,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/control",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2378,
+			"type": "control-applied",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/control",
+			"targetId": "enemy",
+			"detail": "stun:2000"
+		},
+		{
+			"at": 2498,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2498,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2498,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy",
+			"detail": "100"
+		},
+		{
+			"at": 3200,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/burst",
+			"targetId": "player"
+		},
+		{
+			"at": 3200,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/burst",
+			"targetId": "player"
+		},
+		{
+			"at": 3200,
+			"type": "modifier-applied",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/burst",
+			"targetId": "player",
+			"detail": "attack:1.5"
+		},
+		{
+			"at": 3600,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 4378,
+			"type": "aura-removed",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/player/control",
+			"targetId": "enemy",
+			"detail": "expired:control:stun"
+		},
+		{
+			"at": 5557,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 5557,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy",
+			"detail": "306"
+		},
+		{
+			"at": 5576,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 5576,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 5576,
+			"type": "attack-dodged",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 5900,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 7857,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 7857,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy",
+			"detail": "306"
+		},
+		{
+			"at": 7874,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 7874,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 7874,
+			"type": "attack-dodged",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 8200,
+			"type": "aura-removed",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/burst",
+			"targetId": "player",
+			"detail": "expired:attack:"
+		},
+		{
+			"at": 8200,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 10157,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy"
+		},
+		{
+			"at": 10157,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/frost",
+			"targetId": "enemy",
+			"detail": "204"
+		},
+		{
+			"at": 10172,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 10172,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy"
+		},
+		{
+			"at": 10172,
+			"type": "damage",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/basic",
+			"targetId": "enemy",
+			"detail": "100"
+		},
+		{
+			"at": 10500,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player"
+		},
+		{
+			"at": 12261,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player"
+		},
+		{
+			"at": 12261,
+			"type": "resource-restored",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player",
+			"detail": "400"
+		}
+	]
+}

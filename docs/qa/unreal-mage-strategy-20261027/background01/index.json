@@ -1,0 +1,141 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "442B86504706FE09BCAC62A83E6BA233",
+			"instanceName": "DESKTOP-7VF1E3D-71316",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.27-08.36.13",
+	"succeeded": 0,
+	"succeededWithWarnings": 0,
+	"failed": 1,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 151.04544067382812,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MageStrategy",
+			"fullTestPath": "Runehaven.Scene.MageStrategy",
+			"tags": [],
+			"state": "Fail",
+			"deviceInstance": [
+				"442B86504706FE09BCAC62A83E6BA233"
+			],
+			"duration": 151.04544067382812,
+			"dateTime": "2026.10.27-08.33.42",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogStreaming: FlushAsyncLoading(196): 1 QueuedPackages, 0 AsyncPackages",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-08.33.45"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"build0-stale-interrupt-rejected\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-08.33.47"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"build0-burst-main-damage\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-08.33.52"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"build0-strategy-recovery-completed\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-08.33.59"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"build0-classic-opponent\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-08.34.02"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Expected 'Legal visible enemy cast queue' to be true.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\mage-strategy-20261027\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneMageStrategyTests.cpp",
+					"lineNumber": 39,
+					"timestamp": "2026.10.27-08.34.04"
+				},
+				{
+					"event":
+					{
+						"type": "Error",
+						"message": "Strategy scene phase3 build1: Training complete - F3 for a new round",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "D:\\agyGame\\.worktrees\\mage-strategy-20261027\\unreal\\Runehaven\\Source\\Runehaven\\DuelSceneMageStrategyTests.cpp",
+					"lineNumber": 25,
+					"timestamp": "2026.10.27-08.36.12"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "LogCore: Tracing Screenshot \"build1-failure\" taken with size: 1280 x 720",
+						"context": "log",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-08.36.12"
+				}
+			],
+			"warnings": 0,
+			"errors": 2,
+			"artifacts": []
+		}
+	]
+}

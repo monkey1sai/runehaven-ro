@@ -1,0 +1,60 @@
+{
+	"now": 600,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2394,
+			"resource": 1003,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2333,
+			"resource": 1029,
+			"gcdUntil": 400,
+			"cast": null,
+			"cooldowns":
+			{
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 290,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/fire",
+			"targetId": "player"
+		},
+		{
+			"at": 400,
+			"type": "cast-cancelled",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/fire",
+			"targetId": "player",
+			"detail": "manual"
+		}
+	]
+}

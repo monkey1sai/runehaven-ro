@@ -1,0 +1,27 @@
+{
+  "status": "ACCEPT",
+  "scope": "Pre-plan, source fixes, and native/background02 runtime checkpoint only; exact-head matrix and restore pending",
+  "reviewer": "/root/mage_strategy_review",
+  "mode": "Independent read-only architecture reviewer; no implementation",
+  "base": "1ecd1c697c926b2e607258caea89c24f7112329c",
+  "dll": "CC90BA119E18CA4C177E979BDEE230CB678A0EB62DDB9534F7E3BAF760267309",
+  "sourceFindingsClosed": [
+    "P1 actual modifier/attack metadata and real catalog fixture",
+    "P2 pending recovery-stop revalidation"
+  ],
+  "runtime": {
+    "native": 47,
+    "background02": 1,
+    "stages": 8,
+    "statCost": "135/139",
+    "staleInterrupt": "300ms reaction; no command/event/CD or paid cost",
+    "burst": "launch3200; frost5551/5557 damage314/306 before expiry8200",
+    "recovery": "start10500; completed12256/12261 actual400 each",
+    "classicEnemy": "No candidate metadata in enemy observation"
+  },
+  "limitations": [
+    "Background paused GPU screenshots",
+    "SetAI player fixture; no new selector",
+    "No natural OS input, audible audio or FPS claim"
+  ]
+}

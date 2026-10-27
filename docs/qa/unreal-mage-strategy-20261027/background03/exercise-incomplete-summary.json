@@ -1,0 +1,12 @@
+{
+	"exercise": "interrupt-recover",
+	"outcome": "incomplete",
+	"reason": "Exercise stopped - F3 replay / F12 choose",
+	"finishedAt": 657,
+	"lastShiftGainCm": 0,
+	"counterUntil": -1,
+	"recent": [
+		"0.42s  You cast-started interrupt",
+		"0.66s  Exercise stopped - F3 replay / F12 choose"
+	]
+}

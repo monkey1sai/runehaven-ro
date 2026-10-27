@@ -1,0 +1,8 @@
+{
+  "source": "D:\\agyGame\\.codex\\config.toml",
+  "target": "D:\\agyGame\\.worktrees\\mage-strategy-20261027\\.codex\\config.toml",
+  "bytes": 481,
+  "sha256": "B2C91AF8446691AE914092D340FDA1C60A93076D2079C539CD8DFB4BB5A95631",
+  "copied": "Only non-secret repo config, no env/tokens/cache",
+  "runtime": "Tools available in current host; background Node-native process proof is separate from Unreal MCP bridge connection"
+}

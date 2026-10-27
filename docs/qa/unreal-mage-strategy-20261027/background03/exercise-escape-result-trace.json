@@ -1,0 +1,349 @@
+[
+	{
+		"at": 280,
+		"kind": "target",
+		"actor": "player",
+		"target": "enemy"
+	},
+	{
+		"at": 300,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-300
+		],
+		"to": [
+			0,
+			-310
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 320,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-310
+		],
+		"to": [
+			0,
+			-320
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 340,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-320
+		],
+		"to": [
+			0,
+			-330
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 360,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-330
+		],
+		"to": [
+			0,
+			-340
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 380,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-340
+		],
+		"to": [
+			0,
+			-350
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 400,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-350
+		],
+		"to": [
+			0,
+			-360
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 420,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-360
+		],
+		"to": [
+			0,
+			-370
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 440,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-370
+		],
+		"to": [
+			0,
+			-380
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 460,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-380
+		],
+		"to": [
+			0,
+			-390
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 480,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-390
+		],
+		"to": [
+			0,
+			-400
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 500,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-400
+		],
+		"to": [
+			0,
+			-410
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 520,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-410
+		],
+		"to": [
+			0,
+			-420
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 540,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-420
+		],
+		"to": [
+			0,
+			-430
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 560,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-430
+		],
+		"to": [
+			0,
+			-437.81960784313719
+		],
+		"facing": [
+			-0,
+			-1
+		]
+	},
+	{
+		"at": 580,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			0,
+			-437.81960784313719
+		],
+		"to": [
+			-0.53078148039589945,
+			-447.80551145873795
+		],
+		"facing": [
+			-0.053078148039589955,
+			-0.99859036156007819
+		]
+	},
+	{
+		"at": 600,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			-0.53078148039589945,
+			-447.80551145873795
+		],
+		"to": [
+			-1.0615629607917987,
+			-457.79141507433872
+		],
+		"facing": [
+			-0.05307814803958992,
+			-0.99859036156007808
+		]
+	},
+	{
+		"at": 620,
+		"kind": "move",
+		"actor": "player",
+		"from": [
+			-1.0615629607917987,
+			-457.79141507433872
+		],
+		"to": [
+			-1.5923444411876972,
+			-467.77731868993948
+		],
+		"facing": [
+			-0.053078148039589886,
+			-0.99859036156007808
+		]
+	},
+	{
+		"at": 660,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "shift",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 660,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "frost",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 1000,
+		"kind": "command",
+		"actor": "enemy",
+		"type": "cast",
+		"key": "break",
+		"target": "player",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": false,
+			"reason": "range"
+		}
+	}
+]

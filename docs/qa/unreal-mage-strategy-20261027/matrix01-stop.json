@@ -1,0 +1,7 @@
+{
+  "pid": 57768,
+  "reason": "Scene fixture scheduled a past timestamp at Clock284; fresh final-source matrix required",
+  "priorStop": "sandbox CIM denied; host Stop-Process raised null-reference",
+  "operation": "taskkill only verified task-owned background matrix PID",
+  "at": "2026-10-27T08:50:46.0780152Z"
+}

@@ -1,4 +1,5 @@
 #include "DuelBrain.h"
+#include "DuelMageStrategy.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonSerializer.h"
 
@@ -58,22 +59,22 @@ bool FDuelTactics::EscapeWorthwhile(const FDuelObservation& O) const
 }
 int64 FDuelTactics::Reaction(EDuelStyle S) const{return int64(Number(S==EDuelStyle::Aggressive?TEXT("aggressiveMs"):S==EDuelStyle::Defensive?TEXT("defensiveMs"):TEXT("deceptiveMs")));}
 FString FDuelTactics::Name(EDuelStyle S){return S==EDuelStyle::Aggressive?TEXT("aggressive"):S==EDuelStyle::Defensive?TEXT("defensive"):TEXT("deceptive");}
-FDuelBrain::FDuelBrain(EDuelStyle S,TSharedPtr<const FDuelTactics> C):Style(S),Config(MoveTemp(C))
-{if(!Config||(S!=EDuelStyle::Aggressive&&S!=EDuelStyle::Defensive&&S!=EDuelStyle::Deceptive))Error=TEXT("Invalid AI configuration");}
+FDuelBrain::FDuelBrain(EDuelStyle S,TSharedPtr<const FDuelTactics> C,TSharedPtr<const FDuelMageStrategy> M):Style(S),Config(MoveTemp(C)),Strategy(MoveTemp(M))
+{if(!Config||(S!=EDuelStyle::Aggressive&&S!=EDuelStyle::Defensive&&S!=EDuelStyle::Deceptive)||(Strategy&&(S!=EDuelStyle::Aggressive||Config->PressurePolicy())))Error=TEXT("Invalid AI configuration");}
 void FDuelBrain::Reset(){PendingDecision.Reset();LastSeen.Reset();CoverDestination.Reset();RecoveryGoal.Reset();KiteGoal.Reset();RecoveryUntil=KiteUntil=NextKiteAt=0;LastSeenAt=0;LastNow=CastSeen=-1;BaitUntil=NextBaitAt=0;DamageCasts=0;Fake=false;NextSchool=TEXT("frost");}
 TOptional<FDuelDecision> FDuelBrain::Tick(const FDuelObservation& O)
 {
     if(!Error.IsEmpty())return {};
-    if(Config->PressurePolicy()&&(!FMath::IsFinite(O.Resource)||O.Resource<0)){Error=TEXT("Invalid own resource observation");return {};}
+    if((Config->PressurePolicy()||Strategy)&&(!FMath::IsFinite(O.Resource)||O.Resource<0||(Strategy&&O.Sword))){Error=TEXT("Invalid own resource observation");return {};}
     if(O.Now<LastNow||O.Now<0||O.Now%100||O.Position.ContainsNaN()||O.Direction.ContainsNaN()||!FMath::IsFinite(O.HealthRatio)||!FMath::IsFinite(O.ResourceRatio)||O.HealthRatio<0||O.HealthRatio>1||O.ResourceRatio<0||O.ResourceRatio>1||(O.Enemy&&O.Enemy->Position.ContainsNaN())){Error=TEXT("Invalid AI observation");return {};}
     if(O.Now==LastNow)return {};LastNow=O.Now;
     if(O.Enemy){LastSeen=O.Enemy->Position;LastSeenAt=O.Now;}else if(LastSeen&&O.Now-LastSeenAt>Config->Number(TEXT("memoryMs")))LastSeen.Reset();
     if(PendingDecision){if(O.Now<PendingDecision->Due)return {};const auto Done=PendingDecision;PendingDecision.Reset();return Done;}
-    auto Choice=Choose(O);if(Choice){Choice->PerceivedAt=O.Now;Choice->Due=O.Now+Config->Reaction(Style);PendingDecision=Choice;}return {};
+    auto Choice=Choose(O);if(Choice){Choice->PerceivedAt=O.Now;Choice->Due=O.Now+Config->Reaction(Style);if(Strategy){Choice->FollowupDelay=int64(Config->Number(TEXT("observeMs")))+Config->Reaction(Style);if(Strategy->Reserve()&&Choice->Action.Key==TEXT("interrupt"))Choice->ExpectedCast=O.Enemy->Cast;}PendingDecision=Choice;}return {};
 }
 TOptional<FDuelDecision> FDuelBrain::Choose(const FDuelObservation& O)
 {
-    auto Can=[&](const TCHAR* Key){const auto* S=O.Skills.Find(Key);return S&&S->Ready;};
+    auto Can=[&](const TCHAR* Key){const auto* S=O.Skills.Find(Key);return S&&S->Ready&&(!Strategy||Strategy->Allows(O,Key));};
     auto Range=[&](const TCHAR* Key){const auto* S=O.Skills.Find(Key);return S?S->RangeCm:0;};
     auto Cast=[](const TCHAR* Key,const TCHAR* Reason){FDuelDecision D;D.Action.Key=Key;D.Reason=Reason;return D;};
     auto Stop=[](const TCHAR* Reason){FDuelDecision D;D.Action.Type=TEXT("move");D.Reason=Reason;return D;};
@@ -88,10 +89,11 @@ TOptional<FDuelDecision> FDuelBrain::Choose(const FDuelObservation& O)
         const bool PreserveCast=Config->PressurePolicy()&&!O.Sword&&((E&&Distance<Config->Number(TEXT("pressureNearCm")))||!Frost||!Fire||O.Resource<2*FMath::Min(Frost->Cost,Fire->Cost));
         if(Fake&&!PreserveCast&&O.Now-C.StartedAt>=Config->Number(TEXT("fakeAfterMs"))){auto D=Stop(TEXT("fake-cast-switch-school"));D.Action.Type=TEXT("cancel");return D;}
     }
-    if(E&&E->Cast&&E->Cast->Interruptible&&Can(TEXT("interrupt"))&&Distance<=Range(TEXT("interrupt")))return Cast(TEXT("interrupt"),TEXT("observed-cast-interrupt"));
+    if(E&&E->Cast&&E->Cast->Interruptible&&Can(TEXT("interrupt"))&&Distance<=Range(TEXT("interrupt"))&&(!Strategy||!Strategy->Reserve()||Strategy->InterruptFits(O,Config->Reaction(Style))))return Cast(TEXT("interrupt"),TEXT("observed-cast-interrupt"));
     if(Can(TEXT("guard"))&&(O.HealthRatio*10000<Config->Number(Defensive?TEXT("guardDefensiveBp"):TEXT("guardDefaultBp"))||(E&&E->Burst)))return Cast(TEXT("guard"),TEXT("defensive-exchange"));
     if(O.Cast)return {};
     if(Config->PressurePolicy()&&!O.Sword)return ChooseMagePressure(O);
+    if(Strategy&&Strategy->RecoverNow(O)&&Can(TEXT("recover")))return Moving?Stop(TEXT("strategy-stop-recovery")):Cast(TEXT("recover"),TEXT("strategy-recover"));
     if(O.ResourceRatio*10000<Config->Number(Defensive?TEXT("recoverDefensiveBp"):TEXT("recoverDefaultBp"))&&Can(TEXT("recover")))return Moving?Stop(TEXT("stop-for-recovery")):Cast(TEXT("recover"),TEXT("recover-resource"));
     if(!O.Auto){auto D=Stop(TEXT("enable-basic"));D.Action.Type=TEXT("auto");D.Action.Enabled=true;return D;}
     if(Defensive&&O.HealthRatio*10000<Config->Number(TEXT("retreatHpBp")))
@@ -117,8 +119,9 @@ TOptional<FDuelDecision> FDuelBrain::Choose(const FDuelObservation& O)
     else if(Distance>Config->Number(O.Sword?TEXT("swordEngageCm"):TEXT("mageEngageCm")))
     {if(O.Sword&&Distance<=Config->Number(TEXT("shiftRangeCm"))&&Can(TEXT("shift")))return Cast(TEXT("shift"),TEXT("close-with-charge"));return Move(E->Position-(E->Position-O.Position).GetSafeNormal()*Config->Number(O.Sword?TEXT("swordEngageCm"):TEXT("mageEngageCm"))*.9,TEXT("approach-visible-enemy"));}
     if(Moving)return Stop(TEXT("stop-for-combat"));
+    if(Strategy&&Strategy->Followup())for(const FString K:{TEXT("frost"),TEXT("fire")})if(Strategy->FollowupFits(O,K,Config->Reaction(Style)))return Cast(*K,TEXT("strategy-followup"));
     if(Can(TEXT("control"))&&!E->Controlled&&Distance<=Range(TEXT("control")))return Cast(TEXT("control"),TEXT("control-window"));
-    if(Can(TEXT("burst"))&&!(Defensive&&E->Guard))return Cast(TEXT("burst"),TEXT("burst-window"));
+    if(Can(TEXT("burst"))&&!(Defensive&&E->Guard)&&(!Strategy||Strategy->BurstFits(O,int64(Config->Number(TEXT("observeMs")))+Config->Reaction(Style))))return Cast(TEXT("burst"),TEXT("burst-window"));
     const TArray<FString> Keys=O.Sword?TArray<FString>{TEXT("break")}:NextSchool==TEXT("fire")?TArray<FString>{TEXT("fire"),TEXT("frost")}:TArray<FString>{TEXT("frost"),TEXT("fire")};
     for(const auto& Key:Keys)if(Can(*Key)&&Distance<=Range(*Key))return Cast(*Key,TEXT("legal-damage"));return {};
 }

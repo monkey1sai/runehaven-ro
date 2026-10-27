@@ -42,7 +42,7 @@ struct FDuelPublicEnemy
     bool Controlled=false,Burst=false,Guard=false;
     TOptional<FDuelObservedCast> Cast;
 };
-struct FDuelOwnSkill {bool Ready=false;double RangeCm=0,Cost=0;};
+struct FDuelOwnSkill {bool Ready=false;double RangeCm=0,Cost=0;int64 CastMs=0,EffectMs=0;};
 // Detached values only. Deliberately no enemy resources/cooldowns, world or RNG.
 struct FDuelObservation
 {
@@ -50,6 +50,8 @@ struct FDuelObservation
     bool Sword=false,Controlled=false,Auto=false;
     double HealthRatio=1,ResourceRatio=1;
     double Resource=0;
+    FString MageStrategy;
+    int64 BurstUntil=0;
     bool PressurePolicy=false;
     FString PolicyVersion;
     TOptional<FVector2D> EscapeDestination;
@@ -66,11 +68,12 @@ struct FDuelAIAction
     bool Enabled=false;
     int64 MoveUntil=0;
 };
-struct FDuelDecision {FDuelAIAction Action;FString Reason;int64 PerceivedAt=0,Due=0;};
+struct FDuelDecision {FDuelAIAction Action;FString Reason;int64 PerceivedAt=0,Due=0;TOptional<FDuelObservedCast> ExpectedCast;int64 FollowupDelay=0;};
+class FDuelMageStrategy;
 class FDuelBrain final
 {
 public:
-    FDuelBrain(EDuelStyle InStyle,TSharedPtr<const FDuelTactics> InConfig);
+    FDuelBrain(EDuelStyle InStyle,TSharedPtr<const FDuelTactics> InConfig,TSharedPtr<const FDuelMageStrategy> InStrategy=nullptr);
     TOptional<FDuelDecision> Tick(const FDuelObservation& Observation);
     TOptional<FDuelDecision> Pending() const{return PendingDecision;}
     TOptional<FVector2D> Remembered() const{return LastSeen;}
@@ -81,6 +84,7 @@ private:
     TOptional<FDuelDecision> ChooseMagePressure(const FDuelObservation& O);
     EDuelStyle Style;
     TSharedPtr<const FDuelTactics> Config;
+    TSharedPtr<const FDuelMageStrategy> Strategy;
     TOptional<FDuelDecision> PendingDecision;
     TOptional<FVector2D> LastSeen,CoverDestination;
     TOptional<FVector2D> RecoveryGoal,KiteGoal;

@@ -1,0 +1,5 @@
+{
+  "version": "RH-UE-MAGE-STRATEGY-v1",
+  "recoveryDamageCasts": 2,
+  "variants": ["reserve", "recovery", "followup", "combined"]
+}

@@ -1,0 +1,51 @@
+[
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/fire",
+		"targetId": "player",
+		"at": 290,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/fire",
+		"targetId": "player",
+		"at": 290,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/fire",
+		"targetId": "player",
+		"at": 300,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/fire",
+		"targetId": "player",
+		"at": 320,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/fire",
+		"targetId": "player",
+		"at": 340,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/fire",
+		"targetId": "player",
+		"at": 360,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/fire",
+		"targetId": "player",
+		"at": 380,
+		"reason": null
+	}
+]

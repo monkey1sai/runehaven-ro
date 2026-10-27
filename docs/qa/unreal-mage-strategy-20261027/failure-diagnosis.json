@@ -1,0 +1,15 @@
+{
+  "status": "RETAINED",
+  "acceptance": "Only regression03, background02/background03 and matrix02 are candidates for final acceptance; each must pass its source/DLL seal.",
+  "sourceReviewFixes": [
+    "Independent reviewer found burst effects are modifier/kind attack; corrected runtime and analysis and replaced synthetic template with actual catalog.",
+    "Independent reviewer required delayed strategy-stop-recovery to recheck RecoverNow before non-cast early return; tests added."
+  ],
+  "failures": [
+    {"attempt":"build-02","cause":"New Training test lacked DuelRules.h include; corrected."},
+    {"attempt":"background01","cause":"Second build Clock284 made next100-20 equal280, a past queued time; changed legal fire queue to current Clock, cancel at next100+100."},
+    {"attempt":"matrix01","cause":"Stopped old-source background matrix; full partial Saved evidence is preserved externally before cleanup. Not a final PASS."},
+    {"attempt":"build-06","cause":"Old matrix retained DLL lock after sandbox CIM denied access and host Stop-Process raised null reference. Exact PID/cmd rechecked, taskkill stopped only owned matrix; build07 succeeded."}
+  ],
+  "scope": "No battle formulas, rewards/save, protection, credentials, or unrelated processes changed. No foreground activation."
+}

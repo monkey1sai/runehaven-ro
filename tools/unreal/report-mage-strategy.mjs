@@ -1,0 +1,35 @@
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,readdirSync,mkdirSync} from 'node:fs';
+import {resolve,dirname,sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {gzipSync,gunzipSync} from 'node:zlib';
+import {hash,json,sourceInventory} from './custom-balance.mjs';
+import {strategyInventory,analyzeStrategy,strategyPairs,variants} from './mage-strategy.mjs';
+const [inputArg,outputArg]=process.argv.slice(2);assert(inputArg&&outputArg,'Usage: report-mage-strategy.mjs <Saved strategy run> <new QA directory>');
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'../..'),project=resolve(root,'unreal/Runehaven'),input=resolve(inputArg),output=resolve(outputArg);
+assert(input.startsWith(resolve(project,'Saved/MageStrategy')+sep));assert(output.startsWith(resolve(root,'docs/qa/unreal-mage-strategy-20261027')+sep));
+const hb=readFileSync(resolve(input,'header.json')),sb=readFileSync(resolve(input,'summary.json')),header=json(hb),summary=json(sb);
+assert.equal(header.experimentVersion,'RH-UE-MAGE-STRATEGY-COMPARE-v1');assert.equal(header.expectedBouts,360);assert.equal(summary.headerSha256,hash(hb));
+for(const [key,file] of [['comparison','custom-comparison-v1.json'],['catalog','catalog.json'],['attack','attack-v2.json'],['tactics','tactics-v1.json'],['mageStrategy','mage-strategy-v1.json']])assert.deepEqual(header[key],json(readFileSync(resolve(project,'SourceData',file))));
+const expected=strategyInventory(header.comparison);assert.deepEqual(header.inventory,expected);assert.equal(summary.expected,360);assert.equal(summary.recorded,360);assert.deepEqual(summary.cases.map(c=>c.input),expected);assert.equal(readdirSync(resolve(input,'cases')).filter(n=>n.endsWith('.json')).length,360);
+const required=[];function collect(dir){for(const e of readdirSync(resolve(project,dir),{withFileTypes:true})){assert(!e.isSymbolicLink());const p=`${dir}/${e.name}`;if(e.isDirectory())collect(p);else if(/\.(cpp|h)$/.test(e.name))required.push(p);}}
+collect('Source/Runehaven');required.push('Binaries/Win64/UnrealEditor-Runehaven.dll',...['catalog.json','attack-v2.json','tactics-v1.json','comparison-v1.json','comparison-long-v1.json','custom-comparison-v1.json','mage-strategy-v1.json'].map(n=>`SourceData/${n}`));sourceInventory(header.sources,required);for(const s of header.sources){const p=resolve(project,s.path);assert(p.startsWith(project+sep));assert.equal(hash(readFileSync(p)),s.sha256,`Source drift ${s.path}`);}
+const history=resolve(root,'docs/qa/unreal-mage-timing-20261027/matrix'),historical=json(readFileSync(resolve(history,'summary.json')));
+mkdirSync(output);mkdirSync(resolve(output,'cases'));const rows=[],files=[];let matched=0;
+const save=(name,bytes)=>{writeFileSync(resolve(output,name),bytes,{flag:'wx'});files.push({path:name,bytes:bytes.length,sha256:hash(bytes)});};save('header.json',hb);save('summary.json',sb);
+for(const c of summary.cases){
+  assert.equal(c.artifact,`cases/${c.input.caseId}.json`);const bytes=readFileSync(resolve(input,c.artifact));assert.equal(hash(bytes),c.artifactSha256);const b=json(bytes);assert.deepEqual(b.input,c.input);
+  if(c.input.strategy==='control'){
+    const prior=historical.cases.find(x=>x.input.caseId===c.input.baseCaseId);assert(prior,'Missing historical control');const oldBytes=gunzipSync(readFileSync(resolve(history,prior.artifact+'.gz')));assert.equal(hash(oldBytes),prior.artifactSha256);const old=json(oldBytes);
+    const {strategy,baseCaseId,...plain}=b.input;plain.caseId=baseCaseId;assert.deepEqual(plain,old.input);for(const key of ['playerIssued','enemyIssued','core','rng','training','attack','eligibility','finalPositions'])assert.deepEqual(b[key],old[key],`Historical control drift ${baseCaseId}/${key}`);matched++;
+  }
+  const row=analyzeStrategy(b,header.catalog);assert.equal(c.verified,true);assert.equal(c.error,'');assert.equal(c.chunkReplayEqual,true);assert.equal(c.outcome,row.outcome);assert.equal(c.durationMs,row.durationMs);assert.deepEqual(c.metrics,row.nativeMetrics);assert.deepEqual(c.eventCounts,row.counts);rows.push(row);const zipped=gzipSync(bytes,{level:9});assert.equal(hash(gunzipSync(zipped)),hash(bytes));save(c.artifact+'.gz',zipped);
+}
+assert.equal(matched,72);const pairs=strategyPairs(rows,expected),groups=[];
+for(const build of ['custom-a','custom-b'])for(const enemy of ['swordsman','magician'])for(const style of ['aggressive','defensive','deceptive'])for(const strategy of variants){const rs=rows.filter(r=>r.input.preset===build&&r.input.enemyInput.job===enemy&&r.input.enemyStyle===style&&r.input.strategy===strategy);assert.equal(rs.length,6);groups.push({build,enemy,style,strategy,bouts:6,outcomes:Object.fromEntries(['enemy-dead','player-dead','timeout'].map(k=>[k,rs.filter(r=>r.outcome===k).length])),mean:Object.fromEntries(Object.keys(rs[0].metrics).map(k=>[k,rs.reduce((n,r)=>n+r.metrics[k],0)/rs.length]))});}
+const report={status:'PASS',version:header.experimentVersion,uniqueBouts:360,replays:360,historicalExactMatches:matched,contexts:72,pairs:288,
+  reserveDefinition:'Selection and delayed-command admission only; Core pays on launch. Legal utility during a pending cast can reduce later launch balance.',
+  burstDefinition:'[burst launch, effect expiry), truncated at death/terminal inclusive; first main launch means frost/fire only. Overlapping windows are not additive benefit.',
+  limitations:['Fixed Classic aggressive magician, Base20/Job10 and two cost135 builds; not human PvP or global balance','Reserve also guards stale interrupts, so its two subrules are one bundled factor','Point admission and nominal fit do not guarantee future casts; no strategy is made the default','Same seed may change RNG consumption; spawn swap retains player-first scheduling','No rewards/save, foreground, natural OS input, audible audio or FPS claim'],groups,pairedDifferences:pairs,rows};
+save('report.json',Buffer.from(JSON.stringify(report,null,2)+'\n'));const f=n=>n.toFixed(2);
+save('README.md',Buffer.from(['# 法師混合配點策略對照','',`360 unique bouts＋360分段重播；72歷史control八欄完全相同；72設定／288候選對照。`,'',report.reserveDefinition,'',report.burstDefinition,'','| 配點 | 敵職 | 風格 | 策略 | 敵死/玩家死/超時 | 實付 | 實回 | 低資源秒 | 成功/空打斷 | 回復完成/中斷 | burst主法術/未接窗 |','| --- | --- | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |',...groups.map(g=>`| ${g.build} | ${g.enemy} | ${g.style} | ${g.strategy} | ${g.outcomes['enemy-dead']}/${g.outcomes['player-dead']}/${g.outcomes.timeout} | ${f(g.mean.paid)} | ${f(g.mean.restored)} | ${f(g.mean.lowResourceMs/1000)} | ${f(g.mean.interruptSuccess)}/${f(g.mean.interruptMissed)} | ${f(g.mean.recoverCompleted)}/${f(g.mean.recoverInterrupted)} | ${f(g.mean.burstMainLaunches)}/${f(g.mean.burstWithoutMain)} |`),'','每列6局；事件數與資源均為每局平均。完整逐局事件索引與差異於report.json。','',...report.limitations.map(s=>`- ${s}`),''].join('\n')));save('manifest.json',Buffer.from(JSON.stringify({version:report.version,files:[...files]},null,2)+'\n'));console.log(JSON.stringify({status:'PASS',uniqueBouts:360,replays:360,historicalExactMatches:matched,contexts:72,pairs:288,output}));

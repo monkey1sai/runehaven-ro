@@ -1,0 +1,26 @@
+{
+  "pid": 57768,
+  "startedAt": "2026-10-27T08:30:33.443Z",
+  "exe": "D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "arguments": [
+    "D:\\agyGame\\.worktrees\\mage-strategy-20261027\\unreal\\Runehaven\\Runehaven.uproject",
+    "/Game/Forest/Maps/ForestEdge",
+    "-game",
+    "-unattended",
+    "-nosplash",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-ddc=InstalledNoZenLocalFallback",
+    "-LocalDataCachePath=D:\\agyGame\\.local\\mage-strategy-delivery-20261027\\ddc",
+    "-nullrhi",
+    "-nosound",
+    "-ExecCmds=Automation RunTests Runehaven.Comparison.MageStrategy360",
+    "-TestExit=Automation Test Queue Empty",
+    "-ReportExportPath=D:\\agyGame\\.local\\mage-strategy-delivery-20261027\\matrix01",
+    "-abslog=D:\\agyGame\\.local\\mage-strategy-delivery-20261027\\matrix01.txt"
+  ],
+  "dllSha256": "6097551BDE87910DECA09F8F3B21D359FD107C6CDEB7A298CC3B36B461A49D7F",
+  "invocation": "Node MCP direct native process",
+  "acceptanceMode": "background nullrhi deterministic tests",
+  "foregroundActivationRequested": false
+}

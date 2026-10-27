@@ -1,0 +1,207 @@
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 2 actions based on MaxProcessorCount override
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+Invalidating makefile for RunehavenEditor (source file added)
+UHT compiled-in object format Default
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from Runehaven unity file: DuelAttack.cpp, DuelAttackTests.cpp, DuelBrain.cpp, DuelBrainTests.cpp, DuelBuilds.cpp, DuelBuildTests.cpp, DuelCombat.cpp, DuelCombatTests.cpp, DuelComparisonTests.cpp, DuelExercise.cpp, DuelExerciseTests.cpp, DuelFeedback.cpp, DuelFeedbackTests.cpp, DuelMageStrategy.cpp, DuelMageStrategyTests.cpp, DuelMageTimingTests.cpp, DuelRules.cpp, DuelRuleTests.cpp, DuelScene.cpp, DuelSceneAcceptanceTests.cpp, DuelSceneAITests.cpp, DuelSceneBuilds.cpp, DuelSceneBuildTests.cpp, DuelSceneComparisonTests.cpp, DuelSceneCounterTests.cpp, DuelSceneExercises.cpp, DuelSceneExerciseTests.cpp, DuelSceneFeedback.cpp, DuelSceneFeedbackTerminalTests.cpp, DuelSceneFeedbackTests.cpp, DuelSceneHUD.cpp, DuelSceneLongTests.cpp, DuelSceneMageTimingTests.cpp, DuelScenePerfTests.cpp, DuelSceneRateTests.cpp, DuelSceneStats.cpp, DuelSceneStatTests.cpp, DuelSceneTests.cpp, DuelSceneV2Tests.cpp, DuelStatDraft.cpp, DuelStatDraftTests.cpp, DuelTraining.cpp, DuelTrainingAI.cpp, DuelTrainingAITests.cpp, DuelTrainingTests.cpp, ForestControlTests.cpp, ForestGame.cpp, ForestTests.cpp, Runehaven.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 37 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 56.89 GB/73.25 GB committed
+  UBA Storage capacity 40 GB
+[1/37] Compile [x64] DuelBrainTests.cpp [NoUba]
+[2/37] Compile [x64] DuelBrain.cpp [NoUba]
+[3/37] Compile [x64] DuelFeedbackTests.cpp [NoUba]
+[4/37] Compile [x64] DuelComparisonTests.cpp [NoUba]
+[5/37] Compile [x64] DuelMageStrategy.cpp [NoUba]
+[6/37] Compile [x64] DuelMageStrategyTests.cpp [NoUba]
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,144): error C2653: 'FDuelRuleBook': ￤ﾸﾍ￦ﾘﾯ￩ﾡﾞ￥ﾈﾥ￦ﾈﾖ￥ﾑﾽ￥ﾐﾍ￧ﾩﾺ￩ﾖﾓ￥ﾐﾍ￧ﾨﾱ
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                               ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,159): error C2660: 'MageStrategyTest::Load': ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 2 ￥ﾼﾕ￦ﾕﾸ
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                                              ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(11,9): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'MageStrategyTest::Load' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+FString Load(const TCHAR* N){FString S;FFileHelper::LoadFileToString(S,*(FPaths::ProjectDir()/TEXT("SourceData")/N));return S;}
+        ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,159): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const FString, FString)' ￦ﾙﾂ
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                                              ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,312): error C2819: ￩ﾡﾞ￥ﾞﾋ 'FString' ￦ﾲﾒ￦ﾜﾉ￥ﾤﾚ￨ﾼﾉ￦ﾈﾐ￥ﾓﾡ 'operator ->'
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                                                                                                                                                                                                       ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(58,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'FString' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UE_STRING_CLASS
+      ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,312): note: ￦ﾂﾨ￦ﾘﾯ￥ﾐﾦ￦ﾃﾳ￨ﾦﾁ￦ﾔﾹ￧ﾔﾨ '.'?
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                                                                                                                                                                                                       ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,318): error C2039: 'CreateProfile': ￤ﾸﾦ￩ﾝﾞ 'FString' ￧ﾚﾄ￦ﾈﾐ￥ﾓﾡ
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                                                                                                                                                                                                             ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(58,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'FString' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UE_STRING_CLASS
+      ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,362): error C2819: ￩ﾡﾞ￥ﾞﾋ 'FString' ￦ﾲﾒ￦ﾜﾉ￥ﾤﾚ￨ﾼﾉ￦ﾈﾐ￥ﾓﾡ 'operator ->'
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                                                                                                                                                                                                                                                         ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(58,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'FString' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UE_STRING_CLASS
+      ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,362): note: ￦ﾂﾨ￦ﾘﾯ￥ﾐﾦ￦ﾃﾳ￨ﾦﾁ￦ﾔﾹ￧ﾔﾨ '.'?
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                                                                                                                                                                                                                                                         ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(39,368): error C2039: 'CreateProfile': ￤ﾸﾦ￩ﾝﾞ 'FString' ￧ﾚﾄ￦ﾈﾐ￥ﾓﾡ
+    using namespace MageStrategyTest;FString Error;const auto Catalog=Load(TEXT("catalog.json")),Attack=Load(TEXT("attack-v2.json"));auto Book=FDuelRuleBook::Load(Catalog,Error);const FString Input=TEXT("{\"job\":\"magician\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":15,\"int\":24,\"dex\":18,\"luk\":1}}");auto P=Book->CreateProfile(Input,TEXT("player"),Error),E=Book->CreateProfile(Input,TEXT("enemy"),Error);
+                                                                                                                                                                                                                                                                                                                                                                               ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Containers\UnrealString.h.inl(58,7): note: ￨ﾫﾋ￥ﾏﾃ￩ﾖﾱ 'FString' ￧ﾚﾄ￥ﾮﾣ￥ﾑﾊ
+class UE_STRING_CLASS
+      ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(41,49): error C3536: 'P': ￧ﾄﾡ￦ﾳﾕ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ￤ﾹﾋ￥ﾉﾍ￤ﾽ﾿￧ﾔﾨ
+    auto S=FDuelTraining::Create(Catalog,Attack,P,E,A,Error,7);if(!TestTrue(TEXT("Real issued Training"),bool(S)))return false;auto T=FDuelTactics::Load(Load(TEXT("tactics-v1.json")),Error);auto Strategy=FDuelMageStrategy::Load(Load(TEXT("mage-strategy-v1.json")),TEXT("combined"),Error);TestTrue(TEXT("Optional strategy enabled"),S->SetAI(TEXT("player"),EDuelStyle::Aggressive,T,true,Strategy));
+                                                ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(41,51): error C3536: 'E': ￧ﾄﾡ￦ﾳﾕ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ￤ﾹﾋ￥ﾉﾍ￤ﾽ﾿￧ﾔﾨ
+    auto S=FDuelTraining::Create(Catalog,Attack,P,E,A,Error,7);if(!TestTrue(TEXT("Real issued Training"),bool(S)))return false;auto T=FDuelTactics::Load(Load(TEXT("tactics-v1.json")),Error);auto Strategy=FDuelMageStrategy::Load(Load(TEXT("mage-strategy-v1.json")),TEXT("combined"),Error);TestTrue(TEXT("Optional strategy enabled"),S->SetAI(TEXT("player"),EDuelStyle::Aggressive,T,true,Strategy));
+                                                  ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(41,111): error C3536: 'S': ￧ﾄﾡ￦ﾳﾕ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ￤ﾹﾋ￥ﾉﾍ￤ﾽ﾿￧ﾔﾨ
+    auto S=FDuelTraining::Create(Catalog,Attack,P,E,A,Error,7);if(!TestTrue(TEXT("Real issued Training"),bool(S)))return false;auto T=FDuelTactics::Load(Load(TEXT("tactics-v1.json")),Error);auto Strategy=FDuelMageStrategy::Load(Load(TEXT("mage-strategy-v1.json")),TEXT("combined"),Error);TestTrue(TEXT("Optional strategy enabled"),S->SetAI(TEXT("player"),EDuelStyle::Aggressive,T,true,Strategy));
+                                                                                                              ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(41,68): error C2661: 'FAutomationTestBase::TestTrue': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 1 ￥ﾼﾕ￦ﾕﾸ
+    auto S=FDuelTraining::Create(Catalog,Attack,P,E,A,Error,7);if(!TestTrue(TEXT("Real issued Training"),bool(S)))return false;auto T=FDuelTactics::Load(Load(TEXT("tactics-v1.json")),Error);auto Strategy=FDuelMageStrategy::Load(Load(TEXT("mage-strategy-v1.json")),TEXT("combined"),Error);TestTrue(TEXT("Optional strategy enabled"),S->SetAI(TEXT("player"),EDuelStyle::Aggressive,T,true,Strategy));
+                                                                   ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(41,68): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [21])' ￦ﾙﾂ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(41,289): error C2661: 'FAutomationTestBase::TestTrue': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 1 ￥ﾼﾕ￦ﾕﾸ
+    auto S=FDuelTraining::Create(Catalog,Attack,P,E,A,Error,7);if(!TestTrue(TEXT("Real issued Training"),bool(S)))return false;auto T=FDuelTactics::Load(Load(TEXT("tactics-v1.json")),Error);auto Strategy=FDuelMageStrategy::Load(Load(TEXT("mage-strategy-v1.json")),TEXT("combined"),Error);TestTrue(TEXT("Optional strategy enabled"),S->SetAI(TEXT("player"),EDuelStyle::Aggressive,T,true,Strategy));
+                                                                                                                                                                                                                                                                                                ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(41,289): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [26])' ￦ﾙﾂ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,16): error C2737: 'O': ￥﾿ﾅ￩ﾠﾈ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ const ￧ﾉﾩ￤ﾻﾶ
+    const auto O=S->Observation(TEXT("player"),*T);TestEqual(TEXT("Issued frost duration in observation"),O.Skills[TEXT("frost")].CastMs,int64(S->Skill(TEXT("player"),TEXT("frost"))->GetNumberField(TEXT("castMs"))));TestEqual(TEXT("Actual burst effect metadata"),O.Skills[TEXT("burst")].EffectMs,int64(5000));
+               ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,107): error C3536: 'O': ￧ﾄﾡ￦ﾳﾕ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ￤ﾹﾋ￥ﾉﾍ￤ﾽ﾿￧ﾔﾨ
+    const auto O=S->Observation(TEXT("player"),*T);TestEqual(TEXT("Issued frost duration in observation"),O.Skills[TEXT("frost")].CastMs,int64(S->Skill(TEXT("player"),TEXT("frost"))->GetNumberField(TEXT("castMs"))));TestEqual(TEXT("Actual burst effect metadata"),O.Skills[TEXT("burst")].EffectMs,int64(5000));
+                                                                                                          ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,52): error C2661: 'FAutomationTestBase::TestEqual': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 2 ￥ﾼﾕ￦ﾕﾸ
+    const auto O=S->Observation(TEXT("player"),*T);TestEqual(TEXT("Issued frost duration in observation"),O.Skills[TEXT("frost")].CastMs,int64(S->Skill(TEXT("player"),TEXT("frost"))->GetNumberField(TEXT("castMs"))));TestEqual(TEXT("Actual burst effect metadata"),O.Skills[TEXT("burst")].EffectMs,int64(5000));
+                                                   ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\AutomationTest.h(2197,7): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool FAutomationTestBase::TestEqual(const FString &,const ValueType &,const ValueType &)'
+	bool TestEqual(const FString& What, const ValueType& Actual, const ValueType& Expected)
+	     ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,52): note: 'bool FAutomationTestBase::TestEqual(const FString &,const ValueType &,const ValueType &)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 3 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+    const auto O=S->Observation(TEXT("player"),*T);TestEqual(TEXT("Issued frost duration in observation"),O.Skills[TEXT("frost")].CastMs,int64(S->Skill(TEXT("player"),TEXT("frost"))->GetNumberField(TEXT("castMs"))));TestEqual(TEXT("Actual burst effect metadata"),O.Skills[TEXT("burst")].EffectMs,int64(5000));
+                                                   ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\AutomationTest.h(2186,14): note: ￦ﾈﾖ       'bool FAutomationTestBase::TestEqual(const TCHAR *,const ValueType &,const ValueType &)'
+	inline bool TestEqual(const TCHAR* What, const ValueType& Actual, const ValueType& Expected)
+	            ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,52): note: 'bool FAutomationTestBase::TestEqual(const TCHAR *,const ValueType &,const ValueType &)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 3 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+    const auto O=S->Observation(TEXT("player"),*T);TestEqual(TEXT("Issued frost duration in observation"),O.Skills[TEXT("frost")].CastMs,int64(S->Skill(TEXT("player"),TEXT("frost"))->GetNumberField(TEXT("castMs"))));TestEqual(TEXT("Actual burst effect metadata"),O.Skills[TEXT("burst")].EffectMs,int64(5000));
+                                                   ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,52): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [37], int64)' ￦ﾙﾂ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,217): error C2661: 'FAutomationTestBase::TestEqual': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 2 ￥ﾼﾕ￦ﾕﾸ
+    const auto O=S->Observation(TEXT("player"),*T);TestEqual(TEXT("Issued frost duration in observation"),O.Skills[TEXT("frost")].CastMs,int64(S->Skill(TEXT("player"),TEXT("frost"))->GetNumberField(TEXT("castMs"))));TestEqual(TEXT("Actual burst effect metadata"),O.Skills[TEXT("burst")].EffectMs,int64(5000));
+                                                                                                                                                                                                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\AutomationTest.h(2197,7): note: ￥ﾏﾯ￨ﾃﾽ￦ﾘﾯ 'bool FAutomationTestBase::TestEqual(const FString &,const ValueType &,const ValueType &)'
+	bool TestEqual(const FString& What, const ValueType& Actual, const ValueType& Expected)
+	     ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,217): note: 'bool FAutomationTestBase::TestEqual(const FString &,const ValueType &,const ValueType &)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 3 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+    const auto O=S->Observation(TEXT("player"),*T);TestEqual(TEXT("Issued frost duration in observation"),O.Skills[TEXT("frost")].CastMs,int64(S->Skill(TEXT("player"),TEXT("frost"))->GetNumberField(TEXT("castMs"))));TestEqual(TEXT("Actual burst effect metadata"),O.Skills[TEXT("burst")].EffectMs,int64(5000));
+                                                                                                                                                                                                                        ^
+D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\Runtime\Core\Public\Misc\AutomationTest.h(2186,14): note: ￦ﾈﾖ       'bool FAutomationTestBase::TestEqual(const TCHAR *,const ValueType &,const ValueType &)'
+	inline bool TestEqual(const TCHAR* What, const ValueType& Actual, const ValueType& Expected)
+	            ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,217): note: 'bool FAutomationTestBase::TestEqual(const TCHAR *,const ValueType &,const ValueType &)': ￥﾿ﾅ￩ﾠﾈ￦ﾜﾉ 3 ￥ﾀﾋ￥ﾼﾕ￦ﾕﾸ - ￥ﾷﾲ￦ﾏﾐ￤ﾾﾛ 2 ￥ﾀﾋ
+    const auto O=S->Observation(TEXT("player"),*T);TestEqual(TEXT("Issued frost duration in observation"),O.Skills[TEXT("frost")].CastMs,int64(S->Skill(TEXT("player"),TEXT("frost"))->GetNumberField(TEXT("castMs"))));TestEqual(TEXT("Actual burst effect metadata"),O.Skills[TEXT("burst")].EffectMs,int64(5000));
+                                                                                                                                                                                                                        ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(42,217): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [29], int64)' ￦ﾙﾂ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,5): error C2661: 'FAutomationTestBase::TestTrue': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 1 ￥ﾼﾕ￦ﾕﾸ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+    ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,5): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [16])' ￦ﾙﾂ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,65): error C2661: 'FAutomationTestBase::TestTrue': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 1 ￥ﾼﾕ￦ﾕﾸ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,65): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [18])' ￦ﾙﾂ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,133): error C2737: 'Core': ￥﾿ﾅ￩ﾠﾈ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ const ￧ﾉﾩ￤ﾻﾶ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                    ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,205): error C2530: 'V': ￥ﾏﾃ￨ﾀﾃ￥﾿ﾅ￩ﾠﾈ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                            ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,205): error C3531: 'V': ￩ﾡﾞ￥ﾞﾋ￥ﾌﾅ￥ﾐﾫ 'auto' ￧ﾚﾄ￧ﾬﾦ￨ﾙﾟ￯ﾼﾌ￥﾿ﾅ￩ﾠﾈ￨ﾦﾁ￦ﾜﾉ￥ﾈﾝ￥ﾧﾋ￨ﾨﾭ￥ﾮﾚ￥ﾼﾏ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,206): error C2143: ￨ﾪﾞ￦ﾳﾕ￩ﾌﾯ￨ﾪﾤ: ￩ﾁﾺ￦ﾼﾏ ';' (￥ﾜﾨ ':' ￤ﾹﾋ￥ﾉﾍ)
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                             ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,207): error C3536: 'Core': ￧ﾄﾡ￦ﾳﾕ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ￤ﾹﾋ￥ﾉﾍ￤ﾽ﾿￧ﾔﾨ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                              ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,242): error C2143: ￨ﾪﾞ￦ﾳﾕ￩ﾌﾯ￨ﾪﾤ: ￩ﾁﾺ￦ﾼﾏ ';' (￥ﾜﾨ ')' ￤ﾹﾋ￥ﾉﾍ)
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                                                                 ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,268): error C3536: 'R': ￧ﾄﾡ￦ﾳﾕ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ￤ﾹﾋ￥ﾉﾍ￤ﾽ﾿￧ﾔﾨ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                                                                                           ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,339): error C2737: 'Type': ￥﾿ﾅ￩ﾠﾈ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ const ￧ﾉﾩ￤ﾻﾶ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                                                                                                                                                                  ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,379): error C3536: 'Type': ￧ﾄﾡ￦ﾳﾕ￥ﾜﾨ￥ﾈﾝ￥ﾧﾋ￥ﾌﾖ￤ﾹﾋ￥ﾉﾍ￤ﾽ﾿￧ﾔﾨ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                                                                                                                                                                                                          ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,383): error C4130: '==': ￤ﾻﾥ￥ﾭﾗ￤ﾸﾲ￥ﾸﾸ￦ﾕﾸ￧ﾚﾄ￤ﾽﾍ￥ﾝﾀ￩ﾀﾲ￨ﾡﾌ￩ﾂﾏ￨ﾼﾯ￩ﾁﾋ￧ﾮﾗ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                                                                                                                                                                                                              ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,383): error C2446: '==': ￦ﾲﾒ￦ﾜﾉ￥ﾾﾞ 'const wchar_t [7]' ￨ﾇﾳ '<error type>' ￧ﾚﾄ￨ﾽﾉ￦ﾏﾛ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,385): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￩ﾀﾲ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￥ﾅﾧ￥ﾮﾹ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                                                                                                                                                                                                                ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,416): error C4130: '==': ￤ﾻﾥ￥ﾭﾗ￤ﾸﾲ￥ﾸﾸ￦ﾕﾸ￧ﾚﾄ￤ﾽﾍ￥ﾝﾀ￩ﾀﾲ￨ﾡﾌ￩ﾂﾏ￨ﾼﾯ￩ﾁﾋ￧ﾮﾗ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                                                                                                                                                                                                                                               ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,416): error C2446: '==': ￦ﾲﾒ￦ﾜﾉ￥ﾾﾞ 'const wchar_t [14]' ￨ﾇﾳ '<error type>' ￧ﾚﾄ￨ﾽﾉ￦ﾏﾛ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(43,418): note: ￦ﾲﾒ￦ﾜﾉ￥ﾏﾯ￤ﾻﾥ￩ﾀﾲ￨ﾡﾌ￦ﾭﾤ￨ﾽﾉ￦ﾏﾛ￧ﾚﾄ￥ﾅﾧ￥ﾮﾹ
+    TestTrue(TEXT("Real AI advance"),S->AdvanceTo(20000,Error));TestTrue(TEXT("No Training fault"),S->Fault().IsEmpty());const auto Core=Parse(S->Core().Snapshot());int32 Damage=0,Burst=0;for(const auto& V:Core->GetArrayField(TEXT("events"))){auto R=V->AsObject();if(R->GetStringField(TEXT("actorId"))!=TEXT("player"))continue;const auto Type=R->GetStringField(TEXT("type"));if(Type==TEXT("damage"))++Damage;if(Type==TEXT("cast-launched")&&R->GetStringField(TEXT("skillId"))==S->Skill(TEXT("player"),TEXT("burst"))->GetStringField(TEXT("id")))++Burst;}TestTrue(TEXT("Legal burst launched"),Burst>0);TestTrue(TEXT("Actual damage after strategy commands"),Damage>0);
+                                                                                                                                                                                                                                                                                                                                                                                                                                 ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(44,5): error C2661: 'FAutomationTestBase::TestTrue': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 1 ￥ﾼﾕ￦ﾕﾸ
+    TestTrue(TEXT("Strategy removal"),S->SetAI(TEXT("player"),EDuelStyle::Aggressive,T,false));TestTrue(TEXT("No strategy metadata after removal"),S->Observation(TEXT("player"),*T).MageStrategy.IsEmpty());return true;
+    ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(44,5): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [17])' ￦ﾙﾂ
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(44,96): error C2661: 'FAutomationTestBase::TestTrue': ￥ﾤﾚ￨ﾼﾉ￥ﾇﾽ￥ﾼﾏ￤ﾸﾍ￤ﾽ﾿￧ﾔﾨ 1 ￥ﾼﾕ￦ﾕﾸ
+    TestTrue(TEXT("Strategy removal"),S->SetAI(TEXT("player"),EDuelStyle::Aggressive,T,false));TestTrue(TEXT("No strategy metadata after removal"),S->Observation(TEXT("player"),*T).MageStrategy.IsEmpty());return true;
+                                                                                               ^
+D:\agyGame\.worktrees\mage-strategy-20261027\unreal\Runehaven\Source\Runehaven\DuelMageStrategyTests.cpp(44,96): note: ￧ﾕﾶ￥ﾘﾗ￨ﾩﾦ￧ﾬﾦ￥ﾐﾈ￥ﾼﾕ￦ﾕﾸ￦ﾸﾅ￥ﾖﾮ '(const wchar_t [35])' ￦ﾙﾂ
+[7/37] Compile [x64] DuelMageTimingTests.cpp [NoUba]
+[8/37] Compile [x64] DuelSceneAITests.cpp [NoUba]
+[9/37] Compile [x64] DuelScene.cpp [NoUba]
+[10/37] Compile [x64] DuelSceneAcceptanceTests.cpp [NoUba]
+[11/37] Compile [x64] DuelSceneBuildTests.cpp [NoUba]
+[12/37] Compile [x64] DuelSceneBuilds.cpp [NoUba]
+[13/37] Compile [x64] DuelSceneComparisonTests.cpp [NoUba]
+[14/37] Compile [x64] DuelSceneCounterTests.cpp [NoUba]
+[15/37] Compile [x64] DuelSceneExerciseTests.cpp [NoUba]
+[16/37] Compile [x64] DuelSceneExercises.cpp [NoUba]
+[17/37] Compile [x64] DuelSceneFeedback.cpp [NoUba]
+[18/37] Compile [x64] DuelSceneFeedbackTerminalTests.cpp [NoUba]
+[19/37] Compile [x64] DuelSceneFeedbackTests.cpp [NoUba]
+[20/37] Compile [x64] DuelSceneHUD.cpp [NoUba]
+[21/37] Compile [x64] DuelSceneLongTests.cpp [NoUba]
+[22/37] Compile [x64] DuelSceneMageTimingTests.cpp [NoUba]
+[23/37] Compile [x64] DuelScenePerfTests.cpp [NoUba]
+[24/37] Compile [x64] DuelSceneRateTests.cpp [NoUba]
+[25/37] Compile [x64] DuelSceneStatTests.cpp [NoUba]
+[26/37] Compile [x64] DuelSceneStats.cpp [NoUba]
+[27/37] Compile [x64] DuelSceneTests.cpp [NoUba]
+[28/37] Compile [x64] DuelSceneV2Tests.cpp [NoUba]
+[29/37] Compile [x64] DuelTraining.cpp [NoUba]
+[30/37] Compile [x64] DuelTrainingAI.cpp [NoUba]
+[31/37] Compile [x64] DuelTrainingAITests.cpp [NoUba]
+[32/37] Compile [x64] DuelTrainingTests.cpp [NoUba]
+[33/37] Compile [x64] Module.Runehaven.cpp [NoUba]
+[34/37] Compile [x64] ForestGame.cpp [NoUba]
+Total time in Unreal Build Accelerator local executor: 172.43 seconds
+
+Result: Failed (OtherCompilationError)
+Total execution time: 183.03 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 45.9kb
