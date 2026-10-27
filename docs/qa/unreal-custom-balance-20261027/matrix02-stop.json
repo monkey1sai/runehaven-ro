@@ -1,0 +1,11 @@
+{
+  "status": "STOPPED_DIAGNOSTIC",
+  "pid": 58916,
+  "method": "CIM Terminate after exact receipt/path/test identity check",
+  "reason": "Input JSON line endings normalized to existing Git LF contract before final matrix03; no rewriting of captured matrix02 evidence",
+  "priorAttempts": [
+    "sandbox CIM access denied",
+    "host Stop-Process Object reference error; subsequent read showed still alive"
+  ],
+  "checkedAt": "2026-10-27T06:18:48.1924668Z"
+}

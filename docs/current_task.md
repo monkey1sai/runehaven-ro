@@ -1,4 +1,22 @@
-# Current Task: Free 對練自訂六素質配點（2026-10-27）
+# Current Task: 自訂六素質同成本比較與戰鬥平衡驗證（2026-10-27）
+
+## Objective / Plan / Context
+
+使用者要求本片依序完成：獨立worktree／單一PR、背景真實UE（無前景）、獨立審查與CI後合併main並清理。本片依[GDD28](gdd/28_custom_equal_cost_balance.md)，增加編輯器Pin A及同成本差異，固定360局矩陣驗證原有規則護欄，正式獎勵與保存先不接。
+
+- [x] PR16已MERGED，fresh main `6236b38db436a7b201382179088d60928ace1827`；新worktree `D:\agyGame\.worktrees\equal-cost-balance-20261027`，分支`codex/equal-cost-balance-20261027`。共享既有修改與舊worktree保留。
+- [x] 未改原生基線42項、規格及修正版來源獨立審查ACCEPT；Pin A／精確成本標籤與核發差；build03、原生44／Web242／tools61／Web build PASS。
+- [x] Node MCP背景GPU StatComparison及既有CustomStats回歸PASS，雙職業10張比較／實戰圖、四次核發→消耗／施法／傷害核對；獨立限定QA ACCEPT，沒有前景啟動。完整360局＋360次重播、72 contexts／288配對、原始事件重算與63項來源綁定PASS；詳[QA](qa/unreal-custom-balance-20261027/README.md)。不宣稱全流派等強或人類PvP平衡。
+- [ ] 完整矩陣／精確候選獨立審查。
+- [ ] 同head三CI／完整遠端還原／正常合併及main核對；證據保全後非force清理本片worktree。
+
+## Handoff Note
+
+主控唯一writer，獨立唯讀architecture reviewer作規格／來源／runtime與交付審查。現有RuleBook／StatDraft／Training／Comparison為唯一規則來源，矩陣另版且不改舊396契約。固定Classic，描述有限條件配對差，不宣稱全域平衡或人類勝率。背景使用Node MCP／RenderOffScreen，不重啟Unreal bridge或全域設定。外部證據`.local/equal-cost-balance-delivery-20261027`，既有明確核准還原clone續用前核對乾淨和獨立cache。舊PR16的最終合併／清理收據已在`.local/custom-stats-delivery-20261027`，下方歷史checkbox是提交當時狀態，不是目前遠端狀態。
+
+---
+
+# Previous Task: Free 對練自訂六素質配點（2026-10-27）
 
 ## Objective / Plan / Context
 

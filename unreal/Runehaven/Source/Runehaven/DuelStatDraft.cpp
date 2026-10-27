@@ -29,3 +29,22 @@ TSharedPtr<const FDuelProfile> FDuelStatDraft::Candidate(int32 Index,int32 Delta
 }
 bool FDuelStatDraft::Adjust(int32 Index,int32 Delta,FString& Error)
 {const auto P=Candidate(Index,Delta,Error);if(!P)return false;Issued=P;return true;}
+
+bool FDuelStatReference::Pin(TSharedPtr<const FDuelRuleBook> Rules,TSharedPtr<const FDuelProfile> Profile)
+{
+    if(!Rules||!Profile)return false;
+    FString Error;const auto Reissued=Rules->CreateProfile(StatDraftData::Encode(StatDraftData::Input(Profile)),TEXT("player"),Error);
+    if(!Reissued||Reissued->SnapshotJson()!=Profile->SnapshotJson())return false;
+    Book=MoveTemp(Rules);Issued=MoveTemp(Profile);return true;
+}
+FString FDuelStatReference::Compare(const TSharedPtr<const FDuelRuleBook>& Rules,const TSharedPtr<const FDuelProfile>& Candidate) const
+{
+    if(!Issued)return TEXT("no-reference");
+    if(!Rules||Rules!=Book)return TEXT("source-mismatch");
+    if(!Candidate)return TEXT("no-candidate");
+    const auto A=StatDraftData::Parse(Issued->SnapshotJson())->GetObjectField(TEXT("profile")),B=StatDraftData::Parse(Candidate->SnapshotJson())->GetObjectField(TEXT("profile"));
+    if(A->GetStringField(TEXT("job"))!=B->GetStringField(TEXT("job")))return TEXT("job-mismatch");
+    FString Error;const auto Reissued=Rules->CreateProfile(StatDraftData::Encode(StatDraftData::Input(Candidate)),TEXT("player"),Error);
+    if(!Reissued||Reissued->SnapshotJson()!=Candidate->SnapshotJson())return TEXT("source-mismatch");
+    return A->GetObjectField(TEXT("ledger"))->GetNumberField(TEXT("spent"))==B->GetObjectField(TEXT("ledger"))->GetNumberField(TEXT("spent"))?TEXT("same-cost"):TEXT("cost-mismatch");
+}

@@ -71,6 +71,9 @@ public:
     bool AdjustStat(int32 Index,int32 Delta);
     bool ApplyStats();
     bool CancelStats();
+    bool PinStatsReference();
+    bool ClearStatsReference();
+    FString StatComparisonSnapshot() const;
     FString StatDraftSnapshot() const { return StatDraft?StatDraft->Profile()->SnapshotJson():FString(); }
     bool bEnemyVisible=false,bAutoAttack=false,bDrill=false;
     EDuelStyle AIStyle=EDuelStyle::Aggressive;
@@ -115,11 +118,13 @@ private:
     friend class FFeedbackSceneCommand;
     friend class FFeedbackTerminalCommand;
     friend class FCustomStatsSceneCommand;
+    friend class FStatComparisonSceneCommand;
     void DrawStatEditor(AForestHUD& HUD);
     bool StatEditorClick(FVector2D Screen,FVector2D Size);
     TSharedPtr<const FDuelRuleBook> ProfileRules;
     TSharedPtr<const FDuelProfile> CustomProfile;
     TUniquePtr<FDuelStatDraft> StatDraft;
+    FDuelStatReference StatReference;
     void BeginFeedback(const FString& Rules,const FString& Attack);
     void ObserveFeedback(int32 Index,bool Visible);
     FDuelFeedback RoundFeedback;

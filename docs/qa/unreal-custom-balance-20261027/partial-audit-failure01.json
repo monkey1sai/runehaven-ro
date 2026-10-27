@@ -1,0 +1,221 @@
+{
+  "classification": "TEST_FAILURE",
+  "failures": [
+    {
+      "case": "custom-agi-swordsman-magician-aggressive-1.json",
+      "message": "Skill GCD/CD/control/cost/template drift\n\n{\n  castMs: 0,\n  cooldownMs: 6000,\n  cost: 200,\n  effects: [\n    {\n      amount: 200,\n      type: 'damage'\n    }\n  ],\n  gcdMs: 1500,\n  hotkey: '1',\n  id: 'rh:duel/v1/player/break',\n  interruptible: false,\n  key: 'break',\n  name: '破擊',\n  prevention: 'none',\n  range: 3000,\n  school: [\n    'physical'\n  ],\n  target: 'enemy',\n  usableWhileCasting: false,\n  usableWhileControlled: false\n}\n",
+      "actual": {
+        "key": "break",
+        "name": "破擊",
+        "hotkey": "1",
+        "range": 3000,
+        "target": "enemy",
+        "school": [
+          "physical"
+        ],
+        "castMs": 0,
+        "gcdMs": 1500,
+        "cooldownMs": 6000,
+        "cost": 200,
+        "prevention": "none",
+        "interruptible": false,
+        "usableWhileCasting": false,
+        "usableWhileControlled": false,
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "id": "rh:duel/v1/player/break"
+      },
+      "expected": {
+        "key": "break",
+        "name": "破擊",
+        "hotkey": "1",
+        "range": 3000,
+        "target": "enemy",
+        "school": [
+          "physical"
+        ],
+        "castMs": 0,
+        "gcdMs": 1500,
+        "cooldownMs": 6000,
+        "cost": 200,
+        "prevention": "none",
+        "interruptible": false,
+        "usableWhileCasting": false,
+        "usableWhileControlled": false,
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "id": "rh:duel/v1/player/break"
+      }
+    },
+    {
+      "case": "custom-agi-swordsman-magician-deceptive-1.json",
+      "message": "Skill GCD/CD/control/cost/template drift\n\n{\n  castMs: 0,\n  cooldownMs: 6000,\n  cost: 200,\n  effects: [\n    {\n      amount: 200,\n      type: 'damage'\n    }\n  ],\n  gcdMs: 1500,\n  hotkey: '1',\n  id: 'rh:duel/v1/player/break',\n  interruptible: false,\n  key: 'break',\n  name: '破擊',\n  prevention: 'none',\n  range: 3000,\n  school: [\n    'physical'\n  ],\n  target: 'enemy',\n  usableWhileCasting: false,\n  usableWhileControlled: false\n}\n",
+      "actual": {
+        "key": "break",
+        "name": "破擊",
+        "hotkey": "1",
+        "range": 3000,
+        "target": "enemy",
+        "school": [
+          "physical"
+        ],
+        "castMs": 0,
+        "gcdMs": 1500,
+        "cooldownMs": 6000,
+        "cost": 200,
+        "prevention": "none",
+        "interruptible": false,
+        "usableWhileCasting": false,
+        "usableWhileControlled": false,
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "id": "rh:duel/v1/player/break"
+      },
+      "expected": {
+        "key": "break",
+        "name": "破擊",
+        "hotkey": "1",
+        "range": 3000,
+        "target": "enemy",
+        "school": [
+          "physical"
+        ],
+        "castMs": 0,
+        "gcdMs": 1500,
+        "cooldownMs": 6000,
+        "cost": 200,
+        "prevention": "none",
+        "interruptible": false,
+        "usableWhileCasting": false,
+        "usableWhileControlled": false,
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "id": "rh:duel/v1/player/break"
+      }
+    },
+    {
+      "case": "custom-agi-swordsman-magician-defensive-1.json",
+      "message": "Skill GCD/CD/control/cost/template drift\n\n{\n  castMs: 0,\n  cooldownMs: 6000,\n  cost: 200,\n  effects: [\n    {\n      amount: 200,\n      type: 'damage'\n    }\n  ],\n  gcdMs: 1500,\n  hotkey: '1',\n  id: 'rh:duel/v1/player/break',\n  interruptible: false,\n  key: 'break',\n  name: '破擊',\n  prevention: 'none',\n  range: 3000,\n  school: [\n    'physical'\n  ],\n  target: 'enemy',\n  usableWhileCasting: false,\n  usableWhileControlled: false\n}\n",
+      "actual": {
+        "key": "break",
+        "name": "破擊",
+        "hotkey": "1",
+        "range": 3000,
+        "target": "enemy",
+        "school": [
+          "physical"
+        ],
+        "castMs": 0,
+        "gcdMs": 1500,
+        "cooldownMs": 6000,
+        "cost": 200,
+        "prevention": "none",
+        "interruptible": false,
+        "usableWhileCasting": false,
+        "usableWhileControlled": false,
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "id": "rh:duel/v1/player/break"
+      },
+      "expected": {
+        "key": "break",
+        "name": "破擊",
+        "hotkey": "1",
+        "range": 3000,
+        "target": "enemy",
+        "school": [
+          "physical"
+        ],
+        "castMs": 0,
+        "gcdMs": 1500,
+        "cooldownMs": 6000,
+        "cost": 200,
+        "prevention": "none",
+        "interruptible": false,
+        "usableWhileCasting": false,
+        "usableWhileControlled": false,
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "id": "rh:duel/v1/player/break"
+      }
+    },
+    {
+      "case": "custom-agi-swordsman-swordsman-aggressive-1.json",
+      "message": "Skill GCD/CD/control/cost/template drift\n\n{\n  castMs: 0,\n  cooldownMs: 6000,\n  cost: 200,\n  effects: [\n    {\n      amount: 200,\n      type: 'damage'\n    }\n  ],\n  gcdMs: 1500,\n  hotkey: '1',\n  id: 'rh:duel/v1/player/break',\n  interruptible: false,\n  key: 'break',\n  name: '破擊',\n  prevention: 'none',\n  range: 3000,\n  school: [\n    'physical'\n  ],\n  target: 'enemy',\n  usableWhileCasting: false,\n  usableWhileControlled: false\n}\n",
+      "actual": {
+        "key": "break",
+        "name": "破擊",
+        "hotkey": "1",
+        "range": 3000,
+        "target": "enemy",
+        "school": [
+          "physical"
+        ],
+        "castMs": 0,
+        "gcdMs": 1500,
+        "cooldownMs": 6000,
+        "cost": 200,
+        "prevention": "none",
+        "interruptible": false,
+        "usableWhileCasting": false,
+        "usableWhileControlled": false,
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "id": "rh:duel/v1/player/break"
+      },
+      "expected": {
+        "key": "break",
+        "name": "破擊",
+        "hotkey": "1",
+        "range": 3000,
+        "target": "enemy",
+        "school": [
+          "physical"
+        ],
+        "castMs": 0,
+        "gcdMs": 1500,
+        "cooldownMs": 6000,
+        "cost": 200,
+        "prevention": "none",
+        "interruptible": false,
+        "usableWhileCasting": false,
+        "usableWhileControlled": false,
+        "effects": [
+          {
+            "type": "damage",
+            "amount": 200
+          }
+        ],
+        "id": "rh:duel/v1/player/break"
+      }
+    }
+  ]
+}
