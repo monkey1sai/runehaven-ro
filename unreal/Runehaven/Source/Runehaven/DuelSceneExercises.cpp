@@ -11,11 +11,11 @@ FString UDuelSceneComponent::ExerciseHint() const
 {if(Exercise.Active())return Exercise.Reason();const auto* D=ExerciseDefinition();return D?D->Hint:FString(TEXT("F12 / click here: choose a fixed exercise before starting"));}
 void UDuelSceneComponent::CycleExercise()
 {
-    if(IsRunning()){Status=TEXT("Finish this round before changing exercise");return;}
+    if(IsRunning()||IsEditingStats()||!PC||PC->IsPaused()){Status=TEXT("Finish the round or stat draft before changing exercise");return;}
     if(!ExerciseBook){ExerciseMode=0;Status=TEXT("Exercise data unavailable; Free training remains available");return;}
     ExerciseMode=(ExerciseMode+1)%4;Exercise=FDuelExercise();bShowSummary=false;
-    if(const auto* D=ExerciseDefinition()){PlayerJob=TEXT("magician");EnemyJob=D->EnemyJob;Preset=3;}
-    Status=ExerciseName()+TEXT(" selected - F3 to start");
+    if(const auto* D=ExerciseDefinition()){CustomProfile.Reset();PlayerJob=TEXT("magician");EnemyJob=D->EnemyJob;Preset=3;}
+    Status=ExerciseName()+TEXT(" selected - ")+(ExerciseMode?TEXT("custom stats cleared; "):TEXT(""))+TEXT("F3 to start");
 }
 void UDuelSceneComponent::ObserveExercise(int32 Index)
 {

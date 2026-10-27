@@ -18,7 +18,7 @@ void UDuelSceneComponent::BeginFeedback(const FString& Rules,const FString& Atta
     const auto* S=GetDefault<UDuelSceneSettings>();auto C=MakeShared<FJsonObject>();
     C->SetStringField(TEXT("playerJob"),PlayerJob);C->SetStringField(TEXT("enemyJob"),EnemyJob);C->SetStringField(TEXT("style"),FDuelTactics::Name(AIStyle));
     const TCHAR* Focus[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK")};
-    C->SetStringField(TEXT("build"),BuildBook?BuildBook->Get(Preset)->Id:FString(TEXT("legacy-"))+Focus[FMath::Clamp(Preset,0,5)]);
+    C->SetStringField(TEXT("build"),CustomProfile?FString(TEXT("custom")):BuildBook?BuildBook->Get(Preset)->Id:FString(TEXT("legacy-"))+Focus[FMath::Clamp(Preset,0,5)]);
     C->SetStringField(TEXT("rules"),SceneFeedback::Parse(Rules)->GetStringField(TEXT("version")));C->SetStringField(TEXT("attack"),SceneFeedback::Parse(Attack)->GetStringField(TEXT("version")));C->SetStringField(TEXT("policy"),Tactics->Version());
     C->SetNumberField(TEXT("seed"),1);C->SetNumberField(TEXT("limitMs"),S->LimitMs);C->SetNumberField(TEXT("stepMs"),S->StepMs);C->SetNumberField(TEXT("stallMs"),S->StallMs);C->SetNumberField(TEXT("visionCm"),S->VisionCm);C->SetNumberField(TEXT("shiftCm"),S->ShiftCm);C->SetNumberField(TEXT("drillMs"),S->DrillMs);
     C->SetStringField(TEXT("map"),GetWorld()->GetMapName());C->SetStringField(TEXT("playerSpawn"),S->PlayerSpawn.ToString());C->SetStringField(TEXT("enemySpawn"),S->EnemySpawn.ToString());C->SetStringField(TEXT("pillar"),TrainingPillar->GetActorTransform().ToString());

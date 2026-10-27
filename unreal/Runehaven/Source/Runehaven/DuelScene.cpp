@@ -60,6 +60,7 @@ void UDuelSceneComponent::BeginPlay()
     FString Templates,Metadata,RuleError;
     const auto* RulesAsset=LoadObject<UDuelRulesDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelRules2A.DA_DuelRules2A"));
     const auto Rules=RulesAsset?FDuelRuleBook::Load(RulesAsset->CatalogJson,RuleError):nullptr;
+    ProfileRules=Rules;
     FFileHelper::LoadFileToString(Templates,*(FPaths::ProjectDir()/TEXT("SourceData/comparison-v1.json")));
     FFileHelper::LoadFileToString(Metadata,*(FPaths::ProjectDir()/TEXT("SourceData/builds-v1.json")));
     if(Rules)BuildBook=FDuelBuildBook::Load(Templates,Metadata,*Rules,BuildError);else BuildError=TEXT("Rules unavailable: ")+RuleError;
@@ -83,7 +84,7 @@ void UDuelSceneComponent::BeginPlay()
 }
 void UDuelSceneComponent::BindInput(UInputComponent* Input)
 {
-    for(const FKey Key:{EKeys::F1,EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::F11,EKeys::F12,EKeys::Tab,EKeys::X,EKeys::T,
+    for(const FKey Key:{EKeys::C,EKeys::F1,EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::F11,EKeys::F12,EKeys::Tab,EKeys::X,EKeys::T,
         EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Q,EKeys::E,EKeys::R})
         Input->BindKey(Key,IE_Pressed,this,&UDuelSceneComponent::HandleKey).bExecuteWhenPaused=true;
 }
@@ -91,6 +92,8 @@ void UDuelSceneComponent::HandleKey(FKey Key)
 {
     ++ReceivedInputs;
     if(!PC||PC->IsPaused()){Status=TEXT("Paused - Enter to resume");return;}
+    if(IsEditingStats()){if(Key==EKeys::C)CancelStats();else Status=TEXT("Apply or Cancel the stat draft first");return;}
+    if(Key==EKeys::C){OpenStatEditor();return;}
     if(Key==EKeys::F1)
     {if(!IsRunning()&&ExerciseMode==0&&FeedbackHistory.Count()>0)bShowSummary=!bShowSummary;return;}
     if(Key==EKeys::F12){CycleExercise();return;}
@@ -108,11 +111,11 @@ void UDuelSceneComponent::HandleKey(FKey Key)
     if(Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F7||Key==EKeys::F9)
     {
         if(IsRunning()){Status=TEXT("Finish this round before changing your build");return;}
-        if(Key==EKeys::F4)PlayerJob=PlayerJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");
+        if(Key==EKeys::F4){CustomProfile.Reset();PlayerJob=PlayerJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");}
         if(Key==EKeys::F5)EnemyJob=EnemyJob==TEXT("magician")?TEXT("swordsman"):TEXT("magician");
         if(Key==EKeys::F7){EnsureBuildSelection();SelectBuild((Preset+1)%BuildCount());return;}
         if(Key==EKeys::F9)AIStyle=EDuelStyle((int32(AIStyle)+1)%3);
-        Status=TEXT("Build selected - F3 to start");return;
+        Status=Key==EKeys::F4?TEXT("Class changed - custom stats cleared; F3 to start"):TEXT("Setup selected - F3 to start");return;
     }
     if(!IsRunning()){Status=TEXT("F3 to start a training round");return;}
     if(Key==EKeys::Tab){CycleTarget();return;}
@@ -136,13 +139,13 @@ void UDuelSceneComponent::HandleKey(FKey Key)
 }
 void UDuelSceneComponent::StartRound()
 {
-    if(!PC||PC->IsPaused()||IsRunning()){Status=TEXT("Cannot restart an active or paused round");return;}
+    if(!PC||PC->IsPaused()||IsRunning()||IsEditingStats()){Status=TEXT("Cannot start an active, paused or editing round");return;}
     EnsureBuildSelection();
     auto* Pawn=Cast<AForestCharacter>(PC->GetPawn());if(!Pawn){Status=TEXT("Player unavailable");return;}
     const auto* Settings=GetDefault<UDuelSceneSettings>();
     const auto* Practice=ExerciseDefinition();
     if(ExerciseMode>0&&!Practice){Status=TEXT("Exercise data unavailable - F12 returns to Free training");return;}
-    if(Practice){PlayerJob=TEXT("magician");EnemyJob=Practice->EnemyJob;Preset=3;}
+    if(Practice){CustomProfile.Reset();PlayerJob=TEXT("magician");EnemyJob=Practice->EnemyJob;Preset=3;}
     const FVector PlayerSpawn=Practice?FVector(Practice->PlayerSpawn,Settings->PlayerSpawn.Z):Settings->PlayerSpawn;
     const FVector EnemySpawn=Practice?FVector(Practice->EnemySpawn,Settings->EnemySpawn.Z):Settings->EnemySpawn;
     if(!Tactics||!TrainingPillar||Tactics->Number(TEXT("visionCm"))!=Settings->VisionCm||!Tactics->Points(TEXT("playerSpawn"))[0].Equals(FVector2D(Settings->PlayerSpawn))||!Tactics->Points(TEXT("enemySpawn"))[0].Equals(FVector2D(Settings->EnemySpawn)))
@@ -158,7 +161,7 @@ void UDuelSceneComponent::StartRound()
         for(int32 I=0;I<6;++I)Stats->SetNumberField(SceneData::Stats[I],I==Focus?40:1);
         O->SetObjectField(TEXT("stats"),Stats);return SceneData::Encode(O);
     };
-    const auto P=BuildBook?BuildBook->Profile(PlayerJob,Preset):Book->CreateProfile(ProfileInput(PlayerJob,Preset),TEXT("player"),Error);
+    const auto P=CustomProfile?CustomProfile:BuildBook?BuildBook->Profile(PlayerJob,Preset):Book->CreateProfile(ProfileInput(PlayerJob,Preset),TEXT("player"),Error);
     const auto E=Book->CreateProfile(ProfileInput(EnemyJob,EnemyJob==TEXT("swordsman")?0:3),TEXT("enemy"),Error);
     const auto* Attack=LoadObject<UDuelAttackDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelAttackV2.DA_DuelAttackV2"));
     if(!P||!E||!Attack){Phase=TEXT("fault");Status=TEXT("V2 profiles / rules unavailable: ")+Error;return;}
@@ -270,6 +273,7 @@ void UDuelSceneComponent::OnPause()
 {bFirstFrame=true;ClockReadyFrame=GFrameCounter+1;LastWallTime=FPlatformTime::Seconds();if(Session){Session->ClearPlayerInput();Session->StopMovement();bAutoAttack=Session->AutoEnabled(TEXT("player"));}for(auto Sound:ActiveSounds)if(Sound.IsValid())Sound->Stop();ActiveSounds.Reset();}
 bool UDuelSceneComponent::AllowsMovement() const
 {
+    if(IsEditingStats())return false;
     if(Phase==TEXT("ready"))return true;
     if(!IsRunning()||!Session)return false;const auto P=Session->Core().DefenseState(TEXT("player"));return P.Alive&&!P.Controlled;
 }

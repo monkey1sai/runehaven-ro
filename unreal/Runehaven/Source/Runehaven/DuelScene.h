@@ -7,6 +7,7 @@
 #include "DuelExercise.h"
 #include "DuelBuilds.h"
 #include "DuelFeedback.h"
+#include "DuelStatDraft.h"
 #include "DuelScene.generated.h"
 
 class AForestController;
@@ -64,6 +65,13 @@ public:
     int32 BuildCount() const { return BuildBook?BuildBook->Count():6; }
     bool SelectBuild(int32 Index);
     FString BuildPreviewSnapshot() const;
+    bool IsEditingStats() const { return StatDraft.IsValid(); }
+    bool HasCustomStats() const { return CustomProfile.IsValid(); }
+    bool OpenStatEditor();
+    bool AdjustStat(int32 Index,int32 Delta);
+    bool ApplyStats();
+    bool CancelStats();
+    FString StatDraftSnapshot() const { return StatDraft?StatDraft->Profile()->SnapshotJson():FString(); }
     bool bEnemyVisible=false,bAutoAttack=false,bDrill=false;
     EDuelStyle AIStyle=EDuelStyle::Aggressive;
     bool bTactical=false;
@@ -106,6 +114,12 @@ private:
     friend class FBuildSelectionSceneCommand;
     friend class FFeedbackSceneCommand;
     friend class FFeedbackTerminalCommand;
+    friend class FCustomStatsSceneCommand;
+    void DrawStatEditor(AForestHUD& HUD);
+    bool StatEditorClick(FVector2D Screen,FVector2D Size);
+    TSharedPtr<const FDuelRuleBook> ProfileRules;
+    TSharedPtr<const FDuelProfile> CustomProfile;
+    TUniquePtr<FDuelStatDraft> StatDraft;
     void BeginFeedback(const FString& Rules,const FString& Attack);
     void ObserveFeedback(int32 Index,bool Visible);
     FDuelFeedback RoundFeedback;

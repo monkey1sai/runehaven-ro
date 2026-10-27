@@ -1,4 +1,21 @@
-# Current Task: 戰後戰術摘要與配點回饋（2026-10-26）
+# Current Task: Free 對練自訂六素質配點（2026-10-27）
+
+## Objective / Plan / Context
+
+使用者要求下一片規劃並實作，一片一PR、獨立worktree、背景真實驗收、獨立審查／CI後合併main並清理本片worktree。依[GDD27](gdd/27_custom_stat_allocation.md)，以既有RuleBook核發玩家自訂六素質，接入Free對練；固定Base20／Job10，不接正式獎勵保存、升級XP或裝備卡片。
+
+- [x] PR15已MERGED；fresh origin/main為 `a9d7a910ba18d75c1324be157fa4c09e1bf7f571`。新專屬worktree `D:\agyGame\.worktrees\custom-stats-20261027`，分支 `codex/custom-stats-20261027`，初始乾淨。主區AGENTS.md、交接.html、共享依賴及舊worktree保留。
+- [x] 基線原生build及38/38測試PASS，規格獨立預審ACCEPT；四項追蹤專案配置與前一有效引擎worktree相同。共享main尚無UE檔案，第一次比對缺檔原樣保留。
+- [x] 自訂draft／Apply／Cancel與同issued實戰接合；build02成功，42原生／Web242／tools52／Web build PASS。MCP背景GPU CustomStats、BuildSelection、Exercises、Feedback各1 Success及exit0，零test warnings／failed／notRun。四攻擊及摘要帳另核對PASS，來源及新片runtime獨立ACCEPT，完整精確版本交付待封存核對。
+- [ ] 精確head三CI／完整獨立還原與核對、正常PR合併main／版本及CI讀回；保全證據後清理本片worktree。
+
+## Handoff Note
+
+主控唯一writer，獨立唯讀reviewer負責設計／來源／QA及交付sign-off。沿用已驗Node MCP背景native啟動與task-local可寫DDC；不啟動前景、不宣稱OS自然鍵鼠／人耳／FPS。本輪未新增Unreal MCP連線主張，也不繞過既有全域config內容讀取拒絕；沿用已載入工具、追蹤專案Config及引擎路徑。完整還原沿用明確核准clone；本片外部證據根目錄 `D:\agyGame\.local\custom-stats-delivery-20261027` 在worktree外，合併及保全後只清理這次新建worktree。採safe-repo-cleanup固定路徑盤點／保全／非force清理；其他舊工作保留。
+
+---
+
+# Previous Task: 戰後戰術摘要與配點回饋（2026-10-26）
 
 ## Objective / Plan / Context
 

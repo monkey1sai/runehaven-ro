@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-27T05:16:53.601Z",
+  "scope": "All effects in these two fixed visible fixtures remain visible; not a hidden-event total",
+  "records": [
+    {
+      "name": "round-one",
+      "build": "int",
+      "durationMs": 3311,
+      "metrics": {
+        "damage": 221,
+        "paid": 250,
+        "restored": 0,
+        "interrupts": 1,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 0,
+        "resourceStart": 1029,
+        "resourceEnd": 779
+      },
+      "eventCount": 8,
+      "observedOwnEvents": 6
+    },
+    {
+      "name": "round-two",
+      "build": "str",
+      "durationMs": 6133,
+      "metrics": {
+        "damage": 425,
+        "paid": 850,
+        "restored": 0,
+        "interrupts": 0,
+        "emptyInterrupts": 1,
+        "controls": 1,
+        "cancelled": 0,
+        "resourceStart": 980,
+        "resourceEnd": 130
+      },
+      "eventCount": 19,
+      "observedOwnEvents": 18
+    }
+  ]
+}
