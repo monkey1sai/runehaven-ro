@@ -1,0 +1,11 @@
+{
+  "authorization": "2026-10-27 user: each slice in independent worktree, merge then clean worktree",
+  "candidate": "D:\\agyGame\\.worktrees\\custom-stats-20261027",
+  "operation": "git worktree remove -- exact candidate; no force",
+  "retainedEvidence": "D:\\agyGame\\.local\\custom-stats-delivery-20261027",
+  "retainedRestore": "D:\\agyGame\\.local\\combat-exercises-restore-20261024-0f80bc0",
+  "retainedBranch": "codex/custom-stats-20261027",
+  "scope": "Only worktree created for this slice, after local and remote delivery gates",
+  "preconditions": ["Exact path under .worktrees, not reparse point", "Clean tracked/untracked status, no unknown ignored contents", "Same-head successful CI, independent review and full restore", "Merged main tree equals verified candidate and main CI success", "Task processes exited, no active candidate use", "Native binaries and evidence copied outside with hashes verified"],
+  "excluded": ["Shared checkout", "All older worktrees", "Shared dependencies and configuration", "Restore clone", "Remote branches", "Local branch refs"]
+}

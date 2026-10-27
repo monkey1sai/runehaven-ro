@@ -1,0 +1,78 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-27T05:09:44.875Z",
+  "attacks": [
+    {
+      "index": 0,
+      "job": "swordsman",
+      "stats": [
+        19,
+        19,
+        2,
+        2,
+        17,
+        2
+      ],
+      "spent": 132,
+      "castMs": 0,
+      "cost": 200,
+      "observedDamage": 211
+    },
+    {
+      "index": 1,
+      "job": "swordsman",
+      "stats": [
+        20,
+        19,
+        2,
+        2,
+        17,
+        2
+      ],
+      "spent": 135,
+      "castMs": 0,
+      "cost": 200,
+      "observedDamage": 212
+    },
+    {
+      "index": 2,
+      "job": "magician",
+      "stats": [
+        1,
+        2,
+        17,
+        21,
+        20,
+        1
+      ],
+      "spent": 137,
+      "castMs": 1947,
+      "cost": 150,
+      "observedDamage": 207
+    },
+    {
+      "index": 3,
+      "job": "magician",
+      "stats": [
+        1,
+        2,
+        17,
+        20,
+        20,
+        1
+      ],
+      "spent": 134,
+      "castMs": 1947,
+      "cost": 150,
+      "observedDamage": 207
+    }
+  ],
+  "sameCustomReplay": true,
+  "oneStatDifferences": true,
+  "fullBudgetRejectedUnchanged": true,
+  "limitations": [
+    "Engine input and HUD handler only",
+    "Fixed placement fixture; no HP/resource/CD writes",
+    "Not win-rate or causal balance proof"
+  ]
+}

@@ -1,0 +1,71 @@
+Using bundled DotNet SDK version: 10.0 win-x64
+Running UnrealBuildTool: dotnet "..\..\Engine\Binaries\DotNET\UnrealBuildTool\UnrealBuildTool.dll" RunehavenEditor Win64 Development -Project=D:\agyGame\.worktrees\custom-stats-20261027\unreal\Runehaven\Runehaven.uproject -WaitMutex -NoHotReload -gather -MaxParallelActions=2 -NoUBA -NoXGE -UBADetailedLog -NoPCH
+Log file: C:\Users\IOT\AppData\Local\UnrealBuildTool\Log.txt
+Executing up to 2 actions based on MaxProcessorCount override
+Creating makefile for RunehavenEditor (no existing makefile)
+UbaSessionServer - Disable remote execution (remote sessions will finish current processes)
+UHT compiled-in object format Default
+Building RunehavenEditor...
+===== Toolchain Information =====
+Using ISPC compiler (D:\Epic Games\UE_5.8\UE_5.8\Engine\Source\ThirdParty\Intel\ISPC\bin\Windows\ispc.exe)
+  Intel(r) Implicit SPMD Program Compiler (Intel(r) ISPC), 1.24.0 (build commit  @ 20250404, LLVM 18.1.2) 
+Using Visual Studio 14.44.35222 toolchain (C:\Program Files\Microsoft Visual Studio\2022\Professional\VC\Tools\MSVC\14.44.35207) and Windows 10.0.26100.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+[Adaptive Build] Excluded from Runehaven unity file: DuelAttack.cpp, DuelAttackTests.cpp, DuelBrain.cpp, DuelBrainTests.cpp, DuelBuilds.cpp, DuelBuildTests.cpp, DuelCombat.cpp, DuelCombatTests.cpp, DuelComparisonTests.cpp, DuelExercise.cpp, DuelExerciseTests.cpp, DuelFeedback.cpp, DuelFeedbackTests.cpp, DuelRules.cpp, DuelRuleTests.cpp, DuelScene.cpp, DuelSceneAcceptanceTests.cpp, DuelSceneAITests.cpp, DuelSceneBuilds.cpp, DuelSceneBuildTests.cpp, DuelSceneCounterTests.cpp, DuelSceneExercises.cpp, DuelSceneExerciseTests.cpp, DuelSceneFeedback.cpp, DuelSceneFeedbackTerminalTests.cpp, DuelSceneFeedbackTests.cpp, DuelSceneHUD.cpp, DuelSceneLongTests.cpp, DuelScenePerfTests.cpp, DuelSceneRateTests.cpp, DuelSceneTests.cpp, DuelSceneV2Tests.cpp, DuelTraining.cpp, DuelTrainingAI.cpp, DuelTrainingAITests.cpp, DuelTrainingTests.cpp, ForestControlTests.cpp, ForestGame.cpp, ForestTests.cpp, Runehaven.cpp
+===== End Toolchain Information =====
+Using Unreal Build Accelerator local executor to run 45 action(s)
+  CPU 14 physical cores, 20 logical cores
+  Memory 63.75 GB physical, 42.06 GB/73.25 GB committed
+  UBA Storage capacity 40 GB
+[1/45] Compile [x64] DuelAttack.cpp [NoUba]
+[2/45] Compile [x64] DuelAttackTests.cpp [NoUba]
+[3/45] Compile [x64] DuelBrain.cpp [NoUba]
+[4/45] Compile [x64] DuelBrainTests.cpp [NoUba]
+[5/45] Compile [x64] DuelBuildTests.cpp [NoUba]
+[6/45] Compile [x64] DuelBuilds.cpp [NoUba]
+[7/45] Compile [x64] DuelCombat.cpp [NoUba]
+[8/45] Compile [x64] DuelCombatTests.cpp [NoUba]
+[9/45] Compile [x64] DuelExercise.cpp [NoUba]
+[10/45] Compile [x64] DuelComparisonTests.cpp [NoUba]
+[11/45] Compile [x64] DuelExerciseTests.cpp [NoUba]
+[12/45] Compile [x64] DuelFeedback.cpp [NoUba]
+[13/45] Compile [x64] DuelFeedbackTests.cpp [NoUba]
+[14/45] Compile [x64] DuelRuleTests.cpp [NoUba]
+[15/45] Compile [x64] DuelRules.cpp [NoUba]
+[16/45] Compile [x64] DuelSceneAITests.cpp [NoUba]
+[17/45] Compile [x64] DuelScene.cpp [NoUba]
+[18/45] Compile [x64] DuelSceneAcceptanceTests.cpp [NoUba]
+[19/45] Compile [x64] DuelSceneBuildTests.cpp [NoUba]
+[20/45] Compile [x64] DuelSceneBuilds.cpp [NoUba]
+[21/45] Compile [x64] DuelSceneCounterTests.cpp [NoUba]
+[22/45] Compile [x64] DuelSceneExerciseTests.cpp [NoUba]
+[23/45] Compile [x64] DuelSceneExercises.cpp [NoUba]
+[24/45] Compile [x64] DuelSceneFeedback.cpp [NoUba]
+[25/45] Compile [x64] DuelSceneFeedbackTerminalTests.cpp [NoUba]
+[26/45] Compile [x64] DuelSceneFeedbackTests.cpp [NoUba]
+[27/45] Compile [x64] DuelSceneHUD.cpp [NoUba]
+[28/45] Compile [x64] DuelSceneLongTests.cpp [NoUba]
+[29/45] Compile [x64] DuelScenePerfTests.cpp [NoUba]
+[30/45] Compile [x64] DuelSceneRateTests.cpp [NoUba]
+[31/45] Compile [x64] DuelSceneTests.cpp [NoUba]
+[32/45] Compile [x64] DuelTraining.cpp [NoUba]
+[33/45] Compile [x64] DuelSceneV2Tests.cpp [NoUba]
+[34/45] Compile [x64] DuelTrainingAI.cpp [NoUba]
+[35/45] Compile [x64] DuelTrainingAITests.cpp [NoUba]
+[36/45] Compile [x64] DuelTrainingTests.cpp [NoUba]
+[37/45] Compile [x64] ForestControlTests.cpp [NoUba]
+[38/45] Compile [x64] ForestGame.cpp [NoUba]
+[39/45] Compile [x64] ForestTests.cpp [NoUba]
+[40/45] Compile [x64] Runehaven.cpp [NoUba]
+[41/45] Compile Resource [x64] Default.rc2 [NoUba]
+[42/45] Compile [x64] Module.Runehaven.cpp [NoUba]
+[43/45] Link [x64] UnrealEditor-Runehaven.lib [NoUba]
+   ￦ﾭﾣ￥ﾜﾨ￥ﾻﾺ￧ﾫﾋ￧ﾨﾋ￥ﾼﾏ￥ﾺﾫ D:/agyGame/.worktrees/custom-stats-20261027/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/UnrealEditor-Runehaven.lib ￥ﾒﾌ￧ﾉﾩ￤ﾻﾶ D:/agyGame/.worktrees/custom-stats-20261027/unreal/Runehaven/Intermediate/Build/Win64/x64/UnrealEditor/Development/Runehaven/UnrealEditor-Runehaven.exp
+[44/45] Link [x64] UnrealEditor-Runehaven.dll [NoUba]
+[45/45] WriteMetadata RunehavenEditor.target [NoUba]
+
+Total time in Unreal Build Accelerator local executor: 212.05 seconds
+Output binary: D:\Epic Games\UE_5.8\UE_5.8\Engine\Binaries\Win64\UnrealEditor.exe
+
+Result: Succeeded
+Total execution time: 360.45 seconds
+Trace written to file C:\Users\IOT\AppData\Local\UnrealBuildTool\Trace.uba with size 40.7kb

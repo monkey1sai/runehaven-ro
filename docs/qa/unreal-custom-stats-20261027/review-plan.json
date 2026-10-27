@@ -1,0 +1,16 @@
+{
+  "status": "ACCEPT",
+  "scope": "GDD27 and source fit before implementation",
+  "reviewer": "/root/unreal_delivery_review",
+  "baseline": "a9d7a910ba18d75c1324be157fa4c09e1bf7f571",
+  "source": "Native collaboration completion delivered to parent; reviewer read-only",
+  "requirements": [
+    "Modal locks direct APIs, hotkeys and HUD; consumes whole screen before exercise hit-testing",
+    "Apply, ready preview and StartRound use same immutable issued profile",
+    "Budget139 and nonlinear costs; rejection preserves draft; +/-1 and bounds",
+    "Cancel both seed and existing custom; pause retains draft and refuses Apply/adjust",
+    "Same custom replay and one-stat difference comparison; old history immutable",
+    "Two jobs four real attacks, two resolutions, C does not change viewmode"
+  ],
+  "limitations": "No implementation or runtime existed at pre-review; later candidate review required"
+}

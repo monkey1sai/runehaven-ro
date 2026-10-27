@@ -8,14 +8,14 @@ void UDuelSceneComponent::EnsureBuildSelection()
 }
 bool UDuelSceneComponent::SelectBuild(int32 Index)
 {
-    if(!PC||PC->IsPaused()||IsRunning()||ExerciseMode>0)
+    if(!PC||PC->IsPaused()||IsRunning()||ExerciseMode>0||IsEditingStats())
     {Status=TEXT("Build locked - finish the round and select Free training");return false;}
     EnsureBuildSelection();
     if(Index<0||Index>=BuildCount()){Status=TEXT("Build unavailable - six focus builds remain available");return false;}
-    Preset=Index;Status=TEXT("Build selected - F3 to start");return true;
+    CustomProfile.Reset();Preset=Index;Status=TEXT("Preset selected - custom stats cleared; F3 to start");return true;
 }
 FString UDuelSceneComponent::BuildPreviewSnapshot() const
 {
-    const auto P=BuildBook?BuildBook->Profile(PlayerJob,Preset):nullptr;
+    const auto P=CustomProfile?CustomProfile:BuildBook?BuildBook->Profile(PlayerJob,Preset):nullptr;
     return P?P->SnapshotJson():FString();
 }
