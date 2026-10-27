@@ -1,0 +1,8 @@
+{
+	"enabled": true,
+	"mixed": "custom-a",
+	"strategy": "control",
+	"hint": "Original AI. No extra reserve or followup rules.",
+	"available": true,
+	"enemyBuild": "INT40"
+}

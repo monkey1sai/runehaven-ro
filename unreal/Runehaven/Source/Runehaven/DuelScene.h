@@ -8,6 +8,8 @@
 #include "DuelBuilds.h"
 #include "DuelFeedback.h"
 #include "DuelStatDraft.h"
+#include "DuelMagePractice.h"
+#include "DuelRoundNotes.h"
 #include "DuelScene.generated.h"
 
 class AForestController;
@@ -103,6 +105,12 @@ public:
     FString ExerciseSnapshot() const{return Exercise.Snapshot();}
     FString FeedbackSnapshot() const{return FeedbackHistory.Snapshot();}
     bool bShowSummary=false;
+    bool IsMagePractice() const{return bMagePractice;}
+    bool SelectMagePractice(bool Enabled);
+    bool SelectMageMixed(int32 Index);
+    bool SelectMagePolicy(int32 Index);
+    FString MagePracticeSnapshot() const;
+    FString NotesSnapshot() const;
 private:
     friend class FSceneTerminalCommand;
     friend class FSceneV2Command;
@@ -121,7 +129,17 @@ private:
     friend class FStatComparisonSceneCommand;
     friend class FMageTimingSceneCommand;
     friend class FMageStrategySceneCommand;
+    friend class FMagePracticeSceneCommand;
+    bool MageSetupUnlocked() const;
+    bool bMagePractice=false,bShowNotes=false;
+    int32 MageMixed=0,MagePolicy=0;
+    FString MageSource,PracticeSource,PracticeError;
+    TSharedPtr<const FDuelMagePractice> MagePracticeBook;
+    FDuelRoundNotes RoundNotes;
+    TArray<FString> CompletedNotes;
     void DrawStatEditor(AForestHUD& HUD);
+    void DrawMagePractice(AForestHUD& HUD);
+    void DrawRoundNotes(AForestHUD& HUD);
     bool StatEditorClick(FVector2D Screen,FVector2D Size);
     TSharedPtr<const FDuelRuleBook> ProfileRules;
     TSharedPtr<const FDuelProfile> CustomProfile;

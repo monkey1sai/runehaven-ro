@@ -1,0 +1,1857 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-27T14:29:55.498Z",
+  "base": "2bc245084bcc2ef8dde0560a49ac2f61f730d084",
+  "dllSha256": "F5D136B02C436E1CA25F50B0E5CFA5D7182E995A93EB384A54DA1AF8FABC260B",
+  "runs": [
+    {
+      "name": "regression06",
+      "succeeded": 50,
+      "mode": "nullrhi native"
+    },
+    {
+      "name": "background02",
+      "succeeded": 2,
+      "mode": "background GPU"
+    },
+    {
+      "name": "background03",
+      "succeeded": 1,
+      "mode": "background GPU"
+    }
+  ],
+  "sources": [
+    {
+      "path": ".gitattributes",
+      "sha256": "B97B6695199C710BE597C20A22D5EFD64B5CE10C7E93ACAEDAC104818E57260C"
+    },
+    {
+      "path": "docs/current_task.md",
+      "sha256": "88066A997E1EF88686A3BE3316E3739E3FBB53CE360E7533A32EDA2A300A98E9"
+    },
+    {
+      "path": "docs/gdd/30_mage_strategy_comparison.md",
+      "sha256": "5648596D01475F3E64EA4526FF892FF65EF1E4E2BE919E68713F63833517D030"
+    },
+    {
+      "path": "docs/gdd/31_mage_practice_and_recap.md",
+      "sha256": "BBA603B802AADF4ECB276D51162116D7EB47B7ABDBFC9D6339F16A8414601EA6"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "F255EFDF8D2C6A9664ECEEED4DC292F9217C8FC5152B875C0C2766A0A4807B54"
+    },
+    {
+      "path": "package.json",
+      "sha256": "30DA3E165E08027529253E8E0EE33B61538C1927372E00EB34B5AFD1515FAB82"
+    },
+    {
+      "path": "tools/unreal/custom-balance.mjs",
+      "sha256": "53A9F602DF4D517B2DCBB63A9146E1AF975BD843BBF175C21A1F2DD277F4ECEE"
+    },
+    {
+      "path": "tools/unreal/duel-diagnostics.mjs",
+      "sha256": "2ABDBE0AB1438DEE3D0D2E34C4289FA7DE2238B1BFBFAD5D545FE70076AB2B65"
+    },
+    {
+      "path": "tools/unreal/mage-strategy.mjs",
+      "sha256": "C95CF8C82B3F28DE34F18F22F7319E55C42C5A91F680E8853D9F181B76B28570"
+    },
+    {
+      "path": "tools/unreal/mage-strategy.test.mjs",
+      "sha256": "A9232679D3D61703D6025624F9E238E2352C2F3A1DD0726FFF1E6114191DBE91"
+    },
+    {
+      "path": "tools/unreal/mage-timing.mjs",
+      "sha256": "9E5B6A60F186F75148F97E6137142AB0B85D96E8C768458E81572EEAC9B68372"
+    },
+    {
+      "path": "tools/unreal/report-mage-strategy.mjs",
+      "sha256": "363FA5E2125F56952DCAF47FDAD0DA6F8DEF9D64D57095C44D45578675F6B6D4"
+    },
+    {
+      "path": "unreal/Runehaven/Config/DefaultEngine.ini",
+      "sha256": "4CD9D2AFF03B2369E39D68F932D6D64A9CB0FB2249DDCEE42B81FFADDE2DAEE6"
+    },
+    {
+      "path": "unreal/Runehaven/Config/DefaultGame.ini",
+      "sha256": "F367B8510AE64F7AE5CF3C1B55487AE26DDE14C0B737530CCC586981B8F59200"
+    },
+    {
+      "path": "unreal/Runehaven/Config/DefaultInput.ini",
+      "sha256": "88BB7F4A1157F945EDD01DF9C6D4F203CC14D0ABE8A59A73274914FDE44029B4"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Audio/S_Footstep.uasset",
+      "sha256": "EEA62FEC4ABF5504A54510569DC492DE255BA9C3D252BDC01A19229BAB6435CA"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Maps/ForestEdge.umap",
+      "sha256": "CA01A75513D96D44776CDA660CEF2EBFF99BEFA8AFE11D36ABB5697AF1498446"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Atlas.uasset",
+      "sha256": "ADB5B52A6C54E90EE0D0B4405A482379298A44D46A99B786A952B49D8B7992E5"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Bark.uasset",
+      "sha256": "23796F7ED7844E9B542AE6029A19A6FB1727676DF0E596F7278F5F5C7EFC2703"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Boot.uasset",
+      "sha256": "2391C9F7000C80FCBB6172E05B2D1E5DDF49225F90F33AA55191EE14CB174293"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Boundary.uasset",
+      "sha256": "7101A2E2924A3C05D516453F0F2ABA90B5151C84628B88C3677810C3B83307FD"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Coat.uasset",
+      "sha256": "CCC7DCD849FFBD043B45C4A1E80BD24DFEE0F733D0F7C975CC056A5A0405E6B8"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Flow.uasset",
+      "sha256": "76D7CE5039D054B77B5A4FBF78A39E4C4A2FDD6B9DEF0A0D50CBC527FCF54C99"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Foliage.uasset",
+      "sha256": "CEE49A21E9C69F0232B0793D4F1757B75B2826BECD7DBEADFA57D5AEA7DE54D9"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_GrassBlade_Dark.uasset",
+      "sha256": "CE4A477E212DE52537E951713DED4612453A1E5C298B61DF49A2706DC3F2E8A1"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_GrassBlade_Light.uasset",
+      "sha256": "154338A145DC9BCACC8C065F38E981010F8B245569DF8B347FF87D056A31010F"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Ground.uasset",
+      "sha256": "48DEF1801F31A4B1B6A28758DB5D8C4E7F30380D87DF66DA2989DD8869D52A60"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Path.uasset",
+      "sha256": "E9DB4CAB8AE2907AB88B5B1C8E8CADA13BC1BC2453E93A1CD119AFDBFF527208"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_PathShoulder.uasset",
+      "sha256": "F0FC46E25AB7E1D7B044306665CB691FD63FAA84083829B296FED23A0C92617E"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Rock.uasset",
+      "sha256": "A2F81059FA6A50C719765AC811F481B008B4B7BABC1FD326CB9BFC117556A597"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_ScaleReference.uasset",
+      "sha256": "9D40B5BB9BB5ED8FFD7B04EE758FABFF15CD2950F2363E4D2C2A1262F88EFECF"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Materials/M_Skin.uasset",
+      "sha256": "9810EEAEC90A13EA5E1916A48F4D9B217E53CB39F980BFF5EBAD5D51163FB41E"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_DirtPath.uasset",
+      "sha256": "0978A136D07E4C2BBDFAE0B79D8CED3CEDC6D311CF120971CAD5940A2F5AD179"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_GrassClump.uasset",
+      "sha256": "8D84BB8C7CED0D238AB5C1B79965637273AD18A70F9BFFC66954C863F8292C91"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Ground.uasset",
+      "sha256": "C3A396396643087C7D45D491C24FEF931D5DAC743D14003F3D611379BBDC225F"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_01.uasset",
+      "sha256": "EA4F69A5418F21B694C1EB60C8F61B94CCDCF3FFDE38245C6CD6666A1BED4202"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_02.uasset",
+      "sha256": "FC427AEBB2BBB8C5C5C2DDF690D51FA6ACDA661A60287642FB97A1CCBA3E4E4E"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Oak_03.uasset",
+      "sha256": "A43812E94795F7D4A2002B5C1C5F315C30D5A99ED72904935FBED953289E277A"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Rock_01.uasset",
+      "sha256": "16CE392623E4DDD4E58D96DA02B29010E1AD69A4E9705D7CACFB53B495CF1F30"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_Rock_02.uasset",
+      "sha256": "27613D69FBC7C8FC72954761B4B36C71C5BC9802A05EBC03B0B6BF47BD1A9D1D"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Meshes/SM_ScaleCube_1m.uasset",
+      "sha256": "A4BEA7D6EA0A65F2CE9B5C50E4C4881EC61B2EBFD185E8345806B3C08EDCE69F"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Forest/Textures/T_ForestAtlas.uasset",
+      "sha256": "7506BBEDCD031D4450BDF5562C477DBEA7EB8300E6D9F23B00D9D27B23FC48B6"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Rules/DA_DuelAttackV2.uasset",
+      "sha256": "A5F5F0DEBD66B758AE83FFD7846351B37F92BA75B58831357CA95C07B73586D6"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Rules/DA_DuelRules2A.uasset",
+      "sha256": "7E7D0B382A4B1BBE979E9CCA4E5510A7EC4AD9717C6B82EBD1301AD180083CEA"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Rules/DA_DuelTacticsV1.uasset",
+      "sha256": "174CE20B6F21D29B1EF78D33D090086E27B8AFD045EF3A3D99028A22F21DC41C"
+    },
+    {
+      "path": "unreal/Runehaven/Content/Rules/M_DuelPulse.uasset",
+      "sha256": "9FEBEFF7430A28A1A601A6F7D19AEABC0FB5895C83893D91E7036BEA213098CC"
+    },
+    {
+      "path": "unreal/Runehaven/Runehaven.uproject",
+      "sha256": "88405304F30FF6AFDE585907B59F5F9E63F83DEE9363F4A8205406416A7607B3"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven.Target.cs",
+      "sha256": "5E7C9A71248CEA62546676C52C24CD3EE3E519936152F5D3104B8E20FE27CDCC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp",
+      "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.h",
+      "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttackTests.cpp",
+      "sha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.cpp",
+      "sha256": "947A8630709D836491FC7DCD74EC98A975D9038561B241B0806CD661030CD939"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.h",
+      "sha256": "1FD82195233B371BBB32A65F0DCD18580C55A30EC2B277A6B528A4BFC09DB19C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrainTests.cpp",
+      "sha256": "ACDA567501EAB9B8F49FA94F26FED279E4A7C98DB00B270C9CD52297A4A9DF66"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBuildTests.cpp",
+      "sha256": "19604F63CEECF03E538D0B5265AA4C7366315E4DAC21696821AAD096420DA445"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBuilds.cpp",
+      "sha256": "AE131D5BF913CF2D9E1B7E295CA61E9D8159A2087A76F26562C8200B9D6BEAD3"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBuilds.h",
+      "sha256": "E2CA3BFC005429ADD1321FE4E6ABB33217128B97446A351A643D10BA8F87889B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+      "sha256": "083F1C12A254686F2B1BFB43A72804327FADF00BA3B478674CF67E897D02ADC7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+      "sha256": "242C195F29A004A3DB92BE2B090E015505EAB4D50372AC85B3C7F6AE321EED1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+      "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelComparisonTests.cpp",
+      "sha256": "738423469A066FF8726CD92C745493E7569FD951ABE1A9A665C357350F66D95D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExercise.cpp",
+      "sha256": "046BBEABF002A4833EF67F47E703D69304A659738D0B0FFF5CE500EAD56607F1"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExercise.h",
+      "sha256": "F32F5469BA61583B44EB118B91AA01AFB010B056937431514CFDCB7D2747A9D4"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExerciseTests.cpp",
+      "sha256": "D7F40BA5BE4783970A2FCFAEC6C0C3F88987B0B33888D0D489782179EC9DA12A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelFeedback.cpp",
+      "sha256": "C3E9EA6F0D98A28BF044D1BF45E427EA833BC0A21B71588A01AD5D30D82DEE88"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelFeedback.h",
+      "sha256": "F168DC46A224A7D67D17B48814BECFAF76FCD3B57AF05A39EAF1B348ABCE67E3"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelFeedbackTests.cpp",
+      "sha256": "647879070427640FE783D0C1B4935E18AF88CAD5B4541A5264256D3AC9B79665"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMagePractice.cpp",
+      "sha256": "E6C36D692659C343B0D22CB0A2D1B0F855CED57C679367EC72A2544A1A756C25"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMagePractice.h",
+      "sha256": "D7E7D1537485ACE90EAC02881CCD5E4ABB3ABF9F5E33136B4C974EA118338F6E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMageStrategy.cpp",
+      "sha256": "3DE79C4E2B3CD21A9A03279B132C0BC68E038A561332AA91B1615948926178A3"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMageStrategy.h",
+      "sha256": "218D60616E63CBF3369B2DFFD5CBF3A1E010D29FCAB88A35DEF4AC279F57FDE5"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMageStrategyTests.cpp",
+      "sha256": "AD4166C6E760CD0A37CAFE0DF7A7FB439D310FB21069B3D76C8118CAFDE04946"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMageTimingTests.cpp",
+      "sha256": "3F097C10ED9338CD1456272366A14C7277492B3E5D044520D9E294D030EF6691"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRoundNotes.cpp",
+      "sha256": "040989B4C92FEE57CCA1B97596326BB1B4C4C1459D10F61FD877EDB38FEDD4CD"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRoundNotes.h",
+      "sha256": "0E13CA3286CEF16BF645485085FB10FFBD7326EAE7CC533AA629C0FE147DE29B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRoundNotesTests.cpp",
+      "sha256": "B18559E740C8BA114DA0B7B3E0CB32469EFC8BE811197512583EFD7B7AF10A90"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRuleTests.cpp",
+      "sha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+      "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.h",
+      "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.cpp",
+      "sha256": "ADB1C8940F475350F2646424645BEF49A4E966337713FCDC74E0AD2F5D020771"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.h",
+      "sha256": "298328175C6E76457F69C42BAAE693B6192D0985C33C67808C2E589815CFC885"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAITests.cpp",
+      "sha256": "9F1C4B024457F3F7932812D237A65DF70DFDCAE3BC092AA8E0E281380965A5FB"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAcceptanceTests.cpp",
+      "sha256": "98C255F27171A86AA180609841B798B63DF512EB2391364AB2AA0EE81E8AFED6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneBuildTests.cpp",
+      "sha256": "FAFB26459CBE989A9F5D8D7E004E4E4120AF424FF16D15C501CFE665F1355CC9"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneBuilds.cpp",
+      "sha256": "CF3128B7C9665A6053CB2E7FB83BC554FAF859AB3F6C7CE3BFF92AD24DF2BC92"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneComparisonTests.cpp",
+      "sha256": "B27CFD90B1D52805C877DE03115ED35B03794871D40201448BB96777CAD5F0AA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneCounterTests.cpp",
+      "sha256": "538A6E8085A9AF145BE7B7B081666CC960C3758C47C71AACE5CDE23F8FF1902C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneExerciseTests.cpp",
+      "sha256": "E62F8300D815E2F70BA3404ECC5B61B4FFC43314F4F423EA41E15D3BAA0E146D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneExercises.cpp",
+      "sha256": "BFAF15A8F5D9F846243BBABA5BA08AEAFB12DFCE78F866C34F64ECF4BA095170"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneFeedback.cpp",
+      "sha256": "8A99E28BDC60ED79935176EE87F260F81CD2EFFE68BB4A884D2398E29D04827E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneFeedbackTerminalTests.cpp",
+      "sha256": "C2264A95DA9D13810412B86EB0766552B187A7537B74FB84ABDD8FBED6ECC374"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneFeedbackTests.cpp",
+      "sha256": "22A275E0C5C6580E78F9AFCEEC73CA31EB62DF1805F04E1823678C3D0AFEDB82"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp",
+      "sha256": "151DA28EE4D6B215F106D12627506127D7C9E5C74081EF21423334E89AD1E7E6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneLongTests.cpp",
+      "sha256": "7B78C253E573C38111ACCAB933F56DB1F647C87C3EC058CD38E462EC4810FC2A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMageHUD.cpp",
+      "sha256": "94E6DFFE12434211313C07D2D3145F6B8DAF89B5916C4A67A7AD513C79012F35"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMagePractice.cpp",
+      "sha256": "33B9D758FF8CDA5472DF07EA4DEF79B0827465CDC8EA0EADDF61DF6FEBC3C9FA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMagePracticeTests.cpp",
+      "sha256": "F8DF7D1F726BFB84B2D9D71F0C54A008399204807CE3F1FA99E655F434A9958C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMageStrategyTests.cpp",
+      "sha256": "6E2CCF067080F8DA878064BF1FA0C1933EDB5C6A5C1C5B610B2BD26C1E2CE754"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMageTimingTests.cpp",
+      "sha256": "D95AD26A11DF309AF64E022792E02F63B0F641F55EDA4D4CB26BBA72E4FAD33E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScenePerfTests.cpp",
+      "sha256": "75E9E6ADE311C82AA2A0A01760BE1959ED27FB29A9C93449909A7CEF5CAED591"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneRateTests.cpp",
+      "sha256": "582A84D1D1BD9F478CF122AA26440040865068C992ADA946759A77B626EDF87E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneStatTests.cpp",
+      "sha256": "04E19455C9C53C70852B2C48B3C26DE5883FCFDD194ED4196786EE6AB4B09D31"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneStats.cpp",
+      "sha256": "97DFBE2EF5731397F1E24C12E2725BEC2A8B958C291615AE63F5B78B1BF7003F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneTests.cpp",
+      "sha256": "5A7407E332339917130A07995A5AF51F13318EF7D6F43DC0457C2C1C3375937F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneV2Tests.cpp",
+      "sha256": "4404532A32E6A43045B963A741E07847648A9AEDA53CC0C91310594B996EC8D7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelStatDraft.cpp",
+      "sha256": "CF5EDEC70F14C481F35DDF44C0AB77CBBA03B9EE665BBCEF4FFC30193F546A8A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelStatDraft.h",
+      "sha256": "64C199A18E9E69305930685924A093C6FFE2AA9D759C0057D95E1CF6DA41B5CD"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelStatDraftTests.cpp",
+      "sha256": "3FA8DD219A7A01EA42C8197C390E0E7F86FFFD3E13174B87991AC192684C07CC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.cpp",
+      "sha256": "C462940B976C54A5D2985D7F9A645CA3C6AF6DE0E07483DE04976A624ECAA91F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.h",
+      "sha256": "3839BF3C72AEC83F3A1C6D96FD56769785744BB6F351B7308CDCD1D05CFEB247"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAI.cpp",
+      "sha256": "35E5BF50C4995A4CCCB47D016AFF37ED70E3B975E281F2E9D80E47719DA8805D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAITests.cpp",
+      "sha256": "E4F817929C189FB6382D0D1179325C5EE5B4D19AA8C7819F9DA6BDB80F4C64EF"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingTests.cpp",
+      "sha256": "2344C045187217CD8D0A691A326879090A6258D3F866C789C083451E433B588B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+      "sha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+      "sha256": "1379A51DBA49E85CA1EC1CABBA6E5DC5F99381C74D53A00F3DF6CAABEBB277CC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+      "sha256": "96539BFE14AAE2F51B5E9FA06A826CE11D18476C4D32D9B14148A8D4C999C4F6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+      "sha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.Build.cs",
+      "sha256": "63E9E9CBFFC90DDB104B812490CE69828F4205999EE777AFE1922204018A081B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.cpp",
+      "sha256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34"
+    },
+    {
+      "path": "unreal/Runehaven/Source/RunehavenEditor.Target.cs",
+      "sha256": "F87FDACD08CBD66F5693F81BF7B5DFDE3E224E87042D25644B7AD627173469C4"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2-fixtures.json",
+      "sha256": "931AB191B9D5AEC11DA47250D118C146EE2D8AB3CB0207F4D130117B6C7AEB02"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/attack-v2.json",
+      "sha256": "E53DE72CD9CB18234CBA9D1DC38C2FA10915238E40F670ED606F67866F9113DF"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/builds-v1.json",
+      "sha256": "A9F1858BE22D1F63A02D4CE629E94195DBE80D82F517D72CD14CB56F05360B9A"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/catalog.json",
+      "sha256": "043B8C572431E1724E91A0596725BBFF1624DED49397C4AB0131CA0B36979D47"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/combat-fixtures.json",
+      "sha256": "74FF6ED84F3AF77216A35BC19CC3D1D6E46AA0977E763AC6A8CB2BED03E2665F"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/combat-sources.json",
+      "sha256": "EA0ED55006340615DE6A5647A488EAF13397BD134B8ACF159C415684F52231F0"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-long-v1.json",
+      "sha256": "D123042C59D3C0EAB93D83C806481B10513743DDF8BD0B4B8ABB2D888AB17B19"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/comparison-v1.json",
+      "sha256": "CF3EA86611F9F0BB29879B15100C84C8F57BE06E87D88B4E2CAA20F1EA24A799"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/custom-comparison-v1.json",
+      "sha256": "265F75E32CE1CB67ECB15106CED55E8326B8F5961AD0A727BA8B4B910088B3C7"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/exercises-v1.json",
+      "sha256": "28CE53E5D3E30184A1B41D4E13E617B5EDDA64ACC9FA9000E10BED35A1AC3C0A"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/mage-strategy-v1.json",
+      "sha256": "3581D90D0A91A803792064D8AF1A456CC424171666906C86BAB21B7ED2B57885"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/profile-fixtures.json",
+      "sha256": "1F3217F2C73291E1A9051F329AEC6C55514C106A2CA6BCF92BCCB0C494C91DA8"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/sources.json",
+      "sha256": "5F4ED1F985C0F6330CFFF4CF4433A022DCC546520543FD94E839FBEE1913AF42"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v1.json",
+      "sha256": "07BFD4F3B301B9B5EFEFDD80F1A7771378C839838F6EEB4A43E6DE1AB933E1B1"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v2.json",
+      "sha256": "B16376A155ADCAE50796B9DFC85A0EAE459238C38C41AFECBD9C17295999A763"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v3.json",
+      "sha256": "33C4079D54AE2334282D34DFA3059CDE900E1B81BF9E669298F23E3FB484F1F7"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/tactics-v4.json",
+      "sha256": "C143C4E35AC9B155801BDE9582699FA93DB1D81BFF3E09E043ED1BF9BFAAF94C"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "raw/background02/attack-0-binding.json",
+      "bytes": 13076,
+      "sha256": "8DAD56FD1E380C641E7DD27F126BF054F5E7039F022A85F2EC1BEE9A01A25BF6"
+    },
+    {
+      "path": "raw/background02/attack-0-comparison.json",
+      "bytes": 23958,
+      "sha256": "F323AF2145597675414C2FD4A49C9E217282A9E4B29D709CF23125FF48A9A315"
+    },
+    {
+      "path": "raw/background02/attack-0-core.json",
+      "bytes": 1065,
+      "sha256": "41DC1B2C8BA08F46E8656115AF7B05BBDB4810DD60AFDD72530D6C68CE856990"
+    },
+    {
+      "path": "raw/background02/attack-0-summary.json",
+      "bytes": 33896,
+      "sha256": "80759543A00EF7EF81D1AAB5C22B8B1BCF128B37B6E8C9B681ED1BC20626C92A"
+    },
+    {
+      "path": "raw/background02/attack-0-trace.json",
+      "bytes": 313,
+      "sha256": "2B9A9D3953874EC35411B1E54BE006B0421EEB7984614C85798775E19386CEF5"
+    },
+    {
+      "path": "raw/background02/attack-0.png",
+      "bytes": 1279242,
+      "sha256": "BDF8BCC503DFA588048A264B7E3209174A065DF7C05F1137D32CE5339D5315D1"
+    },
+    {
+      "path": "raw/background02/attack-1-binding.json",
+      "bytes": 13070,
+      "sha256": "61B99814BF4B20D2881E6F62044CA5FD0853594F638A0AD9DDECB53F80E96D31"
+    },
+    {
+      "path": "raw/background02/attack-1-comparison.json",
+      "bytes": 23952,
+      "sha256": "44F1EC61C1D63A54ABCC3D2F030C6FBF23CAA5F9E9E3AEEAF56E4C03619A6306"
+    },
+    {
+      "path": "raw/background02/attack-1-core.json",
+      "bytes": 1065,
+      "sha256": "F8D905D0393134AF0F9CAEBDD153C9ED556BDD7C8A786F99CBC1726AF6276E15"
+    },
+    {
+      "path": "raw/background02/attack-1-summary.json",
+      "bytes": 33878,
+      "sha256": "242A67CD5600A4FFD4486C1471BABFBB7B7A33888546AA7EA16827E98F6B5F36"
+    },
+    {
+      "path": "raw/background02/attack-1-trace.json",
+      "bytes": 313,
+      "sha256": "2B9A9D3953874EC35411B1E54BE006B0421EEB7984614C85798775E19386CEF5"
+    },
+    {
+      "path": "raw/background02/attack-1.png",
+      "bytes": 1278644,
+      "sha256": "E7DDCA499E0033BCA90CD62219A385195E9B970727D3CC330AB76052BA688681"
+    },
+    {
+      "path": "raw/background02/attack-2-binding.json",
+      "bytes": 14102,
+      "sha256": "3F92C7B2A9D7A8F85303543CEE064F08CE955F457B989E532F4BF1881737EEBA"
+    },
+    {
+      "path": "raw/background02/attack-2-comparison.json",
+      "bytes": 26010,
+      "sha256": "E09C44B98892814F54E4BD5744E432BBA07F0ACF724316D9BF752FEAA55986C5"
+    },
+    {
+      "path": "raw/background02/attack-2-core.json",
+      "bytes": 1068,
+      "sha256": "9198261014AF2754FF55D3DABE612E5307AFBEFB5EA6225245E643E493753B04"
+    },
+    {
+      "path": "raw/background02/attack-2-summary.json",
+      "bytes": 35008,
+      "sha256": "1701EB8625CFBFD0B6EBF0CB69F08D68DA062478687D0A11A35B371BED1528E4"
+    },
+    {
+      "path": "raw/background02/attack-2-trace.json",
+      "bytes": 313,
+      "sha256": "16E4162201BF394BF368AD31EE794009F0833EF57D1231B729F6863958C80F83"
+    },
+    {
+      "path": "raw/background02/attack-2.png",
+      "bytes": 1271826,
+      "sha256": "877B02D0E4ADD976FB4B3111FACA2EAC814BEB43656156FB0FB70ECCEBD267B1"
+    },
+    {
+      "path": "raw/background02/attack-3-binding.json",
+      "bytes": 14080,
+      "sha256": "DFB85C76DCC430E94C1FE4DEE2D4153BF658F01435D3E97E1A7B2433F38CC8F4"
+    },
+    {
+      "path": "raw/background02/attack-3-comparison.json",
+      "bytes": 25988,
+      "sha256": "8046427F620DC0ECF012EDB5B307A528B285760F2C943415E8A9BED85772E606"
+    },
+    {
+      "path": "raw/background02/attack-3-core.json",
+      "bytes": 1068,
+      "sha256": "3BC80589AEE73900633DAC7D3951DDD1D84CECDC59639AE7B929C092D29CF165"
+    },
+    {
+      "path": "raw/background02/attack-3-summary.json",
+      "bytes": 36122,
+      "sha256": "046C84ADA92D98F7ACB31440237D4D347BC9F7AF225B0DBA98808F6BC5B14001"
+    },
+    {
+      "path": "raw/background02/attack-3-trace.json",
+      "bytes": 313,
+      "sha256": "D9B8B011E7722DEC79995713C5DF25CAFE933613088BDA6FD3AC9E3727F1B279"
+    },
+    {
+      "path": "raw/background02/attack-3.png",
+      "bytes": 1272519,
+      "sha256": "F0176E4C5256FD11E26F5C911B4538148385B1E59AE06B6C4D6C9DA928B28774"
+    },
+    {
+      "path": "raw/background02/config0-entry-core.json",
+      "bytes": 2,
+      "sha256": "44136FA355B3678A1146AD16F7E8649E94FB4FC21FE77E8310C060F61CAAFF8A"
+    },
+    {
+      "path": "raw/background02/config0-entry-notes.json",
+      "bytes": 19,
+      "sha256": "063A440B6ECCE22AEA4592BC7C75E0A3D283D6AB7205AFE4B10BF84A80C8142A"
+    },
+    {
+      "path": "raw/background02/config0-entry-trace.json",
+      "bytes": 2,
+      "sha256": "4F53CDA18C2BAA0C0354BB5F9A3ECBE5ED12AB4D8E11BA873C2F11161202B945"
+    },
+    {
+      "path": "raw/background02/config0-entry.png",
+      "bytes": 1167549,
+      "sha256": "FA34441145728F63C78D07DEECF06D0D77EFC526EA02F718DB4E7FF66DFC0F2B"
+    },
+    {
+      "path": "raw/background02/config0-input-log.txt",
+      "bytes": 19,
+      "sha256": "C20B63D51B213D28CB00C9EEA9FE0BB237B953069ED78A0540B7FD8BDFD0A0C1"
+    },
+    {
+      "path": "raw/background02/config0-issued.json",
+      "bytes": 12264,
+      "sha256": "98CDBAE840C0415BD6998D0F69511A09B665B5F31C4477A3852397381FAFFD13"
+    },
+    {
+      "path": "raw/background02/config0-selection-core.json",
+      "bytes": 573,
+      "sha256": "A67D57D67D1FAD5ED759FA89C9181EA4286FE69E5A8A0F420F0C16ABC82FD4F9"
+    },
+    {
+      "path": "raw/background02/config0-selection-notes.json",
+      "bytes": 1384,
+      "sha256": "FF3BAF8F911A3447633A6B271D7A2C1406D04AB5F406902A79A04A707BA3032F"
+    },
+    {
+      "path": "raw/background02/config0-selection-setup.json",
+      "bytes": 178,
+      "sha256": "204562DA8BC9E985D65198DB46981538E427F2F0AE6107F51646318477A27D36"
+    },
+    {
+      "path": "raw/background02/config0-selection-trace.json",
+      "bytes": 1581,
+      "sha256": "CFA25CBEC6B4E3F5EBBA980ED707A81C5E5E01733D736FCF6E86C69C01FE8D8C"
+    },
+    {
+      "path": "raw/background02/config1-selection-core.json",
+      "bytes": 573,
+      "sha256": "58410B5FD372CDE391E837A3F7E9E551416E266A0339B184511BCC7C7A74206C"
+    },
+    {
+      "path": "raw/background02/config1-selection-notes.json",
+      "bytes": 2747,
+      "sha256": "1A392FD6106DC24FE587308F75B9A22C304ED882177D6A868D35BADDA70ED984"
+    },
+    {
+      "path": "raw/background02/config1-selection-setup.json",
+      "bytes": 199,
+      "sha256": "0BEA8D02BE0B3CC5CA2643D424B4DD1E393114CE2E949777BE7E6D70FDE0C43E"
+    },
+    {
+      "path": "raw/background02/config1-selection-trace.json",
+      "bytes": 4255,
+      "sha256": "F569DB9B73E4A7E605DF4A21EBF8328558DF044B4A10EEB9A808656FA3DF887A"
+    },
+    {
+      "path": "raw/background02/config2-selection-core.json",
+      "bytes": 573,
+      "sha256": "070AA4F224F51EC97A94CC7B675F557EDE027DB59034EBE67ED474AB73555AC6"
+    },
+    {
+      "path": "raw/background02/config2-selection-notes.json",
+      "bytes": 2748,
+      "sha256": "D8141961CBC7E8AF98964B2C82B525FEAF07138B5EA21DE3893B840AE1AD1D0F"
+    },
+    {
+      "path": "raw/background02/config2-selection-setup.json",
+      "bytes": 195,
+      "sha256": "1C103363DBDA66DACDB165A59C7F773ECCBACBD8879C01E198B20F8DAC8C430C"
+    },
+    {
+      "path": "raw/background02/config2-selection-trace.json",
+      "bytes": 4259,
+      "sha256": "1A0208FC592B75F4857577A3A67E2E7CE5DA1E1BC7B3E2795A284E14C1E73437"
+    },
+    {
+      "path": "raw/background02/config3-selection-core.json",
+      "bytes": 573,
+      "sha256": "070AA4F224F51EC97A94CC7B675F557EDE027DB59034EBE67ED474AB73555AC6"
+    },
+    {
+      "path": "raw/background02/config3-selection-notes.json",
+      "bytes": 2749,
+      "sha256": "3F9BEC1CA90BD68B495B76FA12145C7D97B3D75D271BC2C3B69C92C11207A410"
+    },
+    {
+      "path": "raw/background02/config3-selection-setup.json",
+      "bytes": 197,
+      "sha256": "2BA3B3E01C1D31379D463BE0BFD20BBE206AB03C03F7ED00E6D0398BB46E8B1A"
+    },
+    {
+      "path": "raw/background02/config3-selection-trace.json",
+      "bytes": 4259,
+      "sha256": "90D84B795FB5CB5BB1CC5BF28D76BCF94789373403F31D2750B8EE2125A979D0"
+    },
+    {
+      "path": "raw/background02/config4-selection-core.json",
+      "bytes": 573,
+      "sha256": "070AA4F224F51EC97A94CC7B675F557EDE027DB59034EBE67ED474AB73555AC6"
+    },
+    {
+      "path": "raw/background02/config4-selection-notes.json",
+      "bytes": 2749,
+      "sha256": "0C7679C617EC591ABAA921B8104CCE2E76FAA096F5D755B7E1DED50D9E3C8698"
+    },
+    {
+      "path": "raw/background02/config4-selection-setup.json",
+      "bytes": 189,
+      "sha256": "5842DAEC45EEFF87B1E3B133160FA709B4CCFE2B13F8A2EF5EF6554412B96A6C"
+    },
+    {
+      "path": "raw/background02/config4-selection-trace.json",
+      "bytes": 4259,
+      "sha256": "E80F91418C191421BCE23BF222A4138CDE5E1C7EC5C2023BE8C11FAE63E80C09"
+    },
+    {
+      "path": "raw/background02/config5-selection-core.json",
+      "bytes": 573,
+      "sha256": "4326B1535412180C0AF46751DD833EFDD83FFE266837A75814949481D712B08A"
+    },
+    {
+      "path": "raw/background02/config5-selection-notes.json",
+      "bytes": 2748,
+      "sha256": "20076FC86A5C9F5AA0D24C6C8552005ED93D8450CE104A84B2384DCD165AD7CB"
+    },
+    {
+      "path": "raw/background02/config5-selection-setup.json",
+      "bytes": 178,
+      "sha256": "A478A94AC5BEAF7C8795E044B9762282348835D12215693E5CE8C61551AC32CF"
+    },
+    {
+      "path": "raw/background02/config5-selection-trace.json",
+      "bytes": 2826,
+      "sha256": "A8949CEF2A0CB45AF18DEAD435A35E76E847B74827CDC963D2F2765E3D9F3293"
+    },
+    {
+      "path": "raw/background02/config6-selection-core.json",
+      "bytes": 573,
+      "sha256": "4326B1535412180C0AF46751DD833EFDD83FFE266837A75814949481D712B08A"
+    },
+    {
+      "path": "raw/background02/config6-selection-notes.json",
+      "bytes": 2747,
+      "sha256": "DBA9C661BB4A8AB132311D5DE289399F430B2B1C8E72CC5AC1953160A5AB32F6"
+    },
+    {
+      "path": "raw/background02/config6-selection-setup.json",
+      "bytes": 199,
+      "sha256": "105A689583F4B3A6CF84C7DD664FF593856ECD63899C1A771E1A6501AB6AFDB0"
+    },
+    {
+      "path": "raw/background02/config6-selection-trace.json",
+      "bytes": 4255,
+      "sha256": "F569DB9B73E4A7E605DF4A21EBF8328558DF044B4A10EEB9A808656FA3DF887A"
+    },
+    {
+      "path": "raw/background02/config7-selection-core.json",
+      "bytes": 573,
+      "sha256": "B1415C521B169B2FD9707E2684BE31E7A79087ABB9222A0C0600198AA036F140"
+    },
+    {
+      "path": "raw/background02/config7-selection-notes.json",
+      "bytes": 2748,
+      "sha256": "B7A6507780107A8BACDCB4F1A5025063524E20D691B8FDE5BB67CFF8D59B2B41"
+    },
+    {
+      "path": "raw/background02/config7-selection-setup.json",
+      "bytes": 195,
+      "sha256": "DE34F34B9DD4672E7562166D88DA9C4CAC323A10DF20BBE31C69190711DA3B2A"
+    },
+    {
+      "path": "raw/background02/config7-selection-trace.json",
+      "bytes": 4259,
+      "sha256": "1A0208FC592B75F4857577A3A67E2E7CE5DA1E1BC7B3E2795A284E14C1E73437"
+    },
+    {
+      "path": "raw/background02/config8-selection-core.json",
+      "bytes": 573,
+      "sha256": "8B918EF710EB6870EA95E3322FA360E5A77795C45A00E717A346C9D64B529D87"
+    },
+    {
+      "path": "raw/background02/config8-selection-notes.json",
+      "bytes": 2749,
+      "sha256": "897AD154698DD4706A62399AF151BEFB82988E817FB2C7DDF2F1967A23E93BD0"
+    },
+    {
+      "path": "raw/background02/config8-selection-setup.json",
+      "bytes": 197,
+      "sha256": "53A5536B0738619DC5A45F0A0680490394E9E75C9A6C2F1E46F2EFE899AA941A"
+    },
+    {
+      "path": "raw/background02/config8-selection-trace.json",
+      "bytes": 4259,
+      "sha256": "90D84B795FB5CB5BB1CC5BF28D76BCF94789373403F31D2750B8EE2125A979D0"
+    },
+    {
+      "path": "raw/background02/config9-final-feedback.json",
+      "bytes": 34262,
+      "sha256": "932943FEB1E9F0377907A24EE9E162220F5FA4E090051DD7F4D99016C0401E9E"
+    },
+    {
+      "path": "raw/background02/config9-final-notes.json",
+      "bytes": 2636,
+      "sha256": "E27A3F0859C7A0D890FEC857DEAB5C8C6C81F512A7AF988C0E892625162DF4CB"
+    },
+    {
+      "path": "raw/background02/config9-input-log.txt",
+      "bytes": 1926,
+      "sha256": "DCA0A42F8EBCBBCD21B0B3127B74DC2BAFE997494329AF8BE66EC6822004B93A"
+    },
+    {
+      "path": "raw/background02/config9-issued.json",
+      "bytes": 12242,
+      "sha256": "FED4EC285F096838971238FE4960DF98ED0634808A48C7FDD11BCC2872FFE71C"
+    },
+    {
+      "path": "raw/background02/config9-manual-core.json",
+      "bytes": 7090,
+      "sha256": "CCCA154B9539DF2DF5E681D7C9476EF3BF541E7E8F32521C1DDCAEBB0AA2DBC5"
+    },
+    {
+      "path": "raw/background02/config9-manual-damage-exchange-core.json",
+      "bytes": 5717,
+      "sha256": "31999090E3616AF2541B131832842D6A15178F866257989B275FFA3870D40FEF"
+    },
+    {
+      "path": "raw/background02/config9-manual-damage-exchange-notes.json",
+      "bytes": 2749,
+      "sha256": "897AD154698DD4706A62399AF151BEFB82988E817FB2C7DDF2F1967A23E93BD0"
+    },
+    {
+      "path": "raw/background02/config9-manual-damage-exchange-trace.json",
+      "bytes": 236019,
+      "sha256": "6FDFE37B3AA1575D39191D97D5D1A39F2085C34C80473BE5FBB24F2A6188FADA"
+    },
+    {
+      "path": "raw/background02/config9-manual-damage-exchange.png",
+      "bytes": 1264182,
+      "sha256": "B973B7FB808EBBA0DA6482FFA7DF7D98B8D6B913FAD4523E859BAAAA1DA13BDD"
+    },
+    {
+      "path": "raw/background02/config9-manual-interrupt-outcome-core.json",
+      "bytes": 7090,
+      "sha256": "CCCA154B9539DF2DF5E681D7C9476EF3BF541E7E8F32521C1DDCAEBB0AA2DBC5"
+    },
+    {
+      "path": "raw/background02/config9-manual-interrupt-outcome-notes.json",
+      "bytes": 2749,
+      "sha256": "897AD154698DD4706A62399AF151BEFB82988E817FB2C7DDF2F1967A23E93BD0"
+    },
+    {
+      "path": "raw/background02/config9-manual-interrupt-outcome-trace.json",
+      "bytes": 304698,
+      "sha256": "16D5490357EDC5BDBC8C67ADAAEC14224DEEE054751963D1E0C766350EB78441"
+    },
+    {
+      "path": "raw/background02/config9-manual-interrupt-outcome.png",
+      "bytes": 1264489,
+      "sha256": "1A8605277EF121FD36FD3339EF019BB1FADBDF8AB61307CC6D23CEE461F88281"
+    },
+    {
+      "path": "raw/background02/config9-manual-notes.json",
+      "bytes": 4085,
+      "sha256": "2A1453F4C6B4693AE0D952813A44BBC07BBF1B96ECC3220C22B87C6D195E5A37"
+    },
+    {
+      "path": "raw/background02/config9-manual-recovery-outcome-core.json",
+      "bytes": 6520,
+      "sha256": "BA5FC0F5FFAF5A4288AEA326123C510362568D73FA79161BFF0FEBAA573C9D90"
+    },
+    {
+      "path": "raw/background02/config9-manual-recovery-outcome-notes.json",
+      "bytes": 2749,
+      "sha256": "897AD154698DD4706A62399AF151BEFB82988E817FB2C7DDF2F1967A23E93BD0"
+    },
+    {
+      "path": "raw/background02/config9-manual-recovery-outcome-trace.json",
+      "bytes": 298024,
+      "sha256": "9370B12174783C4008D2853DBF484C96A9E8CE20F5334E171FB12BF7AEC6AC08"
+    },
+    {
+      "path": "raw/background02/config9-manual-recovery-outcome.png",
+      "bytes": 1265518,
+      "sha256": "64F83A7E2863B02A185DB20679C2B38FCDD458574515580FACEA38C61DA4A884"
+    },
+    {
+      "path": "raw/background02/config9-manual-setup.json",
+      "bytes": 189,
+      "sha256": "6A33542A30F74F4B0A52708CE83E5F72BB6D638613E349F5BEABB675C2B85F61"
+    },
+    {
+      "path": "raw/background02/config9-manual-trace.json",
+      "bytes": 304698,
+      "sha256": "16D5490357EDC5BDBC8C67ADAAEC14224DEEE054751963D1E0C766350EB78441"
+    },
+    {
+      "path": "raw/background02/config9-two-round-recap-core.json",
+      "bytes": 7090,
+      "sha256": "CCCA154B9539DF2DF5E681D7C9476EF3BF541E7E8F32521C1DDCAEBB0AA2DBC5"
+    },
+    {
+      "path": "raw/background02/config9-two-round-recap-notes.json",
+      "bytes": 4085,
+      "sha256": "2A1453F4C6B4693AE0D952813A44BBC07BBF1B96ECC3220C22B87C6D195E5A37"
+    },
+    {
+      "path": "raw/background02/config9-two-round-recap-trace.json",
+      "bytes": 304698,
+      "sha256": "16D5490357EDC5BDBC8C67ADAAEC14224DEEE054751963D1E0C766350EB78441"
+    },
+    {
+      "path": "raw/background02/config9-two-round-recap.png",
+      "bytes": 1145332,
+      "sha256": "2CBD526E934EC4EC09A101201574D67154FDD3CFAF0EDB7FEE2D90D385659BA2"
+    },
+    {
+      "path": "raw/background02/index.json",
+      "bytes": 1472,
+      "sha256": "1EA4BD9E0CC2D58830E23D214BC0AEC807348F0E4AD4A6AA847362EB0151E3AB"
+    },
+    {
+      "path": "raw/background02/mage-cost-mismatch-comparison.json",
+      "bytes": 26018,
+      "sha256": "59433181FCE87C4BACA758E5CCDAE05AD8877289D675C6E406784AF9877A4FF6"
+    },
+    {
+      "path": "raw/background02/mage-cost-mismatch.png",
+      "bytes": 907580,
+      "sha256": "CD3E60BADA4E5D5AC33E98AAE1368838A2E68A4956C147919E4571EF046C139D"
+    },
+    {
+      "path": "raw/background02/mage-equal-1024-comparison.json",
+      "bytes": 25988,
+      "sha256": "8046427F620DC0ECF012EDB5B307A528B285760F2C943415E8A9BED85772E606"
+    },
+    {
+      "path": "raw/background02/mage-equal-1024.png",
+      "bytes": 924138,
+      "sha256": "63824099B7B2AAD48926170720D29CA83F74670CD8D15446DE283E56F76E0C6D"
+    },
+    {
+      "path": "raw/background02/mage-equal-1280-comparison.json",
+      "bytes": 25988,
+      "sha256": "8046427F620DC0ECF012EDB5B307A528B285760F2C943415E8A9BED85772E606"
+    },
+    {
+      "path": "raw/background02/mage-equal-1280.png",
+      "bytes": 907640,
+      "sha256": "EA6D01D7A162041B438336409CF8AA222A4BED9CEF288225FD3526E098CAA19E"
+    },
+    {
+      "path": "raw/background02/sword-cost-mismatch-comparison.json",
+      "bytes": 23962,
+      "sha256": "E6AA85828114B32768D5B75B690E42B397B18E5FF42F204745999320E0781099"
+    },
+    {
+      "path": "raw/background02/sword-cost-mismatch.png",
+      "bytes": 904228,
+      "sha256": "C5C56ABF44FF697AE8ACB5B1573E186D85C9200D0ADD140699ED227390B6A301"
+    },
+    {
+      "path": "raw/background02/sword-equal-1024-comparison.json",
+      "bytes": 23952,
+      "sha256": "44F1EC61C1D63A54ABCC3D2F030C6FBF23CAA5F9E9E3AEEAF56E4C03619A6306"
+    },
+    {
+      "path": "raw/background02/sword-equal-1024.png",
+      "bytes": 921095,
+      "sha256": "A13C0B48540681A3738999F68D6AD0165CB4175118B0312940FB52F4B0711CF9"
+    },
+    {
+      "path": "raw/background02/sword-equal-1280-comparison.json",
+      "bytes": 23952,
+      "sha256": "44F1EC61C1D63A54ABCC3D2F030C6FBF23CAA5F9E9E3AEEAF56E4C03619A6306"
+    },
+    {
+      "path": "raw/background02/sword-equal-1280.png",
+      "bytes": 905484,
+      "sha256": "B668FB68B2963599A55C5921CD7BF42C16CFC8C86FAEF630A04113F620B49A80"
+    },
+    {
+      "path": "raw/background02-exit.json",
+      "bytes": 94,
+      "sha256": "ECA1A90F75A0B59DD384CA718D1EA8EEC179CF2984A286C82916616F8C97C0C9"
+    },
+    {
+      "path": "raw/background02-launch.json",
+      "bytes": 1154,
+      "sha256": "93C2C8017A8E81ADC37A420128777A8DC6B3940CF3478856F0DC3D77C799381F"
+    },
+    {
+      "path": "raw/background02-stderr.txt.bytes.json",
+      "bytes": 162,
+      "sha256": "73FAE7DA08B0C95E0FF67DF1A05DE25BD08BD72182E585DDD56B5F719F91BCE0"
+    },
+    {
+      "path": "raw/background02-stdout.txt.bytes.json",
+      "bytes": 261967,
+      "sha256": "290CBA35638A55EBD38D49D8B325A516868F4FAACF8BD77106AF07D10D95F6E6"
+    },
+    {
+      "path": "raw/background02.txt.bytes.json",
+      "bytes": 262000,
+      "sha256": "E3E080B12A4073DB7CBBEF420304413F965FB54C2349360618C86C2CB60A6855"
+    },
+    {
+      "path": "raw/background03/history-after-third.json",
+      "bytes": 40546,
+      "sha256": "E679F415146319CD11B4EACD9CDB9286DC86247F0A6D45FF53FEEEA2F3CE34FC"
+    },
+    {
+      "path": "raw/background03/index.json",
+      "bytes": 1097,
+      "sha256": "DD9998EA30B916A1D2D5A24CB48928A551942C5107FF87FC7AAEB61A4335DE5E"
+    },
+    {
+      "path": "raw/background03/interrupt-and-counter-history.json",
+      "bytes": 143,
+      "sha256": "67D95CBCD2A7D04C573D18D9FE6386B728A659A0DF01E7FDFD2250DFB6DEEBD7"
+    },
+    {
+      "path": "raw/background03/interrupt-and-counter.png",
+      "bytes": 1271000,
+      "sha256": "BF3C79594DD1A4B5BF4889D6D73ECB045F85372A7B128E2A9EE209528D1FB382"
+    },
+    {
+      "path": "raw/background03/one-round-notes-history.json",
+      "bytes": 19598,
+      "sha256": "36D098DA21D6113818D8E9984E90B7DEBB23060223FDAF4C950AE2CA553A2ACD"
+    },
+    {
+      "path": "raw/background03/one-round-notes.png",
+      "bytes": 1215883,
+      "sha256": "B61F54721A8087515D80469874445514A354DCD34BFC23C3FCFDA78D2A6005B1"
+    },
+    {
+      "path": "raw/background03/resource-limited-history.json",
+      "bytes": 19598,
+      "sha256": "36D098DA21D6113818D8E9984E90B7DEBB23060223FDAF4C950AE2CA553A2ACD"
+    },
+    {
+      "path": "raw/background03/resource-limited.png",
+      "bytes": 1279157,
+      "sha256": "5C1C38E2FB4057D232785E463A6128C0AB421FCCFC60CF324C3B1B7F3AEC3FAB"
+    },
+    {
+      "path": "raw/background03/round-one-core.json",
+      "bytes": 1926,
+      "sha256": "23C226B390E0B781072FE4C4FDC8064101038A63A1C00F172F9CCB47A17C9E09"
+    },
+    {
+      "path": "raw/background03/round-one-summary.json",
+      "bytes": 19598,
+      "sha256": "36D098DA21D6113818D8E9984E90B7DEBB23060223FDAF4C950AE2CA553A2ACD"
+    },
+    {
+      "path": "raw/background03/round-one-trace.json",
+      "bytes": 766,
+      "sha256": "826EBDA556A07B7DB1577FB4C1A4A2060029532865183A2795549391B36236E7"
+    },
+    {
+      "path": "raw/background03/round-two-core.json",
+      "bytes": 3920,
+      "sha256": "C8084E5843506884EE2F208939C44A1BC1D283D2BBB68D7614462A744091DB8B"
+    },
+    {
+      "path": "raw/background03/round-two-summary.json",
+      "bytes": 43182,
+      "sha256": "57306F154DA6E04271CB6D0C80ED277BECC742C59ECBAF1C9535D43B46A5137A"
+    },
+    {
+      "path": "raw/background03/round-two-trace.json",
+      "bytes": 1436,
+      "sha256": "8C697A17F5D14EE979A9078AFB2BD0F5D2B7319C7B521A36A48900B02FDD3D8E"
+    },
+    {
+      "path": "raw/background03/scaled-notes-history.json",
+      "bytes": 43182,
+      "sha256": "57306F154DA6E04271CB6D0C80ED277BECC742C59ECBAF1C9535D43B46A5137A"
+    },
+    {
+      "path": "raw/background03/scaled-notes.png",
+      "bytes": 1139091,
+      "sha256": "DB99BFF7CC89FBB165B604778DD5CDFF158BEB7AAF707EC9F48003780C2EE55C"
+    },
+    {
+      "path": "raw/background03/two-round-notes-history.json",
+      "bytes": 43182,
+      "sha256": "57306F154DA6E04271CB6D0C80ED277BECC742C59ECBAF1C9535D43B46A5137A"
+    },
+    {
+      "path": "raw/background03/two-round-notes.png",
+      "bytes": 1235728,
+      "sha256": "DF4BD3A0D54D1F7B4DD0FB52729E0F74F73A9E68C9E1126BE1C83E73F0B302AF"
+    },
+    {
+      "path": "raw/background03-exit.json",
+      "bytes": 94,
+      "sha256": "FE9F94FD3EB9AEF33DEEDACDE6BD2DD8DBBE492E916D8D35E311472D06FB97C7"
+    },
+    {
+      "path": "raw/background03-launch.json",
+      "bytes": 1119,
+      "sha256": "108C3C2AB1CE60A77C51CA7FAD4EE022FC7AE99A21AF8D7E61772DBC58BAD263"
+    },
+    {
+      "path": "raw/background03-stderr.txt.bytes.json",
+      "bytes": 162,
+      "sha256": "7D3A3C46C16A8E3EA7C63AF5630B21F81869D5F79A788C86466CE3CE836F2798"
+    },
+    {
+      "path": "raw/background03-stdout.txt.bytes.json",
+      "bytes": 257811,
+      "sha256": "E5778D77D13EE569A74D062757EF2E45A4628445DC18B67277B724C559788DB8"
+    },
+    {
+      "path": "raw/background03.txt.bytes.json",
+      "bytes": 257884,
+      "sha256": "D83A596C8498104C38F39229DBC0C60D9D6A8FD70A9EAFB2621C00BA56B6220D"
+    },
+    {
+      "path": "raw/build-01-exit.json",
+      "bytes": 106,
+      "sha256": "2F7A1CFB517DA83BC694EDF87A331C98DB9FB06226078AA229009FA333CE4A89"
+    },
+    {
+      "path": "raw/build-01-launch.json",
+      "bytes": 549,
+      "sha256": "A30DB0066B40A2AE213C111729D1DC263AE3D461EAC90266BE22F3F095BD1E17"
+    },
+    {
+      "path": "raw/build-01-stderr.txt.bytes.json",
+      "bytes": 158,
+      "sha256": "F3F9F1CD2618A33C42E06C4E3CADDDF8E24EF32193B97C7026A9A50D3486D39C"
+    },
+    {
+      "path": "raw/build-01.txt.bytes.json",
+      "bytes": 44659,
+      "sha256": "56EE2B3B308CA253B72D356F9FB92FF7006622DDC66409B45A38F93549A5517F"
+    },
+    {
+      "path": "raw/build-02-exit.json",
+      "bytes": 107,
+      "sha256": "79EB4C8F1195836E03FB639A21874F1367B5DEEB74CC6D0D518ECD1E133C62AD"
+    },
+    {
+      "path": "raw/build-02-launch.json",
+      "bytes": 550,
+      "sha256": "B9013D30E200A362A059324401A787AB34F91B01E3E76BE79194567085B1413E"
+    },
+    {
+      "path": "raw/build-02-stderr.txt.bytes.json",
+      "bytes": 158,
+      "sha256": "67FC01BFB7968196AE4558DF1AF7CD531F7715A129CE8B104C8D53322D4B56A5"
+    },
+    {
+      "path": "raw/build-02.txt.bytes.json",
+      "bytes": 22183,
+      "sha256": "6182752D424E0A2E121DB754246EB42CE88187EB96959EA734360A887E870CE5"
+    },
+    {
+      "path": "raw/build-03-exit.json",
+      "bytes": 169,
+      "sha256": "CDB92439950AD6675FC6DB26EDF977684CDAC86842E1C90FA3137AD195202333"
+    },
+    {
+      "path": "raw/build-03-launch.json",
+      "bytes": 550,
+      "sha256": "AF18E369E42DDBEE3F69E46DBC8D9E0DEEADB6070B41086DF457595E774D4EC4"
+    },
+    {
+      "path": "raw/build-03-source-binding.json",
+      "bytes": 12285,
+      "sha256": "D558A4D97077EA82BD614B3D9A8B05055276AF826C33822EDE5845795A385D0A"
+    },
+    {
+      "path": "raw/build-03-stderr.txt.bytes.json",
+      "bytes": 158,
+      "sha256": "94930B2628685C817A9A147852F93ADCE258003E485B99F10B59271B82ADDDE5"
+    },
+    {
+      "path": "raw/build-03.txt.bytes.json",
+      "bytes": 4446,
+      "sha256": "DD5845AD3303EDB36995C402C406225D186AE0C04E68F0F7C958C5572FA52D1E"
+    },
+    {
+      "path": "raw/build-06-exit.json",
+      "bytes": 169,
+      "sha256": "2C7B4377AA1C58C43BA12797F5DAF8E435A351D77C26711A26EB3653798EA525"
+    },
+    {
+      "path": "raw/build-06-launch.json",
+      "bytes": 550,
+      "sha256": "40E8067184ABB15A82B028ED46B3952B348429C7395B0D32B2A07C698D9BDB4B"
+    },
+    {
+      "path": "raw/build-06-source-binding.json",
+      "bytes": 12285,
+      "sha256": "0CA98F8DE4788330109E4EC98DBCE2B7DDA150916547CAC84B38F3B110E3412D"
+    },
+    {
+      "path": "raw/build-06-stderr.txt.bytes.json",
+      "bytes": 158,
+      "sha256": "D9D610A305594F6B6D5C37EA4056DB2BDA9D7D6B3553335355B3546B2BF11FC5"
+    },
+    {
+      "path": "raw/build-06.txt.bytes.json",
+      "bytes": 4582,
+      "sha256": "28904556873F9D7D027245896D4468C9D8D8E1C36D06AEF66767CD74B4790CF6"
+    },
+    {
+      "path": "raw/build-denial-and-scope.md",
+      "bytes": 2786,
+      "sha256": "0303A743423548F870D584578D799C7A8F70A5EFCA61DE4A7E61588AEAAA6D0D"
+    },
+    {
+      "path": "raw/portable-checks.json",
+      "bytes": 705,
+      "sha256": "6C5D9D59D26054611276D4E0818F3BFB104352C424940929481FAFA9E07A8458"
+    },
+    {
+      "path": "raw/practice-audit.json",
+      "bytes": 2856,
+      "sha256": "236F8F614DFE36BB51D7AB58956FEECCAAD828D489E9AAD4D6890064DC412EA4"
+    },
+    {
+      "path": "raw/regression02/index.json",
+      "bytes": 18966,
+      "sha256": "32A205BEE29A8EFF2C992B952AA0D45675ABA4B314DA6821DDE9CCCCCE037850"
+    },
+    {
+      "path": "raw/regression02/timing-0-0.json",
+      "bytes": 18016,
+      "sha256": "8DF8CCD8E419C2999C6AA1F764274F1F0C1C7EE2A41FCE4FF68C230AD3D6ADD7"
+    },
+    {
+      "path": "raw/regression02/timing-0-1.json",
+      "bytes": 18238,
+      "sha256": "48F05ACF8D9A2C9AB772CE8CCB0DF0A7FE4F0B38812D39B5EBAB3AB6D61EDCE8"
+    },
+    {
+      "path": "raw/regression02/timing-0-2.json",
+      "bytes": 18238,
+      "sha256": "1ED6A7E5046228A2E06875C2DB070C351EC992121A680E5F29B1568E4C74E108"
+    },
+    {
+      "path": "raw/regression02/timing-0-3.json",
+      "bytes": 18024,
+      "sha256": "2669FA1AB6AA1B288680053079597B063B1F0C65CBDA8E32BE3AA145BCC946CE"
+    },
+    {
+      "path": "raw/regression02/timing-0-4.json",
+      "bytes": 16916,
+      "sha256": "83389F79406428BA4769631A22404D8D00665B072B75CEB2194B07A4AF9FD388"
+    },
+    {
+      "path": "raw/regression02/timing-0-5.json",
+      "bytes": 16520,
+      "sha256": "D03B3D636E474E43ACCFFC0F1DC662EEA88E0523C5F3FB949AB3F16D64F98726"
+    },
+    {
+      "path": "raw/regression02/timing-1-0.json",
+      "bytes": 18060,
+      "sha256": "E7B27DE805B8299494CEF5D22472F829C22AF92755D86BDE7CBBF92A0100EDBC"
+    },
+    {
+      "path": "raw/regression02/timing-1-1.json",
+      "bytes": 18282,
+      "sha256": "25563119631B6C730AD798F4D054A596558D2047EEE0B256518A1A576D2EB417"
+    },
+    {
+      "path": "raw/regression02/timing-1-2.json",
+      "bytes": 18282,
+      "sha256": "172346F78B7ECD646DD446F21F48B94542F2C2F61DFB36A0D41AFA79BADDB94C"
+    },
+    {
+      "path": "raw/regression02/timing-1-3.json",
+      "bytes": 18068,
+      "sha256": "CD37A8673639FB507B8FBB80AA7406E33A90C948CD002A15776F5BF9618D9877"
+    },
+    {
+      "path": "raw/regression02/timing-1-4.json",
+      "bytes": 16960,
+      "sha256": "9B6B0CDD7BF8FA82BAE5483D627C52FBE228361162FE3CA892FA21C2323DA156"
+    },
+    {
+      "path": "raw/regression02/timing-1-5.json",
+      "bytes": 16564,
+      "sha256": "4BA3C68D405DE80ADC333E530289DF8868A7844A1CE20ED2EAB96B8D58D33D6E"
+    },
+    {
+      "path": "raw/regression02/timing-2-0.json",
+      "bytes": 18038,
+      "sha256": "9B05CC54557F53C22432066BC3FFDBA728DA46A6248DAC91461113A7116446B1"
+    },
+    {
+      "path": "raw/regression02/timing-2-1.json",
+      "bytes": 18260,
+      "sha256": "49F72F8903E2E2C434BFFD46F41969175EC3875D25240A9F82F0333B7897AD35"
+    },
+    {
+      "path": "raw/regression02/timing-2-2.json",
+      "bytes": 18260,
+      "sha256": "2B4ACDF9588D1EEA725D87F430E3AA45A660EB04EE907DAC31C050A02E378280"
+    },
+    {
+      "path": "raw/regression02/timing-2-3.json",
+      "bytes": 18046,
+      "sha256": "26F810A007AF4DBC252F8A3C8AD160C55CEBDFCFA4C1AB2E9C73538562F0AFE7"
+    },
+    {
+      "path": "raw/regression02/timing-2-4.json",
+      "bytes": 16938,
+      "sha256": "57AFEA97D9032F59D787466DE66A67977754B5500183AD0029BB03040ED0E744"
+    },
+    {
+      "path": "raw/regression02/timing-2-5.json",
+      "bytes": 16542,
+      "sha256": "288AC91D67E6F2423D681DC67B74EE825ADCB2EA7ADDB3B8B8B17422F1208B0B"
+    },
+    {
+      "path": "raw/regression02-exit.json",
+      "bytes": 94,
+      "sha256": "15A9FEF38BE6B6D87D32C01C7E3C356029684B279CD95799BA7E9909E3878C9C"
+    },
+    {
+      "path": "raw/regression02-launch.json",
+      "bytes": 1352,
+      "sha256": "516240FB7A40E49F2DD27CD02744AD0EB1623C77CF9119152220E901E6908AF0"
+    },
+    {
+      "path": "raw/regression02-stderr.txt.bytes.json",
+      "bytes": 162,
+      "sha256": "727E0AD3121A5BB6CFBBDB0066DCE9ACB1495E79FFE7704BC38D1A5A2AB72405"
+    },
+    {
+      "path": "raw/regression02-stdout.txt.bytes.json",
+      "bytes": 290719,
+      "sha256": "3B5A982B2BF5772C690C570A6257ECBCFC2D382B701F56E0DD2D8EBC5ADAC7D8"
+    },
+    {
+      "path": "raw/regression02.txt.bytes.json",
+      "bytes": 290792,
+      "sha256": "CBC200A090D7460FB685BBDF0BAB87C43A6B6D42477D214958743B3AB2C093F6"
+    },
+    {
+      "path": "raw/regression03/timing-0-0.json",
+      "bytes": 18016,
+      "sha256": "8DF8CCD8E419C2999C6AA1F764274F1F0C1C7EE2A41FCE4FF68C230AD3D6ADD7"
+    },
+    {
+      "path": "raw/regression03/timing-0-1.json",
+      "bytes": 18238,
+      "sha256": "48F05ACF8D9A2C9AB772CE8CCB0DF0A7FE4F0B38812D39B5EBAB3AB6D61EDCE8"
+    },
+    {
+      "path": "raw/regression03/timing-0-2.json",
+      "bytes": 18238,
+      "sha256": "1ED6A7E5046228A2E06875C2DB070C351EC992121A680E5F29B1568E4C74E108"
+    },
+    {
+      "path": "raw/regression03/timing-0-3.json",
+      "bytes": 18024,
+      "sha256": "2669FA1AB6AA1B288680053079597B063B1F0C65CBDA8E32BE3AA145BCC946CE"
+    },
+    {
+      "path": "raw/regression03/timing-0-4.json",
+      "bytes": 16916,
+      "sha256": "83389F79406428BA4769631A22404D8D00665B072B75CEB2194B07A4AF9FD388"
+    },
+    {
+      "path": "raw/regression03/timing-0-5.json",
+      "bytes": 16520,
+      "sha256": "D03B3D636E474E43ACCFFC0F1DC662EEA88E0523C5F3FB949AB3F16D64F98726"
+    },
+    {
+      "path": "raw/regression03/timing-1-0.json",
+      "bytes": 18060,
+      "sha256": "E7B27DE805B8299494CEF5D22472F829C22AF92755D86BDE7CBBF92A0100EDBC"
+    },
+    {
+      "path": "raw/regression03/timing-1-1.json",
+      "bytes": 18282,
+      "sha256": "25563119631B6C730AD798F4D054A596558D2047EEE0B256518A1A576D2EB417"
+    },
+    {
+      "path": "raw/regression03/timing-1-2.json",
+      "bytes": 18282,
+      "sha256": "172346F78B7ECD646DD446F21F48B94542F2C2F61DFB36A0D41AFA79BADDB94C"
+    },
+    {
+      "path": "raw/regression03/timing-1-3.json",
+      "bytes": 18068,
+      "sha256": "CD37A8673639FB507B8FBB80AA7406E33A90C948CD002A15776F5BF9618D9877"
+    },
+    {
+      "path": "raw/regression03/timing-1-4.json",
+      "bytes": 16960,
+      "sha256": "9B6B0CDD7BF8FA82BAE5483D627C52FBE228361162FE3CA892FA21C2323DA156"
+    },
+    {
+      "path": "raw/regression03/timing-1-5.json",
+      "bytes": 16564,
+      "sha256": "4BA3C68D405DE80ADC333E530289DF8868A7844A1CE20ED2EAB96B8D58D33D6E"
+    },
+    {
+      "path": "raw/regression03/timing-2-0.json",
+      "bytes": 18038,
+      "sha256": "9B05CC54557F53C22432066BC3FFDBA728DA46A6248DAC91461113A7116446B1"
+    },
+    {
+      "path": "raw/regression03/timing-2-1.json",
+      "bytes": 18260,
+      "sha256": "49F72F8903E2E2C434BFFD46F41969175EC3875D25240A9F82F0333B7897AD35"
+    },
+    {
+      "path": "raw/regression03/timing-2-2.json",
+      "bytes": 18260,
+      "sha256": "2B4ACDF9588D1EEA725D87F430E3AA45A660EB04EE907DAC31C050A02E378280"
+    },
+    {
+      "path": "raw/regression03/timing-2-3.json",
+      "bytes": 18046,
+      "sha256": "26F810A007AF4DBC252F8A3C8AD160C55CEBDFCFA4C1AB2E9C73538562F0AFE7"
+    },
+    {
+      "path": "raw/regression03/timing-2-4.json",
+      "bytes": 16938,
+      "sha256": "57AFEA97D9032F59D787466DE66A67977754B5500183AD0029BB03040ED0E744"
+    },
+    {
+      "path": "raw/regression03/timing-2-5.json",
+      "bytes": 16542,
+      "sha256": "288AC91D67E6F2423D681DC67B74EE825ADCB2EA7ADDB3B8B8B17422F1208B0B"
+    },
+    {
+      "path": "raw/regression03-exit.json",
+      "bytes": 94,
+      "sha256": "CF91933B2F4D71AA95073B86C9E562F80B822EB3C10FAEA6CE90BEC814BE8D59"
+    },
+    {
+      "path": "raw/regression03-launch.json",
+      "bytes": 1371,
+      "sha256": "F22A309B0B269D6E0CC2E2312357AC5009D07DAC1ECE7CA613AE58ADD26CA753"
+    },
+    {
+      "path": "raw/regression03-stderr.txt.bytes.json",
+      "bytes": 162,
+      "sha256": "AC98598A252B1BCB61F90DEA08229138D95F47136128A639775EE4A168F19FFD"
+    },
+    {
+      "path": "raw/regression03-stdout.txt.bytes.json",
+      "bytes": 276763,
+      "sha256": "29165AC752A2080A849C1C044F6A5C92BAC942643407220FD47BCE5FF8E60939"
+    },
+    {
+      "path": "raw/regression03.txt.bytes.json",
+      "bytes": 276792,
+      "sha256": "58F09864111CA5FFA498262C4F09CD30B3826DBADAB90AC71F7F2D1D2102651B"
+    },
+    {
+      "path": "raw/regression04/index.json",
+      "bytes": 22660,
+      "sha256": "941C220B347FCB374D03C7644B2CE9A317AE49D2B54B2C534C6DF59CC04B241A"
+    },
+    {
+      "path": "raw/regression04/timing-0-0.json",
+      "bytes": 18016,
+      "sha256": "8DF8CCD8E419C2999C6AA1F764274F1F0C1C7EE2A41FCE4FF68C230AD3D6ADD7"
+    },
+    {
+      "path": "raw/regression04/timing-0-1.json",
+      "bytes": 18238,
+      "sha256": "48F05ACF8D9A2C9AB772CE8CCB0DF0A7FE4F0B38812D39B5EBAB3AB6D61EDCE8"
+    },
+    {
+      "path": "raw/regression04/timing-0-2.json",
+      "bytes": 18238,
+      "sha256": "1ED6A7E5046228A2E06875C2DB070C351EC992121A680E5F29B1568E4C74E108"
+    },
+    {
+      "path": "raw/regression04/timing-0-3.json",
+      "bytes": 18024,
+      "sha256": "2669FA1AB6AA1B288680053079597B063B1F0C65CBDA8E32BE3AA145BCC946CE"
+    },
+    {
+      "path": "raw/regression04/timing-0-4.json",
+      "bytes": 16916,
+      "sha256": "83389F79406428BA4769631A22404D8D00665B072B75CEB2194B07A4AF9FD388"
+    },
+    {
+      "path": "raw/regression04/timing-0-5.json",
+      "bytes": 16520,
+      "sha256": "D03B3D636E474E43ACCFFC0F1DC662EEA88E0523C5F3FB949AB3F16D64F98726"
+    },
+    {
+      "path": "raw/regression04/timing-1-0.json",
+      "bytes": 18060,
+      "sha256": "E7B27DE805B8299494CEF5D22472F829C22AF92755D86BDE7CBBF92A0100EDBC"
+    },
+    {
+      "path": "raw/regression04/timing-1-1.json",
+      "bytes": 18282,
+      "sha256": "25563119631B6C730AD798F4D054A596558D2047EEE0B256518A1A576D2EB417"
+    },
+    {
+      "path": "raw/regression04/timing-1-2.json",
+      "bytes": 18282,
+      "sha256": "172346F78B7ECD646DD446F21F48B94542F2C2F61DFB36A0D41AFA79BADDB94C"
+    },
+    {
+      "path": "raw/regression04/timing-1-3.json",
+      "bytes": 18068,
+      "sha256": "CD37A8673639FB507B8FBB80AA7406E33A90C948CD002A15776F5BF9618D9877"
+    },
+    {
+      "path": "raw/regression04/timing-1-4.json",
+      "bytes": 16960,
+      "sha256": "9B6B0CDD7BF8FA82BAE5483D627C52FBE228361162FE3CA892FA21C2323DA156"
+    },
+    {
+      "path": "raw/regression04/timing-1-5.json",
+      "bytes": 16564,
+      "sha256": "4BA3C68D405DE80ADC333E530289DF8868A7844A1CE20ED2EAB96B8D58D33D6E"
+    },
+    {
+      "path": "raw/regression04/timing-2-0.json",
+      "bytes": 18038,
+      "sha256": "9B05CC54557F53C22432066BC3FFDBA728DA46A6248DAC91461113A7116446B1"
+    },
+    {
+      "path": "raw/regression04/timing-2-1.json",
+      "bytes": 18260,
+      "sha256": "49F72F8903E2E2C434BFFD46F41969175EC3875D25240A9F82F0333B7897AD35"
+    },
+    {
+      "path": "raw/regression04/timing-2-2.json",
+      "bytes": 18260,
+      "sha256": "2B4ACDF9588D1EEA725D87F430E3AA45A660EB04EE907DAC31C050A02E378280"
+    },
+    {
+      "path": "raw/regression04/timing-2-3.json",
+      "bytes": 18046,
+      "sha256": "26F810A007AF4DBC252F8A3C8AD160C55CEBDFCFA4C1AB2E9C73538562F0AFE7"
+    },
+    {
+      "path": "raw/regression04/timing-2-4.json",
+      "bytes": 16938,
+      "sha256": "57AFEA97D9032F59D787466DE66A67977754B5500183AD0029BB03040ED0E744"
+    },
+    {
+      "path": "raw/regression04/timing-2-5.json",
+      "bytes": 16542,
+      "sha256": "288AC91D67E6F2423D681DC67B74EE825ADCB2EA7ADDB3B8B8B17422F1208B0B"
+    },
+    {
+      "path": "raw/regression04-exit.json",
+      "bytes": 94,
+      "sha256": "2ED5DAA031D6CC2C2FDB76F34F6AA27A39E84F691778107BF7E441E2137FA6E9"
+    },
+    {
+      "path": "raw/regression04-launch.json",
+      "bytes": 1371,
+      "sha256": "9ECBF9CE61D43158D13CD8DC2508760BE19767AF884A13535DB511842091ABB0"
+    },
+    {
+      "path": "raw/regression04-stderr.txt.bytes.json",
+      "bytes": 162,
+      "sha256": "041439EFCAC80074BE33315221B07C93073C443EFFBFE830B7FEECE7F70C274D"
+    },
+    {
+      "path": "raw/regression04-stdout.txt.bytes.json",
+      "bytes": 295779,
+      "sha256": "0D8C2B5CABBBAC02C64E9472AD59D70687957FB84D8A2B4BAC18A04CD2462D96"
+    },
+    {
+      "path": "raw/regression04.txt.bytes.json",
+      "bytes": 295816,
+      "sha256": "00B0CE21F972414115AD0BC4A0B113CF436941442D155F04AF0DBAE5D91FAEFE"
+    },
+    {
+      "path": "raw/regression06/index.json",
+      "bytes": 20070,
+      "sha256": "489EADA1666D50476E5099BA8D063F6587AFA5CA30D9B1077F249515CD988C12"
+    },
+    {
+      "path": "raw/regression06/notes-training-core.json",
+      "bytes": 5005,
+      "sha256": "C94226A7660B9B6C108D1E95954E32D1D05DDDC35201220780E28147EA3104B9"
+    },
+    {
+      "path": "raw/regression06/notes-training-issued.json",
+      "bytes": 12264,
+      "sha256": "98CDBAE840C0415BD6998D0F69511A09B665B5F31C4477A3852397381FAFFD13"
+    },
+    {
+      "path": "raw/regression06/notes-training-mirror-core.json",
+      "bytes": 5005,
+      "sha256": "C94226A7660B9B6C108D1E95954E32D1D05DDDC35201220780E28147EA3104B9"
+    },
+    {
+      "path": "raw/regression06/notes-training-result.json",
+      "bytes": 1524,
+      "sha256": "7509995368BD2994116C28BE1C03DB22EA6C9432C8C7571BC3AA3BAC05942BE6"
+    },
+    {
+      "path": "raw/regression06/notes-training-trace.json",
+      "bytes": 2243,
+      "sha256": "64B7F4CCA04A03C9D364983E9B112E6F6744A640ADA41221622BC9F7FE747158"
+    },
+    {
+      "path": "raw/regression06/timing-0-0.json",
+      "bytes": 18016,
+      "sha256": "8DF8CCD8E419C2999C6AA1F764274F1F0C1C7EE2A41FCE4FF68C230AD3D6ADD7"
+    },
+    {
+      "path": "raw/regression06/timing-0-1.json",
+      "bytes": 18238,
+      "sha256": "48F05ACF8D9A2C9AB772CE8CCB0DF0A7FE4F0B38812D39B5EBAB3AB6D61EDCE8"
+    },
+    {
+      "path": "raw/regression06/timing-0-2.json",
+      "bytes": 18238,
+      "sha256": "1ED6A7E5046228A2E06875C2DB070C351EC992121A680E5F29B1568E4C74E108"
+    },
+    {
+      "path": "raw/regression06/timing-0-3.json",
+      "bytes": 18024,
+      "sha256": "2669FA1AB6AA1B288680053079597B063B1F0C65CBDA8E32BE3AA145BCC946CE"
+    },
+    {
+      "path": "raw/regression06/timing-0-4.json",
+      "bytes": 16916,
+      "sha256": "83389F79406428BA4769631A22404D8D00665B072B75CEB2194B07A4AF9FD388"
+    },
+    {
+      "path": "raw/regression06/timing-0-5.json",
+      "bytes": 16520,
+      "sha256": "D03B3D636E474E43ACCFFC0F1DC662EEA88E0523C5F3FB949AB3F16D64F98726"
+    },
+    {
+      "path": "raw/regression06/timing-1-0.json",
+      "bytes": 18060,
+      "sha256": "E7B27DE805B8299494CEF5D22472F829C22AF92755D86BDE7CBBF92A0100EDBC"
+    },
+    {
+      "path": "raw/regression06/timing-1-1.json",
+      "bytes": 18282,
+      "sha256": "25563119631B6C730AD798F4D054A596558D2047EEE0B256518A1A576D2EB417"
+    },
+    {
+      "path": "raw/regression06/timing-1-2.json",
+      "bytes": 18282,
+      "sha256": "172346F78B7ECD646DD446F21F48B94542F2C2F61DFB36A0D41AFA79BADDB94C"
+    },
+    {
+      "path": "raw/regression06/timing-1-3.json",
+      "bytes": 18068,
+      "sha256": "CD37A8673639FB507B8FBB80AA7406E33A90C948CD002A15776F5BF9618D9877"
+    },
+    {
+      "path": "raw/regression06/timing-1-4.json",
+      "bytes": 16960,
+      "sha256": "9B6B0CDD7BF8FA82BAE5483D627C52FBE228361162FE3CA892FA21C2323DA156"
+    },
+    {
+      "path": "raw/regression06/timing-1-5.json",
+      "bytes": 16564,
+      "sha256": "4BA3C68D405DE80ADC333E530289DF8868A7844A1CE20ED2EAB96B8D58D33D6E"
+    },
+    {
+      "path": "raw/regression06/timing-2-0.json",
+      "bytes": 18038,
+      "sha256": "9B05CC54557F53C22432066BC3FFDBA728DA46A6248DAC91461113A7116446B1"
+    },
+    {
+      "path": "raw/regression06/timing-2-1.json",
+      "bytes": 18260,
+      "sha256": "49F72F8903E2E2C434BFFD46F41969175EC3875D25240A9F82F0333B7897AD35"
+    },
+    {
+      "path": "raw/regression06/timing-2-2.json",
+      "bytes": 18260,
+      "sha256": "2B4ACDF9588D1EEA725D87F430E3AA45A660EB04EE907DAC31C050A02E378280"
+    },
+    {
+      "path": "raw/regression06/timing-2-3.json",
+      "bytes": 18046,
+      "sha256": "26F810A007AF4DBC252F8A3C8AD160C55CEBDFCFA4C1AB2E9C73538562F0AFE7"
+    },
+    {
+      "path": "raw/regression06/timing-2-4.json",
+      "bytes": 16938,
+      "sha256": "57AFEA97D9032F59D787466DE66A67977754B5500183AD0029BB03040ED0E744"
+    },
+    {
+      "path": "raw/regression06/timing-2-5.json",
+      "bytes": 16542,
+      "sha256": "288AC91D67E6F2423D681DC67B74EE825ADCB2EA7ADDB3B8B8B17422F1208B0B"
+    },
+    {
+      "path": "raw/regression06-exit.json",
+      "bytes": 94,
+      "sha256": "94F44710BD19EA2D3327D4D5634BD450D072B3D0015A18E336B48C6B1005ED20"
+    },
+    {
+      "path": "raw/regression06-launch.json",
+      "bytes": 1371,
+      "sha256": "DDE243A8545EBB37DF8C4B2445E89B98762977E0F25EFDF7F57F0128A5B1FA27"
+    },
+    {
+      "path": "raw/regression06-stderr.txt.bytes.json",
+      "bytes": 162,
+      "sha256": "A661649AEC4EE1E109B925269009A2504D0178F951F3F690756776A52176A5D8"
+    },
+    {
+      "path": "raw/regression06-stdout.txt.bytes.json",
+      "bytes": 293935,
+      "sha256": "9FE8C501828273202D7129BC45CB91342CC36342008DE517179938609497AA2D"
+    },
+    {
+      "path": "raw/regression06.txt.bytes.json",
+      "bytes": 293968,
+      "sha256": "5B8ADDD7911A614C04EBA5A4B23FA98C6334823D747F5530A4819D3FFC0397B8"
+    },
+    {
+      "path": "raw/review-helpers.json",
+      "bytes": 772,
+      "sha256": "7A1DBA8938F18D1261DD1B5182A2AE4F4E831CB04EEF2319E9F41E60640E9A63"
+    },
+    {
+      "path": "raw/worktree-config-sync.json",
+      "bytes": 346,
+      "sha256": "12D2DA3DD8134927FD3CEA47383C8F360C1117B4F1610C7B974F8E34EE1D1D25"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3771,
+      "sha256": "F0F7978BA3BFEF46BDE8698688BBCF0E6CF18A368BD026403F20B41DDC616AA7"
+    }
+  ],
+  "limitations": [
+    "Natural OS input, audible speakers and FPS NOT_RUN",
+    "No rewards, save, XP, equipment/cards or formula/AI algorithm changes",
+    "No human PvP balance verdict",
+    "Runtime binds exact source and DLL, later Git SHA bound by independent review"
+  ],
+  "logEncoding": "Raw build/process logs retained byte-for-byte as base64 JSON wrappers with originalName, bytes and SHA256; original files also remain external. Input logs remain text."
+}

@@ -8,7 +8,7 @@ void UDuelSceneComponent::EnsureBuildSelection()
 }
 bool UDuelSceneComponent::SelectBuild(int32 Index)
 {
-    if(!PC||PC->IsPaused()||IsRunning()||ExerciseMode>0||IsEditingStats())
+    if(!PC||PC->IsPaused()||IsRunning()||ExerciseMode>0||IsEditingStats()||bMagePractice)
     {Status=TEXT("Build locked - finish the round and select Free training");return false;}
     EnsureBuildSelection();
     if(Index<0||Index>=BuildCount()){Status=TEXT("Build unavailable - six focus builds remain available");return false;}

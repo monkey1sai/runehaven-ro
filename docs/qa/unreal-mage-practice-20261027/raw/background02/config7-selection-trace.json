@@ -1,0 +1,269 @@
+[
+	{
+		"at": 0,
+		"kind": "ai-toggle",
+		"actor": "enemy",
+		"enabled": true,
+		"style": "aggressive",
+		"mageStrategy": "recovery"
+	},
+	{
+		"at": 100,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 100,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 1,
+			"position": [
+				0,
+				500
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300,
+					"cost": 0,
+					"castMs": 0,
+					"effectMs": 0
+				},
+				"burst":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 100,
+					"castMs": 0,
+					"effectMs": 5000
+				},
+				"control":
+				{
+					"ready": true,
+					"rangeCm": 3000,
+					"cost": 150,
+					"castMs": 995,
+					"effectMs": 0
+				},
+				"fire":
+				{
+					"ready": true,
+					"rangeCm": 3000,
+					"cost": 200,
+					"castMs": 1493,
+					"effectMs": 0
+				},
+				"frost":
+				{
+					"ready": true,
+					"rangeCm": 3000,
+					"cost": 150,
+					"castMs": 1991,
+					"effectMs": 0
+				},
+				"guard":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 150,
+					"castMs": 0,
+					"effectMs": 0
+				},
+				"interrupt":
+				{
+					"ready": true,
+					"rangeCm": 3000,
+					"cost": 100,
+					"castMs": 0,
+					"effectMs": 0
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 0,
+					"castMs": 1792,
+					"effectMs": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0,
+					"castMs": 0,
+					"effectMs": 0
+				},
+				"shift":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 150,
+					"castMs": 0,
+					"effectMs": 0
+				}
+			},
+			"mageStrategy": "recovery",
+			"resource": 1029,
+			"burstUntil": 0,
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 1,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"reason": "enable-basic",
+		"perceivedAt": 100,
+		"due": 400,
+		"type": "auto",
+		"key": "",
+		"enabled": true,
+		"direction": [
+			0,
+			0
+		],
+		"at": 100,
+		"kind": "ai-plan",
+		"actor": "enemy",
+		"mageStrategy": "recovery",
+		"followupDelay": 400
+	},
+	{
+		"at": 200,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 200,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 1,
+			"position": [
+				0,
+				500
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300,
+					"cost": 0,
+					"castMs": 0,
+					"effectMs": 0
+				},
+				"burst":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 100,
+					"castMs": 0,
+					"effectMs": 5000
+				},
+				"control":
+				{
+					"ready": true,
+					"rangeCm": 3000,
+					"cost": 150,
+					"castMs": 995,
+					"effectMs": 0
+				},
+				"fire":
+				{
+					"ready": true,
+					"rangeCm": 3000,
+					"cost": 200,
+					"castMs": 1493,
+					"effectMs": 0
+				},
+				"frost":
+				{
+					"ready": true,
+					"rangeCm": 3000,
+					"cost": 150,
+					"castMs": 1991,
+					"effectMs": 0
+				},
+				"guard":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 150,
+					"castMs": 0,
+					"effectMs": 0
+				},
+				"interrupt":
+				{
+					"ready": true,
+					"rangeCm": 3000,
+					"cost": 100,
+					"castMs": 0,
+					"effectMs": 0
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0,
+					"cost": 0,
+					"castMs": 1792,
+					"effectMs": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 0,
+					"castMs": 0,
+					"effectMs": 0
+				},
+				"shift":
+				{
+					"ready": true,
+					"rangeCm": 0,
+					"cost": 150,
+					"castMs": 0,
+					"effectMs": 0
+				}
+			},
+			"mageStrategy": "recovery",
+			"resource": 1029,
+			"burstUntil": 0,
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 1,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	}
+]

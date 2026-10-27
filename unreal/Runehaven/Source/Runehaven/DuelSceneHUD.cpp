@@ -29,11 +29,17 @@ bool UDuelSceneComponent::HudClick(FVector2D Screen,FVector2D Size)
 {
     if(Size.X<=0||Size.Y<=0)return false;const DuelLayout::FLayout L(Size);const auto P=Screen/L.Scale;
     if(StatEditorClick(Screen,Size))return true;
+    if(!IsRunning()&&!IsEditingStats()&&!bShowSummary&&ExerciseMode==0&&FBox2D(FVector2D(24,152),FVector2D(540,246)).IsInsideOrOn(P))
+    {
+        if(P.Y<178)HandleKey(EKeys::M);
+        else if(bMagePractice&&P.Y<208){if(P.X<175)SelectMageMixed(0);else if(P.X<295)SelectMageMixed(1);else HandleKey(EKeys::G);}
+        return true;
+    }
     if(L.Exercise().IsInsideOrOn(P)){HandleKey(EKeys::F12);return true;}
     if(!IsRunning()&&L.Prepare().IsInsideOrOn(P))
     {
         if(ExerciseMode==0&&L.Summary().IsInsideOrOn(P)){HandleKey(EKeys::F1);return true;}
-        if(bShowSummary&&ExerciseMode==0){if(L.Button(3).IsInsideOrOn(P))HandleKey(EKeys::F3);return true;}
+        if(bShowSummary&&ExerciseMode==0){if(L.Button(3).IsInsideOrOn(P))HandleKey(EKeys::F3);else if(L.Button(0).IsInsideOrOn(P))HandleKey(EKeys::G);return true;}
         if(ExerciseMode==0&&L.Custom().IsInsideOrOn(P)){HandleKey(EKeys::C);return true;}
         const FKey Keys[]={EKeys::F4,EKeys::F5,EKeys::F7,EKeys::F3};
         EnsureBuildSelection();
@@ -92,13 +98,15 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     if(!IsRunning())
     {
       if(IsEditingStats())DrawStatEditor(HUD);
+      else if(bShowSummary&&ExerciseMode==0&&bShowNotes)DrawRoundNotes(HUD);
       else if(bShowSummary&&ExerciseMode==0)
       {
         const auto R=L.Prepare();Rect(R,Panel);Text(TEXT("TACTICAL ROUND NOTES"),R.Min.X+22,R.Min.Y+16,Gold,1.05);
         TSharedPtr<FJsonObject> Summary;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(FeedbackSnapshot()),Summary);
         const auto& Rounds=Summary->GetArrayField(TEXT("rounds"));
         Text(Summary->GetStringField(TEXT("comparison")),R.Min.X+22,R.Min.Y+45,Mint,.8);
-        Text(TEXT("Last two Free rounds / memory only. Visible effects + own resource; no build ranking."),R.Min.X+22,R.Min.Y+66,Muted,.7);
+        Text(TEXT("Last two training rounds / memory only. F1 closes notes before changing mage setup."),R.Min.X+22,R.Min.Y+66,Muted,.7);
+        const auto Page=L.Button(0);Rect(Page,FLinearColor(.08f,.2f,.2f));Text(TEXT("G  Key exchanges"),Page.Min.X+10,Page.Min.Y+9,Mint,.85);
         const auto Start=L.Button(3);Rect(Start,FLinearColor(.12f,.36f,.32f));Text(TEXT("F3  New round"),Start.Min.X+10,Start.Min.Y+9,Gold,.85);
         for(int32 I=0;I<Rounds.Num();++I)
         {
@@ -121,12 +129,12 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
       {
         EnsureBuildSelection();const auto R=L.Prepare();Rect(R,Panel);Text(Phase==TEXT("ready")?TEXT("PREPARE YOUR TRAINING"):TEXT("ROUND FINISHED"),R.Min.X+22,R.Min.Y+16,Gold,1.05);
         Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob+TEXT("    Base 20 / Job 10"),R.Min.X+22,R.Min.Y+44,FLinearColor::White,.82);
-        Text(ExerciseMode?FString(TEXT("Fixed INT exercise / stationary partner / F12 to change")):TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+68,Gold,.78);
-        if(ExerciseMode==0){const auto B=L.Custom();Rect(B,FLinearColor(.08f,.2f,.2f));Text(HasCustomStats()?TEXT("C  Edit CUSTOM stats"):TEXT("C  Custom stats"),B.Min.X+12,B.Min.Y+6,Gold,.78);}
+        Text(bMagePractice?TEXT("Mage duel / Aggressive Classic / enemy AI starts automatically"):ExerciseMode?FString(TEXT("Fixed INT exercise / stationary partner / F12 to change")):TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+68,Gold,.78);
+        if(ExerciseMode==0){const auto B=L.Custom();Rect(B,FLinearColor(.08f,.2f,.2f));Text(bMagePractice?TEXT("Fixed mixed build / B to switch"):HasCustomStats()?TEXT("C  Edit CUSTOM stats"):TEXT("C  Custom stats"),B.Min.X+12,B.Min.Y+6,bMagePractice?Muted:Gold,.72);}
         const TCHAR* Labels[]={TEXT("F4  Your class"),TEXT("F5  Partner"),TEXT("F7  Stat build"),TEXT("F3  Start")};
-        for(int32 I=0;I<4;++I){const auto B=L.Button(I);const bool Locked=ExerciseMode&&I<3;Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Locked?TEXT("Fixed setup"):Labels[I],B.Min.X+10,B.Min.Y+9,Locked?Muted:I==3?Gold:FLinearColor::White,.85);}
+        for(int32 I=0;I<4;++I){const auto B=L.Button(I);const bool Locked=(ExerciseMode||bMagePractice)&&I<3;Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Locked?TEXT("Fixed setup"):I==3&&bMagePractice&&Phase!=TEXT("ready")?TEXT("F3  Replay same setup"):Labels[I],B.Min.X+10,B.Min.Y+9,Locked?Muted:I==3?Gold:FLinearColor::White,.78);}
         const TCHAR* Names[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK"),TEXT("S/A/D"),TEXT("V/I/D"),TEXT("A/V/L")};
-        for(int32 I=0;I<BuildCount();++I){const auto B=L.Build(I);const bool Chosen=!HasCustomStats()&&I==Preset;Rect(B,Chosen?FLinearColor(.15f,.4f,.33f):FLinearColor(.08f,.14f,.16f));Text(Names[I],B.Min.X+12,B.Min.Y+5,ExerciseMode?Muted:Chosen?Gold:FLinearColor::White,.8);}
+        for(int32 I=0;I<BuildCount();++I){const auto B=L.Build(I);const bool Chosen=!HasCustomStats()&&I==Preset;Rect(B,Chosen?FLinearColor(.15f,.4f,.33f):FLinearColor(.08f,.14f,.16f));Text(Names[I],B.Min.X+12,B.Min.Y+5,(ExerciseMode||bMagePractice)?Muted:Chosen?Gold:FLinearColor::White,.8);}
         TSharedPtr<FJsonObject> Preview;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(BuildPreviewSnapshot()),Preview);
         if(Preview)
         {
@@ -140,7 +148,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
                 double Damage=0;for(const auto& E:K->GetArrayField(TEXT("effects")))if(E->AsObject()->GetStringField(TEXT("type"))==TEXT("damage"))Damage+=E->AsObject()->GetNumberField(TEXT("amount"));
                 const FString Line=FString::Printf(TEXT("%s %.0fms / cost %.0f%s"),*Key,K->GetNumberField(TEXT("castMs")),K->GetNumberField(TEXT("cost")),Key==TEXT("recover")?TEXT(""):*FString::Printf(TEXT(" / dmg %.1f  "),Damage));if(Key==TEXT("recover"))Recover=Line;else Main+=Line;}
             Text(Main,R.Min.X+22,R.Min.Y+250,FLinearColor::White,.72);Text(Recover+TEXT(" | damage before target / buffs; avoidance depends on opponent"),R.Min.X+22,R.Min.Y+268,Muted,.65);
-            if(!Exercise.Finished())Text(HasCustomStats()?FString(TEXT("CUSTOM / memory only. Preset or class change clears custom stats.")):BuildBook->Get(Preset)->Note,R.Min.X+22,R.Min.Y+286,Mint,.65);
+            if(!Exercise.Finished())Text(bMagePractice?TEXT("Mixed ")+FString(MageMixed?TEXT("B"):TEXT("A"))+TEXT(" / spent 135 of 139. Enemy stays INT 40; M returns to Free."):HasCustomStats()?FString(TEXT("CUSTOM / memory only. Preset or class change clears custom stats.")):BuildBook->Get(Preset)->Note,R.Min.X+22,R.Min.Y+286,Mint,.65);
         }
         else Text(TEXT("Preview unavailable: ")+BuildError+TEXT(". Six legacy focus builds remain."),R.Min.X+22,R.Min.Y+194,Gold,.7);
         const auto& Recent=Exercise.Recent();if(Exercise.Finished()&&Recent.Num()>1)Text(Recent[Recent.Num()-2],R.Min.X+22,R.Min.Y+286,Mint,.65);
@@ -148,6 +156,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
         if(Exercise.Finished())Text(FString::Printf(TEXT("Result at %.2fs | F3 replay / F12 choose exercise"),Exercise.CompletedAt()/1000.0),R.Min.X+420,R.Min.Y+16,Mint,.72);
       }
       if(!IsEditingStats()&&ExerciseMode==0&&FeedbackHistory.Count()>0){const auto B=L.Summary();Rect(B,FLinearColor(.08f,.2f,.2f));Text(FString::Printf(TEXT("F1  %s (%d/2)"),bShowSummary?TEXT("Close notes"):TEXT("Round notes"),FeedbackHistory.Count()),B.Min.X+12,B.Min.Y+7,Gold,.78);}
+      if(!IsEditingStats()&&!bShowSummary&&ExerciseMode==0)DrawMagePractice(HUD);
     }
     else
     {

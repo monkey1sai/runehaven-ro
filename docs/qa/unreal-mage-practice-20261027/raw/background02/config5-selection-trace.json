@@ -1,0 +1,200 @@
+[
+	{
+		"at": 0,
+		"kind": "ai-toggle",
+		"actor": "enemy",
+		"enabled": true,
+		"style": "aggressive"
+	},
+	{
+		"at": 100,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 100,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 1,
+			"position": [
+				0,
+				500
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": true,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": true,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": true,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": true,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": true,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 1,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	},
+	{
+		"reason": "enable-basic",
+		"perceivedAt": 100,
+		"due": 400,
+		"type": "auto",
+		"key": "",
+		"enabled": true,
+		"direction": [
+			0,
+			0
+		],
+		"at": 100,
+		"kind": "ai-plan",
+		"actor": "enemy"
+	},
+	{
+		"at": 200,
+		"kind": "ai-observe",
+		"actor": "enemy",
+		"observation":
+		{
+			"now": 200,
+			"sword": false,
+			"controlled": false,
+			"auto": false,
+			"healthRatio": 1,
+			"resourceRatio": 1,
+			"position": [
+				0,
+				500
+			],
+			"direction": [
+				0,
+				0
+			],
+			"cast": null,
+			"skills":
+			{
+				"basic":
+				{
+					"ready": true,
+					"rangeCm": 300
+				},
+				"burst":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"control":
+				{
+					"ready": true,
+					"rangeCm": 3000
+				},
+				"fire":
+				{
+					"ready": true,
+					"rangeCm": 3000
+				},
+				"frost":
+				{
+					"ready": true,
+					"rangeCm": 3000
+				},
+				"guard":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"interrupt":
+				{
+					"ready": true,
+					"rangeCm": 3000
+				},
+				"recover":
+				{
+					"ready": false,
+					"rangeCm": 0
+				},
+				"release":
+				{
+					"ready": true,
+					"rangeCm": 0
+				},
+				"shift":
+				{
+					"ready": true,
+					"rangeCm": 0
+				}
+			},
+			"enemy":
+			{
+				"position": [
+					0,
+					-300
+				],
+				"healthRatio": 1,
+				"controlled": false,
+				"burst": false,
+				"guard": false,
+				"cast": null
+			}
+		}
+	}
+]

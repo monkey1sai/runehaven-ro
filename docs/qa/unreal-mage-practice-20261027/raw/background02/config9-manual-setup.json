@@ -1,0 +1,8 @@
+{
+	"enabled": true,
+	"mixed": "custom-b",
+	"strategy": "combined",
+	"hint": "All three rules. A cleaner burst does not guarantee a win.",
+	"available": true,
+	"enemyBuild": "INT40"
+}

@@ -1,0 +1,88 @@
+{
+	"version": "RH-MAGE-NOTES-v1",
+	"context":
+	{
+	},
+	"outcome": "stopped",
+	"durationMs": 18000,
+	"valid": true,
+	"metrics":
+	{
+		"interrupts": 1,
+		"emptyInterrupts": 0,
+		"recoveries": 1,
+		"recoveryCancelled": 1,
+		"burstMainLaunches": 1,
+		"unfilledBursts": 0
+	},
+	"burstWindows": [
+		{
+			"at": 0,
+			"until": 5000,
+			"mainLaunches": 1
+		}
+	],
+	"events": [
+		{
+			"index": 1,
+			"at": 0,
+			"actor": "player",
+			"key": "burst",
+			"kind": "burst-launched"
+		},
+		{
+			"index": 4,
+			"at": 1951,
+			"actor": "player",
+			"key": "frost",
+			"kind": "main-launched"
+		},
+		{
+			"index": 5,
+			"at": 1951,
+			"actor": "player",
+			"key": "frost",
+			"kind": "damage",
+			"detail": "314"
+		},
+		{
+			"index": 10,
+			"at": 2000,
+			"actor": "player",
+			"key": "interrupt",
+			"kind": "interrupted"
+		},
+		{
+			"index": 14,
+			"at": 5756,
+			"actor": "player",
+			"key": "recover",
+			"kind": "recovery-completed",
+			"detail": "350"
+		},
+		{
+			"index": 19,
+			"at": 14000,
+			"actor": "player",
+			"key": "recover",
+			"kind": "recovery-cancelled",
+			"detail": "manual"
+		},
+		{
+			"index": 23,
+			"at": 16000,
+			"actor": "player",
+			"key": "frost",
+			"kind": "cast-cancelled",
+			"detail": "interrupt"
+		},
+		{
+			"index": 24,
+			"at": 16000,
+			"actor": "enemy",
+			"key": "",
+			"kind": "interrupted"
+		}
+	],
+	"scope": "Observed chronological exchanges only; hidden enemy events omitted. No causal verdict or build ranking."
+}

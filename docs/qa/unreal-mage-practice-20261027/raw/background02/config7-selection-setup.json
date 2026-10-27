@@ -1,0 +1,8 @@
+{
+	"enabled": true,
+	"mixed": "custom-b",
+	"strategy": "recovery",
+	"hint": "Recover earlier in observed safe gaps. Safety is not guaranteed.",
+	"available": true,
+	"enemyBuild": "INT40"
+}

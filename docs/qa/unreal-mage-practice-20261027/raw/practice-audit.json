@@ -1,0 +1,124 @@
+{
+  "status": "PASS",
+  "configurations": 10,
+  "rows": [
+    {
+      "config": 0,
+      "mixed": "custom-a",
+      "strategy": "control",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 1,
+      "mixed": "custom-a",
+      "strategy": "reserve",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 2,
+      "mixed": "custom-a",
+      "strategy": "recovery",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 3,
+      "mixed": "custom-a",
+      "strategy": "followup",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 4,
+      "mixed": "custom-a",
+      "strategy": "combined",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 5,
+      "mixed": "custom-b",
+      "strategy": "control",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 6,
+      "mixed": "custom-b",
+      "strategy": "reserve",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 7,
+      "mixed": "custom-b",
+      "strategy": "recovery",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 8,
+      "mixed": "custom-b",
+      "strategy": "followup",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    },
+    {
+      "config": 9,
+      "mixed": "custom-b",
+      "strategy": "combined",
+      "enemyBuild": "INT40",
+      "notesValid": true,
+      "enemyEnabled": true,
+      "playerAiEnabled": false
+    }
+  ],
+  "manualMetrics": {
+    "interrupts": 1,
+    "emptyInterrupts": 0,
+    "recoveries": 1,
+    "recoveryCancelled": 0,
+    "burstMainLaunches": 0,
+    "unfilledBursts": 1
+  },
+  "matchedTimelineIndexes": [
+    1,
+    10,
+    11,
+    21,
+    26,
+    27,
+    28,
+    33,
+    37
+  ],
+  "method": "Recomputed directly from exported core/trace/issued/notes; this is primary deterministic audit, independent reviewer must verify separately.",
+  "dllSha256": "F5D136B02C436E1CA25F50B0E5CFA5D7182E995A93EB384A54DA1AF8FABC260B",
+  "fixture": "Explicit arena positioning plus actual player movement/skills; no HP/resource/CD/RNG/result writes",
+  "limitations": [
+    "No natural OS input",
+    "No speaker listening",
+    "No FPS",
+    "No causal verdict or build ranking"
+  ]
+}

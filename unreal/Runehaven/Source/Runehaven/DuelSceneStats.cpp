@@ -22,7 +22,7 @@ TSharedPtr<FJsonObject> Parse(const FString& S){TSharedPtr<FJsonObject> O;FJsonS
 }
 bool UDuelSceneComponent::OpenStatEditor()
 {
-    if(!PC||PC->IsPaused()||IsRunning()||ExerciseMode>0||IsEditingStats())
+    if(!PC||PC->IsPaused()||IsRunning()||ExerciseMode>0||IsEditingStats()||bMagePractice)
     {Status=TEXT("Custom stats require Free training between rounds");return false;}
     const auto Seed=CustomProfile?CustomProfile:BuildBook?BuildBook->Profile(PlayerJob,Preset):nullptr;
     FString Error;StatDraft=FDuelStatDraft::Begin(ProfileRules,Seed,Error);

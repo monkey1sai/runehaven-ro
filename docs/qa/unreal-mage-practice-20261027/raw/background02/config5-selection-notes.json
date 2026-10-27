@@ -1,0 +1,114 @@
+{
+	"rounds": [
+		{
+			"version": "RH-MAGE-NOTES-v1",
+			"context":
+			{
+				"playerJob": "magician",
+				"enemyJob": "magician",
+				"style": "aggressive",
+				"build": "custom",
+				"mode": "mage-duel",
+				"mageStrategy": "combined",
+				"mixed": "custom-a",
+				"enemyBuild": "INT40",
+				"rules": "RH-UE-RULES-2A-v1",
+				"attack": "RH-UE-ATTACK-v2",
+				"policy": "RH-UE-TACTICS-v1",
+				"seed": 1,
+				"limitMs": 120000,
+				"stepMs": 20,
+				"stallMs": 250,
+				"visionCm": 3000,
+				"shiftCm": 400,
+				"drillMs": 4000,
+				"map": "ForestEdge",
+				"playerSpawn": "X=0.000 Y=-300.000 Z=100.000",
+				"enemySpawn": "X=0.000 Y=500.000 Z=100.000",
+				"pillar": "350.000000,100.000000,150.000000|0.000000,0.000000,-0.000000|1.600000,1.600000,3.000000",
+				"playerActualSpawn":
+				{
+					"x": 0,
+					"y": -300,
+					"z": 100
+				},
+				"enemyActualSpawn":
+				{
+					"x": 0,
+					"y": 500,
+					"z": 100
+				}
+			},
+			"outcome": "stopped",
+			"durationMs": 291,
+			"valid": true,
+			"metrics":
+			{
+				"interrupts": 0,
+				"emptyInterrupts": 0,
+				"recoveries": 0,
+				"recoveryCancelled": 0,
+				"burstMainLaunches": 0,
+				"unfilledBursts": 0
+			},
+			"burstWindows": [],
+			"events": [],
+			"scope": "Observed chronological exchanges only; hidden enemy events omitted. No causal verdict or build ranking."
+		},
+		{
+			"version": "RH-MAGE-NOTES-v1",
+			"context":
+			{
+				"playerJob": "magician",
+				"enemyJob": "magician",
+				"style": "aggressive",
+				"build": "custom",
+				"mode": "mage-duel",
+				"mageStrategy": "control",
+				"mixed": "custom-b",
+				"enemyBuild": "INT40",
+				"rules": "RH-UE-RULES-2A-v1",
+				"attack": "RH-UE-ATTACK-v2",
+				"policy": "RH-UE-TACTICS-v1",
+				"seed": 1,
+				"limitMs": 120000,
+				"stepMs": 20,
+				"stallMs": 250,
+				"visionCm": 3000,
+				"shiftCm": 400,
+				"drillMs": 4000,
+				"map": "ForestEdge",
+				"playerSpawn": "X=0.000 Y=-300.000 Z=100.000",
+				"enemySpawn": "X=0.000 Y=500.000 Z=100.000",
+				"pillar": "350.000000,100.000000,150.000000|0.000000,0.000000,-0.000000|1.600000,1.600000,3.000000",
+				"playerActualSpawn":
+				{
+					"x": 0,
+					"y": -300,
+					"z": 100
+				},
+				"enemyActualSpawn":
+				{
+					"x": 0,
+					"y": 500,
+					"z": 100
+				}
+			},
+			"outcome": "stopped",
+			"durationMs": 291,
+			"valid": true,
+			"metrics":
+			{
+				"interrupts": 0,
+				"emptyInterrupts": 0,
+				"recoveries": 0,
+				"recoveryCancelled": 0,
+				"burstMainLaunches": 0,
+				"unfilledBursts": 0
+			},
+			"burstWindows": [],
+			"events": [],
+			"scope": "Observed chronological exchanges only; hidden enemy events omitted. No causal verdict or build ranking."
+		}
+	]
+}
