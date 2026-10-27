@@ -1,0 +1,26 @@
+{
+  "pid": 67904,
+  "startedAt": "2026-10-27T07:18:24.029Z",
+  "exe": "D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "arguments": [
+    "D:\\agyGame\\.worktrees\\mage-window-balance-20261027\\unreal\\Runehaven\\Runehaven.uproject",
+    "/Game/Forest/Maps/ForestEdge",
+    "-game",
+    "-unattended",
+    "-nosplash",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-ddc=InstalledNoZenLocalFallback",
+    "-LocalDataCachePath=D:\\agyGame\\.local\\mage-window-delivery-20261027\\ddc",
+    "-nullrhi",
+    "-nosound",
+    "-ExecCmds=Automation RunTests Runehaven.Rules+Runehaven.AI+Runehaven.Exercise+Runehaven.Comparison.Contracts+Runehaven.Comparison.Geometry+Runehaven.Builds+Runehaven.Feedback+Runehaven.Stats+Runehaven.Balance.Contracts",
+    "-TestExit=Automation Test Queue Empty",
+    "-ReportExportPath=D:\\agyGame\\.local\\mage-window-delivery-20261027\\regression01",
+    "-abslog=D:\\agyGame\\.local\\mage-window-delivery-20261027\\regression01.txt"
+  ],
+  "dllSha256": "671EED9418CEBA81434CC4159F30257DE08AAB81373A10CC87DD25A31772081E",
+  "invocation": "Node MCP direct native process",
+  "acceptanceMode": "background nullrhi deterministic tests",
+  "foregroundActivationRequested": false
+}

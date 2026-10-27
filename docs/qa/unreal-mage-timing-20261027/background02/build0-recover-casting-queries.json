@@ -1,0 +1,72 @@
+[
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/burst",
+		"targetId": "player",
+		"at": 300,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/burst",
+		"targetId": "player",
+		"at": 300,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 560,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 560,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 580,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 600,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 620,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 640,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 660,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 680,
+		"reason": null
+	}
+]

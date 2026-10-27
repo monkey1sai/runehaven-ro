@@ -130,7 +130,7 @@ class FComparisonRun : public IAutomationLatentCommand
 {
     using Obj=Comparison::Obj;using Val=Comparison::Val;
 public:
-    explicit FComparisonRun(FAutomationTestBase* T,bool Long=false,bool Pressure=false,int32 Baseline=1,bool Diagnose=false,bool Custom=false):Test(T),LongRun(Long),PressureRun(Pressure),DiagnosticRun(Diagnose),CustomRun(Custom),BaselinePolicy(Baseline){}
+    explicit FComparisonRun(FAutomationTestBase* T,bool Long=false,bool Pressure=false,int32 Baseline=1,bool Diagnose=false,bool Custom=false,bool MageTiming=false):Test(T),LongRun(Long),PressureRun(Pressure),DiagnosticRun(Diagnose),CustomRun(Custom),MageTimingRun(MageTiming),BaselinePolicy(Baseline){}
     bool Update()override
     {
         using namespace Comparison;
@@ -157,7 +157,7 @@ public:
                 const int64 Duration=int64(Config->GetNumberField(TEXT("durationMs")));const auto Style=EDuelStyle(int32(C->GetNumberField(TEXT("styleIndex"))));
                 const bool MageEnemy=PressureRun&&C->GetStringField(TEXT("mageActor"))==TEXT("enemy");
                 for(auto* Session:{X.Get(),Y.Get()}){OK&=Session->SetAI(TEXT("player"),MageEnemy?Style:EDuelStyle::Aggressive,Tactics,true);OK&=Session->SetAI(TEXT("enemy"),MageEnemy?EDuelStyle::Aggressive:Style,Tactics,true);}
-                if(DiagnosticRun)AttachProbe(*X,C->GetStringField(TEXT("mageActor")),Samples);
+                if(DiagnosticRun||MageTimingRun)AttachProbe(*X,MageTimingRun?FString(TEXT("player")):C->GetStringField(TEXT("mageActor")),Samples);
                 FString ErrorX,ErrorY;const bool RunX=X->AdvanceTo(Duration,ErrorX);bool RunY=true;for(int64 Time=137;Time<Duration&&!Y->Ended();Time+=137)if(!Y->AdvanceTo(Time,ErrorY)){RunY=false;break;}if(RunY)RunY=Y->AdvanceTo(Duration,ErrorY);OK&=RunX&&RunY;
                 const auto Core=X->Core().Snapshot(),Trace=X->Trace(),Rng=X->RngSnapshot(),AttackTrace=X->AttackTrace(),Eligibility=X->Core().EligibilityTrace();
                 const bool Replay=Core==Y->Core().Snapshot()&&Trace==Y->Trace()&&Rng==Y->RngSnapshot()&&AttackTrace==Y->AttackTrace()&&Eligibility==Y->Core().EligibilityTrace()&&A.P.OrderIndependentCompareEqual(B.P);
@@ -165,7 +165,7 @@ public:
                 if(!OK){Error=!RunX||!RunY?TEXT("advance-failed"):!Replay?TEXT("replay-mismatch"):!X->Fault().IsEmpty()||!Y->Fault().IsEmpty()?TEXT("training-fault"):TEXT("ai-enable-failed");Result->SetObjectField(TEXT("leftFailure"),Evidence(*X,A,ErrorX));Result->SetObjectField(TEXT("rightFailure"),Evidence(*Y,B,ErrorY));}
                 const auto CoreView=Parse(Core);Result->SetObjectField(TEXT("core"),CoreView);Result->SetObjectField(TEXT("rng"),Parse(Rng));Array(Result,TEXT("training"),Trace);Array(Result,TEXT("attack"),AttackTrace);Array(Result,TEXT("eligibility"),Eligibility);
                 auto Positions=MakeShared<FJsonObject>();for(const auto& P:A.P)Positions->SetArrayField(P.Key,Point(P.Value));Result->SetObjectField(TEXT("finalPositions"),Positions);
-                if(DiagnosticRun)Result->SetArrayField(TEXT("diagnostics"),Samples);
+                if(DiagnosticRun||MageTimingRun)Result->SetArrayField(TEXT("diagnostics"),Samples);
                 auto Metrics=MakeShared<FJsonObject>();auto Counts=MakeShared<FJsonObject>();
                 for(const FString Id:{TEXT("player"),TEXT("enemy")})
                 {auto M=MakeShared<FJsonObject>();const auto Actor=X->Actor(Id);M->SetNumberField(TEXT("health"),Actor->GetNumberField(TEXT("health")));M->SetNumberField(TEXT("resource"),Actor->GetNumberField(TEXT("resource")));M->SetNumberField(TEXT("damageDealt"),0);M->SetNumberField(TEXT("damageTaken"),0);M->SetNumberField(TEXT("resourceRestored"),0);Metrics->SetObjectField(Id,M);}
@@ -184,7 +184,7 @@ public:
         if(Index%12==0)UE_LOG(LogTemp,Display,TEXT("Duel comparison %d / %d"),Index,Cases.Num());return false;
     }
 private:
-    int32 Expected()const{return CustomRun?360:DiagnosticRun?72:PressureRun?144:396;}
+    int32 Expected()const{return MageTimingRun?108:CustomRun?360:DiagnosticRun?72:PressureRun?144:396;}
     void AttachProbe(FDuelTraining& Session,const FString& Mage,TArray<Val>& Samples)
     {
         // Evidence only. Never feed eligibility, geometry or the sink back into the brain.
@@ -214,12 +214,12 @@ private:
         using namespace Comparison;FString Error;Catalog=Load(TEXT("catalog.json"));Attack=Load(TEXT("attack-v2.json"));const auto TacticsText=Load(TEXT("tactics-v1.json"));Config=Parse(Load(CustomRun?TEXT("custom-comparison-v1.json"):LongRun?TEXT("comparison-long-v1.json"):TEXT("comparison-v1.json")));Book=FDuelRuleBook::Load(Catalog,Error);Tactics=FDuelTactics::Load(TacticsText,Error);
         if(!Book||!Tactics||!(CustomRun?FixedCustomConfig(Config):LongRun?FixedLongConfig(Config):FixedConfig(Config))){Test->AddError(TEXT("Comparison inputs invalid or unsupported version: ")+Error);return false;}
         BaselineTactics=Tactics;if(PressureRun){BaselineTactics=FDuelTactics::Load(Load(*FString::Printf(TEXT("tactics-v%d.json"),BaselinePolicy)),Error);PressureTactics=DiagnosticRun?BaselineTactics:FDuelTactics::Load(Load(*FString::Printf(TEXT("tactics-v%d.json"),BaselinePolicy+1)),Error);if(!BaselineTactics||!PressureTactics||!PressureTactics->PressurePolicy()){Test->AddError(TEXT("Pressure data invalid"));return false;}}
-        Out=FPaths::ProjectSavedDir()/(CustomRun?TEXT("CustomComparisons"):DiagnosticRun?TEXT("CounterDiagnostics"):PressureRun?TEXT("PressureComparisons"):LongRun?TEXT("LongComparisons"):TEXT("Comparisons"))/(FDateTime::UtcNow().ToString(TEXT("%Y%m%d-%H%M%S"))+TEXT("-")+FGuid::NewGuid().ToString(EGuidFormats::Digits));IFileManager::Get().MakeDirectory(*(Out/TEXT("cases")),true);
+        Out=FPaths::ProjectSavedDir()/(MageTimingRun?TEXT("MageTiming"):CustomRun?TEXT("CustomComparisons"):DiagnosticRun?TEXT("CounterDiagnostics"):PressureRun?TEXT("PressureComparisons"):LongRun?TEXT("LongComparisons"):TEXT("Comparisons"))/(FDateTime::UtcNow().ToString(TEXT("%Y%m%d-%H%M%S"))+TEXT("-")+FGuid::NewGuid().ToString(EGuidFormats::Digits));IFileManager::Get().MakeDirectory(*(Out/TEXT("cases")),true);
         const auto Jobs=Config->GetArrayField(TEXT("jobs")),Styles=Config->GetArrayField(TEXT("styles"));TSet<FString> Ids;
         auto Input=[&](const FString& Job,const TArray<Val>& Values){auto O=MakeShared<FJsonObject>(),Stats=MakeShared<FJsonObject>();O->SetStringField(TEXT("job"),Job);for(int I=0;I<6;++I)Stats->SetNumberField(Config->GetArrayField(TEXT("statsOrder"))[I]->AsString(),Values[I]->AsNumber());O->SetObjectField(TEXT("stats"),Stats);return O;};
         auto Group=[&](const FString& Name,const TArray<Val>& Presets,uint32 Seed,bool SwapSpawns,const FString& OnlyJob=TEXT(""))
         {for(const auto& PV:Presets)for(int SI=0;SI<Styles.Num();++SI)for(const auto& PJ:Jobs)for(const auto& EJ:Jobs)
-            {if(!OnlyJob.IsEmpty()&&PJ->AsString()!=OnlyJob)continue;const auto P=PV->AsObject();auto C=MakeShared<FJsonObject>();const auto Id=FString::Printf(TEXT("%s-%s-%s-%s-%s-%u"),*Name,*P->GetStringField(TEXT("id")),*PJ->AsString(),*EJ->AsString(),*Styles[SI]->AsString(),Seed);
+            {if(!OnlyJob.IsEmpty()&&PJ->AsString()!=OnlyJob)continue;const auto P=PV->AsObject();if(MageTimingRun&&(PJ->AsString()!=TEXT("magician")||(P->GetStringField(TEXT("id"))!=TEXT("baseline")&&P->GetStringField(TEXT("id"))!=TEXT("custom-a")&&P->GetStringField(TEXT("id"))!=TEXT("custom-b"))))continue;auto C=MakeShared<FJsonObject>();const auto Id=FString::Printf(TEXT("%s-%s-%s-%s-%s-%u"),*Name,*P->GetStringField(TEXT("id")),*PJ->AsString(),*EJ->AsString(),*Styles[SI]->AsString(),Seed);
                 if(Ids.Contains(Id))Test->AddError(TEXT("Duplicate caseId"));Ids.Add(Id);C->SetStringField(TEXT("caseId"),Id);C->SetStringField(TEXT("group"),Name);C->SetStringField(TEXT("preset"),P->GetStringField(TEXT("id")));C->SetStringField(TEXT("enemyStyle"),Styles[SI]->AsString());C->SetNumberField(TEXT("styleIndex"),SI);C->SetNumberField(TEXT("seed"),Seed);C->SetBoolField(TEXT("swappedSpawns"),SwapSpawns);
                 C->SetObjectField(TEXT("playerInput"),Input(PJ->AsString(),P->GetArrayField(TEXT("stats"))));const auto EnemyPreset=Config->GetArrayField(TEXT("concentrated"))[EJ->AsString()==TEXT("swordsman")?0:3]->AsObject();C->SetObjectField(TEXT("enemyInput"),Input(EJ->AsString(),EnemyPreset->GetArrayField(TEXT("stats"))));Cases.Add(C);}};
         if(CustomRun)
@@ -238,6 +238,7 @@ private:
         else{const uint32 Seed=uint32(Config->GetNumberField(TEXT("baselineSeed")));Group(TEXT("baseline"),Config->GetArrayField(TEXT("concentrated")),Seed,false);Group(TEXT("mixed"),Config->GetArrayField(TEXT("mixed")),Seed,false);Group(TEXT("swapped-spawns"),Config->GetArrayField(TEXT("concentrated")),Seed,true);for(const auto& V:Config->GetArrayField(TEXT("extraSeeds")))Group(TEXT("extra-seed"),Config->GetArrayField(TEXT("concentrated")),uint32(V->AsNumber()),false);}
         if(Cases.Num()!=Expected()||Ids.Num()!=Cases.Num()){Test->AddError(TEXT("Expected fixed unique case inventory"));return false;}
         auto Header=MakeShared<FJsonObject>();Header->SetObjectField(TEXT("comparison"),Config);Header->SetObjectField(TEXT("tactics"),Parse(TacticsText));Header->SetObjectField(TEXT("catalog"),Parse(Catalog));Header->SetObjectField(TEXT("attack"),Parse(Attack));Header->SetStringField(TEXT("engine"),FEngineVersion::Current().ToString());Header->SetStringField(TEXT("playerStyle"),TEXT("aggressive"));Header->SetStringField(TEXT("enemyFocus"),TEXT("swordsman=str40, magician=int40; other stats=1"));Header->SetStringField(TEXT("ordering"),TEXT("player then enemy; spawn swap changes positions only"));Header->SetStringField(TEXT("replayClaim"),TEXT("Same implementation with 137ms chunks: determinism only, not independent oracle"));
+        if(MageTimingRun){Header->SetStringField(TEXT("experimentVersion"),TEXT("RH-UE-MAGE-TIMING-v1"));Header->SetNumberField(TEXT("expectedBouts"),108);Header->SetStringField(TEXT("probeContract"),TEXT("Existing read-only probe on player; replay has no probe. Historical custom inputs unchanged."));}
         TArray<Val> Sources;auto Files=SourceFiles();if(CustomRun)Files.Add(FPaths::ProjectDir()/TEXT("SourceData/custom-comparison-v1.json"));
         if(PressureRun){const int32 LastPolicy=DiagnosticRun?BaselinePolicy:BaselinePolicy+1;Header->SetStringField(TEXT("experimentVersion"),FString::Printf(TEXT("RH-UE-MAGE-PRESSURE-COMPARE-v%d"),BaselinePolicy));Header->SetNumberField(TEXT("expectedBouts"),Expected());Header->SetObjectField(TEXT("pressureTactics"),Parse(Load(*FString::Printf(TEXT("tactics-v%d.json"),LastPolicy))));Header->SetObjectField(TEXT("tactics"),Parse(Load(*FString::Printf(TEXT("tactics-v%d.json"),BaselinePolicy))));Header->SetStringField(TEXT("ordering"),TEXT("player then enemy; mage swaps actor ID and spawn between seats"));Header->SetStringField(TEXT("playerStyle"),TEXT("mage=aggressive; sword=case style"));for(int Policy=2;Policy<=LastPolicy;++Policy)Files.Add(FPaths::ProjectDir()/FString::Printf(TEXT("SourceData/tactics-v%d.json"),Policy));}
         if(DiagnosticRun){Header->SetStringField(TEXT("experimentVersion"),TEXT("RH-UE-COUNTER-DIAG-v1"));Header->SetNumberField(TEXT("expectedBouts"),72);Header->SetObjectField(TEXT("pressureTactics"),Parse(Load(TEXT("tactics-v4.json"))));Header->SetStringField(TEXT("probeContract"),TEXT("Counts are existing items; pre-decision follows ai-observe, before Tick. First reasons only; hidden admission UNKNOWN. Diagnostic sink never changes decisions."));}
@@ -245,7 +246,7 @@ private:
         for(auto File:Files){const auto Digest=Hash(File);if(Digest.IsEmpty()){Test->AddError(TEXT("Hash unavailable: ")+File);return false;}auto S=MakeShared<FJsonObject>();FPaths::MakePathRelativeTo(File,*FPaths::ProjectDir());S->SetStringField(TEXT("path"),File);S->SetStringField(TEXT("sha256"),Digest);Sources.Add(MakeShared<FJsonValueObject>(S));}Header->SetArrayField(TEXT("sources"),Sources);
         TArray<Val> Inventory;for(const auto& C:Cases)Inventory.Add(MakeShared<FJsonValueObject>(C));Header->SetArrayField(TEXT("inventory"),Inventory);if(!Save(Header,TEXT("header.json")))return false;Test->AddInfo(TEXT("Comparison output: ")+Out);return true;
     }
-    FAutomationTestBase* Test;bool LongRun=false,PressureRun=false,DiagnosticRun=false,CustomRun=false,Initialized=false;int32 BaselinePolicy=1,Index=0;FString Out,Catalog,Attack;Obj Config;TSharedPtr<const FDuelRuleBook> Book;TSharedPtr<const FDuelTactics> Tactics,BaselineTactics,PressureTactics;TArray<Obj> Cases;TArray<Val> Summaries;
+    FAutomationTestBase* Test;bool LongRun=false,PressureRun=false,DiagnosticRun=false,CustomRun=false,MageTimingRun=false,Initialized=false;int32 BaselinePolicy=1,Index=0;FString Out,Catalog,Attack;Obj Config;TSharedPtr<const FDuelRuleBook> Book;TSharedPtr<const FDuelTactics> Tactics,BaselineTactics,PressureTactics;TArray<Obj> Cases;TArray<Val> Summaries;
 };
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FComparisonMatrix,"Runehaven.Comparison.Matrix396",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
 bool FComparisonMatrix::RunTest(const FString&){AddCommand(new FComparisonRun(this));return true;}
@@ -261,6 +262,8 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCounterDiagnosisMatrix,"Runehaven.Comparison.C
 bool FCounterDiagnosisMatrix::RunTest(const FString&){AddCommand(new FComparisonRun(this,true,true,4,true));return true;}
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCustomBalanceMatrix,"Runehaven.Comparison.CustomMatrix360",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
 bool FCustomBalanceMatrix::RunTest(const FString&){AddCommand(new FComparisonRun(this,true,false,1,false,true));return true;}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FMageTimingMatrix,"Runehaven.Comparison.MageTiming108",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FMageTimingMatrix::RunTest(const FString&){AddCommand(new FComparisonRun(this,true,false,1,false,true,true));return true;}
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FCustomBalanceContracts,"Runehaven.Balance.Contracts",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
 bool FCustomBalanceContracts::RunTest(const FString&)
 {

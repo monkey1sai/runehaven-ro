@@ -36,6 +36,14 @@ test('sample audit rejects wrong sequence, pre-debit data, hidden geometry and m
   const b=sampleFixture();mutate(b);assert.throws(()=>auditSamples(b));
  }
 });
+
+test('Classic opt-in binds ratio to independently reduced resource without relaxing v4',()=>{
+ const b=sampleFixture(),o=b.training[0].observation;delete o.resource;o.resourceRatio=0.25;
+ assert.equal(auditSamples(b,{classicResourceRatio:true}).length,2);assert.throws(()=>auditSamples(b));
+ const bad=structuredClone(b);bad.training[0].observation.resourceRatio=0.5;assert.throws(()=>auditSamples(bad,{classicResourceRatio:true}));
+ const mixed=structuredClone(b);mixed.training[0].observation.policy='RH-UE-TACTICS-v4';assert.throws(()=>auditSamples(mixed,{classicResourceRatio:true}));
+ const absolute=sampleFixture();assert.throws(()=>auditSamples(absolute,{classicResourceRatio:true}));
+});
 test('non-basic post-command and AI boundary completeness reject missing, duplicate and same-ms misbinding',()=>{
  const make=()=>{const b=sampleFixture();b.training.push({at:100,kind:'command',actor:'player',type:'move',key:'',result:{ok:true}});
   b.diagnostics[1].trainingCount=2;b.diagnostics.splice(1,0,{...b.diagnostics[1],phase:'post-command'});b.diagnostics.forEach((s,i)=>s.sequence=i);return b;};

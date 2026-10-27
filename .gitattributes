@@ -135,3 +135,7 @@ docs/qa/unreal-custom-stats-20261027/**/*.png filter=lfs diff=lfs merge=lfs -tex
 # Frozen equal-cost comparison evidence and background GPU screenshots.
 docs/qa/unreal-custom-balance-20261027/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/qa/unreal-custom-balance-20261027/**/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Frozen mage timing diagnostics and background GPU screenshots.
+docs/qa/unreal-mage-timing-20261027/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-mage-timing-20261027/**/*.png filter=lfs diff=lfs merge=lfs -text

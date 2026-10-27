@@ -1,0 +1,10 @@
+{
+  "problem": "background01 temporary JSON range lifetime",
+  "run": "background01",
+  "exit": 3,
+  "callstack": "FMageTimingSceneCommand::Has",
+  "rootCause": "Range-for held reference to array owned by temporary Json shared pointer",
+  "correction": "Keep owning Core shared pointer alive across iteration in both newly added test helpers",
+  "independent": "mage_window_review independently confirmed source lifetime",
+  "productRulesChanged": false
+}

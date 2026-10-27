@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-27T07:32:23.886Z",
+  "rows": [
+    {
+      "build": 0,
+      "stats": [
+        1,
+        1,
+        15,
+        24,
+        18,
+        1
+      ],
+      "spent": 135,
+      "paid": 350,
+      "restored": 100,
+      "castMs": 1951,
+      "recoverMs": 1756,
+      "counterDamageDelayMs": 2111,
+      "damage": 314,
+      "queryCount": 205
+    },
+    {
+      "build": 1,
+      "stats": [
+        1,
+        1,
+        24,
+        18,
+        15,
+        1
+      ],
+      "spent": 135,
+      "paid": 350,
+      "restored": 100,
+      "castMs": 1957,
+      "recoverMs": 1761,
+      "counterDamageDelayMs": 2097,
+      "damage": 306,
+      "queryCount": 206
+    }
+  ],
+  "screenshots": 8,
+  "limits": [
+    "Engine InputKey and product HUD handlers; not natural OS input",
+    "Enemy normal-command script and world placement fixtures",
+    "No foreground/audio/FPS claim"
+  ]
+}

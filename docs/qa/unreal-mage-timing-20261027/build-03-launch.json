@@ -1,0 +1,7 @@
+{
+  "pid": 62676,
+  "startedAt": "2026-10-27T07:26:56.3951521Z",
+  "exe": "D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\ThirdParty\\DotNet\\10.0\\win-x64\\dotnet.exe",
+  "arguments": "\"D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\DotNET\\UnrealBuildTool\\UnrealBuildTool.dll\" RunehavenEditor Win64 Development -Project=\"D:\\agyGame\\.worktrees\\mage-window-balance-20261027\\unreal\\Runehaven\\Runehaven.uproject\" -WaitMutex -NoHotReload -gather -MaxParallelActions=2 -NoUBA -NoXGE -UBADetailedLog -NoPCH",
+  "windowStyle": "Hidden"
+}
