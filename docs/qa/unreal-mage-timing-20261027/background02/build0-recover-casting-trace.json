@@ -1,0 +1,42 @@
+[
+	{
+		"at": 288,
+		"kind": "target",
+		"actor": "player",
+		"target": "enemy"
+	},
+	{
+		"at": 300,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "burst",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	},
+	{
+		"at": 560,
+		"kind": "command",
+		"actor": "player",
+		"type": "cast",
+		"key": "recover",
+		"target": "enemy",
+		"enabled": false,
+		"direction": [
+			0,
+			0
+		],
+		"result":
+		{
+			"ok": true
+		}
+	}
+]

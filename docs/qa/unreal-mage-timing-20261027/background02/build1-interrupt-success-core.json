@@ -1,0 +1,171 @@
+{
+	"now": 2772,
+	"actors": [
+		{
+			"id": "player",
+			"name": "player",
+			"health": 2394,
+			"resource": 903,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/player/burst": 25300,
+				"rh:duel/v1/player/recover": 10321,
+				"rh:duel/v1/player/interrupt": 14640
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+			},
+			"auras": [
+				{
+					"id": 2,
+					"skillId": "rh:duel/v1/player/burst",
+					"sourceId": "player",
+					"expiresAt": 5300,
+					"kind": "attack",
+					"multiplier": 1.5
+				}
+			],
+			"dr": []
+		},
+		{
+			"id": "enemy",
+			"name": "enemy",
+			"health": 2333,
+			"resource": 929,
+			"gcdUntil": 0,
+			"cast": null,
+			"cooldowns":
+			{
+				"rh:duel/v1/enemy/burst": 27344
+			},
+			"categoryCooldowns":
+			{
+			},
+			"schoolLocks":
+			{
+				"arcane": 6640
+			},
+			"auras": [
+				{
+					"id": 5,
+					"skillId": "rh:duel/v1/enemy/burst",
+					"sourceId": "enemy",
+					"expiresAt": 7344,
+					"kind": "attack",
+					"multiplier": 1.5
+				}
+			],
+			"dr": []
+		}
+	],
+	"events": [
+		{
+			"at": 300,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/burst",
+			"targetId": "player"
+		},
+		{
+			"at": 300,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/burst",
+			"targetId": "player"
+		},
+		{
+			"at": 300,
+			"type": "modifier-applied",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/burst",
+			"targetId": "player",
+			"detail": "attack:1.5"
+		},
+		{
+			"at": 560,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player"
+		},
+		{
+			"at": 2321,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player"
+		},
+		{
+			"at": 2321,
+			"type": "resource-restored",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/recover",
+			"targetId": "player",
+			"detail": "100"
+		},
+		{
+			"at": 2344,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/burst",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2344,
+			"type": "cast-launched",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/burst",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2344,
+			"type": "modifier-applied",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/burst",
+			"targetId": "enemy",
+			"detail": "attack:1.5"
+		},
+		{
+			"at": 2524,
+			"type": "cast-started",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2640,
+			"type": "cast-started",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2640,
+			"type": "cast-launched",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy"
+		},
+		{
+			"at": 2640,
+			"type": "cast-cancelled",
+			"actorId": "enemy",
+			"skillId": "rh:duel/v1/enemy/recover",
+			"targetId": "enemy",
+			"detail": "interrupt"
+		},
+		{
+			"at": 2640,
+			"type": "interrupted",
+			"actorId": "player",
+			"skillId": "rh:duel/v1/player/interrupt",
+			"targetId": "enemy",
+			"detail": "arcane"
+		}
+	]
+}

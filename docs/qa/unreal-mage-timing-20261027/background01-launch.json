@@ -1,0 +1,28 @@
+{
+  "pid": 65796,
+  "startedAt": "2026-10-27T07:24:33.694Z",
+  "exe": "D:\\Epic Games\\UE_5.8\\UE_5.8\\Engine\\Binaries\\Win64\\UnrealEditor.exe",
+  "arguments": [
+    "D:\\agyGame\\.worktrees\\mage-window-balance-20261027\\unreal\\Runehaven\\Runehaven.uproject",
+    "/Game/Forest/Maps/ForestEdge",
+    "-game",
+    "-unattended",
+    "-nosplash",
+    "-stdout",
+    "-FullStdOutLogOutput",
+    "-ddc=InstalledNoZenLocalFallback",
+    "-LocalDataCachePath=D:\\agyGame\\.local\\mage-window-delivery-20261027\\ddc",
+    "-RenderOffScreen",
+    "-windowed",
+    "-ResX=1280",
+    "-ResY=720",
+    "-ExecCmds=Automation RunTests Runehaven.Scene.MageTiming",
+    "-TestExit=Automation Test Queue Empty",
+    "-ReportExportPath=D:\\agyGame\\.local\\mage-window-delivery-20261027\\background01",
+    "-abslog=D:\\agyGame\\.local\\mage-window-delivery-20261027\\background01.txt"
+  ],
+  "dllSha256": "48B0FA8160BCDB23EDF0B75C8B02BE06C8A3D2E3E26C8195B1116B7A993A5196",
+  "invocation": "Node MCP direct native process",
+  "acceptanceMode": "background rendered UE; no native OS window",
+  "foregroundActivationRequested": false
+}

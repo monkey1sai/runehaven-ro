@@ -119,6 +119,7 @@ private:
     friend class FFeedbackTerminalCommand;
     friend class FCustomStatsSceneCommand;
     friend class FStatComparisonSceneCommand;
+    friend class FMageTimingSceneCommand;
     void DrawStatEditor(AForestHUD& HUD);
     bool StatEditorClick(FVector2D Screen,FVector2D Size);
     TSharedPtr<const FDuelRuleBook> ProfileRules;

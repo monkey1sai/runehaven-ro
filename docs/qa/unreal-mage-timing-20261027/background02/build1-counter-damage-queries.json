@@ -1,0 +1,1444 @@
+[
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/burst",
+		"targetId": "player",
+		"at": 300,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/burst",
+		"targetId": "player",
+		"at": 300,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 560,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 560,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 580,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 600,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 620,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 640,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 660,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 680,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 700,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 720,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 740,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 760,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 780,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 800,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 820,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 840,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 860,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 880,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 900,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 920,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 940,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 960,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 980,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1000,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1020,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1040,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1060,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1080,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1100,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1120,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1140,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1160,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1180,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1200,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1220,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1240,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1260,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1280,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1300,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1320,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1340,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1360,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1380,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1400,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1420,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1440,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1460,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1480,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1500,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1520,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1540,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1560,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1580,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1600,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1620,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1640,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1660,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1680,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1700,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1720,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1740,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1760,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1780,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1800,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1820,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1840,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1860,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1880,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1900,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1920,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1940,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1960,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 1980,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2000,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2020,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2040,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2060,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2080,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2100,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2120,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2140,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2160,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2180,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2200,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2220,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2240,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2260,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2280,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2300,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2320,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2321,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/recover",
+		"targetId": "player",
+		"at": 2321,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/burst",
+		"targetId": "enemy",
+		"at": 2344,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/burst",
+		"targetId": "enemy",
+		"at": 2344,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/recover",
+		"targetId": "enemy",
+		"at": 2524,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/recover",
+		"targetId": "enemy",
+		"at": 2524,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/recover",
+		"targetId": "enemy",
+		"at": 2540,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/recover",
+		"targetId": "enemy",
+		"at": 2560,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/recover",
+		"targetId": "enemy",
+		"at": 2580,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/recover",
+		"targetId": "enemy",
+		"at": 2600,
+		"reason": null
+	},
+	{
+		"actorId": "enemy",
+		"skillId": "rh:duel/v1/enemy/recover",
+		"targetId": "enemy",
+		"at": 2620,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/interrupt",
+		"targetId": "enemy",
+		"at": 2640,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/interrupt",
+		"targetId": "enemy",
+		"at": 2640,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2780,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2780,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2800,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2820,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2840,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2860,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2880,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2900,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2920,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2940,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2960,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 2980,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3000,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3020,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3040,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3060,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3080,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3100,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3120,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3140,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3160,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3180,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3200,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3220,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3240,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3260,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3280,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3300,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3320,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3340,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3360,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3380,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3400,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3420,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3440,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3460,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3480,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3500,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3520,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3540,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3560,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3580,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3600,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3620,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3640,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3660,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3680,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3700,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3720,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3740,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3760,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3780,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3800,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3820,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3840,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3860,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3880,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3900,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3920,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3940,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3960,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 3980,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4000,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4020,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4040,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4060,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4080,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4100,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4120,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4140,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4160,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4180,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4200,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4220,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4240,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4260,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4280,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4300,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4320,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4340,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4360,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4380,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4400,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4420,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4440,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4460,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4480,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4500,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4520,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4540,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4560,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4580,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4600,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4620,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4640,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4660,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4680,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4700,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4720,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4737,
+		"reason": null
+	},
+	{
+		"actorId": "player",
+		"skillId": "rh:duel/v1/player/frost",
+		"targetId": "enemy",
+		"at": 4737,
+		"reason": null
+	}
+]

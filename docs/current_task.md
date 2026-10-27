@@ -1,4 +1,22 @@
-# Current Task: 自訂六素質同成本比較與戰鬥平衡驗證（2026-10-27）
+# Current Task: 法師混合配點時機與資源平衡診斷（2026-10-27）
+
+## Objective / Plan / Context
+
+依使用者本次要求及[GDD29](gdd/29_mage_timing_balance.md)，驗證法師混合配點的擊殺／反擊窗口、資源管理與回復／打斷時機。一個隔離worktree、一片一PR，背景真實UE無前景；獨立審查與CI後正常合併並保全／清理。正式獎勵保存、XP與裝備卡片不接。
+
+- [x] PR17已合併，fresh origin/main `5fc71c96ab3c16923edda8d82dceff0d7674a4b3`；新worktree `D:\agyGame\.worktrees\mage-window-balance-20261027`，分支`codex/mage-window-balance-20261027`。共享既有修改、依賴及其他worktree保留。
+- [x] 未改原生baseline 44項成功、獨立規格與修正版來源審查ACCEPT；最終build03／regression02原生45項、Web242、tools66及Web build PASS。
+- [x] matrix01：108局有probe／108次無probe重播及歷史九欄完全相同；36 contexts／72配對、914反制窗、資源／窗口／時機報告PASS。詳[QA](qa/unreal-mage-timing-20261027/README.md)；規則與AI策略未調整。
+- [x] background02真實Apply／施法／回復／打斷兩混合配點、八PNG及18邊界情境獨立ACCEPT；background03既有StatComparison／Exercises兩場景PASS。Node MCP／RenderOffScreen，不啟動前景。
+- [ ] 精確head三CI／完整獨立還原、正常PR合併main／CI核對，保全後非force清理。
+
+## Handoff Note
+
+主控唯一writer、獨立唯讀architecture reviewer。使用既有RuleBook／Training／probe／分析器，沒有證實缺陷不調公式／AI。外部證據`.local/mage-window-delivery-20261027`，沿用明確批准的獨立還原clone。背景Node MCP／RenderOffScreen與自然OS／人耳／FPS分列。PR17已完成合併與清理，舊checkbox只記提交時狀態，最終收據見`.local/equal-cost-balance-delivery-20261027/delivery-final.json`。
+
+---
+
+# Previous Task: 自訂六素質同成本比較與戰鬥平衡驗證（2026-10-27）
 
 ## Objective / Plan / Context
 

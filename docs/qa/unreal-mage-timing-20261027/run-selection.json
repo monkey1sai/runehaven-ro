@@ -1,0 +1,9 @@
+{
+  "gpu": [
+    "background02",
+    "background03"
+  ],
+  "regression": "regression02",
+  "matrix": "matrix01",
+  "scope": "Final source-bound runs; failed earlier attempts preserved without contributing to acceptance"
+}

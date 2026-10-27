@@ -1,0 +1,565 @@
+{
+  "version": "RH-UE-MAGE-TIMING-v1",
+  "files": [
+    {
+      "path": "header.json",
+      "bytes": 114040,
+      "sha256": "FE333342FD5B9DA33067F758AB7AB2ADB9538EF8CE222A256F499BF6253E6556"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 113873,
+      "sha256": "3354A6A3069D32320EA117FDF1818073AFB8A16538E5D9AA1EF6E785039F3FE1"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-aggressive-1.json.gz",
+      "bytes": 55022,
+      "sha256": "F19FEA9BE1D7C83DC9D906E6001AF038778A582FE3CB8393B2BCEB2AA85C303A"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-aggressive-1.json.gz",
+      "bytes": 243740,
+      "sha256": "CD6B8A102A5415EA748A3B77466B46F38CF5D7E9FCC2E7209CA1512B7AB81152"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-defensive-1.json.gz",
+      "bytes": 93209,
+      "sha256": "CE33AF46227FFF9B8127736CF9A647A4148E445567CFF047057B74F9CC5826BF"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-defensive-1.json.gz",
+      "bytes": 310930,
+      "sha256": "44084988A1231D90C5B03E5A483507514F7C04450843212174659B7807DB5FAA"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-deceptive-1.json.gz",
+      "bytes": 65771,
+      "sha256": "9A80619D495F29E119A00CAC214A9700F6EFEC999CA687EC02284DDB40EFC5C4"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-deceptive-1.json.gz",
+      "bytes": 190750,
+      "sha256": "1ECDE6D82130C6AFFBF26B0FCD4BF0167C5385B2CF6EF7438F22D06421E551BC"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-aggressive-1.json.gz",
+      "bytes": 56450,
+      "sha256": "68C7E13B5F8483CAC2BB1951678834C9F7052228AF816CDB69151BC6AB4C04A7"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-aggressive-1.json.gz",
+      "bytes": 251333,
+      "sha256": "ECD4EBBB16AE398E6766609D61DF28EA9C5909CC5F0C42EF2723C93BAB137E35"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-defensive-1.json.gz",
+      "bytes": 99583,
+      "sha256": "196617CDEA8626632D1D612597AA00F2877137C7DDE826C28941EB42BACA6D5E"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-defensive-1.json.gz",
+      "bytes": 239470,
+      "sha256": "C183E6F98C84DA4045026EDFD81C2797171463C95826D9BE1A09CD5119AB4ACF"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-deceptive-1.json.gz",
+      "bytes": 65603,
+      "sha256": "A09593EC57028550E8A6DD6D4D943E9E98593F6DE74EFC1A9B71F1E63020C39D"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-deceptive-1.json.gz",
+      "bytes": 195050,
+      "sha256": "B8406BB709658B0483B6C904984C17B7CAFE5F9C4D68D91B518B9027BF806D9B"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-aggressive-1.json.gz",
+      "bytes": 56414,
+      "sha256": "D7BCE5B9C55A98014399DC590C9725EF8ED8852230EB5A4A0BDED44D860A2D7B"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-aggressive-1.json.gz",
+      "bytes": 251408,
+      "sha256": "74F64DBCED302A6FBBB58653AD0FB8A7C7983E994E3B5C6C31F67BCB4E5A9AF8"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-defensive-1.json.gz",
+      "bytes": 146114,
+      "sha256": "D19A98ED5090E05138107A05A15715A523242F67827169184F2AB16E466BAB5F"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-defensive-1.json.gz",
+      "bytes": 239448,
+      "sha256": "820213C4292B1B9A7CE8B20A158D73A0F5BA6B1272878FE8FD5306A9580DD44C"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-deceptive-1.json.gz",
+      "bytes": 65633,
+      "sha256": "112342A17983A7275EBC3604E7073C40C10280E2D74EEA63CEDD35B2315BABDC"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-deceptive-1.json.gz",
+      "bytes": 195023,
+      "sha256": "6162F0DF68A5DA775F7FBAEC39747704822EE9564FDE75EBACA0B2C134653D11"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-aggressive-1.json.gz",
+      "bytes": 55004,
+      "sha256": "0EBC762ED9FFF82ECC104AFBC488B13881D51167FFC96152D8F83A0D06E67E9D"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-aggressive-1.json.gz",
+      "bytes": 243742,
+      "sha256": "F8D02121D161D9CBFD33EA014693FB35BAA65ACA88C1115D42F1B7324E1CBE5E"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-defensive-1.json.gz",
+      "bytes": 93147,
+      "sha256": "6A1D9655F5FA45BFDAC663FF1027C0400080FC3A4D509FAC683E4EC26E25653E"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-defensive-1.json.gz",
+      "bytes": 312484,
+      "sha256": "E8C9C1624020290BC016CCAB09B951241B17354F387FA72A61BB73BA1C7F69B9"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-deceptive-1.json.gz",
+      "bytes": 65707,
+      "sha256": "D9F009B17D74021977504171619AF2B97AD42780DD10A5590B0559652493B8FE"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-deceptive-1.json.gz",
+      "bytes": 190547,
+      "sha256": "0171288A6914F2CC4163B07B0A7F254692B219E37A000DA2E0F7848404350894"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-aggressive-1.json.gz",
+      "bytes": 56428,
+      "sha256": "ACCE72E5F66B5513AEE78D5089BE0501268CD5766F9235B0D68EB22A4B72F619"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-aggressive-1.json.gz",
+      "bytes": 251255,
+      "sha256": "9F4BB98E8777F32382BDA5B82C436E4311D9DE04A5A1E6D8B65D7C62C25432E9"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-defensive-1.json.gz",
+      "bytes": 99482,
+      "sha256": "43EAFB901C630183BDFD00B4EE4046F6811A8B0A910C41922D228CD28C1EF7F0"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-defensive-1.json.gz",
+      "bytes": 239310,
+      "sha256": "83E3ED1824D9CB8A8BC0A7CFDC845314821F1C95D89706C5331B0F88862B5736"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-deceptive-1.json.gz",
+      "bytes": 65543,
+      "sha256": "3CE715CE88A18BF4F79AFA30855E4F5C83899D292282E54E41489964F3A26CAA"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-deceptive-1.json.gz",
+      "bytes": 194835,
+      "sha256": "E79DF9552B3717E2BF5D60C56E5DE65F4CA4CEEE11A60198E47AF403F9958E9A"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-aggressive-1.json.gz",
+      "bytes": 56400,
+      "sha256": "0EA06E601F73353CCFBA9BD5D5E9CC9A488118DFFE1F50F7185B171C181B4748"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-aggressive-1.json.gz",
+      "bytes": 251378,
+      "sha256": "AEDAE8A56EB625F61232247AF018CE624887729E6B828F21A7DA7EA6457A4614"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-defensive-1.json.gz",
+      "bytes": 145995,
+      "sha256": "E39A0065E0BC96B3768DAB07907F2F3A4128B0A36E47AC8B90C99AF71857BE1F"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-defensive-1.json.gz",
+      "bytes": 239355,
+      "sha256": "CC0025D5DC81939ACB4002062BDD892820859A0ABD21971551E1C960DD7BA07F"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-deceptive-1.json.gz",
+      "bytes": 65565,
+      "sha256": "4F3E97FD2CCDDD29E6C153D147CD8ACBC3FC13284B044E6579E22C3FBF85F9D3"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-deceptive-1.json.gz",
+      "bytes": 194851,
+      "sha256": "ED6328EF62E601595EC2405041A6E341121A30A6A24A9BDFA13E15CE8C03A46F"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-aggressive-7.json.gz",
+      "bytes": 55043,
+      "sha256": "742D8ADD6A82D97B2372A564DFA8687B481BF3DBBEA8B18460DEAC79BE197661"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-aggressive-7.json.gz",
+      "bytes": 243747,
+      "sha256": "DBDDA5B532C475F7A0F5AA6E0727D763084AD723A8A1753D584B72DDD6B91363"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-defensive-7.json.gz",
+      "bytes": 93190,
+      "sha256": "8BF6F5CA6E0B3ECA88427F777A5363ACA8D615B74F318C5E85B198226F80F9C7"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-defensive-7.json.gz",
+      "bytes": 310933,
+      "sha256": "F009ABB0D13640C257BB7A7D3950118A0BEEB4AB96B59CC8D8AED58925B7B24C"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-deceptive-7.json.gz",
+      "bytes": 63508,
+      "sha256": "9364372C0AE2E3F5777EFD06CA2543E136957A549327AB47504B2FBBAA77DB9B"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-deceptive-7.json.gz",
+      "bytes": 190751,
+      "sha256": "81655015AAE82903C0A8EEE256761B6A1B587A9DCC129D2181FA2AA60C6B69BC"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-aggressive-7.json.gz",
+      "bytes": 56464,
+      "sha256": "56D8AAD9D3B461466876CD0AC9DF11B961D096B54B6124F659FD64301A8C3888"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-aggressive-7.json.gz",
+      "bytes": 251346,
+      "sha256": "2446EC2B516787A81D19FB728D7CFABF4A82B6E82813C515BC6E47B6C14A4073"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-defensive-7.json.gz",
+      "bytes": 72597,
+      "sha256": "019E98A016378FE5D3B979D24DB7774CFF415B17449A50E08E8FA2FD698995C8"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-defensive-7.json.gz",
+      "bytes": 239468,
+      "sha256": "D0FCF71C7E824369DA186A201A5D7CF9BBF647DC70CAB87D0A230940976B2EB3"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-deceptive-7.json.gz",
+      "bytes": 65656,
+      "sha256": "D63D2BEFF01CF9EF2B65DD2EFF8BA43F00686640AAC3F63CF6AB52B0ECC2E10F"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-deceptive-7.json.gz",
+      "bytes": 195051,
+      "sha256": "A8110DF4E95150A8041D3896013800A3B3BB619FC532CB3A90C5BFB5CC8E61D0"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-aggressive-7.json.gz",
+      "bytes": 56428,
+      "sha256": "4B5DC45D20C37876A2CD311E7D49A8F7B2777BB1460BAFDF0B60BE8702686B00"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-aggressive-7.json.gz",
+      "bytes": 251407,
+      "sha256": "5BF2AF393FC8AE039F28ED97AE2A4459DDAC4CE47DCBD704CE1F6AA743398DBA"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-defensive-7.json.gz",
+      "bytes": 99598,
+      "sha256": "4ABBD83CD7B51FB8F774015F227F3F5ADFCABB3A6AE9D25912EDFAA1329B9F46"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-defensive-7.json.gz",
+      "bytes": 239444,
+      "sha256": "15A4BF90D0C6B8FD3BEB2BD6E6A5FD507F6F07CCBAF2BD62E4B1D3F5C99D3260"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-deceptive-7.json.gz",
+      "bytes": 65681,
+      "sha256": "BCA4D5E5FA0486CCBD0AD58657C0FC95C0FD6658E6180F12794C523D55A4AE64"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-deceptive-7.json.gz",
+      "bytes": 195021,
+      "sha256": "1DF2B6104772AC3033F91553C3F579BA5BC2C91C85B94B9B8295339B46BAFA2D"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-aggressive-7.json.gz",
+      "bytes": 55028,
+      "sha256": "EA419DB7CC037AFA6642E1F99B67A32BBB8E091FCE1A4F2F3806C82D307387D0"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-aggressive-7.json.gz",
+      "bytes": 243750,
+      "sha256": "BC8B301AE109F8D3828C18458E35B6AB3DBCEB95390321C950D6AA5C16BCC608"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-defensive-7.json.gz",
+      "bytes": 93129,
+      "sha256": "CEA41AA79ABDB5F18EC1C21C81D3F206510502775B82C5C1A53E10EACD96C45D"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-defensive-7.json.gz",
+      "bytes": 312493,
+      "sha256": "1D1DC4BB545AF9E7EAC5CE80667470373489193EF669522191CEEDFD548CEFCA"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-deceptive-7.json.gz",
+      "bytes": 63423,
+      "sha256": "97F8A761D38B8A201D99F838C07FD72E16C5A796A35409E8CA6EBF680410ADB1"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-deceptive-7.json.gz",
+      "bytes": 190546,
+      "sha256": "02940A3905FBDA1F9BD02B22B62E742E58F1E678633F7E8AEE2CF3997B5D096F"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-aggressive-7.json.gz",
+      "bytes": 56442,
+      "sha256": "61729661D24575FE2C3AAC5C5548C6312AE7C65123D4EBA5003DFDCE07FE4989"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-aggressive-7.json.gz",
+      "bytes": 251268,
+      "sha256": "27DAF8A78C0FEACBC3EFF58BF496E387368EDE8F5CFA059F67992CCB85B8AD0B"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-defensive-7.json.gz",
+      "bytes": 72581,
+      "sha256": "2FBA04B9887FAF3A7D90478EC942CEA6FAE9866F23EF080E9589874372F87AA0"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-defensive-7.json.gz",
+      "bytes": 239311,
+      "sha256": "290A2CBCD3EFDEE5527E52B8B77EB800B8F499282BDB2E124FF70478FB3649F8"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-deceptive-7.json.gz",
+      "bytes": 65595,
+      "sha256": "A43EC46106455399D8FD671D6BFD5EA306B640EAD4A8B7AFF8B92732B0DD6471"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-deceptive-7.json.gz",
+      "bytes": 194834,
+      "sha256": "F896D2139E80FBC530AFBDE2A53AD50DDB66B2AB33DF4B5DD54C75D00B48D5EF"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-aggressive-7.json.gz",
+      "bytes": 56415,
+      "sha256": "0AADFA1E4BA1E26520242CE5C5CB7C1C7639AF16465BD5E02810BDF93182976A"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-aggressive-7.json.gz",
+      "bytes": 251378,
+      "sha256": "33CB336CC3F164D1827A75D9C973B2B0E3C23CCA6B008CDA736A78A9E7D3C91D"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-defensive-7.json.gz",
+      "bytes": 99572,
+      "sha256": "EA11B0A6814AD689C5DD0EB7E5BF09AF6277FEB3E3433E357C7C09EF3BADA2ED"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-defensive-7.json.gz",
+      "bytes": 239350,
+      "sha256": "5E8F0538C9F246C46E94DBCF4607FFAA17743DF1F75C6A9A92E1D815BEB2631E"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-deceptive-7.json.gz",
+      "bytes": 65614,
+      "sha256": "AF6B33E687F6B7618A1DA52D375F370AE4D6C1E1F78FC620BECA37CFF8F99FC1"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-deceptive-7.json.gz",
+      "bytes": 194850,
+      "sha256": "3CD06E5620051C43A6B587227880F343AA44195158ADA880CE7E10C1364ED389"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-aggressive-42.json.gz",
+      "bytes": 50334,
+      "sha256": "2243097C2BEDB182FF64FD3A20935382BC5AEAEDD6A71CCE0843DDCBE1AE249C"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-aggressive-42.json.gz",
+      "bytes": 243762,
+      "sha256": "88A27B22C2866B0ABC3CBAE4182495DE391BEECD94211BBB6105FF057ED2D49A"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-defensive-42.json.gz",
+      "bytes": 75273,
+      "sha256": "476B36FC33E63483A8E6EDF84E1A996F0B1B5DBC3F812DA51ECF83EA3CB8FF7E"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-defensive-42.json.gz",
+      "bytes": 310944,
+      "sha256": "F96E714D0C5DF977233B95DB3E5E516E437D9FA4004F44A687DE5E2DDA753675"
+    },
+    {
+      "path": "cases/custom-baseline-magician-swordsman-deceptive-42.json.gz",
+      "bytes": 65810,
+      "sha256": "80869C1B887EB12089239A6B82D9112C44A350B2E7B1D2F71215B421C76B2FE8"
+    },
+    {
+      "path": "cases/custom-baseline-magician-magician-deceptive-42.json.gz",
+      "bytes": 190756,
+      "sha256": "D994D6F84C21F3B200224CF25E9BF7A273A856EFC14860FC8792E6BC0821B893"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-aggressive-42.json.gz",
+      "bytes": 54958,
+      "sha256": "325B2E61D7AC682FE448699DCE37C02162238EECEB66FCD2376429AD3A9D3CFE"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-aggressive-42.json.gz",
+      "bytes": 251346,
+      "sha256": "6FA73E2902AACD816D17831258EBA36875EFD3CC9B00E8B03B13FDA1AC63661C"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-defensive-42.json.gz",
+      "bytes": 74954,
+      "sha256": "8E17DC919E135AD9B3FE4F29507530DF9E056767E745FC1F8E996A236E82E13E"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-defensive-42.json.gz",
+      "bytes": 239486,
+      "sha256": "A4A19FF8AEB048EFB647F31BA787DDFD982F716122A69253E3C99785ABF8F169"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-swordsman-deceptive-42.json.gz",
+      "bytes": 63291,
+      "sha256": "E0E1EE1C635B45C2E40F192C52FAC27369E8F393A97FE02877ADD06CF980BDA4"
+    },
+    {
+      "path": "cases/custom-custom-a-magician-magician-deceptive-42.json.gz",
+      "bytes": 195061,
+      "sha256": "6140CA3442F1A22D3AB15ECBD47513AE4018C5716480EC3B1B70DCA756843293"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-aggressive-42.json.gz",
+      "bytes": 54959,
+      "sha256": "15D811CC24BC0B2F2516F9E4F332C0F0720B3416AAF5E3E3E57915831A9500B5"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-aggressive-42.json.gz",
+      "bytes": 251419,
+      "sha256": "921F606F568D426AFCBDD88721DA7F226B695A2CECEE90221044AC8745F422C8"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-defensive-42.json.gz",
+      "bytes": 74962,
+      "sha256": "65C314EA60FA5DC54667021F23424F6C5C6EE96592532ABD630425F2D2DEDBA5"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-defensive-42.json.gz",
+      "bytes": 239459,
+      "sha256": "E35C93E83424DBC34D8976717522CEC83A376CD985467E5EF32D3FEEE6CFEC6F"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-swordsman-deceptive-42.json.gz",
+      "bytes": 63306,
+      "sha256": "31A5BF6B29954484C49C5537DA5D7091970C3D346F13C369926C42D60F0D5B7C"
+    },
+    {
+      "path": "cases/custom-custom-b-magician-magician-deceptive-42.json.gz",
+      "bytes": 195031,
+      "sha256": "6D522B05B6EBE0FA629F3B99C9B87FC3E1714550AA2E0C6D9F73449654CBA9DB"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-aggressive-42.json.gz",
+      "bytes": 50305,
+      "sha256": "9A4A7D003C427D5E87B059129E2FE03DC09BE8CFEB89275EC66C35EF1E02E89C"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-aggressive-42.json.gz",
+      "bytes": 243762,
+      "sha256": "38FC83AAA6368D367C5A9E3BFBACBC8B3B56BC8FA38BEFC0E2B9D538B967FA86"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-defensive-42.json.gz",
+      "bytes": 75293,
+      "sha256": "9BC01093763A9B58D1AA30C6EB5D268E02F7F20553D44EA63617EFE80F24A7DF"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-defensive-42.json.gz",
+      "bytes": 312501,
+      "sha256": "88A5BF29C4835406B55D0712D64C52353C817B0C1E30ECEC42B680321D589056"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-swordsman-deceptive-42.json.gz",
+      "bytes": 65736,
+      "sha256": "46966F7261EE0A8F33C36395CFFC6A2D6AE5FACB4613BCEEF47909BFF0B907BD"
+    },
+    {
+      "path": "cases/custom-swapped-baseline-magician-magician-deceptive-42.json.gz",
+      "bytes": 190553,
+      "sha256": "00F6E4CB6C3966D7FDDEA7248AC789C02CE5C9EEC40DCDC485B96382F484E3F1"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-aggressive-42.json.gz",
+      "bytes": 54937,
+      "sha256": "F5D11A7930DF4E9133BD5A92086F8AB34A12F90B668AF231C89D2624E2371E54"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-aggressive-42.json.gz",
+      "bytes": 251266,
+      "sha256": "AFFBE9B221E54BB10482F4A56DDD503649373EFAEEC4772B775647E45350EEDB"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-defensive-42.json.gz",
+      "bytes": 74968,
+      "sha256": "582E1224A40C53376B8A550E9DB9F34F1237B1D870F9652646C60C844CE46EBB"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-defensive-42.json.gz",
+      "bytes": 239328,
+      "sha256": "E7464A4328AAA9C64D6056478328F9756205B7FA3DA0EBF111653358A4DC1A86"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-swordsman-deceptive-42.json.gz",
+      "bytes": 63222,
+      "sha256": "C7269D3EA3C6761D88A0AACDB3CA1D5AFBC4DECC27D5E0C207BA3DFA1D359626"
+    },
+    {
+      "path": "cases/custom-swapped-custom-a-magician-magician-deceptive-42.json.gz",
+      "bytes": 194844,
+      "sha256": "391C7C0E25F79240EB2ADD776FEBB45F979A03DB3B1866B1B6DB087391B294A8"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-aggressive-42.json.gz",
+      "bytes": 54936,
+      "sha256": "B23BD198BB8F8808111A0CBEE12C4D3D59A74549C6531F45D85197F27CC98DC7"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-aggressive-42.json.gz",
+      "bytes": 251387,
+      "sha256": "9D72FC9D69C51137099E440283A95B5940DA4EFB86F449834A37D1AFB1942A40"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-defensive-42.json.gz",
+      "bytes": 75024,
+      "sha256": "F69D4D45E8D32BBCFD1147F98BB7E656C9A5A2840E374F59DF45C94BF6E2560E"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-defensive-42.json.gz",
+      "bytes": 239366,
+      "sha256": "BDD2C49CB613AF906054E29140F675590007A4A6A3690559E6CBEBA7990014D6"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-swordsman-deceptive-42.json.gz",
+      "bytes": 63239,
+      "sha256": "190BC6FBF1474EE1D2A450E5470FF8387A4F2756C21C4344F1E600270D51111A"
+    },
+    {
+      "path": "cases/custom-swapped-custom-b-magician-magician-deceptive-42.json.gz",
+      "bytes": 194862,
+      "sha256": "6646AFA762F4F81D5B45BBEA5BBAA37F9E1D6B7C5A236FC5DAD6037A9DB1C083"
+    },
+    {
+      "path": "report.json",
+      "bytes": 3027007,
+      "sha256": "BA80CC866ACA0E495BB0126A995D9C487A04F2BAC94217EDE1EECA0992CCDC7E"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2954,
+      "sha256": "B2D7DAA9D2552C5563420D249A2DB8DBD1336345785D980CD407951B10DFD5C0"
+    }
+  ]
+}

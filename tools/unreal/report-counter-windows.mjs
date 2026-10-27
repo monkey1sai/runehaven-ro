@@ -10,7 +10,7 @@ import {verifyInventory,verifyBout,auditEscape} from './report-mage-pressure.mjs
 const sha=b=>createHash('sha256').update(b).digest('hex').toUpperCase();
 const decode=b=>JSON.parse(b.toString(b[0]===255&&b[1]===254?'utf16le':'utf8').replace(/^\uFEFF/,''));
 const mains=['frost','fire'];
-export function auditSamples(b){
+export function auditSamples(b,{classicResourceRatio=false}={}){
  const id=b.input.mageActor, skills=new Map(b[`${id}Issued`].skills.map(s=>[s.id,s]));
  const samples=b.diagnostics;assert(Array.isArray(samples)&&samples.length,'Missing independent diagnostic samples');
  let lastCore=0,lastTraining=0,lastAt=0,resource=b[`${id}Issued`].resourceMax;
@@ -36,7 +36,9 @@ export function auditSamples(b){
    assert(last?.kind==='ai-observe'&&last.actor===id&&last.at===s.at,'Pre-decision original trace binding');
    assert(!observed.has(s.trainingCount-1),'Duplicate original observation');observed.add(s.trainingCount-1);
    const o=last.observation;
-   for(const k of ['resource','healthRatio','controlled','position','direction'])assert.deepEqual(s[k],o[k],`Original ${k}`);
+   for(const k of ['healthRatio','controlled','position','direction'])assert.deepEqual(s[k],o[k],`Original ${k}`);
+   if(classicResourceRatio){assert.equal(o.policy,undefined,'Classic observation only');assert.equal(o.resource,undefined,'Classic trace omits absolute resource');assert.equal(s.resource/b[`${id}Issued`].resourceMax,o.resourceRatio,'Original Classic resource ratio');}
+   else assert.deepEqual(s.resource,o.resource,'Original resource');
    assert.equal(s.enemyVisible,!!o.enemy,'Public enemy binding');
    assert.deepEqual(Object.keys(s.skills).sort(),Object.keys(o.skills).sort(),'All own skills captured');
    for(const [k,v] of Object.entries(s.skills))assert.equal(v.ownReady,o.skills[k].ready,'Original own-ready binding');

@@ -1,0 +1,69 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "1AC6F8A8442D5EF9BAD1E9ACD36D5AC0",
+			"instanceName": "DESKTOP-7VF1E3D-66980",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "SM6",
+			"rHI": "",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.27-07.44.24",
+	"succeeded": 1,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 647.5771484375,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MageTiming108",
+			"fullTestPath": "Runehaven.Comparison.MageTiming108",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"1AC6F8A8442D5EF9BAD1E9ACD36D5AC0"
+			],
+			"duration": 647.5771484375,
+			"dateTime": "2026.10.27-07.33.37",
+			"entries": [
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Comparison output: ../../../../../../agyGame/.worktrees/mage-window-balance-20261027/unreal/Runehaven/Saved/MageTiming/20261027-073337-FF13CD0541440F7B180EDC9A57C47CD3",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-07.33.37"
+				},
+				{
+					"event":
+					{
+						"type": "Info",
+						"message": "Fixed comparisons retained; chunk replay tests determinism, not an independent oracle or human win rate.",
+						"context": "",
+						"artifact": "00000000000000000000000000000000"
+					},
+					"filename": "",
+					"lineNumber": -1,
+					"timestamp": "2026.10.27-07.44.24"
+				}
+			],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}
