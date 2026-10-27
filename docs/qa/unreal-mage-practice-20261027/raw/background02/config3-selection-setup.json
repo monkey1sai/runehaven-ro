@@ -1,0 +1,8 @@
+{
+	"enabled": true,
+	"mixed": "custom-a",
+	"strategy": "followup",
+	"hint": "Budget a main spell after burst. More pressure can mean more risk.",
+	"available": true,
+	"enemyBuild": "INT40"
+}

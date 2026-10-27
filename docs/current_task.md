@@ -1,4 +1,22 @@
-# Current Task: 法師混合配點策略對照（2026-10-27）
+# Current Task: 法師戰術對練入口與戰後復盤（2026-10-27）
+
+## Objective / Plan / Context
+
+使用者接受建議，依[GDD31](gdd/31_mage_practice_and_recap.md)實作玩家可選混合A/B與法師對手五策略、合法手動對練、關鍵事件復盤與同設定重開。獨立worktree／單一PR／背景真實UE無前景；獨立審查、CI及完整還原後合併並保全清理。正式獎勵保存、XP、裝備卡片與戰鬥公式不接。
+
+- [x] PR19合併後main `2bc245084bcc2ef8dde0560a49ac2f61f730d084`；新建`D:\agyGame\.worktrees\mage-training-20261027`／`codex/mage-training-20261027`，共享既有修改與依賴保留，非秘密repo config同步hash一致。
+- [x] 未改DLL regression02原生47項基線PASS；獨立規格預審ACCEPT。regression01為較窄selector，獨立保留不當完整基線。
+- [x] 採用既有RuleBook／混合資料／SetAI／Feedback，完成戰前入口與被動復盤；build06成功、regression06原生50/50、Web242／tools71／Web build PASS。
+- [x] background02背景GPU完成10設定、手動對練／兩局復盤／同設定重開及StatComparison回歸2/2；background03舊Feedback回歸1/1。來源／DLL／事件／截圖綁定見本片QA。
+- [ ] 精確候選獨立審查、三CI／完整還原與審查、正常合併main／CI核對、完整備份後非force清理。
+
+## Handoff Note
+
+主控唯一writer；獨立唯讀architecture reviewer審規格、來源及runtime，必要安全reviewer審還原／清理。外部證據`.local/mage-training-delivery-20261027`；本片[QA](qa/unreal-mage-practice-20261027/README.md)與delivery-binding.json固定來源／原始事件／畫面。最終DLL `F5D136B02C436E1CA25F50B0E5CFA5D7182E995A93EB384A54DA1AF8FABC260B`。保留所有編譯／fixture失敗與auto-review重審紀錄。manual原因、敵方可見打斷、摘要設定guard已修；config9手動實玩burstMain0／unfilled1照實保留。背景Node MCP／RenderOffScreen與自然OS／人耳／FPS分列NOT_RUN；合併後外部delivery-final.json記錄實際PR／main／CI與清理，下方checkbox只代表歷史提交時狀態。
+
+---
+
+# Previous Task: 法師混合配點策略對照（2026-10-27）
 
 ## Objective / Plan / Context
 

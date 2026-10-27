@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "source": "D:\\agyGame\\.codex\\config.toml",
+  "destination": "D:\\agyGame\\.worktrees\\mage-training-20261027\\.codex\\config.toml",
+  "sha256": "B2C91AF8446691AE914092D340FDA1C60A93076D2079C539CD8DFB4BB5A95631",
+  "bytes": 481,
+  "scope": "Only known non-secret repo MCP enablement; no env/keys/cache copied"
+}

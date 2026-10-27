@@ -1,0 +1,59 @@
+﻿{
+	"devices": [
+		{
+			"deviceName": "DESKTOP-7VF1E3D",
+			"instance": "B933C589413668EEE9BEDCAC21E7AAFB",
+			"instanceName": "DESKTOP-7VF1E3D-24896",
+			"platform": "WindowsEditor",
+			"oSVersion": "Windows 11 (24H2) [10.0.26100.6899] ",
+			"model": "Default",
+			"gPU": "NVIDIA GeForce RTX 4060 Ti",
+			"cPUModel": "13th Gen Intel(R) Core(TM) i5-13500",
+			"rAMInGB": 64,
+			"renderMode": "D3D11_SM5",
+			"rHI": "DirectX 11",
+			"appInstanceLog": ""
+		}
+	],
+	"reportCreatedOn": "2026.10.27-14.23.41",
+	"succeeded": 2,
+	"succeededWithWarnings": 0,
+	"failed": 0,
+	"notRun": 0,
+	"inProcess": 0,
+	"totalDuration": 48.359546661376953,
+	"comparisonExported": false,
+	"comparisonExportDirectory": "",
+	"tests": [
+		{
+			"testDisplayName": "MagePractice",
+			"fullTestPath": "Runehaven.Scene.MagePractice",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"B933C589413668EEE9BEDCAC21E7AAFB"
+			],
+			"duration": 24.784172058105469,
+			"dateTime": "2026.10.27-14.22.53",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		},
+		{
+			"testDisplayName": "StatComparison",
+			"fullTestPath": "Runehaven.Scene.StatComparison",
+			"tags": [],
+			"state": "Success",
+			"deviceInstance": [
+				"B933C589413668EEE9BEDCAC21E7AAFB"
+			],
+			"duration": 23.575374603271484,
+			"dateTime": "2026.10.27-14.23.18",
+			"entries": [],
+			"warnings": 0,
+			"errors": 0,
+			"artifacts": []
+		}
+	]
+}

@@ -1,0 +1,29 @@
+{
+  "status": "PASS",
+  "checkedAt": "2026-10-27T14:02:05.671Z",
+  "cwd": "D:/agyGame/.worktrees/mage-training-20261027",
+  "npmCi": {
+    "exit": 0,
+    "addedPackages": 46
+  },
+  "checks": [
+    {
+      "command": "npm test -- --reporter=dot",
+      "exit": 0,
+      "files": 16,
+      "passed": 242
+    },
+    {
+      "command": "npm run test:tools",
+      "exit": 0,
+      "passed": 71
+    },
+    {
+      "command": "npm run build",
+      "exit": 0,
+      "dataDigest": "b92bdc889dca91f0d3a2649623187f4b3c6ec71013fd8c8d8a40d73be5bbdef0"
+    }
+  ],
+  "provenance": "Actual exec tool results in this session; stdout retained by tool history, receipt summarizes results.",
+  "dependencyChanges": false
+}

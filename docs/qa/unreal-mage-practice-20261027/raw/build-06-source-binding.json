@@ -1,0 +1,297 @@
+{
+  "dllSha256": "F5D136B02C436E1CA25F50B0E5CFA5D7182E995A93EB384A54DA1AF8FABC260B",
+  "sources": [
+    {
+      "path": "unreal/Runehaven/Source/Runehaven.Target.cs",
+      "sha256": "5E7C9A71248CEA62546676C52C24CD3EE3E519936152F5D3104B8E20FE27CDCC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/RunehavenEditor.Target.cs",
+      "sha256": "F87FDACD08CBD66F5693F81BF7B5DFDE3E224E87042D25644B7AD627173469C4"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp",
+      "sha256": "EA354B6C3FA0804FA1BB69454AC585FEFEC727532EBAC62C68AD543CA25FEF1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.h",
+      "sha256": "71870AA490F7F0506DF6897E2EA8C55163C1B172893EC696AD737D3588A2A08E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttackTests.cpp",
+      "sha256": "C3211783223F291FB3DC983BF9C8C45FE6C48B8E48E9C6618143FE4846D3D1D2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.cpp",
+      "sha256": "947A8630709D836491FC7DCD74EC98A975D9038561B241B0806CD661030CD939"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrain.h",
+      "sha256": "1FD82195233B371BBB32A65F0DCD18580C55A30EC2B277A6B528A4BFC09DB19C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBrainTests.cpp",
+      "sha256": "ACDA567501EAB9B8F49FA94F26FED279E4A7C98DB00B270C9CD52297A4A9DF66"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBuilds.cpp",
+      "sha256": "AE131D5BF913CF2D9E1B7E295CA61E9D8159A2087A76F26562C8200B9D6BEAD3"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBuilds.h",
+      "sha256": "E2CA3BFC005429ADD1321FE4E6ABB33217128B97446A351A643D10BA8F87889B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelBuildTests.cpp",
+      "sha256": "19604F63CEECF03E538D0B5265AA4C7366315E4DAC21696821AAD096420DA445"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+      "sha256": "083F1C12A254686F2B1BFB43A72804327FADF00BA3B478674CF67E897D02ADC7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.h",
+      "sha256": "242C195F29A004A3DB92BE2B090E015505EAB4D50372AC85B3C7F6AE321EED1D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombatTests.cpp",
+      "sha256": "B6E42426FC96741A4FC0664E74A060C6AE3CDCA2277ECCBCD4C4DA7274BE0DDA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelComparisonTests.cpp",
+      "sha256": "738423469A066FF8726CD92C745493E7569FD951ABE1A9A665C357350F66D95D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExercise.cpp",
+      "sha256": "046BBEABF002A4833EF67F47E703D69304A659738D0B0FFF5CE500EAD56607F1"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExercise.h",
+      "sha256": "F32F5469BA61583B44EB118B91AA01AFB010B056937431514CFDCB7D2747A9D4"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelExerciseTests.cpp",
+      "sha256": "D7F40BA5BE4783970A2FCFAEC6C0C3F88987B0B33888D0D489782179EC9DA12A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelFeedback.cpp",
+      "sha256": "C3E9EA6F0D98A28BF044D1BF45E427EA833BC0A21B71588A01AD5D30D82DEE88"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelFeedback.h",
+      "sha256": "F168DC46A224A7D67D17B48814BECFAF76FCD3B57AF05A39EAF1B348ABCE67E3"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelFeedbackTests.cpp",
+      "sha256": "647879070427640FE783D0C1B4935E18AF88CAD5B4541A5264256D3AC9B79665"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMagePractice.cpp",
+      "sha256": "E6C36D692659C343B0D22CB0A2D1B0F855CED57C679367EC72A2544A1A756C25"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMagePractice.h",
+      "sha256": "D7E7D1537485ACE90EAC02881CCD5E4ABB3ABF9F5E33136B4C974EA118338F6E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMageStrategy.cpp",
+      "sha256": "3DE79C4E2B3CD21A9A03279B132C0BC68E038A561332AA91B1615948926178A3"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMageStrategy.h",
+      "sha256": "218D60616E63CBF3369B2DFFD5CBF3A1E010D29FCAB88A35DEF4AC279F57FDE5"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMageStrategyTests.cpp",
+      "sha256": "AD4166C6E760CD0A37CAFE0DF7A7FB439D310FB21069B3D76C8118CAFDE04946"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelMageTimingTests.cpp",
+      "sha256": "3F097C10ED9338CD1456272366A14C7277492B3E5D044520D9E294D030EF6691"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRoundNotes.cpp",
+      "sha256": "040989B4C92FEE57CCA1B97596326BB1B4C4C1459D10F61FD877EDB38FEDD4CD"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRoundNotes.h",
+      "sha256": "0E13CA3286CEF16BF645485085FB10FFBD7326EAE7CC533AA629C0FE147DE29B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRoundNotesTests.cpp",
+      "sha256": "B18559E740C8BA114DA0B7B3E0CB32469EFC8BE811197512583EFD7B7AF10A90"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+      "sha256": "E9B061323DD4FDCCE3EC7227240989323B6904AAAF2A6D92A23442009900F237"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.h",
+      "sha256": "91EA8F8A45221040380536FF12D9B85E42FB4A8B610A3106F64662D60246CBC2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRuleTests.cpp",
+      "sha256": "BB8CFF70CF2A81407C4674FBBB25AF6AB7D1574B8C5D96BA1A420EA5E1A6961A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.cpp",
+      "sha256": "ADB1C8940F475350F2646424645BEF49A4E966337713FCDC74E0AD2F5D020771"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.h",
+      "sha256": "298328175C6E76457F69C42BAAE693B6192D0985C33C67808C2E589815CFC885"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAcceptanceTests.cpp",
+      "sha256": "98C255F27171A86AA180609841B798B63DF512EB2391364AB2AA0EE81E8AFED6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneAITests.cpp",
+      "sha256": "9F1C4B024457F3F7932812D237A65DF70DFDCAE3BC092AA8E0E281380965A5FB"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneBuilds.cpp",
+      "sha256": "CF3128B7C9665A6053CB2E7FB83BC554FAF859AB3F6C7CE3BFF92AD24DF2BC92"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneBuildTests.cpp",
+      "sha256": "FAFB26459CBE989A9F5D8D7E004E4E4120AF424FF16D15C501CFE665F1355CC9"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneComparisonTests.cpp",
+      "sha256": "B27CFD90B1D52805C877DE03115ED35B03794871D40201448BB96777CAD5F0AA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneCounterTests.cpp",
+      "sha256": "538A6E8085A9AF145BE7B7B081666CC960C3758C47C71AACE5CDE23F8FF1902C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneExercises.cpp",
+      "sha256": "BFAF15A8F5D9F846243BBABA5BA08AEAFB12DFCE78F866C34F64ECF4BA095170"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneExerciseTests.cpp",
+      "sha256": "E62F8300D815E2F70BA3404ECC5B61B4FFC43314F4F423EA41E15D3BAA0E146D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneFeedback.cpp",
+      "sha256": "8A99E28BDC60ED79935176EE87F260F81CD2EFFE68BB4A884D2398E29D04827E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneFeedbackTerminalTests.cpp",
+      "sha256": "C2264A95DA9D13810412B86EB0766552B187A7537B74FB84ABDD8FBED6ECC374"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneFeedbackTests.cpp",
+      "sha256": "22A275E0C5C6580E78F9AFCEEC73CA31EB62DF1805F04E1823678C3D0AFEDB82"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp",
+      "sha256": "151DA28EE4D6B215F106D12627506127D7C9E5C74081EF21423334E89AD1E7E6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneLongTests.cpp",
+      "sha256": "7B78C253E573C38111ACCAB933F56DB1F647C87C3EC058CD38E462EC4810FC2A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMageHUD.cpp",
+      "sha256": "94E6DFFE12434211313C07D2D3145F6B8DAF89B5916C4A67A7AD513C79012F35"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMagePractice.cpp",
+      "sha256": "33B9D758FF8CDA5472DF07EA4DEF79B0827465CDC8EA0EADDF61DF6FEBC3C9FA"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMagePracticeTests.cpp",
+      "sha256": "F8DF7D1F726BFB84B2D9D71F0C54A008399204807CE3F1FA99E655F434A9958C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMageStrategyTests.cpp",
+      "sha256": "6E2CCF067080F8DA878064BF1FA0C1933EDB5C6A5C1C5B610B2BD26C1E2CE754"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneMageTimingTests.cpp",
+      "sha256": "D95AD26A11DF309AF64E022792E02F63B0F641F55EDA4D4CB26BBA72E4FAD33E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScenePerfTests.cpp",
+      "sha256": "75E9E6ADE311C82AA2A0A01760BE1959ED27FB29A9C93449909A7CEF5CAED591"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneRateTests.cpp",
+      "sha256": "582A84D1D1BD9F478CF122AA26440040865068C992ADA946759A77B626EDF87E"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneStats.cpp",
+      "sha256": "97DFBE2EF5731397F1E24C12E2725BEC2A8B958C291615AE63F5B78B1BF7003F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneStatTests.cpp",
+      "sha256": "04E19455C9C53C70852B2C48B3C26DE5883FCFDD194ED4196786EE6AB4B09D31"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneTests.cpp",
+      "sha256": "5A7407E332339917130A07995A5AF51F13318EF7D6F43DC0457C2C1C3375937F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneV2Tests.cpp",
+      "sha256": "4404532A32E6A43045B963A741E07847648A9AEDA53CC0C91310594B996EC8D7"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelStatDraft.cpp",
+      "sha256": "CF5EDEC70F14C481F35DDF44C0AB77CBBA03B9EE665BBCEF4FFC30193F546A8A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelStatDraft.h",
+      "sha256": "64C199A18E9E69305930685924A093C6FFE2AA9D759C0057D95E1CF6DA41B5CD"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelStatDraftTests.cpp",
+      "sha256": "3FA8DD219A7A01EA42C8197C390E0E7F86FFFD3E13174B87991AC192684C07CC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.cpp",
+      "sha256": "C462940B976C54A5D2985D7F9A645CA3C6AF6DE0E07483DE04976A624ECAA91F"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTraining.h",
+      "sha256": "3839BF3C72AEC83F3A1C6D96FD56769785744BB6F351B7308CDCD1D05CFEB247"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAI.cpp",
+      "sha256": "35E5BF50C4995A4CCCB47D016AFF37ED70E3B975E281F2E9D80E47719DA8805D"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingAITests.cpp",
+      "sha256": "E4F817929C189FB6382D0D1179325C5EE5B4D19AA8C7819F9DA6BDB80F4C64EF"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelTrainingTests.cpp",
+      "sha256": "2344C045187217CD8D0A691A326879090A6258D3F866C789C083451E433B588B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestControlTests.cpp",
+      "sha256": "914A34D6D5B7CEFA69EEA791653EC7EA3BF8870C84EEA59C9943A68ECA29E73C"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.cpp",
+      "sha256": "1379A51DBA49E85CA1EC1CABBA6E5DC5F99381C74D53A00F3DF6CAABEBB277CC"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestGame.h",
+      "sha256": "96539BFE14AAE2F51B5E9FA06A826CE11D18476C4D32D9B14148A8D4C999C4F6"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/ForestTests.cpp",
+      "sha256": "18D3A9A457003119FA743E17FEED7B60F90A7D8C828880B840C8B9F51E04317A"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.Build.cs",
+      "sha256": "63E9E9CBFFC90DDB104B812490CE69828F4205999EE777AFE1922204018A081B"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/Runehaven.cpp",
+      "sha256": "87CBE4C1970550CFD9517D4C5E4575AF0414BD6E8D641C7DEC1EDF7EF5843E34"
+    }
+  ]
+}

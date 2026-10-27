@@ -75,6 +75,9 @@ void UDuelSceneComponent::BeginPlay()
     PressureSource=TacticsJson;PressureTactics=FDuelTactics::Load(PressureSource,Error);
     if(PressureTactics&&PressureTactics->Version()!=TEXT("RH-UE-TACTICS-v4"))PressureTactics.Reset();
     Tactics=ClassicTactics;
+    FFileHelper::LoadFileToString(PracticeSource,*(FPaths::ProjectDir()/TEXT("SourceData/custom-comparison-v1.json")));
+    FFileHelper::LoadFileToString(MageSource,*(FPaths::ProjectDir()/TEXT("SourceData/mage-strategy-v1.json")));
+    if(ProfileRules)MagePracticeBook=FDuelMagePractice::Load(PracticeSource,MageSource,*ProfileRules,PracticeError);
     if(!Tactics){Status=TEXT("Tactics data unavailable: ")+Error;return;}
     TrainingPillar=GetWorld()->SpawnActor<AStaticMeshActor>();
     if(!TrainingPillar){Status=TEXT("Training pillar unavailable");return;}
@@ -84,7 +87,7 @@ void UDuelSceneComponent::BeginPlay()
 }
 void UDuelSceneComponent::BindInput(UInputComponent* Input)
 {
-    for(const FKey Key:{EKeys::C,EKeys::F1,EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::F11,EKeys::F12,EKeys::Tab,EKeys::X,EKeys::T,
+    for(const FKey Key:{EKeys::M,EKeys::B,EKeys::G,EKeys::C,EKeys::F1,EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::F11,EKeys::F12,EKeys::Tab,EKeys::X,EKeys::T,
         EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Q,EKeys::E,EKeys::R})
         Input->BindKey(Key,IE_Pressed,this,&UDuelSceneComponent::HandleKey).bExecuteWhenPaused=true;
 }
@@ -93,9 +96,15 @@ void UDuelSceneComponent::HandleKey(FKey Key)
     ++ReceivedInputs;
     if(!PC||PC->IsPaused()){Status=TEXT("Paused - Enter to resume");return;}
     if(IsEditingStats()){if(Key==EKeys::C)CancelStats();else Status=TEXT("Apply or Cancel the stat draft first");return;}
+    if(Key==EKeys::G&&bShowSummary&&!IsRunning()&&ExerciseMode==0){bShowNotes=!bShowNotes;return;}
+    if(Key==EKeys::M){SelectMagePractice(!bMagePractice);return;}
+    if(Key==EKeys::B){SelectMageMixed((MageMixed+1)%2);return;}
+    if(Key==EKeys::G){SelectMagePolicy((MagePolicy+1)%5);return;}
+    if(bMagePractice&&(Key==EKeys::C||Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F6||Key==EKeys::F7||Key==EKeys::F9||Key==EKeys::F10||Key==EKeys::F11||Key==EKeys::F12))
+    {Status=TEXT("Mage duel setup locked. Finish the round; M returns to Free training.");return;}
     if(Key==EKeys::C){OpenStatEditor();return;}
     if(Key==EKeys::F1)
-    {if(!IsRunning()&&ExerciseMode==0&&FeedbackHistory.Count()>0)bShowSummary=!bShowSummary;return;}
+    {if(!IsRunning()&&ExerciseMode==0&&FeedbackHistory.Count()>0){bShowSummary=!bShowSummary;bShowNotes=false;}return;}
     if(Key==EKeys::F12){CycleExercise();return;}
     if(ExerciseMode>0&&(Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F7||Key==EKeys::F9||Key==EKeys::F11||Key==EKeys::F6||Key==EKeys::F10))
     {Status=TEXT("Fixed exercise setup - F12 selects Free training between rounds");return;}
@@ -141,6 +150,8 @@ void UDuelSceneComponent::StartRound()
 {
     if(!PC||PC->IsPaused()||IsRunning()||IsEditingStats()){Status=TEXT("Cannot start an active, paused or editing round");return;}
     EnsureBuildSelection();
+    if(bMagePractice&&(!MagePracticeBook||!FDuelMagePractice::Eligible(PlayerJob,EnemyJob,AIStyle,Tactics?Tactics->Version():FString())||bPressureExperiment||ExerciseMode!=0||CustomProfile!=MagePracticeBook->Profile(MageMixed)))
+    {Status=TEXT("Mage duel setup invalid - leave and reselect M mode");return;}
     auto* Pawn=Cast<AForestCharacter>(PC->GetPawn());if(!Pawn){Status=TEXT("Player unavailable");return;}
     const auto* Settings=GetDefault<UDuelSceneSettings>();
     const auto* Practice=ExerciseDefinition();
@@ -206,7 +217,13 @@ void UDuelSceneComponent::StartRound()
      else if(bDrill&&At>=NextDrill){const FString Why=Issue(TEXT("enemy"),EnemyJob==TEXT("magician")?TEXT("frost"):TEXT("break"));if(Why==TEXT("resource"))Issue(TEXT("enemy"),TEXT("recover"));NextDrill=At+GetDefault<UDuelSceneSettings>()->DrillMs;}};
     AccumulatorMs=0;EventCursor=0;NextDrill=0;bAutoAttack=bDrill=bTactical=false;bFirstFrame=true;
     PlayerFlash=EnemyFlash=PlayerAvoid=EnemyAvoid=0;FeedbackAge=0;Feedback.Reset();Selected.Reset();
-    bShowSummary=false;Phase=TEXT("running");Status=Practice?Practice->Hint:FString(TEXT("Tab / click selects - F10 tactical AI, F6 fixed practice"));
+    bShowSummary=bShowNotes=false;Phase=TEXT("running");Status=Practice?Practice->Hint:FString(TEXT("Tab / click selects - F10 tactical AI, F6 fixed practice"));
+    if(bMagePractice)
+    {
+        if(!Session->SetAI(TEXT("enemy"),AIStyle,ClassicTactics,true,MagePracticeBook->Strategy(MagePolicy)))
+        {Phase=TEXT("fault");Status=TEXT("Mage opponent could not start");Session->End();PC->PauseForFocusLoss();return;}
+        bTactical=true;RoundFeedback.Mode(Clock(),true,false);Status=TEXT("Mage duel: you control your mage; partner strategy ")+FDuelMagePractice::StrategyId(MagePolicy);
+    }
     ClockReadyFrame=GFrameCounter+1;LastWallTime=FPlatformTime::Seconds();
     Refresh();
 }
@@ -263,7 +280,11 @@ void UDuelSceneComponent::Refresh()
 void UDuelSceneComponent::Finish(const FString& Why,const FString& Outcome)
 {
     if(!IsRunning())return;
-    if(Session&&ExerciseMode==0&&Session->Fault().IsEmpty())FeedbackHistory.Add(RoundFeedback,Outcome,Clock(),Session->Actor(TEXT("player"))->GetNumberField(TEXT("resource")));
+    if(Session&&ExerciseMode==0&&Session->Fault().IsEmpty())
+    {
+        FeedbackHistory.Add(RoundFeedback,Outcome,Clock(),Session->Actor(TEXT("player"))->GetNumberField(TEXT("resource")));
+        const FString Notes=RoundNotes.Complete(Outcome,Clock());if(!Notes.IsEmpty()){CompletedNotes.Add(Notes);if(CompletedNotes.Num()>2)CompletedNotes.RemoveAt(0);}
+    }
     Exercise.Stop(Clock(),Why);Phase=TEXT("ended");Status=Exercise.Active()?(Exercise.Passed()?TEXT("PASS: "):TEXT("INCOMPLETE: "))+Exercise.Reason():Why;bAutoAttack=bDrill=bTactical=false;Selected.Reset();PC->ClearCombatInput();if(Session)Session->End();
     // Ended training has no movement. Keep its fixed-step pose; re-enabling frame
     // physics here would settle the capsule after death and move a frozen actor.

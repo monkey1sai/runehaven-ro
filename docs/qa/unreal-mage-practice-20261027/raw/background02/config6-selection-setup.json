@@ -1,0 +1,8 @@
+{
+	"enabled": true,
+	"mixed": "custom-b",
+	"strategy": "reserve",
+	"hint": "Keep interrupt budget; reject stale casts. Less pressure is possible.",
+	"available": true,
+	"enemyBuild": "INT40"
+}
