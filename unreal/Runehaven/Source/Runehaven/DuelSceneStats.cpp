@@ -35,13 +35,14 @@ void UDuelSceneComponent::TraceGrowth(const FString& Event) const
 bool UDuelSceneComponent::IsGrowthApplied() const
 {return CustomProfile&&StatEditorUI::Parse(CustomProfile->SnapshotJson())->GetObjectField(TEXT("profile"))->HasField(TEXT("baseLevel"));}
 TSharedPtr<const FDuelRuleBook> UDuelSceneComponent::EditingRules() const
-{return (IsEditingStats()?bGrowthDraft:IsGrowthApplied())?GrowthRules:ProfileRules;}
+{return bClassMode?ClassRules:(IsEditingStats()?bGrowthDraft:IsGrowthApplied())?GrowthRules:ProfileRules;}
 bool UDuelSceneComponent::OpenGrowthEditor()
 {
     if(!PC||PC->IsPaused()||IsRunning()||ExerciseMode>0||IsEditingStats()||bMagePractice||!GrowthRules)
     {Status=TEXT("Growth requires Free training between rounds and valid source data");return false;}
-    FString Error;auto Seed=IsGrowthApplied()?CustomProfile:GrowthRules->CreateProfile(TEXT("{\"job\":\"")+PlayerJob+TEXT("\",\"baseLevel\":10,\"jobLevel\":10,\"stats\":{\"str\":1,\"agi\":1,\"vit\":1,\"int\":1,\"dex\":1,\"luk\":1}}"),TEXT("player"),Error);
-    auto Draft=FDuelStatDraft::Begin(GrowthRules,Seed,Error);if(!Draft){Status=Error;return false;}
+    const auto Book=bClassMode?ClassRules:GrowthRules;if(!Book){Status=TEXT("Rules unavailable");return false;}
+    FString Error;auto Seed=IsGrowthApplied()?CustomProfile:Book->CreateProfile(TEXT("{\"job\":\"")+PlayerJob+TEXT("\",\"baseLevel\":10,\"jobLevel\":10,\"stats\":{\"str\":1,\"agi\":1,\"vit\":1,\"int\":1,\"dex\":1,\"luk\":1}}"),TEXT("player"),Error);
+    auto Draft=FDuelStatDraft::Begin(Book,Seed,Error);if(!Draft){Status=Error;return false;}
     GrowthEnemyDraft=IsGrowthApplied()?GrowthEnemyLevel:10;bGrowthDraft=true;GrowthStat=0;StatDraft=MoveTemp(Draft);
     PC->ClearCombatInput();bShowSummary=false;Status=TEXT("Growth: R stage / Tab opponent / B class / X all1 / T Apply / G Cancel");return true;
 }
@@ -56,7 +57,7 @@ bool UDuelSceneComponent::GrowthKey(FKey Key)
     if(Key!=EKeys::R&&Key!=EKeys::X&&Key!=EKeys::B){Status=TEXT("Finish growth draft with T or G");return false;}
     const auto P=StatEditorUI::Parse(StatDraftSnapshot())->GetObjectField(TEXT("profile"));
     int32 Level=int32(P->GetNumberField(TEXT("baseLevel")));FString Job=P->GetStringField(TEXT("job"));
-    if(Key==EKeys::R)Level=Level==20?10:Level+5;if(Key==EKeys::B)Job=Job==TEXT("magician")?TEXT("swordsman"):TEXT("magician");
+    if(Key==EKeys::R)Level=Level==20?10:Level+5;if(Key==EKeys::B){if(bClassMode){const TArray<FString> Jobs={TEXT("barbarian"),TEXT("paladin"),TEXT("assassin"),TEXT("necromancer"),TEXT("druid")};const int32 JobIndex=Jobs.IndexOfByKey(Job);Job=Jobs[(JobIndex+1)%Jobs.Num()];}else Job=Job==TEXT("magician")?TEXT("swordsman"):TEXT("magician");}
     FString Error;const bool OK=StatDraft->ChangeGrowth(Level,Job,Key==EKeys::X,Error);Status=OK?TEXT("Growth draft updated; T Apply / G Cancel"):TEXT("Rejected; draft unchanged: ")+Error;return OK;
 }
 bool UDuelSceneComponent::OpenStatEditor()

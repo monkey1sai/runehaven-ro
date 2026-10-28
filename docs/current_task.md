@@ -1,4 +1,11 @@
-# Current Task: GDD32 成長研究（2026-10-28）
+# Current Task: GDD33 五職業第一版（2026-10-29）
+
+Objective: 五職業各8技能、普攻／解控，接既有Forest入口、合法配點與凍結摘要。
+Plan: 本片來源、確定性測試、背景MCP實戰與獨立審查已完成；本機版本封存。
+Context: base2784e7b，專屬five-classes-v1；XP/獎勵/保存/串流/遠端發布排除。
+Handoff: TS315/19、tsc/Vite、476profile/51combat、原生25+Feedback7、場景回歸4、bridge6 PASS。五職業7場與legacy growth1場自然終局；修復regen摘要缺口後新刺客回合1000-100+100=1000。獨立source/runtime ACCEPT，背景會話已close/audit且owned程序與listener清理。完整證據、啟動入口與NOT_RUN邊界見docs/qa/five-classes-v1-20261029/README.md。主控持有最終來源；native writer凍結保留dirty交接。未使用managed native樹archive被pinned/workspace保護拒絕，不繞過。
+
+# Previous Task: GDD32 成長研究（2026-10-28）
 
 ## 最終進度
 

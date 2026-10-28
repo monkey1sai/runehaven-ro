@@ -40,7 +40,7 @@ bool UDuelSceneComponent::HudClick(FVector2D Screen,FVector2D Size)
     {
         if(ExerciseMode==0&&L.Summary().IsInsideOrOn(P)){HandleKey(EKeys::F1);return true;}
         if(bShowSummary&&ExerciseMode==0){if(L.Button(3).IsInsideOrOn(P))HandleKey(EKeys::F3);else if(L.Button(0).IsInsideOrOn(P))HandleKey(EKeys::G);return true;}
-        if(ExerciseMode==0&&L.Custom().IsInsideOrOn(P)){HandleKey(IsGrowthApplied()?EKeys::G:EKeys::C);return true;}
+        if(ExerciseMode==0&&L.Custom().IsInsideOrOn(P)){HandleKey(bClassMode||IsGrowthApplied()?EKeys::G:EKeys::C);return true;}
         const FKey Keys[]={EKeys::F4,EKeys::F5,EKeys::F7,EKeys::F3};
         EnsureBuildSelection();
         if(P.Y>=L.Prepare().Min.Y+64&&P.Y<=L.Prepare().Min.Y+88){HandleKey(EKeys::F9);return true;}
@@ -65,7 +65,9 @@ bool UDuelSceneComponent::HandleClick(FVector2D Screen)
     if(IsRunning()&&Enemy)
     {
         Refresh();FHitResult Hit;
-        if(PC->GetHitResultAtScreenPosition(Screen,ECC_Visibility,false,Hit)&&Hit.GetActor()==Enemy)
+        if(PC->GetHitResultAtScreenPosition(Screen,ECC_Visibility,false,Hit)&&Hit.GetActor()==EnemyPet&&bClassMode&&EnemyPet&&Session->Core().Visible(TEXT("enemy_pet"))&&HasLineOfSight(PC->GetPawn(),EnemyPet))
+        {Selected=TEXT("enemy_pet");Session->SetTarget(TEXT("player"),Selected);Status=TEXT("Skeleton selected");++ReceivedInputs;return true;}
+        if(Hit.GetActor()==Enemy)
         {
             if(bEnemyVisible){Selected=TEXT("enemy");Session->SetTarget(TEXT("player"),Selected);Status=TEXT("Training partner selected");++ReceivedInputs;}
             return true;
@@ -87,7 +89,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     Rect(L.Header(),Panel);Text(TEXT("RUNEHAVEN  /  FOREST TRAINING"),40,36,Gold);
     Text(TEXT("WASD / ground click: move    Right drag: orbit"),40,58,Muted,.82);
     Text(TEXT("Wheel: zoom    Home: reset    Esc / Enter: pause"),40,78,Muted,.82);
-    Text(TEXT("Tab / click: select    X: cancel    T: auto attack"),40,98,Muted,.82);
+    Text(!IsRunning()?TEXT("R: five-class mode    G: class / stats    F3: start"):TEXT("Tab / click: select    X: cancel    T: auto attack"),40,98,Muted,.82);
     Text(FString::Printf(TEXT("F6: drill %s   F10: AI %s   F8: end   F2: flow"),bDrill?TEXT("ON"):TEXT("OFF"),bTactical?TEXT("ON"):TEXT("OFF")),40,118,Mint,.82);
     const auto Practice=L.Exercise();Rect(Practice,Panel);
     Text(TEXT("F12  ")+ExerciseName(),Practice.Min.X+12,Practice.Min.Y+10,Gold,.86);
@@ -130,7 +132,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
         EnsureBuildSelection();const auto R=L.Prepare();Rect(R,Panel);Text(Phase==TEXT("ready")?TEXT("PREPARE YOUR TRAINING"):TEXT("ROUND FINISHED"),R.Min.X+22,R.Min.Y+16,Gold,1.05);
         Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob+(IsGrowthApplied()?TEXT("    GROWTH / Job 10"):TEXT("    Base 20 / Job 10")),R.Min.X+22,R.Min.Y+44,FLinearColor::White,.82);
         Text(bMagePractice?TEXT("Mage duel / Aggressive Classic / enemy AI starts automatically"):ExerciseMode?FString(TEXT("Fixed INT exercise / stationary partner / F12 to change")):TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+68,Gold,.78);
-        if(ExerciseMode==0){const auto B=L.Custom();Rect(B,FLinearColor(.08f,.2f,.2f));Text(bMagePractice?TEXT("Fixed mixed build / B to switch"):IsGrowthApplied()?TEXT("G Edit Growth / C Fixed20"):HasCustomStats()?TEXT("C  Edit CUSTOM stats"):TEXT("C Custom / G Growth"),B.Min.X+12,B.Min.Y+6,bMagePractice?Muted:Gold,.72);}
+        if(ExerciseMode==0){const auto B=L.Custom();Rect(B,FLinearColor(.08f,.2f,.2f));Text(bClassMode?TEXT("G Choose class / stats"):bMagePractice?TEXT("Fixed mixed build / B to switch"):IsGrowthApplied()?TEXT("G Edit Growth / C Fixed20"):HasCustomStats()?TEXT("C  Edit CUSTOM stats"):TEXT("C Custom / G Growth"),B.Min.X+12,B.Min.Y+6,bMagePractice?Muted:Gold,.72);}
         const TCHAR* Labels[]={TEXT("F4  Your class"),TEXT("F5  Partner"),TEXT("F7  Stat build"),TEXT("F3  Start")};
         for(int32 I=0;I<4;++I){const auto B=L.Button(I);const bool Locked=(ExerciseMode||bMagePractice)&&I<3;Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Locked?TEXT("Fixed setup"):I==3&&bMagePractice&&Phase!=TEXT("ready")?TEXT("F3  Replay same setup"):Labels[I],B.Min.X+10,B.Min.Y+9,Locked?Muted:I==3?Gold:FLinearColor::White,.78);}
         const TCHAR* Names[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK"),TEXT("S/A/D"),TEXT("V/I/D"),TEXT("A/V/L")};
@@ -141,7 +143,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
             const auto Profile=Preview->GetObjectField(TEXT("profile")),Stats=Profile->GetObjectField(TEXT("stats")),Q=Profile->GetObjectField(TEXT("quantities")),Ledger=Profile->GetObjectField(TEXT("ledger")),Traits=Preview->GetObjectField(TEXT("traits"));
             Text(FString::Printf(TEXT("Base STR %.0f  AGI %.0f  VIT %.0f  INT %.0f  DEX %.0f  LUK %.0f"),Stats->GetNumberField(TEXT("str")),Stats->GetNumberField(TEXT("agi")),Stats->GetNumberField(TEXT("vit")),Stats->GetNumberField(TEXT("int")),Stats->GetNumberField(TEXT("dex")),Stats->GetNumberField(TEXT("luk"))),R.Min.X+22,R.Min.Y+176,Mint,.78);
             Text(FString::Printf(TEXT("Spent %.0f / %.0f | remaining %.0f | job bonuses included below | %ds round"),Ledger->GetNumberField(TEXT("spent")),Ledger->GetNumberField(TEXT("budget")),Ledger->GetNumberField(TEXT("remaining")),ExerciseMode?45:120),R.Min.X+22,R.Min.Y+194,Muted,.7);
-            Text(FString::Printf(TEXT("HP %.0f | Resource %.0f | Basic interval %.0fms"),Q->GetNumberField(TEXT("health")),Preview->GetNumberField(TEXT("resourceMax")),Traits->GetNumberField(TEXT("attackMs"))),R.Min.X+22,R.Min.Y+214,Mint,.78);
+            Text(FString::Printf(TEXT("HP %.0f | Resource %.0f | Basic interval %.0fms"),Q->GetNumberField(TEXT("health")),Preview->GetNumberField(TEXT("resourceMax"))/(bClassMode?10:1),Traits->GetNumberField(TEXT("attackMs"))),R.Min.X+22,R.Min.Y+214,Mint,.78);
             Text(FString::Printf(TEXT("Physical %.1f / Magic %.1f | mitigation physical %.1f%% / magic %.1f%%"),Q->GetNumberField(TEXT("physical")),Q->GetNumberField(TEXT("magical")),Traits->GetNumberField(TEXT("physicalReductionBp"))/100,Traits->GetNumberField(TEXT("magicalReductionBp"))/100),R.Min.X+22,R.Min.Y+232,Muted,.72);
             FString Main,Recover;for(const auto& V:Preview->GetArrayField(TEXT("skills")))
             {const auto K=V->AsObject();const auto Key=K->GetStringField(TEXT("key"));if(Key!=TEXT("break")&&Key!=TEXT("frost")&&Key!=TEXT("fire")&&Key!=TEXT("recover"))continue;
@@ -168,7 +170,8 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
             Bar(40,218,274,P->GetNumberField(TEXT("health"))/MaxHP,Mint);
             Text(FString::Printf(TEXT("HP %.0f / %.0f"),P->GetNumberField(TEXT("health")),MaxHP),40,232,FLinearColor::White,.75);
             Bar(40,256,274,MaxResource>0?P->GetNumberField(TEXT("resource"))/MaxResource:0,FLinearColor(.32f,.65f,1));
-            Text(FString::Printf(TEXT("Resource %.0f / %.0f"),P->GetNumberField(TEXT("resource")),MaxResource),40,270,Muted,.68);
+            Text(FString::Printf(TEXT("Resource %.0f / %.0f"),P->GetNumberField(TEXT("resource"))/(bClassMode?10:1),MaxResource/(bClassMode?10:1)),40,270,Muted,.68);
+            if(bClassMode&&P->HasField(TEXT("classState"))){const auto C=P->GetObjectField(TEXT("classState"));Text(FString::Printf(TEXT("%s  |  points %.0f / %.0f"),*C->GetStringField(TEXT("form")),C->GetNumberField(TEXT("secondary")),C->GetNumberField(TEXT("secondaryMax"))),40,286,Mint,.65);}
         }
         Rect(L.Enemy(),Panel);Text(Selected.IsEmpty()?TEXT("NO TARGET"):TEXT("PARTNER / ")+EnemyJob,L.Width-314,36,Gold,.85);
         if(!Selected.IsEmpty()&&E)
@@ -191,7 +194,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
             const auto Reason=SkillBlockReason(K);
             Rect(B,!Reason.IsEmpty()?FLinearColor(.07f,.1f,.12f,.97f):FLinearColor(.06f,.22f,.24f,.97f));
             Text(Skill->GetStringField(TEXT("hotkey")).ToUpper(),B.Min.X+8,B.Min.Y+6,Gold,.8);
-            Text(SkillLabel(K),B.Min.X+8,B.Min.Y+25,FLinearColor::White,.75);
+            Text(SkillLabel(K).Left(10),B.Min.X+8,B.Min.Y+25,FLinearColor::White,.65);
             FString Label=SkillStatusLabel(Reason);
             if((Reason==TEXT("cooldown")||Reason==TEXT("gcd")||Reason==TEXT("category-cooldown"))&&CD>0)Label=FString::Printf(TEXT("%.1fs"),CD/1000);
             if(K==TEXT("basic"))Text(bAutoAttack?TEXT("ON"):TEXT("OFF"),B.Max.X-28,B.Min.Y+6,Mint,.65);
@@ -207,13 +210,14 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
             if(!Actor||!Model)return;
             FVector2D Point;if(!PC->ProjectWorldLocationToScreen(Model->GetActorLocation()-FVector(0,0,80),Point))return;
             int32 Ring=0;
-            for(const auto& Value:Actor->GetArrayField(TEXT("auras")))
+            auto VisibleAuras=Actor->GetArrayField(TEXT("auras"));const TArray<TSharedPtr<FJsonValue>>* ClassAuras=nullptr;if(Actor->TryGetArrayField(TEXT("classAuras"),ClassAuras))VisibleAuras.Append(*ClassAuras);
+            for(const auto& Value:VisibleAuras)
             {
                 const auto Aura=Value->AsObject();const FString Kind=Aura->GetStringField(TEXT("kind"));
                 const FLinearColor Color=Kind==TEXT("defense")?FLinearColor(.25f,.65f,1):Kind==TEXT("attack")?FLinearColor(1,.35f,.12f):FLinearColor(.85f,.4f,1);
                 const double Radius=(40+Ring*8)*S;
                 for(int32 I=0;I<32;++I){const double A=2*PI*I/32,B=2*PI*(I+1)/32;HUD.DrawLine(Point.X+Radius*FMath::Cos(A),Point.Y+Radius*.4*FMath::Sin(A),Point.X+Radius*FMath::Cos(B),Point.Y+Radius*.4*FMath::Sin(B),Color,3*S);}
-                const FString Label=Kind==TEXT("defense")?TEXT("GUARD"):Kind==TEXT("attack")?TEXT("BURST"):TEXT("CONTROL");
+                const FString Label=Kind==TEXT("defense")?TEXT("GUARD"):Kind==TEXT("attack")?TEXT("BURST"):Kind.ToUpper();
                 Text(FString::Printf(TEXT("%s %.1fs"),*Label,FMath::Max(0.0,Aura->GetNumberField(TEXT("expiresAt"))-Clock())/1000),Point.X/S-40,Point.Y/S+22+Ring*18,Color,.75);
                 ++Ring;
             }

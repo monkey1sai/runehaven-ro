@@ -82,7 +82,7 @@ struct FDuelV2Session::FPolicy
         const auto AD=AP->GetObjectField(TEXT("derived")),TD=TP->GetObjectField(TEXT("derived")),Total=TD->GetObjectField(TEXT("totalStats"));
         FDuelAttackInput I;I.Amount=Amount;I.Hit=N(AD,TEXT("hit"));I.Flee=N(TD,TEXT("flee"));I.Dex=N(Total,TEXT("dex"));I.Cri=N(AD,TEXT("cri"));I.Luk=N(Total,TEXT("luk"));
         I.ReductionBp=N((*Target)->GetObjectField(TEXT("traits")),K->Physical?TEXT("physicalReductionBp"):TEXT("magicalReductionBp"));
-        I.Physical=K->Physical;I.Basic=K->Basic;I.Controlled=StateNow.Controlled;I.Casting=StateNow.Casting;I.Sword=S(TP,TEXT("job"))==TEXT("swordsman");I.Front=Front.GetValue();
+        I.Physical=K->Physical;I.Basic=K->Basic;I.Controlled=StateNow.Controlled;I.Casting=StateNow.Casting;I.Sword=TArray<FString>{TEXT("swordsman"),TEXT("barbarian"),TEXT("paladin")}.Contains(S(TP,TEXT("job")));I.Front=Front.GetValue();
         FDuelAttackTable Table;if(!DuelAttack::Table(I,Rules,Table))return {-1,TEXT("invalid")};
         const int32 R1=Roll(),R2=Roll();const auto Result=DuelAttack::Resolve(I,Rules,R1,R2);
         auto Record=MakeShared<FJsonObject>();Record->SetNumberField(TEXT("at"),Core->Time());Record->SetStringField(TEXT("actorId"),A);Record->SetStringField(TEXT("targetId"),T);Record->SetStringField(TEXT("skillId"),Skill);
@@ -96,10 +96,13 @@ FDuelV2Session::FDuelV2Session()=default;
 FDuelV2Session::~FDuelV2Session()=default;
 TUniquePtr<FDuelV2Session> FDuelV2Session::Create(const FString& Catalog,const FString& AttackJson,
     TSharedPtr<const FDuelProfile> Player,TSharedPtr<const FDuelProfile> Enemy,FString& Error,
-    FDuelEligibility SpatialQuery,FDuelFacingQuery FacingQuery,uint32 Seed)
+    FDuelEligibility SpatialQuery,FDuelFacingQuery FacingQuery,uint32 Seed,const FString& EnemyCatalog)
 {
     using namespace AttackData;
     const auto Book=FDuelRuleBook::Load(Catalog,Error);if(!Book)return nullptr;
+    const auto CatalogObject=Parse(Catalog);const bool Classes=CatalogObject&&S(CatalogObject,TEXT("version"))==TEXT("RH-CLASSES-v1");
+    TSharedPtr<const FDuelRuleBook> EnemyBook=Book;
+    if(Classes){EnemyBook=FDuelRuleBook::Load(EnemyCatalog,Error);if(!EnemyBook)return nullptr;const auto Legacy=Parse(EnemyCatalog);if(!Legacy||S(Legacy,TEXT("version"))!=TEXT("RH-UE-GROWTH-v1")){Error=TEXT("Invalid enemy growth catalog");return nullptr;}}
     if(!Player||!Enemy||!FacingQuery){Error=TEXT("Unissued v2 profile or missing facing");return nullptr;}
     auto Session=TUniquePtr<FDuelV2Session>(new FDuelV2Session());Session->Policy=MakeShared<FPolicy>();const auto P=Session->Policy;
     if(!FDuelAttackRules::Load(AttackJson,P->Rules,Error))return nullptr;
@@ -111,28 +114,45 @@ TUniquePtr<FDuelV2Session> FDuelV2Session::Create(const FString& Catalog,const F
         const FString Id=Ids[I];const auto Snapshot=Parse(Issued[I]->SnapshotJson()),Profile=Snapshot->GetObjectField(TEXT("profile"));
         auto Input=MakeShared<FJsonObject>();Input->SetStringField(TEXT("job"),S(Profile,TEXT("job")));Input->SetObjectField(TEXT("stats"),Profile->GetObjectField(TEXT("stats")));
         if(Profile->HasField(TEXT("baseLevel"))){Input->SetNumberField(TEXT("baseLevel"),Profile->GetNumberField(TEXT("baseLevel")));Input->SetNumberField(TEXT("jobLevel"),Profile->GetNumberField(TEXT("jobLevel")));}
-        const auto Reissued=Book->CreateProfile(Encode(Input),Id,Error);
+        const auto Reissued=(I==0?Book:EnemyBook)->CreateProfile(Encode(Input),Id,Error);
         if(!Reissued||!FJsonValue::CompareEqual(*Value(Snapshot),*Value(Parse(Reissued->SnapshotJson())))){Error=TEXT("V2 profile catalog mismatch");return nullptr;}
         P->Profiles.Add(Id,Snapshot);auto A=MakeShared<FJsonObject>();A->SetStringField(TEXT("id"),Id);A->SetStringField(TEXT("name"),Id);
-        A->SetNumberField(TEXT("maxHealth"),N(Profile->GetObjectField(TEXT("quantities")),TEXT("health")));A->SetNumberField(TEXT("maxResource"),N(Snapshot,TEXT("resourceMax")));Actors.Add(Value(A));
+        A->SetNumberField(TEXT("maxHealth"),N(Profile->GetObjectField(TEXT("quantities")),TEXT("health")));A->SetNumberField(TEXT("maxResource"),N(Snapshot,TEXT("resourceMax")));
+        if(Classes)
+        {
+            auto Policy=MakeShared<FJsonObject>();
+            if(I==0){const auto Resource=Profile->GetObjectField(TEXT("resourcePolicy"));for(const auto& Field:Resource->Values)Policy->SetField(Field.Key,Field.Value);Policy->SetStringField(TEXT("job"),S(Profile,TEXT("job")));}
+            else{Policy->SetStringField(TEXT("job"),TEXT("legacy"));Policy->SetStringField(TEXT("kind"),TEXT("legacy"));Policy->SetNumberField(TEXT("initial"),N(Snapshot,TEXT("resourceMax")));Policy->SetNumberField(TEXT("max"),N(Snapshot,TEXT("resourceMax")));Policy->SetNumberField(TEXT("regenPerSecond"),0);Policy->SetNumberField(TEXT("secondaryMax"),0);}
+            A->SetObjectField(TEXT("classPolicy"),Policy);
+        }
+        Actors.Add(Value(A));
         for(const auto& V:Snapshot->GetArrayField(TEXT("skills")))
         {
             const auto Skill=V->AsObject();const FString Key=S(Skill,TEXT("key")),SkillId=S(Skill,TEXT("id"));
-            const bool Damage=TArray<FString>{TEXT("basic"),TEXT("break"),TEXT("frost"),TEXT("fire")}.Contains(Key);
+            const bool LegacyDamage=TArray<FString>{TEXT("basic"),TEXT("break"),TEXT("frost"),TEXT("fire")}.Contains(Key);
             if(SkillId!=TEXT("rh:duel/v1/")+Id+TEXT("/")+Key){Error=TEXT("V2 profile actor mismatch");return nullptr;}
             const auto& Effects=Skill->GetArrayField(TEXT("effects"));
             const bool HasDamage=Effects.ContainsByPredicate([](const auto& E){return S(E->AsObject(),TEXT("type"))==TEXT("damage");});
-            if(Damage!=HasDamage||(Damage&&(Effects.Num()!=1||S(Skill,TEXT("target"))!=TEXT("enemy")))){Error=TEXT("Invalid v2 skill effects");return nullptr;}
-            P->Skills.Add(SkillId,{Id,S(Skill,TEXT("target"))==TEXT("enemy"),Damage,Key==TEXT("basic")||Key==TEXT("break"),Key==TEXT("basic")});Skills.Add(V);
+            bool Damage=LegacyDamage,Physical=Key==TEXT("basic")||Key==TEXT("break");
+            if(Classes&&I==0){Damage=false;for(const auto& E:Effects){const auto Effect=E->AsObject();const auto Type=S(Effect,TEXT("type"));if(Type==TEXT("damage")||Type==TEXT("lifesteal")||Type==TEXT("periodic")){Damage=true;Physical=S(Effect,TEXT("damageKind"))==TEXT("physical");break;}}}
+            else if(Damage!=HasDamage||(Damage&&(Effects.Num()!=1||S(Skill,TEXT("target"))!=TEXT("enemy")))){Error=TEXT("Invalid v2 skill effects");return nullptr;}
+            P->Skills.Add(SkillId,{Id,S(Skill,TEXT("target"))==TEXT("enemy"),Damage,Physical,Key==TEXT("basic")});Skills.Add(V);
         }
     }
-    auto Config=MakeShared<FJsonObject>();Config->SetArrayField(TEXT("actors"),Actors);Config->SetArrayField(TEXT("skills"),Skills);
-    Session->Combat=FDuelCombat::Create(Encode(Config),Error,[P,Q=MoveTemp(SpatialQuery)](const FString& A,const FString& S,const FString& T,int64 At)
+    if(Classes)
+    {
+        for(const FString Owner:{TEXT("player"),TEXT("enemy")})
+        {const FString Pet=Owner+TEXT("_pet"),Skill=TEXT("rh:duel/v1/")+Pet+TEXT("/basic");P->Profiles.Add(Pet,P->Profiles.FindChecked(Owner));P->Skills.Add(Skill,{Pet,true,true,true,true});}
+    }
+    auto Config=MakeShared<FJsonObject>();Config->SetArrayField(TEXT("actors"),Actors);Config->SetArrayField(TEXT("skills"),Skills);if(Classes)Config->SetStringField(TEXT("rulesVersion"),TEXT("RH-CLASSES-v1"));
+    Session->Combat=FDuelCombat::Create(Encode(Config),Error,[P,Q=MoveTemp(SpatialQuery),Classes](const FString& A,const FString& S,const FString& T,int64 At)
     {
         const auto* K=P->Skills.Find(S);if(!K||K->Owner!=A)return FString(TEXT("skill-owner"));
-        if(K->Enemy&&T!=(A==TEXT("player")?TEXT("enemy"):TEXT("player")))return FString(TEXT("team"));
+        if(K->Enemy){if(Classes){const bool PlayerTeam=A==TEXT("player")||A==TEXT("player_pet"),TargetPlayer=T==TEXT("player")||T==TEXT("player_pet");if(PlayerTeam==TargetPlayer)return FString(TEXT("team"));}else if(T!=(A==TEXT("player")?TEXT("enemy"):TEXT("player")))return FString(TEXT("team"));}
         return Q?Q(A,S,T,At):FString();
-    },[P](const FString& A,const FString& T,const FString& S,double Amount){return P->Resolve(A,T,S,Amount);},EDuelDamageMode::AttackV2);
+    },[P](const FString& A,const FString& T,const FString& S,double Amount){return P->Resolve(A,T,S,Amount);},EDuelDamageMode::AttackV2,
+    [P](const FString&,const FString& Target,const FString& Kind,double Amount)
+    {const auto* Profile=P->Profiles.Find(Target);if(!Profile||!TArray<FString>{TEXT("physical"),TEXT("magical")}.Contains(Kind))return -1.0;const auto Traits=(*Profile)->GetObjectField(TEXT("traits"));return Amount*(1-AttackData::N(Traits,Kind==TEXT("physical")?TEXT("physicalReductionBp"):TEXT("magicalReductionBp"))/10000);});
     if(!Session->Combat)return nullptr;P->Core=Session->Combat.Get();return Session;
 }
 FString FDuelV2Session::RngSnapshot() const

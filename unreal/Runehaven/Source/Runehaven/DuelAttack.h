@@ -40,7 +40,7 @@ public:
     ~FDuelV2Session();
     static TUniquePtr<FDuelV2Session> Create(const FString& Catalog,const FString& AttackJson,
         TSharedPtr<const FDuelProfile> Player,TSharedPtr<const FDuelProfile> Enemy,FString& Error,
-        FDuelEligibility SpatialQuery,FDuelFacingQuery FacingQuery,uint32 Seed=1);
+        FDuelEligibility SpatialQuery,FDuelFacingQuery FacingQuery,uint32 Seed=1,const FString& EnemyCatalog=FString());
     FDuelCombat& Core(){return *Combat;}
     FString RngSnapshot() const;
     FString AttackTrace() const;

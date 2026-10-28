@@ -1,4 +1,5 @@
 #include "DuelRules.h"
+#include "DuelClassesNative.h"
 #include "Dom/JsonObject.h"
 #include "Serialization/JsonReader.h"
 #include "Serialization/JsonSerializer.h"
@@ -100,10 +101,12 @@ bool KitValid(const Obj& Job,const TArray<FString>& Keys)
 }
 bool ValidCatalog(const Obj& C)
 {
-    const bool Growth=Text(C,TEXT("version"),{TEXT("RH-UE-GROWTH-v1")});
+    const bool Classes=Text(C,TEXT("version"),{TEXT("RH-CLASSES-v1")});
+    const bool Growth=Classes||Text(C,TEXT("version"),{TEXT("RH-UE-GROWTH-v1")});
     if(!Shape(C,{TEXT("version"),TEXT("baseLevel"),TEXT("jobLevel"),TEXT("initialPoints"),TEXT("six"),TEXT("jobs")},Growth?TArray<FString>{TEXT("growth")}:TArray<FString>{})
-        ||!Text(C,TEXT("version"),{TEXT("RH-UE-RULES-2A-v1"),TEXT("RH-UE-GROWTH-v1")})||!Number(C,TEXT("baseLevel"),20,20)||!Number(C,TEXT("jobLevel"),10,10)||!Number(C,TEXT("initialPoints"),48,48))return false;
-    if(Growth)
+        ||!Text(C,TEXT("version"),{TEXT("RH-UE-RULES-2A-v1"),TEXT("RH-UE-GROWTH-v1"),TEXT("RH-CLASSES-v1")})||!Number(C,TEXT("baseLevel"),20,20)||!Number(C,TEXT("jobLevel"),10,10)||!Number(C,TEXT("initialPoints"),48,48))return false;
+    if(Classes&&!DuelClassesV1::ValidateGrowth(Object(C,TEXT("growth"))))return false;
+    if(Growth&&!Classes)
     {
         const Obj G=Object(C,TEXT("growth")),Stages=Object(G,TEXT("stages"));
         if(!Shape(G,{TEXT("sourceDigest"),TEXT("stages")})||!Text(G,TEXT("sourceDigest"))||!Shape(Stages,{TEXT("10"),TEXT("15"),TEXT("20")}))return false;
@@ -122,10 +125,12 @@ bool ValidCatalog(const Obj& C)
     if(!Shape(Six,All)||!Text(Six,TEXT("mode"),{TEXT("rh:mode/pvp-six/v1")})||!Text(Six,TEXT("profile"),{TEXT("RH-SIX-PVP-v1")})||!Text(Six,TEXT("prefix"),{TEXT("rh:pvp-six/v1/")}))return false;
     for(const auto& F:Fields)if(!Number(Six,F,0,120000,F!=TEXT("critMultiplier")&&F!=TEXT("targetLukSuppression")&&F!=TEXT("basicCoefficient")))return false;
     if(N(Six,TEXT("hasteScale"))<=0||N(Six,TEXT("defenseScale"))<=0||N(Six,TEXT("reductionBp"))>10000||N(Six,TEXT("dexHasteBp"))>1500)return false;
-    if(!Shape(Jobs,{TEXT("swordsman"),TEXT("magician")}))return false;
-    for(const FString Key:{TEXT("swordsman"),TEXT("magician")})
+    const TArray<FString> JobKeys=Classes?DuelClassesV1::Jobs():TArray<FString>{TEXT("swordsman"),TEXT("magician")};
+    if(!Shape(Jobs,JobKeys))return false;
+    for(const FString& Key:JobKeys)
     {
         const Obj J=Object(Jobs,Key);
+        if(Classes){if(!DuelClassesV1::ValidateJob(Key,J))return false;continue;}
         if(!Shape(J,{TEXT("hp"),TEXT("sp"),TEXT("bonus"),TEXT("delay"),TEXT("kit")})||!Number(J,TEXT("hp"),1,1000000)||!Number(J,TEXT("sp"),0,1000000)||!Number(J,TEXT("delay"),1,120000)||!StatObject(Object(J,TEXT("bonus")),0,99))return false;
         TArray<FString> Keys={TEXT("interrupt"),TEXT("guard"),TEXT("control"),TEXT("recover"),TEXT("shift"),TEXT("release"),TEXT("burst"),TEXT("basic")};
         if(Key==TEXT("swordsman"))Keys.Add(TEXT("break"));else Keys.Append({TEXT("frost"),TEXT("fire")});
@@ -151,10 +156,11 @@ TSharedPtr<const FDuelRuleBook> FDuelRuleBook::Load(const FString& CatalogJson,F
 TSharedPtr<const FDuelProfile> FDuelRuleBook::CreateProfile(const FString& InputJson,const FString& ActorId,FString& Error) const
 {
     Error.Reset(); const Obj Input=Parse(InputJson), Base=Object(Input,TEXT("stats"));
-    const bool Growth=S(Catalog,TEXT("version"))==TEXT("RH-UE-GROWTH-v1");
+    const bool Classes=S(Catalog,TEXT("version"))==TEXT("RH-CLASSES-v1");
+    const bool Growth=Classes||S(Catalog,TEXT("version"))==TEXT("RH-UE-GROWTH-v1");
     if(Growth&&(!Number(Input,TEXT("baseLevel"),10,20)||!TArray<double>{10,15,20}.Contains(N(Input,TEXT("baseLevel")))||!Number(Input,TEXT("jobLevel"),10,10)))
         {Error=TEXT("Invalid growth stage");return nullptr;}
-    if(!Shape(Input,Growth?TArray<FString>{TEXT("job"),TEXT("stats"),TEXT("baseLevel"),TEXT("jobLevel")}:TArray<FString>{TEXT("job"),TEXT("stats")})||!Text(Input,TEXT("job"),{TEXT("swordsman"),TEXT("magician")})||!StatObject(Base,1,99)||!ActorValid(ActorId))
+    if(!Shape(Input,Growth?TArray<FString>{TEXT("job"),TEXT("stats"),TEXT("baseLevel"),TEXT("jobLevel")}:TArray<FString>{TEXT("job"),TEXT("stats")})||!Text(Input,TEXT("job"),Classes?DuelClassesV1::Jobs():TArray<FString>{TEXT("swordsman"),TEXT("magician")})||!StatObject(Base,1,99)||!ActorValid(ActorId)||(Classes&&ActorId.EndsWith(TEXT("_pet"))))
         {Error=TEXT("Invalid study profile / actor");return nullptr;}
     const double Level=Growth?N(Input,TEXT("baseLevel")):N(Catalog,TEXT("baseLevel"));
     double Spent=0,Budget=N(Catalog,TEXT("initialPoints"));
@@ -203,8 +209,18 @@ TSharedPtr<const FDuelProfile> FDuelRuleBook::CreateProfile(const FString& Input
         const double Cast=N(Row,TEXT("baseCastMs"));Set(Skill,TEXT("castMs"),Cast==0?0:FMath::Max(N(K,TEXT("castFloorMs")),Floor(Cast*10000/(10000+N(Traits,TEXT("castHasteBp"))))));
         if(Key==TEXT("basic"))Set(Skill,TEXT("cooldownMs"),N(Traits,TEXT("attackMs")));
         if(Row->HasField(TEXT("damageQuantity")))for(const auto& E:Skill->GetArrayField(TEXT("effects")))if(S(E->AsObject(),TEXT("type"))==TEXT("damage"))Set(E->AsObject(),TEXT("amount"),N(Q,S(Row,TEXT("damageQuantity")))*N(Row,TEXT("damageCoefficient")));
+        if(Classes)for(const auto& E:Skill->GetArrayField(TEXT("effects")))
+        {
+            const Obj Effect=E->AsObject();
+            if(Effect->HasField(TEXT("quantity")))
+            {
+                Set(Effect,TEXT("amount"),N(Q,S(Effect,TEXT("quantity")))*N(Effect,TEXT("coefficient")));
+                Effect->RemoveField(TEXT("quantity"));Effect->RemoveField(TEXT("coefficient"));
+            }
+        }
         Skills.Add(MakeShared<FJsonValueObject>(Skill));
     }
-    Output->SetObjectField(TEXT("profile"),Profile);Output->SetObjectField(TEXT("traits"),Traits);Set(Output,TEXT("resourceMax"),Job==TEXT("swordsman")?1000:Floor(N(Q,TEXT("mana"))/16));Output->SetArrayField(TEXT("skills"),Skills);
+    Output->SetObjectField(TEXT("profile"),Profile);Output->SetObjectField(TEXT("traits"),Traits);Set(Output,TEXT("resourceMax"),Classes?1000:Job==TEXT("swordsman")?1000:Floor(N(Q,TEXT("mana"))/16));Output->SetArrayField(TEXT("skills"),Skills);
+    if(Classes){const Obj Policy=Parse(Encode(Object(J,TEXT("resource"))));Policy->SetStringField(TEXT("job"),Job);Profile->SetObjectField(TEXT("resourcePolicy"),Policy);Output->SetObjectField(TEXT("resourcePolicy"),Policy);}
     return MakeShareable(new FDuelProfile(Encode(Output)));
 }

@@ -89,6 +89,8 @@ public:
     double FeedbackAge=0;
     FString Feedback;
     UPROPERTY() TObjectPtr<AForestCharacter> Enemy;
+    UPROPERTY() TObjectPtr<AForestCharacter> PlayerPet;
+    UPROPERTY() TObjectPtr<AForestCharacter> EnemyPet;
     FString Snapshot() const;
     FString RngSnapshot() const;
     FString QueryTrace() const;
@@ -146,9 +148,9 @@ private:
     void DrawMagePractice(AForestHUD& HUD);
     void DrawRoundNotes(AForestHUD& HUD);
     bool StatEditorClick(FVector2D Screen,FVector2D Size);
-    TSharedPtr<const FDuelRuleBook> ProfileRules,GrowthRules;
-    FString GrowthCatalog;
-    bool bGrowthDraft=false;
+    TSharedPtr<const FDuelRuleBook> ProfileRules,GrowthRules,ClassRules;
+    FString GrowthCatalog,ClassCatalog;
+    bool bGrowthDraft=false,bClassMode=false;
     int32 GrowthStat=0,GrowthEnemyLevel=10,GrowthEnemyDraft=10;
     TSharedPtr<const FDuelProfile> CustomProfile;
     TUniquePtr<FDuelStatDraft> StatDraft;

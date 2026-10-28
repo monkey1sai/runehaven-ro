@@ -31,13 +31,13 @@ TSharedPtr<FJsonObject> FDuelFeedback::PublicEvent(const TSharedPtr<FJsonObject>
     if(!E)return {};
     FString Type,A,T;E->TryGetStringField(TEXT("type"),Type);E->TryGetStringField(TEXT("actorId"),A);E->TryGetStringField(TEXT("targetId"),T);
     const bool Own=A==TEXT("player");
-    const bool OwnKnown=Own&&(Type==TEXT("cast-started")||Type==TEXT("cast-launched")||Type==TEXT("cast-cancelled")||Type==TEXT("cast-failed")||Type==TEXT("resource-restored"));
+    const bool OwnKnown=Own&&(Type==TEXT("cast-started")||Type==TEXT("cast-launched")||Type==TEXT("cast-cancelled")||Type==TEXT("cast-failed")||Type==TEXT("resource-restored")||Type==TEXT("resource-regenerated"));
     if(!Own||(!Visible&&!OwnKnown))return {};
     // Explicit field whitelist. A hidden enemy's target id/details never cross this boundary.
     auto P=MakeShared<FJsonObject>();
     for(const TCHAR* Key:{TEXT("at"),TEXT("type"),TEXT("actorId"),TEXT("skillId")})if(const auto V=E->TryGetField(Key))P->SetField(Key,V);
     if(Visible||T!=TEXT("enemy"))if(const auto V=E->TryGetField(TEXT("targetId")))P->SetField(TEXT("targetId"),V);
-    if(Visible||Type==TEXT("resource-restored"))if(const auto V=E->TryGetField(TEXT("detail")))P->SetField(TEXT("detail"),V);
+    if(Visible||Type==TEXT("resource-restored")||Type==TEXT("resource-regenerated"))if(const auto V=E->TryGetField(TEXT("detail")))P->SetField(TEXT("detail"),V);
     return P;
 }
 
@@ -55,7 +55,7 @@ void FDuelFeedback::Observe(int32 Index,int64 At,const TSharedPtr<FJsonObject>& 
     double Expected=0;
     if(A==TEXT("player")&&Type==TEXT("cast-launched"))
     {if(const auto* Cost=Costs.Find(Skill)){Paid+=*Cost;Expected=-*Cost;}else bResourceValid=false;}
-    if(A==TEXT("player")&&Type==TEXT("resource-restored"))
+    if(A==TEXT("player")&&(Type==TEXT("resource-restored")||Type==TEXT("resource-regenerated")))
     {double N;if(!LexTryParseString(N,*Detail)||!FMath::IsFinite(N)||N<0)bResourceValid=false;else{Restored+=N;Expected=N;}}
     if(!FMath::IsFinite(Resource)||Resource<0||!FMath::IsNearlyEqual(Resource-LastResource,Expected,.001))bResourceValid=false;
     LastResource=Resource;
