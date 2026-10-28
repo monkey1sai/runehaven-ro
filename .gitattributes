@@ -148,3 +148,8 @@ unreal/Runehaven/SourceData/mage-strategy-v1.json text eol=lf
 # Frozen mage practice acceptance, raw report bytes and background screenshots.
 docs/qa/unreal-mage-practice-20261027/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 docs/qa/unreal-mage-practice-20261027/**/*.png filter=lfs diff=lfs merge=lfs -text
+
+# Background MCP acceptance screenshots and immutable JSON receipts.
+docs/qa/unreal-mcp-secure-20261028/** -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+docs/qa/unreal-mcp-secure-20261028/**/*.png filter=lfs diff=lfs merge=lfs -text
+unreal/Runehaven/Plugins/McpAutomationBridge/** text eol=lf

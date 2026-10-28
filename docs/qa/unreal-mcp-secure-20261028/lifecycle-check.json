@@ -1,0 +1,33 @@
+{
+  "foreign": {
+    "rejected": true,
+    "ownerPreserved": true,
+    "evidence": "D:\\agyGame\\.worktrees\\unreal-mcp-secure-20261028\\.local\\unreal-mcp\\session-sIvReD"
+  },
+  "cancelled": {
+    "startRejected": true,
+    "cleanup": [
+      {
+        "ownedProcessesGone": true,
+        "listenerGone": true,
+        "tokenAudit": {
+          "files": 30,
+          "matches": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "ownedProcessesGone": true,
+        "listenerGone": true,
+        "tokenAudit": {
+          "files": 30,
+          "matches": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "evidence": "D:\\agyGame\\.worktrees\\unreal-mcp-secure-20261028\\.local\\unreal-mcp\\session-f7X0Vg"
+  },
+  "originalGamePID": 55016,
+  "originalGameAlive": true
+}

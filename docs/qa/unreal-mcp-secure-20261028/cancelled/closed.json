@@ -1,0 +1,9 @@
+{
+  "ownedProcessesGone": true,
+  "listenerGone": true,
+  "tokenAudit": {
+    "files": 30,
+    "matches": 0,
+    "skipped": 0
+  }
+}
