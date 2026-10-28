@@ -1,0 +1,68 @@
+{
+  "base": "0390d70dfe47a112bd68148d96e14fc4b5ce5dd6",
+  "scripts": {
+    "tools/unreal-mcp/policy.mjs": "d2ae82b776e51050e95b2365987f59edb52d3bf9d5ab3fffbd25599c5552059e",
+    "tools/unreal-mcp/session.mjs": "d908987a819efdc98e75b4b0170d58827074adc976b308fd456009c5e5829e3d",
+    "tools/unreal-mcp/cli.mjs": "8410c4857a7aa30ae027347138c2761565dcfbbb2f630e45cf180e9f2eacc32c",
+    "tools/unreal-mcp/build.mjs": "a026d3b89daea04d0121644335724e45f5d973cdb8c4d84b0f6c179eb5c7551a",
+    "tools/unreal-mcp/runtime-lock.json": "8436a90ef568406a1a805d94c7777c1e268616c21ffb866092990307daf8f745",
+    "tools/unreal-mcp/runtime/package-lock.json": "a66020a8e6eb16321bb5d192d3656e8fb228a1c35301911738e4f9ff2858b15c",
+    "tools/unreal-mcp/source-manifest.json": "a55bc0d272bd37d0443836c18dff02218c5378e66b4a1d465327c41a28f8b18c"
+  },
+  "logs": {
+    "session-p5lpMw": {
+      "sha256": "8186115bdb1c02c7c235dae25fce3d354241e92a7f786304a7f8153b02beae34",
+      "bytes": 306241,
+      "counts": {
+        "Error:": 0,
+        "Fatal error": 0,
+        "Unhandled Exception": 0,
+        "Ensure condition failed": 0
+      }
+    },
+    "session-cewb5s": {
+      "sha256": "dd7283c53efa2ae1efd89f781cde6a79147824f9cadb6becf67290a7c4ba5524",
+      "bytes": 305853,
+      "counts": {
+        "Error:": 0,
+        "Fatal error": 0,
+        "Unhandled Exception": 0,
+        "Ensure condition failed": 0
+      }
+    }
+  },
+  "artifacts": {
+    "build.json": "f6ee6bb100b5391db0b11b83811cbe4cecd9783723e5a108b529407567548562",
+    "cancelled/audit-1.json": "ec2183ebc5667ec4ced15bc64a7daf604178592cac264f9418e09e561060e1e2",
+    "cancelled/closed.json": "ae3342b64780f777e1ab933a75cdee5d50d7c611373a698cdc6f8b720e471e02",
+    "cancelled/process.json": "50fb85e8d60b2be6c92d2ba9fb1a2531d0661ba98f4c525876fb7aa366fd7771",
+    "lifecycle-check.json": "cb965aa5a599007dd8fa7c1fee82b8050da057e4e415fa287db44e38764c2fc4",
+    "missing/closed.json": "1701e07d0057e684afd0a78de0980f43a724a49f9edebee02e69823d9cdba1d2",
+    "missing/missing.json": "5a698fc362014b8351cb952fa3e55100557a86c47b32752c18ded89dfa58bd79",
+    "missing/process.json": "43d5c0e994b36d4f7608842ea68aca2ee22a463b14220b3ff752519096ca970e",
+    "README.md": "2ccfbeff03ddbeb6610c91ab0448f3629dc84e010caccd4b9d3958e902514b57",
+    "session-a/audit-1.json": "80fd9f3ecddb35ec1a37a4ea0c2334f1461ae6dab044519c35710a3724d207f1",
+    "session-a/audit-2.json": "de9b461f67dd56f90ef22519e4171bb73bdf060a64cb442fbb8ffd1d2f06afdc",
+    "session-a/capture-cast.png": "021e6bf06cce58cf098f08483b8a0305751de9f55fb9164243fec687bf2bed92",
+    "session-a/capture-exchange.png": "fd9ea99b0fbf906f8730aaa4e7f240d160ac71cd16907092e55701db0f0f478e",
+    "session-a/capture-late.png": "ec32c92d95ba20257ff0884ef4136bbb34506b0e5c0362683f604716814d294f",
+    "session-a/capture-mage.png": "61c21d354c44bf2ad38a0cd3b2ac02228789b9671591365860ea54ce987e6caa",
+    "session-a/capture-notes.png": "5dad25b56d82b9b507e385d8c5e8db588d62b8612eaecf44acafc153bb899b8b",
+    "session-a/capture-result.png": "9126baca87e02464b14e7131e0110c2cf75615412476a6b84cafd2c997f390fb",
+    "session-a/capture-start.png": "d8d4210fd8b6c0b38ba8f624de5f5399163decfc6fe8a911ca1978119c9b7a93",
+    "session-a/closed.json": "1af5a053fc8bbf2354ed979beeeb2c8740f62bc9d89de01583b9c20f69e4bedf",
+    "session-a/policy.json": "749f087dbc8b8d945e0c354fad6b44187c9e08e25beb8ae695d7ed6cc5d87cc6",
+    "session-a/process.json": "105ffef2b8ced640387d843f7f9ed56fe89dec2d70a03c4a6c8bf67458d7d18c",
+    "session-a/start.json": "414840029cdb45da90bb798ccf443b285f87afbba06c9583f10680effc1708b4",
+    "session-b/audit-1.json": "5a01bdae8378d2f7b5c9792d32eb2297d6ecca699529a6fc95a0e03ce9f59673",
+    "session-b/audit-2.json": "d606ef21f656fa7ac1209a1efab035d84fcbe8394e6cf6c815a8f613013930af",
+    "session-b/capture-fire.png": "ccff8cbf9f8b17778374d70d0dbbaecf8521529d68fd0fd4e44f1b55863a662a",
+    "session-b/capture-recap.png": "db80abb93531ced1773c601a17a8ed62b9165fc987f1cd37ef5249ed3e5eec32",
+    "session-b/capture-round-notes.png": "bb50f1dbd86558471b042ee1a84afe9a1096fc9f55b2d322c79cb54930f17aaa",
+    "session-b/capture-setup.png": "5b8393093f38e679a6b6126570c399dd54a0167d9cf4e2a5ec13a1a8b8c64834",
+    "session-b/closed.json": "d0ad6899e5c50baca7b20848cdc11b61076e9963288cdb04046bb1bcaf95e27d",
+    "session-b/policy.json": "749f087dbc8b8d945e0c354fad6b44187c9e08e25beb8ae695d7ed6cc5d87cc6",
+    "session-b/process.json": "831666906c86ad2d3a335a5592f4bf3f5a7fe4234be88e215c5a6b0de003bd4d",
+    "session-b/start.json": "fb99251fbfdab9ee5ba43e443ffb36de89986d2b0d69e2b52e0e5b090310d244"
+  }
+}

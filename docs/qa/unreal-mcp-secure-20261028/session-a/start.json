@@ -1,0 +1,17 @@
+{
+  "listener": "owned-loopback",
+  "editorPID": 46264,
+  "serverPID": 63616,
+  "noHello": {
+    "type": "bridge_error",
+    "error": "HANDSHAKE_REQUIRED"
+  },
+  "missing": {
+    "type": "bridge_error",
+    "error": "INVALID_CAPABILITY_TOKEN"
+  },
+  "wrong": {
+    "type": "bridge_error",
+    "error": "INVALID_CAPABILITY_TOKEN"
+  }
+}

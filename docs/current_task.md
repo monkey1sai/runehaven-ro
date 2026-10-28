@@ -1,4 +1,34 @@
-# Current Task: 法師戰術對練入口與戰後復盤（2026-10-27）
+# Current Task: Unreal MCP 安全橋接與法師對練示範（2026-10-28）
+
+## 本輪交付：可重複安全橋接
+
+使用者已授權本片 push／PR／合併 main／保全後清理 worktree；最新偏好為背景開發與驗收、不啟動前景，既有遊戲視窗保持原狀。本輪沿用此 session 專屬 worktree，將固定路徑與單次檔名改成可攜設定、每次隔離證據與完整生命週期；以固定 0.5.30 插件及最小安全修正交付。需完成獨立安全審查、兩次新會話、認證／政策拒絕、實際對練與截圖、清理核對、同 head CI、遠端還原及正常 squash merge。正式獎勵與保存排除。
+
+- [x] 可攜路徑、runtime lock／完整 tree digest、145 檔插件 provenance、每會話臨時 token 與獨立證據、取消／可重入清理已實作，獨立安全 pre-runtime ACCEPT。
+- [x] foreign-plugin UBT SUCCESS／source-DLL binding；Web242、tools77、Web build PASS；runtime body-parser 2.4.0 修補後 audit 0 漏洞。
+- [x] missing token 不監聽；兩次全新背景 MCP session 完成 auth／policy／play／法師對練／圖片／正常 exit0，末次掃描 38 與 36 檔、matches0／skipped0。foreign port 拒絕接管、啟動途中 cancel／close 及原遊戲 PID55016 保留均 PASS。詳[本片 QA](qa/unreal-mcp-secure-20261028/README.md)。
+- [ ] 精確候選獨立最終審查、三項遠端 CI、完整獨立 Git/LFS 還原、正常 PR 合併與 readback、證據備份後清理。最終交付收據在 `.local/unreal-mcp-delivery-20261028`，提交時 checkbox 不冒稱遠端完成。
+
+本片保持原遊戲與前景視窗；自然 OS 輸入、人耳、FPS 未驗，與背景 MCP 分列。新的任務入口／工具使用方式見 `tools/unreal-mcp/README.md`。以下為前輪單次演示的歷史進度，通用化缺口已由本輪補齊。
+
+## Objective / Plan / Context
+
+使用者要求安全接通 Unreal MCP，驗證連線後以 MCP 實際示範一場法師對練並逐步說明；不接正式獎勵與保存。獨立 worktree 以 `0390d70dfe47a112bd68148d96e14fc4b5ce5dd6` 為基準，保留共享工作區及原遊戲程序。原插件 0.5.30 是 Editor module，現有 standalone 視窗不能視為已連線；需 Editor PIE。
+
+- [x] 原 MCP runtime_report 60 秒逾時；工具清單不等於 bridge 連線。
+- [x] 專屬 worktree 建立並同步主工作區非秘密設定；橋接、啟動器與 PCG 連結修正已獨立安全來源審查。
+- [x] 採用既有插件：單一 loopback 埠、臨時授權、缺授權不監聽，允許的操作與參數限於本次 PIE 演示；同使用者惡意程序不在防護保證內。
+- [x] UE 5.8 插件建置成功；實測未握手、缺／錯授權、Python／反射／subAction／多餘欄位及未開始時輸入均拒絕。MCP play、遊戲輸入和截圖成功。
+- [x] Mixed A 對 Aggressive Classic 實玩一局：36.89 秒落敗，傷害 0，打斷成功 1／空打 1，資源消耗 460／回復 400。截圖及隔離日誌位於 `.local/`。
+- [ ] 此啟動器目前綁定本次 worktree 和證據檔名，仍須改成可重複使用、完成適用 CI／交付流程，不能當作已合併的通用橋接；保留 worktree 與證據。
+
+## Handoff Note
+
+第二次啟動先遇到 Editor 初始化競態，保留原日誌，等 Editor startup marker 後認證通過。PIE 背景節流為 3 FPS，觸發遊戲 250ms stall 保護；僅本次 Editor 用命令列覆寫背景節流後正常對練，未更改遊戲保護門檻。最終 token audit 35 files／matches 0／skipped 0，session close listenerGone；非整機全域秘密掃描。MCP 測試會話已關閉，原 standalone 遊戲保留。未執行人耳／FPS 與 CI、未建 PR／合併；不接正式獎勵保存。
+
+---
+
+# Previous Task: 法師戰術對練入口與戰後復盤（2026-10-27）
 
 ## Objective / Plan / Context
 

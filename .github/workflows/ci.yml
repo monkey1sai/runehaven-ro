@@ -33,6 +33,10 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm ci --prefix tools/unreal-mcp/runtime --ignore-scripts
+      - run: npm run unreal:mcp:check
+      - run: npm audit --prefix tools/unreal-mcp/runtime --audit-level=high
+        if: matrix.os == 'ubuntu-latest'
       - run: npm audit --audit-level=high
         if: matrix.os == 'ubuntu-latest'
       - run: git lfs fsck
