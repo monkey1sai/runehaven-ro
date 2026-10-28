@@ -1,0 +1,277 @@
+{
+  "baseCommit": "688f6c138335b81eac884e051a58bc7fa9beb0e9",
+  "state": "uncommitted-local-candidate",
+  "runtimeStatus": "LOCAL_ACCEPTANCE_PASSED",
+  "files": [
+    {
+      "path": "docs/current_task.md",
+      "bytes": 117548,
+      "sha256": "42e0eeadaf7f1f34b27516a6dcd8fc6f3e56cdbd94fbaf2a5d1aaebc9f766cc3"
+    },
+    {
+      "path": "docs/gdd/32_growth_study.md",
+      "bytes": 3247,
+      "sha256": "f96fe5516d7c2c02525fb38f2459e65bbc03d4955e59456ce811dacb50414283"
+    },
+    {
+      "path": "docs/qa/growth-study-20261028/preflight.md",
+      "bytes": 3413,
+      "sha256": "0d63b9abb530d4ec3477b4d7873ceeb3cf7e618babf7e7f0d13b21acfe9d1add"
+    },
+    {
+      "path": "docs/qa/growth-study-20261028/README.md",
+      "bytes": 8887,
+      "sha256": "0c2249842c6453b82bcc3357e59d358eeb87df13c0139d50cd411a68adb39e66"
+    },
+    {
+      "path": "src/systems/growthStudy/profile.ts",
+      "bytes": 4508,
+      "sha256": "1adfbe3274fe3ab0d5bc252322e9b804c5a92a47eb02528fc0fea020417794c2"
+    },
+    {
+      "path": "tests/unit/growthStudy.test.ts",
+      "bytes": 4631,
+      "sha256": "4d08b9c36b531962e371e16c0269a2e9719f455b735afa7a87dd9dcccf56621a"
+    },
+    {
+      "path": "tools/unreal-mcp/build.mjs",
+      "bytes": 2057,
+      "sha256": "40edd1f9a22a691254dadb820c69e1ebb881b4c695dab8f84acacba0bb287274"
+    },
+    {
+      "path": "tools/unreal-mcp/README.md",
+      "bytes": 5141,
+      "sha256": "9e09558e686cef97facf55e7f19d6d064f7cc9a417d6e0aed3faa960211c9801"
+    },
+    {
+      "path": "tools/unreal-mcp/session.mjs",
+      "bytes": 12583,
+      "sha256": "6fad8be48a9887528f3b46bb1068d141230656c8ceb174b7db0e90207342d11b"
+    },
+    {
+      "path": "tools/unreal/export-growth-study.mjs",
+      "bytes": 4503,
+      "sha256": "a58e90f02312983fd75dfb58d19003fb0323f7720b797e1d5731998c5c00bd70"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp",
+      "bytes": 10812,
+      "sha256": "a97c8426797e937b21ed6a317ced8a2826842101fb14950389f7fec68c99018b"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp",
+      "bytes": 29595,
+      "sha256": "40c58c6f05430a8966e955845b1e39287ff3f6bcc48f74cfe700a3af5117bf31"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelGrowthPauseTests.cpp",
+      "bytes": 6277,
+      "sha256": "862b7a6d61469f7414d664eacdec82dc84790c66aee10e35a450df1f4a027935"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelGrowthTests.cpp",
+      "bytes": 8981,
+      "sha256": "1e7b52e807c6e472187c6805e16c32d9cda926ba5ba0e328f6fe87d8675ff05a"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelRules.cpp",
+      "bytes": 16341,
+      "sha256": "fc1484aed7b958cd567aabda7d39b52128d8555c738e819e9252689cbff9b1c9"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.cpp",
+      "bytes": 38742,
+      "sha256": "67c8ab7c324a81e814ad314fd1435fd0c1b83db2d6df6ad1229f0a95bf154e59"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelScene.h",
+      "bytes": 8003,
+      "sha256": "25b3166d016d119ddfe917c2252d8803f18af7f8842fec10e1fb37d55c780d44"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneFeedback.cpp",
+      "bytes": 4533,
+      "sha256": "1fa813f242229786f615548ebb8680ae077fd348f012a07793dd087a5d586a53"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp",
+      "bytes": 21343,
+      "sha256": "92798394352ea546726ac2cec64d6544f2f22fb26cd171aeb1433e5f64cca134"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelSceneStats.cpp",
+      "bytes": 15649,
+      "sha256": "2f83160d7bcbebde8a32e8cc58d1aa0b6fb887e88d80059f73768aa756e2aad2"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelStatDraft.cpp",
+      "bytes": 4517,
+      "sha256": "3c940ba34b749eb72d6357c8110d5b7b1b96bfe1ff161c2f3d2bd4edffec1dae"
+    },
+    {
+      "path": "unreal/Runehaven/Source/Runehaven/DuelStatDraft.h",
+      "bytes": 1334,
+      "sha256": "24459c861c40cc6b84da32ac5442153ce470b881e1ec118b64609eebeeb8809f"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/growth-catalog.json",
+      "bytes": 15647,
+      "sha256": "3d4608d41fec1393d5ea3babdbdc1bcddb2b336a7cf3164df9938d55c7d466fa"
+    },
+    {
+      "path": "unreal/Runehaven/SourceData/growth-profile-fixtures.json",
+      "bytes": 1974321,
+      "sha256": "0af5223813278a453c11ff980ff0362d0db28c48ace102a4f54270bc1c9d4293"
+    }
+  ],
+  "buildBindingSha256": "375005d175cc24a9d27edcd3efb1d1ca5637221275d885ad6cd454bf38659722",
+  "sourceSetSha256": "a3b24966122eb45eda1cf76a803886262c3b3d64c3390d833228c5f030ee67a0",
+  "evidence": [
+    {
+      "path": ".local/unreal-mcp/build.json",
+      "bytes": 40303,
+      "sha256": "375005d175cc24a9d27edcd3efb1d1ca5637221275d885ad6cd454bf38659722"
+    },
+    {
+      "path": ".local/growth/final-web-tests.log",
+      "bytes": 2531,
+      "sha256": "ed7265c736036f72c9893e712d0ea2f6a75ffe3860f6ea60331e28ad44ab8d88"
+    },
+    {
+      "path": ".local/growth/final-bridge-tests.log",
+      "bytes": 1391,
+      "sha256": "acb5523cd86fc4c86ba2013ae1f0482a07c49e0d1a37f2f6f2a41766224c521f"
+    },
+    {
+      "path": ".local/growth/native-summary.json",
+      "bytes": 3809,
+      "sha256": "e4d1d9abd8435b6f74ce680df23b22eba9290be3f7037db6bd12171d486ec969"
+    },
+    {
+      "path": ".local/growth/automation-v2-Runehaven.Growth/index.json",
+      "bytes": 2159,
+      "sha256": "ef049b245ceb03bf85b5b59bb76cb533e889d9c5f5c13150abe17854bf1631ce"
+    },
+    {
+      "path": ".local/growth/automation-v2-Runehaven.Rules/index.json",
+      "bytes": 6260,
+      "sha256": "84af1d83ecc4354f96508559cff0d96c42cd1b17f1d6e70ad8cf8f80216b1d02"
+    },
+    {
+      "path": ".local/growth/automation-v2-Runehaven.Stats/index.json",
+      "bytes": 2926,
+      "sha256": "b5657e5991a3f0c1437ffef68305f218346f052f2abf2d3b949b4951f897f7b1"
+    },
+    {
+      "path": ".local/growth/automation-v3-Runehaven.Rules.Combat/index.json",
+      "bytes": 1811,
+      "sha256": "efec2e20a772518d7812720ee3379eba63eed7eca67f6194e43c3c4633245e2c"
+    },
+    {
+      "path": ".local/growth/pause-scene-v3/index.json",
+      "bytes": 1465,
+      "sha256": "cbe64169aa58f203eb41bb6ef776a53612455be46310ae19c86e1c9e3b1613ba"
+    },
+    {
+      "path": ".local/growth/pause-scene-v3/result.json",
+      "bytes": 591,
+      "sha256": "dd9d35c9b24dfd78cd3316f8b8709985e969092ac6a2e702107ac45991a1ae15"
+    },
+    {
+      "path": ".local/growth/runtime-editor-results.json",
+      "bytes": 15424,
+      "sha256": "8a98321fdc273e87e6b30e63ec7ef9c01ef42f5384af909d333810128205e8cd"
+    },
+    {
+      "path": ".local/growth/runtime-duel-paused.json",
+      "bytes": 483271,
+      "sha256": "58aa93bd1243f115b589bdcf7ca47a0097379f0496b9cee587128c2627bad868"
+    },
+    {
+      "path": ".local/growth/runtime-acceptance.json",
+      "bytes": 1867414,
+      "sha256": "5dd44414a50c20fa40f9974d80d0068440bd81ade5838f74434176a0020aba9a"
+    },
+    {
+      "path": ".local/growth/asset-materialization-receipt.json",
+      "bytes": 6030,
+      "sha256": "cdc9773bb845b64cfb5d6f645aa24ef4e51a89637bb7b51b858e3d11d88c201b"
+    },
+    {
+      "path": ".local/growth/combat-fixture-materialization.json",
+      "bytes": 244,
+      "sha256": "e77864cbc3e746a48c09f70fdeef198afd201d6dfbd7c01ef7ca5c5dff472783"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/capture-base10-active.png",
+      "bytes": 520848,
+      "sha256": "e3f77760b4c80b815be164d566848af6268ea3dbf9cd7399934b39ecf89dd181"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/capture-base15-active.png",
+      "bytes": 519492,
+      "sha256": "935bf9bf202f6e0b2ed8cc5ced9d9ca90455587238ea23dfef72aed1381e6268"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/capture-base20-active.png",
+      "bytes": 522910,
+      "sha256": "f4293c728d9a48afdb2aa8c608fcdfbe21324a200831d4c53f79222609f9481e"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/capture-cross-stage.png",
+      "bytes": 482904,
+      "sha256": "7e025b87dc54c6815c740f40dc565d2c5223abb55d08658597c2f9d935a963ee"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/capture-growth-summary.png",
+      "bytes": 510360,
+      "sha256": "d0928b973484dbd25b92902f07931686d9bbe87bb908c3bea84fa74b8c045bd0"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/capture-legacy-mage-live.png",
+      "bytes": 523684,
+      "sha256": "b00a4a34350ba793f77aa8ded29e8ad0a6571fa7ab1515867ad137c866417da6"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/capture-legacy-mage-ready.png",
+      "bytes": 483698,
+      "sha256": "3f323388996cb900a3b28628f0a5d45a369b06040f6a7d8cd60f8f0d3c51a61e"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/capture-same-cost-dex.png",
+      "bytes": 483158,
+      "sha256": "c388962c652d350e29418f54d8b9dd3f19aefc6b9bace939bc4f497a654cbd7d"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/closed.json",
+      "bytes": 132,
+      "sha256": "d0ad6899e5c50baca7b20848cdc11b61076e9963288cdb04046bb1bcaf95e27d"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/editor.log",
+      "bytes": 1317613,
+      "sha256": "d5a93696fd2b6860bd80ed94ea57718a35bfe008c84ae6402af3170b822137f2"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/policy.json",
+      "bytes": 284,
+      "sha256": "749f087dbc8b8d945e0c354fad6b44187c9e08e25beb8ae695d7ed6cc5d87cc6"
+    },
+    {
+      "path": ".local/unreal-mcp/session-mWLB8x/start.json",
+      "bytes": 335,
+      "sha256": "c49520b4fe85583351e490244bb5079837c292def00f5ab1072d98095084a58b"
+    }
+  ],
+  "delivery": "Uncommitted local worktree; no push, PR or merge",
+  "testBuildRelationship": "MCP run preceded test-only v3 extension; latest scene v3 tested final binary. Product and bridge sources unchanged.",
+  "binaries": {
+    "unreal/Runehaven/Binaries/Win64/UnrealEditor-Runehaven.dll": "fe770a815cf8eb772c87fd1fa18590a1f4ebd9687ce06f2bf106a44cef4b7257",
+    "unreal/Runehaven/Plugins/McpAutomationBridge/Binaries/Win64/UnrealEditor-McpAutomationBridge.dll": "606a97b5aa91718c2703019f4ec22e5d24ef0c89eb61c994b624fdf793d45851"
+  },
+  "review": {
+    "status": "ACCEPT",
+    "role": "independent-readonly-source-runtime",
+    "scope": "GDD32 local slice; final manifest assembled by primary after review"
+  }
+}

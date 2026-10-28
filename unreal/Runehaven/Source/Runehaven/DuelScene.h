@@ -70,6 +70,10 @@ public:
     bool IsEditingStats() const { return StatDraft.IsValid(); }
     bool HasCustomStats() const { return CustomProfile.IsValid(); }
     bool OpenStatEditor();
+    bool OpenGrowthEditor();
+    bool IsGrowthApplied() const;
+    bool GrowthKey(FKey Key);
+    TSharedPtr<const FDuelRuleBook> EditingRules() const;
     bool AdjustStat(int32 Index,int32 Delta);
     bool ApplyStats();
     bool CancelStats();
@@ -112,6 +116,7 @@ public:
     FString MagePracticeSnapshot() const;
     FString NotesSnapshot() const;
 private:
+    friend class FGrowthPauseCommand;
     friend class FSceneTerminalCommand;
     friend class FSceneV2Command;
     friend class FSceneRateCommand;
@@ -141,10 +146,14 @@ private:
     void DrawMagePractice(AForestHUD& HUD);
     void DrawRoundNotes(AForestHUD& HUD);
     bool StatEditorClick(FVector2D Screen,FVector2D Size);
-    TSharedPtr<const FDuelRuleBook> ProfileRules;
+    TSharedPtr<const FDuelRuleBook> ProfileRules,GrowthRules;
+    FString GrowthCatalog;
+    bool bGrowthDraft=false;
+    int32 GrowthStat=0,GrowthEnemyLevel=10,GrowthEnemyDraft=10;
     TSharedPtr<const FDuelProfile> CustomProfile;
     TUniquePtr<FDuelStatDraft> StatDraft;
     FDuelStatReference StatReference;
+    void TraceGrowth(const FString& Event) const;
     void BeginFeedback(const FString& Rules,const FString& Attack);
     void ObserveFeedback(int32 Index,bool Visible);
     FDuelFeedback RoundFeedback;

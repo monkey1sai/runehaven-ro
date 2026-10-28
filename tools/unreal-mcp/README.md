@@ -15,7 +15,7 @@ npm run unreal:mcp:build
 npm run unreal:mcp
 ```
 
-也可以使用 `--editor <完整 exe 路徑>`、`--mcp-home <完整 runtime 路徑>`。build 僅接受 `--editor`。建置成功才寫入來源與兩個 DLL 的雜湊綁定；來源／DLL 變動後須重新 build。所有輸出在本 worktree 的 `.local/unreal-mcp/`，不提交二進位編譯輸出。依賴 tree digest 在 import 前驗證，變更依賴不得直接更新 hash 假裝是原版本，須重新審查／驗收。
+也可以使用 `--editor <完整 exe 路徑>`、`--mcp-home <完整 runtime 路徑>`。build 僅接受 `--editor`。建置使用一般 RunehavenEditor project target，包含遊戲本體與專案已啟用的橋接插件，不使用只裁留插件輸出的 `-Plugin` 模式。建置成功才寫入來源與兩個 DLL 的雜湊綁定；來源／DLL 變動後須重新 build。所有輸出在本 worktree 的 `.local/unreal-mcp/`，不提交二進位編譯輸出。依賴 tree digest 在 import 前驗證，變更依賴不得直接更新 hash 假裝是原版本，須重新審查／驗收。
 
 CLI 每行一個 JSON，依序執行並只回報固定摘要：
 

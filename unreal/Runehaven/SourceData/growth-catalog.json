@@ -1,0 +1,630 @@
+{
+  "version": "RH-UE-GROWTH-v1",
+  "baseLevel": 20,
+  "jobLevel": 10,
+  "initialPoints": 48,
+  "six": {
+    "mode": "rh:mode/pvp-six/v1",
+    "profile": "RH-SIX-PVP-v1",
+    "prefix": "rh:pvp-six/v1/",
+    "seed": 1,
+    "baseAttackMs": 1500,
+    "attackFloorMs": 1000,
+    "castFloorMs": 800,
+    "agiHasteBp": 1000,
+    "dexHasteBp": 1500,
+    "hasteScale": 100,
+    "reductionBp": 2000,
+    "defenseScale": 200,
+    "hitBaseBp": 9000,
+    "hitPerPointBp": 20,
+    "hitMinBp": 7500,
+    "hitMaxBp": 9900,
+    "critMaxBp": 1500,
+    "critMultiplier": 1.5,
+    "targetLukSuppression": 0.2,
+    "basicCoefficient": 0.5,
+    "basicRange": 3000,
+    "blockedRetryMs": 20
+  },
+  "jobs": {
+    "swordsman": {
+      "hp": 282,
+      "sp": 50,
+      "bonus": {
+        "str": 1,
+        "agi": 0,
+        "vit": 1,
+        "int": 0,
+        "dex": 1,
+        "luk": 0
+      },
+      "delay": 400,
+      "kit": [
+        {
+          "key": "break",
+          "baseCastMs": 0,
+          "template": {
+            "key": "break",
+            "name": "破擊",
+            "hotkey": "1",
+            "range": 3000,
+            "target": "enemy",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 1500,
+            "cooldownMs": 6000,
+            "cost": 200,
+            "prevention": "none",
+            "interruptible": false,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "damage"
+              }
+            ]
+          },
+          "damageQuantity": "physical",
+          "damageCoefficient": 1
+        },
+        {
+          "key": "interrupt",
+          "baseCastMs": 0,
+          "template": {
+            "key": "interrupt",
+            "name": "打斷",
+            "hotkey": "2",
+            "range": 3000,
+            "target": "enemy",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 10000,
+            "cost": 100,
+            "prevention": "none",
+            "interruptible": false,
+            "usableWhileCasting": true,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "interrupt",
+                "lockMs": 4000
+              }
+            ]
+          }
+        },
+        {
+          "key": "guard",
+          "baseCastMs": 0,
+          "template": {
+            "key": "guard",
+            "name": "格擋",
+            "hotkey": "3",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 24000,
+            "cost": 0,
+            "prevention": "none",
+            "interruptible": false,
+            "usableWhileCasting": true,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "modifier",
+                "kind": "defense",
+                "multiplier": 0.5,
+                "durationMs": 3000
+              }
+            ]
+          }
+        },
+        {
+          "key": "control",
+          "baseCastMs": 0,
+          "template": {
+            "key": "control",
+            "name": "震懾",
+            "hotkey": "4",
+            "range": 3000,
+            "target": "enemy",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 1500,
+            "cooldownMs": 14000,
+            "cost": 150,
+            "prevention": "none",
+            "interruptible": false,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "control",
+                "group": "stun",
+                "durationMs": 3000,
+                "exclusiveKey": "duel-stun"
+              }
+            ]
+          }
+        },
+        {
+          "key": "recover",
+          "baseCastMs": 1200,
+          "template": {
+            "key": "recover",
+            "name": "集氣",
+            "hotkey": "5",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "physical"
+            ],
+            "castMs": 1196,
+            "gcdMs": 0,
+            "cooldownMs": 6000,
+            "cost": 0,
+            "prevention": "silence",
+            "interruptible": true,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "resource",
+                "amount": 400
+              }
+            ]
+          }
+        },
+        {
+          "key": "shift",
+          "baseCastMs": 0,
+          "template": {
+            "key": "shift",
+            "name": "突進",
+            "hotkey": "6",
+            "range": 12000,
+            "target": "enemy",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 12000,
+            "cost": 100,
+            "prevention": "none",
+            "interruptible": false,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": []
+          }
+        },
+        {
+          "key": "release",
+          "baseCastMs": 0,
+          "template": {
+            "key": "release",
+            "name": "解控",
+            "hotkey": "q",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 30000,
+            "cost": 0,
+            "prevention": "none",
+            "interruptible": false,
+            "usableWhileCasting": true,
+            "usableWhileControlled": true,
+            "effects": [
+              {
+                "type": "cleanse"
+              }
+            ]
+          }
+        },
+        {
+          "key": "burst",
+          "baseCastMs": 0,
+          "template": {
+            "key": "burst",
+            "name": "奮戰",
+            "hotkey": "e",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 25000,
+            "cost": 100,
+            "prevention": "none",
+            "interruptible": false,
+            "usableWhileCasting": true,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "modifier",
+                "kind": "attack",
+                "multiplier": 1.5,
+                "durationMs": 5000
+              }
+            ]
+          }
+        },
+        {
+          "key": "basic",
+          "baseCastMs": 0,
+          "template": {
+            "name": "普攻",
+            "target": "enemy",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 1498,
+            "cost": 0,
+            "prevention": "none",
+            "interruptible": false,
+            "effects": [
+              {
+                "type": "damage"
+              }
+            ],
+            "key": "basic",
+            "hotkey": "t",
+            "range": 3000
+          },
+          "damageQuantity": "physical",
+          "damageCoefficient": 0.5
+        }
+      ]
+    },
+    "magician": {
+      "hp": 199,
+      "sp": 130,
+      "bonus": {
+        "str": 0,
+        "agi": 0,
+        "vit": 0,
+        "int": 1,
+        "dex": 2,
+        "luk": 0
+      },
+      "delay": 500,
+      "kit": [
+        {
+          "key": "frost",
+          "baseCastMs": 2000,
+          "template": {
+            "key": "frost",
+            "name": "寒冰",
+            "hotkey": "1",
+            "range": 30000,
+            "target": "enemy",
+            "school": [
+              "frost"
+            ],
+            "castMs": 1991,
+            "gcdMs": 1500,
+            "cooldownMs": 0,
+            "cost": 150,
+            "prevention": "silence",
+            "interruptible": true,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "damage"
+              }
+            ]
+          },
+          "damageQuantity": "magical",
+          "damageCoefficient": 1
+        },
+        {
+          "key": "fire",
+          "baseCastMs": 1500,
+          "template": {
+            "key": "fire",
+            "name": "火焰",
+            "hotkey": "2",
+            "range": 30000,
+            "target": "enemy",
+            "school": [
+              "fire"
+            ],
+            "castMs": 1493,
+            "gcdMs": 1500,
+            "cooldownMs": 0,
+            "cost": 200,
+            "prevention": "silence",
+            "interruptible": true,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "damage"
+              }
+            ]
+          },
+          "damageQuantity": "magical",
+          "damageCoefficient": 0.8
+        },
+        {
+          "key": "guard",
+          "baseCastMs": 0,
+          "template": {
+            "key": "guard",
+            "name": "護盾",
+            "hotkey": "3",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "arcane"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 24000,
+            "cost": 150,
+            "prevention": "silence",
+            "interruptible": false,
+            "usableWhileCasting": true,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "modifier",
+                "kind": "defense",
+                "multiplier": 0.5,
+                "durationMs": 3000
+              }
+            ]
+          }
+        },
+        {
+          "key": "control",
+          "baseCastMs": 1000,
+          "template": {
+            "key": "control",
+            "name": "霜鎖硬控",
+            "hotkey": "4",
+            "range": 30000,
+            "target": "enemy",
+            "school": [
+              "frost"
+            ],
+            "castMs": 995,
+            "gcdMs": 1500,
+            "cooldownMs": 14000,
+            "cost": 150,
+            "prevention": "silence",
+            "interruptible": true,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "control",
+                "group": "stun",
+                "durationMs": 2000,
+                "exclusiveKey": "duel-stun"
+              }
+            ]
+          }
+        },
+        {
+          "key": "interrupt",
+          "baseCastMs": 0,
+          "template": {
+            "key": "interrupt",
+            "name": "反制",
+            "hotkey": "5",
+            "range": 30000,
+            "target": "enemy",
+            "school": [
+              "arcane"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 12000,
+            "cost": 100,
+            "prevention": "silence",
+            "interruptible": false,
+            "usableWhileCasting": true,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "interrupt",
+                "lockMs": 4000
+              }
+            ]
+          }
+        },
+        {
+          "key": "recover",
+          "baseCastMs": 1800,
+          "template": {
+            "key": "recover",
+            "name": "冥想",
+            "hotkey": "6",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "arcane"
+            ],
+            "castMs": 1792,
+            "gcdMs": 0,
+            "cooldownMs": 8000,
+            "cost": 0,
+            "prevention": "silence",
+            "interruptible": true,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "resource",
+                "amount": 400
+              }
+            ]
+          }
+        },
+        {
+          "key": "release",
+          "baseCastMs": 0,
+          "template": {
+            "key": "release",
+            "name": "解控",
+            "hotkey": "q",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 30000,
+            "cost": 0,
+            "prevention": "none",
+            "interruptible": false,
+            "usableWhileCasting": true,
+            "usableWhileControlled": true,
+            "effects": [
+              {
+                "type": "cleanse"
+              }
+            ]
+          }
+        },
+        {
+          "key": "shift",
+          "baseCastMs": 0,
+          "template": {
+            "key": "shift",
+            "name": "閃移",
+            "hotkey": "e",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "arcane"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 12000,
+            "cost": 150,
+            "prevention": "silence",
+            "interruptible": false,
+            "usableWhileCasting": false,
+            "usableWhileControlled": false,
+            "effects": []
+          }
+        },
+        {
+          "key": "burst",
+          "baseCastMs": 0,
+          "template": {
+            "key": "burst",
+            "name": "魔力湧動",
+            "hotkey": "r",
+            "range": 0,
+            "target": "self",
+            "school": [
+              "arcane"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 25000,
+            "cost": 100,
+            "prevention": "silence",
+            "interruptible": false,
+            "usableWhileCasting": true,
+            "usableWhileControlled": false,
+            "effects": [
+              {
+                "type": "modifier",
+                "kind": "attack",
+                "multiplier": 1.5,
+                "durationMs": 5000
+              }
+            ]
+          }
+        },
+        {
+          "key": "basic",
+          "baseCastMs": 0,
+          "template": {
+            "name": "普攻",
+            "target": "enemy",
+            "school": [
+              "physical"
+            ],
+            "castMs": 0,
+            "gcdMs": 0,
+            "cooldownMs": 1498,
+            "cost": 0,
+            "prevention": "none",
+            "interruptible": false,
+            "effects": [
+              {
+                "type": "damage"
+              }
+            ],
+            "key": "basic",
+            "hotkey": "t",
+            "range": 3000
+          },
+          "damageQuantity": "physical",
+          "damageCoefficient": 0.5
+        }
+      ]
+    }
+  },
+  "growth": {
+    "sourceDigest": "04692ef1e680358792cb78ed19c39178213e9438465bd2a3d34dba40640f43a4",
+    "stages": {
+      "10": {
+        "swordsman": {
+          "hp": 123,
+          "sp": 30
+        },
+        "magician": {
+          "hp": 102,
+          "sp": 70
+        }
+      },
+      "15": {
+        "swordsman": {
+          "hp": 194,
+          "sp": 40
+        },
+        "magician": {
+          "hp": 147,
+          "sp": 100
+        }
+      },
+      "20": {
+        "swordsman": {
+          "hp": 282,
+          "sp": 50
+        },
+        "magician": {
+          "hp": 199,
+          "sp": 130
+        }
+      }
+    }
+  }
+}

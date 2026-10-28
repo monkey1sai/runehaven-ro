@@ -366,6 +366,7 @@ TUniquePtr<FDuelV1Session> FDuelV1Session::Create(const FString& CatalogJson,TSh
         // Re-derive the entire immutable value with this session's rule book.
         auto Input=New();const auto Profile=Snapshot->GetObjectField(TEXT("profile"));
         Input->SetStringField(TEXT("job"),String(Profile,TEXT("job")));Input->SetObjectField(TEXT("stats"),Profile->GetObjectField(TEXT("stats")));
+        if(Profile->HasField(TEXT("baseLevel"))){Input->SetNumberField(TEXT("baseLevel"),Profile->GetNumberField(TEXT("baseLevel")));Input->SetNumberField(TEXT("jobLevel"),Profile->GetNumberField(TEXT("jobLevel")));}
         const auto Reissued=Book->CreateProfile(Encode(Input),Id,Error);
         if(!Reissued||!FJsonValue::CompareEqual(*Value(Snapshot),*Value(Parse(Reissued->SnapshotJson()))))
             {Error=TEXT("Profile catalog mismatch");return nullptr;}

@@ -20,6 +20,13 @@ void UDuelSceneComponent::BeginFeedback(const FString& Rules,const FString& Atta
     const TCHAR* Focus[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK")};
     C->SetStringField(TEXT("build"),CustomProfile?FString(TEXT("custom")):BuildBook?BuildBook->Get(Preset)->Id:FString(TEXT("legacy-"))+Focus[FMath::Clamp(Preset,0,5)]);
     if(bMagePractice){C->SetStringField(TEXT("mode"),TEXT("mage-duel"));C->SetStringField(TEXT("mageStrategy"),FDuelMagePractice::StrategyId(MagePolicy));C->SetStringField(TEXT("mixed"),MageMixed==0?TEXT("custom-a"):TEXT("custom-b"));C->SetStringField(TEXT("enemyBuild"),TEXT("INT40"));}
+    if(IsGrowthApplied())
+    {
+        const auto P=PlayerProfile->GetObjectField(TEXT("profile"));
+        C->SetStringField(TEXT("mode"),TEXT("growth-study"));C->SetStringField(TEXT("sourceDigest"),P->GetStringField(TEXT("sourceDigest")));
+        C->SetNumberField(TEXT("playerBaseLevel"),P->GetNumberField(TEXT("baseLevel")));C->SetNumberField(TEXT("enemyBaseLevel"),GrowthEnemyLevel);C->SetNumberField(TEXT("jobLevel"),10);
+        C->SetStringField(TEXT("enemyBuild"),TEXT("focus25"));C->SetNumberField(TEXT("enemySpent"),66);
+    }
     C->SetStringField(TEXT("rules"),SceneFeedback::Parse(Rules)->GetStringField(TEXT("version")));C->SetStringField(TEXT("attack"),SceneFeedback::Parse(Attack)->GetStringField(TEXT("version")));C->SetStringField(TEXT("policy"),Tactics->Version());
     C->SetNumberField(TEXT("seed"),1);C->SetNumberField(TEXT("limitMs"),S->LimitMs);C->SetNumberField(TEXT("stepMs"),S->StepMs);C->SetNumberField(TEXT("stallMs"),S->StallMs);C->SetNumberField(TEXT("visionCm"),S->VisionCm);C->SetNumberField(TEXT("shiftCm"),S->ShiftCm);C->SetNumberField(TEXT("drillMs"),S->DrillMs);
     C->SetStringField(TEXT("map"),GetWorld()->GetMapName());C->SetStringField(TEXT("playerSpawn"),S->PlayerSpawn.ToString());C->SetStringField(TEXT("enemySpawn"),S->EnemySpawn.ToString());C->SetStringField(TEXT("pillar"),TrainingPillar->GetActorTransform().ToString());

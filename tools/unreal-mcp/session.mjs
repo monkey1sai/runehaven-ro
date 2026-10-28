@@ -15,6 +15,7 @@ export async function createSession(options = {}) {
   ]);
   const evidenceRoot=join(config.root,'.local/unreal-mcp');
   mkdirSync(evidenceRoot,{recursive:true});
+  mkdirSync(join(evidenceRoot,'ddc'),{recursive:true});
   const evidence=mkdtempSync(join(evidenceRoot,'session-'));
   const lockPath=join(evidenceRoot,'session.lock'), abort=new AbortController(), sockets=new Set();
   let editor,client,transport,token,lock,closing,state='new',auditNumber=0,spawnFailed=false;
@@ -34,15 +35,17 @@ export async function createSession(options = {}) {
     writeFileSync(lock,JSON.stringify({launcherPID:process.pid,evidence}));
   }
   function spawnEditor(extra,logName){
-    active();editor=spawn(config.editor,[config.project,'-NoSplash','-NoLiveCoding','-windowed','-d3d11','-RenderOffScreen','-unattended','-NoP4',
+    active();editor=spawn(config.editor,[config.project,'-NoSplash','-NoLiveCoding','-ddc=InstalledNoZenLocalFallback',`-LocalDataCachePath=${join(config.root,'.local/unreal-mcp/ddc')}`,'-windowed','-d3d11','-RenderOffScreen','-unattended','-NoP4',
       '-ini:EditorSettings:[/Script/UnrealEd.EditorPerformanceSettings]:bThrottleCPUWhenNotForeground=False',`-abslog=${join(evidence,logName)}`],
       {cwd:config.root,env:childEnvironment(extra),stdio:'ignore',windowsHide:true});
     editor.on('error',()=>{spawnFailed=true;abort.abort();});
+    editor.on('exit',(code,signal)=>receipt('process-exit',{code,signal}));
     receipt('process',{editorPID:editor.pid,mode:'background-offscreen'});
   }
   async function waitFor(predicate,timeout=300000){
     const until=Date.now()+timeout;
-    while(Date.now()<until){active();if(!editor||exited(editor))throw Error('EDITOR_EXITED');if(predicate())return;await delay(200,undefined,{signal:abort.signal});}
+    while(Date.now()<until){active();if(!editor||exited(editor)){receipt('startup-failure',{reason:'EDITOR_EXITED',code:editor?.exitCode,signal:editor?.signalCode});throw Error('EDITOR_EXITED');}if(predicate())return;await delay(200,undefined,{signal:abort.signal});}
+    receipt('startup-failure',{reason:'EDITOR_TIMEOUT'});
     throw Error('EDITOR_TIMEOUT');
   }
   async function probe(message,authenticated=false){

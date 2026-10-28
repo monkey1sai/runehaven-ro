@@ -1,3 +1,39 @@
+# Current Task: GDD32 成長研究（2026-10-28）
+
+## 最終進度
+
+- [x] 功能與資料：合法Base10/15/20、Job10、兩職業六素質、版本化核發、草稿拒絕/取消/套用與摘要。XP/獎勵/保存/串流排除。
+- [x] Web277、橋接6、原生既有20＋新增成長PauseOwnership場景1項成功，正常UBT綁定。
+- [x] host背景安全MCP session-mWLB8x五場自然結算；三層對照、preview=issued=summary、history immutable、cast timing與paid costs通過；legacy M20/10開局回歸。
+- [x] stop/audit/close及launcher exit0，ownedProcessesGone/listenerGone，audit36/matches0/skipped0。
+- [x] 最終獨立source/runtime審查ACCEPT、無阻擋性問題；delivery-manifest逐檔來源/證據/兩DLL雜湊封存。
+
+完整結果與已知Bridge Escape/F8限制見docs/qa/growth-study-20261028/README.md；自然OS/音訊/FPS不冒稱通過。下方是恢復與故障處理歷史，HELD不代表最終狀態。
+
+**RESUMED：2026-10-28 使用者已明確要求「恢復」。** 重開機後host唯讀Git確認基準未變、diff check通過；MCP讀回source/DLL binding PASS，無殘留lock或18943 listener。以下保留重開機前交接紀錄。
+已關閉本次背景安全MCP與其擁有的UE程序；不要自動重啟。確定性測試通過，runtime尚未全驗。session-iKHH35已證取消/超預算降級拒絕/職業與對手取消/F3 modal拒絕；Escape被UE Editor StopPlaySession攔截而結束PIE，cleanup PASS，非產品pause測試。session-oLuI4X已證Base10套用開局、戰中G拒絕、實際AI攻擊畫面；首局冷資源停頓觸發遊戲pause後以Enter恢復。F8有Editor eject衝突，不能當Finish。待自然終局事件、15/20與跨階/同成本對照、最終獨審與manifest。原始回應與receipts見.local/growth/runtime-{editor-results,duel-paused}.json；後續先確認無殘留/綁定/來源，不盲重跑。
+
+## Objective / Plan / Context / Handoff
+
+使用者已明確允許正式host背景MCP launcher及本工作樹Unreal子程序，包含引擎正常初始化缺少的HKCU MachineId；不手動讀寫登錄/ACL/owner/safe.directory、不搶焦點、不加串流。現在按同一安全MCP生命週期繼續驗收，舊HELD紀錄保留為歷史。
+
+重開機後恢復結果：ENVIRONMENT_FAILURE / runtime HELD。session-vTLJbm未到橋接即退出；加入僅退出碼/固定reason診斷後session-F7U756證實EDITOR_EXITED code0。Saved/Crashes/_0000收據為SecondsSinceStart0、null access violation。獨立review以實際Core.dll PE exports/.pdata與引擎來源定位GetMachineId → SetStoredValue失敗 → GWarn Logf早期崩潰；不是Growth或UTS已證因果。兩會話均ownedProcessesGone/listenerGone，最新audit16 files、matches0、skipped0。未讀registry值、未改ACL/owner/safe.directory；Windows事件讀取被拒後停止。下一步需要正式host背景MCP runtime授權，現有host例外僅Git唯讀/UBT；不擅自擴張。診斷與入口見qa/growth-study-20261028/README.md，版本清單delivery-manifest.json。
+
+本機開發、測試與背景MCP驗收，不搶焦點；XP/獎勵/保存不接。計畫見gdd/32_growth_study.md。基準688f6c138335b81eac884e051a58bc7fa9beb0e9，專屬Codex worktree，host唯讀Git核對乾淨且身分jacks。遠端交付未授權。
+- [x] 低等級YAML/匯入資料/SHA核對；橋接PR21合併；計畫獨審ACCEPT。
+- [x] MCP Web baseline 242/242、安全橋接契約 6/6。
+- [x] 使用者已允許本工作樹 host 背景 UBT 建置及正常日誌輪替；Trace 權限前置已通過。
+- [x] 原生 baseline 完整 project build 成功且產生兩 DLL 綁定；foreign-plugin 快取缺口已修復，單一快取有保全。
+- [x] TS 成長核發、來源內容 digest、35 項新增測試與 Web build 通過；獨立333案例已匯出。
+- [x] 原生11檔已套用並編譯成功；預審兩P2已修，後續修正一處SharedRef編譯用法。
+- [x] 原生20項通過（Growth3、Rules12、Stats5）；Rules首次2項因combat oracle仍是LFS pointer而失敗，按固定SHA展開後v3補驗通過。保留初次失敗與不存在的Attack selector紀錄。Web最終277/277、橋接6/6通過。
+- [ ] 背景MCP runtime：DDC已確認工作樹Writable，資料展開後已正常UBT更新綁定；全新session初始化中。
+- [x] Pixel Streaming 明確排除，不修改串流插件/配置/程序；交付提供版本、啟動入口與驗收。
+- [x] 版本化核發、編輯器、對照與負例已實作；原生與實際操作驗收仍待結果。
+- [ ] 背景MCP實戰證據及獨立審查。
+
+---
+
 # Current Task: Unreal MCP 安全橋接與法師對練示範（2026-10-28）
 
 ## 本輪交付：可重複安全橋接
