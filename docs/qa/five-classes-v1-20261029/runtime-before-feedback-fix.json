@@ -1,0 +1,351 @@
+{
+  "session": "session-R39c7Y",
+  "rounds": [
+    {
+      "index": 0,
+      "job": "barbarian",
+      "baseLevel": 10,
+      "stats": {
+        "str": 13,
+        "agi": 1,
+        "vit": 1,
+        "int": 1,
+        "dex": 1,
+        "luk": 1
+      },
+      "ledger": {
+        "budget": 82,
+        "spent": 26,
+        "remaining": 56
+      },
+      "outcome": "defeated",
+      "durationMs": 28192,
+      "profileImmutable": true,
+      "historyImmutable": true,
+      "casts": [
+        "shift",
+        "basic"
+      ],
+      "petDamageEvents": 0,
+      "healing": [],
+      "metrics": {
+        "damage": 103,
+        "interrupts": 0,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 0,
+        "resourceStart": 200,
+        "resourceEnd": 0,
+        "paid": 200,
+        "restored": 0
+      }
+    },
+    {
+      "index": 1,
+      "job": "paladin",
+      "baseLevel": 10,
+      "stats": {
+        "str": 13,
+        "agi": 1,
+        "vit": 1,
+        "int": 1,
+        "dex": 1,
+        "luk": 1
+      },
+      "ledger": {
+        "budget": 82,
+        "spent": 26,
+        "remaining": 56
+      },
+      "outcome": "defeated",
+      "durationMs": 35591,
+      "profileImmutable": true,
+      "historyImmutable": true,
+      "casts": [],
+      "petDamageEvents": 0,
+      "healing": [],
+      "metrics": {
+        "damage": 0,
+        "interrupts": 0,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 1,
+        "resourceStart": 1000,
+        "resourceEnd": 1000,
+        "paid": 0,
+        "restored": 0
+      }
+    },
+    {
+      "index": 2,
+      "job": "assassin",
+      "baseLevel": 10,
+      "stats": {
+        "str": 13,
+        "agi": 1,
+        "vit": 1,
+        "int": 1,
+        "dex": 1,
+        "luk": 1
+      },
+      "ledger": {
+        "budget": 82,
+        "spent": 26,
+        "remaining": 56
+      },
+      "outcome": "defeated",
+      "durationMs": 33591,
+      "profileImmutable": true,
+      "historyImmutable": true,
+      "casts": [
+        "stealth",
+        "smoke",
+        "guard",
+        "release",
+        "basic"
+      ],
+      "petDamageEvents": 0,
+      "healing": [],
+      "metrics": {
+        "damage": 824,
+        "interrupts": 0,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 0,
+        "resourceStart": null,
+        "resourceEnd": null,
+        "paid": null,
+        "restored": null
+      }
+    },
+    {
+      "index": 3,
+      "job": "necromancer",
+      "baseLevel": 10,
+      "stats": {
+        "str": 13,
+        "agi": 1,
+        "vit": 1,
+        "int": 11,
+        "dex": 1,
+        "luk": 1
+      },
+      "ledger": {
+        "budget": 82,
+        "spent": 46,
+        "remaining": 36
+      },
+      "outcome": "defeated",
+      "durationMs": 44291,
+      "profileImmutable": true,
+      "historyImmutable": true,
+      "casts": [
+        "release"
+      ],
+      "petDamageEvents": 0,
+      "healing": [],
+      "metrics": {
+        "damage": 0,
+        "interrupts": 0,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 2,
+        "resourceStart": 1000,
+        "resourceEnd": 1000,
+        "paid": 0,
+        "restored": 0
+      }
+    },
+    {
+      "index": 4,
+      "job": "necromancer",
+      "baseLevel": 10,
+      "stats": {
+        "str": 13,
+        "agi": 1,
+        "vit": 1,
+        "int": 11,
+        "dex": 1,
+        "luk": 1
+      },
+      "ledger": {
+        "budget": 82,
+        "spent": 46,
+        "remaining": 36
+      },
+      "outcome": "defeated",
+      "durationMs": 64491,
+      "profileImmutable": true,
+      "historyImmutable": true,
+      "casts": [
+        "release",
+        "summon",
+        "command",
+        "frenzy"
+      ],
+      "petDamageEvents": 11,
+      "healing": [],
+      "metrics": {
+        "damage": 0,
+        "interrupts": 0,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 2,
+        "resourceStart": null,
+        "resourceEnd": null,
+        "paid": null,
+        "restored": null
+      }
+    },
+    {
+      "index": 5,
+      "job": "druid",
+      "baseLevel": 10,
+      "stats": {
+        "str": 13,
+        "agi": 1,
+        "vit": 1,
+        "int": 11,
+        "dex": 1,
+        "luk": 1
+      },
+      "ledger": {
+        "budget": 82,
+        "spent": 46,
+        "remaining": 36
+      },
+      "outcome": "defeated",
+      "durationMs": 56491,
+      "profileImmutable": true,
+      "historyImmutable": true,
+      "casts": [
+        "form",
+        "release",
+        "rejuvenation",
+        "healing"
+      ],
+      "petDamageEvents": 0,
+      "healing": [
+        {
+          "skill": "rh:duel/v1/player/rejuvenation",
+          "amount": "62",
+          "at": 9380
+        },
+        {
+          "skill": "rh:duel/v1/player/rejuvenation",
+          "amount": "62",
+          "at": 11380
+        },
+        {
+          "skill": "rh:duel/v1/player/rejuvenation",
+          "amount": "62",
+          "at": 13380
+        },
+        {
+          "skill": "rh:duel/v1/player/rejuvenation",
+          "amount": "62",
+          "at": 15380
+        },
+        {
+          "skill": "rh:duel/v1/player/healing",
+          "amount": "309",
+          "at": 33336
+        }
+      ],
+      "metrics": {
+        "damage": 0,
+        "interrupts": 0,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 1,
+        "resourceStart": null,
+        "resourceEnd": null,
+        "paid": null,
+        "restored": null
+      }
+    },
+    {
+      "index": 6,
+      "job": "paladin",
+      "baseLevel": 10,
+      "stats": {
+        "str": 13,
+        "agi": 1,
+        "vit": 1,
+        "int": 11,
+        "dex": 1,
+        "luk": 1
+      },
+      "ledger": {
+        "budget": 82,
+        "spent": 46,
+        "remaining": 36
+      },
+      "outcome": "defeated",
+      "durationMs": 46591,
+      "profileImmutable": true,
+      "historyImmutable": true,
+      "casts": [
+        "release",
+        "holyLight",
+        "guard"
+      ],
+      "petDamageEvents": 0,
+      "healing": [
+        {
+          "skill": "rh:duel/v1/player/holyLight",
+          "amount": "288",
+          "at": 7777
+        }
+      ],
+      "metrics": {
+        "damage": 0,
+        "interrupts": 0,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 1,
+        "resourceStart": null,
+        "resourceEnd": null,
+        "paid": null,
+        "restored": null
+      }
+    },
+    {
+      "index": 7,
+      "job": "magician",
+      "baseLevel": 10,
+      "stats": {
+        "str": 1,
+        "agi": 1,
+        "vit": 1,
+        "int": 1,
+        "dex": 1,
+        "luk": 1
+      },
+      "ledger": {
+        "budget": 82,
+        "spent": 0,
+        "remaining": 82
+      },
+      "outcome": "defeated",
+      "durationMs": 35991,
+      "profileImmutable": true,
+      "historyImmutable": true,
+      "casts": [],
+      "petDamageEvents": 0,
+      "healing": [],
+      "metrics": {
+        "damage": 0,
+        "interrupts": 0,
+        "emptyInterrupts": 0,
+        "controls": 0,
+        "cancelled": 1,
+        "resourceStart": 884,
+        "resourceEnd": 884,
+        "paid": 0,
+        "restored": 0
+      }
+    }
+  ],
+  "resourceSummaryIssue": "resource-regenerated missing from feedback accounting; fixed separately, preserve these original failures"
+}

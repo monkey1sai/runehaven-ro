@@ -22,7 +22,7 @@ struct FDuelAction
     bool Enabled=false;
     int64 MoveUntil=0;
 };
-struct FDuelQueuedAction {int64 At=0,Sequence=0;FString Actor;FDuelAction Action;};
+struct FDuelQueuedAction {int64 At=0,Sequence=0;FString Actor;FDuelAction Action;int64 TargetGeneration=-1;};
 
 // Same clock, command ordering and facing owner for live UE and offline comparisons.
 class FDuelTraining final
@@ -30,7 +30,7 @@ class FDuelTraining final
 public:
     ~FDuelTraining();
     static TUniquePtr<FDuelTraining> Create(const FString& Catalog,const FString& Attack,
-        TSharedPtr<const FDuelProfile> Player,TSharedPtr<const FDuelProfile> Enemy,FDuelArena Arena,FString& Error,uint32 Seed=1);
+        TSharedPtr<const FDuelProfile> Player,TSharedPtr<const FDuelProfile> Enemy,FDuelArena Arena,FString& Error,uint32 Seed=1,const FString& EnemyCatalog=FString());
     FDuelCombat& Core(){return Session->Core();}
     int64 Time() const;
     bool AdvanceTo(int64 Target,FString& Error);
@@ -72,6 +72,7 @@ private:
     struct FSpatialEligibility {FString Reason;TOptional<FVector2D> Shift;};
     FSpatialEligibility SpatialEligibility(const FString& A,const FString& Skill,const FString& T) const;
     FString Eligibility(const FString& A,const FString& Skill,const FString& T,int64 At);
+    bool OwnerCanSee(const FString& Owner,const FString& Target) const;
     void MoveStep(int64 At);
     void AIStep();
     void Record(const TSharedPtr<FJsonObject>& Item);
@@ -90,6 +91,6 @@ private:
     TArray<FDuelQueuedAction> Commands;
     TArray<TSharedPtr<FJsonValue>> Records;
     int64 NextMove=20,NextAI=100,Serial=0;
-    bool bEnded=false;
+    bool bEnded=false,bClasses=false;
     FString RuntimeFault;
 };

@@ -88,6 +88,58 @@ bool FFeedbackVisibility::RunTest(const FString&)
     TestFalse(TEXT("No hidden payload retained"),S.Contains(TEXT("secret-999")));return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFeedbackClassRegeneration,"Runehaven.Feedback.ClassRegeneration",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FFeedbackClassRegeneration::RunTest(const FString&)
+{
+    using namespace FeedbackTests;FDuelFeedback F;F.Begin(TEXT("{}"),Issued,TEXT("source"),500);
+    Event(F,0,E(0,TEXT("cast-launched")),400,false);
+    auto Regen=E(1000,TEXT("resource-regenerated"),TEXT("player"),TEXT("player"),TEXT("75"),TEXT(""));
+    const auto Public=FDuelFeedback::PublicEvent(Regen,false);
+    TestTrue(TEXT("Own regeneration known outside enemy vision"),Public.IsValid());
+    Event(F,1,Regen,475,false);Event(F,1,Regen,475,false);
+    Event(F,2,E(1000,TEXT("resource-regenerated"),TEXT("enemy"),TEXT("enemy"),TEXT("secret"),TEXT("")),475,false);
+    Event(F,3,E(2000,TEXT("resource-regenerated"),TEXT("player"),TEXT("player"),TEXT("25"),TEXT("")),500,false);
+    const FString Summary=F.Complete(TEXT("stopped"),2000,500);const auto M=Metrics(Summary);
+    TestEqual(TEXT("Successful payment retained"),M->GetNumberField(TEXT("paid")),100.);
+    TestEqual(TEXT("Actual regeneration credited once including capped remainder"),M->GetNumberField(TEXT("restored")),100.);
+    TestEqual(TEXT("Closing resource reconciles"),M->GetNumberField(TEXT("resourceEnd")),500.);
+    TestFalse(TEXT("Opponent resource excluded"),Summary.Contains(TEXT("secret")));
+    for(const TCHAR* Detail:{TEXT("invalid"),TEXT("-1"),TEXT("100")})
+    {
+        FDuelFeedback Bad;Bad.Begin(TEXT("{}"),Issued,TEXT("source"),400);
+        Event(Bad,0,E(1000,TEXT("resource-regenerated"),TEXT("player"),TEXT("player"),Detail,TEXT("")),475,false);
+        TestTrue(TEXT("Malformed or mismatched regeneration remains unknown"),Metrics(Bad.Complete(TEXT("stopped"),1000,475))->TryGetField(TEXT("restored"))->IsNull());
+    }
+    return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFeedbackClassTraining,"Runehaven.Feedback.ClassTraining",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
+bool FFeedbackClassTraining::RunTest(const FString&)
+{
+    using namespace FeedbackTests;FString Error;
+    const auto Catalog=Load(TEXT("classes-catalog.json")),Growth=Load(TEXT("growth-catalog.json")),Attack=Load(TEXT("attack-v2.json"));
+    const auto Book=FDuelRuleBook::Load(Catalog,Error),EnemyBook=FDuelRuleBook::Load(Growth,Error);
+    if(!TestTrue(TEXT("Class and legacy books"),Book.IsValid()&&EnemyBook.IsValid()))return false;
+    auto InputFor=[](const TCHAR* Job){return FString::Printf(TEXT("{\"job\":\"%s\",\"stats\":{\"str\":1,\"agi\":1,\"vit\":1,\"int\":1,\"dex\":1,\"luk\":1},\"baseLevel\":10,\"jobLevel\":10}"),Job);};
+    const auto P=Book->CreateProfile(InputFor(TEXT("assassin")),TEXT("player"),Error),EProfile=EnemyBook->CreateProfile(InputFor(TEXT("swordsman")),TEXT("enemy"),Error);
+    if(!TestTrue(TEXT("Profiles"),P.IsValid()&&EProfile.IsValid()))return false;
+    auto Make=[&](){FDuelArena G;G.Position=[](const FString& A){return A==TEXT("player")?FVector2D(0,0):FVector2D(0,200);};G.LineOfSight=[](const FString&,const FString&){return true;};G.Move=[](const FString&,FVector2D,bool)->TOptional<FVector2D>{return {};};return FDuelTraining::Create(Catalog,Attack,P,EProfile,MoveTemp(G),Error,1,Growth);};
+    auto X=Make(),Y=Make();if(!TestTrue(TEXT("Class training fixtures"),X.IsValid()&&Y.IsValid()))return false;
+    FDuelFeedback F;F.Begin(TEXT("{}"),P->SnapshotJson(),Catalog,1000);double RawRegen=0;
+    X->Core().ObserveEvents([&](int32 I,const FString&,const FString&){TArray<TSharedPtr<FJsonValue>> Events;FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(X->Core().EventsSince(I,Error)),Events);const auto Ev=Events[0]->AsObject();if(Ev->GetStringField(TEXT("actorId"))==TEXT("player")&&Ev->GetStringField(TEXT("type"))==TEXT("resource-regenerated"))RawRegen+=FCString::Atod(*Ev->GetStringField(TEXT("detail")));F.Observe(I,X->Time(),FDuelFeedback::PublicEvent(Ev,false),X->Actor(TEXT("player"))->GetNumberField(TEXT("resource")));});
+    for(auto* T:{X.Get(),Y.Get()})
+    {
+        FDuelAction A;A.Key=TEXT("stealth");TestTrue(TEXT("Stealth launch"),Parse(T->Execute(TEXT("player"),A))->GetBoolField(TEXT("ok")));
+        TestTrue(TEXT("Regenerate"),T->AdvanceTo(3000,Error));A.Key=TEXT("guard");TestTrue(TEXT("Guard launch"),Parse(T->Execute(TEXT("player"),A))->GetBoolField(TEXT("ok")));
+        TestTrue(TEXT("Final regeneration"),T->AdvanceTo(6000,Error));
+    }
+    TestEqual(TEXT("Observer preserves class core"),X->Core().Snapshot(),Y->Core().Snapshot());TestEqual(TEXT("Observer preserves trace"),X->Trace(),Y->Trace());TestEqual(TEXT("Observer preserves RNG"),X->RngSnapshot(),Y->RngSnapshot());
+    const auto M=Metrics(F.Complete(TEXT("stopped"),6000,X->Actor(TEXT("player"))->GetNumberField(TEXT("resource"))));
+    TestTrue(TEXT("Real regeneration occurred"),RawRegen>0);TestEqual(TEXT("Summary matches raw regeneration"),M->GetNumberField(TEXT("restored")),RawRegen);
+    TestEqual(TEXT("Start minus payment plus recovery reconciles"),M->GetNumberField(TEXT("resourceStart"))-M->GetNumberField(TEXT("paid"))+RawRegen,M->GetNumberField(TEXT("resourceEnd")));
+    return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FFeedbackHistory,"Runehaven.Feedback.History",EAutomationTestFlags_ApplicationContextMask|EAutomationTestFlags::EngineFilter)
 bool FFeedbackHistory::RunTest(const FString&)
 {

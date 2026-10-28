@@ -1,0 +1,18 @@
+{
+  "session": "session-wqWmQt",
+  "job": "assassin",
+  "durationMs": 25904,
+  "metrics": {
+    "damage": 0,
+    "interrupts": 0,
+    "emptyInterrupts": 0,
+    "controls": 0,
+    "cancelled": 0,
+    "resourceStart": 1000,
+    "resourceEnd": 1000,
+    "paid": 100,
+    "restored": 100
+  },
+  "reconciled": true,
+  "rawRegeneration": 100
+}

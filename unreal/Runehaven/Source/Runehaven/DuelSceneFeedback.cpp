@@ -23,7 +23,7 @@ void UDuelSceneComponent::BeginFeedback(const FString& Rules,const FString& Atta
     if(IsGrowthApplied())
     {
         const auto P=PlayerProfile->GetObjectField(TEXT("profile"));
-        C->SetStringField(TEXT("mode"),TEXT("growth-study"));C->SetStringField(TEXT("sourceDigest"),P->GetStringField(TEXT("sourceDigest")));
+        C->SetStringField(TEXT("mode"),bClassMode?TEXT("classes-v1"):TEXT("growth-study"));C->SetStringField(TEXT("sourceDigest"),P->GetStringField(TEXT("sourceDigest")));if(bClassMode)C->SetStringField(TEXT("enemySourceDigest"),EnemyProfile->GetObjectField(TEXT("profile"))->GetStringField(TEXT("sourceDigest")));
         C->SetNumberField(TEXT("playerBaseLevel"),P->GetNumberField(TEXT("baseLevel")));C->SetNumberField(TEXT("enemyBaseLevel"),GrowthEnemyLevel);C->SetNumberField(TEXT("jobLevel"),10);
         C->SetStringField(TEXT("enemyBuild"),TEXT("focus25"));C->SetNumberField(TEXT("enemySpent"),66);
     }

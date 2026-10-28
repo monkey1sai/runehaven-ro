@@ -1,0 +1,298 @@
+{
+  "createdAt": "2026-10-28T16:08:07.420Z",
+  "base": "2784e7b99f904bced228585a654989f65026f81a",
+  "sourceTreeSha256": "9a3127e89e6ebccb303bf22cdf44a1afe549c3685e4774eb4af1885787aa0a7a",
+  "sources": {
+    "src/systems/pvp/index.ts": "30784238a5755f938d45397ba1d7c77be944abc4be0397aed316ed4838a4251c",
+    "unreal/Runehaven/Source/Runehaven/DuelAttack.cpp": "c3c0a1e9691d1ffbdb5a06c68dd096dfd7a1948a595f19a956358b73e72061b9",
+    "unreal/Runehaven/Source/Runehaven/DuelAttack.h": "9513b28f6bb4380c14033a7fae05730b18d21b979fbade29d484e801709a9fa7",
+    "unreal/Runehaven/Source/Runehaven/DuelCombat.cpp": "94be556f31277032b06eba17769712bf3c9697763d379b3b7e66292992d45c68",
+    "unreal/Runehaven/Source/Runehaven/DuelCombat.h": "bdc2af6ebc9c7ae6279bd4296bdc9285893000069de31814323b723e3358f4a8",
+    "unreal/Runehaven/Source/Runehaven/DuelFeedback.cpp": "d84fdcd60701b1c6d5017e1b332b5b89e1f53fe64879181c79daf92e025094b9",
+    "unreal/Runehaven/Source/Runehaven/DuelFeedbackTests.cpp": "1456c59d9e5d0acbc30ac8bfa63822cd604326aba41cb199ecf6b968fe85bd39",
+    "unreal/Runehaven/Source/Runehaven/DuelRules.cpp": "4e23f20fced6091accb0b01cff8e6349a270652bf24facfe9e36f30441599cb3",
+    "unreal/Runehaven/Source/Runehaven/DuelScene.cpp": "e20ede587de597d3be8025b50db8499049d8e66b53af6326c385d48f59853172",
+    "unreal/Runehaven/Source/Runehaven/DuelScene.h": "c9a0c5a2151e7b4e99b88b125326975f522a025fd0f96fdaca74fe6b2227333d",
+    "unreal/Runehaven/Source/Runehaven/DuelSceneBuilds.cpp": "9deb5687417aefa506716844770747933d9dad857b0de87091f40a7bc60ea7d4",
+    "unreal/Runehaven/Source/Runehaven/DuelSceneFeedback.cpp": "bb19ecce1b566f9ef61a9ccb5a2a8447cc7c9807cbd900c3a85b64d4a1da238b",
+    "unreal/Runehaven/Source/Runehaven/DuelSceneHUD.cpp": "59ad35b5d9f9aeceaf444fdd4e248a1f7aabd59aa6f11f4c23ef1b49b7bbebd6",
+    "unreal/Runehaven/Source/Runehaven/DuelSceneStats.cpp": "ed28e2c26672b448964708b6b54ddaa4a1deea436ab3c4aa38dedf4bb9e2aa7c",
+    "unreal/Runehaven/Source/Runehaven/DuelTraining.cpp": "233beecbb4736490fec1dac40baf64d5a448eb923ff047c3cacf7bd061bc3cd9",
+    "unreal/Runehaven/Source/Runehaven/DuelTraining.h": "e2168a50cf498c53a3a75e1d2baa340845f097f85df5352fc23b83ee53748596",
+    "unreal/Runehaven/Source/Runehaven/DuelTrainingAI.cpp": "e2dbdd2d3a114a7859b56babe9f892ba40996134451b48b1caf15b242e143e91",
+    "src/config/classes.ts": "1491cec809c27f538232f948c0f64ba1512e6299c485f5f36e53cd6c31d7a481",
+    "src/systems/classes/profile.ts": "942b8df050c93d79ed347d8c767e3578524da00b9905d062a5c3add2a50dc241",
+    "src/systems/classes/session.ts": "76d27d38f9777e158670a4410ce0d7bb53d80490b30b2874ccb05030626d3938",
+    "src/systems/pvp/classRuntime.ts": "dff48ec87b7a7244c7d7ba7bfcc1fb1efb7b1f52a23eee4eaef04de96b9a079c",
+    "tests/unit/classSession.test.ts": "4689f147f7b18360ed77c76d8b5a4c1b6e9ad24020ceb2b4797408f40cccb188",
+    "tests/unit/classes.test.ts": "22a46ff4de57a5a403009bd709a4e682b8171618b35f989219a861c308f02b9d",
+    "tools/unreal/export-classes.mjs": "36564072b1f7348c4d562465cc4297a7ef59e2408cb77d91cb3ebdcae0020ba5",
+    "unreal/Runehaven/Source/Runehaven/DuelClassTrainingTests.cpp": "d34d34981d89408a3943afea7b214d8b0b7256d2838bd9cebdbb9460a0fad5ec",
+    "unreal/Runehaven/Source/Runehaven/DuelClassesNative.cpp": "945923e5e566d3a79fd4257e5424c1c78f52e2cc7e649b17d9d763d2f44d996b",
+    "unreal/Runehaven/Source/Runehaven/DuelClassesNative.h": "bc67c53b61fd3e2c182d92921e239b6e2aa45877bdc9aeacddb854c4c148c030",
+    "unreal/Runehaven/Source/Runehaven/DuelClassesTests.cpp": "0ac290761ff430ce9c4e9d8eb5104cf1021c9cb6b2f5ab972aec96ef17c7f80b",
+    "unreal/Runehaven/SourceData/classes-catalog.json": "a6b4df93bfb1fb12017b7f34574a83b0f8d9c569b14cb7a661ca8b93d9904924",
+    "unreal/Runehaven/SourceData/classes-combat-fixtures.json": "ab1ef7ae9427ca134cf7bf6cfb5f46d4a80411d3efe2aa51a2fcd8dca5e7f89c",
+    "unreal/Runehaven/SourceData/classes-profile-fixtures.json": "d567b66d413a4420971211d73939d9bb4a43cbdcb77a058b3099ea6e40b4edd1"
+  },
+  "build": {
+    "builtAt": "2026-10-28T16:09:17.827Z",
+    "inputsSha256": "32b30620c9738cf78e24f822c4c32bcb0adaf21f7801bbe484813fca0225653a",
+    "binaries": {
+      "unreal/Runehaven/Binaries/Win64/UnrealEditor-Runehaven.dll": "4c30c79359c4977b0bdf3bf7a991265f620f784722e861321a3f62353a1377e8",
+      "unreal/Runehaven/Plugins/McpAutomationBridge/Binaries/Win64/UnrealEditor-McpAutomationBridge.dll": "4af19937ff6795a8f031da4f1ef431c09d08fe14776d607753ade945cab3b8aa"
+    }
+  },
+  "evidence": {
+    ".local/classes/ts-tests.json": {
+      "bytes": 4151,
+      "sha256": "92b8be710b59eec0b260019c735a0b660d8ccdd6c54e208cb7886ced2d2c7fd3"
+    },
+    ".local/classes/runtime-receipts.json": {
+      "bytes": 1686976,
+      "sha256": "e6c73b0c79a46f2766b0c205cbfef39faabe6099377fff82578c1f7d15daa511"
+    },
+    ".local/classes/runtime-final-receipts.json": {
+      "bytes": 123252,
+      "sha256": "96f7b91782c965f17a71bd559d45f5b483f0e719798f1296f69cd00c25f7a0f7"
+    },
+    ".local/classes/runtime-summary.json": {
+      "bytes": 6432,
+      "sha256": "36654e35d76a56391d4e49010161d90c7f667dd0e8faad91ee64b05ae86fec58"
+    },
+    ".local/classes/lfs-hydrated.json": {
+      "bytes": 5798,
+      "sha256": "3972de87a02af6b16a5a852a9b5269e602d8c3799509aa39de469ea31b197c83"
+    },
+    ".local/unreal-mcp/build.json": {
+      "bytes": 41226,
+      "sha256": "805bd27afc89a8fa094825bd65e3b5651abde6abdf20b9702e0dea8e46200f75"
+    },
+    ".local/classes/automation-v1-Runehaven.Classes/index.json": {
+      "bytes": 2553,
+      "sha256": "d2f469be7e706d501facafb04a8d6fd26c7361c49ce6a58f73ee347639b254cc"
+    },
+    ".local/classes/automation-v1-Runehaven.Growth/index.json": {
+      "bytes": 2159,
+      "sha256": "72f8a3d6913b272e13a0e182e2e5e4f1cddf22b0937b238ff97138df61180f8d"
+    },
+    ".local/classes/automation-v1-Runehaven.Rules/index.json": {
+      "bytes": 5873,
+      "sha256": "6c6a59eab12f782c673275fb04b3d81265d55387af54082e13e2b1926a6c40b3"
+    },
+    ".local/classes/automation-v1-Runehaven.Stats/index.json": {
+      "bytes": 2580,
+      "sha256": "d413a9c131e9b50506ba6ea4798c5068625d0164fcb054f71a1e154cc289d90c"
+    },
+    ".local/classes/automation-v2-Runehaven.Feedback/index.json": {
+      "bytes": 3272,
+      "sha256": "fbd008e8850b15a86b1a8dbb483a8bf05c323b6bda5e80dc48913edf358dbebe"
+    },
+    ".local/classes/scene-v1-Runehaven.Scene.Exercises/result.json": {
+      "bytes": 187,
+      "sha256": "bdfbe23fcfd9a4907380cbe8a84335f92aec50e23c8bd2536fe7346dfa3899f2"
+    },
+    ".local/classes/scene-v1-Runehaven.Scene.MagePractice/result.json": {
+      "bytes": 190,
+      "sha256": "d6935e27cf578445e84c15533ca3ba8083dd481214e3638e496b1b652a575c44"
+    },
+    ".local/classes/scene-v1-Runehaven.Growth.PauseOwnership/result.json": {
+      "bytes": 591,
+      "sha256": "bf0080f2d8a2633cbda1d7486e72f56e4e479c3364445a29c8378d2092f649d7"
+    },
+    ".local/classes/scene-v2-Runehaven.Scene.Feedback/result.json": {
+      "bytes": 186,
+      "sha256": "5d3343512d7e65085caf44fbaf7b28265bb0b7f7afdecb4848ec328aaf058f50"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-assassin-late.png": {
+      "bytes": 481161,
+      "sha256": "e0b6d491ba1c44a47cd2816f56f2c34c4a824be166bb8f4a4655e5b49976fc03"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-assassin-smoke.png": {
+      "bytes": 522993,
+      "sha256": "c2d30e3d3d3367436f231850b8eb092b651542b351d4ab197c43d6d7d1224d44"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-assassin-stealth.png": {
+      "bytes": 522499,
+      "sha256": "0f55357c7effd6b5836372c210e138c1e695dbe50659c8c41d0c9cb85f183850"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-barbarian-combat.png": {
+      "bytes": 510627,
+      "sha256": "b4f62ad399edd186e511d7bf8cb9fa8c962853b6c90e022747f6d6dc50166589"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-barbarian-late.png": {
+      "bytes": 477097,
+      "sha256": "76acb6f5730722b784d9aa85a280f3c15364ed6ecd37adece5078143e557b750"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-barbarian-resumed.png": {
+      "bytes": 520367,
+      "sha256": "a5e8f35fe6da878039a1e41bd675ac4c54b79e7582f4ae064f8da9c7d03f9e77"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-barbarian-start.png": {
+      "bytes": 523508,
+      "sha256": "6d965ed2dc5ba1ec55cb5ea90838e9c424af54fc4f3d4de850092de96ba6b5bd"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-barbarian-state.png": {
+      "bytes": 510835,
+      "sha256": "0712ee207f25662ef0d248d8f917b7b82c7263a8d723f49561d015c17358be9e"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-barbarian-summary.png": {
+      "bytes": 496384,
+      "sha256": "25b379e1bd0b66a4929d09a528949c871f1e836c2e0f34d440e086485af6ab90"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-class-cancel.png": {
+      "bytes": 385183,
+      "sha256": "40ed04352111b0ddc424cca9069c1ebb8337d91a124a8aa5255fb5f23e4075c4"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-druid-bear.png": {
+      "bytes": 521238,
+      "sha256": "0b4182f526fae049fada2110140845ec0d8ce32b8b26af89ec153a8173f122de"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-druid-healing.png": {
+      "bytes": 519230,
+      "sha256": "6c9920513f0ef87853e1133255d266936ceace7771714b28fdda78562b7a9bd9"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-druid-rejuvenation.png": {
+      "bytes": 522267,
+      "sha256": "8972151d7fcc4996e028752f87184e8fb199147ae620e615e946893c5030b057"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-druid-state.png": {
+      "bytes": 521944,
+      "sha256": "118f2d18826466ffa85fa425671ebc9d448c7a79bdbc2d267ef8894186ab40ea"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-legacy-growth-result.png": {
+      "bytes": 482721,
+      "sha256": "da191b9b5a7542d9d727b1739dcaf2e39d9b2090f7c075f1468d268524c4598a"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-legacy-growth-start.png": {
+      "bytes": 520582,
+      "sha256": "014c321e1cb33a41a7bba51f8b704fdf86d3cab0a96a158dd575aa5609ad8a08"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-necromancer-counterplay.png": {
+      "bytes": 521125,
+      "sha256": "7ce0df61f8f5a0e711f48bb2a34f7c212a7505f868b9c1613e48832fb11faf17"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-necromancer-drain.png": {
+      "bytes": 522125,
+      "sha256": "7a973477687be4d4a91ad9505b14fcb22eff18a2acf72dbb613491a536cff7bf"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-necromancer-end.png": {
+      "bytes": 481069,
+      "sha256": "2c306fe3aa0ec5d7cfdc63c8a17967b2e562dacb2d77bc646bce33195b603e2d"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-necromancer-pet-active.png": {
+      "bytes": 521377,
+      "sha256": "3545c87ad5f8cb41f6ecab36546b9412343882cd74b99dcaf4921be385a5eca8"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-necromancer-pet.png": {
+      "bytes": 522732,
+      "sha256": "e22701fae328bed41d93738222c6a2fd72b8cade70cc7255ea3024ac5566fca5"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-necromancer-summon.png": {
+      "bytes": 521767,
+      "sha256": "4e62f2e25919763f9a70c1fd1c75020b79d74183647d33625b80b718bf0a8ff6"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-paladin-cast.png": {
+      "bytes": 481281,
+      "sha256": "192f747307d5b38feb4fafa6ec520cafb85b65ab987a44010a4a5bd368ca2c64"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-paladin-counterplay.png": {
+      "bytes": 522786,
+      "sha256": "b5f81a00b2e62ebade7392b2377e884c8976c4fd49fbf2624b5db7d042e10a5d"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-paladin-final.png": {
+      "bytes": 481089,
+      "sha256": "b36332e0332972d8e8eac15f71c71443cd8f461f265b8f26eb0c3d43255da473"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-paladin-heal.png": {
+      "bytes": 521258,
+      "sha256": "d4db9f76563cb5876a2aac8086c3ebcea010d1ec39f5fe7af8e3c615564feb03"
+    },
+    ".local/unreal-mcp/session-R39c7Y/capture-paladin-start.png": {
+      "bytes": 522118,
+      "sha256": "2d9163ea3391126d1812c179ce2947a8cff1ad8c5ea0e753d5947a3d02f95192"
+    },
+    ".local/unreal-mcp/session-R39c7Y/closed.json": {
+      "bytes": 132,
+      "sha256": "2e4049a6289b0149361078c298b3d64899c390d6ce6c2474971e8c6fa7f134cd"
+    },
+    ".local/unreal-mcp/session-R39c7Y/editor.log": {
+      "bytes": 1309839,
+      "sha256": "f48b7ad68ccd10e30e9cacdb4ee1cf78beba5d0f38fb6a0865816b0310291500"
+    },
+    ".local/unreal-mcp/session-R39c7Y/policy.json": {
+      "bytes": 284,
+      "sha256": "749f087dbc8b8d945e0c354fad6b44187c9e08e25beb8ae695d7ed6cc5d87cc6"
+    },
+    ".local/unreal-mcp/session-R39c7Y/process-exit.json": {
+      "bytes": 42,
+      "sha256": "eb8825ab5d49c8b00fbc42c714ff5c221562332c263059c05d9b887872d60ccb"
+    },
+    ".local/unreal-mcp/session-wqWmQt/capture-final-assassin-state.png": {
+      "bytes": 523081,
+      "sha256": "dbd1fbddbccb442e124c7e9a47c1f6ec8118b0fb635976266523c06b2c55d81d"
+    },
+    ".local/unreal-mcp/session-wqWmQt/capture-final-assassin-stealth.png": {
+      "bytes": 523034,
+      "sha256": "4bb897f197779c79ddb35a1d1a3d09e19a11580ecac07bdb2a3ee117c149497b"
+    },
+    ".local/unreal-mcp/session-wqWmQt/capture-final-resource-summary.png": {
+      "bytes": 503692,
+      "sha256": "4a93b5410032b41c8aa67220b8ee93494536bcf05b2d3961209b3bc594ae301c"
+    },
+    ".local/unreal-mcp/session-wqWmQt/closed.json": {
+      "bytes": 132,
+      "sha256": "72052a80d017d4ec9a06fcde124d0dce3ea955a7d96848b0b324077b9cba6d6f"
+    },
+    ".local/unreal-mcp/session-wqWmQt/editor.log": {
+      "bytes": 367126,
+      "sha256": "7e86648581ee4c4120f1de277fe597625517a54eb0444237bd98a33803ee1b5b"
+    },
+    ".local/unreal-mcp/session-wqWmQt/policy.json": {
+      "bytes": 284,
+      "sha256": "749f087dbc8b8d945e0c354fad6b44187c9e08e25beb8ae695d7ed6cc5d87cc6"
+    },
+    ".local/unreal-mcp/session-wqWmQt/process-exit.json": {
+      "bytes": 42,
+      "sha256": "eb8825ab5d49c8b00fbc42c714ff5c221562332c263059c05d9b887872d60ccb"
+    },
+    ".local/classes/runtime-build-binding.json": {
+      "bytes": 41226,
+      "sha256": "76af731fa82f7f3cf14469f1f6d3c2646e87e646615773e94291f174faeca18a"
+    }
+  },
+  "notRun": [
+    "natural OS keyboard/mouse",
+    "full audio/game feel",
+    "FPS",
+    "class balance",
+    "remote CI/release"
+  ],
+  "cleanup": {
+    "ownedMcpSessionsClosed": true,
+    "unusedManagedNative": "HELD: protected by pinned task or workspace; ignored config preserved",
+    "nativeWriter": "RETAINED: 17 dirty handoff files; no destructive deletion",
+    "main": "RETAINED: local deliverable and built runtime",
+    "growth": "RETAINED: fixed shared MCP runtime dependency"
+  },
+  "runtimeBuild": {
+    "builtAt": "2026-10-28T15:59:21.772Z",
+    "inputsSha256": "39772c5bc09adbe6a8b450708b671dfdaea15da549127efa5c682ae596c559dd",
+    "binaries": {
+      "unreal/Runehaven/Binaries/Win64/UnrealEditor-Runehaven.dll": "a1990a01b9b960228f7ecd8abd69f384dc5f097a0994f7d06666e4bf91a131c7",
+      "unreal/Runehaven/Plugins/McpAutomationBridge/Binaries/Win64/UnrealEditor-McpAutomationBridge.dll": "4af19937ff6795a8f031da4f1ef431c09d08fe14776d607753ade945cab3b8aa"
+    }
+  },
+  "postRuntimeChange": {
+    "kind": "trailing blank lines only",
+    "paths": [
+      "src/systems/classes/profile.ts",
+      "src/systems/classes/session.ts",
+      "tests/unit/classSession.test.ts",
+      "tests/unit/classes.test.ts",
+      "tools/unreal/export-classes.mjs",
+      "unreal/Runehaven/Source/Runehaven/DuelClassTrainingTests.cpp"
+    ],
+    "validation": "normal UBT succeeded; no executable behavior changes; runtime not repeated"
+  }
+}

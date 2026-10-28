@@ -1,0 +1,63 @@
+import { CLASS_CATALOG as C } from '../../config/classes';
+import { getStatPointCost, getStatPointsGainedOnLevelUp } from '../combat/roFormula';
+import { sixCastMs, sixTraits } from '../archStudy/sixStatPolicy';
+import type { RoBaseStats, RoDerivedStats } from '../../data/stats/types';
+import type { SkillDefinition } from '../pvp';
+import type { ClassPolicy } from '../pvp/classRuntime';
+export type ClassJob = keyof typeof C.jobs;
+export type ClassLevel = 10 | 15 | 20;
+export type ClassSkill = SkillDefinition & {key:string;hotkey:string;range:number};
+export interface ClassProfile {
+ job:ClassJob;stats:RoBaseStats;baseLevel:ClassLevel;jobLevel:10;rulesVersion:typeof C.version;sourceDigest:string;
+ derived:RoDerivedStats;ledger:{budget:number;spent:number;remaining:number};
+ quantities:{health:number;mana:number;physical:number;magical:number};resourcePolicy:ClassPolicy;
+}
+const issued=new WeakSet<ClassProfile>();
+const keys=['str','agi','vit','int','dex','luk'] as const;
+const exact=(v:unknown,k:readonly string[]):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
+function freeze<T>(v:T):T {if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;}
+/** Naked class calculation: original class rows, existing RO six-stat formulas. No equipment or implicit bonuses. */
+function derive(job:ClassJob,level:ClassLevel,s:RoBaseStats):RoDerivedStats {
+ const row=C.growth.stages[level][job],delay=C.jobs[job].delay;
+ const interval=Math.max(200,delay-Math.trunc(delay*(4*s.agi+s.dex)/1000));
+ return {totalStats:{...s},bonusStats:{str:0,agi:0,vit:0,int:0,dex:0,luk:0},
+ maxHp:Math.floor(row.hp*(1+s.vit*.01)),maxSp:Math.floor(row.sp*(1+s.int*.01)),
+ statusAtk:s.str+Math.floor(s.str/10)**2+Math.floor(s.dex/5)+Math.floor(s.luk/5),
+ weaponAtk:0,weaponLevel:0,refineAtk:0,cardAtkFlat:0,
+ matkMin:s.int+Math.floor(s.int/7)**2,matkMax:s.int+Math.floor(s.int/5)**2,
+ hardDef:0,softDef:s.vit,hardMdef:0,softMdef:s.int+Math.floor(s.vit/2),
+ hit:level+s.dex,flee:level+s.agi,perfectDodge:(s.luk+10)/10,cri:(10+Math.floor(s.luk*10/3))/10,
+ aspd:200-interval/20,attackIntervalMs:interval,castTimeReductionRatio:Math.min(1,s.dex/150),
+ armorElement:'neutral',weaponElement:'neutral',splashAttackRadiusPx:0,raceDamageMods:{},sizeDamageMods:{},elementDamageMods:{}};
+}
+export function freezeClassProfile(input:unknown):ClassProfile {
+ if(!exact(input,['job','stats','baseLevel','jobLevel'])||typeof input.job!=='string'||!Object.hasOwn(C.jobs,input.job)||!exact(input.stats,keys)||typeof input.baseLevel!=='number'||![10,15,20].includes(input.baseLevel)||input.jobLevel!==10)throw new Error('Invalid class profile');
+ const stats={} as RoBaseStats;let spent=0,budget:number=C.initialPoints;
+ for(const key of keys){const n=input.stats[key];if(typeof n!=='number'||!Number.isInteger(n)||n<1||n>99)throw new Error('Invalid class stat');stats[key]=n;for(let v=1;v<n;v++)spent+=getStatPointCost(v);}
+ const job=input.job as ClassJob,baseLevel=input.baseLevel as ClassLevel;
+ for(let lv=2;lv<=baseLevel;lv++)budget+=getStatPointsGainedOnLevelUp(lv);
+ if(spent>budget)throw new Error('Invalid class ledger');
+ const derived=derive(job,baseLevel,stats);
+ const map=(n:number,b:number,a:number,k:number)=>b+Math.floor(a*n/(n+k));
+ const result:ClassProfile=freeze({job,stats,baseLevel,jobLevel:10,rulesVersion:C.version,sourceDigest:C.growth.sourceDigest,derived,ledger:{budget,spent,remaining:budget-spent},
+ quantities:{health:map(derived.maxHp,2000,2000,1000),mana:map(derived.maxSp,10000,10000,100),physical:map(derived.statusAtk,200,100,200),magical:map(Math.floor((derived.matkMin+derived.matkMax)/2),200,100,200)},resourcePolicy:{job,...C.jobs[job].resource}});
+ issued.add(result);return result;
+}
+export function classKit(actor:string,p:ClassProfile):ClassSkill[] {
+ if(!issued.has(p))throw new Error('Unissued class profile');
+ if(!/^[a-z][a-z0-9_-]{0,31}$/.test(actor)||actor.endsWith('_pet'))throw new Error('Invalid principal actor');
+ const traits=sixTraits(p.derived);
+ return C.jobs[p.job].kit.map(row=>{
+ const template=structuredClone(row.template) as unknown as ClassSkill;
+ template.id='rh:duel/v1/'+actor+'/'+row.key;
+ template.castMs=sixCastMs(row.baseCastMs,traits.castHasteBp);
+ if(row.key==='basic')template.cooldownMs=traits.attackMs;
+ template.effects=template.effects.map(effect=>{
+ const e=effect as unknown as Record<string,unknown>;
+ if(!Object.hasOwn(e,'quantity'))return effect;
+ const {quantity,coefficient,...rest}=e;
+ return {...rest,amount:p.quantities[quantity as keyof ClassProfile['quantities']]*(coefficient as number)} as unknown as SkillDefinition['effects'][number];
+ });return template;
+ });
+}
+export function classResourcePolicy(p:ClassProfile):ClassPolicy {if(!issued.has(p))throw new Error('Unissued class profile');return p.resourcePolicy;}
