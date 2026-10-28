@@ -100,8 +100,22 @@ bool KitValid(const Obj& Job,const TArray<FString>& Keys)
 }
 bool ValidCatalog(const Obj& C)
 {
-    if(!Shape(C,{TEXT("version"),TEXT("baseLevel"),TEXT("jobLevel"),TEXT("initialPoints"),TEXT("six"),TEXT("jobs")})
-        ||!Text(C,TEXT("version"),{TEXT("RH-UE-RULES-2A-v1")})||!Number(C,TEXT("baseLevel"),20,20)||!Number(C,TEXT("jobLevel"),10,10)||!Number(C,TEXT("initialPoints"),48,48))return false;
+    const bool Growth=Text(C,TEXT("version"),{TEXT("RH-UE-GROWTH-v1")});
+    if(!Shape(C,{TEXT("version"),TEXT("baseLevel"),TEXT("jobLevel"),TEXT("initialPoints"),TEXT("six"),TEXT("jobs")},Growth?TArray<FString>{TEXT("growth")}:TArray<FString>{})
+        ||!Text(C,TEXT("version"),{TEXT("RH-UE-RULES-2A-v1"),TEXT("RH-UE-GROWTH-v1")})||!Number(C,TEXT("baseLevel"),20,20)||!Number(C,TEXT("jobLevel"),10,10)||!Number(C,TEXT("initialPoints"),48,48))return false;
+    if(Growth)
+    {
+        const Obj G=Object(C,TEXT("growth")),Stages=Object(G,TEXT("stages"));
+        if(!Shape(G,{TEXT("sourceDigest"),TEXT("stages")})||!Text(G,TEXT("sourceDigest"))||!Shape(Stages,{TEXT("10"),TEXT("15"),TEXT("20")}))return false;
+        const FString Digest=S(G,TEXT("sourceDigest"));if(Digest!=TEXT("04692ef1e680358792cb78ed19c39178213e9438465bd2a3d34dba40640f43a4"))return false;
+        for(TCHAR Ch:Digest)if(!((Ch>='0'&&Ch<='9')||(Ch>='a'&&Ch<='f')))return false;
+        for(const FString Level:{TEXT("10"),TEXT("15"),TEXT("20")})
+        {
+            const Obj Stage=Object(Stages,Level);if(!Shape(Stage,{TEXT("swordsman"),TEXT("magician")}))return false;
+            for(const FString Job:{TEXT("swordsman"),TEXT("magician")})
+            {const Obj Row=Object(Stage,Job);if(!Shape(Row,{TEXT("hp"),TEXT("sp")})||!Number(Row,TEXT("hp"),1,1000000)||!Number(Row,TEXT("sp"),0,1000000))return false;}
+        }
+    }
     const Obj Six=Object(C,TEXT("six")),Jobs=Object(C,TEXT("jobs"));
     const TArray<FString> Fields={TEXT("seed"),TEXT("baseAttackMs"),TEXT("attackFloorMs"),TEXT("castFloorMs"),TEXT("agiHasteBp"),TEXT("dexHasteBp"),TEXT("hasteScale"),TEXT("reductionBp"),TEXT("defenseScale"),TEXT("hitBaseBp"),TEXT("hitPerPointBp"),TEXT("hitMinBp"),TEXT("hitMaxBp"),TEXT("critMaxBp"),TEXT("critMultiplier"),TEXT("targetLukSuppression"),TEXT("basicCoefficient"),TEXT("basicRange"),TEXT("blockedRetryMs")};
     TArray<FString> All=Fields;All.Append({TEXT("mode"),TEXT("profile"),TEXT("prefix")});
@@ -137,21 +151,26 @@ TSharedPtr<const FDuelRuleBook> FDuelRuleBook::Load(const FString& CatalogJson,F
 TSharedPtr<const FDuelProfile> FDuelRuleBook::CreateProfile(const FString& InputJson,const FString& ActorId,FString& Error) const
 {
     Error.Reset(); const Obj Input=Parse(InputJson), Base=Object(Input,TEXT("stats"));
-    if(!Shape(Input,{TEXT("job"),TEXT("stats")})||!Text(Input,TEXT("job"),{TEXT("swordsman"),TEXT("magician")})||!StatObject(Base,1,99)||!ActorValid(ActorId))
+    const bool Growth=S(Catalog,TEXT("version"))==TEXT("RH-UE-GROWTH-v1");
+    if(Growth&&(!Number(Input,TEXT("baseLevel"),10,20)||!TArray<double>{10,15,20}.Contains(N(Input,TEXT("baseLevel")))||!Number(Input,TEXT("jobLevel"),10,10)))
+        {Error=TEXT("Invalid growth stage");return nullptr;}
+    if(!Shape(Input,Growth?TArray<FString>{TEXT("job"),TEXT("stats"),TEXT("baseLevel"),TEXT("jobLevel")}:TArray<FString>{TEXT("job"),TEXT("stats")})||!Text(Input,TEXT("job"),{TEXT("swordsman"),TEXT("magician")})||!StatObject(Base,1,99)||!ActorValid(ActorId))
         {Error=TEXT("Invalid study profile / actor");return nullptr;}
+    const double Level=Growth?N(Input,TEXT("baseLevel")):N(Catalog,TEXT("baseLevel"));
     double Spent=0,Budget=N(Catalog,TEXT("initialPoints"));
     for(const auto& Key:Stats)for(int32 V=1;V<N(Base,Key);++V)Spent+=Floor((V-1)/10.0)+2;
-    for(int32 Lv=2;Lv<=N(Catalog,TEXT("baseLevel"));++Lv)Budget+=Floor(Lv/5.0)+3;
+    for(int32 Lv=2;Lv<=Level;++Lv)Budget+=Floor(Lv/5.0)+3;
     if(Spent>Budget){Error=TEXT("Invalid profile ledger");return nullptr;}
     const FString Job=S(Input,TEXT("job"));const Obj J=Object(Object(Catalog,TEXT("jobs")),Job),Bonus=Object(J,TEXT("bonus")),K=Object(Catalog,TEXT("six"));
+    const Obj Points=Growth?Object(Object(Object(Object(Catalog,TEXT("growth")),TEXT("stages")),FString::FromInt(int32(Level))),Job):J;
     const Obj Total=New(),D=New(),Q=New(),Traits=New(),Ledger=New(),Profile=New(),Output=New();
     for(const auto& Key:Stats)Set(Total,Key,N(Base,Key)+N(Bonus,Key));
     const double Str=N(Total,TEXT("str")),Agi=N(Total,TEXT("agi")),Vit=N(Total,TEXT("vit")),Int=N(Total,TEXT("int")),Dex=N(Total,TEXT("dex")),Luk=N(Total,TEXT("luk"));
     // Preserve JS double operation order, including multiplication before floor.
-    Set(D,TEXT("maxHp"),Floor(N(J,TEXT("hp"))*(1+Vit*.01)));Set(D,TEXT("maxSp"),Floor(N(J,TEXT("sp"))*(1+Int*.01)));
+    Set(D,TEXT("maxHp"),Floor(N(Points,TEXT("hp"))*(1+Vit*.01)));Set(D,TEXT("maxSp"),Floor(N(Points,TEXT("sp"))*(1+Int*.01)));
     Set(D,TEXT("statusAtk"),Str+FMath::Square(Floor(Str/10))+Floor(Dex/5)+Floor(Luk/5));
     Set(D,TEXT("matkMin"),FMath::Max(1.0,Int+FMath::Square(Floor(Int/7))));Set(D,TEXT("matkMax"),FMath::Max(N(D,TEXT("matkMin")),Int+FMath::Square(Floor(Int/5))));
-    Set(D,TEXT("softDef"),Vit);Set(D,TEXT("softMdef"),Int+Floor(Vit/2));Set(D,TEXT("hit"),N(Catalog,TEXT("baseLevel"))+Dex);Set(D,TEXT("flee"),N(Catalog,TEXT("baseLevel"))+Agi);
+    Set(D,TEXT("softDef"),Vit);Set(D,TEXT("softMdef"),Int+Floor(Vit/2));Set(D,TEXT("hit"),Level+Dex);Set(D,TEXT("flee"),Level+Agi);
     Set(D,TEXT("perfectDodge"),(Luk+10)/10);Set(D,TEXT("cri"),(10+Floor(Luk*10/3))/10);
     const double Delay=N(J,TEXT("delay")),Interval=FMath::Max(200.0,Delay-FMath::TruncToDouble(Delay*(4*Agi+Dex)/1000));
     Set(D,TEXT("attackIntervalMs"),Interval);Set(D,TEXT("aspd"),200-Interval/20);Set(D,TEXT("castTimeReductionRatio"),FMath::Min(1.0,Dex/150));
@@ -175,6 +194,7 @@ TSharedPtr<const FDuelProfile> FDuelRuleBook::CreateProfile(const FString& Input
     const double Mdef=N(D,TEXT("softMdef"));Set(Traits,TEXT("magicalReductionBp"),Floor(N(K,TEXT("reductionBp"))*Mdef/(Mdef+N(K,TEXT("defenseScale")))));
     Set(Ledger,TEXT("budget"),Budget);Set(Ledger,TEXT("spent"),Spent);Set(Ledger,TEXT("remaining"),Budget-Spent);
     Profile->SetStringField(TEXT("job"),Job);Profile->SetObjectField(TEXT("stats"),Base);Profile->SetObjectField(TEXT("derived"),D);Profile->SetObjectField(TEXT("ledger"),Ledger);Profile->SetObjectField(TEXT("quantities"),Q);
+    if(Growth){Set(Profile,TEXT("baseLevel"),Level);Set(Profile,TEXT("jobLevel"),10);Profile->SetStringField(TEXT("rulesVersion"),S(Catalog,TEXT("version")));Profile->SetStringField(TEXT("sourceDigest"),S(Object(Catalog,TEXT("growth")),TEXT("sourceDigest")));}
     TArray<Val> Skills;
     for(const auto& V:J->GetArrayField(TEXT("kit")))
     {

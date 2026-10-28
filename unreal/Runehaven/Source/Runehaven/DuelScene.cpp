@@ -61,6 +61,7 @@ void UDuelSceneComponent::BeginPlay()
     const auto* RulesAsset=LoadObject<UDuelRulesDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelRules2A.DA_DuelRules2A"));
     const auto Rules=RulesAsset?FDuelRuleBook::Load(RulesAsset->CatalogJson,RuleError):nullptr;
     ProfileRules=Rules;
+    if(FFileHelper::LoadFileToString(GrowthCatalog,*(FPaths::ProjectDir()/TEXT("SourceData/growth-catalog.json"))))GrowthRules=FDuelRuleBook::Load(GrowthCatalog,RuleError);
     FFileHelper::LoadFileToString(Templates,*(FPaths::ProjectDir()/TEXT("SourceData/comparison-v1.json")));
     FFileHelper::LoadFileToString(Metadata,*(FPaths::ProjectDir()/TEXT("SourceData/builds-v1.json")));
     if(Rules)BuildBook=FDuelBuildBook::Load(Templates,Metadata,*Rules,BuildError);else BuildError=TEXT("Rules unavailable: ")+RuleError;
@@ -95,11 +96,11 @@ void UDuelSceneComponent::HandleKey(FKey Key)
 {
     ++ReceivedInputs;
     if(!PC||PC->IsPaused()){Status=TEXT("Paused - Enter to resume");return;}
-    if(IsEditingStats()){if(Key==EKeys::C)CancelStats();else Status=TEXT("Apply or Cancel the stat draft first");return;}
+    if(IsEditingStats()){if(bGrowthDraft){const bool OK=GrowthKey(Key);TraceGrowth((OK?TEXT("accepted:"):TEXT("rejected:"))+Key.GetFName().ToString());return;}if(Key==EKeys::C)CancelStats();else Status=TEXT("Apply or Cancel the stat draft first");return;}
     if(Key==EKeys::G&&bShowSummary&&!IsRunning()&&ExerciseMode==0){bShowNotes=!bShowNotes;return;}
     if(Key==EKeys::M){SelectMagePractice(!bMagePractice);return;}
     if(Key==EKeys::B){SelectMageMixed((MageMixed+1)%2);return;}
-    if(Key==EKeys::G){SelectMagePolicy((MagePolicy+1)%5);return;}
+    if(Key==EKeys::G){if(bMagePractice)SelectMagePolicy((MagePolicy+1)%5);else {OpenGrowthEditor();TraceGrowth(TEXT("open"));}return;}
     if(bMagePractice&&(Key==EKeys::C||Key==EKeys::F4||Key==EKeys::F5||Key==EKeys::F6||Key==EKeys::F7||Key==EKeys::F9||Key==EKeys::F10||Key==EKeys::F11||Key==EKeys::F12))
     {Status=TEXT("Mage duel setup locked. Finish the round; M returns to Free training.");return;}
     if(Key==EKeys::C){OpenStatEditor();return;}
@@ -164,12 +165,15 @@ void UDuelSceneComponent::StartRound()
     if(Settings->StepMs!=20||Settings->LimitMs!=120000||Settings->StallMs<20||Settings->DrillMs<20||Settings->VisionCm<=0||Settings->ShiftCm<=0)
     {Phase=TEXT("fault");Status=TEXT("Invalid scene settings");return;}
     const auto* Asset=LoadObject<UDuelRulesDataAsset>(nullptr,TEXT("/Game/Rules/DA_DuelRules2A.DA_DuelRules2A"));FString Error;
-    const auto Book=Asset?FDuelRuleBook::Load(Asset->CatalogJson,Error):nullptr;
+    const bool Growth=IsGrowthApplied();
+    const FString RoundCatalog=Growth?GrowthCatalog:Asset?Asset->CatalogJson:FString();
+    const auto Book=FDuelRuleBook::Load(RoundCatalog,Error);
     if(!Book){Phase=TEXT("fault");Status=TEXT("Rules unavailable: ")+Error;return;}
     auto ProfileInput=[&](const FString& Job,int32 Focus)
     {
         auto O=MakeShared<FJsonObject>(),Stats=MakeShared<FJsonObject>();O->SetStringField(TEXT("job"),Job);
-        for(int32 I=0;I<6;++I)Stats->SetNumberField(SceneData::Stats[I],I==Focus?40:1);
+        for(int32 I=0;I<6;++I)Stats->SetNumberField(SceneData::Stats[I],I==Focus?(Growth?25:40):1);
+        if(Growth){O->SetNumberField(TEXT("baseLevel"),GrowthEnemyLevel);O->SetNumberField(TEXT("jobLevel"),10);}
         O->SetObjectField(TEXT("stats"),Stats);return SceneData::Encode(O);
     };
     const auto P=CustomProfile?CustomProfile:BuildBook?BuildBook->Profile(PlayerJob,Preset):Book->CreateProfile(ProfileInput(PlayerJob,Preset),TEXT("player"),Error);
@@ -192,12 +196,12 @@ void UDuelSceneComponent::StartRound()
     Arena.Move=[this](const FString& A,FVector2D D,bool Commit){return MoveActor(A,D,Commit);};
     Arena.LineOfSight=[this](const FString& A,const FString& T){return HasLineOfSight(A==TEXT("player")?PC->GetPawn():Enemy.Get(),T==TEXT("player")?PC->GetPawn():Enemy.Get());};
     Arena.Route=[this](const FString& A,FVector2D Goal){return RouteActor(A,Goal);};
-    auto NewSession=FDuelTraining::Create(Asset->CatalogJson,Attack->AttackJson,P,E,MoveTemp(Arena),Error);
+    auto NewSession=FDuelTraining::Create(RoundCatalog,Attack->AttackJson,P,E,MoveTemp(Arena),Error);
     if(!NewSession){Phase=TEXT("fault");Status=Error;return;}
     for(auto* Character:{Pawn,Enemy.Get()}){Character->GetCharacterMovement()->StopMovementImmediately();Character->GetCharacterMovement()->SetComponentTickEnabled(false);Character->ConsumeMovementInputVector();}
     Session=MoveTemp(NewSession);PlayerProfile=SceneData::Parse(P->SnapshotJson());EnemyProfile=SceneData::Parse(E->SnapshotJson());
     Exercise=FDuelExercise();if(Practice)Exercise.Start(*ExerciseBook,*Practice,FVector2D(Pawn->GetActorLocation()));
-    BeginFeedback(Asset->CatalogJson,Attack->AttackJson);
+    BeginFeedback(RoundCatalog,Attack->AttackJson);
     EventVisibility.Reset();Session->Core().ObserveEvents([this](int32 Index,const FString& A,const FString& T){const bool Visible=(A!=TEXT("enemy")&&T!=TEXT("enemy"))||CanSeeEnemy();EventVisibility.Add(Index,Visible);ObserveFeedback(Index,Visible);ObserveExercise(Index);});
     Skills.Reset();OrderedPlayerSkills.Reset();
     for(const auto Profile:{PlayerProfile,EnemyProfile})for(const auto& V:Profile->GetArrayField(TEXT("skills")))
@@ -224,8 +228,13 @@ void UDuelSceneComponent::StartRound()
         {Phase=TEXT("fault");Status=TEXT("Mage opponent could not start");Session->End();PC->PauseForFocusLoss();return;}
         bTactical=true;RoundFeedback.Mode(Clock(),true,false);Status=TEXT("Mage duel: you control your mage; partner strategy ")+FDuelMagePractice::StrategyId(MagePolicy);
     }
+    if(Growth)
+    {
+        if(!Session->SetAI(TEXT("enemy"),AIStyle,Tactics,true)){Phase=TEXT("fault");Status=TEXT("Growth partner unavailable");Session->End();return;}
+        bTactical=true;RoundFeedback.Mode(Clock(),true,false);Status=TEXT("Growth study: partner active; Tab select / F8 stop");
+    }
     ClockReadyFrame=GFrameCounter+1;LastWallTime=FPlatformTime::Seconds();
-    Refresh();
+    Refresh();if(Growth)TraceGrowth(TEXT("start"));
 }
 bool UDuelSceneComponent::HasLineOfSight(const AActor* A,const AActor* B) const
 {
@@ -285,6 +294,7 @@ void UDuelSceneComponent::Finish(const FString& Why,const FString& Outcome)
         FeedbackHistory.Add(RoundFeedback,Outcome,Clock(),Session->Actor(TEXT("player"))->GetNumberField(TEXT("resource")));
         const FString Notes=RoundNotes.Complete(Outcome,Clock());if(!Notes.IsEmpty()){CompletedNotes.Add(Notes);if(CompletedNotes.Num()>2)CompletedNotes.RemoveAt(0);}
     }
+    if(IsGrowthApplied())TraceGrowth(TEXT("finish"));
     Exercise.Stop(Clock(),Why);Phase=TEXT("ended");Status=Exercise.Active()?(Exercise.Passed()?TEXT("PASS: "):TEXT("INCOMPLETE: "))+Exercise.Reason():Why;bAutoAttack=bDrill=bTactical=false;Selected.Reset();PC->ClearCombatInput();if(Session)Session->End();
     // Ended training has no movement. Keep its fixed-step pose; re-enabling frame
     // physics here would settle the capsule after death and move a frozen actor.

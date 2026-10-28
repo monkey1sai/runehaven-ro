@@ -40,7 +40,7 @@ bool UDuelSceneComponent::HudClick(FVector2D Screen,FVector2D Size)
     {
         if(ExerciseMode==0&&L.Summary().IsInsideOrOn(P)){HandleKey(EKeys::F1);return true;}
         if(bShowSummary&&ExerciseMode==0){if(L.Button(3).IsInsideOrOn(P))HandleKey(EKeys::F3);else if(L.Button(0).IsInsideOrOn(P))HandleKey(EKeys::G);return true;}
-        if(ExerciseMode==0&&L.Custom().IsInsideOrOn(P)){HandleKey(EKeys::C);return true;}
+        if(ExerciseMode==0&&L.Custom().IsInsideOrOn(P)){HandleKey(IsGrowthApplied()?EKeys::G:EKeys::C);return true;}
         const FKey Keys[]={EKeys::F4,EKeys::F5,EKeys::F7,EKeys::F3};
         EnsureBuildSelection();
         if(P.Y>=L.Prepare().Min.Y+64&&P.Y<=L.Prepare().Min.Y+88){HandleKey(EKeys::F9);return true;}
@@ -128,9 +128,9 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
       else
       {
         EnsureBuildSelection();const auto R=L.Prepare();Rect(R,Panel);Text(Phase==TEXT("ready")?TEXT("PREPARE YOUR TRAINING"):TEXT("ROUND FINISHED"),R.Min.X+22,R.Min.Y+16,Gold,1.05);
-        Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob+TEXT("    Base 20 / Job 10"),R.Min.X+22,R.Min.Y+44,FLinearColor::White,.82);
+        Text(TEXT("You: ")+PlayerJob+TEXT("    Partner: ")+EnemyJob+(IsGrowthApplied()?TEXT("    GROWTH / Job 10"):TEXT("    Base 20 / Job 10")),R.Min.X+22,R.Min.Y+44,FLinearColor::White,.82);
         Text(bMagePractice?TEXT("Mage duel / Aggressive Classic / enemy AI starts automatically"):ExerciseMode?FString(TEXT("Fixed INT exercise / stationary partner / F12 to change")):TEXT("F9: AI ")+FDuelTactics::Name(AIStyle)+TEXT(" | F11: ")+(bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),R.Min.X+22,R.Min.Y+68,Gold,.78);
-        if(ExerciseMode==0){const auto B=L.Custom();Rect(B,FLinearColor(.08f,.2f,.2f));Text(bMagePractice?TEXT("Fixed mixed build / B to switch"):HasCustomStats()?TEXT("C  Edit CUSTOM stats"):TEXT("C  Custom stats"),B.Min.X+12,B.Min.Y+6,bMagePractice?Muted:Gold,.72);}
+        if(ExerciseMode==0){const auto B=L.Custom();Rect(B,FLinearColor(.08f,.2f,.2f));Text(bMagePractice?TEXT("Fixed mixed build / B to switch"):IsGrowthApplied()?TEXT("G Edit Growth / C Fixed20"):HasCustomStats()?TEXT("C  Edit CUSTOM stats"):TEXT("C Custom / G Growth"),B.Min.X+12,B.Min.Y+6,bMagePractice?Muted:Gold,.72);}
         const TCHAR* Labels[]={TEXT("F4  Your class"),TEXT("F5  Partner"),TEXT("F7  Stat build"),TEXT("F3  Start")};
         for(int32 I=0;I<4;++I){const auto B=L.Button(I);const bool Locked=(ExerciseMode||bMagePractice)&&I<3;Rect(B,I==3?FLinearColor(.12f,.36f,.32f):FLinearColor(.08f,.14f,.16f));Text(Locked?TEXT("Fixed setup"):I==3&&bMagePractice&&Phase!=TEXT("ready")?TEXT("F3  Replay same setup"):Labels[I],B.Min.X+10,B.Min.Y+9,Locked?Muted:I==3?Gold:FLinearColor::White,.78);}
         const TCHAR* Names[]={TEXT("STR"),TEXT("AGI"),TEXT("VIT"),TEXT("INT"),TEXT("DEX"),TEXT("LUK"),TEXT("S/A/D"),TEXT("V/I/D"),TEXT("A/V/L")};
@@ -148,7 +148,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
                 double Damage=0;for(const auto& E:K->GetArrayField(TEXT("effects")))if(E->AsObject()->GetStringField(TEXT("type"))==TEXT("damage"))Damage+=E->AsObject()->GetNumberField(TEXT("amount"));
                 const FString Line=FString::Printf(TEXT("%s %.0fms / cost %.0f%s"),*Key,K->GetNumberField(TEXT("castMs")),K->GetNumberField(TEXT("cost")),Key==TEXT("recover")?TEXT(""):*FString::Printf(TEXT(" / dmg %.1f  "),Damage));if(Key==TEXT("recover"))Recover=Line;else Main+=Line;}
             Text(Main,R.Min.X+22,R.Min.Y+250,FLinearColor::White,.72);Text(Recover+TEXT(" | damage before target / buffs; avoidance depends on opponent"),R.Min.X+22,R.Min.Y+268,Muted,.65);
-            if(!Exercise.Finished())Text(bMagePractice?TEXT("Mixed ")+FString(MageMixed?TEXT("B"):TEXT("A"))+TEXT(" / spent 135 of 139. Enemy stays INT 40; M returns to Free."):HasCustomStats()?FString(TEXT("CUSTOM / memory only. Preset or class change clears custom stats.")):BuildBook->Get(Preset)->Note,R.Min.X+22,R.Min.Y+286,Mint,.65);
+            if(!Exercise.Finished())Text(IsGrowthApplied()?FString::Printf(TEXT("G Growth | You Base %.0f / Enemy Base %d / Job10 | Enemy spent66 focus25 | Levels may differ"),Profile->GetNumberField(TEXT("baseLevel")),GrowthEnemyLevel):bMagePractice?TEXT("Mixed ")+FString(MageMixed?TEXT("B"):TEXT("A"))+TEXT(" / spent 135 of 139. Enemy stays INT 40; M returns to Free."):HasCustomStats()?FString(TEXT("CUSTOM / memory only. Preset or class change clears custom stats.")):BuildBook->Get(Preset)->Note,R.Min.X+22,R.Min.Y+286,Mint,.65);
         }
         else Text(TEXT("Preview unavailable: ")+BuildError+TEXT(". Six legacy focus builds remain."),R.Min.X+22,R.Min.Y+194,Gold,.7);
         const auto& Recent=Exercise.Recent();if(Exercise.Finished()&&Recent.Num()>1)Text(Recent[Recent.Num()-2],R.Min.X+22,R.Min.Y+286,Mint,.65);

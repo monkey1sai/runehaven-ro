@@ -110,6 +110,7 @@ TUniquePtr<FDuelV2Session> FDuelV2Session::Create(const FString& Catalog,const F
     {
         const FString Id=Ids[I];const auto Snapshot=Parse(Issued[I]->SnapshotJson()),Profile=Snapshot->GetObjectField(TEXT("profile"));
         auto Input=MakeShared<FJsonObject>();Input->SetStringField(TEXT("job"),S(Profile,TEXT("job")));Input->SetObjectField(TEXT("stats"),Profile->GetObjectField(TEXT("stats")));
+        if(Profile->HasField(TEXT("baseLevel"))){Input->SetNumberField(TEXT("baseLevel"),Profile->GetNumberField(TEXT("baseLevel")));Input->SetNumberField(TEXT("jobLevel"),Profile->GetNumberField(TEXT("jobLevel")));}
         const auto Reissued=Book->CreateProfile(Encode(Input),Id,Error);
         if(!Reissued||!FJsonValue::CompareEqual(*Value(Snapshot),*Value(Parse(Reissued->SnapshotJson())))){Error=TEXT("V2 profile catalog mismatch");return nullptr;}
         P->Profiles.Add(Id,Snapshot);auto A=MakeShared<FJsonObject>();A->SetStringField(TEXT("id"),Id);A->SetStringField(TEXT("name"),Id);
