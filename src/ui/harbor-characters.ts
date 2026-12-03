@@ -1,14 +1,16 @@
-import type { HarborActors } from '../scenes/harbor/actors';
+import type { HarborActors, HarborBattleView } from '../scenes/harbor/actors';
 import {
-  activeHarborCharacter, createHarborCharacterStore, HARBOR_CHARACTER_NAME_LIMIT, HARBOR_CLASSES, HARBOR_JOBS,
+  activeHarborCharacter, createHarborCharacterStore, harborProgress, HARBOR_CHARACTER_NAME_LIMIT, HARBOR_CLASSES, HARBOR_JOBS,
   type HarborCharacter, type HarborGear, type HarborJob,
 } from '../scenes/harbor/character-profile';
+import { wireHarborBattle } from './harbor-battle';
 
 const labels = {
   zh: {
     roster: '角色', choose: '選擇職業', equipment: '裝備', close: '返回遊戲',
     create: '建立並進入', enter: '進入遊戲', name: '角色名稱（選填）', active: '目前角色', saved: '已建立',
     new: '新角色', current: '已裝備', equip: '換上', offhand: '副手',
+    ring: '荊棘指環', wearRing: '穿戴荊棘指環', removeRing: '取下荊棘指環', ringEffect: '穿戴時增加職業主屬性。',
     action: '練習動作', swing: '練習揮擊', cast: '練習施法', hit: '練習受擊',
     previewControls: '或在畫面上右拖旋轉角色',
     loading: '正在載入角色…', saving: '正在儲存…',
@@ -25,6 +27,7 @@ const labels = {
     roster: 'Characters', choose: 'Choose a class', equipment: 'Equipment', close: 'Return to game',
     create: 'Create and enter', enter: 'Enter game', name: 'Character name (optional)', active: 'Active character', saved: 'Created',
     new: 'New character', current: 'Equipped', equip: 'Equip', offhand: 'Off hand',
+    ring: 'Briar Band', wearRing: 'Equip Briar Band', removeRing: 'Remove Briar Band', ringEffect: 'Raises your class’s primary stat while equipped.',
     action: 'Practice move', swing: 'Practice swing', cast: 'Practice cast', hit: 'Practice hit reaction',
     previewControls: 'or right-drag the character to turn',
     loading: 'Loading character…', saving: 'Saving…',
@@ -81,6 +84,11 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   const identity = find<HTMLElement>('active-character');
   const description = find<HTMLElement>('class-description');
   const offhand = find<HTMLElement>('equipped-offhand');
+  const ringEquipment = find<HTMLElement>('ring-equipment');
+  const ring = find<HTMLButtonElement>('ring-toggle');
+  const ringName = ring.querySelector('span')!;
+  const ringState = ring.querySelector('small')!;
+  const ringEffect = find<HTMLElement>('ring-effect');
   const training = find<HTMLElement>('character-practice');
   const chooseList = find<HTMLElement>('class-choices');
   const gearList = find<HTMLElement>('gear-choices');
@@ -99,6 +107,8 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   let previewRequest = 0;
   let checkingAccess = true;
   let accessGeneration = 0;
+  let battle: HarborBattleView | undefined;
+  let claimFailed = false;
 
   const active = () => result ? activeHarborCharacter(result.roster) : null;
   const inputBlocked = () => checkingAccess || result?.status === 'read-only';
@@ -108,6 +118,31 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     status === 'unavailable' || status === 'invalid-save' || status === 'unsupported-version' || status === 'read-only';
   const viewFor = (job: HarborJob, gear: HarborGear, preview: boolean) =>
     [job, gear, preview ? 'preview' : 'world'].join('/');
+  const battleLocked = () => {
+    const hero = active();
+    if (!hero || battle?.ownerId !== hero.id) return false;
+    return battle.phase === 'victory' ? hero.wins <= battle.expectedWins : battle.phase !== 'ready';
+  };
+
+  const showBattle = wireHarborBattle({
+    walk() { actors?.walkToMill(); canvas.focus({ preventScroll: true }); },
+    challenge() { actors?.challenge(); canvas.focus({ preventScroll: true }); },
+    skill() { actors?.playAction(); canvas.focus({ preventScroll: true }); },
+    retreat() { actors?.retreatBattle(); },
+    claim() { void claimVictory(); },
+    gear() { changePanel('equipment'); },
+    returnToYard() { actors?.restartAtYard(); canvas.focus({ preventScroll: true }); },
+  });
+
+  function renderBattle() {
+    const hero = active();
+    const visible = Boolean(hero && !inputBlocked() && !panel && rendered === viewFor(hero.job, hero.gear, false));
+    showBattle(battle, hero, language, changing || loadingModel, visible, claimFailed);
+  }
+
+  function syncFighter() {
+    actors?.setFighter(inputBlocked() ? null : active());
+  }
 
   function makeChoice(onClick: () => void, list: HTMLElement) {
     const button = document.createElement('button');
@@ -147,6 +182,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     result = result && storageBlocked(next.status) && !next.roster.characters.length
       ? { ...next, roster: result.roster }
       : next;
+    syncFighter();
     if (next.status === 'read-only') setPanel(null);
   }
 
@@ -157,12 +193,16 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     const drawerOpen = panel !== null;
     const blocked = inputBlocked();
     const readOnly = storageWarning === 'read-only';
-    const locked = blocked || changing || !result || Boolean(storageWarning) || !actors;
+    const engaged = battleLocked();
+    const locked = blocked || changing || !result || Boolean(storageWarning) || !actors || engaged;
     const expectedView = viewFor(selectedJob, saved?.gear ?? 'primary', true);
     const canRehearse = Boolean(hero && !blocked && panel !== 'roster' && !changing && !loadingModel &&
+      (panel === 'equipment' || !battle?.job) &&
       rendered === viewFor(hero.job, hero.gear, panel === 'equipment'));
     layout.dataset.drawer = drawerOpen ? 'open' : 'closed';
     shell.toggleAttribute('data-read-only', readOnly);
+    shell.toggleAttribute('data-mill-locked', engaged);
+    shell.toggleAttribute('data-in-encounter', Boolean(hero && battle?.ownerId === hero.id && battle.phase !== 'ready'));
     canvas.inert = blocked;
     worldControls.hidden = blocked || drawerOpen;
     previewControls.hidden = blocked || !drawerOpen;
@@ -174,11 +214,11 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     heading.textContent = label(panel === 'equipment' ? 'equipment' : 'choose');
     rosterButton.textContent = label('roster');
     rosterButton.hidden = readOnly;
-    rosterButton.disabled = blocked || changing || !result || !actors || (panel === 'roster' && !hero);
+    rosterButton.disabled = blocked || engaged || changing || !result || !actors || (panel === 'roster' && !hero);
     rosterButton.setAttribute('aria-expanded', String(panel === 'roster'));
     equipmentButton.textContent = label('equipment');
     equipmentButton.hidden = readOnly;
-    equipmentButton.disabled = blocked || !hero || changing || !actors;
+    equipmentButton.disabled = blocked || engaged || !hero || changing || !actors;
     equipmentButton.setAttribute('aria-expanded', String(panel === 'equipment'));
     closeButton.textContent = label('close');
     closeButton.hidden = !hero;
@@ -214,6 +254,13 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
       offhand.hidden = !secondary;
       offhand.textContent = secondary ? `${label('offhand')} · ${secondary[language]}` : '';
     }
+    ringEquipment.hidden = !hero || !harborProgress(hero.wins).ringUnlocked;
+    ring.disabled = locked || loadingModel;
+    ring.setAttribute('aria-pressed', String(hero?.ringEquipped ?? false));
+    ring.setAttribute('aria-label', hero?.ringEquipped ? label('removeRing') : label('wearRing'));
+    ringName.textContent = label('ring');
+    ringState.textContent = label(hero?.ringEquipped ? 'current' : 'equip');
+    ringEffect.textContent = label('ringEffect');
 
     const action = hero?.job === 'barbarian' ? 'swing' : hero?.job === 'necromancer' ? 'cast' : 'action';
     actionLabel.textContent = label(action);
@@ -233,6 +280,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     notice.textContent = message ? label(message) : '';
     notice.dataset.kind = problem ? 'error' : 'status';
     notice.hidden = !message;
+    renderBattle();
     reconnect.textContent = label('reconnect');
     reconnect.hidden = !readOnly;
     reconnect.disabled = checkingAccess;
@@ -278,7 +326,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   }
 
   function changePanel(next: Panel) {
-    if (inputBlocked() || changing || (next === null && !active())) return;
+    if (inputBlocked() || battleLocked() || changing || (next === null && !active())) return;
     warning = undefined;
     if (next === 'roster') {
       selectedJob = active()?.job ?? selectedJob;
@@ -319,7 +367,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
 
   async function equip(gear: HarborGear) {
     const hero = active();
-    if (inputBlocked() || !hero || !result || storageBlocked(result.status) || changing || loadingModel || hero.gear === gear) return;
+    if (inputBlocked() || battleLocked() || !hero || !result || storageBlocked(result.status) || changing || loadingModel || hero.gear === gear) return;
     const access = accessGeneration;
     changing = true;
     warning = undefined;
@@ -342,9 +390,52 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     }
   }
 
+  async function toggleRing() {
+    const hero = active();
+    if (!hero || panel !== 'equipment' || ring.disabled || ringEquipment.hidden) return;
+    const access = accessGeneration;
+    changing = true;
+    warning = undefined;
+    render();
+    try {
+      const next = await store.equipRing(hero.id, !hero.ringEquipped);
+      if (access !== accessGeneration) return;
+      if (next.status === 'unavailable') warning = next.status;
+      else acceptChange(next);
+    } finally {
+      if (access === accessGeneration) {
+        changing = false;
+        render();
+      }
+    }
+  }
+
+  async function claimVictory() {
+    const hero = active();
+    const won = battle;
+    if (inputBlocked() || changing || panel || won?.phase !== 'victory' ||
+        !hero || hero.id !== won.ownerId || hero.wins > won.expectedWins) return;
+    const access = accessGeneration;
+    claimFailed = false;
+    changing = true;
+    render();
+    try {
+      const next = await store.claimVictory(won.ownerId, won.expectedWins);
+      if (access !== accessGeneration) return;
+      claimFailed = next.status !== 'ok';
+      acceptChange(next);
+    } finally {
+      if (access === accessGeneration) {
+        changing = false;
+        render();
+      }
+    }
+  }
+
   rosterButton.addEventListener('click', () => changePanel(panel === 'roster' ? null : 'roster'));
   equipmentButton.addEventListener('click', () => changePanel(panel === 'equipment' ? null : 'equipment'));
   closeButton.addEventListener('click', () => changePanel(null));
+  ring.addEventListener('click', () => void toggleRing());
   window.addEventListener('keydown', event => {
     if (!inputBlocked() || event.altKey || event.ctrlKey || event.metaKey || !worldKeys.has(event.code)) return;
     event.preventDefault();
@@ -368,6 +459,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   async function refreshAccess() {
     const access = ++accessGeneration;
     checkingAccess = true;
+    syncFighter();
     setPanel(null);
     const initial = await store.read();
     if (access !== accessGeneration) return;
@@ -385,8 +477,10 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     previewRequest++;
     checkingAccess = true;
     changing = false;
+    claimFailed = false;
     loadingModel = false;
     rendered = undefined;
+    syncFighter();
     setPanel(null);
   });
   window.addEventListener('pageshow', event => {
@@ -397,6 +491,15 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   return {
     connect(controls: HarborActors) {
       actors = controls;
+      actors.watchBattle(next => {
+        const changed = next.phase !== battle?.phase || next.job !== battle?.job || next.ownerId !== battle?.ownerId;
+        battle = next;
+        if (changed) {
+          if (next.phase === 'ready') claimFailed = false;
+          render();
+        } else renderBattle();
+      });
+      syncFighter();
       actors.setPanelOpen(inputBlocked() || panel !== null);
       if (panel) heading.focus();
       render();

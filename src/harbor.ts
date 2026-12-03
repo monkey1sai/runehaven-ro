@@ -17,14 +17,14 @@ const copy = {
   zh: {
     places: { yard: '符文港 ／ 城門練習庭', gate: '符文港 ／ 北城門', causeway: '河谷 ／ 河岸堤道', mill: '河谷 ／ 水車磨坊', ferry: '河谷 ／ 舊渡口' },
     canvas: '符文港至渡口 3D 遊戲畫面', language: 'English', languageLabel: 'Switch to English',
-    controls: '<kbd>WASD</kbd> 移動 <span>·</span> 點地前往／點荊背獸演練 <span>·</span> <kbd>Q</kbd> <kbd>E</kbd> 或右拖轉視角 <span>·</span> 滾輪縮放', legacy: '舊版研究場', scaleMap: '全境路線白盒',
+    controls: '<kbd>WASD</kbd> 移動 <span>·</span> 點地前往 <span>·</span> <kbd>Q</kbd> <kbd>E</kbd> 或右拖轉視角 <span>·</span> 滾輪縮放', legacy: '舊版研究場', scaleMap: '全境路線白盒',
     loading: '正在進入練習庭…', ready: '自由探索', selected: '已選取訓練木人', moving: '移動中', error: '練習庭載入失敗',
     recovery: '請確認瀏覽器已啟用 WebGL 2 和圖形加速，然後再試一次。', retry: '重新載入',
   },
   en: {
     places: { yard: 'Rune Harbor / Training yard', gate: 'Rune Harbor / North Gate', causeway: 'River Vale / Causeway', mill: 'River Vale / Watermill', ferry: 'River Vale / Old Ferry' },
     canvas: '3D game world from Rune Harbor to the ferry', language: '繁體中文', languageLabel: '切換至繁體中文',
-    controls: '<kbd>WASD</kbd> Move <span>·</span> Click ground to walk or Briarback to spar <span>·</span> <kbd>Q</kbd> <kbd>E</kbd> or right-drag to turn <span>·</span> Wheel to zoom', legacy: 'Classic sandbox', scaleMap: 'World route study',
+    controls: '<kbd>WASD</kbd> Move <span>·</span> Click ground to walk <span>·</span> <kbd>Q</kbd> <kbd>E</kbd> or right-drag to turn <span>·</span> Wheel to zoom', legacy: 'Classic sandbox', scaleMap: 'World route study',
     loading: 'Entering the yard…', ready: 'Free exploration', selected: 'Training dummy selected', moving: 'Moving', error: 'Unable to load the yard',
     recovery: 'Check WebGL 2 and graphics acceleration in your browser, then try again.', retry: 'Try again',
   },

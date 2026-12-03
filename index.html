@@ -43,10 +43,39 @@
           <div id="character-equipment" hidden>
             <div class="character-choices" id="gear-choices"></div>
             <p id="equipped-offhand" hidden></p>
+            <div id="ring-equipment" hidden>
+              <button type="button" class="character-choice" id="ring-toggle" aria-pressed="false">
+                <span></span><small></small>
+              </button>
+              <p id="ring-effect"></p>
+            </div>
           </div>
         </aside>
       </div>
       <footer class="controls">
+        <section class="mill-battle" id="mill-battle" aria-label="磨坊遭遇" hidden>
+          <p id="mill-progress"></p>
+          <div class="mill-health" id="mill-player">
+            <span id="mill-player-label"></span>
+            <meter id="mill-player-hp" aria-labelledby="mill-player-label" min="0" max="1" value="0"></meter>
+          </div>
+          <div class="mill-health mill-enemy" id="mill-enemy">
+            <span id="mill-enemy-label"></span>
+            <meter id="mill-enemy-hp" aria-labelledby="mill-enemy-label" min="0" max="1" value="0"></meter>
+          </div>
+          <div class="mill-actions">
+            <button type="button" id="mill-walk">前往水車磨坊</button>
+            <button type="button" id="mill-challenge" hidden>挑戰荊背獸</button>
+            <button type="button" id="mill-skill" aria-keyshortcuts="1" hidden><kbd aria-hidden="true">1</kbd> <span></span></button>
+            <button type="button" id="mill-retreat" hidden>撤退</button>
+            <button type="button" id="mill-claim" hidden>領取獎勵</button>
+            <button type="button" id="mill-equip" hidden>打開裝備</button>
+            <button type="button" id="mill-return" hidden>回練習庭準備再戰</button>
+          </div>
+          <p id="mill-hits" hidden></p>
+          <p id="mill-message" role="status" hidden></p>
+          <p id="mill-timing" hidden></p>
+        </section>
         <output id="status" data-mode="loading" aria-live="polite">正在進入練習庭…</output>
         <p id="controls"><kbd>WASD</kbd> 移動 <span>·</span> 點地面前往 <span>·</span> 點木人選取</p>
         <p id="preview-controls" hidden><kbd>Q</kbd> <kbd>E</kbd> <span>或在畫面上右拖旋轉角色</span></p>
