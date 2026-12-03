@@ -1,4 +1,6 @@
 #include "DuelScene.h"
+#include "DuelClassesNative.h"
+#include "FirstRegionProgress.h"
 #include "ForestGame.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Canvas.h"
@@ -23,11 +25,110 @@ struct FLayout
     FBox2D Status() const{return FBox2D(FVector2D(24,Height-185),FVector2D(Width-24,Height-94));}
     FBox2D Exercise() const{return FBox2D(FVector2D(Width-490,160),FVector2D(Width-24,246));}
 };
+
+struct FFirstRegionLayout
+{
+    explicit FFirstRegionLayout(FVector2D Size):View(Size),Origin(View.Width*.5-448,View.Height*.5-186){}
+    FBox2D Box(double X,double Y,double W,double H) const {return FBox2D(Origin+FVector2D(X,Y),Origin+FVector2D(X+W,Y+H));}
+    FBox2D Character(int32 Index) const {return Box(26+Index*170,118,163,124);}
+    FBox2D Action(int32 Index) const {return Box(26+Index*170,255,163,41);}
+    FLayout View;
+    FVector2D Origin;
+};
+
+const TCHAR* ClassNames[]={TEXT("Barbarian"),TEXT("Paladin"),TEXT("Assassin"),TEXT("Necromancer"),TEXT("Druid")};
+const TCHAR* ClassRoles[]={TEXT("Rage / melee"),TEXT("Holy power / guard"),TEXT("Energy / stealth"),TEXT("Essence / skeleton"),TEXT("Mana / shapeshift")};
+const FKey ClassKeys[]={EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five};
+}
+
+bool UDuelSceneComponent::FirstRegionClick(FVector2D Screen,FVector2D Size)
+{
+    const DuelLayout::FFirstRegionLayout L(Size);
+    const FVector2D P=Screen/L.View.Scale;
+    if(FirstRegionJob.IsEmpty())
+    {
+        for(int32 Index=0;Index<UE_ARRAY_COUNT(DuelLayout::ClassKeys);++Index)
+            if(L.Character(Index).IsInsideOrOn(P)){HandleKey(DuelLayout::ClassKeys[Index]);return true;}
+        if(L.Action(4).IsInsideOrOn(P))HandleKey(EKeys::X);
+    }
+    else
+    {
+        const FKey Keys[]={EKeys::F3,EKeys::E,EKeys::G,EKeys::B,EKeys::X};
+        for(int32 Index=0;Index<UE_ARRAY_COUNT(Keys);++Index)
+            if(L.Action(Index).IsInsideOrOn(P)){HandleKey(Keys[Index]);return true;}
+    }
+    return true;
+}
+
+void UDuelSceneComponent::DrawFirstRegion(AForestHUD& HUD)
+{
+    const DuelLayout::FFirstRegionLayout L(FVector2D(HUD.GameCanvas()->SizeX,HUD.GameCanvas()->SizeY));
+    const float Scale=L.View.Scale;
+    const FLinearColor Gold(.97f,.81f,.45f),Mint(.47f,.88f,.69f),Muted(.69f,.77f,.73f);
+    const FLinearColor Panel(.025f,.065f,.05f,.97f),Card(.065f,.145f,.105f),Active(.13f,.31f,.19f),Border(.37f,.47f,.27f);
+    auto Rect=[&](FBox2D B,FLinearColor Color){HUD.DrawRect(Color,B.Min.X*Scale,B.Min.Y*Scale,B.GetSize().X*Scale,B.GetSize().Y*Scale);};
+    auto Text=[&](const FString& Message,double X,double Y,FLinearColor Color,double Size=.9)
+    {const auto P=L.Origin+FVector2D(X,Y);HUD.DrawText(Message,Color,P.X*Scale,P.Y*Scale,GEngine->GetMediumFont(),Size*Scale);};
+    auto Action=[&](int32 Index,const TCHAR* Label,bool bActive)
+    {Rect(L.Action(Index),bActive?Active:Card);Text(Label,38+Index*170,267,bActive?Gold:Muted,.80);};
+
+    Rect(L.Box(0,0,896,366),Panel);
+    Rect(L.Box(0,0,896,2),Border);
+    Text(TEXT("RUNEHAVEN  /  GREENREACH"),26,21,Mint,.8);
+    Text(FirstRegionJob.IsEmpty()?TEXT("Choose your adventurer"):TEXT("Thornbreak Crossing"),26,48,Gold,1.65);
+    if(FirstRegionJob.IsEmpty())
+    {
+        Text(TEXT("Choose a slot to create a character or continue an expedition."),27,88,Muted,.85);
+        for(int32 Index=0;Index<UE_ARRAY_COUNT(DuelLayout::ClassNames);++Index)
+        {
+            const auto* Slot=FirstRegionProgress?FirstRegionProgress->Character(DuelClassesV1::Jobs()[Index]):nullptr;
+            const double X=39+170*Index;
+            Rect(L.Character(Index),Slot?Active:Card);
+            Text(FString::FromInt(Index+1),X,129,Gold,.76);
+            Text(DuelLayout::ClassNames[Index],X,151,FLinearColor::White,.94);
+            Text(DuelLayout::ClassRoles[Index],X,177,Muted,.70);
+            Text(Slot?FString::Printf(TEXT("Resume  |  Lv %d"),Slot->Level()):FString(TEXT("Create character")),X,209,Mint,.76);
+        }
+        Action(4,TEXT("X  Training"),true);
+    }
+    else if(const auto* Slot=FirstRegionCharacter())
+    {
+        const int32 Index=DuelClassesV1::Jobs().IndexOfByKey(FirstRegionJob);
+        Text(FString::Printf(TEXT("%s  |  Region Lv %d   |   %lld XP   |   %d victories"),DuelLayout::ClassNames[Index],Slot->Level(),Slot->Experience,Slot->Victories),27,88,Mint,.86);
+        Rect(L.Box(26,118,410,124),Card);
+        Text(TEXT("BRIARBACK"),40,132,Gold,.87);
+        Text(TEXT("A briar-covered beast stalks the crossing."),40,161,FLinearColor::White,.79);
+        Text(TEXT("Its gore attack can be interrupted or outranged."),40,190,Muted,.74);
+        Text(TEXT("Camp restores health and resources for each attempt."),40,213,Muted,.69);
+        Rect(L.Box(450,118,420,124),Card);
+        Text(TEXT("BRIAR BAND"),464,132,Gold,.87);
+        Text(!Slot->GearRank?FString(TEXT("First victory reward")):FString::Printf(TEXT("Rank %d   |   %s"),Slot->GearRank,Slot->bGearEquipped?TEXT("Equipped"):TEXT("In bag")),464,161,FLinearColor::White,.79);
+        Text(TEXT("Equip for attack power. Rank 2 unlocks at 3 victories."),464,190,Muted,.74);
+        if(bFirstRegionRewardSuperseded)Action(3,TEXT("B  Load latest slots"),true);
+        else if(bFirstRegionRewardPending)Action(0,TEXT("F3  Retry save"),true);
+        else
+        {
+            Action(0,TEXT("F3  Enter crossing"),true);
+            Action(1,TEXT("E  Equip"),Slot->GearRank>0&&!Slot->bGearEquipped);
+            Action(2,TEXT("G  Upgrade"),Slot->GearRank==1&&Slot->Victories>=3);
+            Action(3,TEXT("B  Character slots"),true);
+            Action(4,TEXT("X  Training"),true);
+        }
+    }
+    Text(Status.Left(120),27,318,Gold,.78);
+    if(PC->IsPaused())
+    {
+        Rect(L.Box(0,0,896,366),FLinearColor(.015f,.03f,.025f,.92f));
+        Text(TEXT("Paused"),410,152,Gold,1.4);
+        Text(TEXT("Enter or Esc to resume"),366,193,Mint,.86);
+    }
 }
 
 bool UDuelSceneComponent::HudClick(FVector2D Screen,FVector2D Size)
 {
     if(Size.X<=0||Size.Y<=0)return false;const DuelLayout::FLayout L(Size);const auto P=Screen/L.Scale;
+    if(bFirstRegion&&!IsRunning())return FirstRegionClick(Screen,Size);
+    if(!bFirstRegion&&!IsRunning()&&!IsEditingStats()&&L.Header().IsInsideOrOn(P)&&P.Y>=118){HandleKey(EKeys::X);return true;}
     if(StatEditorClick(Screen,Size))return true;
     if(!IsRunning()&&!IsEditingStats()&&!bShowSummary&&ExerciseMode==0&&FBox2D(FVector2D(24,152),FVector2D(540,246)).IsInsideOrOn(P))
     {
@@ -35,7 +136,7 @@ bool UDuelSceneComponent::HudClick(FVector2D Screen,FVector2D Size)
         else if(bMagePractice&&P.Y<208){if(P.X<175)SelectMageMixed(0);else if(P.X<295)SelectMageMixed(1);else HandleKey(EKeys::G);}
         return true;
     }
-    if(L.Exercise().IsInsideOrOn(P)){HandleKey(EKeys::F12);return true;}
+    if(!bFirstRegion&&L.Exercise().IsInsideOrOn(P)){HandleKey(EKeys::F12);return true;}
     if(!IsRunning()&&L.Prepare().IsInsideOrOn(P))
     {
         if(ExerciseMode==0&&L.Summary().IsInsideOrOn(P)){HandleKey(EKeys::F1);return true;}
@@ -65,11 +166,11 @@ bool UDuelSceneComponent::HandleClick(FVector2D Screen)
     if(IsRunning()&&Enemy)
     {
         Refresh();FHitResult Hit;
-        if(PC->GetHitResultAtScreenPosition(Screen,ECC_Visibility,false,Hit)&&Hit.GetActor()==EnemyPet&&bClassMode&&EnemyPet&&Session->Core().Visible(TEXT("enemy_pet"))&&HasLineOfSight(PC->GetPawn(),EnemyPet))
+        if(PC->GetHitResultAtScreenPosition(Screen,ECC_Visibility,false,Hit)&&Hit.GetActor()==EnemyPet&&UsesFiveClassKit()&&EnemyPet&&Session->Core().Visible(TEXT("enemy_pet"))&&HasLineOfSight(PC->GetPawn(),EnemyPet))
         {Selected=TEXT("enemy_pet");Session->SetTarget(TEXT("player"),Selected);Status=TEXT("Skeleton selected");++ReceivedInputs;return true;}
         if(Hit.GetActor()==Enemy)
         {
-            if(bEnemyVisible){Selected=TEXT("enemy");Session->SetTarget(TEXT("player"),Selected);Status=TEXT("Training partner selected");++ReceivedInputs;}
+            if(bEnemyVisible){Selected=TEXT("enemy");Session->SetTarget(TEXT("player"),Selected);Status=bFirstRegion?TEXT("Briarback selected"):TEXT("Training partner selected");++ReceivedInputs;}
             return true;
         }
     }
@@ -79,6 +180,7 @@ bool UDuelSceneComponent::HandleClick(FVector2D Screen)
 void UDuelSceneComponent::Draw(AForestHUD& HUD)
 {
     if(!HUD.GameCanvas()||!PC)return;
+    if(bFirstRegion&&!IsRunning()){DrawFirstRegion(HUD);return;}
     const DuelLayout::FLayout L(FVector2D(HUD.GameCanvas()->SizeX,HUD.GameCanvas()->SizeY));const float S=L.Scale;
     const FLinearColor Panel(.015f,.04f,.045f,.91f),Gold(.98f,.84f,.44f),Mint(.35f,.94f,.8f),Muted(.63f,.74f,.76f);
     auto Rect=[&](FBox2D B,FLinearColor Color){HUD.DrawRect(Color,B.Min.X*S,B.Min.Y*S,B.GetSize().X*S,B.GetSize().Y*S);};
@@ -86,17 +188,20 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     {HUD.DrawText(T,Color,X*S,Y*S,GEngine->GetMediumFont(),S*Size);};
     auto Bar=[&](double X,double Y,double Width,double Ratio,FLinearColor Color)
     {Rect(FBox2D(FVector2D(X,Y),FVector2D(X+Width,Y+10)),FLinearColor(.1f,.15f,.17f));Rect(FBox2D(FVector2D(X,Y),FVector2D(X+Width*FMath::Clamp(Ratio,0.0,1.0),Y+10)),Color);};
-    Rect(L.Header(),Panel);Text(TEXT("RUNEHAVEN  /  FOREST TRAINING"),40,36,Gold);
+    Rect(L.Header(),Panel);Text(bFirstRegion?TEXT("THORNBREAK CROSSING"):TEXT("RUNEHAVEN  /  FOREST TRAINING"),40,36,Gold);
     Text(TEXT("WASD / ground click: move    Right drag: orbit"),40,58,Muted,.82);
     Text(TEXT("Wheel: zoom    Home: reset    Esc / Enter: pause"),40,78,Muted,.82);
     Text(!IsRunning()?TEXT("R: five-class mode    G: class / stats    F3: start"):TEXT("Tab / click: select    X: cancel    T: auto attack"),40,98,Muted,.82);
-    Text(FString::Printf(TEXT("F6: drill %s   F10: AI %s   F8: end   F2: flow"),bDrill?TEXT("ON"):TEXT("OFF"),bTactical?TEXT("ON"):TEXT("OFF")),40,118,Mint,.82);
-    const auto Practice=L.Exercise();Rect(Practice,Panel);
-    Text(TEXT("F12  ")+ExerciseName(),Practice.Min.X+12,Practice.Min.Y+10,Gold,.86);
-    const FString Hint=ExerciseHint();
-    Text(Hint.Left(64),Practice.Min.X+12,Practice.Min.Y+35,Mint,.72);
-    Text(Hint.Mid(64,64),Practice.Min.X+12,Practice.Min.Y+53,Mint,.72);
-    if(ExerciseMode>0&&IsRunning())Text(FString::Printf(TEXT("Fixed INT mage / stationary partner | %.1fs left"),FMath::Max(0.0,(Exercise.Limit()-Clock())/1000.0)),Practice.Min.X+12,Practice.Min.Y+70,Muted,.62);
+    Text(bFirstRegion?FString(TEXT("F8: withdraw to camp")):!IsRunning()&&!IsEditingStats()?FString(TEXT("X: expedition   F2: flow")):FString::Printf(TEXT("F6: drill %s   F10: AI %s   F8: end   F2: flow"),bDrill?TEXT("ON"):TEXT("OFF"),bTactical?TEXT("ON"):TEXT("OFF")),40,118,Mint,.82);
+    if(!bFirstRegion)
+    {
+        const auto Practice=L.Exercise();Rect(Practice,Panel);
+        Text(TEXT("F12  ")+ExerciseName(),Practice.Min.X+12,Practice.Min.Y+10,Gold,.86);
+        const FString Hint=ExerciseHint();
+        Text(Hint.Left(64),Practice.Min.X+12,Practice.Min.Y+35,Mint,.72);
+        Text(Hint.Mid(64,64),Practice.Min.X+12,Practice.Min.Y+53,Mint,.72);
+        if(ExerciseMode>0&&IsRunning())Text(FString::Printf(TEXT("Fixed INT mage / stationary partner | %.1fs left"),FMath::Max(0.0,(Exercise.Limit()-Clock())/1000.0)),Practice.Min.X+12,Practice.Min.Y+70,Muted,.62);
+    }
     if(!IsRunning())
     {
       if(IsEditingStats())DrawStatEditor(HUD);
@@ -170,19 +275,19 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
             Bar(40,218,274,P->GetNumberField(TEXT("health"))/MaxHP,Mint);
             Text(FString::Printf(TEXT("HP %.0f / %.0f"),P->GetNumberField(TEXT("health")),MaxHP),40,232,FLinearColor::White,.75);
             Bar(40,256,274,MaxResource>0?P->GetNumberField(TEXT("resource"))/MaxResource:0,FLinearColor(.32f,.65f,1));
-            Text(FString::Printf(TEXT("Resource %.0f / %.0f"),P->GetNumberField(TEXT("resource"))/(bClassMode?10:1),MaxResource/(bClassMode?10:1)),40,270,Muted,.68);
-            if(bClassMode&&P->HasField(TEXT("classState"))){const auto C=P->GetObjectField(TEXT("classState"));Text(FString::Printf(TEXT("%s  |  points %.0f / %.0f"),*C->GetStringField(TEXT("form")),C->GetNumberField(TEXT("secondary")),C->GetNumberField(TEXT("secondaryMax"))),40,286,Mint,.65);}
+            Text(FString::Printf(TEXT("Resource %.0f / %.0f"),P->GetNumberField(TEXT("resource"))/(UsesFiveClassKit()?10:1),MaxResource/(UsesFiveClassKit()?10:1)),40,270,Muted,.68);
+            if(UsesFiveClassKit()&&P->HasField(TEXT("classState"))){const auto C=P->GetObjectField(TEXT("classState"));Text(FString::Printf(TEXT("%s  |  points %.0f / %.0f"),*C->GetStringField(TEXT("form")),C->GetNumberField(TEXT("secondary")),C->GetNumberField(TEXT("secondaryMax"))),40,286,Mint,.65);}
         }
-        Rect(L.Enemy(),Panel);Text(Selected.IsEmpty()?TEXT("NO TARGET"):TEXT("PARTNER / ")+EnemyJob,L.Width-314,36,Gold,.85);
+        Rect(L.Enemy(),Panel);Text(Selected.IsEmpty()?TEXT("NO TARGET"):bFirstRegion?FString(FirstRegionEnemyName()):TEXT("PARTNER / ")+EnemyJob,L.Width-314,36,Gold,.85);
         if(!Selected.IsEmpty()&&E)
         {
             const double HP=E->GetNumberField(TEXT("healthRatio"));Bar(L.Width-314,64,274,HP,FLinearColor(1,.47f,.29f));
             Text(FString::Printf(TEXT("HP %.0f%%"),HP*100),L.Width-314,81,Muted,.8);
             const auto Cast=E->TryGetField(TEXT("cast"));
             if(Cast&&!Cast->IsNull())
-            {const auto C=Cast->AsObject();Bar(L.Width-314,119,274,(Clock()-C->GetNumberField(TEXT("startedAt")))/(C->GetNumberField(TEXT("endsAt"))-C->GetNumberField(TEXT("startedAt"))),Gold);Text(TEXT("Casting - interrupt window"),L.Width-314,99,Gold,.72);}
+            {const auto C=Cast->AsObject();Bar(L.Width-314,119,274,(Clock()-C->GetNumberField(TEXT("startedAt")))/(C->GetNumberField(TEXT("endsAt"))-C->GetNumberField(TEXT("startedAt"))),Gold);Text(bFirstRegion?TEXT("Briar Gore - interrupt or move"):TEXT("Casting - interrupt window"),L.Width-314,99,Gold,.72);}
         }
-        else Text(Selected.IsEmpty()?TEXT("Tab or click a visible partner"):TEXT("Out of sight / range"),L.Width-314,76,Muted,.78);
+        else Text(Selected.IsEmpty()?bFirstRegion?TEXT("Tab or click Briarback"):TEXT("Tab or click a visible partner"):TEXT("Out of sight / range"),L.Width-314,76,Muted,.78);
         if(P)
         {
             const auto Cast=P->TryGetField(TEXT("cast"));if(Cast&&!Cast->IsNull())
@@ -227,7 +332,7 @@ void UDuelSceneComponent::Draw(AForestHUD& HUD)
     if(IsRunning())
     {Rect(L.Status(),Panel);Text(Status,40,L.Height-174,Gold,.85);
      if(FeedbackAge<3)Text(Feedback,40,L.Height-147,Mint,.8);
-     Text(FString::Printf(TEXT("%s   %.1f / %ds   %s   |   AI: %s / %s"),*Phase,Clock()/1000.0,ExerciseMode?45:120,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF"),bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),40,L.Height-119,Muted,.72);}
+     Text(bFirstRegion?FString::Printf(TEXT("%.1fs  |  %s"),Clock()/1000.0,*PC->GetMoveStatus()):FString::Printf(TEXT("%s   %.1f / %ds   %s   |   AI: %s / %s"),*Phase,Clock()/1000.0,ExerciseMode?45:120,*PC->GetMoveStatus(),bTactical?*FDuelTactics::Name(AIStyle):TEXT("OFF"),bPressureExperiment?TEXT("Escape v4 EXP"):TEXT("Classic")),40,L.Height-119,Muted,.72);}
     if(PC->IsClickMoving())
     {FVector2D Point;if(PC->ProjectWorldLocationToScreen(PC->GetMoveDestination()+FVector(0,0,5),Point)){HUD.DrawLine(Point.X-10,Point.Y,Point.X+10,Point.Y,Mint,2);HUD.DrawLine(Point.X,Point.Y-10,Point.X,Point.Y+10,Mint,2);}}
     if(PC->IsPaused())

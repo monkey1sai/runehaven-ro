@@ -1,5 +1,11 @@
 # Runehaven RO — 盧恩棲地
 
+## 五職業首版與 Unreal 正式入口
+
+在 Unreal 開啟 `unreal/Runehaven/Runehaven.uproject` 並執行預設 ForestEdge 地圖，即可從五個角色槽建角或續玩。進營地後按 F3 挑戰第一區荊背獸，首勝取得探索經驗與指環，按 E 穿戴。關閉重開後再選相同職業即可繼續。
+
+[已採用的首版範圍](docs/gdd/34_first_release.md) · [第一區操作與成長規則](docs/gdd/35_first_region_journey.md)
+
 以 TypeScript、Vite 與 HTML5 Canvas 製作的瀏覽器單機 RO 遊戲底座，使用可追溯的 rAthena Pre-Renewal 資料與部分戰鬥規則，保留單機沙盒操作。
 
 Repository: [monkey1sai/runehaven-ro](https://github.com/monkey1sai/runehaven-ro)（初始交付採 private）。這是非官方原型；不是 Gravity 官方伺服器或 REA 逆向產物，也不宣稱完整 rAthena 引擎相容。

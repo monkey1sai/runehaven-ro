@@ -1,0 +1,36 @@
+{
+	"version": 1,
+	"characters":
+	{
+		"barbarian":
+		{
+			"victories": 2,
+			"gearRank": 1,
+			"equipped": true
+		},
+		"paladin":
+		{
+			"victories": 0,
+			"gearRank": 0,
+			"equipped": false
+		},
+		"assassin":
+		{
+			"victories": 0,
+			"gearRank": 0,
+			"equipped": false
+		},
+		"necromancer":
+		{
+			"victories": 2,
+			"gearRank": 1,
+			"equipped": true
+		},
+		"druid":
+		{
+			"victories": 0,
+			"gearRank": 0,
+			"equipped": false
+		}
+	}
+}
