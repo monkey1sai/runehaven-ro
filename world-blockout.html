@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142523">
+    <title>Runehaven · 雙路線白盒</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/ui/harbor.css">
+    <style>#map-view { margin-inline-start: auto; }</style>
+  </head>
+  <body>
+    <main class="harbor">
+      <header class="ribbon">
+        <span class="wordmark" lang="en">Runehaven</span>
+        <span class="divider" aria-hidden="true"></span>
+        <h1 id="place">城門到山脊聖所 ／ 雙路線白盒</h1>
+        <button type="button" id="map-view" aria-pressed="false">全路線俯瞰</button>
+      </header>
+      <section class="viewport" aria-labelledby="place">
+        <canvas id="world" tabindex="0" aria-label="雙路線三維地圖" aria-describedby="controls"></canvas>
+      </section>
+      <footer class="controls">
+        <output id="status" aria-live="polite">正在載入地圖…</output>
+        <p id="controls"><kbd>WASD</kbd> 移動 <span>·</span> 點道路前往</p>
+        <a id="legacy" href="./index.html">回到符文港</a>
+      </footer>
+    </main>
+    <script type="module" src="/src/world-blockout.ts"></script>
+  </body>
+</html>
