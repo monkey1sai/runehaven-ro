@@ -46,6 +46,50 @@ FVector ForestMovement::ScreenDirection(float Up, float Right, float CameraYaw)
         .GetClampedToMaxSize(1.f);
 }
 
+namespace
+{
+FVector SteerManualMovement(const AForestCharacter& Character, const FVector& Input,
+                           const FVector& PriorDirection, float DeltaSeconds, bool bUseNavigation)
+{
+    const FVector Start = Character.GetActorLocation();
+    const auto* Capsule = Character.GetCapsuleComponent();
+    const auto Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),
+                                                   Capsule->GetScaledCapsuleHalfHeight());
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(ForestManualMovement), false, &Character);
+    auto* World = Character.GetWorld();
+    const auto* Navigation = bUseNavigation ? FNavigationSystem::GetCurrent<UNavigationSystemV1>(World) : nullptr;
+    const double ProbeTime = FMath::Clamp(static_cast<double>(DeltaSeconds), .02, .05);
+    const double ProbeDistance = GetDefault<UForestSettings>()->MoveSpeed * ProbeTime * Input.Size2D();
+    const FVector Forward = Input.GetSafeNormal2D();
+
+    auto IsClear = [&](const FVector& Direction)
+    {
+        const FVector End = Start + Direction * ProbeDistance;
+        if (World->SweepTestByChannel(Start, End, FQuat::Identity, ECC_Pawn, Shape, Query))
+            return false;
+        // The fixed-step combat mover also rejects endpoints off the navigation mesh.
+        if (!Navigation) return true;
+        FNavLocation Projected;
+        return Navigation->ProjectPointToNavigation(End, Projected, FVector(25,25,150))
+            && FVector::Dist2D(End, Projected.Location) <= .1;
+    };
+    if (IsClear(Forward)) return Input;
+
+    const FVector Right = FVector::CrossProduct(FVector::UpVector, Forward);
+    const double PreferredSide = FVector::DotProduct(PriorDirection, Right) < -.1 ? -1.0 : 1.0;
+    // Try the smallest heading correction first. Bias ties toward the current sliding side.
+    for (const double Angle : {30.0, 60.0, 90.0})
+    {
+        for (const double Side : {PreferredSide, -PreferredSide})
+        {
+            const FVector Candidate = Forward.RotateAngleAxis(Angle * Side, FVector::UpVector);
+            if (IsClear(Candidate)) return Candidate * Input.Size2D();
+        }
+    }
+    return Input; // Let the actual movement sweep advance as far as possible in a tight corner.
+}
+}
+
 AForestCharacter::AForestCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
@@ -182,8 +226,11 @@ FVector AForestController::GetCombatMoveIntent(float DeltaSeconds)
         if (!Manual.IsNearlyZero())
         {
             if (IsClickMoving()) CancelPath(TEXT("WASD control"));
-            Intent=Manual;
-            LastMoveDirection=Manual;
+            const auto* Character = Cast<AForestCharacter>(ControlledPawn);
+            Intent = Character
+                ? SteerManualMovement(*Character, Manual, LastMoveDirection, DeltaSeconds, Duel && Duel->IsRunning())
+                : Manual;
+            LastMoveDirection = Intent;
         }
         else if (IsClickMoving())
         {
