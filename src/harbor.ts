@@ -1,4 +1,5 @@
 import { startHarbor } from './scenes/harbor/scene';
+import { wireHarborCharacters } from './ui/harbor-characters';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#world')!;
 const place = document.querySelector<HTMLElement>('#place')!;
@@ -10,6 +11,7 @@ const scaleMap = document.querySelector<HTMLAnchorElement>('#scale-map')!;
 const errorBox = document.querySelector<HTMLElement>('#load-error')!;
 const errorDetail = document.querySelector<HTMLElement>('#error-detail')!;
 const retry = document.querySelector<HTMLButtonElement>('#retry')!;
+const characters = wireHarborCharacters(canvas);
 
 const copy = {
   zh: {
@@ -56,10 +58,12 @@ function updateHud() {
 languageButton.addEventListener('click', () => {
   language = language === 'zh' ? 'en' : 'zh';
   try { localStorage.setItem('runehaven.harbor.language', language); } catch { /* Optional preference. */ }
+  characters.setLanguage(language);
   updateHud();
   canvas.focus({ preventScroll: true });
 });
 retry.addEventListener('click', () => window.location.reload());
+characters.setLanguage(language);
 updateHud();
 
 let disposed = false;
@@ -71,7 +75,7 @@ startHarbor(canvas, state => {
   mode = state.mode;
   if (state.location) location = state.location;
   updateHud();
-}).then(dispose => {
+}, characters.connect).then(dispose => {
   if (disposed) dispose();
   else disposeScene = dispose;
 }).catch(error => {

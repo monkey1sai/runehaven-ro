@@ -14,17 +14,49 @@
         <span class="wordmark" lang="en">Runehaven</span>
         <span class="divider" aria-hidden="true"></span>
         <h1 id="place">符文港 <span>／</span> 城門練習庭</h1>
-        <button type="button" id="language" aria-label="Switch to English" lang="en">English</button>
+        <div class="ribbon-actions">
+          <span id="active-character" hidden></span>
+          <button type="button" id="show-roster" aria-controls="character-roster" aria-expanded="false" disabled>角色</button>
+          <button type="button" id="show-equipment" aria-controls="character-equipment" aria-expanded="false" disabled>裝備</button>
+          <button type="button" id="language" aria-label="Switch to English" lang="en">English</button>
+        </div>
       </header>
-      <section class="viewport" aria-labelledby="place">
-        <canvas id="world" tabindex="0" aria-label="城門練習庭 3D 遊戲畫面" aria-describedby="controls"></canvas>
-        <div id="load-error" hidden><p id="error-detail"></p><button id="retry" type="button">重新載入</button></div>
-      </section>
+      <div class="harbor-layout" id="harbor-layout">
+        <section class="viewport" aria-labelledby="place">
+          <canvas id="world" tabindex="0" aria-label="城門練習庭 3D 遊戲畫面" aria-describedby="controls"></canvas>
+          <div id="load-error" hidden><p id="error-detail"></p><button id="retry" type="button">重新載入</button></div>
+        </section>
+        <aside class="character-drawer" id="character-drawer" aria-labelledby="drawer-title" hidden>
+          <div class="drawer-heading">
+            <h2 id="drawer-title" tabindex="-1">選擇職業</h2>
+            <button type="button" id="close-drawer" hidden>返回遊戲</button>
+          </div>
+          <form id="character-roster">
+            <div class="character-choices" id="class-choices"></div>
+            <p id="class-description"></p>
+            <label class="name-field">
+              <span id="character-name-label">角色名稱（選填）</span>
+              <input id="character-name" type="text" autocomplete="off" spellcheck="false">
+            </label>
+            <button class="enter-character" type="submit" id="enter-character" disabled>建立並進入</button>
+          </form>
+          <div id="character-equipment" hidden>
+            <div class="character-choices" id="gear-choices"></div>
+            <p id="equipped-offhand" hidden></p>
+          </div>
+        </aside>
+      </div>
       <footer class="controls">
         <output id="status" data-mode="loading" aria-live="polite">正在進入練習庭…</output>
         <p id="controls"><kbd>WASD</kbd> 移動 <span>·</span> 點地面前往 <span>·</span> 點木人選取</p>
+        <p id="preview-controls" hidden><kbd>Q</kbd> <kbd>E</kbd> <span>或在畫面上右拖旋轉角色</span></p>
+        <div class="character-practice" id="character-practice" hidden>
+          <button type="button" id="practice-action" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd> <span>練習動作</span></button>
+          <button type="button" id="practice-hit" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd> <span>練習受擊</span></button>
+        </div>
         <a id="scale-map" href="./world-blockout.html">全境路線白盒</a>
         <a id="legacy" href="./foundation.html">舊版研究場</a>
+        <output id="character-notice" hidden aria-live="polite"></output>
       </footer>
     </main>
     <script type="module" src="/src/harbor.ts"></script>
