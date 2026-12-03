@@ -16,7 +16,7 @@ import { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/loaders/glTF';
 import { soundEngine } from '../../audio/roSoundEngine';
 import { harborAssets } from '../../data/world/harbor-assets';
-import { gateSideView, harborCameraX, harborFieldOfView, harborView } from './framing';
+import { gateSideView, harborCameraX, harborFieldOfView, harborView, millOpeningOrbit } from './framing';
 import { createHarborCameraProbe } from './camera-clearance';
 import { HarborMovementClock, MOVE_SPEED, type GroundPoint } from './movement';
 import { harborClickPath, harborRouteStep, routeLocation } from './route-navigation';
@@ -174,6 +174,9 @@ export async function startHarbor(
     let approachingEnemy = false;
     let nextEnemyPlan = 0;
     let yaw = 0;
+    let combatOrbit = 0;
+    let desiredOrbit = 0;
+    let fightFramed = false;
     let zoom = 1;
     let orbitStartX: number | undefined;
     let orbitPointer: number | undefined;
@@ -217,6 +220,18 @@ export async function startHarbor(
       path = route;
       waypoint = 0;
     });
+    const stopCameraWatch = actors.watchBattle(view => {
+      if (view.phase === 'fighting' && !fightFramed) {
+        const enemy = actors.enemyMount.position;
+        const bearing = Math.atan2(enemy.x - player.position.x, enemy.z - player.position.z);
+        desiredOrbit = combatOrbit + millOpeningOrbit(yaw + combatOrbit, bearing);
+        fightFramed = true;
+      } else if (view.phase === 'ready') {
+        desiredOrbit = 0;
+        fightFramed = false;
+      }
+    });
+    scene.onDisposeObservable.addOnce(stopCameraWatch);
     const updateMotion = () => {
       if (contextLost || document.hidden) return;
       clock.advance(performance.now(), stepMotion);
@@ -351,8 +366,9 @@ export async function startHarbor(
       const destination = path[waypoint];
       const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
       const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
-      const dx = destination ? destination.x - position.x : right * Math.cos(yaw) + forward * Math.sin(yaw);
-      const dz = destination ? destination.z - position.z : forward * Math.cos(yaw) - right * Math.sin(yaw);
+      const viewYaw = yaw + combatOrbit;
+      const dx = destination ? destination.x - position.x : right * Math.cos(viewYaw) + forward * Math.sin(viewYaw);
+      const dz = destination ? destination.z - position.z : forward * Math.cos(viewYaw) - right * Math.sin(viewYaw);
       const distance = Math.hypot(dx, dz);
       if (destination && distance < 0.03) waypoint++;
       walking = false;
@@ -399,19 +415,21 @@ export async function startHarbor(
       updateMotion();
       const { x, z } = player.position;
       const travel = Math.min(1, Math.max(0, (z + 0.2) / 6));
+      const now = performance.now();
+      const frameSeconds = Math.min(0.1, (now - lastWheelFrame) / 1000);
+      combatOrbit += (desiredOrbit - combatOrbit) * (1 - Math.exp(-6 * frameSeconds));
+      const viewYaw = yaw + combatOrbit;
       const anchorX = harborCameraX(x, z, horizontalSlope);
-      const orbit = Math.min(1, Math.abs(Math.sin(yaw / 2)) * 3 + Math.abs(1 - zoom) * 4);
+      const orbit = Math.min(1, Math.abs(Math.sin(viewYaw / 2)) * 3 + Math.abs(1 - zoom) * 4);
       const follow = Math.max(travel, orbit);
       look.set(anchorX + (x - anchorX) * follow, harborView.targetHeight,
         harborView.targetZ + (z - harborView.targetZ) * follow);
-      const overhead = gateSideView(z, yaw);
+      const overhead = gateSideView(z, viewYaw);
       const distance = (harborView.targetZ - harborView.z) * zoom * (1 - overhead) + 0.95 * overhead;
       const height = (harborView.height - look.y + travel * 0.75) * zoom * (1 - overhead) + 6.5 * overhead;
-      desiredEye.set(look.x - Math.sin(yaw) * distance,
-        look.y + height, look.z - Math.cos(yaw) * distance);
+      desiredEye.set(look.x - Math.sin(viewYaw) * distance,
+        look.y + height, look.z - Math.cos(viewYaw) * distance);
       torso.set(x, 1.16, z);
-      const now = performance.now();
-      const frameSeconds = Math.min(0.1, (now - lastWheelFrame) / 1000);
       actors.update(Math.min(0.5, (now - lastWheelFrame) / 1000), walking);
       const nearWheel = Math.hypot(x - wheelPosition.x, z - wheelPosition.z) < 17;
       wheel.rotate(Axis.X, frameSeconds * 0.52);

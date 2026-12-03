@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { gateSideView, harborCameraX, harborFieldOfView, harborView } from '../src/scenes/harbor/framing';
+import { gateSideView, harborCameraX, harborFieldOfView, harborView, millOpeningOrbit } from '../src/scenes/harbor/framing';
 import { reachableGround } from '../src/scenes/harbor/movement';
 
 describe('harbor camera framing', () => {
+  it('separates both melee silhouettes and preserves a clear side view', () => {
+    for (const yaw of [0, Math.PI / 4, -Math.PI, 7]) {
+      for (const bearing of [0, Math.PI, -0.25, 1.8]) {
+        const shift = millOpeningOrbit(yaw, bearing);
+        expect(Math.abs(Math.sin(yaw + shift - bearing))).toBeGreaterThanOrEqual(Math.sin(Math.PI / 3) - 1e-6);
+        expect(Math.abs(shift)).toBeLessThanOrEqual(Math.PI / 3);
+      }
+    }
+    expect(millOpeningOrbit(Math.PI / 2, 0)).toBe(0);
+  });
   it('lifts both side views between the towers and lowers the camera beyond the gate', () => {
     for (const side of [-Math.PI / 2, Math.PI / 2]) {
       expect(gateSideView(6, side)).toBe(1);

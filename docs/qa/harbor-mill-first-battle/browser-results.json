@@ -1,0 +1,218 @@
+{
+  "observations": "Visible Chrome HUD reads. Each beforeClaim sample was taken just before waiting for the claim button. Each claim sample was taken after the reward was saved.",
+  "battles": [
+    {
+      "tag": "barbarian-win",
+      "start": [
+        "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+        "    - generic: 生命 2257/2257",
+        "    - generic: 荊背獸 610/610"
+      ],
+      "hits": [
+        [
+          "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+          "    - generic: 生命 1537/2257",
+          "    - generic: 荊背獸 475/610",
+          "    - paragraph: 技能命中 135 · 受到傷害 360"
+        ],
+        [
+          "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+          "    - generic: 生命 1177/2257",
+          "    - generic: 荊背獸 340/610",
+          "    - paragraph: 技能命中 135 · 受到傷害 360"
+        ],
+        [
+          "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+          "    - generic: 生命 817/2257",
+          "    - generic: 荊背獸 205/610",
+          "    - paragraph: 技能命中 135 · 受到傷害 360"
+        ],
+        [
+          "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+          "    - generic: 生命 97/2257",
+          "    - generic: 荊背獸 70/610",
+          "    - paragraph: 技能命中 135 · 受到傷害 360"
+        ]
+      ],
+      "first": [
+        "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+        "    - generic: 生命 2257/2257",
+        "    - generic: 荊背獸 475/610",
+        "    - paragraph: 技能命中 135"
+      ],
+      "beforeClaim": [
+        "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+        "    - generic: 生命 97/2257",
+        "    - generic: 荊背獸 0/610",
+        "    - paragraph: 技能命中 70 · 受到傷害 360",
+        "    - status: 荊背獸已擊敗，可領取 100 經驗與荊棘指環。"
+      ],
+      "claim": [
+        "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+        "    - generic: 生命 97/2257",
+        "    - generic: 荊背獸 0/610",
+        "    - paragraph: 技能命中 70 · 受到傷害 360",
+        "    - status: 已取得 100 經驗，荊棘指環可在裝備欄穿戴。"
+      ],
+      "equipment": "- main:\n  - generic: Runehaven\n  - heading \"河谷 ／ 水車磨坊\" [level=1]\n  - generic \"野蠻人\": 斧衛\n  - button \"角色\"\n  - button \"裝備\" [expanded]\n  - button \"Switch to English\": English\n  - region \"河谷 ／ 水車磨坊\":\n    - generic \"符文港至渡口 3D 遊戲畫面\"\n  - complementary \"裝備\":\n    - heading \"裝備\" [level=2]\n    - button \"返回遊戲\"\n    - button \"鐵脊戰斧 已裝備\" [disabled] [pressed]:\n      - generic: 鐵脊戰斧\n      - generic: 已裝備\n    - button \"餘燼破斧 換上\":\n      - generic: 餘燼破斧\n      - generic: 換上\n    - button \"取下荊棘指環\" [pressed]:\n      - generic: 荊棘指環\n      - generic: 已裝備\n    - paragraph: 穿戴時增加職業主屬性。\n  - text: ◆\n  - paragraph: Q E 或在畫面上右拖旋轉角色\n  - button \"練習揮擊\"\n  - button \"練習受擊\"\n  - link \"全境路線白盒\":\n    - /url: ./world-blockout.html\n  - link \"舊版研究場\":\n    - /url: ./foundation.html\n- text: 解釋"
+    },
+    {
+      "tag": "necromancer-first",
+      "start": [
+        "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+        "    - generic: 生命 2181/2181",
+        "    - generic: 荊背獸 610/610"
+      ],
+      "hits": [
+        [
+          "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+          "    - generic: 生命 1461/2181",
+          "    - generic: 荊背獸 349/610",
+          "    - paragraph: 技能命中 209 · 骷髏命中 52 · 受到傷害 360"
+        ],
+        [
+          "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+          "    - generic: 生命 741/2181",
+          "    - generic: 荊背獸 88/610",
+          "    - paragraph: 技能命中 209 · 骷髏命中 52 · 受到傷害 360"
+        ]
+      ],
+      "first": [
+        "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+        "    - generic: 生命 2181/2181",
+        "    - generic: 荊背獸 349/610",
+        "    - paragraph: 技能命中 209 · 骷髏命中 52"
+      ],
+      "beforeClaim": [
+        "    - paragraph: 探索等級 1 · 經驗 0 · 勝場 0",
+        "    - generic: 生命 741/2181",
+        "    - generic: 荊背獸 88/610",
+        "    - paragraph: 技能命中 209 · 骷髏命中 52 · 受到傷害 360"
+      ],
+      "claim": [
+        "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+        "    - generic: 生命 741/2181",
+        "    - generic: 荊背獸 0/610",
+        "    - paragraph: 技能命中 88 · 骷髏命中 52 · 受到傷害 360",
+        "    - status: 已取得 100 經驗，荊棘指環可在裝備欄穿戴。"
+      ],
+      "equipment": "- main:\n  - generic: Runehaven\n  - heading \"河谷 ／ 水車磨坊\" [level=1]\n  - generic \"死靈法師\": 骨燈\n  - button \"角色\"\n  - button \"裝備\" [expanded]\n  - button \"Switch to English\": English\n  - region \"河谷 ／ 水車磨坊\":\n    - generic \"符文港至渡口 3D 遊戲畫面\"\n  - complementary \"裝備\":\n    - heading \"裝備\" [level=2]\n    - button \"返回遊戲\"\n    - button \"霜骨法杖 已裝備\" [disabled] [pressed]:\n      - generic: 霜骨法杖\n      - generic: 已裝備\n    - button \"魂燈法杖 換上\":\n      - generic: 魂燈法杖\n      - generic: 換上\n    - button \"取下荊棘指環\" [pressed]:\n      - generic: 荊棘指環\n      - generic: 已裝備\n    - paragraph: 穿戴時增加職業主屬性。\n  - text: ◆\n  - paragraph: Q E 或在畫面上右拖旋轉角色\n  - button \"練習施法\"\n  - button \"練習受擊\"\n  - link \"全境路線白盒\":\n    - /url: ./world-blockout.html\n  - link \"舊版研究場\":\n    - /url: ./foundation.html\n- text: 解釋"
+    },
+    {
+      "tag": "necromancer-return",
+      "start": [
+        "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+        "    - generic: 生命 2183/2183",
+        "    - generic: 荊背獸 610/610"
+      ],
+      "hits": [
+        [
+          "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+          "    - generic: 生命 1463/2183",
+          "    - generic: 荊背獸 344/610",
+          "    - paragraph: 技能命中 213 · 骷髏命中 53 · 受到傷害 360"
+        ],
+        [
+          "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+          "    - generic: 生命 743/2183",
+          "    - generic: 荊背獸 78/610",
+          "    - paragraph: 技能命中 213 · 骷髏命中 53 · 受到傷害 360"
+        ]
+      ],
+      "first": [
+        "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+        "    - generic: 生命 2183/2183",
+        "    - generic: 荊背獸 397/610",
+        "    - paragraph: 技能命中 213"
+      ],
+      "beforeClaim": [
+        "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+        "    - generic: 生命 743/2183",
+        "    - generic: 荊背獸 78/610",
+        "    - paragraph: 技能命中 213 · 骷髏命中 53 · 受到傷害 360"
+      ],
+      "claim": [
+        "    - paragraph: 探索等級 2 · 經驗 200 · 勝場 2",
+        "    - generic: 生命 743/2183",
+        "    - generic: 荊背獸 0/610",
+        "    - paragraph: 技能命中 78 · 骷髏命中 53 · 受到傷害 360",
+        "    - status: 已取得 100 經驗。"
+      ]
+    },
+    {
+      "tag": "barbarian-return",
+      "start": [
+        "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+        "    - generic: 生命 2259/2259",
+        "    - generic: 荊背獸 610/610"
+      ],
+      "hits": [
+        [
+          "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+          "    - generic: 生命 1539/2259",
+          "    - generic: 荊背獸 473/610",
+          "    - paragraph: 技能命中 137 · 受到傷害 360"
+        ],
+        [
+          "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+          "    - generic: 生命 1179/2259",
+          "    - generic: 荊背獸 336/610",
+          "    - paragraph: 技能命中 137 · 受到傷害 360"
+        ],
+        [
+          "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+          "    - generic: 生命 459/2259",
+          "    - generic: 荊背獸 199/610",
+          "    - paragraph: 技能命中 137 · 受到傷害 360"
+        ],
+        [
+          "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+          "    - generic: 生命 99/2259",
+          "    - generic: 荊背獸 0/610",
+          "    - paragraph: 技能命中 62 · 受到傷害 360",
+          "    - status: 荊背獸已擊敗，可領取 100 經驗。"
+        ]
+      ],
+      "first": [
+        "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+        "    - generic: 生命 1899/2259",
+        "    - generic: 荊背獸 473/610",
+        "    - paragraph: 技能命中 137 · 受到傷害 360"
+      ],
+      "beforeClaim": [
+        "    - paragraph: 探索等級 2 · 經驗 100 · 勝場 1",
+        "    - generic: 生命 99/2259",
+        "    - generic: 荊背獸 0/610",
+        "    - paragraph: 技能命中 62 · 受到傷害 360",
+        "    - status: 荊背獸已擊敗，可領取 100 經驗。"
+      ],
+      "claim": [
+        "    - paragraph: 探索等級 2 · 經驗 200 · 勝場 2",
+        "    - generic: 生命 99/2259",
+        "    - generic: 荊背獸 0/610",
+        "    - paragraph: 技能命中 62 · 受到傷害 360",
+        "    - status: 已取得 100 經驗。"
+      ]
+    }
+  ],
+  "reopenedEquipment": {
+    "necromancer": [
+      "  - generic \"死靈法師\": 骨燈",
+      "    - button \"取下荊棘指環\" [pressed]:",
+      "      - generic: 荊棘指環"
+    ],
+    "barbarian": [
+      "  - generic \"野蠻人\": 斧衛",
+      "    - button \"取下荊棘指環\" [pressed]:",
+      "      - generic: 荊棘指環"
+    ]
+  },
+  "consoleErrors": [
+    [],
+    []
+  ],
+  "postCameraChange": {
+    "dodge": "生命 2259/2259 · 荊背獸 473/610 · 技能命中 137 · 已避開衝頂",
+    "consoleErrors": []
+  }
+}
