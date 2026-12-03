@@ -6,6 +6,7 @@
     "referenceScale": "pending-walkable-reference"
   },
   "bounds": { "minX": -680, "maxX": 760, "minZ": -160, "maxZ": 1820 },
+  "playerRadiusM": 0.3,
   "landmarks": [
     { "id": "gate", "label": "符文港城門", "x": 0, "z": 4, "radius": 18 },
     { "id": "mill", "label": "堤道磨坊", "x": 12, "z": 38, "radius": 13 },

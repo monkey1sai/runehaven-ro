@@ -1,8 +1,6 @@
 import layout from '../../data/world/world-blockout.json';
 import { MOVE_SPEED, type GroundPoint } from './movement';
 
-const PLAYER_RADIUS = 0.3;
-
 function roadPoint([x, z, width, height]: number[]) {
   return { x, z, width, height };
 }
@@ -58,7 +56,7 @@ export function closestBlockoutRoad(point: GroundPoint) {
 
 export function confineToBlockoutRoad(point: GroundPoint): GroundPoint {
   const { gap, center, width } = closestBlockoutRoad(point);
-  const available = width - PLAYER_RADIUS;
+  const available = width - layout.playerRadiusM;
   if (gap <= available) return point;
   return {
     x: center.x + (point.x - center.x) * available / gap,

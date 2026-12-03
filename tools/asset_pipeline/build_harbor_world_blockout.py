@@ -1,14 +1,87 @@
-"""Build the provisional Runehaven route study from the same corridor data used in WebGL."""
+"""Build the Runehaven route study in Blender, or run with Python and --measure-area."""
 
 import json
-from math import cos, hypot, sin, tau
+import sys
+from math import ceil, cos, floor, hypot, sin, sqrt, tau
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+DATA = json.loads((ROOT / "src/data/world/world-blockout.json").read_text(encoding="utf-8"))
+
+
+def distance_to_segment(x, y, edge):
+    ax, ay, aw, ah = edge[0]
+    bx, by, bw, bh = edge[1]
+    dx, dy = bx - ax, by - ay
+    along = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
+    distance = (x - ax - along * dx) ** 2 + (y - ay - along * dy) ** 2
+    return distance, aw + (bw - aw) * along, ah + (bh - ah) * along
+
+
+def measure_walkable_area(sections, player_radius, step):
+    """Return center-sampled area and conservative cell bounds in horizontal square meters."""
+    cell_radius = step / sqrt(2)
+    rounding_guard = 1e-8
+    edges = [edge for points in sections.values() for edge in zip(points, points[1:])]
+    max_clearance = max(point[2] for edge in edges for point in edge) - player_radius
+    # A possibly walkable cell has a center no farther than max_clearance + cell_radius.
+    # Index every edge that could compete for the closest road anywhere inside that cell.
+    reach = max_clearance + 3 * cell_radius + rounding_guard
+    candidate_edges = {}
+    for a, b in edges:
+        width_slope = abs(b[2] - a[2]) / hypot(b[0] - a[0], b[1] - a[1])
+        uncertainty = cell_radius * (1 + width_slope) + rounding_guard
+        first_row = ceil((min(a[1], b[1]) - reach) / step - 0.5)
+        last_row = floor((max(a[1], b[1]) + reach) / step - 0.5)
+        for row in range(first_row, last_row + 1):
+            z = (row + 0.5) * step
+            dz = b[1] - a[1]
+            low = max(0, min(1, (z - reach - a[1]) / dz)) if dz else 0
+            high = max(0, min(1, (z + reach - a[1]) / dz)) if dz else 1
+            low_x, high_x = sorted((a[0] + low * (b[0] - a[0]), a[0] + high * (b[0] - a[0])))
+            first_col = ceil((low_x - reach) / step - 0.5)
+            last_col = floor((high_x + reach) / step - 0.5)
+            for col in range(first_col, last_col + 1):
+                candidate_edges.setdefault((col, row), []).append(((a, b), uncertainty))
+
+    estimated = guaranteed = possible = 0
+    for (col, row), nearby in candidate_edges.items():
+        x, z = (col + 0.5) * step, (row + 0.5) * step
+        samples = []
+        for edge, uncertainty in nearby:
+            squared_distance, width, _ = distance_to_segment(x, z, edge)
+            gap = sqrt(squared_distance)
+            margin = width - player_radius - gap
+            samples.append((gap, margin, uncertainty))
+        # Equal distances keep the first road, matching closestBlockoutRoad in the browser.
+        nearest, margin, _ = min(samples, key=lambda sample: sample[0])
+        if nearest > max_clearance + cell_radius + rounding_guard:
+            continue
+        estimated += margin >= 0
+        # Segment distances can each change by at most a cell radius. The picker's nearest
+        # segment may switch within the cell, so consider every segment within two radii.
+        competing = [sample for sample in samples if sample[0] <= nearest + 2 * cell_radius + rounding_guard]
+        guaranteed += all(clearance >= uncertainty for _, clearance, uncertainty in competing)
+        possible += any(clearance >= -uncertainty for _, clearance, uncertainty in competing)
+
+    square_meters = step ** 2
+    assert guaranteed <= estimated <= possible
+    return tuple(count * square_meters for count in (estimated, guaranteed, possible))
+
+
+if "--measure-area" in sys.argv:
+    capsule = [[0, 0, 2.3, 0], [0, 20, 2.3, 0]]
+    single = measure_walkable_area({"road": capsule}, 0.3, 0.5)
+    duplicate = measure_walkable_area({"road": capsule, "overlap": capsule}, 0.3, 0.5)
+    assert single == duplicate and single[1] <= 80 + 2 * tau <= single[2]
+    for step in (1, 0.5):
+        estimate, lower, upper = measure_walkable_area(DATA["sections"], DATA["playerRadiusM"], step)
+        print(f"{step:g} m grid: {estimate:,.2f} m^2 (conservative interval {lower:,.2f} to {upper:,.2f} m^2)")
+    sys.exit(0)
 
 import bpy
 from mathutils import Vector
 
-ROOT = Path(__file__).resolve().parents[2]
-DATA = json.loads((ROOT / "src/data/world/world-blockout.json").read_text(encoding="utf-8"))
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
 scene.unit_settings.system = "METRIC"
@@ -45,15 +118,6 @@ def box(name, location, size, mat, parent):
     obj = mesh(name, vertices, faces, [mat])
     obj.parent = parent
     return obj
-
-
-def distance_to_segment(x, y, edge):
-    ax, ay, aw, ah = edge[0]
-    bx, by, bw, bh = edge[1]
-    dx, dy = bx - ax, by - ay
-    along = max(0, min(1, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)))
-    distance = (x - ax - along * dx) ** 2 + (y - ay - along * dy) ** 2
-    return distance, aw + (bw - aw) * along, ah + (bh - ah) * along
 
 
 colors = {
