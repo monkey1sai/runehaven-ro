@@ -6,6 +6,7 @@ from random import Random
 import sys
 
 import bpy
+import numpy as np
 from mathutils import Matrix, Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -15,6 +16,55 @@ from build_harbor import (SOURCE, batch, box, export_glb, limb, material, mesh, 
 # Positions match the game's road profile, with Blender Y corresponding to world Z.
 CENTER = ((4, 0), (24, 0), (38, 12), (68, 12))
 WIDTH = ((4, 0.95), (6, 0.95), (9, 2.2), (18, 2.2), (24, 3.5), (68, 3.5))
+
+
+def route_surfaces():
+    size = 256
+    rng = np.random.default_rng(232)
+    frequencies = np.fft.fftfreq(size) * size
+    radius2 = frequencies[:, None] ** 2 + frequencies[None, :] ** 2
+
+    def period_noise(detail):
+        spectrum = np.fft.fft2(rng.standard_normal((size, size)))
+        field = np.fft.ifft2(spectrum * np.exp(-radius2 / (2 * detail**2))).real
+        return np.tanh((field - field.mean()) / field.std())
+
+    def embed(name, channels, normal=False):
+        image = bpy.data.images.new(name, size, size, alpha=False)
+        if normal:
+            image.colorspace_settings.name = "Non-Color"
+        pixels = np.ones((size, size, 4), dtype=np.float32)
+        pixels[:, :, :3] = np.clip(np.stack(channels, axis=-1), 0, 1)
+        image.pixels.foreach_set(pixels.ravel())
+        image.pack()
+        return image
+
+    def surface(name, colors, height, strength):
+        du = np.roll(height, 1, 1) - np.roll(height, -1, 1)
+        dv = np.roll(height, 1, 0) - np.roll(height, -1, 0)
+        length = np.sqrt(1 + du**2 + dv**2)
+        return (embed(name + " pigment", colors),
+                embed(name + " relief", (0.5 + 0.5 * du / length, 0.5 + 0.5 * dv / length,
+                                        0.5 + 0.5 / length), normal=True),
+                strength)
+
+    earth = period_noise(6)
+    sand = period_noise(37)
+    pebble = np.clip((period_noise(23) + 0.28 * sand - 0.71) * 2.0, 0, 1)
+    turf = period_noise(9)
+    thatch = period_noise(41)
+    return (
+        surface("Mill track earth and gravel",
+                (0.88 + 0.036 * earth + 0.13 * pebble + 0.022 * sand,
+                 0.87 + 0.038 * earth + 0.15 * pebble + 0.021 * sand,
+                 0.85 + 0.043 * earth + 0.18 * pebble + 0.019 * sand),
+                0.27 * pebble + 0.07 * sand + 0.15 * earth, 0.24),
+        surface("River meadow turf",
+                (0.90 + 0.041 * turf + 0.028 * thatch,
+                 0.91 + 0.025 * turf + 0.021 * thatch,
+                 0.86 - 0.022 * turf + 0.018 * thatch),
+                0.19 * turf + 0.068 * thatch, 0.22),
+    )
 
 
 def profile(knots, y):
@@ -48,7 +98,7 @@ def apply_road_tones(name, vertices, faces, tones, materials, slots):
     obj = mesh(name, vertices, faces, materials)
     for face, slot in zip(obj.data.polygons, slots):
         face.material_index = slot
-    projected_uv(obj, (1.6, 1.6))
+    projected_uv(obj, (2.3, 2.7) if name == "Road_MillTrack" else (1.6, 1.6))
     return tinted(obj, "Road pigment", tones)
 
 
@@ -191,7 +241,7 @@ def banks(ground, slope, cliff):
         for face in bank.data.polygons:
             face.use_smooth = True
             face.material_index = 2 if face.center.z < -0.22 else int((face.index % (cols - 1)) >= 5)
-        projected_uv(bank, (5.2, 5.2))
+        projected_uv(bank, (4.9, 4.1))
         tinted(bank, "Shore pigment", colors)
 
 
@@ -330,6 +380,7 @@ def vegetation(rng, bark, foliage, grass, stone):
     projected_uv(bpy.data.objects["Shore_RiverStones"], (0.81, 0.81))
     reeds = mesh("Shore_Grasses", blades, faces, [grass])
     grass.use_backface_culling = False
+    projected_uv(reeds, (1.3, 1.7))
     tinted(reeds, "Shore pigment", colors)
 
 
@@ -382,6 +433,7 @@ def main():
     bpy.context.view_layer.active_layer_collection = layer.children[collection.name]
     rng = Random(156)
     surfaces = stage_surfaces()
+    gravel, meadow = route_surfaces()
 
     stones = [material(name, color) for name, color in (
         ("Damp causeway joints", (0.18, 0.165, 0.131)),
@@ -406,12 +458,14 @@ def main():
     metal = material("Tarnished bridge hardware", (0.096, 0.105, 0.084), 0.53, 0.61)
     ripple = material("Mill race silver glints", (0.107, 0.317, 0.335), 0.56)
     water = material("Harbor tidal water extension", (0.055, 0.218, 0.254), 0.29)
-    for mat in (*stones, earth):
+    for mat in stones:
         stage_material(mat, surfaces["stone"], "Road pigment")
+    stage_material(earth, gravel, "Road pigment")
     for mat in timber:
         stage_material(mat, surfaces["wood"], "Road pigment")
-    for mat in (soil, slope, cliff, far, grass):
-        stage_material(mat, surfaces["stone"], "Shore pigment")
+    for mat in (soil, slope, far, grass):
+        stage_material(mat, meadow, "Shore pigment")
+    stage_material(cliff, gravel, "Shore pigment")
     for mat in foliage:
         stage_material(mat, surfaces["stone"], "Leaf pigment")
     for mat in (rail, bark):
