@@ -11,7 +11,7 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_harbor import REPO, RUNTIME, SOURCE, batch, box, limb, material, mesh, shape
+from build_harbor import RUNTIME, SOURCE, batch, box, limb, material, mesh, shape
 
 
 # Body width, height multiplier, fabric, accent, complexion and hair.
@@ -270,8 +270,8 @@ def weapon(kind, m, grip, alternate):
     for raised in (-0.077, 0.076):
         objs.append(rod("Grip collar", m["brass"], (x, y, z + raised), (x, y, z + raised + 0.015), 0.029))
 
-    def silhouette(label, mat, points, thickness=0.034):
-        return relief(label, m[mat], [(x + a, z + b) for a, b in points], y - thickness / 2, y + thickness / 2)
+    def silhouette(label, mat, points, thickness=0.034, bevel=0.006):
+        return relief(label, m[mat], [(x + a, z + b) for a, b in points], y - thickness / 2, y + thickness / 2, bevel)
 
     if kind == "barbarian":
         blade = [(-0.015, 0.38), (-0.142, 0.38), (-0.252, 0.34), (-0.266, 0.47), (-0.232, 0.579),
@@ -280,9 +280,12 @@ def weapon(kind, m, grip, alternate):
             blade = [(-0.032, 0.350), (-0.167, 0.318), (-0.275, 0.368), (-0.294, 0.465), (-0.261, 0.590),
                      (-0.204, 0.635), (-0.148, 0.542), (-0.021, 0.511), (0.064, 0.574), (0.085, 0.433)]
         objs.append(silhouette("Forged axe bit", "iron", blade, 0.05))
+        edge = blade[2:6] if alternate else blade[2:5]
+        edge_bevel = [(vx + .030, vz) for vx, vz in reversed(edge)]
+        edge_bevel[0] = (edge_bevel[0][0], edge_bevel[0][1] - .023)
+        edge_bevel[-1] = (edge_bevel[-1][0], edge_bevel[-1][1] + .017)
         objs.append(silhouette("Ground axe cutting edge", "fire" if alternate else "silver",
-                               [blade[i] for i in range(2, 6)] +
-                               [(blade[i][0] + 0.033, blade[i][1] - 0.008) for i in reversed(range(2, 6))], 0.054))
+                               edge + edge_bevel, 0.061, bevel=0.0015))
         for n in range(3):
             objs.append(oval("Raised peened rivet", m["brass"], (x - 0.047 - n * 0.043, y - 0.029, z + 0.454), (0.010, 0.009, 0.010)))
     elif kind in ("paladin", "assassin"):
@@ -359,9 +362,6 @@ def offhand(kind, m, grip):
                    y-.050,y-.012),
             box("Left dagger guard", m["brass"], (x, y-.03, z-.12), (.095, .035, .023), .008),
         ])
-    elif kind == "necromancer":
-        # Belt talisman stays out of the open casting hand.
-        return
     for obj in objs:
         parent(obj, grip)
 
@@ -448,38 +448,85 @@ def torso_model(kind, m, pivot, width, height):
         parent(obj, pivot)
 
 
+def mantle_model(kind, m, body, width, height):
+    if kind == "assassin":
+        return None
+    cape = joint("Mantle", (0, 0, 1.246 * height), body)
+    hem = {"barbarian": 1.00, "necromancer": 0.48, "paladin": 0.64, "druid": 0.75}[kind]
+    rows = (
+        (1.259, 0.153, 0.110, 0.007), (1.212, 0.204, 0.146, 0.013),
+        (1.146, 0.199, 0.166, 0.020), (1.081, 0.195, 0.184, 0.029),
+        ((1.08 + hem) / 2, 0.219, 0.196, 0.035), (hem, 0.246, 0.203, 0.043),
+    )
+    columns = 25
+    verts = []
+    for index, (z, size, depth, folds) in enumerate(rows):
+        for column in range(columns):
+            u = column / (columns - 1)
+            angle = 0.12 + u * 1.31 if kind == "barbarian" else (u - .5) * 2.3
+            ripples = cos(angle * 9) * folds
+            edge = 0
+            if index >= len(rows) - 2:
+                if kind == "barbarian":
+                    edge = 0.045 * sin(u * 49) + 0.074 * cos(u * 19) + u * .11
+                elif kind == "necromancer":
+                    edge = max(0, 1 - abs(u - .5) * 11) * .24
+                elif kind == "druid":
+                    edge = 0.045 * cos(u * 6 * pi)
+                edge *= 1 if index == len(rows) - 1 else .30
+            verts.append(((size + ripples) * sin(angle) * width, 0.022 + (depth + ripples) * cos(angle),
+                          (z + edge) * height))
+    faces = [(a, a + columns, a + columns + 1, a + 1)
+             for i in range(len(rows) - 1) for a in range(i * columns, (i + 1) * columns - 1)]
+    name = "Uneven shoulder hide" if kind == "barbarian" else "Gathered mantle"
+    surface = m["welt"] if kind == "barbarian" else m["fabric"]
+    binding = m["leather"] if kind == "barbarian" else m["accent"]
+    cloth = parent(smooth(mesh(name, verts, faces, [surface, binding])), cape)
+    for face in list(cloth.data.polygons)[-columns + 1:]:
+        face.material_index = 1
+    seam = cloth.modifiers.new("Double-sided fabric hem", "SOLIDIFY")
+    seam.thickness = 0.007
+    return cape
+
+
 def idle_pose(t):
     breathe = sin(t * 2 * pi)
     return {"body": (1.5 * breathe, 1.2 * breathe, 1.3 * breathe),
             "armR": (1.9 * breathe, 0, 0), "armL": (-1.9 * breathe, 0, 0),
-            "head": (1.7 * breathe, 0, -1.8 * breathe)}
+            "head": (1.7 * breathe, 0, -1.8 * breathe),
+            "mantle": (0.0, 1.9 * breathe, 1.1 * breathe)}
 
 
 def run_pose(t):
     stride = sin(t * 2 * pi)
-    pose = {"body": (-7 + 1.9 * cos(t * 4 * pi), 4 * stride, 4 * stride),
-            "head": (3, -2 * stride, -3 * stride)}
+    pose = {"body": (7 + 1.9 * cos(t * 4 * pi), 4 * stride, 4 * stride),
+            "head": (-3, -2 * stride, -3 * stride),
+            "mantle": (12 + 3 * cos(t * 4 * pi), 4 * stride, 2 * stride)}
     for side, step in (("R", stride), ("L", -stride)):
         pose[f"thigh{side}"] = (-37 * step, 0, 0)
-        pose[f"shin{side}"] = (-8 - 47 * max(0, -step), 0, 0)
-        pose[f"foot{side}"] = (12 * step, 0, 0)
-        pose[f"arm{side}"] = (26 * step - 7, 0, 0)
-        pose[f"fore{side}"] = (16 + 29 * max(0, step), 0, 0)
-        pose[f"grip{side}"] = (-11 * step, 0, 0)
+        pose[f"shin{side}"] = (48 * max(0, -step), 0, 0)
+        pose[f"foot{side}"] = (-14 * step, 0, 0)
+        pose[f"arm{side}"] = (26 * step - 6, 0, 0)
+        pose[f"fore{side}"] = (-25 - 20 * max(0, -step), 0, 0)
+        pose[f"grip{side}"] = (18 - 8 * step, 0, 0)
     return pose
 
 
 def attack_poses(kind):
     if kind in ("necromancer", "druid"):
-        prepare = {"body": (4, -8, 9), "armR": (18, -13, -7), "foreR": (34, 2, -8),
-                   "gripR": (-8, -12, 2), "armL": (30, 7, 8), "foreL": (22, 0, 6), "head": (3, 0, -5)}
-        impact = {"body": (-9, 4, -8), "armR": (63, -9, -5), "foreR": (33, -3, 6), "gripR": (-32, 10, 4),
-                  "armL": (65, 13, -14), "foreL": (12, 0, 7), "head": (-12, 0, 4), "thighL": (9, 0, 0)}
+        prepare = {"body": (-3, -6, -7), "armR": (-20, 18, -7), "foreR": (-30, 2, -8),
+                   "gripR": (42, -12, 2), "armL": (-30, -17, 8), "foreL": (-22, 0, 6),
+                   "head": (-3, 0, 4), "mantle": (9, 3, -4)}
+        impact = {"body": (10, 4, -5), "armR": (-62, 13, -5), "foreR": (-23, -3, 6), "gripR": (94, 10, 4),
+                  "armL": (-70, -16, -14), "foreL": (-12, 0, 7), "head": (-8, 0, 4),
+                  "thighL": (-10, 0, 0), "mantle": (9, -4, 6)}
     else:
-        prepare = {"body": (-6, -14, -33), "armR": (53, -64, -21), "foreR": (43, 0, -6),
-                   "gripR": (-13, 3, -11), "armL": (28, 8, 5), "foreL": (28, 0, 9), "head": (8, 0, 16)}
-        impact = {"body": (-14, 7, 40), "armR": (81, 22, 46), "foreR": (12, -15, 6), "gripR": (-16, 5, 14),
-                  "armL": (33, 10, -16), "foreL": (30, 0, 9), "head": (3, 0, -16), "thighL": (11, 0, 0)}
+        prepare = {"body": (-6, -9, -40), "armR": (-36, 60, -19), "foreR": (-46, -4, -6),
+                   "gripR": (61, -15, -18), "armL": (-23, -11, 5), "foreL": (-25, 0, 9),
+                   "head": (8, 0, 16), "mantle": (6, 6, -15)}
+        impact = {"body": (15, 7, 31), "armR": (-78, 24, 8), "foreR": (-15, -7, 6), "gripR": (62, 24, 17),
+                  "armL": (-24, -10, -16), "foreL": (-32, 0, 9), "head": (-8, 0, -19),
+                  "thighL": (-8, 0, 0), "mantle": (22, -2, 17)}
     follow = {joint_name: tuple(axis * 0.43 for axis in rotation) for joint_name, rotation in impact.items()}
     return [(1, {}), (9, prepare), (15, impact), (20, follow), (31, {})]
 
@@ -496,8 +543,6 @@ def add_tracks(kind, joints):
     for role, obj in joints.items():
         data = obj.animation_data_create()
         for clip, keys in clips.items():
-            if not any(role in pose for _, pose in keys):
-                continue
             data.action = None
             for frame, pose in keys:
                 obj.rotation_euler = tuple(radians(degrees) for degrees in pose.get(role, (0, 0, 0)))
@@ -524,6 +569,9 @@ def model(kind):
     torso_model(kind, m, body, width, height)
     joints = limbs_model(kind, m, body, root, width, height)
     joints["head"] = head
+    mantle = mantle_model(kind, m, body, width, height)
+    if mantle:
+        joints["mantle"] = mantle
     weapon(kind, m, joints["gripR"], False)
     weapon(kind, m, joints["gripR"], True)
     offhand(kind, m, joints["gripL"])
@@ -546,13 +594,17 @@ def validate_glb(filepath):
         assert any("mesh" in data["nodes"][i] for i in nodes[gear]["children"]), (filepath, gear)
     tracks = {entry["name"]: entry for entry in data["animations"]}
     assert set(tracks) == {"Idle", "Run", "Action", "Hit"}, (filepath, set(tracks))
+    animated_joints = {"Torso", "Head"} | {f"{part}_{side}"
+                       for side in "RL" for part in ("Shoulder", "Elbow", "Grip", "Hip", "Knee", "Boot")}
+    if "Mantle" in nodes:
+        animated_joints.add("Mantle")
     for clip, entry in tracks.items():
-        node_names = {data["nodes"][channel["target"]["node"]]["name"] for channel in entry["channels"]}
-        assert len(node_names) >= 4, (filepath, clip, node_names)
-        if clip in ("Run", "Action"):
-            assert "Grip_R" in node_names, (filepath, clip, node_names)
+        node_names = {data["nodes"][channel["target"]["node"]]["name"] for channel in entry["channels"]
+                      if channel["target"]["path"] == "rotation"}
+        assert node_names == animated_joints, (filepath, clip, node_names ^ animated_joints)
+    counts = ", ".join(f"{name} ({len(clip['channels'])} channels)" for name, clip in tracks.items())
     print(f'{filepath.name}: {filepath.stat().st_size:,} bytes, {len(nodes)} nodes, '
-          f'clips {", ".join(f"{name} ({len(clip["channels"])} channels)" for name, clip in tracks.items())}')
+          f'clips {counts}')
 
 
 def export_hero(kind, root, label_by_object):
@@ -572,6 +624,7 @@ def export_hero(kind, root, label_by_object):
         obj.select_set(True)
     bpy.ops.export_scene.gltf(filepath=str(path), export_format="GLB", use_selection=True,
                              export_apply=True, export_animation_mode="NLA_TRACKS",
+                             export_optimize_animation_keep_anim_object=True,
                              export_frame_range=False, export_cameras=False, export_lights=False)
     validate_glb(path)
     for obj in (root, *root.children_recursive):
@@ -600,11 +653,23 @@ def main():
                 original.objects.unlink(obj)
             collection.objects.link(obj)
         root.location.x = (index - 2) * 1.25
+        for obj in root.children_recursive:
+            if obj.name.endswith("_Gear_alternate"):
+                for child in obj.children:
+                    child.hide_set(True)
+            if obj.animation_data:
+                for track in obj.animation_data.nla_tracks:
+                    track.mute = track.name != "Idle"
     scene.frame_set(1)
     bpy.context.preferences.filepaths.save_version = 0
     master_path = str(SOURCE / "heroes.blend")
     bpy.ops.wm.save_as_mainfile(filepath=master_path, compress=True)
     for kind, root in roots.items():
+        for obj in root.children_recursive:
+            obj.hide_set(False)
+            if obj.animation_data:
+                for track in obj.animation_data.nla_tracks:
+                    track.mute = False
         export_hero(kind, root, labels)
     if args.preview:
         bpy.ops.wm.open_mainfile(filepath=master_path)
