@@ -1,180 +1,31 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>仙境傳說 RO 單機版基礎底座 — Ragnarok Single-Player Foundation</title>
-    <link rel="stylesheet" href="/src/ui/ro-theme.css" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#142523">
+    <title>Runehaven · 符文港</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/src/ui/harbor.css">
   </head>
   <body>
-    <div id="ro-app">
-      <!-- 頂部 RO 經典 Basic Info 與區域狀態列 -->
-      <header id="ro-topbar" class="ro-window">
-        <div class="ro-titlebar">
-          <span class="ro-title-dot"></span>
-          <span class="ro-title-text">BASIC INFORMATION — 仙境傳說 RO 單機核心底座 v1.0</span>
-          <span id="ro-map-indicator" class="ro-badge">普隆德拉王都 (prt_city)</span>
-        </div>
-        <div class="ro-topbar-body">
-          <div class="ro-char-identity">
-            <div id="hud-job-badge" class="ro-job-icon">初</div>
-            <div>
-              <div class="ro-char-name-row">
-                <span id="hud-char-name">初心者阿凱</span>
-                <span id="hud-job-name" class="ro-job-tag">Novice (初心者)</span>
-              </div>
-              <div class="ro-lv-row">
-                <span>Base Lv. <b id="hud-base-lv">1</b></span>
-                <div class="ro-mini-bar"><div id="hud-base-exp-bar" class="ro-bar-fill exp"></div></div>
-                <span>Job Lv. <b id="hud-job-lv">1</b></span>
-                <div class="ro-mini-bar"><div id="hud-job-exp-bar" class="ro-bar-fill job"></div></div>
-              </div>
-            </div>
-          </div>
-
-          <div class="ro-bars-group">
-            <div class="ro-bar-row">
-              <span class="ro-bar-label">HP</span>
-              <div class="ro-progress"><div id="hud-hp-bar" class="ro-progress-fill hp"></div></div>
-              <span id="hud-hp-text" class="ro-bar-val">40 / 40</span>
-            </div>
-            <div class="ro-bar-row">
-              <span class="ro-bar-label">SP</span>
-              <div class="ro-progress"><div id="hud-sp-bar" class="ro-progress-fill sp"></div></div>
-              <span id="hud-sp-text" class="ro-bar-val">11 / 11</span>
-            </div>
-          </div>
-
-          <div class="ro-quick-stats">
-            <div><span>Zeny:</span> <b id="hud-zeny">1,500</b> z</div>
-            <div><span>ATK:</span> <b id="hud-atk">12 + 0</b></div>
-            <div><span>MATK:</span> <b id="hud-matk">2 ~ 2</b></div>
-            <div><span>HIT/FLEE:</span> <b id="hud-hit-flee">177 / 102</b></div>
-            <div><span>CRI/ASPD:</span> <b id="hud-cri-aspd">1% / 156</b></div>
-          </div>
-
-          <div class="ro-window-toggles">
-            <a class="ro-btn" href="/combat.html">戰鬥灰盒</a>
-            <a class="ro-btn" href="/duel.html">雙職業攻防對練</a>
-            <a class="ro-btn" href="/source-study.html">來源規則沙盒</a>
-            <button class="ro-btn" data-toggle-panel="panel-stats" title="Alt+A 素質配點">素質 (Alt+A)</button>
-            <button class="ro-btn" data-toggle-panel="panel-skills" title="Alt+S 技能樹">技能 (Alt+S)</button>
-            <button class="ro-btn" data-toggle-panel="panel-equip" title="Alt+Q 裝備與插卡">裝備/插卡 (Alt+Q)</button>
-            <button class="ro-btn" data-toggle-panel="panel-quest" title="Alt+U 劇本與轉職指引">轉職/地圖 (Alt+U)</button>
-            <button class="ro-btn gold" data-toggle-panel="panel-sandbox" title="開發者底座測試沙盒">🛠️ 底座沙盒</button>
-            <button id="btn-audio-toggle" class="ro-btn" title="音效與背景音樂開關">🔊 音訊: 開</button>
-          </div>
-        </div>
+    <main class="harbor">
+      <header class="ribbon">
+        <span class="wordmark" lang="en">Runehaven</span>
+        <span class="divider" aria-hidden="true"></span>
+        <h1 id="place">符文港 <span>／</span> 城門練習庭</h1>
+        <button type="button" id="language" aria-label="Switch to English" lang="en">English</button>
       </header>
-
-      <!-- 中央遊戲主舞台與浮動 RO 視窗層 -->
-      <main id="ro-stage">
-        <canvas id="game-canvas" width="1280" height="720"></canvas>
-
-        <!-- 左側浮動視窗：六大素質與衍生數值 (Status Window) -->
-        <section id="panel-stats" class="ro-window ro-floating-panel" style="left: 16px; top: 14px; width: 350px;">
-          <div class="ro-titlebar">
-            <span class="ro-title-dot"></span>
-            <span class="ro-title-text">STATUS — 六大素質與 RO 公式面板</span>
-            <button class="ro-close-btn" data-close-panel="panel-stats">×</button>
-          </div>
-          <div class="ro-panel-content">
-            <div class="ro-stat-points-banner">
-              剩餘素質點數 (Status Points): <b id="stat-points-left">48</b>
-            </div>
-            <div id="stat-rows-container" class="ro-stat-list"></div>
-            <hr class="ro-divider" />
-            <div id="derived-stats-container" class="ro-derived-grid"></div>
-          </div>
-        </section>
-
-        <!-- 左下浮動視窗：職業技能樹 (Skill Tree Window) -->
-        <section id="panel-skills" class="ro-window ro-floating-panel hidden" style="left: 380px; top: 14px; width: 390px;">
-          <div class="ro-titlebar">
-            <span class="ro-title-dot"></span>
-            <span class="ro-title-text">SKILL TREE — 職業技能與快捷配置</span>
-            <button class="ro-close-btn" data-close-panel="panel-skills">×</button>
-          </div>
-          <div class="ro-panel-content">
-            <div class="ro-stat-points-banner">
-              剩餘技能點數 (Skill Points): <b id="skill-points-left">0</b>
-              <span class="ro-hint-text">（點擊「設為快捷」或按 1~6 施放）</span>
-            </div>
-            <div id="skill-list-container" class="ro-skill-list"></div>
-          </div>
-        </section>
-
-        <!-- 右側浮動視窗：裝備精煉與卡片插槽系統 (Equipment & Card Slots) -->
-        <section id="panel-equip" class="ro-window ro-floating-panel" style="right: 16px; top: 14px; width: 410px;">
-          <div class="ro-titlebar">
-            <span class="ro-title-dot"></span>
-            <span class="ro-title-text">EQUIPMENT & CARDS — 裝備精煉與卡片鑲嵌</span>
-            <button class="ro-close-btn" data-close-panel="panel-equip">×</button>
-          </div>
-          <div class="ro-panel-content">
-            <div id="equipped-slots-container" class="ro-equip-slots"></div>
-            <hr class="ro-divider" />
-            <div class="ro-sub-header">🎒 背包武器防具 (點擊穿戴 / 精煉)</div>
-            <div id="inventory-equips-container" class="ro-inv-list"></div>
-            <hr class="ro-divider" />
-            <div class="ro-sub-header">🃏 魔物卡片收藏 (點擊鑲嵌至當前武器/防具插槽)</div>
-            <div id="inventory-cards-container" class="ro-card-list"></div>
-          </div>
-        </section>
-
-        <!-- 轉職任務與世界地圖快速傳送面板 -->
-        <section id="panel-quest" class="ro-window ro-floating-panel hidden" style="left: 380px; top: 60px; width: 420px;">
-          <div class="ro-titlebar">
-            <span class="ro-title-dot"></span>
-            <span class="ro-title-text">WORLD & JOB QUESTS — 普隆德拉 / 斐揚 / 迷藏森林</span>
-            <button class="ro-close-btn" data-close-panel="panel-quest">×</button>
-          </div>
-          <div class="ro-panel-content" id="quest-panel-body"></div>
-        </section>
-
-        <!-- 開發者底座沙盒控制台 (RO Foundation Sandbox) -->
-        <section id="panel-sandbox" class="ro-window ro-floating-panel hidden" style="right: 440px; top: 14px; width: 370px;">
-          <div class="ro-titlebar">
-            <span class="ro-title-dot"></span>
-            <span class="ro-title-text">🛠️ RO FOUNDATION SANDBOX — 底座測試工具</span>
-            <button class="ro-close-btn" data-close-panel="panel-sandbox">×</button>
-          </div>
-          <div class="ro-panel-content" id="sandbox-panel-body"></div>
-        </section>
-
-        <!-- NPC 劇本與轉職對話視窗 (Modal Dialogue) -->
-        <section id="npc-dialogue-modal" class="ro-window ro-dialogue-box hidden">
-          <div class="ro-titlebar">
-            <span class="ro-title-dot"></span>
-            <span id="dlg-speaker-title" class="ro-title-text">NPC DIALOGUE</span>
-            <button class="ro-close-btn" id="dlg-close-btn">×</button>
-          </div>
-          <div class="ro-dialogue-body">
-            <div class="ro-portrait-frame">
-              <img id="dlg-portrait-img" src="/assets/illustrations/portraits/kafra_portrait.png" alt="NPC Portrait" onerror="this.style.display='none'" />
-              <div id="dlg-portrait-fallback" class="ro-portrait-fallback">NPC</div>
-            </div>
-            <div class="ro-dialogue-main">
-              <div id="dlg-speaker-name" class="ro-speaker-name">卡普拉服務人員</div>
-              <div id="dlg-text" class="ro-dialogue-text"></div>
-              <div id="dlg-choices" class="ro-dialogue-choices"></div>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      <!-- 底部：技能快捷列 (Hotkey Bar 1~6) 與即時戰鬥公式紀錄 (Combat Log) -->
-      <footer id="ro-bottombar">
-        <div id="ro-hotkeys" class="ro-window ro-hotkey-bar"></div>
-        <div class="ro-window ro-combat-log-wrap">
-          <div class="ro-titlebar compact">
-            <span class="ro-title-dot"></span>
-            <span class="ro-title-text">SYSTEM & COMBAT LOG — 戰鬥公式與劇本訊息 (WASD/點擊移動 | 點擊魔物普攻 | 1~6 施放技能 | E 與鄰近NPC對話)</span>
-          </div>
-          <div id="ro-combat-log" class="ro-combat-log"></div>
-        </div>
+      <section class="viewport" aria-labelledby="place">
+        <canvas id="world" tabindex="0" aria-label="城門練習庭 3D 遊戲畫面" aria-describedby="controls"></canvas>
+        <div id="load-error" hidden><p id="error-detail"></p><button id="retry" type="button">重新載入</button></div>
+      </section>
+      <footer class="controls">
+        <output id="status" data-mode="loading" aria-live="polite">正在進入練習庭…</output>
+        <p id="controls"><kbd>WASD</kbd> 移動 <span>·</span> 點地面前往 <span>·</span> 點木人選取</p>
+        <a id="legacy" href="./foundation.html">舊版研究場</a>
       </footer>
-    </div>
-    <script type="module" src="/src/main.ts"></script>
+    </main>
+    <script type="module" src="/src/harbor.ts"></script>
   </body>
 </html>

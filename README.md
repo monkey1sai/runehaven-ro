@@ -1,6 +1,10 @@
 # Runehaven RO — 盧恩棲地
 
-## 五職業首版與 Unreal 正式入口
+## 符文港 WebGL 2 試玩入口
+
+執行下方啟動指令後，首頁會開啟符文港的城門練習庭。點木人選取、點地面行走，或以 WASD 移動。右上角可切換繁體中文與英文。這版先接入 Blender 原始模型與操作；首段地圖、五職建角和成長流程的製作順序見[城門到渡口計畫](docs/superpowers/plans/2026-12-03-harbor-blender-assets.md)。
+
+## 既有 Unreal 五職業試玩
 
 在 Unreal 開啟 `unreal/Runehaven/Runehaven.uproject` 並執行預設 ForestEdge 地圖，即可從五個角色槽建角或續玩。進營地後按 F3 挑戰第一區荊背獸，首勝取得探索經驗與指環，按 E 穿戴。關閉重開後再選相同職業即可繼續。
 
@@ -23,7 +27,7 @@ npm ci
 npm run dev
 ```
 
-開啟 http://localhost:5173 。目前支援六大一轉、素質面板、技能、裝備插卡與底座沙盒；畫面、美術、音效、60fps及通關須依實際情境分別驗收。
+開啟 http://localhost:5173 進入練習庭。首頁下方的「舊版研究場」會開啟 `/foundation.html`，可使用既有六大一轉、素質面板、技能、裝備插卡與底座沙盒。
 
 ## 驗證與來源
 
