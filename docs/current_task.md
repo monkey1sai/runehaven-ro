@@ -1,6 +1,8 @@
 # 目前工作：瀏覽器 3D 世界首版設計（2026-12-03）
 
-玩家要求改以 Blender MCP 重製場景、角色與技能特效，轉離 Unreal，以主城出發至 Base 20 的《魔獸世界》式旅程為地圖尺度。依採用建議的授權，設計選擇共同主線、中段分流、TypeScript＋Babylon.js 的 WebGL 2 入口。規模量測方法、五職範圍、視效與操作驗收已集中在[世界設計稿](superpowers/specs/2026-12-03-web-world-1-to-20-design.md)。目前是設計審閱階段，核定後進入實作規劃。
+補充要求已寫入設計稿：從白盒開始，全部可見場景元件、角色與配件都須經 Blender 構建並可回溯到母檔。可先產圖再建模、修飾，也可重用 D:\mmo-asset-pipeline 的合適資產或在其工作區委派獨立製作。已盤點首段候選，遊戲端相容性在接入後另驗。
+
+玩家要求改以 Blender MCP 重製場景、角色與技能特效，轉離 Unreal，以主城出發至 Base 20 的《魔獸世界》式旅程為地圖尺度。依採用建議的授權，設計選擇共同主線、中段分流、TypeScript＋Babylon.js 的 WebGL 2 入口。規模量測方法、五職範圍、視效與操作驗收已集中在[世界設計稿](superpowers/specs/2026-12-03-web-world-1-to-20-design.md)。[城門至渡口的 Blender 製作計畫](superpowers/plans/2026-12-03-harbor-blender-assets.md)列出首段的製作與接入順序。實機 Blender 已唯讀辨認環境、劍盾與訓練木人三份母檔的元件；本次尚未匯入新遊戲。
 
 # 前次工作：滑鼠與鍵盤碰到場景障礙物（2026-12-03）
 
