@@ -28,7 +28,7 @@ button, a, input { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: default; }
 .ribbon-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
-.ribbon-actions button, #retry, #close-drawer, .character-practice button {
+.ribbon-actions button, #retry, #close-drawer, #reconnect-character, .character-practice button {
   border: 1px solid #697c6d; border-radius: 4px; padding: 5px 12px;
   background: #233a33; color: #f1eccf;
 }
@@ -111,6 +111,8 @@ kbd { font: 600 11px/1.3 Consolas, monospace; letter-spacing: .04em; border: 1px
 .harbor-layout[data-drawer=open] + .controls .character-practice kbd { display: none; }
 #character-notice { flex-basis: 100%; color: #e5d5a7; font-size: 12px; }
 #character-notice[data-kind=error] { color: #ffd2b0; }
+.harbor[data-read-only] :is(#status, #scale-map, #legacy) { display: none; }
+.harbor[data-read-only] #character-notice { flex-basis: auto; }
 @media (max-width: 620px) {
   .ribbon { gap: 8px; min-height: 44px; flex-wrap: wrap; padding-block: 6px; }
   .wordmark { font-size: 18px; }

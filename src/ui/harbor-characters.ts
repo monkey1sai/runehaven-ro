@@ -14,7 +14,8 @@ const labels = {
     loading: '正在載入角色…', saving: '正在儲存…',
     'model-error': '角色模型載入失敗，請重新選擇。',
     'unavailable': '目前無法存取本機角色檔。',
-    'read-only': '此分頁僅供檢視。請回到原試玩分頁操作。',
+    'read-only': '請回到原試玩分頁。原分頁關閉後，可在此重新連線。',
+    reconnect: '重新連線',
     'invalid-save': '本機角色檔無法讀取。',
     'unsupported-version': '此角色檔需要較新的遊戲版本。',
     'invalid-input': '請輸入最多 20 個字的角色名。',
@@ -29,7 +30,8 @@ const labels = {
     loading: 'Loading character…', saving: 'Saving…',
     'model-error': 'The character model could not load. Choose it again to retry.',
     'unavailable': 'Local character storage is unavailable.',
-    'read-only': 'This tab is read-only. Return to the original game tab to play.',
+    'read-only': 'Return to the original game tab. After closing it, you can reconnect here.',
+    reconnect: 'Reconnect',
     'invalid-save': 'The local character file could not be read.',
     'unsupported-version': 'This character file requires a newer version of the game.',
     'invalid-input': 'Use up to 20 characters for the name.',
@@ -51,16 +53,19 @@ type Panel = 'roster' | 'equipment' | null;
 type ReadResult = Awaited<ReturnType<ReturnType<typeof createHarborCharacterStore>['read']>>;
 
 const gearChoices: readonly HarborGear[] = ['primary', 'alternate'];
+const worldKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'Digit1', 'Digit2']);
 
 export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   const find = <ElementType extends HTMLElement>(id: string) => document.getElementById(id) as ElementType;
   const layout = find<HTMLElement>('harbor-layout');
+  const shell = layout.parentElement!;
   const worldControls = find<HTMLElement>('controls');
   const previewControls = find<HTMLElement>('preview-controls');
   const previewLabel = previewControls.querySelector('span')!;
   const drawer = find<HTMLElement>('character-drawer');
   const heading = find<HTMLElement>('drawer-title');
   const notice = find<HTMLOutputElement>('character-notice');
+  const reconnect = find<HTMLButtonElement>('reconnect-character');
   const panelRoster = find<HTMLFormElement>('character-roster');
   const panelEquipment = find<HTMLElement>('character-equipment');
   const rosterButton = find<HTMLButtonElement>('show-roster');
@@ -92,8 +97,11 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   let loadingModel = false;
   let rendered: string | undefined;
   let previewRequest = 0;
+  let checkingAccess = true;
+  let accessGeneration = 0;
 
   const active = () => result ? activeHarborCharacter(result.roster) : null;
+  const inputBlocked = () => checkingAccess || result?.status === 'read-only';
   const selected = () => result?.roster.characters.find(character => character.job === selectedJob);
   const label = (key: Label) => labels[language][key];
   const storageBlocked = (status: ReadResult['status']) =>
@@ -139,6 +147,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     result = result && storageBlocked(next.status) && !next.roster.characters.length
       ? { ...next, roster: result.roster }
       : next;
+    if (next.status === 'read-only') setPanel(null);
   }
 
   function render() {
@@ -146,30 +155,36 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     const saved = selected();
     const storageWarning = result && storageBlocked(result.status) ? result.status : undefined;
     const drawerOpen = panel !== null;
-    const locked = changing || !result || Boolean(storageWarning) || !actors;
+    const blocked = inputBlocked();
+    const readOnly = storageWarning === 'read-only';
+    const locked = blocked || changing || !result || Boolean(storageWarning) || !actors;
     const expectedView = viewFor(selectedJob, saved?.gear ?? 'primary', true);
-    const canRehearse = Boolean(hero && panel !== 'roster' && !changing && !loadingModel &&
+    const canRehearse = Boolean(hero && !blocked && panel !== 'roster' && !changing && !loadingModel &&
       rendered === viewFor(hero.job, hero.gear, panel === 'equipment'));
     layout.dataset.drawer = drawerOpen ? 'open' : 'closed';
-    worldControls.hidden = drawerOpen;
-    previewControls.hidden = !drawerOpen;
+    shell.toggleAttribute('data-read-only', readOnly);
+    canvas.inert = blocked;
+    worldControls.hidden = blocked || drawerOpen;
+    previewControls.hidden = blocked || !drawerOpen;
     previewLabel.textContent = label('previewControls');
-    canvas.setAttribute('aria-describedby', drawerOpen ? 'preview-controls' : 'controls');
+    canvas.setAttribute('aria-describedby', blocked ? 'character-notice' : drawerOpen ? 'preview-controls' : 'controls');
     panelRoster.hidden = panel !== 'roster';
     panelEquipment.hidden = panel !== 'equipment';
     drawer.hidden = !drawerOpen;
     heading.textContent = label(panel === 'equipment' ? 'equipment' : 'choose');
     rosterButton.textContent = label('roster');
-    rosterButton.disabled = changing || !result || !actors || (panel === 'roster' && !hero);
+    rosterButton.hidden = readOnly;
+    rosterButton.disabled = blocked || changing || !result || !actors || (panel === 'roster' && !hero);
     rosterButton.setAttribute('aria-expanded', String(panel === 'roster'));
     equipmentButton.textContent = label('equipment');
-    equipmentButton.disabled = !hero || changing || !actors;
+    equipmentButton.hidden = readOnly;
+    equipmentButton.disabled = blocked || !hero || changing || !actors;
     equipmentButton.setAttribute('aria-expanded', String(panel === 'equipment'));
     closeButton.textContent = label('close');
     closeButton.hidden = !hero;
     closeButton.disabled = changing;
     identity.textContent = hero ? hero.name : '';
-    identity.hidden = !hero;
+    identity.hidden = !hero || readOnly;
     if (hero) identity.title = HARBOR_CLASSES[hero.job].name[language];
 
     for (const {job, button, name, detail} of jobChoices) {
@@ -211,11 +226,16 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
       hitButton.setAttribute('aria-keyshortcuts', '2');
     }
     training.hidden = !canRehearse;
-    const problem = warning ?? storageWarning;
+    actionButton.disabled = !canRehearse;
+    hitButton.disabled = !canRehearse;
+    const problem = readOnly ? 'read-only' : warning ?? storageWarning;
     const message = problem ?? (changing ? 'saving' : loadingModel || !result ? 'loading' : undefined);
     notice.textContent = message ? label(message) : '';
     notice.dataset.kind = problem ? 'error' : 'status';
     notice.hidden = !message;
+    reconnect.textContent = label('reconnect');
+    reconnect.hidden = !readOnly;
+    reconnect.disabled = checkingAccess;
   }
 
   async function show(job: HarborJob, gear: HarborGear, preview: boolean) {
@@ -252,13 +272,13 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   }
 
   function setPanel(next: Panel) {
-    panel = next;
-    actors?.setPanelOpen(next !== null);
+    panel = inputBlocked() ? null : next;
+    actors?.setPanelOpen(inputBlocked() || panel !== null);
     render();
   }
 
   function changePanel(next: Panel) {
-    if (changing || (next === null && !active())) return;
+    if (inputBlocked() || changing || (next === null && !active())) return;
     warning = undefined;
     if (next === 'roster') {
       selectedJob = active()?.job ?? selectedJob;
@@ -274,11 +294,13 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     if (confirmButton.disabled) return;
     const saved = selected();
     const name = nameField.value.trim() || HARBOR_CLASSES[selectedJob].name[language];
+    const access = accessGeneration;
     changing = true;
     warning = undefined;
     render();
     try {
       const changed = await (saved ? store.select(saved.id) : store.create(selectedJob, name));
+      if (access !== accessGeneration) return;
       acceptChange(changed);
       if (changed.status !== 'ok') {
         await showCurrent();
@@ -286,34 +308,48 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
       }
       setPanel(null);
       canvas.focus({ preventScroll: true });
-      if (!await showCurrent()) setPanel('roster');
+      if (!await showCurrent() && access === accessGeneration) setPanel('roster');
     } finally {
-      changing = false;
-      render();
+      if (access === accessGeneration) {
+        changing = false;
+        render();
+      }
     }
   }
 
   async function equip(gear: HarborGear) {
     const hero = active();
-    if (!hero || !result || storageBlocked(result.status) || changing || loadingModel || hero.gear === gear) return;
+    if (inputBlocked() || !hero || !result || storageBlocked(result.status) || changing || loadingModel || hero.gear === gear) return;
+    const access = accessGeneration;
     changing = true;
     warning = undefined;
     try {
-      if (!await show(hero.job, gear, true)) {
+      const shown = await show(hero.job, gear, true);
+      if (access !== accessGeneration) return;
+      if (!shown) {
         await showCurrent();
         return;
       }
-      acceptChange(await store.equip(gear, hero.id));
+      const changed = await store.equip(gear, hero.id);
+      if (access !== accessGeneration) return;
+      acceptChange(changed);
       await showCurrent();
     } finally {
-      changing = false;
-      render();
+      if (access === accessGeneration) {
+        changing = false;
+        render();
+      }
     }
   }
 
   rosterButton.addEventListener('click', () => changePanel(panel === 'roster' ? null : 'roster'));
   equipmentButton.addEventListener('click', () => changePanel(panel === 'equipment' ? null : 'equipment'));
   closeButton.addEventListener('click', () => changePanel(null));
+  window.addEventListener('keydown', event => {
+    if (!inputBlocked() || event.altKey || event.ctrlKey || event.metaKey || !worldKeys.has(event.code)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, { capture: true });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && panel && !changing && active()) changePanel(null);
   });
@@ -329,23 +365,42 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   actionButton.addEventListener('click', () => { actors?.playAction(); canvas.focus({ preventScroll: true }); });
   hitButton.addEventListener('click', () => { actors?.playHit(); canvas.focus({ preventScroll: true }); });
 
-  void store.read().then(initial => {
-    result = initial;
+  async function refreshAccess() {
+    const access = ++accessGeneration;
+    checkingAccess = true;
+    setPanel(null);
+    const initial = await store.read();
+    if (access !== accessGeneration) return;
+    checkingAccess = false;
+    acceptChange(initial);
     selectedJob = active()?.job ?? selectedJob;
-    warning = initial.status === 'ok' ? undefined : initial.status;
-    const needsCharacter = !active();
-    setPanel(needsCharacter ? 'roster' : null);
-    if (needsCharacter && actors) heading.focus();
+    setPanel(active() ? null : 'roster');
+    if (panel && actors) heading.focus();
     void showCurrent();
+  }
+
+  reconnect.addEventListener('click', () => void refreshAccess());
+  window.addEventListener('pagehide', () => {
+    accessGeneration++;
+    previewRequest++;
+    checkingAccess = true;
+    changing = false;
+    loadingModel = false;
+    rendered = undefined;
+    setPanel(null);
   });
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) void refreshAccess();
+  });
+  void refreshAccess();
 
   return {
     connect(controls: HarborActors) {
       actors = controls;
-      actors.setPanelOpen(panel !== null);
+      actors.setPanelOpen(inputBlocked() || panel !== null);
       if (panel) heading.focus();
       render();
-      if (result) void showCurrent();
+      if (result && !checkingAccess) void showCurrent();
     },
     setLanguage(next: Language) {
       language = next;
