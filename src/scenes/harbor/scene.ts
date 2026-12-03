@@ -208,6 +208,14 @@ export async function startHarbor(
       waypoint = 0;
       approachingEnemy = false;
       select(false);
+    }, target => {
+      const route = harborClickPath(player.position, target);
+      if (!route.length) return;
+      keys.clear();
+      approachingEnemy = false;
+      select(false);
+      path = route;
+      waypoint = 0;
     });
     const updateMotion = () => {
       if (contextLost || document.hidden) return;
@@ -244,7 +252,7 @@ export async function startHarbor(
       zoom = Math.max(0.68, Math.min(1.35, zoom * Math.exp(Math.sign(event.deltaY) * 0.10)));
     }, { ...input, passive: false });
     canvas.addEventListener('click', event => {
-      if (event.button !== 0 || orbitPointer !== undefined || actors.panelOpen) return;
+      if (event.button !== 0 || orbitPointer !== undefined || actors.panelOpen || !actors.travelAllowed) return;
       const rect = canvas.getBoundingClientRect();
       const pick = scene.pick(event.clientX - rect.left, event.clientY - rect.top, mesh =>
         targets.has(mesh) || walkTargets.has(mesh) || mesh.isDescendantOf(actors.enemyMount));
@@ -326,14 +334,14 @@ export async function startHarbor(
     });
 
     function stepMotion(step: number) {
-      if (actors.panelOpen) { walking = false; return; }
+      if (actors.panelOpen || !actors.travelAllowed) { walking = false; return; }
       const position = player.position;
       if (approachingEnemy) {
         const target = actors.enemyMount.position;
-        if (Math.hypot(target.x - position.x, target.z - position.z) < 2.3) {
+        if (Math.hypot(target.x - position.x, target.z - position.z) <= actors.approachRange) {
           approachingEnemy = false;
           path = [];
-          actors.playAction();
+          actors.engageTarget();
         } else if ((nextEnemyPlan -= step) <= 0) {
           nextEnemyPlan = 0.45;
           path = harborClickPath(position, target);
@@ -366,6 +374,7 @@ export async function startHarbor(
       reaction = Math.max(0, reaction - step);
       trainingDummy.rotation.x = Math.sin((0.46 - reaction) * 34) * reaction * 0.28;
       if (walking || oldTilt !== trainingDummy.rotation.x) shadowDirty = true;
+      actors.step(step);
     }
 
     const look = Vector3.Zero();

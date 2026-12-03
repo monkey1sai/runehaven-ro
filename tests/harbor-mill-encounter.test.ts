@@ -1,0 +1,52 @@
+import { expect, it, vi } from 'vitest';
+import type { HarborCharacter } from '../src/scenes/harbor/character-profile';
+import { createMillEncounter, type HarborBattleView } from '../src/scenes/harbor/mill-encounter';
+
+function setup() {
+  const world = {
+    player: { x: 12, z: 42 }, enemy: { x: 12, z: 43 }, companion: { x: 11, z: 42 },
+    panelOpen: () => false, walkTo: vi.fn(), cancelWalk: vi.fn(), rest: vi.fn(),
+    resetEnemy: vi.fn(), chase: vi.fn(), animate: vi.fn(),
+  };
+  const encounter = createMillEncounter(world);
+  let current: HarborBattleView;
+  encounter.watchBattle(update => { current = update; });
+  const read = () => current;
+  const hero: HarborCharacter = { id: 'barbarian', job: 'barbarian', name: '墨', gear: 'primary', wins: 0, ringEquipped: false };
+  encounter.setFighter(hero);
+  return { world, encounter, read, hero };
+}
+
+it('keeps the winning ordinal and damage visible until the reward commits and the player returns', () => {
+  const { encounter, read, hero } = setup();
+  encounter.challenge();
+  for (let tick = 0; tick < 2200 && encounter.phase === 'fighting'; tick++) {
+    encounter.attack();
+    encounter.tick(0.01);
+  }
+  expect(read()).toMatchObject({ phase: 'victory', expectedWins: 0, ownerId: 'barbarian', enemyHp: 0 });
+  expect(read().lastSkillDamage).toBeGreaterThan(0);
+  encounter.restartAtYard();
+  expect(encounter.phase).toBe('victory');
+  encounter.setFighter({ ...hero, wins: 1, ringEquipped: true });
+  expect(read().expectedWins).toBe(0);
+  encounter.restartAtYard();
+  expect(read()).toMatchObject({ phase: 'ready', expectedWins: 1, playerHp: 2259, lastSkillDamage: 0 });
+});
+
+it('forgets an unfinished fight when its owning tab or character releases control', () => {
+  const { encounter, world, read, hero } = setup();
+  encounter.walkToMill();
+  expect(world.walkTo).toHaveBeenCalledTimes(1);
+  encounter.challenge();
+  encounter.attack();
+  encounter.tick(0.1);
+  encounter.setFighter(null);
+  encounter.tick(1);
+  expect(read()).toMatchObject({ phase: 'ready', ownerId: null, expectedWins: 0, lastSkillDamage: 0 });
+  encounter.setFighter(hero);
+  expect(read()).toMatchObject({ phase: 'ready', playerHp: 2257, enemyHp: 610 });
+  encounter.setFighter({ ...hero, job: 'druid', id: 'druid' });
+  encounter.challenge();
+  expect(read()).toMatchObject({ phase: 'ready', job: null });
+});
