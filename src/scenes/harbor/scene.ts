@@ -15,6 +15,7 @@ import { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/loaders/glTF';
 import { soundEngine } from '../../audio/roSoundEngine';
 import { harborAssets } from '../../data/world/harbor-assets';
+import { harborCameraX, harborFieldOfView, harborView } from './framing';
 import { HarborMovementClock, MOVE_SPEED, moveOnGround, reachableGround, type GroundPoint } from './movement';
 
 type HarborState = { mode: 'loading' | 'ready' | 'selected' | 'moving' | 'error'; message?: string };
@@ -42,35 +43,45 @@ export async function startHarbor(
     if (renderer.webGLVersion < 2) throw new Error('WebGL 2');
     const scene = new Scene(renderer);
     scene.skipPointerMovePicking = true;
-    scene.clearColor = new Color4(0.21, 0.34, 0.39, 1);
-    scene.imageProcessingConfiguration.contrast = 1.14;
+    const seaMist = Color3.FromHexString('#c6ccd0');
+    scene.clearColor = new Color4(seaMist.r, seaMist.g, seaMist.b, 1);
+    scene.fogMode = Scene.FOGMODE_LINEAR;
+    scene.fogColor = seaMist;
+    scene.fogStart = 20;
+    scene.fogEnd = 82;
 
-    const camera = new FreeCamera('harbor camera', new Vector3(0, 6.4, -10.3), scene);
-    camera.setTarget(new Vector3(0, 0.85, 0.6));
+    const camera = new FreeCamera('harbor camera', new Vector3(0, harborView.height, harborView.z), scene);
+    camera.setTarget(new Vector3(0, harborView.targetHeight, harborView.targetZ));
     camera.minZ = 0.15;
-    camera.maxZ = 80;
+    camera.maxZ = 200;
     scene.activeCamera = camera;
 
     const skylight = new HemisphericLight('harbor sky', new Vector3(0.12, 1, -0.08), scene);
-    skylight.diffuse = new Color3(0.85, 0.94, 1);
-    skylight.groundColor = new Color3(0.33, 0.28, 0.23);
-    skylight.intensity = 1.28;
+    skylight.diffuse = new Color3(0.78, 0.89, 1);
+    skylight.groundColor = new Color3(0.36, 0.28, 0.24);
+    skylight.intensity = 0.78;
 
-    const sun = new DirectionalLight('harbor sun', new Vector3(0.45, -1, 0.62), scene);
-    sun.position = new Vector3(-5.4, 12, -7.44);
-    sun.diffuse = new Color3(1, 0.89, 0.72);
-    sun.intensity = 2.1;
-    const shadows = new ShadowGenerator(1024, sun);
+    const sun = new DirectionalLight('harbor sun', new Vector3(0.87, -1, 0.36), scene);
+    sun.position = sun.direction.scale(-14);
+    sun.diffuse = new Color3(1, 0.83, 0.65);
+    sun.intensity = 1.85;
+    // Keep shadow texels on the walkable quay as the painted coast recedes into the mist.
+    sun.shadowFrustumSize = 18;
+    sun.shadowMinZ = 5;
+    sun.shadowMaxZ = 36;
+    const shadows = new ShadowGenerator(1536, sun);
     shadows.usePercentageCloserFiltering = true;
     shadows.bias = 0.0005;
-    shadows.normalBias = 0.025;
-    shadows.setDarkness(0.23);
+    shadows.normalBias = 0.012;
+    shadows.setDarkness(0.12);
     const shadowMap = shadows.getShadowMap();
     if (shadowMap) shadowMap.refreshRate = RenderTargetTexture.REFRESHRATE_RENDER_ONCE;
 
+    let horizontalSlope = 0;
     const resize = () => {
       const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
-      camera.fov = Math.min(1.6, Math.max(0.68, 2 * Math.atan(0.63 / Math.max(0.1, aspect))));
+      camera.fov = harborFieldOfView(aspect);
+      horizontalSlope = Math.tan(camera.fov / 2) * aspect;
       renderer.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, 1.75));
       renderer.resize();
     };
@@ -78,14 +89,16 @@ export async function startHarbor(
     observer.observe(canvas);
     resize();
 
-    const [stage, dummy, traveler] = await Promise.allSettled([
+    const [stage, dummy, traveler, sky] = await Promise.allSettled([
       ImportMeshAsync(harborAssets.stage.url, scene),
       ImportMeshAsync(harborAssets.dummy.url, scene),
       ImportMeshAsync(harborAssets.traveler.url, scene),
+      ImportMeshAsync(harborAssets.sky.url, scene),
     ]);
     if (stage.status === 'rejected') throw stage.reason;
     if (dummy.status === 'rejected') throw dummy.reason;
     if (traveler.status === 'rejected') throw traveler.reason;
+    if (sky.status === 'rejected') throw sky.reason;
 
     const attachModel = (name: string, meshes: AbstractMesh[]) => {
       const model = new TransformNode(name, scene);
@@ -106,12 +119,22 @@ export async function startHarbor(
       mesh.outlineColor = new Color3(1, 0.74, 0.25);
       mesh.outlineWidth = 0.032;
     }
+    const stageTextures = new Set(stage.value.meshes.flatMap(mesh => mesh.material?.getActiveTextures() ?? []));
+    for (const texture of stageTextures) {
+      texture.anisotropicFilteringLevel = Math.min(8, renderer.getCaps().maxAnisotropy);
+    }
     for (const mesh of stage.value.meshes) {
       mesh.receiveShadows = true;
-      if (mesh.getTotalVertices() && !ground.has(mesh) && !mesh.name.startsWith('Harbor_Water')) {
+      const nearProp = (walkTargets.has(mesh) && !ground.has(mesh)) || mesh.name.startsWith('Harbor_Banners');
+      if (mesh.getTotalVertices() && nearProp) {
         shadows.addShadowCaster(mesh, false);
       }
     }
+    for (const mesh of sky.value.meshes) {
+      mesh.isPickable = false;
+      mesh.applyFog = false;
+    }
+    attachModel('harbor dawn', sky.value.meshes).rotation.y = Math.PI;
     const courtyard = attachModel('harbor courtyard', stage.value.meshes);
     const trainingDummy = attachModel('training dummy', dummy.value.meshes);
     const player = attachModel('traveler player', traveler.value.meshes);
@@ -121,8 +144,10 @@ export async function startHarbor(
     player.position.set(2.5, 0, -2);
     player.rotation.y = Math.PI + 0.45;
     for (const mesh of [...dummy.value.meshes, ...traveler.value.meshes]) {
+      mesh.receiveShadows = true;
       if (mesh.getTotalVertices()) shadows.addShadowCaster(mesh, false);
     }
+    await shadows.forceCompilationAsync();
 
     let selected = false;
     let reaction = 0;
@@ -234,6 +259,7 @@ export async function startHarbor(
     renderer.runRenderLoop(() => {
       if (contextLost || document.hidden) return;
       updateMotion();
+      camera.position.x = harborCameraX(player.position.x, player.position.z, horizontalSlope);
       if (shadowDirty) {
         shadowMap?.resetRefreshCounter();
         shadowDirty = false;

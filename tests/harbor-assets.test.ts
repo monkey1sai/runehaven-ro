@@ -10,6 +10,13 @@ interface GlbDocument {
   scene?: number;
   scenes: { nodes: number[] }[];
   images?: { bufferView?: number; uri?: string }[];
+  textures?: { source: number }[];
+  materials?: {
+    name: string;
+    normalTexture?: { index: number };
+    pbrMetallicRoughness?: { baseColorTexture?: { index: number } };
+    extensions?: { KHR_materials_unlit?: object };
+  }[];
   bufferViews?: { byteOffset?: number; byteLength: number }[];
 }
 
@@ -44,6 +51,20 @@ function checkSource(asset: HarborAsset, document: GlbDocument) {
 }
 
 describe('harbor asset provenance', () => {
+  it('ships embedded surface detail for paving and water, and the unlit dawn sky', () => {
+    const { document: stage } = readGlb(harborAssets.stage.url);
+    for (const name of ['Weathered golden limestone', 'Harbor tidal water']) {
+      const material = stage.materials!.find(entry => entry.name === name)!;
+      for (const texture of [material.pbrMetallicRoughness!.baseColorTexture!, material.normalTexture!]) {
+        expect(stage.images![stage.textures![texture.index].source].bufferView).toBeTypeOf('number');
+      }
+    }
+    const { document: sky } = readGlb(harborAssets.sky.url);
+    const dawn = sky.materials!.find(entry => entry.extensions?.KHR_materials_unlit)!;
+    const skyTexture = dawn.pbrMetallicRoughness!.baseColorTexture!;
+    expect(sky.images![sky.textures![skyTexture.index].source].bufferView).toBeTypeOf('number');
+  });
+
   it('identifies an asset with no editable master', () => {
     const asset = { ...harborAssets.dummy, source: { ...harborAssets.dummy.source, blend: '' } };
     expect(() => checkSource(asset, {} as GlbDocument)).toThrow(asset.id + ' missing Blender source');
