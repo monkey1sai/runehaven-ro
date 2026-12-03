@@ -505,7 +505,8 @@ def run_pose(t):
     for side, step in (("R", stride), ("L", -stride)):
         pose[f"thigh{side}"] = (-37 * step, 0, 0)
         pose[f"shin{side}"] = (48 * max(0, -step), 0, 0)
-        pose[f"foot{side}"] = (-14 * step, 0, 0)
+        # Counter the legs near contact so both heel and toe clear the ground.
+        pose[f"foot{side}"] = (9 * max(0, step) - 74 * max(0, -step), 0, 0)
         pose[f"arm{side}"] = (26 * step - 6, 0, 0)
         pose[f"fore{side}"] = (-25 - 20 * max(0, -step), 0, 0)
         pose[f"grip{side}"] = (18 - 8 * step, 0, 0)
