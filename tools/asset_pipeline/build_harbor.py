@@ -85,20 +85,130 @@ def batch(name, objects):
     objects[0].name = name
 
 
-def ground(rng):
-    mortar = material("Limestone joints", (0.24, 0.22, 0.18))
-    stone = [material(f"Weathered paver {i + 1}", color) for i, color in enumerate((
-        (0.46, 0.40, 0.31), (0.50, 0.44, 0.35), (0.42, 0.38, 0.31), (0.55, 0.49, 0.4),
-    ))]
-    blue = material("Blue slate inlay", (0.22, 0.33, 0.34))
-    ochre = material("Ochre stone inlay", (0.58, 0.43, 0.26))
-    tiles, faces, slots = [], [], []
+def stage_surfaces():
+    import numpy as np
+    from numpy import sin as wave
+
+    size = 256
+    samples = np.arange(size) * (2 * pi / size)
+    x, y = np.meshgrid(samples, samples)
+    rng = np.random.default_rng(83)
+    grain = rng.normal(0, 1, x.shape)
+
+    def image(name, channels, data_map=False):
+        pixels = np.ones((size, size, 4), dtype=np.float32)
+        for i, channel in enumerate(channels):
+            pixels[:, :, i] = np.clip(channel, 0, 1)
+        texture = bpy.data.images.new(name, width=size, height=size, alpha=False)
+        if data_map:
+            texture.colorspace_settings.name = "Non-Color"
+        texture.pixels.foreach_set(pixels.ravel())
+        texture.pack()
+        return texture
+
+    def surface(name, channels, height, strength):
+        du = np.roll(height, 1, 1) - np.roll(height, -1, 1)
+        dv = np.roll(height, 1, 0) - np.roll(height, -1, 0)
+        length = np.sqrt(1 + du**2 + dv**2)
+        return (image(f"{name} / colour", channels),
+                image(f"{name} / relief", (0.5 + 0.5 * du / length, 0.5 + 0.5 * dv / length,
+                                             0.5 + 0.5 / length), data_map=True),
+                strength)
+
+    clouds = 0.43 * wave(x + 2 * y) + 0.27 * wave(3 * x - y) + 0.3 * wave(4 * x + y)
+    aggregate = wave(43 * x + 28 * y + 1.2 * clouds) * wave(32 * x - 44 * y)
+    grain_pits = np.minimum(0, grain + 0.8)
+    stone = 0.90 + 0.068 * clouds + 0.04 * aggregate + 0.038 * grain_pits
+    wood_bend = 0.78 * wave(y + x) + 0.48 * wave(3 * y - x)
+    growth_rings = wave(25 * x + 2 * y + wood_bend) + 0.34 * wave(53 * x - 3 * y + wood_bend)
+    wood = 0.86 + 0.068 * growth_rings + 0.034 * clouds + 0.018 * grain
+    weave = wave(42 * x) * wave(43 * y)
+    cloth = 0.86 + 0.045 * weave + 0.093 * clouds
+    cross_current = wave(5 * x - 3 * y + 1.4 * wave(2 * x + y))
+    swell = 0.48 * wave(2 * x + 9 * y + 2.8 * wave(3 * x - 2 * y))
+    swell += 0.26 * wave(14 * y - 4 * x - 1.7 * wave(4 * x - 2 * y))
+    capillary = 0.23 * wave(23 * y + 7 * x + 2.6 * clouds) * cross_current
+    glint = np.maximum(0, swell + capillary - 0.47) * np.maximum(0.12, 0.57 + 0.43 * cross_current)
+    water = 0.82 + 0.10 * (0.61 + 0.39 * cross_current) * swell + 0.058 * clouds
+    return {
+        "stone": surface("Pitted limestone", (stone + 0.032 * clouds, stone, stone - 0.045 * clouds),
+                         0.48 * aggregate + 0.21 * grain_pits + 1.17 * clouds, 0.22),
+        "wood": surface("Longitudinal cedar grain", (wood + 0.032 * clouds, wood, wood - 0.048 * clouds),
+                        0.54 * growth_rings + 0.08 * grain, 0.21),
+        "cloth": surface("Dyed linen weave", (cloth, cloth, cloth), 0.31 * weave, 0.16),
+        "water": surface("Harbor tidal swells", (water + 0.20 * glint, water + 0.13 * glint, water + 0.10 * glint),
+                         0.51 * swell + 0.23 * capillary, 0.33),
+    }
+
+
+def stage_material(mat, surface, vertex_tint=None):
+    color_map, normal_map, strength = surface
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    shader = next(node for node in nodes if node.type == "BSDF_PRINCIPLED")
+    shader.location = (380, 130)
+    color = nodes.new("ShaderNodeTexImage")
+    color.image = color_map
+    color.location = (-640, 320)
+    def multiply_color():
+        node = nodes.new("ShaderNodeMix")
+        node.data_type = "RGBA"
+        node.blend_type = "MULTIPLY"
+        node.clamp_result = False
+        node.inputs[0].default_value = 1
+        return node
+
+    tint = multiply_color()
+    tint.inputs[7].default_value = mat.diffuse_color
+    tint.location = (0, 320)
+    color_out = color.outputs["Color"]
+    if vertex_tint:
+        wear = nodes.new("ShaderNodeVertexColor")
+        wear.layer_name = vertex_tint
+        wear.location = (-640, 70)
+        multiply = multiply_color()
+        multiply.location = (-310, 320)
+        links.new(color_out, multiply.inputs[6])
+        links.new(wear.outputs["Color"], multiply.inputs[7])
+        color_out = multiply.outputs[2]
+    links.new(color_out, tint.inputs[6])
+    links.new(tint.outputs[2], shader.inputs["Base Color"])
+
+    normal_image = nodes.new("ShaderNodeTexImage")
+    normal_image.image = normal_map
+    normal_image.location = (-640, -290)
+    normal = nodes.new("ShaderNodeNormalMap")
+    normal.inputs["Strength"].default_value = strength
+    normal.location = (-10, -100)
+    links.new(normal_image.outputs["Color"], normal.inputs["Color"])
+    links.new(normal.outputs["Normal"], shader.inputs["Normal"])
+
+
+def projected_uv(obj, repeat):
+    uv = obj.data.uv_layers.active or obj.data.uv_layers.new(name="Surface UV")
+    for face in obj.data.polygons:
+        # Use the dominant face axis so little bevels inherit texture from the adjoining surface.
+        axis = max(range(3), key=lambda n: abs(face.normal[n]))
+        u, v = ((1, 2), (0, 2), (0, 1))[axis]
+        for loop in face.loop_indices:
+            p = obj.matrix_world @ obj.data.vertices[obj.data.loops[loop].vertex_index].co
+            uv.data[loop].uv = (p[u] / repeat[0], p[v] / repeat[1])
+
+
+def ground(rng, surface):
+    mortar = material("Limestone joints", (0.145, 0.147, 0.121), 0.94)
+    stone = material("Weathered golden limestone", (0.48, 0.423, 0.326), 0.76)
+    blue = material("Blue slate inlay", (0.235, 0.335, 0.353), 0.68)
+    ochre = material("Ochre stone inlay", (0.53, 0.414, 0.273), 0.73)
+    materials = [mortar, stone, blue, ochre]
+    for mat in materials:
+        stage_material(mat, surface, vertex_tint="Stone wear")
+    tiles, faces, slots, shades = [], [], [], []
     for row in range(16):
         bottom = -4 + 0.5 * row
         cuts = [-6] + [-6 + 0.5 * col + (row % 2) * 0.25 for col in range(1, 24)] + [6]
         for left, right in zip(cuts, cuts[1:]):
             top = bottom + 0.5
-            gap = rng.uniform(0.008, 0.016)
+            gap = rng.uniform(0.0055, 0.0125)
             corner = rng.uniform(0.024, 0.050)
             x = (left + right) / 2
             y = (bottom + top) / 2
@@ -110,62 +220,97 @@ def ground(rng):
                 (right - corner, top - gap), (left + corner, top - gap),
                 (left + gap, top - corner), (left + gap, bottom + corner),
             ]
+            crown = [(u + 0.10 * (x - u), v + 0.10 * (y - v)) for u, v in inner]
             index = len(tiles)
-            tiles.extend((u, v, 0) for u, v in border + inner)
-            tile_mat = rng.randint(1, 4)
+            tiles.extend((u, v, 0) for u, v in border + inner + crown)
+            stone_tone = rng.uniform(0.64, 0.98)
+            shades.extend([0.79] * 4)
+            shades.extend(stone_tone * rng.uniform(0.66, 0.86) for _ in inner)
+            shades.extend(stone_tone * rng.uniform(0.91, 1.0) for _ in crown)
+            tile_mat = 1
             ring = max(abs(x) + 0.45 * abs(y), abs(y) + 0.45 * abs(x))
             if 1.53 <= ring <= 2.02 or (abs(x) >= 5.4 and 0 < row < 15) or row in (0, 15):
-                tile_mat = 5
+                tile_mat = 2
             elif 2.02 < ring <= 2.37:
-                tile_mat = 6
+                tile_mat = 3
             faces.extend(tuple(index + n for n in face) for face in (
                 (0, 1, 5, 4, 11), (1, 2, 7, 6, 5), (2, 3, 9, 8, 7),
-                (3, 0, 11, 10, 9), tuple(range(4, 12)),
+                (3, 0, 11, 10, 9),
             ))
-            slots.extend((0, 0, 0, 0, tile_mat))
-    obj = mesh("Ground_Courtyard", tiles, faces, [mortar, *stone, blue, ochre])
+            for n in range(8):
+                nxt = (n + 1) % 8
+                faces.append(tuple(index + v for v in (4 + n, 4 + nxt, 12 + nxt, 12 + n)))
+            faces.append(tuple(index + n for n in range(12, 20)))
+            slots.extend([0] * 4 + [tile_mat] * 9)
+    obj = mesh("Ground_Courtyard", tiles, faces, materials)
     for face, slot in zip(obj.data.polygons, slots):
         face.material_index = slot
+    projected_uv(obj, (1.57, 1.57))
+    stain = obj.data.color_attributes.new(name="Stone wear", type="FLOAT_COLOR", domain="POINT")
+    stain.data.foreach_set("color", [c for shade in shades for c in (shade, shade, shade, 1)])
     return obj
 
 
 def stage():
     rng = Random(17)
-    floor = ground(rng)
+    surfaces = stage_surfaces()
+    floor = ground(rng, surfaces["stone"])
     assert all(v.co.z == 0 for v in floor.data.vertices)
     assert tuple(round(v, 4) for v in floor.dimensions) == (12, 8, 0)
 
-    foundation = material("Harbor foundation", (0.19, 0.22, 0.22))
+    foundation = material("Harbor foundation", (0.18, 0.205, 0.188))
     limestone = [material(f"Limestone block {i + 1}", color) for i, color in enumerate((
-        (0.36, 0.39, 0.38), (0.42, 0.42, 0.37), (0.30, 0.35, 0.34), (0.47, 0.45, 0.40),
+        (0.32, 0.35, 0.34), (0.42, 0.405, 0.34), (0.26, 0.31, 0.305), (0.46, 0.442, 0.37),
     ))]
-    coping = material("Pale coping", (0.55, 0.50, 0.41))
-    sea = material("Harbor shallows", (0.055, 0.26, 0.28), 0.36)
-    ripple = material("Pale ripples", (0.13, 0.38, 0.38), 0.44)
+    coping = material("Pale coping", (0.51, 0.456, 0.365), 0.67)
+    sea = material("Harbor tidal water", (0.055, 0.218, 0.254), 0.29)
+    ripple = material("Silver waterline", (0.078, 0.265, 0.286), 0.32)
     scrub = material("Salt grass", (0.19, 0.28, 0.12))
     scrub_tips = material("Reed tips", (0.50, 0.45, 0.16))
     timber = material("Salt-weathered cedar", (0.27, 0.14, 0.070))
     end_grain = material("Cedar trim", (0.41, 0.24, 0.109))
-    iron = material("Weathered iron", (0.08, 0.105, 0.105), 0.42, 0.35)
-    amber = material("Amber glass", (0.92, 0.40, 0.075), 0.37)
+    iron = material("Oxidised dark bronze", (0.073, 0.081, 0.076), 0.38, 0.62)
+    amber = material("Amber glass", (0.95, 0.51, 0.16), 0.23)
     shader = next(node for node in amber.node_tree.nodes if node.type == "BSDF_PRINCIPLED")
-    shader.inputs["Emission Color"].default_value = (0.9, 0.26, 0.05, 1)
-    shader.inputs["Emission Strength"].default_value = 0.4
-    banner = material("Harbor teal cloth", (0.055, 0.23, 0.24))
-    brass = material("Cloth embroidery", (0.80, 0.53, 0.20))
+    shader.inputs["Emission Color"].default_value = (0.95, 0.38, 0.067, 1)
+    shader.inputs["Emission Strength"].default_value = 0.78
+    banner = material("Harbor indigo cloth", (0.047, 0.156, 0.174))
+    brass = material("Cloth embroidery", (0.76, 0.491, 0.218), 0.7)
 
-    box("Quay_Platform", foundation, (0, 0.18, -0.215), (13.4, 9.25, 0.42), 0.09)
-    box("Harbor_Water", sea, (0, 2, -0.42), (32, 20, 0.05), 0)
+    for mat in (foundation, *limestone, coping):
+        stage_material(mat, surfaces["stone"])
+    for mat in (timber, end_grain):
+        stage_material(mat, surfaces["wood"])
+    for mat in (banner, brass):
+        stage_material(mat, surfaces["cloth"])
+    stage_material(sea, surfaces["water"], vertex_tint="Water depth")
+
+    platform = box("Quay_Platform", foundation, (0, 0.18, -0.24), (13.4, 9.25, 0.464), 0.075)
+    bpy.ops.object.modifier_apply(modifier=platform.modifiers[0].name)
+    projected_uv(platform, (1.4, 1.4))
+
+    water_columns, water_rows = 30, 32
+    water_vertices = [(4.4 * i - 66, 3.1 * j - 24, -0.41)
+                      for j in range(water_rows) for i in range(water_columns + 1)]
+    water_faces = [(n, n + 1, n + water_columns + 2, n + water_columns + 1)
+                   for n in range(len(water_vertices) - water_columns - 1) if (n + 1) % (water_columns + 1)]
+    water = mesh("Harbor_Water", water_vertices, water_faces, [sea])
+    projected_uv(water, (14.2, 6.3))
+    depth = water.data.color_attributes.new(name="Water depth", type="FLOAT_COLOR", domain="POINT")
+    for value, (x, y, _) in zip(depth.data, water_vertices):
+        shore = max(0, 1 - (max(abs(x) * 0.74, abs(y) * 0.95) / 31) ** 1.4)
+        shift = 0.05 * sin(0.32 * x + 0.17 * y)
+        value.color = (0.64 + 0.23 * shore + shift, 0.78 + 0.20 * shore + shift, 0.91 + shift, 1)
     wave_objects = []
-    for i in range(70):
-        x, y = rng.uniform(-15, 15), rng.uniform(-7, 11)
-        if abs(x) > 7.6 or abs(y) > 5.4:
-            length = rng.uniform(0.18, 0.9)
-            width = rng.uniform(0.012, 0.032)
-            wave_objects.append(mesh(f"Ripple {i}", [
-                (x - length, y, -0.387), (x, y - width, -0.387),
-                (x + length, y, -0.387), (x, y + width, -0.387),
-            ], [(0, 1, 2, 3)], [ripple]))
+    for i in range(31):
+        x, y = rng.uniform(-19, 19), rng.uniform(5.8, 28)
+        length = rng.uniform(0.18, 0.88)
+        width = rng.uniform(0.009, 0.022)
+        wave_objects.append(mesh(f"Water crest {i}", [
+            (x - length, y - 0.04, -0.407), (x - 0.3 * length, y - width, -0.407),
+            (x + 0.3 * length, y - width, -0.407), (x + length, y + 0.028, -0.407),
+            (x + 0.3 * length, y + 0.69 * width, -0.407), (x - 0.3 * length, y + width, -0.407),
+        ], [(0, 1, 2, 3, 4, 5)], [ripple]))
     batch("Harbor_Ripples", wave_objects)
 
     stonework = []
@@ -174,12 +319,21 @@ def stage():
                                              2.04, 2.68, 3.32, 3.96, 4.60, 5.24, 5.88)]
     wall_runs += [(s * 6.29, y, True) for s in (-1, 1) for y in (-1.3, -0.66, -0.02, 0.62, 1.26, 1.9, 2.54, 3.18, 3.82)]
     for i, (x, y, sideways) in enumerate(wall_runs):
-        size = (0.38, 0.625) if sideways else (0.625, 0.38)
         for course in range(2):
-            stonework.append(box(f"Quay wall {i}-{course}", rng.choice(limestone),
-                                 (x, y, 0.13 + 0.255 * course), (*size, 0.248), 0.03))
+            # Alternating cut points keep the top course within the original wall envelope.
+            cut = 0.30 if course == 0 else (0.19 if i % 2 else 0.40)
+            for start, end in ((-0.3125, cut - 0.318), (cut - 0.309, 0.3125)):
+                offset = (start + end) * 0.5
+                center = (x, y + offset) if sideways else (x + offset, y)
+                size = (0.378, end - start) if sideways else (end - start, 0.378)
+                brick = box(f"Dressed quay ashlar {i}-{course}", rng.choice(limestone),
+                            (*center, 0.13 + 0.255 * course), (*size, 0.248), rng.uniform(0.014, 0.026))
+                brick.modifiers[0].segments = 2
+                stonework.append(brick)
         cap = (0.47, 0.642) if sideways else (0.642, 0.47)
-        stonework.append(box(f"Quay cap {i}", coping, (x, y, 0.54), (*cap, 0.10), 0.035))
+        coping_stone = box(f"Rounded quay cap {i}", coping, (x, y, 0.54), (*cap, 0.10), 0.029)
+        coping_stone.modifiers[0].segments = 3
+        stonework.append(coping_stone)
 
     fixtures = []
     for x in (-1.43, 1.43):
@@ -190,10 +344,13 @@ def stage():
         stonework.append(box("Gate capital", coping, (x, 4.47, 1.27), (0.64, 0.68, 0.15), 0.065))
         fixtures.extend((box("Lantern base", iron, (x, 4.47, 1.38), (0.25, 0.25, 0.11)),
                          box("Lantern glass", amber, (x, 4.47, 1.54), (0.17, 0.17, 0.25), 0.017),
-                         limb("Lantern roof", iron, (x, 4.47, 1.68), (x, 4.47, 1.81), 0.18, 0.02, 4)))
+                         limb("Lantern eave", iron, (x, 4.47, 1.67), (x, 4.47, 1.70), 0.18, 0.18, 8),
+                         limb("Lantern roof", iron, (x, 4.47, 1.70), (x, 4.47, 1.825), 0.17, 0.024, 8),
+                         oval("Lantern finial", brass, (x, 4.47, 1.826), (0.031, 0.031, 0.043))))
         for dx in (-0.095, 0.095):
             for dy in (-0.095, 0.095):
-                fixtures.append(box("Lantern cage", iron, (x + dx, 4.47 + dy, 1.53), (0.025, 0.025, 0.26), 0))
+                fixtures.append(box("Lantern mullion", iron, (x + dx, 4.47 + dy, 1.53), (0.023, 0.023, 0.26), 0.004))
+        fixtures.append(box("Lantern sash", iron, (x, 4.47, 1.512), (0.205, 0.205, 0.020), 0.006))
     batch("Quay_Stonework", stonework)
     batch("Gate_Lanterns", fixtures)
 
@@ -203,15 +360,29 @@ def stage():
         cloth_parts.extend((limb("Banner pole", timber, (x, y, 0), (x, y, 2.20), 0.083, 0.055),
                             limb("Banner crosspiece", end_grain, (x - 0.44, y, 2.00), (x + 0.44, y, 2.00), 0.035, 0.035),
                             limb("Banner finial", brass, (x, y, 2.20), (x, y, 2.30), 0.065, 0.006)))
-        cloth_parts.append(mesh("Sea banner", [
-            (x - 0.33, y - 0.055, 2.00), (x + 0.33, y - 0.055, 2.00), (x + 0.32, y - 0.12, 1.25),
-            (x, y - 0.15, 1.12), (x - 0.32, y - 0.12, 1.25),
-        ], [(0, 4, 3, 2, 1)], [banner]))
-        cloth_parts.append(mesh("Embroidered compass", [
-            (x, y - 0.128, 1.88), (x + 0.05, y - 0.128, 1.67), (x + 0.19, y - 0.128, 1.60),
-            (x + 0.05, y - 0.128, 1.54), (x, y - 0.128, 1.33),
-            (x - 0.05, y - 0.128, 1.54), (x - 0.19, y - 0.128, 1.60), (x - 0.05, y - 0.128, 1.67),
-        ], [(7, 6, 5, 4, 3, 2, 1, 0)], [brass]))
+        def drape(u, v, inset=0):
+            return (x + u * (0.349 - 0.025 * v) + 0.087 * v**2,
+                    y - 0.047 - 0.106 * v**2 + 0.030 * sin(5.1 * u + 1.62 * v) * v - inset,
+                    2.00 - v * (0.86 - 0.14 * abs(u)))
+
+        stitches = [-1, -0.95, -0.78, -0.56, -0.30, 0, 0.30, 0.56, 0.78, 0.95, 1]
+        width = len(stitches)
+        rows = [0, 0.028, 0.20, 0.38, 0.58, 0.78, 0.97, 1]
+        cloth = mesh("Tailored compass pennant", [drape(u, v) for v in rows for u in stitches],
+                     [(n, n + width, n + width + 1, n + 1)
+                      for n in range(width * (len(rows) - 1)) if (n + 1) % width], [banner, brass])
+        for face in cloth.data.polygons:
+            face.use_smooth = True
+            if face.index < width - 1 or face.index >= (width - 1) * (len(rows) - 2) or face.index % (width - 1) in (0, width - 2):
+                face.material_index = 1
+        cloth_parts.append(cloth)
+        needles = []
+        for i in range(8):
+            a = i * pi / 4
+            radius = 0.54 if i % 2 == 0 else 0.16
+            needles.append(drape(radius * cos(a), 0.53 - radius * sin(a) * 0.64, 0.008))
+        cloth_parts.append(mesh("Embroidered wind rose", [drape(0, 0.53, 0.009), *needles],
+                                [(0, i + 1, (i + 1) % 8 + 1) for i in range(8)], [brass]))
     batch("Harbor_Banners", cloth_parts)
 
     supplies = []
@@ -243,6 +414,157 @@ def stage():
             vegetation.append(limb("Wind-bent reed", rng.choice((scrub, scrub_tips)), (x, y, 0.12),
                                    (x + dx, y + dy, rng.uniform(0.23, 0.46)), 0.035, 0.005, 4))
     batch("Quay_Reeds", vegetation)
+    for name, repeat in (
+        ("Quay_Stonework", (1.33, 1.33)), ("Gate_Lanterns", (0.68, 0.68)),
+        ("Harbor_Banners", (0.67, 0.67)), ("Quay_Supplies", (0.54, 1.39)), ("Quay_Reeds", (0.85, 0.85)),
+    ):
+        projected_uv(bpy.data.objects[name], repeat)
+    harbor_backdrop(rng, surfaces, limestone, coping, timber, end_grain, iron, amber, brass)
+
+
+def harbor_backdrop(rng, surfaces, limestone, coping, timber, end_grain, iron, amber, brass):
+    distance_rock = material("Salt-stained coastal schist", (0.19, 0.248, 0.237), 0.86)
+    heather = material("Coastal heather", (0.22, 0.292, 0.213), 0.9)
+    horizon = material("Bluegrass on outlying island", (0.142, 0.217, 0.220), 0.92)
+    stage_material(distance_rock, surfaces["stone"])
+    stage_material(heather, surfaces["stone"])
+    stage_material(horizon, surfaces["stone"])
+
+    terrain = []
+    for x0, x1, y0, extent, elevation, phase, cover in (
+        (-37, -5.6, 17.0, 20, 3.9, 0.9, heather), (8.2, 43, 25.2, 24, 4.4, 2.7, heather),
+        (-32, 6.8, 42.0, 15, 4.1, 1.7, horizon), (2.1, 26.5, 48.1, 10, 2.6, -0.8, horizon),
+    ):
+        vertices = []
+        segments = 33
+        for i in range(segments):
+            t = i / (segments - 1)
+            land = sin(pi * t) ** 0.91
+            x = x0 + (x1 - x0) * t
+            y = y0 + 4.3 * cos(2.34 * pi * t + phase) + 1.67 * sin(9.0 * t + phase)
+            height = elevation * land * (0.66 + 0.18 * sin(17 * t + phase) + 0.15 * cos(8 * t))
+            detail = 0.10 * sin(i * 2.64 + phase)
+            vertices.extend([
+                (x, y, -0.52), (x + detail, y + 0.34 + 0.65 * land, 0.07 + 0.30 * land),
+                (x - detail, y + extent * 0.16, (height + detail) * 0.52),
+                (x + detail, y + extent * 0.39, height + detail),
+                (x, y + extent * 0.62, height * 0.64), (x, y + extent, -0.55),
+            ])
+        faces = [(6 * i + j, 6 * (i + 1) + j, 6 * (i + 1) + j + 1, 6 * i + j + 1)
+                 for i in range(segments - 1) for j in range(5)]
+        cliffs = mesh("Eroded inlet landform", vertices, faces, [distance_rock, cover])
+        for face in cliffs.data.polygons:
+            face.material_index = int(face.index % 5 >= 2)
+            face.use_smooth = face.material_index == 1
+        terrain.append(cliffs)
+    for i in range(15):
+        x = rng.uniform(-13, -7) if i < 9 else rng.uniform(7.7, 17)
+        y = rng.uniform(16, 19.4) if i < 9 else rng.uniform(23, 25)
+        rock = shape("Tide-worn shoreline boulder", bpy.ops.mesh.primitive_ico_sphere_add, distance_rock,
+                     (x, y, -0.22), (rng.uniform(0.62, 1.51), rng.uniform(0.45, 0.87),
+                                      rng.uniform(0.18, 0.54)), subdivisions=2)
+        rock.rotation_euler.z = rng.uniform(0, pi)
+        terrain.append(rock)
+    batch("Harbor_Headlands", terrain)
+
+    pier = []
+    pier_x = 4.92
+    for i in range(19):
+        y = 4.90 + i * 0.298
+        pier.append(box("Dock deck cedar plank", rng.choice((timber, end_grain)), (pier_x, y, -0.052),
+                        (rng.uniform(1.53, 1.61), 0.279, 0.109), 0.014))
+    for x in (pier_x - 0.67, pier_x + 0.67):
+        pier.append(box("Dock longitudinal beam", timber, (x, 7.61, -0.14), (0.13, 5.65, 0.15), 0.024))
+        for y in (5.30, 6.87, 8.55, 10.11):
+            top = rng.uniform(0.40, 0.53)
+            pier.extend((limb("Pier piling", timber, (x, y, -0.66), (x, y, top), 0.11, 0.084),
+                         limb("Piling bronze band", iron, (x, y, top - 0.130), (x, y, top - 0.09), 0.089, 0.089)))
+    batch("Harbor_Pier", pier)
+
+    boat_x, boat_y = 2.20, 15.96
+    hull_clinker = material("Oiled sailboat strakes", (0.105, 0.113, 0.086), 0.53)
+    cream = material("Unbleached sailcloth", (0.69, 0.556, 0.365), 0.83)
+    sail_seam = material("Sail seams", (0.53, 0.420, 0.281), 0.82)
+    stage_material(hull_clinker, surfaces["wood"])
+    stage_material(cream, surfaces["cloth"])
+    stage_material(sail_seam, surfaces["cloth"])
+
+    def aboard(x, y, z):
+        return boat_x + x * 0.96 - y * 0.28, boat_y + x * 0.28 + y * 0.96, z
+
+    def rail_ring(length, width, height, keel):
+        return [aboard(length * cos(a), width * sin(a) * (1 - 0.17 * cos(2 * a)),
+                       height + keel * cos(a)**4) for a in (i * pi / 14 for i in range(28))]
+
+    boat_verts = [p for dimensions in ((1.52, 0.41, -0.53, 0.17), (1.78, 0.54, -0.23, 0.18),
+                                       (1.89, 0.61, -0.03, 0.22), (1.91, 0.64, 0.045, 0.22))
+                  for p in rail_ring(*dimensions)]
+    boat_faces = [(i, 28 * (i // 28) + (i + 1) % 28, 28 * (i // 28 + 1) + (i + 1) % 28, i + 28)
+                  for i in range(84)]
+    boat_faces.append(tuple(range(84, 112)))
+    hull = mesh("Carvel fishing cutter", boat_verts, boat_faces, [hull_clinker, end_grain, timber])
+    for face in hull.data.polygons:
+        face.material_index = 2 if face.index == 84 else int(face.index >= 56)
+        face.use_smooth = face.index < 84
+    mast_base, masthead = aboard(0.04, 0, 0.02), aboard(0.07, 0, 3.10)
+    boat = [hull, limb("Sailboat mast", timber, mast_base, masthead, 0.065, 0.033)]
+    boat.append(limb("Main sail boom", timber, aboard(-0.01, 0.02, 0.70), aboard(-1.49, 0.06, 0.60), 0.038, 0.027))
+    for target_x in (-1.72, 1.77):
+        boat.append(limb("Standing rigging", iron, masthead, aboard(target_x, 0, 0.19), 0.009, 0.009, 5))
+    for tail, tip, base, height in ((-1.42, -0.04, 0.72, 3.0), (1.68, 0.19, 0.43, 2.58)):
+        sail_rows, sail_cols = 9, 7
+        vertices = []
+        for i in range(sail_rows):
+            t = i / (sail_rows - 1)
+            for j in range(sail_cols):
+                u = j / (sail_cols - 1)
+                q = 1 - 0.98 * t
+                vertices.append(aboard(tip + u * (tail - tip) * q,
+                                       0.085 - 0.32 * sin(pi * u) * sin(pi * (0.20 + 0.80 * t)),
+                                       base + t * (height - base) - 0.104 * u * q))
+        sail = mesh("Billowing stitched sail", vertices,
+                    [(n, n + sail_cols, n + sail_cols + 1, n + 1)
+                     for n in range(sail_cols * (sail_rows - 1)) if (n + 1) % sail_cols], [cream, sail_seam])
+        for face in sail.data.polygons:
+            face.use_smooth = True
+            face.material_index = int(face.index % (sail_cols - 1) == sail_cols - 2)
+        cream.use_backface_culling = False
+        boat.append(sail)
+    batch("Harbor_Sailboat", boat)
+
+    bx, by = -9.55, 17.9
+    beacon = [
+        limb("Beacon footing", distance_rock, (bx, by, -0.43), (bx, by, 0.36), 1.24, 1.06, 12),
+        limb("Beacon plinth", limestone[2], (bx, by, 0.24), (bx, by, 0.79), 0.82, 0.76, 16),
+    ]
+    for course in range(14):
+        z = 0.77 + 0.225 * course
+        lower = 0.76 - 0.017 * course
+        ashlar = limestone[1] if course % 5 in (0, 1) else coping
+        beacon.append(limb("Beacon tower ashlar ring", ashlar, (bx, by, z), (bx, by, z + 0.215),
+                           lower, lower - 0.016, 16))
+    beacon.extend((
+        limb("Beacon balcony", coping, (bx, by, 3.87), (bx, by, 4.08), 0.57, 0.78, 16),
+        limb("Beacon drum", iron, (bx, by, 4.07), (bx, by, 4.25), 0.57, 0.53, 12),
+        limb("Beacon lens", amber, (bx, by, 4.21), (bx, by, 4.64), 0.41, 0.39, 12),
+        limb("Beacon roof", iron, (bx, by, 4.64), (bx, by, 4.99), 0.62, 0.070, 12),
+        oval("Beacon ridge finial", brass, (bx, by, 5.02), (0.093, 0.093, 0.10)),
+    ))
+    for i in range(8):
+        a = 2 * pi * i / 8
+        x, y = bx + 0.42 * cos(a), by + 0.42 * sin(a)
+        beacon.append(limb("Beacon glazing stile", iron, (x, y, 4.20), (x, y, 4.68), 0.026, 0.023, 6))
+    for z in (1.43, 2.58, 3.38):
+        radius = 0.79 - (z - 0.60) * 0.075
+        beacon.append(box("Beacon slit window", iron, (bx, by - radius, z), (0.14, 0.037, 0.25), 0.009))
+        beacon.append(box("Beacon slit stone sill", coping, (bx, by - radius - 0.025, z - 0.137),
+                          (0.21, 0.102, 0.06), 0.012))
+    batch("Harbor_Beacon", beacon)
+    for name, repeat in (
+        ("Harbor_Pier", (0.62, 1.92)), ("Harbor_Sailboat", (0.68, 0.65)),
+        ("Harbor_Headlands", (7.1, 7.1)), ("Harbor_Beacon", (1.24, 1.24)),
+    ):
+        projected_uv(bpy.data.objects[name], repeat)
 
 
 def traveler():
