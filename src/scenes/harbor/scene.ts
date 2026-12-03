@@ -20,6 +20,7 @@ import { gateSideView, harborCameraX, harborFieldOfView, harborView } from './fr
 import { createHarborCameraProbe } from './camera-clearance';
 import { HarborMovementClock, MOVE_SPEED, type GroundPoint } from './movement';
 import { harborClickPath, harborRouteStep, routeLocation } from './route-navigation';
+import { createHarborActors, fittingRoom, type HarborActors } from './actors';
 
 type HarborState = { mode: 'loading' | 'ready' | 'selected' | 'moving' | 'error'; location?: ReturnType<typeof routeLocation>; message?: string };
 
@@ -29,6 +30,7 @@ const CLICKABLE_SOLIDS = ['Quay_Stonework', 'Gate_Lanterns', 'Quay_Supplies', 'R
 export async function startHarbor(
   canvas: HTMLCanvasElement,
   onState: (state: HarborState) => void,
+  onReady: (controls: HarborActors) => void,
 ): Promise<() => void> {
   onState({ mode: 'loading' });
   const listeners = new AbortController();
@@ -92,17 +94,15 @@ export async function startHarbor(
     observer.observe(canvas);
     resize();
 
-    const [stage, dummy, traveler, sky, road, landmarks] = await Promise.allSettled([
+    const [stage, dummy, sky, road, landmarks] = await Promise.allSettled([
       ImportMeshAsync(harborAssets.stage.url, scene),
       ImportMeshAsync(harborAssets.dummy.url, scene),
-      ImportMeshAsync(harborAssets.traveler.url, scene),
       ImportMeshAsync(harborAssets.sky.url, scene),
       ImportMeshAsync(harborAssets.road.url, scene),
       ImportMeshAsync(harborAssets.landmarks.url, scene),
     ]);
     if (stage.status === 'rejected') throw stage.reason;
     if (dummy.status === 'rejected') throw dummy.reason;
-    if (traveler.status === 'rejected') throw traveler.reason;
     if (sky.status === 'rejected') throw sky.reason;
     if (road.status === 'rejected') throw road.reason;
     if (landmarks.status === 'rejected') throw landmarks.reason;
@@ -154,13 +154,13 @@ export async function startHarbor(
     const wheel = scene.getTransformNodeByName('Mill_Wheel') ?? scene.getMeshByName('Mill_Wheel');
     if (!wheel) throw new Error('Missing mill wheel pivot');
     const trainingDummy = attachModel('training dummy', dummy.value.meshes);
-    const player = attachModel('traveler player', traveler.value.meshes);
+    const player = new TransformNode('harbor player', scene);
     // Face the Blender-authored viewer sides toward the courtyard camera.
     courtyard.rotation.y = Math.PI;
     trainingDummy.rotation.y = Math.PI;
     player.position.set(2.5, 0, -2);
     player.rotation.y = Math.PI + 0.45;
-    for (const mesh of [...dummy.value.meshes, ...traveler.value.meshes]) {
+    for (const mesh of dummy.value.meshes) {
       mesh.receiveShadows = true;
       if (mesh.getTotalVertices()) shadows.addShadowCaster(mesh, false);
     }
@@ -171,11 +171,12 @@ export async function startHarbor(
     let reaction = 0;
     let path: GroundPoint[] = [];
     let waypoint = 0;
+    let approachingEnemy = false;
+    let nextEnemyPlan = 0;
     let yaw = 0;
     let zoom = 1;
     let orbitStartX: number | undefined;
     let orbitPointer: number | undefined;
-    let stride = 0;
     let mode: HarborState['mode'] = 'loading';
     let location: ReturnType<typeof routeLocation> = 'yard';
     let contextLost = false;
@@ -201,6 +202,13 @@ export async function startHarbor(
       clock.reset();
       walking = false;
     };
+    const actors = await createHarborActors(scene, player, shadows, () => {
+      resetInput();
+      path = [];
+      waypoint = 0;
+      approachingEnemy = false;
+      select(false);
+    });
     const updateMotion = () => {
       if (contextLost || document.hidden) return;
       clock.advance(performance.now(), stepMotion);
@@ -218,7 +226,8 @@ export async function startHarbor(
     canvas.addEventListener('pointermove', event => {
       if (orbitStartX === undefined || event.pointerId !== orbitPointer) return;
       const distance = event.clientX - orbitStartX;
-      yaw -= distance * 0.007;
+      if (actors.previewing) actors.turnPreview(distance * 0.008);
+      else yaw -= distance * 0.007;
       orbitStartX = event.clientX;
     }, input);
     const finishOrbit = (event: PointerEvent) => {
@@ -231,27 +240,38 @@ export async function startHarbor(
     canvas.addEventListener('pointercancel', finishOrbit, input);
     canvas.addEventListener('wheel', event => {
       event.preventDefault();
+      if (actors.panelOpen) return;
       zoom = Math.max(0.68, Math.min(1.35, zoom * Math.exp(Math.sign(event.deltaY) * 0.10)));
     }, { ...input, passive: false });
     canvas.addEventListener('click', event => {
-      if (event.button !== 0 || orbitPointer !== undefined) return;
+      if (event.button !== 0 || orbitPointer !== undefined || actors.panelOpen) return;
       const rect = canvas.getBoundingClientRect();
-      const pick = scene.pick(event.clientX - rect.left, event.clientY - rect.top, mesh => targets.has(mesh) || walkTargets.has(mesh));
+      const pick = scene.pick(event.clientX - rect.left, event.clientY - rect.top, mesh =>
+        targets.has(mesh) || walkTargets.has(mesh) || mesh.isDescendantOf(actors.enemyMount));
       if (!pick?.pickedMesh || !pick.pickedPoint) return;
       canvas.focus({ preventScroll: true });
       updateMotion();
+      if (pick.pickedMesh.isDescendantOf(actors.enemyMount)) {
+        select(false);
+        approachingEnemy = true;
+        nextEnemyPlan = 0;
+        return;
+      }
       if (targets.has(pick.pickedMesh)) {
         path = [];
+        approachingEnemy = false;
         select(true);
         reaction = 0.46;
         setMode('selected');
         soundEngine.playUiClick();
+        if (Math.hypot(player.position.x, player.position.z) < 3) actors.playAction();
         return;
       }
       const target = pick.pickedMesh.name.startsWith('Tree_Blocker') ? { x: 1, z: 22 } : pick.pickedPoint;
       const nextPath = harborClickPath(player.position, target);
       if (nextPath.length) {
         select(false);
+        approachingEnemy = false;
         path = nextPath;
         waypoint = 0;
       }
@@ -263,7 +283,20 @@ export async function startHarbor(
       if (event.ctrlKey || event.altKey || event.metaKey) return;
       if (event.code === 'KeyQ' || event.code === 'KeyE') {
         event.preventDefault();
-        if (!event.repeat) yaw += (event.code === 'KeyE' ? 1 : -1) * Math.PI / 4;
+        if (!event.repeat) {
+          const angle = (event.code === 'KeyE' ? 1 : -1) * Math.PI / 4;
+          if (actors.previewing) actors.turnPreview(angle);
+          else yaw += angle;
+        }
+        return;
+      }
+      if (actors.panelOpen) return;
+      if (event.code === 'Digit1' || event.code === 'Digit2') {
+        event.preventDefault();
+        if (!event.repeat) {
+          if (event.code === 'Digit1') actors.playAction();
+          else actors.playHit();
+        }
         return;
       }
       if (!MOVE_KEYS.has(event.code)) return;
@@ -271,6 +304,7 @@ export async function startHarbor(
       updateMotion();
       keys.add(event.code);
       path = [];
+      approachingEnemy = false;
       select(false);
     }, input);
     window.addEventListener('keyup', event => {
@@ -292,7 +326,20 @@ export async function startHarbor(
     });
 
     function stepMotion(step: number) {
+      if (actors.panelOpen) { walking = false; return; }
       const position = player.position;
+      if (approachingEnemy) {
+        const target = actors.enemyMount.position;
+        if (Math.hypot(target.x - position.x, target.z - position.z) < 2.3) {
+          approachingEnemy = false;
+          path = [];
+          actors.playAction();
+        } else if ((nextEnemyPlan -= step) <= 0) {
+          nextEnemyPlan = 0.45;
+          path = harborClickPath(position, target);
+          waypoint = 0;
+        }
+      }
       const destination = path[waypoint];
       const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
       const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
@@ -313,15 +360,12 @@ export async function startHarbor(
           player.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, step * 15);
           position.x = next.x;
           position.z = next.z;
-          stride += step * 19;
         }
       }
-      const bob = ((walking ? Math.abs(Math.sin(stride)) * 0.042 : 0) - position.y) * Math.min(1, step * 15);
       const oldTilt = trainingDummy.rotation.x;
-      position.y += bob;
       reaction = Math.max(0, reaction - step);
       trainingDummy.rotation.x = Math.sin((0.46 - reaction) * 34) * reaction * 0.28;
-      if (walking || Math.abs(bob) > 0.0001 || oldTilt !== trainingDummy.rotation.x) shadowDirty = true;
+      if (walking || oldTilt !== trainingDummy.rotation.x) shadowDirty = true;
     }
 
     const look = Vector3.Zero();
@@ -336,10 +380,11 @@ export async function startHarbor(
     const sunOrigin = sun.position.clone();
     const wheelPosition = wheel.computeWorldMatrix(true).getTranslation();
     let wheelRevision = 0;
-    let lastWheelShadow = 0;
+    let lastAnimatedShadow = 0;
     let lastWheelFrame = performance.now();
     scene.render();
     setMode('ready');
+    onReady(actors);
     renderer.runRenderLoop(() => {
       if (contextLost || document.hidden) return;
       updateMotion();
@@ -358,21 +403,29 @@ export async function startHarbor(
       torso.set(x, 1.16, z);
       const now = performance.now();
       const frameSeconds = Math.min(0.1, (now - lastWheelFrame) / 1000);
+      actors.update(Math.min(0.5, (now - lastWheelFrame) / 1000), walking);
       const nearWheel = Math.hypot(x - wheelPosition.x, z - wheelPosition.z) < 17;
       wheel.rotate(Axis.X, frameSeconds * 0.52);
       if (nearWheel) wheelRevision++;
-      const recoveringArm = Math.min(1, cameraArm + frameSeconds * 1.8);
-      Vector3.LerpToRef(torso, desiredEye, recoveringArm, recoveringEye);
-      cameraArm = recoveringArm * probe(torso, recoveringEye, wheelRevision, z > 0.5 && z < 11.5);
-      Vector3.LerpToRef(torso, desiredEye, cameraArm, camera.position);
-      Vector3.LerpToRef(torso, look, cameraArm, look);
+      if (actors.previewing) {
+        // A dedicated fitting spot keeps the actual hand-held models readable even when the player opened the panel at a tower.
+        look.set(fittingRoom.x, 0.99, fittingRoom.z);
+        camera.position.set(fittingRoom.x + 0.12, 1.22, fittingRoom.z - 3.85);
+        probe(look, camera.position);
+      } else {
+        const recoveringArm = Math.min(1, cameraArm + frameSeconds * 1.8);
+        Vector3.LerpToRef(torso, desiredEye, recoveringArm, recoveringEye);
+        cameraArm = recoveringArm * probe(torso, recoveringEye, wheelRevision, z > 0.5 && z < 11.5);
+        Vector3.LerpToRef(torso, desiredEye, cameraArm, camera.position);
+        Vector3.LerpToRef(torso, look, cameraArm, look);
+      }
       camera.setTarget(look);
       skyDome.position.set(camera.position.x, 0, camera.position.z);
-      sun.position.set(sunOrigin.x + x, sunOrigin.y, sunOrigin.z + z);
+      sun.position.set(sunOrigin.x + (actors.previewing ? fittingRoom.x : x), sunOrigin.y, sunOrigin.z + (actors.previewing ? fittingRoom.z : z));
       lastWheelFrame = now;
-      if (nearWheel && now - lastWheelShadow > 100) {
+      if (now - lastAnimatedShadow > 100) {
         shadowDirty = true;
-        lastWheelShadow = now;
+        lastAnimatedShadow = now;
       }
       if (shadowDirty) {
         shadowMap?.resetRefreshCounter();

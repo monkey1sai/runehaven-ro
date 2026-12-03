@@ -30,6 +30,7 @@ export const HARBOR_CLASSES: Readonly<Record<HarborJob, {
       primary: { zh: '暗潮短匕', en: 'Undertow Dagger' },
       alternate: { zh: '赤紋彎刃', en: 'Redwake Kris' },
     },
+    offhand: { zh: '副手短匕', en: 'Parrying dagger' },
   },
   necromancer: {
     name: { zh: '死靈法師', en: 'Necromancer' },
@@ -191,11 +192,13 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
   globalThis.addEventListener?.('pagehide', releaseWriter);
 
   async function read(): Promise<HarborRosterResult> {
+    const lease = await claimWriter();
     try {
-      const lease = await claimWriter();
       const current = await access(raw => ({ result: readRoster(raw) }));
-      return current.status === 'ok' && (!lease || lease.aborted) ? result('read-only', current.roster) : current;
-    } catch (error) { return unavailable(error); }
+      return lease && !lease.aborted ? current : result('read-only', current.roster);
+    } catch (error) {
+      return lease && !lease.aborted ? unavailable(error) : result('read-only');
+    }
   }
 
   async function mutate(update: (roster: HarborRoster) => HarborRosterResult): Promise<HarborRosterResult> {
@@ -204,8 +207,8 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
       const lease = await claimWriter();
       return await access(raw => {
         const current = readRoster(raw);
-        if (current.status !== 'ok') return { result: current };
         if (!lease || lease.aborted) return { result: result('read-only', current.roster) };
+        if (current.status !== 'ok') return { result: current };
         previous = current.roster;
         const changed = update(current.roster);
         return changed.status === 'ok' && changed.roster !== current.roster

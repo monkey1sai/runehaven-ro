@@ -2,13 +2,14 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { harborAssets, type HarborAsset } from '../src/data/world/harbor-assets';
+import { harborAssets, harborCreatures, harborHeroes, type HarborAsset } from '../src/data/world/harbor-assets';
 
 interface GlbDocument {
   asset: { version: string };
   nodes: { name?: string; children?: number[]; mesh?: number }[];
   scene?: number;
   scenes: { nodes: number[] }[];
+  animations?: { name: string; channels: { target: { node: number; path: string } }[] }[];
   images?: { bufferView?: number; uri?: string }[];
   textures?: { source: number }[];
   materials?: {
@@ -51,6 +52,26 @@ function checkSource(asset: HarborAsset, document: GlbDocument) {
 }
 
 describe('harbor asset provenance', () => {
+  it.each(Object.entries(harborHeroes))('attaches both %s weapons to its animated hand', (_job, asset) => {
+    const { document } = readGlb(asset.url);
+    const right = document.nodes.find(node => node.name === 'Grip_R')!;
+    for (const name of ['Gear_primary', 'Gear_alternate']) {
+      const index = document.nodes.findIndex(node => node.name === name);
+      expect(right.children).toContain(index);
+      expect(document.nodes[index].children?.length).toBeGreaterThan(0);
+    }
+  });
+
+  it.each(Object.values({ ...harborHeroes, ...harborCreatures }))('ships $id with four distinct motion clips', asset => {
+    const { document } = readGlb(asset.url);
+    checkSource(asset, document);
+    expect(readFileSync(asset.source.blend).length).toBeGreaterThan(1024);
+    const clips = document.animations ?? [];
+    for (const name of ['Idle', 'Run', 'Action', 'Hit']) {
+      expect(clips.filter(clip => clip.name === name)).toHaveLength(1);
+      expect(clips.find(clip => clip.name === name)!.channels.length).toBeGreaterThan(1);
+    }
+  });
   it('ships embedded surface detail for paving and water, and the unlit dawn sky', () => {
     const { document: stage } = readGlb(harborAssets.stage.url);
     for (const name of ['Weathered golden limestone', 'Harbor tidal water']) {

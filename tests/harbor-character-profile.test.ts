@@ -104,6 +104,10 @@ describe('harbor character roster', () => {
     const backend = memoryRoster(raw);
     const store = createHarborCharacterStore(backend.access);
     expect((await store.read()).status).toBe(status);
+    const second = createHarborCharacterStore(backend.access);
+    expect((await second.read()).status).toBe('read-only');
+    expect((await second.create('druid', '第二分頁')).status).toBe('read-only');
+    await second.close();
     expect((await store.create('barbarian', '新角色')).status).toBe(status);
     expect(backend.raw()).toBe(raw);
     await store.close();

@@ -12,6 +12,28 @@ const courtyardObjects = [
   'Harbor_Beacon', 'Harbor_Headlands', 'Harbor_Pier', 'Harbor_Sailboat',
 ] as const;
 
+function heroAsset(job: string): HarborAsset {
+  return {
+    id: 'harbor-hero-' + job, url: '/assets/world/harbor/heroes/' + job + '.glb',
+    source: { workspace: 'agyGame', version: 'harbor-actors-v1', blend: 'assets_raw/world/harbor/heroes.blend', objects: ['COL_' + job] },
+    nodes: ['Root_Hero', 'Grip_R', 'Grip_L', 'Gear_primary', 'Gear_alternate'],
+  };
+}
+
+function creatureAsset(id: string, root: string): HarborAsset {
+  return {
+    id: 'harbor-' + id, url: '/assets/world/harbor/creatures/' + id + '.glb',
+    source: { workspace: 'agyGame', version: 'harbor-actors-v1', blend: 'assets_raw/world/harbor/creatures.blend', objects: [root] },
+    nodes: [root],
+  };
+}
+
+export const harborHeroes = {
+  barbarian: heroAsset('barbarian'), paladin: heroAsset('paladin'), assassin: heroAsset('assassin'),
+  necromancer: heroAsset('necromancer'), druid: heroAsset('druid'),
+};
+export const harborCreatures = { enemy: creatureAsset('enemy', 'Briarback'), minion: creatureAsset('minion', 'Skeleton_Minion') };
+
 export const harborAssets = {
   stage: {
     id: 'harbor-courtyard',
