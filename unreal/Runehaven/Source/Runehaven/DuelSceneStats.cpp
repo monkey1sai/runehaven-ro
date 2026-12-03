@@ -1,5 +1,6 @@
 #include "DuelScene.h"
 #include "ForestGame.h"
+#include "RunehavenHudLanguage.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
@@ -121,7 +122,7 @@ void UDuelSceneComponent::DrawStatEditor(AForestHUD& HUD)
     const StatEditorUI::FLayout L(FVector2D(HUD.GameCanvas()->SizeX,HUD.GameCanvas()->SizeY));const auto O=L.Origin;const double S=L.Scale;
     const FLinearColor Gold(.98f,.84f,.44f),Mint(.35f,.94f,.8f),Muted(.63f,.74f,.76f);
     auto Rect=[&](FBox2D B,FLinearColor Color){HUD.DrawRect(Color,B.Min.X*S,B.Min.Y*S,B.GetSize().X*S,B.GetSize().Y*S);};
-    auto Text=[&](const FString& T,double X,double Y,FLinearColor Color,double Size=.78){HUD.DrawText(T,Color,(O.X+X)*S,(O.Y+Y)*S,GEngine->GetMediumFont(),S*Size);};
+    auto Text=[&](const FString& T,double X,double Y,FLinearColor Color,double Size=.78){FRunehavenHudLanguage::Draw(HUD,T,Color,(O.X+X)*S,(O.Y+Y)*S,S*Size);};
     const auto P=StatEditorUI::Parse(StatDraftSnapshot()),Profile=P->GetObjectField(TEXT("profile")),Stats=Profile->GetObjectField(TEXT("stats")),Ledger=Profile->GetObjectField(TEXT("ledger")),Q=Profile->GetObjectField(TEXT("quantities")),Traits=P->GetObjectField(TEXT("traits"));
     Rect(L.Box(0,0,900,bGrowthDraft?504:466),FLinearColor(.012f,.035f,.045f,.98f));
     Text(bGrowthDraft?TEXT("GROWTH STAT DRAFT"):TEXT("CUSTOM STAT DRAFT"),24,16,Gold,1.05);
