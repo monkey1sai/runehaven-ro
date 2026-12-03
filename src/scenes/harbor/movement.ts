@@ -1,9 +1,36 @@
 export type GroundPoint = { x: number; z: number };
 
+export const MOVE_SPEED = 3.65;
 export const DUMMY_CLEARANCE = 1.02;
 const WALKABLE_X = 5.68;
 const WALKABLE_Z = 3.68;
 const EPSILON = 1e-8;
+const STEP_MS = 1000 / 120;
+const SUSPENSION_GAP_MS = 1_500;
+
+export class HarborMovementClock {
+  private previousMs?: number;
+  private restMs = 0;
+
+  reset(): void {
+    this.previousMs = undefined;
+    this.restMs = 0;
+  }
+
+  advance(nowMs: number, tick: (seconds: number) => void): void {
+    const elapsedMs = nowMs - (this.previousMs ?? nowMs);
+    this.previousMs = nowMs;
+    if (elapsedMs > SUSPENSION_GAP_MS) {
+      this.restMs = 0;
+      return;
+    }
+    this.restMs += elapsedMs;
+    while (this.restMs + EPSILON >= STEP_MS) {
+      this.restMs = Math.max(0, this.restMs - STEP_MS);
+      tick(STEP_MS / 1000);
+    }
+  }
+}
 
 function insideCourtyard(point: GroundPoint): GroundPoint {
   return {

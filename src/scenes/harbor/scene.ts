@@ -5,6 +5,7 @@ import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { HemisphericLight } from '@babylonjs/core/Lights/hemisphericLight';
 import { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
 import { ImportMeshAsync } from '@babylonjs/core/Loading/sceneLoader';
+import { RenderTargetTexture } from '@babylonjs/core/Materials/Textures/renderTargetTexture';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
@@ -14,12 +15,12 @@ import { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/loaders/glTF';
 import { soundEngine } from '../../audio/roSoundEngine';
 import { harborAssets } from '../../data/world/harbor-assets';
-import { moveOnGround, reachableGround, type GroundPoint } from './movement';
+import { HarborMovementClock, MOVE_SPEED, moveOnGround, reachableGround, type GroundPoint } from './movement';
 
 type HarborState = { mode: 'loading' | 'ready' | 'selected' | 'moving' | 'error'; message?: string };
 
-const MOVE_SPEED = 3.65;
 const MOVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD']);
+const CLICKABLE_SOLIDS = ['Quay_Stonework', 'Gate_Lanterns', 'Quay_Supplies'];
 
 export async function startHarbor(
   canvas: HTMLCanvasElement,
@@ -64,6 +65,8 @@ export async function startHarbor(
     shadows.bias = 0.0005;
     shadows.normalBias = 0.025;
     shadows.setDarkness(0.23);
+    const shadowMap = shadows.getShadowMap();
+    if (shadowMap) shadowMap.refreshRate = RenderTargetTexture.REFRESHRATE_RENDER_ONCE;
 
     const resize = () => {
       const aspect = canvas.clientWidth / Math.max(1, canvas.clientHeight);
@@ -92,6 +95,9 @@ export async function startHarbor(
       return model;
     };
     const ground = new Set(stage.value.meshes.filter(mesh => mesh.name.startsWith('Ground')));
+    const walkTargets = new Set(stage.value.meshes.filter(mesh =>
+      ground.has(mesh) || CLICKABLE_SOLIDS.some(name => mesh.name.startsWith(name)),
+    ));
     const targets = new Set(dummy.value.meshes.filter(mesh => mesh.getTotalVertices() > 0));
     const cloth = dummy.value.meshes.filter(mesh => mesh.name.startsWith('SM_Cloth_Target') && mesh.getTotalVertices() > 0);
     if (!ground.size || !targets.size) throw new Error('Harbor model has no pickable ground or training dummy');
@@ -102,7 +108,9 @@ export async function startHarbor(
     }
     for (const mesh of stage.value.meshes) {
       mesh.receiveShadows = true;
-      if (mesh.getTotalVertices() && !ground.has(mesh)) shadows.addShadowCaster(mesh, false);
+      if (mesh.getTotalVertices() && !ground.has(mesh) && !mesh.name.startsWith('Harbor_Water')) {
+        shadows.addShadowCaster(mesh, false);
+      }
     }
     const courtyard = attachModel('harbor courtyard', stage.value.meshes);
     const trainingDummy = attachModel('training dummy', dummy.value.meshes);
@@ -121,6 +129,10 @@ export async function startHarbor(
     let destination: GroundPoint | undefined;
     let stride = 0;
     let mode: HarborState['mode'] = 'loading';
+    let contextLost = false;
+    let shadowDirty = false;
+    let walking = false;
+    const clock = new HarborMovementClock();
     const keys = new Set<string>();
     const setMode = (next: HarborState['mode'], message?: string) => {
       if (mode === next) return;
@@ -131,12 +143,23 @@ export async function startHarbor(
       selected = value;
       for (const mesh of outline) mesh.renderOutline = value;
     };
+    const resetInput = () => {
+      keys.clear();
+      clock.reset();
+      walking = false;
+    };
+    const updateMotion = () => {
+      if (contextLost || document.hidden) return;
+      clock.advance(performance.now(), stepMotion);
+      setMode(walking ? 'moving' : selected ? 'selected' : 'ready');
+    };
     const input = { signal: listeners.signal };
     canvas.addEventListener('click', event => {
       const rect = canvas.getBoundingClientRect();
-      const pick = scene.pick(event.clientX - rect.left, event.clientY - rect.top, mesh => targets.has(mesh) || ground.has(mesh));
+      const pick = scene.pick(event.clientX - rect.left, event.clientY - rect.top, mesh => targets.has(mesh) || walkTargets.has(mesh));
       if (!pick?.pickedMesh || !pick.pickedPoint) return;
       canvas.focus({ preventScroll: true });
+      updateMotion();
       if (targets.has(pick.pickedMesh)) {
         destination = undefined;
         select(true);
@@ -154,35 +177,38 @@ export async function startHarbor(
       if (focus !== canvas && focus !== document.body) return;
       if (!MOVE_KEYS.has(event.code) || event.ctrlKey || event.altKey || event.metaKey) return;
       event.preventDefault();
+      updateMotion();
       keys.add(event.code);
       destination = undefined;
       select(false);
     }, input);
-    window.addEventListener('keyup', event => keys.delete(event.code), input);
-    window.addEventListener('blur', () => keys.clear(), input);
-    canvas.addEventListener('blur', () => keys.clear(), input);
-    document.addEventListener('visibilitychange', () => keys.clear(), input);
+    window.addEventListener('keyup', event => {
+      if (keys.has(event.code)) updateMotion();
+      keys.delete(event.code);
+    }, input);
+    window.addEventListener('blur', resetInput, input);
+    canvas.addEventListener('blur', resetInput, input);
+    document.addEventListener('visibilitychange', resetInput, input);
 
-    let contextLost = false;
     renderer.onContextLostObservable.add(() => {
       contextLost = true;
-      keys.clear();
+      resetInput();
       setMode('error', 'WebGL 2 context lost');
     });
-    renderer.onContextRestoredObservable.add(() => { contextLost = false; });
+    renderer.onContextRestoredObservable.add(() => {
+      contextLost = false;
+      shadowDirty = true;
+    });
 
-    setMode('ready');
-    renderer.runRenderLoop(() => {
-      if (contextLost) return;
-      const frame = Math.min(renderer.getDeltaTime() / 1000, 0.045);
+    function stepMotion(step: number) {
       const position = player.position;
       const dx = destination ? destination.x - position.x : Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
       const dz = destination ? destination.z - position.z : Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
       const distance = Math.hypot(dx, dz);
       if (destination && distance < 0.03) destination = undefined;
-      let walking = false;
+      walking = false;
       if (distance >= 0.03) {
-        const fraction = Math.min(1, frame * MOVE_SPEED / distance);
+        const fraction = Math.min(1, step * MOVE_SPEED / distance);
         const next = moveOnGround(position, { x: dx * fraction, z: dz * fraction });
         const moveX = next.x - position.x;
         const moveZ = next.z - position.z;
@@ -190,16 +216,28 @@ export async function startHarbor(
         if (walking) {
           const angle = Math.atan2(moveX, moveZ);
           const turn = angle - player.rotation.y;
-          player.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, frame * 15);
+          player.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, step * 15);
           position.x = next.x;
           position.z = next.z;
-          stride += frame * 19;
+          stride += step * 19;
         }
       }
-      position.y += ((walking ? Math.abs(Math.sin(stride)) * 0.042 : 0) - position.y) * Math.min(1, frame * 15);
-      reaction = Math.max(0, reaction - frame);
+      const bob = ((walking ? Math.abs(Math.sin(stride)) * 0.042 : 0) - position.y) * Math.min(1, step * 15);
+      const oldTilt = trainingDummy.rotation.x;
+      position.y += bob;
+      reaction = Math.max(0, reaction - step);
       trainingDummy.rotation.x = Math.sin((0.46 - reaction) * 34) * reaction * 0.28;
-      setMode(walking ? 'moving' : selected ? 'selected' : 'ready');
+      if (walking || Math.abs(bob) > 0.0001 || oldTilt !== trainingDummy.rotation.x) shadowDirty = true;
+    }
+
+    setMode('ready');
+    renderer.runRenderLoop(() => {
+      if (contextLost || document.hidden) return;
+      updateMotion();
+      if (shadowDirty) {
+        shadowMap?.resetRefreshCounter();
+        shadowDirty = false;
+      }
       scene.render();
     });
     return dispose;
