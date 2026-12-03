@@ -8,6 +8,7 @@ import { ImportMeshAsync } from '@babylonjs/core/Loading/sceneLoader';
 import { RenderTargetTexture } from '@babylonjs/core/Materials/Textures/renderTargetTexture';
 import { Color3, Color4 } from '@babylonjs/core/Maths/math.color';
 import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { Axis } from '@babylonjs/core/Maths/math.axis';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import '@babylonjs/core/Rendering/outlineRenderer';
@@ -15,13 +16,15 @@ import { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/loaders/glTF';
 import { soundEngine } from '../../audio/roSoundEngine';
 import { harborAssets } from '../../data/world/harbor-assets';
-import { harborCameraX, harborFieldOfView, harborView } from './framing';
-import { HarborMovementClock, MOVE_SPEED, moveOnGround, reachableGround, type GroundPoint } from './movement';
+import { gateSideView, harborCameraX, harborFieldOfView, harborView } from './framing';
+import { createHarborCameraProbe } from './camera-clearance';
+import { HarborMovementClock, MOVE_SPEED, type GroundPoint } from './movement';
+import { harborClickPath, harborRouteStep, routeLocation } from './route-navigation';
 
-type HarborState = { mode: 'loading' | 'ready' | 'selected' | 'moving' | 'error'; message?: string };
+type HarborState = { mode: 'loading' | 'ready' | 'selected' | 'moving' | 'error'; location?: ReturnType<typeof routeLocation>; message?: string };
 
 const MOVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD']);
-const CLICKABLE_SOLIDS = ['Quay_Stonework', 'Gate_Lanterns', 'Quay_Supplies'];
+const CLICKABLE_SOLIDS = ['Quay_Stonework', 'Gate_Lanterns', 'Quay_Supplies', 'Rail_', 'Tree_Blocker', 'Gate_Stonework'];
 
 export async function startHarbor(
   canvas: HTMLCanvasElement,
@@ -89,16 +92,20 @@ export async function startHarbor(
     observer.observe(canvas);
     resize();
 
-    const [stage, dummy, traveler, sky] = await Promise.allSettled([
+    const [stage, dummy, traveler, sky, road, landmarks] = await Promise.allSettled([
       ImportMeshAsync(harborAssets.stage.url, scene),
       ImportMeshAsync(harborAssets.dummy.url, scene),
       ImportMeshAsync(harborAssets.traveler.url, scene),
       ImportMeshAsync(harborAssets.sky.url, scene),
+      ImportMeshAsync(harborAssets.road.url, scene),
+      ImportMeshAsync(harborAssets.landmarks.url, scene),
     ]);
     if (stage.status === 'rejected') throw stage.reason;
     if (dummy.status === 'rejected') throw dummy.reason;
     if (traveler.status === 'rejected') throw traveler.reason;
     if (sky.status === 'rejected') throw sky.reason;
+    if (road.status === 'rejected') throw road.reason;
+    if (landmarks.status === 'rejected') throw landmarks.reason;
 
     const attachModel = (name: string, meshes: AbstractMesh[]) => {
       const model = new TransformNode(name, scene);
@@ -107,8 +114,9 @@ export async function startHarbor(
       }
       return model;
     };
-    const ground = new Set(stage.value.meshes.filter(mesh => mesh.name.startsWith('Ground')));
-    const walkTargets = new Set(stage.value.meshes.filter(mesh =>
+    const landscape = [...stage.value.meshes, ...road.value.meshes, ...landmarks.value.meshes];
+    const ground = new Set(landscape.filter(mesh => mesh.name.startsWith('Ground') || mesh.name.startsWith('Road_')));
+    const walkTargets = new Set(landscape.filter(mesh =>
       ground.has(mesh) || CLICKABLE_SOLIDS.some(name => mesh.name.startsWith(name)),
     ));
     const targets = new Set(dummy.value.meshes.filter(mesh => mesh.getTotalVertices() > 0));
@@ -119,13 +127,13 @@ export async function startHarbor(
       mesh.outlineColor = new Color3(1, 0.74, 0.25);
       mesh.outlineWidth = 0.032;
     }
-    const stageTextures = new Set(stage.value.meshes.flatMap(mesh => mesh.material?.getActiveTextures() ?? []));
+    const stageTextures = new Set(landscape.flatMap(mesh => mesh.material?.getActiveTextures() ?? []));
     for (const texture of stageTextures) {
       texture.anisotropicFilteringLevel = Math.min(8, renderer.getCaps().maxAnisotropy);
     }
-    for (const mesh of stage.value.meshes) {
+    for (const mesh of landscape) {
       mesh.receiveShadows = true;
-      const nearProp = (walkTargets.has(mesh) && !ground.has(mesh)) || mesh.name.startsWith('Harbor_Banners');
+      const nearProp = (walkTargets.has(mesh) && !ground.has(mesh)) || mesh.name.startsWith('Harbor_Banners') || landmarks.value.meshes.includes(mesh);
       if (mesh.getTotalVertices() && nearProp) {
         shadows.addShadowCaster(mesh, false);
       }
@@ -134,8 +142,17 @@ export async function startHarbor(
       mesh.isPickable = false;
       mesh.applyFog = false;
     }
-    attachModel('harbor dawn', sky.value.meshes).rotation.y = Math.PI;
+    const skyDome = attachModel('harbor dawn', sky.value.meshes);
+    skyDome.rotation.y = Math.PI;
+    attachModel('river road', road.value.meshes).rotation.y = Math.PI;
+    attachModel('river landmarks', landmarks.value.meshes).rotation.y = Math.PI;
     const courtyard = attachModel('harbor courtyard', stage.value.meshes);
+    // The playable riverbanks replace the old horizon-only hills. Moor the cutter clear of the new bridge.
+    scene.getNodeByName('Harbor_Headlands')?.setEnabled(false);
+    const cutter = scene.getTransformNodeByName('Harbor_Sailboat') ?? scene.getMeshByName('Harbor_Sailboat');
+    if (cutter) cutter.position.x += 5.5;
+    const wheel = scene.getTransformNodeByName('Mill_Wheel') ?? scene.getMeshByName('Mill_Wheel');
+    if (!wheel) throw new Error('Missing mill wheel pivot');
     const trainingDummy = attachModel('training dummy', dummy.value.meshes);
     const player = attachModel('traveler player', traveler.value.meshes);
     // Face the Blender-authored viewer sides toward the courtyard camera.
@@ -148,21 +165,30 @@ export async function startHarbor(
       if (mesh.getTotalVertices()) shadows.addShadowCaster(mesh, false);
     }
     await shadows.forceCompilationAsync();
+    await scene.whenReadyAsync();
 
     let selected = false;
     let reaction = 0;
-    let destination: GroundPoint | undefined;
+    let path: GroundPoint[] = [];
+    let waypoint = 0;
+    let yaw = 0;
+    let zoom = 1;
+    let orbitStartX: number | undefined;
+    let orbitPointer: number | undefined;
     let stride = 0;
     let mode: HarborState['mode'] = 'loading';
+    let location: ReturnType<typeof routeLocation> = 'yard';
     let contextLost = false;
     let shadowDirty = false;
     let walking = false;
     const clock = new HarborMovementClock();
     const keys = new Set<string>();
     const setMode = (next: HarborState['mode'], message?: string) => {
-      if (mode === next) return;
+      const nextLocation = routeLocation(player.position);
+      if (mode === next && location === nextLocation) return;
       mode = next;
-      onState(message ? { mode, message } : { mode });
+      location = nextLocation;
+      onState({ mode, location, message });
     };
     const select = (value: boolean) => {
       selected = value;
@@ -170,6 +196,8 @@ export async function startHarbor(
     };
     const resetInput = () => {
       keys.clear();
+      orbitStartX = undefined;
+      orbitPointer = undefined;
       clock.reset();
       walking = false;
     };
@@ -179,32 +207,70 @@ export async function startHarbor(
       setMode(walking ? 'moving' : selected ? 'selected' : 'ready');
     };
     const input = { signal: listeners.signal };
+    canvas.addEventListener('contextmenu', event => event.preventDefault(), input);
+    canvas.addEventListener('pointerdown', event => {
+      if (event.button !== 2) return;
+      canvas.focus({ preventScroll: true });
+      canvas.setPointerCapture(event.pointerId);
+      orbitStartX = event.clientX;
+      orbitPointer = event.pointerId;
+    }, input);
+    canvas.addEventListener('pointermove', event => {
+      if (orbitStartX === undefined || event.pointerId !== orbitPointer) return;
+      const distance = event.clientX - orbitStartX;
+      yaw -= distance * 0.007;
+      orbitStartX = event.clientX;
+    }, input);
+    const finishOrbit = (event: PointerEvent) => {
+      if (event.pointerId !== orbitPointer) return;
+      orbitStartX = undefined;
+      orbitPointer = undefined;
+      if (canvas.hasPointerCapture(event.pointerId)) canvas.releasePointerCapture(event.pointerId);
+    };
+    canvas.addEventListener('pointerup', finishOrbit, input);
+    canvas.addEventListener('pointercancel', finishOrbit, input);
+    canvas.addEventListener('wheel', event => {
+      event.preventDefault();
+      zoom = Math.max(0.68, Math.min(1.35, zoom * Math.exp(Math.sign(event.deltaY) * 0.10)));
+    }, { ...input, passive: false });
     canvas.addEventListener('click', event => {
+      if (event.button !== 0 || orbitPointer !== undefined) return;
       const rect = canvas.getBoundingClientRect();
       const pick = scene.pick(event.clientX - rect.left, event.clientY - rect.top, mesh => targets.has(mesh) || walkTargets.has(mesh));
       if (!pick?.pickedMesh || !pick.pickedPoint) return;
       canvas.focus({ preventScroll: true });
       updateMotion();
       if (targets.has(pick.pickedMesh)) {
-        destination = undefined;
+        path = [];
         select(true);
         reaction = 0.46;
         setMode('selected');
         soundEngine.playUiClick();
         return;
       }
-      select(false);
-      destination = reachableGround(pick.pickedPoint, player.position);
+      const target = pick.pickedMesh.name.startsWith('Tree_Blocker') ? { x: 1, z: 22 } : pick.pickedPoint;
+      const nextPath = harborClickPath(player.position, target);
+      if (nextPath.length) {
+        select(false);
+        path = nextPath;
+        waypoint = 0;
+      }
     }, input);
 
     window.addEventListener('keydown', event => {
       const focus = document.activeElement;
       if (focus !== canvas && focus !== document.body) return;
-      if (!MOVE_KEYS.has(event.code) || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.code === 'KeyQ' || event.code === 'KeyE') {
+        event.preventDefault();
+        if (!event.repeat) yaw += (event.code === 'KeyE' ? 1 : -1) * Math.PI / 4;
+        return;
+      }
+      if (!MOVE_KEYS.has(event.code)) return;
       event.preventDefault();
       updateMotion();
       keys.add(event.code);
-      destination = undefined;
+      path = [];
       select(false);
     }, input);
     window.addEventListener('keyup', event => {
@@ -227,14 +293,17 @@ export async function startHarbor(
 
     function stepMotion(step: number) {
       const position = player.position;
-      const dx = destination ? destination.x - position.x : Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
-      const dz = destination ? destination.z - position.z : Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
+      const destination = path[waypoint];
+      const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
+      const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
+      const dx = destination ? destination.x - position.x : right * Math.cos(yaw) + forward * Math.sin(yaw);
+      const dz = destination ? destination.z - position.z : forward * Math.cos(yaw) - right * Math.sin(yaw);
       const distance = Math.hypot(dx, dz);
-      if (destination && distance < 0.03) destination = undefined;
+      if (destination && distance < 0.03) waypoint++;
       walking = false;
       if (distance >= 0.03) {
         const fraction = Math.min(1, step * MOVE_SPEED / distance);
-        const next = moveOnGround(position, { x: dx * fraction, z: dz * fraction });
+        const next = harborRouteStep(position, { x: dx * fraction, z: dz * fraction });
         const moveX = next.x - position.x;
         const moveZ = next.z - position.z;
         walking = Math.hypot(moveX, moveZ) > 0.0001;
@@ -255,11 +324,56 @@ export async function startHarbor(
       if (walking || Math.abs(bob) > 0.0001 || oldTilt !== trainingDummy.rotation.x) shadowDirty = true;
     }
 
+    const look = Vector3.Zero();
+    const torso = Vector3.Zero();
+    const desiredEye = Vector3.Zero();
+    const recoveringEye = Vector3.Zero();
+    const cameraSolids = new Set(landscape.filter(mesh => mesh.getTotalVertices() > 0 && (
+      landmarks.value.meshes.includes(mesh) || /^(Tree_Blocker|Shore_(AshGrove|East|West)|Rail_|Gate_Lanterns|Quay_Stonework|Harbor_Banners)/.test(mesh.name)
+    )));
+    const probe = createHarborCameraProbe(scene, cameraSolids);
+    let cameraArm = 1;
+    const sunOrigin = sun.position.clone();
+    const wheelPosition = wheel.computeWorldMatrix(true).getTranslation();
+    let wheelRevision = 0;
+    let lastWheelShadow = 0;
+    let lastWheelFrame = performance.now();
+    scene.render();
     setMode('ready');
     renderer.runRenderLoop(() => {
       if (contextLost || document.hidden) return;
       updateMotion();
-      camera.position.x = harborCameraX(player.position.x, player.position.z, horizontalSlope);
+      const { x, z } = player.position;
+      const travel = Math.min(1, Math.max(0, (z + 0.2) / 6));
+      const anchorX = harborCameraX(x, z, horizontalSlope);
+      const orbit = Math.min(1, Math.abs(Math.sin(yaw / 2)) * 3 + Math.abs(1 - zoom) * 4);
+      const follow = Math.max(travel, orbit);
+      look.set(anchorX + (x - anchorX) * follow, harborView.targetHeight,
+        harborView.targetZ + (z - harborView.targetZ) * follow);
+      const overhead = gateSideView(z, yaw);
+      const distance = (harborView.targetZ - harborView.z) * zoom * (1 - overhead) + 0.95 * overhead;
+      const height = (harborView.height - look.y + travel * 0.75) * zoom * (1 - overhead) + 6.5 * overhead;
+      desiredEye.set(look.x - Math.sin(yaw) * distance,
+        look.y + height, look.z - Math.cos(yaw) * distance);
+      torso.set(x, 1.16, z);
+      const now = performance.now();
+      const frameSeconds = Math.min(0.1, (now - lastWheelFrame) / 1000);
+      const nearWheel = Math.hypot(x - wheelPosition.x, z - wheelPosition.z) < 17;
+      wheel.rotate(Axis.X, frameSeconds * 0.52);
+      if (nearWheel) wheelRevision++;
+      const recoveringArm = Math.min(1, cameraArm + frameSeconds * 1.8);
+      Vector3.LerpToRef(torso, desiredEye, recoveringArm, recoveringEye);
+      cameraArm = recoveringArm * probe(torso, recoveringEye, wheelRevision, z > 0.5 && z < 11.5);
+      Vector3.LerpToRef(torso, desiredEye, cameraArm, camera.position);
+      Vector3.LerpToRef(torso, look, cameraArm, look);
+      camera.setTarget(look);
+      skyDome.position.set(camera.position.x, 0, camera.position.z);
+      sun.position.set(sunOrigin.x + x, sunOrigin.y, sunOrigin.z + z);
+      lastWheelFrame = now;
+      if (nearWheel && now - lastWheelShadow > 100) {
+        shadowDirty = true;
+        lastWheelShadow = now;
+      }
       if (shadowDirty) {
         shadowMap?.resetRefreshCounter();
         shadowDirty = false;

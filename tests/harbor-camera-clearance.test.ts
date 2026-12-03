@@ -99,4 +99,18 @@ describe('harbor camera clearance', () => {
     expect(probe(torso, new Vector3(10, 1, 0))).toBe(1);
     expect(pick).toHaveBeenCalledTimes(6);
   });
+
+  it('keeps the legs visible at a low gate wall that clears the torso', () => {
+    const wall = box(0, -2);
+    wall.scaling.y = 0.35;
+    wall.position.y = 0.35;
+    wall.computeWorldMatrix(true);
+    const probe = createHarborCameraProbe(scene, new Set([wall]));
+    expect(probe(torso, eye)).toBe(1);
+    expect(wall.layerMask).not.toBe(0);
+    expect(probe(torso, eye, 0, true)).toBe(1);
+    expect(wall.layerMask).toBe(0);
+    probe(torso, eye);
+    expect(wall.layerMask).not.toBe(0);
+  });
 });

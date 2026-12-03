@@ -35,7 +35,17 @@ export const harborAssets = {
   },
   sky: {
     id: 'harbor-sky', url: '/assets/world/harbor/sky.glb',
-    source: { workspace: 'agyGame', version: 'harbor-v2', blend: 'assets_raw/world/harbor/sky.blend', objects: ['Harbor_Sky'] },
+    source: { workspace: 'agyGame', version: 'harbor-route-v1', blend: 'assets_raw/world/harbor/sky.blend', objects: ['Harbor_Sky'] },
     nodes: ['Harbor_Sky'],
+  },
+  road: {
+    id: 'harbor-causeway', url: '/assets/world/harbor/route-land.glb',
+    source: { workspace: 'agyGame', version: 'harbor-route-v1', blend: 'assets_raw/world/harbor/route-land.blend', objects: ['Route_Land'] },
+    nodes: ['Route_Land', 'Road_QuayStones', 'Road_CedarDeck', 'Road_MillTrack', 'Rail_Causeway', 'Tree_Blocker'],
+  },
+  landmarks: {
+    id: 'harbor-road-landmarks', url: '/assets/world/harbor/route-landmarks.glb',
+    source: { workspace: 'agyGame', version: 'harbor-route-v1', blend: 'assets_raw/world/harbor/route-landmarks.blend', objects: ['Route_CityGate', 'Route_Mill', 'Route_Ferry'] },
+    nodes: ['Route_CityGate', 'Route_Mill', 'Mill_Wheel', 'Route_Ferry'],
   },
 } as const satisfies Record<string, HarborAsset>;

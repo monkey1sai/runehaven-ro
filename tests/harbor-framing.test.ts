@@ -1,8 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { harborCameraX, harborFieldOfView, harborView } from '../src/scenes/harbor/framing';
+import { gateSideView, harborCameraX, harborFieldOfView, harborView } from '../src/scenes/harbor/framing';
 import { reachableGround } from '../src/scenes/harbor/movement';
 
 describe('harbor camera framing', () => {
+  it('lifts both side views between the towers and lowers the camera beyond the gate', () => {
+    for (const side of [-Math.PI / 2, Math.PI / 2]) {
+      expect(gateSideView(6, side)).toBe(1);
+      expect(gateSideView(10, side)).toBeCloseTo(0.5);
+      expect(gateSideView(12, side)).toBe(0);
+    }
+    expect(gateSideView(6, 0)).toBe(0);
+    expect(gateSideView(6, Math.PI)).toBe(0);
+  });
   it('holds the original horizontal composition at the desktop spawn', () => {
     const aspect = 16 / 9;
     expect(harborCameraX(2.5, -2, Math.tan(harborFieldOfView(aspect) / 2) * aspect)).toBe(0);

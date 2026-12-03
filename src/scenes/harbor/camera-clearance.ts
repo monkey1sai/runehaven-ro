@@ -7,16 +7,19 @@ const NEAR_PLANE_HALF_WIDTH = 0.32;
 const MIN_CAMERA_ARM = 4;
 const SURFACE_GAP = 0.25;
 const PROBE_SIDES = [0, -1, 1] as const;
+const BODY_HEIGHT_OFFSETS = [-1.11, -0.86, -0.41, 0, 0.54] as const;
 
 export function createHarborCameraProbe(scene: Scene, candidates: ReadonlySet<AbstractMesh>) {
   const ray = new Ray(Vector3.Zero(), Vector3.Zero());
   const arm = Vector3.Zero();
   const right = Vector3.Zero();
+  const lastFocus = Vector3.Zero();
   const lastEye = Vector3.Zero();
   const hidden = new Map<AbstractMesh, { layerMask: number; isPickable: boolean }>();
   const nextHidden = new Set<AbstractMesh>();
   let fraction = 1;
   let lastGeometryRevision = 0;
+  let lastGuardBody = false;
   const canOcclude = (mesh: AbstractMesh) => candidates.has(mesh) && mesh.isEnabled() && mesh.isVisible
     && mesh.visibility > 0 && (mesh.layerMask !== 0 || hidden.has(mesh));
 
@@ -41,11 +44,13 @@ export function createHarborCameraProbe(scene: Scene, candidates: ReadonlySet<Ab
     updateHiddenMeshes();
   });
 
-  return (focus: Vector3, desiredEye: Vector3, geometryRevision = 0): number => {
-    if (ray.origin.equals(focus) && lastEye.equals(desiredEye) && lastGeometryRevision === geometryRevision) return fraction;
+  return (focus: Vector3, desiredEye: Vector3, geometryRevision = 0, guardBody = false): number => {
+    if (lastFocus.equals(focus) && lastEye.equals(desiredEye) && lastGeometryRevision === geometryRevision && lastGuardBody === guardBody) return fraction;
+    lastFocus.copyFrom(focus);
     ray.origin.copyFrom(focus);
     lastEye.copyFrom(desiredEye);
     lastGeometryRevision = geometryRevision;
+    lastGuardBody = guardBody;
     desiredEye.subtractToRef(focus, arm);
     fraction = 1;
     nextHidden.clear();
@@ -64,6 +69,23 @@ export function createHarborCameraProbe(scene: Scene, candidates: ReadonlySet<Ab
           const clearFraction = (hit.distance - SURFACE_GAP) / length;
           if (clearFraction < minimumFraction) nextHidden.add(hit.pickedMesh);
           fraction = Math.min(fraction, Math.max(minimumFraction, clearFraction));
+        }
+      }
+      // At the narrow stone gate, a low wall can hide the legs while leaving the torso ray clear.
+      if (guardBody) {
+        Vector3.LerpToRef(focus, desiredEye, fraction, ray.origin);
+        right.normalize().scaleInPlace(0.2);
+        for (const height of BODY_HEIGHT_OFFSETS) {
+          for (const side of PROBE_SIDES) {
+            focus.subtractToRef(ray.origin, ray.direction);
+            right.scaleAndAddToRef(side, ray.direction);
+            ray.direction.y += height;
+            ray.length = ray.direction.length();
+            ray.direction.normalize();
+            for (const hit of scene.multiPickWithRay(ray, canOcclude) ?? []) {
+              if (hit.pickedMesh && hit.distance < ray.length - 0.01) nextHidden.add(hit.pickedMesh);
+            }
+          }
         }
       }
     }

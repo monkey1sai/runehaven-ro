@@ -13,6 +13,15 @@ export function harborFieldOfView(aspect: number): number {
   return Math.min(1.6, Math.max(0.68, 2 * Math.atan(0.63 / Math.max(0.1, aspect))));
 }
 
+// Looking across the narrow gate from ground height passes through several separate tower pieces.
+// Lift the side view above the passage and ease back down as the traveler clears the towers.
+export function gateSideView(z: number, yaw: number): number {
+  const proximity = Math.max(0, Math.min(1, (5.5 - Math.abs(z - 6)) / 3));
+  const across = Math.max(0, Math.min(1, (Math.abs(Math.sin(yaw)) - 0.3) / 0.6));
+  const weight = proximity * across;
+  return weight * weight * (3 - 2 * weight);
+}
+
 // A dead zone preserves the harbor composition until the traveler approaches either screen edge.
 export function harborCameraX(x: number, z: number, horizontalSlope: number): number {
   const headDepth = (1.70 - harborView.height) * forwardY + (z - harborView.z) * forwardZ;

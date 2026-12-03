@@ -1,6 +1,7 @@
 """Build the original harbor backdrop with Blender's bundled Python."""
 
 import json
+from math import cos, pi, sin
 from pathlib import Path
 from struct import unpack_from
 from tempfile import TemporaryDirectory
@@ -12,8 +13,8 @@ import numpy as np
 REPO = Path(__file__).resolve().parents[2]
 SOURCE = REPO / "assets_raw/world/harbor/sky.blend"
 RUNTIME = REPO / "public/assets/world/harbor/sky.glb"
-WIDTH, HEIGHT = 2048, 1024
-HALF_SPAN, DISTANCE = 130, 88
+WIDTH, HEIGHT = 3072, 768
+DISTANCE, SECTORS = 102, 64
 BOTTOM, TOP = -25, 75
 
 
@@ -39,12 +40,13 @@ def noise(grid, x, y):
 
 def paint_sky():
     """Paint broad, sheared cloud banks over a dawn gradient in display sRGB."""
-    x = np.linspace(-HALF_SPAN, HALF_SPAN, WIDTH)[None, :]
+    angle = np.linspace(-np.pi, np.pi, WIDTH)[None, :]
+    x = DISTANCE * np.sin(angle) + 68 * (1 - np.cos(angle))
     h = np.linspace(BOTTOM, TOP, HEIGHT)[:, None] + 1.4
     rng = np.random.default_rng(3389)
     grid = rng.random((257, 257))
 
-    light = np.exp(-((x + 56) / 96) ** 2)
+    light = np.exp(-((x + 56) / 96) ** 2) * (0.55 + 0.45 * np.cos(angle))
     horizon = mix(np.array([186, 202, 211]), np.array([235, 207, 172]), light)
     lower_blue = mix(np.array([140, 168, 187]), np.array([175, 187, 193]), light)
     sky = mix(horizon, lower_blue, smooth(-1, 21, h))
@@ -99,15 +101,21 @@ def build():
     scene = bpy.context.scene
     backdrop = bpy.data.collections.new("COL_Harbor_Sky")
     scene.collection.children.link(backdrop)
-    mesh = bpy.data.meshes.new("Harbor_Sky_Quad")
-    mesh.from_pydata(
-        [(-HALF_SPAN, DISTANCE, BOTTOM), (HALF_SPAN, DISTANCE, BOTTOM),
-         (HALF_SPAN, DISTANCE, TOP), (-HALF_SPAN, DISTANCE, TOP)],
-        [], [(0, 1, 2, 3)],
-    )
+    mesh = bpy.data.meshes.new("Harbor_Sky_Panorama")
+    vertices, faces = [], []
+    for i in range(SECTORS):
+        angle = 2 * pi * i / SECTORS - pi
+        for height in (BOTTOM, TOP):
+            vertices.append((DISTANCE * sin(angle), DISTANCE * cos(angle), height))
+        a, b = 2 * i, 2 * ((i + 1) % SECTORS)
+        faces.append((a, b, b + 1, a + 1))
+    mesh.from_pydata(vertices, [], faces)
     mesh.update()
-    for corner, uv in zip(mesh.uv_layers.new().uv, [(0, 0), (1, 0), (1, 1), (0, 1)]):
-        corner.vector = uv
+    uv = mesh.uv_layers.new().uv
+    for face in mesh.polygons:
+        left, right = face.index / SECTORS, (face.index + 1) / SECTORS
+        for i, coord in zip(face.loop_indices, ((left, 0), (right, 0), (right, 1), (left, 1))):
+            uv[i].vector = coord
     sky = bpy.data.objects.new("Harbor_Sky", mesh)
     backdrop.objects.link(sky)
 
@@ -150,7 +158,7 @@ def build():
     assert "KHR_materials_unlit" in manifest["materials"][0]["extensions"]
     assert manifest["images"][0]["mimeType"] == "image/jpeg"
     assert "bufferView" in manifest["images"][0]
-    print(f"Verified original harbor sky: {len(payload):,} bytes, 1 unlit quad, embedded JPEG")
+    print(f"Verified harbor panorama: {len(payload):,} bytes, {SECTORS} inward faces, embedded JPEG")
 
 
 if __name__ == "__main__":
