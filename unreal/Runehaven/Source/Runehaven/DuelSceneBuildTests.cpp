@@ -28,7 +28,7 @@ public:
         if(CaptureUntil>0){if(Now<CaptureUntil)return false;Test->TestEqual(TEXT("Screenshot clock frozen"),D->Clock(),CaptureClock);PC->Resume();CaptureUntil=0;}
         if(Now-Started>120||D->Phase==TEXT("fault"))return Fail(D,FString::Printf(TEXT("Build scene phase=%d row=%d attack=%d status=%s"),Phase,Row,Attack,*D->Status));
         if(Phase==0&&Now-Started>3)
-        {PC->Resume();PC->ResetView();if(!Test->TestEqual(TEXT("Nine optional builds loaded"),D->BuildCount(),9))return Fail(D,D->BuildError);Test->TestFalse(TEXT("Classic remains default"),D->bPressureExperiment);Phase=1;}
+        {PC->Resume();PC->ResetView();D->HandleKey(EKeys::H);if(!Test->TestEqual(TEXT("Nine optional builds loaded"),D->BuildCount(),9))return Fail(D,D->BuildError);Test->TestFalse(TEXT("Classic remains default"),D->bPressureExperiment);Phase=1;}
         else if(Phase==1)
         {ClickBuild(PC,Row%9);Wait=Now+.13;Phase=2;}
         else if(Phase==2&&Now>Wait)
@@ -54,7 +54,7 @@ public:
         {Test->TestTrue(TEXT("Legacy fallback round starts"),D->IsRunning());Test->TestEqual(TEXT("Fallback is INT40, not all-one"),D->PlayerProfile->GetObjectField(TEXT("profile"))->GetObjectField(TEXT("stats"))->GetNumberField(TEXT("int")),40.);D->BuildBook=SavedBuilds;Tap(PC,EKeys::F8);Wait=Now+.15;Phase=8;}
         else if(Phase==8&&Now>Wait){Tap(PC,EKeys::F12);Wait=Now+.15;Phase=9;}
         else if(Phase==9&&Now>Wait)
-        {Test->TestEqual(TEXT("Fixed exercise selected"),D->ExerciseMode,1);Tap(PC,EKeys::F7);ClickBuild(PC,6);Tap(PC,EKeys::F3);Wait=Now+.3;Phase=10;}
+        {Test->TestEqual(TEXT("Fixed exercise selected"),D->ExerciseMode,1);Tap(PC,EKeys::F7);D->HandleKey(EKeys::H);ClickBuild(PC,6);Tap(PC,EKeys::F3);Wait=Now+.3;Phase=10;}
         else if(Phase==10&&Now>Wait)
         {Test->TestEqual(TEXT("Fixed exercise retains INT"),D->Preset,3);Test->TestEqual(TEXT("Fixed exercise retains mage"),D->PlayerJob,FString(TEXT("magician")));Capture(D,TEXT("fixed-exercise"));Phase=11;}
         else if(Phase==11)
@@ -68,7 +68,7 @@ public:
             const FString Job=Attack<2?TEXT("swordsman"):TEXT("magician");
             if(D->PlayerJob!=Job){Tap(PC,EKeys::F4);Wait=Now+.15;return false;}
             if(D->EnemyJob!=TEXT("magician")){Tap(PC,EKeys::F5);Wait=Now+.15;return false;}
-            const int32 Indices[]={0,6,3,7};ClickBuild(PC,Indices[Attack]);Before=D->BuildPreviewSnapshot();Tap(PC,EKeys::F3);Wait=Now+.3;Phase=15;
+            const int32 Indices[]={0,6,3,7};D->HandleKey(EKeys::H);ClickBuild(PC,Indices[Attack]);Before=D->BuildPreviewSnapshot();Tap(PC,EKeys::F3);Wait=Now+.3;Phase=15;
         }
         else if(Phase==15&&Now>Wait)
         {

@@ -114,7 +114,7 @@ public:
             Test->TestTrue(TEXT("Click reaches destination with capsule movement"),FVector::Dist2D(Pawn->GetActorLocation(),Goal)<25);
             Test->AddInfo(FString::Printf(TEXT("Arrival distance %.2f cm; status %s"),FVector::Dist2D(Pawn->GetActorLocation(),Goal),*PC->GetMoveStatus()));
             Test->TestFalse(TEXT("Outside viewport click rejected"),PC->MoveAtScreenPosition(FVector2D(-20,-20)));
-            Test->TestFalse(TEXT("HUD click ignored"),PC->MoveAtScreenPosition(FVector2D(40,60)));
+            Test->TestFalse(TEXT("Training Setup button click does not start traversal"),PC->MoveAtScreenPosition(FVector2D(200,27)));
             Test->TestTrue(TEXT("Second route accepted"),ScreenMove(FVector(0,-1000,0)));
             Key(EKeys::W,IE_Pressed); Next();
         }

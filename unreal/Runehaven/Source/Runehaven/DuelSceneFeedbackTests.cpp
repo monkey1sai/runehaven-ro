@@ -42,7 +42,7 @@ public:
         {
             Audit(D,TEXT("round-one"));const auto R=Last(D),M=R->GetObjectField(TEXT("metrics"));
             Test->TestEqual(TEXT("First own success"),M->GetNumberField(TEXT("interrupts")),1.);Test->TestTrue(TEXT("First observed damage"),M->GetNumberField(TEXT("damage"))>0);Test->TestEqual(TEXT("First manual stop"),R->GetStringField(TEXT("outcome")),FString(TEXT("stopped")));
-            ClickSummary(PC);Test->TestTrue(TEXT("HUD opens notes"),D->bShowSummary);Capture(D,TEXT("one-round-notes"));Phase=7;
+            D->HandleKey(EKeys::H);ClickSummary(PC);Test->TestTrue(TEXT("HUD opens notes"),D->bShowSummary);Capture(D,TEXT("one-round-notes"));Phase=7;
         }
         else if(Phase==7)
         {
@@ -73,7 +73,7 @@ public:
             int32 W,H;PC->GetViewportSize(W,H);Test->TestEqual(TEXT("Second actual width"),W,1024);Test->TestEqual(TEXT("Second actual height"),H,768);
             const double S=FMath::Min(double(W)/1280,double(H)/720);const auto Index=D->Preset;const auto Before=D->FeedbackSnapshot();
             Test->TestTrue(TEXT("Summary blank consumes click"),D->HandleClick(FVector2D(W*.5,H*.5+175*S)));Test->TestEqual(TEXT("Summary blank preserves profile"),D->Preset,Index);Test->TestEqual(TEXT("Summary blank preserves history"),D->FeedbackSnapshot(),Before);Test->TestFalse(TEXT("Summary cannot traverse"),PC->IsClickMoving());
-            ClickSummary(PC);Test->TestFalse(TEXT("Scaled close works"),D->bShowSummary);ClickSummary(PC);Test->TestTrue(TEXT("Scaled open works"),D->bShowSummary);Capture(D,TEXT("scaled-notes"));Phase=14;
+            ClickSummary(PC);Test->TestFalse(TEXT("Scaled close works"),D->bShowSummary);D->HandleKey(EKeys::H);ClickSummary(PC);Test->TestTrue(TEXT("Scaled open works"),D->bShowSummary);Capture(D,TEXT("scaled-notes"));Phase=14;
         }
         else if(Phase==14){Tap(PC,EKeys::F3);Wait=Now+.3;Phase=15;}
         else if(Phase==15&&Now>Wait)

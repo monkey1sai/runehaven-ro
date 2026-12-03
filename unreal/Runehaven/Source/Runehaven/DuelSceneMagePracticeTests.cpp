@@ -29,7 +29,7 @@ public:
             if(Now-Started<3)return false;PC->Resume();PC->ResetView();Test->TestFalse(TEXT("Default is Free"),D->IsMagePractice());
             PC->PauseForFocusLoss();Test->TestFalse(TEXT("Paused cannot enable"),D->SelectMagePractice(true));PC->Resume();
             Test->TestTrue(TEXT("Old editor opens"),D->OpenStatEditor());Test->TestFalse(TEXT("Draft cannot enable"),D->SelectMagePractice(true));D->CancelStats();D->CycleExercise();Test->TestFalse(TEXT("Exercise cannot enable"),D->SelectMagePractice(true));for(int32 I=0;I<3;++I)D->CycleExercise();
-            Click(PC,60,162);if(!Test->TestTrue(TEXT("HUD enables mode"),D->IsMagePractice()))return true;Capture(D,TEXT("entry"));Next(30,.7);break;
+            Click(PC,328,27);Click(PC,60,162);if(!Test->TestTrue(TEXT("HUD enables mode"),D->IsMagePractice()))return true;Capture(D,TEXT("entry"));Next(30,.7);break;
         case 30:Tap(PC,EKeys::B);Next(31);break;
         case 31:Test->TestEqual(TEXT("Keyboard B selects mixed B"),D->MageMixed,1);Tap(PC,EKeys::M);Next(32);break;
         case 32:Test->TestFalse(TEXT("Keyboard M leaves mode"),D->IsMagePractice());Tap(PC,EKeys::M);Next(1);break;
@@ -54,7 +54,7 @@ public:
         }
         case 3:
             if(!Audit(D,TEXT("selection")))return true;
-            if(++Config<10){Next(1);break;}return true;
+            if(++Config<10){Click(PC,328,27);Next(1);break;}return true;
         case 5:
             if(!Test->TestTrue(TEXT("Visible selected partner"),D->Selected==TEXT("enemy")&&D->PublicEnemy().IsValid()))return true;
             Key(PC,EKeys::D,IE_Pressed);Next(6,.3);break;
@@ -86,7 +86,7 @@ public:
         case 18:
             Test->TestTrue(TEXT("Same-setup replay started"),D->IsRunning()&&D->Session->AIEnabled(TEXT("enemy")));Test->TestEqual(TEXT("Replay keeps mixed"),D->MageMixed,1);Test->TestEqual(TEXT("Replay keeps strategy"),D->MagePolicy,4);Test->TestEqual(TEXT("Restart keeps completed history"),D->NotesSnapshot(),Frozen);Tap(PC,EKeys::F8);Next(19);break;
         case 19:
-            Test->TestEqual(TEXT("Retain only two"),D->CompletedNotes.Num(),2);Frozen=D->NotesSnapshot();Click(PC,100,190);Click(PC,350,190);Test->TestEqual(TEXT("Closed notes allow mixed change"),D->MageMixed,0);Test->TestEqual(TEXT("Closed notes allow strategy change"),D->MagePolicy,0);Test->TestEqual(TEXT("New selections cannot relabel history"),D->NotesSnapshot(),Frozen);
+            Test->TestEqual(TEXT("Retain only two"),D->CompletedNotes.Num(),2);Frozen=D->NotesSnapshot();Click(PC,328,27);Click(PC,100,190);Click(PC,350,190);Test->TestEqual(TEXT("Closed notes allow mixed change"),D->MageMixed,0);Test->TestEqual(TEXT("Closed notes allow strategy change"),D->MagePolicy,0);Test->TestEqual(TEXT("New selections cannot relabel history"),D->NotesSnapshot(),Frozen);
             Click(PC,60,162);Test->TestFalse(TEXT("HUD leaves mode"),D->IsMagePractice());Test->TestTrue(TEXT("Free keeps valid mixed profile"),D->HasCustomStats());Test->TestTrue(TEXT("Free editor restored"),D->OpenStatEditor());D->CancelStats();Tap(PC,EKeys::F3);Next(20,.3);break;
         case 20:
             Test->TestTrue(TEXT("Legacy Free round starts"),D->IsRunning());Test->TestFalse(TEXT("Free does not auto enable opponent"),D->Session->AIEnabled(TEXT("enemy")));Tap(PC,EKeys::F8);Next(21);break;

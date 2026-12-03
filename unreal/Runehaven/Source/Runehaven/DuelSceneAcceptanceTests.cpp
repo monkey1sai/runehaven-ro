@@ -168,7 +168,7 @@ public:
             bool Accepted=false;
             for(int X=420;X<=530&&!Accepted;X+=10)for(int Y=130;Y<=160&&!Accepted;Y+=10)Accepted=PC->MoveAtScreenPosition(FVector2D(X,Y));
             Test->TestTrue(TEXT("Uncovered ground in former fixed HUD rectangle is clickable"),Accepted);PC->StopTraversal();
-            Test->TestFalse(TEXT("Scaled HUD consumes click"),PC->MoveAtScreenPosition(FVector2D(40,60)));
+            Test->TestFalse(TEXT("Scaled Controls button consumes click"),PC->MoveAtScreenPosition(FVector2D(150,20)));
             Shot(TEXT("SceneLowResolution.png"));Next();
         }
         else if(Phase==14&&Now-At>.6){D->HandleKey(EKeys::F8);PC->ConsoleCommand(TEXT("r.SetRes 1920x1080w"));return true;}
