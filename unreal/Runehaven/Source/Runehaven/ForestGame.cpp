@@ -154,7 +154,7 @@ void AForestController::SetupInputComponent()
     InputComponent->BindAxis(TEXT("MoveRight"), this, &AForestController::MoveRight);
     InputComponent->BindAxis(TEXT("Orbit"), this, &AForestController::Orbit);
     InputComponent->BindAxis(TEXT("Zoom"), this, &AForestController::Zoom);
-    InputComponent->BindAction(TEXT("ClickMove"), IE_Pressed, this, &AForestController::ClickGround);
+    InputComponent->BindAction(TEXT("ClickMove"), IE_Pressed, this, &AForestController::ClickGround).bExecuteWhenPaused = true;
     InputComponent->BindAction(TEXT("OrbitHold"), IE_Pressed, this, &AForestController::BeginOrbit);
     InputComponent->BindAction(TEXT("OrbitHold"), IE_Released, this, &AForestController::EndOrbit).bExecuteWhenPaused = true;
     InputComponent->BindAction(TEXT("ResetView"), IE_Pressed, this, &AForestController::ResetView);
@@ -246,8 +246,9 @@ void AForestController::ClickGround()
 
 bool AForestController::MoveAtScreenPosition(FVector2D Screen)
 {
-    if (IsPaused() || bOrbiting || !GetPawn()) return false;
+    if (bOrbiting || !GetPawn()) return false;
     if (Duel && Duel->HandleClick(Screen)) return false;
+    if (IsPaused()) return false;
     if (Duel && !Duel->AllowsMovement()) return false;
     // The informational HUD owns its rectangle; clicks there must not move.
     if (!Duel && Screen.X >= 24 && Screen.X <= 540 && Screen.Y >= 24 && Screen.Y <= 170) return false;

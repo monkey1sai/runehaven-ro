@@ -1,4 +1,5 @@
 #include "DuelScene.h"
+#include "RunehavenHudLanguage.h"
 #include "DuelCombat.h"
 #include "DuelRules.h"
 #include "FirstRegionProgress.h"
@@ -93,13 +94,18 @@ void UDuelSceneComponent::BeginPlay()
 void UDuelSceneComponent::BindInput(UInputComponent* Input)
 {
     for(const FKey Key:{EKeys::M,EKeys::B,EKeys::G,EKeys::C,EKeys::F1,EKeys::F3,EKeys::F4,EKeys::F5,EKeys::F6,EKeys::F7,EKeys::F8,EKeys::F9,EKeys::F10,EKeys::F11,EKeys::F12,EKeys::Tab,EKeys::X,EKeys::T,
-        EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Q,EKeys::E,EKeys::R})
+        EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Q,EKeys::E,EKeys::R,EKeys::H,EKeys::L,EKeys::V})
         Input->BindKey(Key,IE_Pressed,this,&UDuelSceneComponent::HandleKey).bExecuteWhenPaused=true;
 }
 void UDuelSceneComponent::HandleKey(FKey Key)
 {
     ++ReceivedInputs;
+    if(Key==EKeys::L){FRunehavenHudLanguage::Toggle();return;}
     if(!PC||PC->IsPaused()){Status=TEXT("Paused - Enter to resume");return;}
+    if(Key==EKeys::V){bHudHidden=!bHudHidden;return;}
+    if(bHudHidden&&(!IsRunning()||Key==EKeys::H))return;
+    if(Key==EKeys::H&&!IsEditingStats()&&!bShowSummary&&(!bFirstRegion||IsRunning()))
+    {ToggleTrainingPanel(IsRunning()?ETrainingPanel::Help:ETrainingPanel::Setup);return;}
     if(FirstRegionKey(Key))return;
     if(IsEditingStats()){if(bGrowthDraft){const bool OK=GrowthKey(Key);TraceGrowth((OK?TEXT("accepted:"):TEXT("rejected:"))+Key.GetFName().ToString());return;}if(Key==EKeys::C)CancelStats();else Status=TEXT("Apply or Cancel the stat draft first");return;}
     if(Key==EKeys::R&&!IsRunning()&&ExerciseMode==0&&!bMagePractice)
@@ -248,6 +254,7 @@ void UDuelSceneComponent::StartRound()
      else if(bDrill&&At>=NextDrill){const FString Why=Issue(TEXT("enemy"),EnemyJob==TEXT("magician")?TEXT("frost"):TEXT("break"));if(Why==TEXT("resource"))Issue(TEXT("enemy"),TEXT("recover"));NextDrill=At+GetDefault<UDuelSceneSettings>()->DrillMs;}};
     AccumulatorMs=0;EventCursor=0;NextDrill=0;bAutoAttack=bDrill=bTactical=false;bFirstFrame=true;
     PlayerFlash=EnemyFlash=PlayerAvoid=EnemyAvoid=0;FeedbackAge=0;Feedback.Reset();Selected.Reset();
+    TrainingPanel=ETrainingPanel::None;
     bShowSummary=bShowNotes=false;Phase=TEXT("running");Status=Practice?Practice->Hint:FString(TEXT("Tab / click selects - F10 tactical AI, F6 fixed practice"));
     if(bFirstRegion)StartFirstRegionEnemy(Pulse);
     else if(bMagePractice)

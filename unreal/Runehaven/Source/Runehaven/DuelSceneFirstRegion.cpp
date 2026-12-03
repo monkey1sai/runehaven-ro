@@ -76,6 +76,7 @@ void UDuelSceneComponent::SetFirstRegionMode(bool bEnabled)
         Pawn->Body->SetRelativeRotation(FRotator::ZeroRotator);
     }
     bFirstRegion=bEnabled;
+    TrainingPanel=ETrainingPanel::None;
     Phase=TEXT("ready");
     if(!bEnabled)
     {

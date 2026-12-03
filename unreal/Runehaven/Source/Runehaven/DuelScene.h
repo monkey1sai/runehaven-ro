@@ -121,6 +121,11 @@ public:
     FString NotesSnapshot() const;
     FString FirstRegionSnapshot() const;
 private:
+    enum class ETrainingPanel { None, Setup, Mage, Exercise, Help };
+    ETrainingPanel TrainingPanel = ETrainingPanel::None;
+    bool bHudHidden=false;
+    int32 VisibilityToolIndex() const;
+    void ToggleTrainingPanel(ETrainingPanel Panel);
     friend class FGrowthPauseCommand;
     friend class FSceneTerminalCommand;
     friend class FSceneV2Command;

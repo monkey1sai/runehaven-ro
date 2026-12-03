@@ -3,6 +3,7 @@
 #include "CanvasItem.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
+#include "Engine/Font.h"
 #include "ForestGame.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Styling/CoreStyle.h"
@@ -74,6 +75,11 @@ const TMap<FString, FString>& Labels()
         {TEXT("X: expedition   F2: flow"), TEXT("X 冒險    F2 流動光效")},
         {TEXT("PREPARE YOUR TRAINING"), TEXT("訓練設定")},
         {TEXT("ROUND FINISHED"), TEXT("訓練結束")},
+        {TEXT("Training complete - F3 for a new round"), TEXT("訓練獲勝！按 F3 開始下一場。")},
+        {TEXT("Defeated - F3 for a new round"), TEXT("這場落敗了。按 F3 再試一次。")},
+        {TEXT("Time limit - F3 for a new round"), TEXT("訓練時間已到。按 F3 開始下一場。")},
+        {TEXT("Training stopped - change your build or press F3"), TEXT("訓練已結束。按 H 調整配點，或按 F3 再來一場。")},
+        {TEXT("Exercise stopped - F3 replay / F12 choose"), TEXT("練習已結束。按 F3 再練一次，或按 F12 切換練習。")},
         {TEXT("F4  Your class"), TEXT("F4  你的職業")},
         {TEXT("F5  Partner"), TEXT("F5  對手")},
         {TEXT("F7  Stat build"), TEXT("F7  素質配法")},
@@ -400,9 +406,16 @@ void FRunehavenHudLanguage::Draw(AForestHUD& HUD, const FString& English, FLinea
         return;
     }
 
-    // The engine's default Slate composite font falls back to Droid Sans for CJK glyphs.
+    // Canvas requires a UFont to select the runtime cache even with explicit Slate font info.
+    static const TStrongObjectPtr<UFont> CanvasFont([]()
+    {
+        UFont* FontObject=NewObject<UFont>();
+        FontObject->FontCacheType=EFontCacheType::Runtime;
+        return FontObject;
+    }());
     static const FSlateFontInfo Font = FCoreStyle::GetDefaultFontStyle(FName(TEXT("Regular")), 10.f);
     FCanvasTextItem Item(FVector2D(X, Y), FText::AsCultureInvariant(Message), Font, Color);
+    Item.Font=CanvasFont.Get();
     Item.Scale = FVector2D(Scale, Scale);
     HUD.GameCanvas()->DrawItem(Item);
 }
