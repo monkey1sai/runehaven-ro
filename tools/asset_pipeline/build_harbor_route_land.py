@@ -162,7 +162,8 @@ def bank_height(y, side, t):
     # Mill foundations and the riverbed around its wheel are deliberately low.
     if side < 0 and 32 <= y <= 45:
         high *= 0.47
-    return low_land * (1 - t) + high * t**2 + rolling
+    finish = max(0, min(1, (y - 68) / 7))
+    return (low_land * (1 - t) + high * t**2 + rolling) * (1 - finish) - 0.55 * finish
 
 
 def banks(ground, slope, cliff):
@@ -205,9 +206,10 @@ def hill_mesh(ground):
             for i in range(24):
                 angle = i * pi / 12
                 phi = 0.92 + 0.10 * cos(3 * angle + center_x) + 0.08 * sin(5 * angle + center_y)
-                x = center_x + r * radius_x * phi * cos(angle)
-                y = center_y + r * radius_y * phi * sin(angle)
-                z = -0.58 + height * (1 - r**1.2)**1.6 * phi
+                ridge = 1 - r * r
+                x = center_x + r * radius_x * phi * cos(angle) + 0.19 * radius_x * ridge
+                y = center_y + r * radius_y * phi * sin(angle) - 0.16 * radius_y * ridge
+                z = -0.58 + height * cos(pi * r / 2)**1.45 * (1 + 0.26 * r * r * sin(angle + center_y))
                 vertices.append((x, y, z))
         for j in range(5):
             for i in range(24):
@@ -222,6 +224,21 @@ def hill_mesh(ground):
                                  for x, y, _ in vertices])
 
 
+def ash_lobes(rng, material, center, radii):
+    obj = oval("Sculpted ash leaf cluster", material, center, radii)
+    seed = rng.uniform(0, 2 * pi)
+    colors = []
+    for vertex in obj.data.vertices:
+        x, y, z = (vertex.co[i] / radii[i] for i in range(3))
+        wrinkle = sin(5.2 * x + 4.3 * y + seed) * sin(4.4 * z - 3.4 * y - seed)
+        cleft = sin(4.7 * z - 3.2 * x + seed)
+        vertex.co *= 1 + 0.102 * wrinkle + 0.046 * cleft
+        pigment = 0.87 + 0.092 * wrinkle + 0.09 * z + 0.037 * cleft
+        colors.append((pigment + 0.035 * z, pigment, pigment - 0.06 * z))
+    tinted(obj, "Leaf pigment", colors)
+    return obj
+
+
 def tree(rng, x, y, z, size, bark, foliage, blocker=False):
     # Split branches with a layered crown so the trunk stays legible at ground level.
     parts = []
@@ -234,16 +251,16 @@ def tree(rng, x, y, z, size, bark, foliage, blocker=False):
         parts.append(limb("Coastal ash trunk", bark, a, b, bottom, tip, 12))
     for i in range(6):
         angle = i * pi / 3 + rng.uniform(-0.27, 0.27)
-        width = rng.uniform(0.73, 1.29) * size
+        width = rng.uniform(0.59, 1.07) * size
         leaf_center = x + width * cos(angle), y + width * sin(angle), z + rng.uniform(2.85, 3.56) * size
         parts.append(limb("Ash branch", bark, fork, leaf_center, 0.122 * size, 0.021 * size, 8))
         for j in range(2):
             height = (0.42 + 0.46 * j) * size
             center = leaf_center[0] + height * 0.36 * cos(angle), leaf_center[1] + height * 0.28 * sin(angle), leaf_center[2] + height
-            lobes = tuple(size * r for r in (rng.uniform(0.65, 0.93), rng.uniform(0.61, 0.87), rng.uniform(0.49, 0.72)))
-            parts.append(oval("Rounded ash leaf cluster", foliage[(i + j) % 3], center, lobes))
-    parts.append(oval("High ash crown", foliage[1], (top[0], top[1], top[2] + 0.60 * size),
-                      (1.02 * size, 0.94 * size, 0.79 * size)))
+            lobes = tuple(size * r for r in (rng.uniform(0.74, 0.97), rng.uniform(0.70, 0.89), rng.uniform(0.56, 0.79)))
+            parts.append(ash_lobes(rng, foliage[(i + j) % 3], center, lobes))
+    parts.append(ash_lobes(rng, foliage[1], (top[0], top[1], top[2] + 0.55 * size),
+                           (1.05 * size, 0.96 * size, 0.78 * size)))
     for i in range(4):
         angle = i * pi / 2 + 0.4
         reach = (0.46 if blocker else 0.50) * size
@@ -382,7 +399,7 @@ def main():
     grass = material("Grass blade and reed", (0.255, 0.354, 0.123), 0.94)
     bark = material("Coastal ash bark", (0.215, 0.148, 0.085), 0.88)
     foliage = [material(f"Ash crown {name}", color, 0.9) for name, color in (
-        ("shadow", (0.112, 0.224, 0.104)), ("sage", (0.20, 0.347, 0.117)), ("sunlit", (0.263, 0.377, 0.124)),
+        ("shadow", (0.125, 0.255, 0.096)), ("sage", (0.175, 0.306, 0.108)), ("sunlit", (0.225, 0.343, 0.115)),
     )]
     paving = material("Causeway limestone support", (0.348, 0.365, 0.334), 0.89)
     rail = material("Weathered bridge rail", (0.245, 0.173, 0.100), 0.87)
@@ -395,6 +412,8 @@ def main():
         stage_material(mat, surfaces["wood"], "Road pigment")
     for mat in (soil, slope, cliff, far, grass):
         stage_material(mat, surfaces["stone"], "Shore pigment")
+    for mat in foliage:
+        stage_material(mat, surfaces["stone"], "Leaf pigment")
     for mat in (rail, bark):
         stage_material(mat, surfaces["wood"])
     stage_material(paving, surfaces["stone"])
