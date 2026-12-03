@@ -924,12 +924,18 @@ def main():
     SOURCE.mkdir(parents=True, exist_ok=True)
     RUNTIME.mkdir(parents=True, exist_ok=True)
     if args.asset in ("all", "dummy"):
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from refine_harbor_dummy import refine_dummy
+
         bpy.ops.wm.open_mainfile(filepath=str(args.dummy.resolve()), use_scripts=False)
+        bpy.context.preferences.filepaths.save_version = 0
         bpy.ops.object.select_all(action="DESELECT")
         collection = bpy.data.collections["COL_Runehaven_Dummy"]
         assert bpy.data.images["T_Dummy_BaseColor_1024"].packed_file
+        refine_dummy(collection)
         for obj in collection.all_objects:
             obj.select_set(True)
+        bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "dummy.blend"), compress=True)
         export_glb("dummy")
     for name, build in (("stage", stage), ("traveler", traveler)):
         if args.asset in ("all", name):
