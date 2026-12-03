@@ -1,7 +1,7 @@
 """Build the provisional Runehaven route study from the same corridor data used in WebGL."""
 
 import json
-from math import cos, hypot, sin
+from math import cos, hypot, sin, tau
 from pathlib import Path
 
 import bpy
@@ -18,6 +18,10 @@ bpy.context.preferences.filepaths.save_version = 0
 def material(name, color):
     mat = bpy.data.materials.new(name)
     mat.diffuse_color = (*color, 1)
+    mat.use_nodes = True
+    shader = mat.node_tree.nodes.get("Principled BSDF")
+    shader.inputs["Base Color"].default_value = mat.diffuse_color
+    shader.inputs["Roughness"].default_value = 0.85
     return mat
 
 
@@ -60,8 +64,12 @@ colors = {
     "ridge": (0.71, 0.51, 0.30),
 }
 edges = []
+road_materials = {}
+endpoints = {}
 for name, points in DATA["sections"].items():
     edges.extend(zip(points, points[1:]))
+    for point in (points[0], points[-1]):
+        endpoints.setdefault(tuple(point), []).append(name)
     vertices = []
     for index, point in enumerate(points):
         x, y, half_width, height = point
@@ -70,12 +78,20 @@ for name, points in DATA["sections"].items():
         for offset in (half_width, 0, -half_width):
             vertices.append((x + offset * normal.x, y + offset * normal.y, height))
     road = material(f"Clay and gravel — {name}", colors[name])
+    road_materials[name] = road
     faces = []
     for index in range(len(points) - 1):
         left = index * 3
         faces.extend(((left, left + 1, left + 4, left + 3),
                       (left + 1, left + 2, left + 5, left + 4)))
     mesh(f"Road_{name}", vertices, faces, [road])
+
+for index, (point, roads) in enumerate(endpoints.items()):
+    x, y, half_width, height = point
+    # Round join pads cover the angle between two differently oriented strip endpoints.
+    rim = [(x + half_width * cos(step * tau / 24),
+            y + half_width * sin(step * tau / 24), height + 0.018) for step in range(24)]
+    mesh(f"Road_Junction_{index}", rim, [tuple(range(len(rim)))], [road_materials[roads[0]]])
 
 # Road elevations come from the corridor sections. Hills fade into the verge near each road.
 def relief(x, y):
@@ -87,7 +103,8 @@ def relief(x, y):
         river_center = -360 + 54 * sin(y / 130)
         river_fade = max(0, 1 - abs(x - river_center) / 55)
         base = base * (1 - river_fade) - 11 * river_fade
-    blend = max(0, min(1, (distance ** 0.5 - width - 1.5) / 42))
+    # The terrain samples are 12 m apart, so keep coarse faces below nearby road strips.
+    blend = max(0, min(1, (distance ** 0.5 - width - 14) / 42))
     return (height - 0.23) * (1 - blend) + base * blend
 
 

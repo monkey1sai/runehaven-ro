@@ -7,7 +7,19 @@
     <title>Runehaven · 雙路線白盒</title>
     <link rel="icon" href="data:,">
     <link rel="stylesheet" href="/src/ui/harbor.css">
-    <style>#map-view { margin-inline-start: auto; }</style>
+    <style>
+      #map-view { margin-inline-start: auto; white-space: nowrap; }
+      #map-view, .map-waypoint {
+        color: #f3eacc; background: #213b35; border: 1px solid #6f846f;
+        border-radius: 4px; padding: 5px 8px; font-size: 12px;
+      }
+      #overview-landmarks { position: absolute; inset: 0; pointer-events: none; }
+      .map-waypoint {
+        position: absolute; transform: translate(-50%, -137%);
+        pointer-events: auto; white-space: nowrap;
+      }
+      .map-waypoint:hover, .map-waypoint:focus-visible { border-color: #e6c47e; color: #fff4c0; }
+    </style>
   </head>
   <body>
     <main class="harbor">
@@ -19,6 +31,7 @@
       </header>
       <section class="viewport" aria-labelledby="place">
         <canvas id="world" tabindex="0" aria-label="雙路線三維地圖" aria-describedby="controls"></canvas>
+        <div id="overview-landmarks" role="group" aria-label="全路線地標" hidden></div>
       </section>
       <footer class="controls">
         <output id="status" aria-live="polite">正在載入地圖…</output>

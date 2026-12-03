@@ -15,14 +15,16 @@ import layout from './data/world/world-blockout.json';
 import { harborAssets } from './data/world/harbor-assets';
 import { HarborMovementClock, MOVE_SPEED, type GroundPoint } from './scenes/harbor/movement';
 import {
-  blockoutClickPath, blockoutLength, blockoutStart, closestBlockoutRoad, confineToBlockoutRoad,
+  blockoutClickPath, blockoutLength, blockoutStart, closestBlockoutRoad, walkBlockoutStep,
 } from './scenes/harbor/world-blockout-navigation';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#world')!;
 const mapView = document.querySelector<HTMLButtonElement>('#map-view')!;
+const mapLandmarks = document.querySelector<HTMLElement>('#overview-landmarks')!;
 const status = document.querySelector<HTMLOutputElement>('#status')!;
 const keys = new Set<string>();
 const moveKeys = ['KeyW', 'KeyA', 'KeyS', 'KeyD'];
+const mapStopIds = ['gate', 'fork', 'dock', 'mine', 'town', 'summit'];
 
 function walkMinutes(branch: 'dock' | 'mine') {
   return Math.round(blockoutLength(branch) / MOVE_SPEED / 60 * 10) / 10;
@@ -92,6 +94,19 @@ async function start() {
     let overview = false;
     let lastHud = '';
     let lastHudUpdate = 0;
+    const mapStops = layout.landmarks.filter(landmark => mapStopIds.includes(landmark.id)).map(landmark => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'map-waypoint';
+      button.textContent = landmark.label;
+      button.addEventListener('click', () => {
+        followPath = blockoutClickPath(position, landmark, true);
+        showOverview(false);
+        canvas.focus({ preventScroll: true });
+      }, input);
+      mapLandmarks.appendChild(button);
+      return { landmark, button };
+    });
 
     function syncCamera() {
       const { height } = closestBlockoutRoad(position);
@@ -109,6 +124,7 @@ async function start() {
       scene.fogMode = next ? Scene.FOGMODE_NONE : Scene.FOGMODE_LINEAR;
       scene.fogStart = 70;
       scene.fogEnd = 425;
+      mapLandmarks.hidden = !next;
       mapView.textContent = next ? '回到行走視角' : '全路線俯瞰';
       mapView.setAttribute('aria-pressed', String(next));
       lastHudUpdate = 0;
@@ -122,6 +138,10 @@ async function start() {
       map.orthoBottom = -halfHeight;
       map.orthoLeft = -halfHeight * aspect;
       map.orthoRight = halfHeight * aspect;
+      for (const { landmark, button } of mapStops) {
+        button.style.left = 50 + (landmark.x - centerX) / (halfHeight * aspect * 2) * 100 + '%';
+        button.style.top = 50 - (landmark.z - centerZ) / (halfHeight * 2) * 100 + '%';
+      }
     }
     resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(canvas);
@@ -162,17 +182,10 @@ async function start() {
     document.addEventListener('visibilitychange', clearKeys, input);
 
     function walk(seconds: number) {
-      while (followPath.length && Math.hypot(followPath[0].x - position.x, followPath[0].z - position.z) < 0.01) {
-        followPath.shift();
-      }
-      const target = followPath[0];
-      const dx = target ? target.x - position.x : Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
-      const dz = target ? target.z - position.z : Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
-      const length = Math.hypot(dx, dz);
-      if (!length) return;
-      const stride = MOVE_SPEED * seconds / length;
-      const fraction = target ? Math.min(1, stride) : stride;
-      const next = confineToBlockoutRoad({ x: position.x + dx * fraction, z: position.z + dz * fraction });
+      const next = walkBlockoutStep(position, followPath, {
+        x: Number(keys.has('KeyD')) - Number(keys.has('KeyA')),
+        z: Number(keys.has('KeyW')) - Number(keys.has('KeyS')),
+      }, seconds);
       const movedX = next.x - position.x;
       const movedZ = next.z - position.z;
       if (Math.hypot(movedX, movedZ) <= 0.00001) return;

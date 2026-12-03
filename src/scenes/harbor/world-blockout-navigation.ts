@@ -1,5 +1,5 @@
 import layout from '../../data/world/world-blockout.json';
-import type { GroundPoint } from './movement';
+import { MOVE_SPEED, type GroundPoint } from './movement';
 
 const PLAYER_RADIUS = 0.3;
 
@@ -64,6 +64,20 @@ export function confineToBlockoutRoad(point: GroundPoint): GroundPoint {
     x: center.x + (point.x - center.x) * available / gap,
     z: center.z + (point.z - center.z) * available / gap,
   };
+}
+
+export function walkBlockoutStep(
+  from: GroundPoint, path: GroundPoint[], direction: GroundPoint, seconds: number,
+): GroundPoint {
+  while (path.length && distance(path[0], from) < 0.01) path.shift();
+  const target = path[0];
+  const dx = target ? target.x - from.x : direction.x;
+  const dz = target ? target.z - from.z : direction.z;
+  const length = Math.hypot(dx, dz);
+  if (!length) return from;
+  const stride = MOVE_SPEED * seconds / length;
+  const fraction = target ? Math.min(1, stride) : stride;
+  return confineToBlockoutRoad({ x: from.x + dx * fraction, z: from.z + dz * fraction });
 }
 
 export function blockoutClickPath(from: GroundPoint, target: GroundPoint, mapView: boolean): GroundPoint[] {

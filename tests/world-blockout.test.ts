@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import layout from '../src/data/world/world-blockout.json';
 import { MOVE_SPEED, type GroundPoint } from '../src/scenes/harbor/movement';
 import {
-  blockoutClickPath, blockoutLength, blockoutStart, closestBlockoutRoad, confineToBlockoutRoad,
+  blockoutClickPath, blockoutLength, blockoutStart, closestBlockoutRoad, confineToBlockoutRoad, walkBlockoutStep,
 } from '../src/scenes/harbor/world-blockout-navigation';
 
 const landmark = (id: string) => layout.landmarks.find(entry => entry.id === id)!;
@@ -27,6 +27,17 @@ function measureWalk(points: GroundPoint[]) {
   return length;
 }
 
+function takeSteps(from: GroundPoint, path: GroundPoint[], seconds: number) {
+  const step = 1 / 120;
+  let position = from;
+  const noKeys = { x: 0, z: 0 };
+  for (let elapsed = 0; path.length && elapsed < seconds; elapsed += step) {
+    position = walkBlockoutStep(position, path, noKeys, step);
+  }
+  expect(path).toHaveLength(0);
+  return position;
+}
+
 describe('provisional world scale', () => {
   it.each(['dock', 'mine'] as const)('provides a continuous round trip through %s', branch => {
     const via = landmark(branch);
@@ -37,7 +48,11 @@ describe('provisional world scale', () => {
     expect(distance(inbound.at(-1)!, blockoutStart)).toBeLessThan(0.001);
     expect(measureWalk(outbound)).toBeCloseTo(blockoutLength(branch), 5);
     expect(measureWalk(inbound)).toBeCloseTo(blockoutLength(branch), 5);
-    expect(measureWalk(outbound) / MOVE_SPEED).toBeGreaterThan(600);
+    const seconds = blockoutLength(branch) / MOVE_SPEED;
+    expect(seconds).toBeGreaterThan(600);
+    const reachedSummit = takeSteps(blockoutStart, outbound, seconds + 1);
+    expect(distance(reachedSummit, summit)).toBeLessThan(0.01);
+    expect(distance(takeSteps(reachedSummit, inbound, seconds + 1), blockoutStart)).toBeLessThan(0.01);
   });
 
   it('keeps the shared opening route aligned and outside clicks neutral', () => {
@@ -58,5 +73,9 @@ describe('provisional world scale', () => {
     for (const section of Object.keys(layout.sections)) expect(nodes.has('Road_' + section)).toBe(true);
     for (const { id } of layout.landmarks) expect(nodes.has('Landmark_' + id)).toBe(true);
     for (const name of ['Study_Terrain', 'Study_Water', 'Study_Walker_Marker']) expect(nodes.has(name)).toBe(true);
+    const roads = gltf.materials.filter((material: { name: string }) => material.name.startsWith('Clay and gravel'));
+    const palette = new Set(roads.map((material: { pbrMetallicRoughness: { baseColorFactor: number[] } }) =>
+      JSON.stringify(material.pbrMetallicRoughness.baseColorFactor)));
+    expect(palette.size).toBe(Object.keys(layout.sections).length);
   });
 });
