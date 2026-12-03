@@ -50,16 +50,20 @@ export const HARBOR_CLASSES: Readonly<Record<HarborJob, {
 export const HARBOR_JOBS = Object.keys(HARBOR_CLASSES) as readonly HarborJob[];
 export const HARBOR_ROSTER_KEY = 'runehaven.harbor.roster';
 export const HARBOR_CHARACTER_NAME_LIMIT = 20;
+const XP_PER_VICTORY = 100;
+const MAX_VICTORIES = Math.floor(Number.MAX_SAFE_INTEGER / XP_PER_VICTORY);
 
 export interface HarborCharacter {
   readonly id: string;
   readonly job: HarborJob;
   readonly name: string;
   readonly gear: HarborGear;
+  readonly wins: number;
+  readonly ringEquipped: boolean;
 }
 
 export interface HarborRoster {
-  readonly version: 1;
+  readonly version: 2;
   readonly activeId: string | null;
   readonly characters: readonly HarborCharacter[];
 }
@@ -71,7 +75,11 @@ export function activeHarborCharacter(roster: HarborRoster): HarborCharacter | n
   return roster.characters.find(character => character.id === roster.activeId) ?? null;
 }
 
-const emptyRoster = (): HarborRoster => ({ version: 1, activeId: null, characters: [] });
+export function harborProgress(wins: number) {
+  return { xp: wins * XP_PER_VICTORY, level: wins >= 3 ? 3 : wins === 0 ? 1 : 2, ringUnlocked: wins > 0 };
+}
+
+const emptyRoster = (): HarborRoster => ({ version: 2, activeId: null, characters: [] });
 const result = (status: RosterStatus, roster = emptyRoster()): HarborRosterResult => ({ status, roster });
 const isObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
@@ -84,22 +92,37 @@ function normalizeName(value: unknown): string | null {
   return name && [...name].length <= HARBOR_CHARACTER_NAME_LIMIT ? name : null;
 }
 
-function isCharacter(value: unknown): value is HarborCharacter {
-  return isObject(value) && Object.keys(value).length === 4 && isJob(value.job) && value.id === value.job &&
-    typeof value.name === 'string' && normalizeName(value.name) === value.name && isGear(value.gear);
+function isVictoryCount(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= MAX_VICTORIES;
+}
+
+function readCharacter(value: unknown, version: 1 | 2): HarborCharacter | null {
+  if (!isObject(value) || Object.keys(value).length !== (version === 1 ? 4 : 6) ||
+      !isJob(value.job) || value.id !== value.job || typeof value.name !== 'string' ||
+      normalizeName(value.name) !== value.name || !isGear(value.gear)) return null;
+
+  const wins = version === 1 ? 0 : value.wins;
+  const ringEquipped = version === 1 ? false : value.ringEquipped;
+  if (!isVictoryCount(wins) || typeof ringEquipped !== 'boolean' || (wins === 0 && ringEquipped)) return null;
+  return { id: value.job, job: value.job, name: value.name, gear: value.gear, wins, ringEquipped };
 }
 
 function readRoster(raw: unknown): HarborRosterResult {
   if (raw === undefined) return result('ok');
   if (!isObject(raw) || typeof raw.version !== 'number' || !Number.isInteger(raw.version)) return result('invalid-save');
-  if (raw.version !== 1) return result('unsupported-version');
-  const { activeId, characters } = raw;
-  if (Object.keys(raw).length !== 3 || !Array.isArray(characters) || characters.length > HARBOR_JOBS.length ||
-      !Array.from(characters).every(isCharacter) || new Set(characters.map(character => character.id)).size !== characters.length ||
+  if (raw.version !== 1 && raw.version !== 2) return result('unsupported-version');
+  const { activeId, version } = raw;
+  if (Object.keys(raw).length !== 3 || !Array.isArray(raw.characters) || raw.characters.length > HARBOR_JOBS.length) {
+    return result('invalid-save');
+  }
+  // Upgrade the payload in memory. The next successful change commits it in the existing IndexedDB transaction.
+  const characters = Array.from(raw.characters, (character: unknown) => readCharacter(character, version));
+  if (!characters.every(character => character !== null) ||
+      new Set(characters.map(character => character.id)).size !== characters.length ||
       (characters.length ? !characters.some(character => character.id === activeId) : activeId !== null)) {
     return result('invalid-save');
   }
-  return result('ok', { version: 1, activeId: activeId as string | null, characters });
+  return result('ok', { version: 2, activeId: activeId as string | null, characters });
 }
 
 // Keep reads and writes in one native IndexedDB transaction so an opened view cannot write a stale envelope.
@@ -218,6 +241,19 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
     } catch (error) { return unavailable(error, previous); }
   }
 
+  function updateActive(expectedActiveId: string, update: (active: HarborCharacter) => HarborCharacter | 'invalid-input' | 'conflict') {
+    return mutate(roster => {
+      const active = activeHarborCharacter(roster);
+      if (!active) return result('invalid-input', roster);
+      if (active.id !== expectedActiveId) return result('conflict', roster);
+      const changed = update(active);
+      if (typeof changed === 'string') return result(changed, roster);
+      if (changed === active) return result('ok', roster);
+      const characters = roster.characters.map(character => character.id === active.id ? changed : character);
+      return result('ok', { ...roster, characters });
+    });
+  }
+
   return {
     read,
     async close() {
@@ -231,7 +267,7 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
         const normalized = normalizeName(name);
         if (!isJob(job) || normalized === null) return result('invalid-input', roster);
         if (roster.characters.some(character => character.job === job)) return result('conflict', roster);
-        const character: HarborCharacter = { id: job, job, name: normalized, gear: 'primary' };
+        const character: HarborCharacter = { id: job, job, name: normalized, gear: 'primary', wins: 0, ringEquipped: false };
         return result('ok', { ...roster, activeId: character.id, characters: [...roster.characters, character] });
       });
     },
@@ -242,13 +278,24 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
       });
     },
     equip(gear: HarborGear, expectedActiveId: string) {
-      return mutate(roster => {
-        const active = activeHarborCharacter(roster);
-        if (!isGear(gear) || !active) return result('invalid-input', roster);
-        if (active.id !== expectedActiveId) return result('conflict', roster);
-        if (active.gear === gear) return result('ok', roster);
-        const characters = roster.characters.map(character => character.id === active.id ? { ...character, gear } : character);
-        return result('ok', { ...roster, characters });
+      return updateActive(expectedActiveId, active => {
+        if (!isGear(gear)) return 'invalid-input';
+        return active.gear === gear ? active : { ...active, gear };
+      });
+    },
+    claimVictory(expectedActiveId: string, expectedWins: number) {
+      return updateActive(expectedActiveId, active => {
+        if (!isVictoryCount(expectedWins) || expectedWins === MAX_VICTORIES) return 'invalid-input';
+        // A retry of the latest committed encounter returns the saved reward without another write.
+        if (active.wins === expectedWins + 1) return active;
+        if (active.wins !== expectedWins) return 'conflict';
+        return { ...active, wins: active.wins + 1 };
+      });
+    },
+    equipRing(expectedActiveId: string, equipped: boolean) {
+      return updateActive(expectedActiveId, active => {
+        if (typeof equipped !== 'boolean' || active.wins === 0) return 'invalid-input';
+        return active.ringEquipped === equipped ? active : { ...active, ringEquipped: equipped };
       });
     },
   };

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CLASS_CATALOG } from '../src/config/classes';
 import {
-  HARBOR_CLASSES, HARBOR_JOBS, activeHarborCharacter, createHarborCharacterStore,
+  HARBOR_CLASSES, HARBOR_JOBS, activeHarborCharacter, createHarborCharacterStore, harborProgress,
   type HarborJob,
 } from '../src/scenes/harbor/character-profile';
 
@@ -18,7 +18,7 @@ function memoryRoster(initial?: unknown) {
     }
     return change.result;
   };
-  return { access, raw: () => raw, failWrite: () => { failWrite = true; } };
+  return { access, raw: () => raw, failWrite: (fail = true) => { failWrite = fail; } };
 }
 
 describe('harbor character roster', () => {
@@ -77,8 +77,8 @@ describe('harbor character roster', () => {
     const saved = await copy.equip('alternate', 'barbarian');
     expect(saved.status).toBe('ok');
     expect(saved.roster.characters).toEqual([
-      { id: 'necromancer', job: 'necromancer', name: '燈火', gear: 'primary' },
-      { id: 'barbarian', job: 'barbarian', name: '第一分頁', gear: 'alternate' },
+      { id: 'necromancer', job: 'necromancer', name: '燈火', gear: 'primary', wins: 0, ringEquipped: false },
+      { id: 'barbarian', job: 'barbarian', name: '第一分頁', gear: 'alternate', wins: 0, ringEquipped: false },
     ]);
     await copy.close();
   });
@@ -96,7 +96,7 @@ describe('harbor character roster', () => {
   });
 
   it.each([
-    { raw: { version: 2, activeId: 'ancient', characters: [] }, status: 'unsupported-version' },
+    { raw: { version: 3, activeId: 'ancient', characters: [] }, status: 'unsupported-version' },
     { raw: { version: 1, activeId: 'paladin', characters: [] }, status: 'invalid-save' },
     { raw: { version: 1, activeId: null, characters: new Array(1) }, status: 'invalid-save' },
     { raw: null, status: 'invalid-save' },
@@ -121,6 +121,92 @@ describe('harbor character roster', () => {
     expect((await store.create('__proto__' as HarborJob, '試裝')).status).toBe('invalid-input');
     const saved = await store.create('assassin', '  e\u0301山  ');
     expect(activeHarborCharacter(saved.roster)?.name).toBe('é山');
+    await store.close();
+  });
+
+  it('migrates a V1 roster only on the next successful write and preserves both characters', async () => {
+    const raw = {
+      version: 1, activeId: 'barbarian', characters: [
+        { id: 'barbarian', job: 'barbarian', name: '斧衛', gear: 'alternate' },
+        { id: 'necromancer', job: 'necromancer', name: '骨燈', gear: 'primary' },
+      ],
+    };
+    const backend = memoryRoster(raw);
+    const store = createHarborCharacterStore(backend.access);
+    const initial = await store.read();
+    expect(initial).toEqual({
+      status: 'ok',
+      roster: { ...raw, version: 2, characters: raw.characters.map(character => ({ ...character, wins: 0, ringEquipped: false })) },
+    });
+    expect(backend.raw()).toBe(raw);
+    expect((await store.equipRing('barbarian', true)).status).toBe('invalid-input');
+    expect(backend.raw()).toBe(raw);
+
+    await store.claimVictory('barbarian', 0);
+    await store.equipRing('barbarian', true);
+    await store.close();
+
+    const reopened = createHarborCharacterStore(backend.access);
+    const loaded = await reopened.read();
+    expect(backend.raw()).toEqual(loaded.roster);
+    expect(loaded.roster).toEqual({
+      version: 2, activeId: 'barbarian', characters: [
+        { ...raw.characters[0], wins: 1, ringEquipped: true },
+        { ...raw.characters[1], wins: 0, ringEquipped: false },
+      ],
+    });
+    await reopened.close();
+  });
+
+  it('retries an aborted victory and grants each encounter only once', async () => {
+    const backend = memoryRoster();
+    const store = createHarborCharacterStore(backend.access);
+    await store.create('barbarian', '斧衛');
+    expect((await store.claimVictory('barbarian', 1)).status).toBe('conflict');
+    expect((await store.claimVictory('necromancer', 0)).status).toBe('conflict');
+    expect((await store.claimVictory('barbarian', -1)).status).toBe('invalid-input');
+
+    const before = backend.raw();
+    backend.failWrite();
+    const failed = await store.claimVictory('barbarian', 0);
+    expect(failed.status).toBe('unavailable');
+    expect(activeHarborCharacter(failed.roster)?.wins).toBe(0);
+    expect(backend.raw()).toBe(before);
+
+    backend.failWrite(false);
+    const [first, retry] = await Promise.all([
+      store.claimVictory('barbarian', 0), store.claimVictory('barbarian', 0),
+    ]);
+    expect(first.status).toBe('ok');
+    expect(retry).toEqual(first);
+    expect(activeHarborCharacter(first.roster)).toMatchObject({ wins: 1, ringEquipped: false });
+    expect(harborProgress(0)).toEqual({ level: 1, xp: 0, ringUnlocked: false });
+    expect(harborProgress(1)).toEqual({ level: 2, xp: 100, ringUnlocked: true });
+    expect(harborProgress(2)).toEqual({ level: 2, xp: 200, ringUnlocked: true });
+    expect(harborProgress(3)).toEqual({ level: 3, xp: 300, ringUnlocked: true });
+    await store.equipRing('barbarian', true);
+    await store.claimVictory('barbarian', 1);
+    expect((await store.claimVictory('barbarian', 0)).status).toBe('conflict');
+    expect(activeHarborCharacter((await store.read()).roster)).toMatchObject({ wins: 2, ringEquipped: true });
+    const viewOnly = createHarborCharacterStore(backend.access);
+    expect((await viewOnly.claimVictory('barbarian', 2)).status).toBe('read-only');
+    expect((await viewOnly.equipRing('barbarian', false)).status).toBe('read-only');
+    await viewOnly.close();
+    await store.close();
+  });
+
+  it('preserves a damaged V2 save and blocks equipping a ring that was never earned', async () => {
+    const raw = {
+      version: 2, activeId: 'necromancer', characters: [
+        { id: 'necromancer', job: 'necromancer', name: '骨燈', gear: 'alternate', wins: 0, ringEquipped: true },
+      ],
+    };
+    const backend = memoryRoster(raw);
+    const store = createHarborCharacterStore(backend.access);
+    expect((await store.read()).status).toBe('invalid-save');
+    expect((await store.claimVictory('necromancer', 0)).status).toBe('invalid-save');
+    expect((await store.equipRing('necromancer', false)).status).toBe('invalid-save');
+    expect(backend.raw()).toBe(raw);
     await store.close();
   });
 });
