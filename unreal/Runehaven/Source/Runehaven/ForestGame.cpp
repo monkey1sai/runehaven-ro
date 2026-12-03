@@ -226,9 +226,9 @@ FVector AForestController::GetCombatMoveIntent(float DeltaSeconds)
         if (!Manual.IsNearlyZero())
         {
             if (IsClickMoving()) CancelPath(TEXT("WASD control"));
-            const auto* Character = Cast<AForestCharacter>(ControlledPawn);
-            Intent = Character
-                ? SteerManualMovement(*Character, Manual, LastMoveDirection, DeltaSeconds, Duel && Duel->IsRunning())
+            const auto* Walker = Cast<AForestCharacter>(ControlledPawn);
+            Intent = Walker
+                ? SteerManualMovement(*Walker, Manual, LastMoveDirection, DeltaSeconds, Duel && Duel->IsRunning())
                 : Manual;
             LastMoveDirection = Intent;
         }

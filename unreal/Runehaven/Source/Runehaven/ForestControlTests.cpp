@@ -115,6 +115,7 @@ public:
             Test->AddInfo(FString::Printf(TEXT("Arrival distance %.2f cm; status %s"),FVector::Dist2D(Pawn->GetActorLocation(),Goal),*PC->GetMoveStatus()));
             Test->TestFalse(TEXT("Outside viewport click rejected"),PC->MoveAtScreenPosition(FVector2D(-20,-20)));
             Test->TestFalse(TEXT("Training Setup button click does not start traversal"),PC->MoveAtScreenPosition(FVector2D(200,27)));
+            PC->MoveAtScreenPosition(FVector2D(200,27)); // Close setup before testing world clicks.
             Test->TestTrue(TEXT("Second route accepted"),ScreenMove(FVector(0,-1000,0)));
             Key(EKeys::W,IE_Pressed); Next();
         }
@@ -252,6 +253,13 @@ public:
             Test->TestTrue(TEXT("Input ray hits elevated pillar"),PC->GetHitResultAtScreenPosition(Pixel,ECC_Visibility,false,Solid) && Solid.ImpactPoint.Z>50);
             Test->TestTrue(TEXT("Stationary click approaches solid scenery"),PC->MoveAtScreenPosition(Pixel));
             Test->TestTrue(TEXT("Open ground still accepts a replacement route"),ScreenMove(FVector(0,-500,0)));
+            Origin=Pawn->GetActorLocation();Phase=169;PhaseAt=Now;
+        }
+        else if (Phase==169 && Now-PhaseAt>.18)
+        {
+            const FVector Face(350,100,210);
+            FVector2D Pixel; PC->ProjectWorldLocationToScreen(Face,Pixel);
+            Test->TestTrue(TEXT("Pawn moving before obstacle retarget"),PC->IsClickMoving() && FVector::Dist2D(Origin,Pawn->GetActorLocation())>10);
             Test->TestTrue(TEXT("Obstacle click redirects an active route"),PC->MoveAtScreenPosition(Pixel));
             Goal=PC->GetMoveDestination();
             Test->TestTrue(TEXT("Marker beside the clicked pillar"),FVector::Dist2D(Goal,Face)<220);

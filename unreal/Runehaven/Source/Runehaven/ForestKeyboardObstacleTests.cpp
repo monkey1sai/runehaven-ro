@@ -27,7 +27,7 @@ public:
             Test.AddError(TEXT("Keyboard collision test timed out"));
             return true;
         }
-        auto* Viewport = GEngine ? GEngine->GameViewport : nullptr;
+        UGameViewportClient* Viewport = GEngine ? GEngine->GameViewport.Get() : nullptr;
         auto* World = Viewport ? Viewport->GetWorld() : nullptr;
         auto* PC = World ? Cast<AForestController>(UGameplayStatics::GetPlayerController(World,0)) : nullptr;
         auto* Pawn = PC ? Cast<AForestCharacter>(PC->GetPawn()) : nullptr;
@@ -107,6 +107,9 @@ public:
         if (Phase==3)
         {
             PC->Duel->HandleKey(EKeys::F8);
+            // Leaving and re-entering training restores the free-walking scene for subsequent tests.
+            PC->Duel->HandleKey(EKeys::X);
+            PC->Duel->HandleKey(EKeys::X);
             return true;
         }
         ++Phase;
