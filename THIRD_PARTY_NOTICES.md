@@ -12,6 +12,10 @@ A0採用既有封存候選的PvpCombat、SourceDuel、DR分類、catalog、frame
 
 本次補齊 PvP 研究場及資料匯入工具。所選技能的數值與 enUS 名稱／階級來自 [wowgaming/client-data 的 dbc_sql_v1 release](https://github.com/wowgaming/client-data/releases/tag/dbc_sql_v1)，來源類型 `AC_SQL_EXPORT`，不是已認證的原始 12340 client DBC。原 ZIP、完整來源 C++／SQL 留本機快取；產品不含技能長描述或其他語系文本。資料鎖見 `tools/azerothcore/data-lock.json`，程式／設定與來源集合見 `effective-source-lock.json`。本輪未核實資料 asset 的散布／商用授權，不由 AzerothCore 程式 GPL 推導遊戲資料授權；相關名稱與資料保留原權利人權利。
 
+## L1J Classic 掉落研究
+
+獨立研究模組依據 [monkey1sai/classic](https://github.com/monkey1sai/classic/tree/103e6f6c9dd83545959d8e87d3f59f8de1f40ef0) 的伺服器程式與 M10 數值。參考程式使用 GPL-2.0-or-later，衍生模組保留同一授權標記及 [授權全文](tools/lineage/LICENSE.classic)。[來源鎖](tools/lineage/source-lock.json) 記錄逐檔雜湊。生成檔保留數值樣本，原始 Java、SQL、角色名稱與遊戲素材留在來源端。此研究的資料公開散布權利另待查證。
+
 ## 圖像、名稱與既有工作室文件
 
 本 repo 保存現有原型的 PNG 與工作室文件。現有圖像的完整生成/取得紀錄尚未核實；private 保存不代表其已通過公開散布或商用授權審核。新增素材須記錄來源、工具、版本與可用授權。
