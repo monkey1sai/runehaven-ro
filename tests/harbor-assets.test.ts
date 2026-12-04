@@ -11,7 +11,8 @@ interface GlbDocument {
   scenes: { nodes: number[] }[];
   meshes?: { primitives: { attributes: Record<string, number> }[] }[];
   skins?: { joints: number[] }[];
-  animations?: { name: string; channels: { target: { node: number; path: string } }[] }[];
+  animations?: { name: string; channels: { target: { node: number; path: string } }[]; samplers: { input: number }[] }[];
+  accessors?: { min?: number[]; max?: number[] }[];
   images?: { bufferView?: number; uri?: string }[];
   textures?: { source: number }[];
   materials?: {
@@ -54,6 +55,15 @@ function checkSource(asset: HarborAsset, document: GlbDocument) {
 }
 
 describe('harbor asset provenance', () => {
+  it('preserves the one-second barbarian axe swing used by mill combat', () => {
+    const { document } = readGlb(harborHeroes.barbarian.url);
+    const swing = document.animations!.find(clip => clip.name === 'Action')!;
+    const timelines = swing.samplers.map(sampler => document.accessors![sampler.input]);
+    const duration = Math.max(...timelines.map(accessor => accessor.max![0]))
+      - Math.min(...timelines.map(accessor => accessor.min![0]));
+    expect(duration).toBeCloseTo(1, 5);
+  });
+
   it.each(Object.entries(harborHeroes))('attaches both %s weapons to its animated hand', (_job, asset) => {
     const { document } = readGlb(asset.url);
     const right = document.nodes.find(node => node.name === 'Grip_R')!;
