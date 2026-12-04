@@ -1,6 +1,7 @@
 import type { HarborActors, HarborBattleView } from '../scenes/harbor/actors';
+import { BRIAR_BAND, millPrimaryStat } from '../data/world/harbor-progression';
 import {
-  activeHarborCharacter, createHarborCharacterStore, harborProgress, HARBOR_CHARACTER_NAME_LIMIT, HARBOR_CLASSES, HARBOR_JOBS,
+  activeHarborCharacter, canUpgradeBriarBand, createHarborCharacterStore, HARBOR_CHARACTER_NAME_LIMIT, HARBOR_CLASSES, HARBOR_JOBS,
   type HarborCharacter, type HarborGear, type HarborJob,
 } from '../scenes/harbor/character-profile';
 import { wireHarborBattle } from './harbor-battle';
@@ -10,7 +11,12 @@ const labels = {
     roster: '角色', choose: '選擇職業', equipment: '裝備', close: '返回遊戲',
     create: '建立並進入', enter: '進入遊戲', name: '角色名稱（選填）', active: '目前角色', saved: '已建立',
     new: '新角色', current: '已裝備', equip: '換上', offhand: '副手',
-    ring: '荊棘指環', wearRing: '穿戴荊棘指環', removeRing: '取下荊棘指環', ringEffect: '穿戴時增加職業主屬性。',
+    ring: '荊棘指環', wearRing: '穿戴荊棘指環', removeRing: '取下荊棘指環',
+    ringTier: (tier: number) => tier === 2 ? '二階' : '一階',
+    ringEffect: (stat: string, bonus: number) => `穿戴時 ${stat} +${bonus}`,
+    ringUpgrade: '將荊棘指環升至二階',
+    ringUpgradeLocked: (wins: number) => `領取第 ${wins} 勝獎勵後可升階`,
+    ringUpgradeDone: '已達最高階',
     action: '練習動作', swing: '練習揮擊', cast: '練習施法', hit: '練習受擊',
     previewControls: '或在畫面上右拖旋轉角色',
     loading: '正在載入角色…', saving: '正在儲存…',
@@ -27,7 +33,12 @@ const labels = {
     roster: 'Characters', choose: 'Choose a class', equipment: 'Equipment', close: 'Return to game',
     create: 'Create and enter', enter: 'Enter game', name: 'Character name (optional)', active: 'Active character', saved: 'Created',
     new: 'New character', current: 'Equipped', equip: 'Equip', offhand: 'Off hand',
-    ring: 'Briar Band', wearRing: 'Equip Briar Band', removeRing: 'Remove Briar Band', ringEffect: 'Raises your class’s primary stat while equipped.',
+    ring: 'Briar Band', wearRing: 'Equip Briar Band', removeRing: 'Remove Briar Band',
+    ringTier: (tier: number) => `Tier ${tier}`,
+    ringEffect: (stat: string, bonus: number) => `${stat} +${bonus} while equipped`,
+    ringUpgrade: 'Upgrade Briar Band to Tier 2',
+    ringUpgradeLocked: (wins: number) => `Claim ${wins} victories to upgrade`,
+    ringUpgradeDone: 'Maximum tier reached',
     action: 'Practice move', swing: 'Practice swing', cast: 'Practice cast', hit: 'Practice hit reaction',
     previewControls: 'or right-drag the character to turn',
     loading: 'Loading character…', saving: 'Saving…',
@@ -51,7 +62,7 @@ const descriptions = {
 } satisfies Record<HarborJob, Record<'zh' | 'en', string>>;
 
 type Language = keyof typeof labels;
-type Label = keyof typeof labels.zh;
+type Label = Exclude<keyof typeof labels.zh, 'ringTier' | 'ringEffect' | 'ringUpgradeLocked'>;
 type Panel = 'roster' | 'equipment' | null;
 type ReadResult = Awaited<ReturnType<ReturnType<typeof createHarborCharacterStore>['read']>>;
 
@@ -89,6 +100,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   const ringName = ring.querySelector('span')!;
   const ringState = ring.querySelector('small')!;
   const ringEffect = find<HTMLElement>('ring-effect');
+  const ringUpgrade = find<HTMLButtonElement>('ring-upgrade');
   const training = find<HTMLElement>('character-practice');
   const chooseList = find<HTMLElement>('class-choices');
   const gearList = find<HTMLElement>('gear-choices');
@@ -254,13 +266,21 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
       offhand.hidden = !secondary;
       offhand.textContent = secondary ? `${label('offhand')} · ${secondary[language]}` : '';
     }
-    ringEquipment.hidden = !hero || !harborProgress(hero.wins).ringUnlocked;
-    ring.disabled = locked || loadingModel;
-    ring.setAttribute('aria-pressed', String(hero?.ringEquipped ?? false));
-    ring.setAttribute('aria-label', hero?.ringEquipped ? label('removeRing') : label('wearRing'));
-    ringName.textContent = label('ring');
-    ringState.textContent = label(hero?.ringEquipped ? 'current' : 'equip');
-    ringEffect.textContent = label('ringEffect');
+    ringEquipment.hidden = !hero?.ringTier;
+    if (hero?.ringTier) {
+      const canUpgrade = canUpgradeBriarBand(hero);
+      ring.disabled = locked || loadingModel;
+      ring.setAttribute('aria-pressed', String(hero.ringEquipped));
+      ring.setAttribute('aria-label', label(hero.ringEquipped ? 'removeRing' : 'wearRing'));
+      ringName.textContent = `${label('ring')} · ${labels[language].ringTier(hero.ringTier)}`;
+      ringState.textContent = label(hero.ringEquipped ? 'current' : 'equip');
+      ringEffect.textContent = labels[language].ringEffect(
+        millPrimaryStat(hero.job).toUpperCase(), hero.ringTier * BRIAR_BAND.primaryStatPerTier,
+      );
+      ringUpgrade.disabled = locked || loadingModel || !canUpgrade;
+      ringUpgrade.textContent = canUpgrade ? label('ringUpgrade') : hero.ringTier === 2
+        ? label('ringUpgradeDone') : labels[language].ringUpgradeLocked(BRIAR_BAND.upgradeWins);
+    }
 
     const action = hero?.job === 'barbarian' ? 'swing' : hero?.job === 'necromancer' ? 'cast' : 'action';
     actionLabel.textContent = label(action);
@@ -390,15 +410,16 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     }
   }
 
-  async function toggleRing() {
+  async function changeRing(upgrade: boolean) {
     const hero = active();
-    if (!hero || panel !== 'equipment' || ring.disabled || ringEquipment.hidden) return;
+    const action = upgrade ? ringUpgrade : ring;
+    if (!hero || panel !== 'equipment' || action.disabled || ringEquipment.hidden) return;
     const access = accessGeneration;
     changing = true;
     warning = undefined;
     render();
     try {
-      const next = await store.equipRing(hero.id, !hero.ringEquipped);
+      const next = await (upgrade ? store.upgradeRing(hero.id) : store.equipRing(hero.id, !hero.ringEquipped));
       if (access !== accessGeneration) return;
       if (next.status === 'unavailable') warning = next.status;
       else acceptChange(next);
@@ -435,7 +456,8 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   rosterButton.addEventListener('click', () => changePanel(panel === 'roster' ? null : 'roster'));
   equipmentButton.addEventListener('click', () => changePanel(panel === 'equipment' ? null : 'equipment'));
   closeButton.addEventListener('click', () => changePanel(null));
-  ring.addEventListener('click', () => void toggleRing());
+  ring.addEventListener('click', () => void changeRing(false));
+  ringUpgrade.addEventListener('click', () => void changeRing(true));
   window.addEventListener('keydown', event => {
     if (!inputBlocked() || event.altKey || event.ctrlKey || event.metaKey || !worldKeys.has(event.code)) return;
     event.preventDefault();

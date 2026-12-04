@@ -1,4 +1,5 @@
 import type { ClassJob } from '../../systems/classes/profile';
+import { BRIAR_BAND } from '../../data/world/harbor-progression';
 
 export type HarborJob = ClassJob;
 export type HarborGear = 'primary' | 'alternate';
@@ -59,11 +60,12 @@ export interface HarborCharacter {
   readonly name: string;
   readonly gear: HarborGear;
   readonly wins: number;
+  readonly ringTier: 0 | 1 | 2;
   readonly ringEquipped: boolean;
 }
 
 export interface HarborRoster {
-  readonly version: 2;
+  readonly version: 3;
   readonly activeId: string | null;
   readonly characters: readonly HarborCharacter[];
 }
@@ -79,7 +81,11 @@ export function harborProgress(wins: number) {
   return { xp: wins * XP_PER_VICTORY, level: wins >= 3 ? 3 : wins === 0 ? 1 : 2, ringUnlocked: wins > 0 };
 }
 
-const emptyRoster = (): HarborRoster => ({ version: 2, activeId: null, characters: [] });
+export function canUpgradeBriarBand(character: Pick<HarborCharacter, 'wins' | 'ringTier'>) {
+  return character.ringTier === 1 && character.wins >= BRIAR_BAND.upgradeWins;
+}
+
+const emptyRoster = (): HarborRoster => ({ version: 3, activeId: null, characters: [] });
 const result = (status: RosterStatus, roster = emptyRoster()): HarborRosterResult => ({ status, roster });
 const isObject = (value: unknown): value is Record<string, unknown> =>
   value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
@@ -96,21 +102,26 @@ function isVictoryCount(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= MAX_VICTORIES;
 }
 
-function readCharacter(value: unknown, version: 1 | 2): HarborCharacter | null {
-  if (!isObject(value) || Object.keys(value).length !== (version === 1 ? 4 : 6) ||
+function readCharacter(value: unknown, version: 1 | 2 | 3): HarborCharacter | null {
+  const fieldCount = version === 1 ? 4 : version === 2 ? 6 : 7;
+  if (!isObject(value) || Object.keys(value).length !== fieldCount ||
       !isJob(value.job) || value.id !== value.job || typeof value.name !== 'string' ||
       normalizeName(value.name) !== value.name || !isGear(value.gear)) return null;
 
   const wins = version === 1 ? 0 : value.wins;
   const ringEquipped = version === 1 ? false : value.ringEquipped;
-  if (!isVictoryCount(wins) || typeof ringEquipped !== 'boolean' || (wins === 0 && ringEquipped)) return null;
-  return { id: value.job, job: value.job, name: value.name, gear: value.gear, wins, ringEquipped };
+  if (!isVictoryCount(wins) || typeof ringEquipped !== 'boolean') return null;
+  const ringTier = version === 3 ? value.ringTier : wins > 0 ? 1 : 0;
+  if (ringTier !== 0 && ringTier !== 1 && ringTier !== 2) return null;
+  if ((ringTier === 0) !== (wins === 0) || (ringTier === 0 && ringEquipped) ||
+      (ringTier === 2 && wins < BRIAR_BAND.upgradeWins)) return null;
+  return { id: value.job, job: value.job, name: value.name, gear: value.gear, wins, ringTier, ringEquipped };
 }
 
 function readRoster(raw: unknown): HarborRosterResult {
   if (raw === undefined) return result('ok');
   if (!isObject(raw) || typeof raw.version !== 'number' || !Number.isInteger(raw.version)) return result('invalid-save');
-  if (raw.version !== 1 && raw.version !== 2) return result('unsupported-version');
+  if (raw.version !== 1 && raw.version !== 2 && raw.version !== 3) return result('unsupported-version');
   const { activeId, version } = raw;
   if (Object.keys(raw).length !== 3 || !Array.isArray(raw.characters) || raw.characters.length > HARBOR_JOBS.length) {
     return result('invalid-save');
@@ -122,7 +133,7 @@ function readRoster(raw: unknown): HarborRosterResult {
       (characters.length ? !characters.some(character => character.id === activeId) : activeId !== null)) {
     return result('invalid-save');
   }
-  return result('ok', { version: 2, activeId: activeId as string | null, characters });
+  return result('ok', { version: 3, activeId: activeId as string | null, characters });
 }
 
 // Keep reads and writes in one native IndexedDB transaction so an opened view cannot write a stale envelope.
@@ -267,7 +278,9 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
         const normalized = normalizeName(name);
         if (!isJob(job) || normalized === null) return result('invalid-input', roster);
         if (roster.characters.some(character => character.job === job)) return result('conflict', roster);
-        const character: HarborCharacter = { id: job, job, name: normalized, gear: 'primary', wins: 0, ringEquipped: false };
+        const character: HarborCharacter = {
+          id: job, job, name: normalized, gear: 'primary', wins: 0, ringTier: 0, ringEquipped: false,
+        };
         return result('ok', { ...roster, activeId: character.id, characters: [...roster.characters, character] });
       });
     },
@@ -289,13 +302,20 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
         // A retry of the latest committed encounter returns the saved reward without another write.
         if (active.wins === expectedWins + 1) return active;
         if (active.wins !== expectedWins) return 'conflict';
-        return { ...active, wins: active.wins + 1 };
+        return { ...active, wins: active.wins + 1, ringTier: active.ringTier || 1 };
       });
     },
     equipRing(expectedActiveId: string, equipped: boolean) {
       return updateActive(expectedActiveId, active => {
-        if (typeof equipped !== 'boolean' || active.wins === 0) return 'invalid-input';
+        if (typeof equipped !== 'boolean' || active.ringTier === 0) return 'invalid-input';
         return active.ringEquipped === equipped ? active : { ...active, ringEquipped: equipped };
+      });
+    },
+    upgradeRing(expectedActiveId: string) {
+      return updateActive(expectedActiveId, active => {
+        if (active.ringTier === 2) return active;
+        if (!canUpgradeBriarBand(active)) return 'invalid-input';
+        return { ...active, ringTier: 2 };
       });
     },
   };

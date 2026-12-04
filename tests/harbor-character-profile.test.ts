@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CLASS_CATALOG } from '../src/config/classes';
 import {
-  HARBOR_CLASSES, HARBOR_JOBS, activeHarborCharacter, createHarborCharacterStore, harborProgress,
+  HARBOR_CLASSES, HARBOR_JOBS, activeHarborCharacter, canUpgradeBriarBand, createHarborCharacterStore, harborProgress,
   type HarborJob,
 } from '../src/scenes/harbor/character-profile';
 
@@ -77,8 +77,8 @@ describe('harbor character roster', () => {
     const saved = await copy.equip('alternate', 'barbarian');
     expect(saved.status).toBe('ok');
     expect(saved.roster.characters).toEqual([
-      { id: 'necromancer', job: 'necromancer', name: '燈火', gear: 'primary', wins: 0, ringEquipped: false },
-      { id: 'barbarian', job: 'barbarian', name: '第一分頁', gear: 'alternate', wins: 0, ringEquipped: false },
+      { id: 'necromancer', job: 'necromancer', name: '燈火', gear: 'primary', wins: 0, ringTier: 0, ringEquipped: false },
+      { id: 'barbarian', job: 'barbarian', name: '第一分頁', gear: 'alternate', wins: 0, ringTier: 0, ringEquipped: false },
     ]);
     await copy.close();
   });
@@ -122,7 +122,7 @@ describe('harbor character roster', () => {
   });
 
   it.each([
-    { raw: { version: 3, activeId: 'ancient', characters: [] }, status: 'unsupported-version' },
+    { raw: { version: 4, activeId: 'ancient', characters: [] }, status: 'unsupported-version' },
     { raw: { version: 1, activeId: 'paladin', characters: [] }, status: 'invalid-save' },
     { raw: { version: 1, activeId: null, characters: new Array(1) }, status: 'invalid-save' },
     { raw: null, status: 'invalid-save' },
@@ -162,7 +162,7 @@ describe('harbor character roster', () => {
     const initial = await store.read();
     expect(initial).toEqual({
       status: 'ok',
-      roster: { ...raw, version: 2, characters: raw.characters.map(character => ({ ...character, wins: 0, ringEquipped: false })) },
+      roster: { ...raw, version: 3, characters: raw.characters.map(character => ({ ...character, wins: 0, ringTier: 0, ringEquipped: false })) },
     });
     expect(backend.raw()).toBe(raw);
     expect((await store.equipRing('barbarian', true)).status).toBe('invalid-input');
@@ -176,9 +176,9 @@ describe('harbor character roster', () => {
     const loaded = await reopened.read();
     expect(backend.raw()).toEqual(loaded.roster);
     expect(loaded.roster).toEqual({
-      version: 2, activeId: 'barbarian', characters: [
-        { ...raw.characters[0], wins: 1, ringEquipped: true },
-        { ...raw.characters[1], wins: 0, ringEquipped: false },
+      version: 3, activeId: 'barbarian', characters: [
+        { ...raw.characters[0], wins: 1, ringTier: 1, ringEquipped: true },
+        { ...raw.characters[1], wins: 0, ringTier: 0, ringEquipped: false },
       ],
     });
     await reopened.close();
@@ -232,6 +232,86 @@ describe('harbor character roster', () => {
     expect((await store.read()).status).toBe('invalid-save');
     expect((await store.claimVictory('necromancer', 0)).status).toBe('invalid-save');
     expect((await store.equipRing('necromancer', false)).status).toBe('invalid-save');
+    expect(backend.raw()).toBe(raw);
+    await store.close();
+  });
+
+  it('migrates a V2 roster without awarding upgrades, then upgrades only for the owning tab and slot', async () => {
+    const raw = {
+      version: 2, activeId: 'necromancer', characters: [
+        { id: 'necromancer', job: 'necromancer', name: '骨燈', gear: 'alternate', wins: 4, ringEquipped: true },
+        { id: 'barbarian', job: 'barbarian', name: '斧衛', gear: 'primary', wins: 3, ringEquipped: false },
+        { id: 'paladin', job: 'paladin', name: '劍衛', gear: 'primary', wins: 0, ringEquipped: false },
+      ],
+    };
+    const backend = memoryRoster(raw);
+    const owner = createHarborCharacterStore(backend.access);
+    const migrated = {
+      ...raw, version: 3,
+      characters: raw.characters.map(hero => ({ ...hero, ringTier: hero.wins > 0 ? 1 : 0 })),
+    };
+    expect(await owner.read()).toEqual({ status: 'ok', roster: migrated });
+    expect(backend.raw()).toBe(raw);
+    const secondTab = createHarborCharacterStore(backend.access);
+    expect((await secondTab.upgradeRing('necromancer')).status).toBe('read-only');
+    expect((await owner.upgradeRing('barbarian')).status).toBe('conflict');
+
+    backend.failWrite();
+    expect(await owner.upgradeRing('necromancer')).toEqual({ status: 'unavailable', roster: migrated });
+    expect(backend.raw()).toBe(raw);
+    backend.failWrite(false);
+    const upgraded = await owner.upgradeRing('necromancer');
+    expect(upgraded).toEqual({ status: 'ok', roster: {
+      ...migrated, characters: [{ ...migrated.characters[0], ringTier: 2 }, ...migrated.characters.slice(1)],
+    } });
+    const committed = backend.raw();
+    expect(await owner.upgradeRing('necromancer')).toEqual(upgraded);
+    expect(backend.raw()).toBe(committed);
+    await secondTab.close();
+    await owner.close();
+  });
+
+  it.each(HARBOR_JOBS)('lets %s claim a third victory, manually upgrade, and earn a fourth win after reload', async job => {
+    const backend = memoryRoster();
+    const owner = createHarborCharacterStore(backend.access);
+    await owner.create(job, HARBOR_CLASSES[job].name.zh);
+    expect((await owner.upgradeRing(job)).status).toBe('invalid-input');
+    await owner.claimVictory(job, 0);
+    await owner.claimVictory(job, 1);
+    expect((await owner.upgradeRing(job)).status).toBe('invalid-input');
+    const earned = activeHarborCharacter((await owner.claimVictory(job, 2)).roster)!;
+    expect(earned).toMatchObject({ wins: 3, ringTier: 1, ringEquipped: false });
+    expect(harborProgress(earned.wins)).toMatchObject({ level: 3, xp: 300 });
+    expect(canUpgradeBriarBand(earned)).toBe(true);
+    const [upgraded, repeated] = await Promise.all([owner.upgradeRing(job), owner.upgradeRing(job)]);
+    expect(repeated).toEqual(upgraded);
+    expect(activeHarborCharacter(upgraded.roster)).toEqual({ ...earned, ringTier: 2 });
+    expect(canUpgradeBriarBand(activeHarborCharacter(upgraded.roster)!)).toBe(false);
+    await owner.equipRing(job, true);
+    await owner.close();
+
+    const reopened = createHarborCharacterStore(backend.access);
+    expect(activeHarborCharacter((await reopened.read()).roster)).toEqual({ ...earned, ringTier: 2, ringEquipped: true });
+    const fourth = activeHarborCharacter((await reopened.claimVictory(job, 3)).roster)!;
+    expect(fourth).toEqual({ ...earned, wins: 4, ringTier: 2, ringEquipped: true });
+    expect(harborProgress(fourth.wins)).toMatchObject({ level: 3, xp: 400 });
+    await reopened.close();
+  });
+
+  it.each([
+    { wins: 0, ringTier: 1, ringEquipped: false },
+    { wins: 1, ringTier: 0, ringEquipped: false },
+    { wins: 2, ringTier: 2, ringEquipped: true },
+    { wins: 3, ringTier: 3, ringEquipped: true },
+    { wins: 3, ringTier: true, ringEquipped: true },
+  ])('preserves invalid V3 ring progress %o', async progress => {
+    const raw = { version: 3, activeId: 'barbarian', characters: [
+      { id: 'barbarian', job: 'barbarian', name: '斧衛', gear: 'primary', ...progress },
+    ] };
+    const backend = memoryRoster(raw);
+    const store = createHarborCharacterStore(backend.access);
+    expect((await store.read()).status).toBe('invalid-save');
+    expect((await store.upgradeRing('barbarian')).status).toBe('invalid-save');
     expect(backend.raw()).toBe(raw);
     await store.close();
   });

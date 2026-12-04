@@ -12,7 +12,7 @@ function setup() {
   let current: HarborBattleView;
   encounter.watchBattle(update => { current = update; });
   const read = () => current;
-  const hero: HarborCharacter = { id: 'barbarian', job: 'barbarian', name: '墨', gear: 'primary', wins: 0, ringEquipped: false };
+  const hero: HarborCharacter = { id: 'barbarian', job: 'barbarian', name: '墨', gear: 'primary', wins: 0, ringTier: 0, ringEquipped: false };
   encounter.setFighter(hero);
   return { world, encounter, read, hero };
 }
@@ -28,7 +28,7 @@ it('keeps the winning ordinal and damage visible until the reward commits and th
   expect(read().lastSkillDamage).toBeGreaterThan(0);
   encounter.restartAtYard();
   expect(encounter.phase).toBe('victory');
-  encounter.setFighter({ ...hero, wins: 1, ringEquipped: true });
+  encounter.setFighter({ ...hero, wins: 1, ringTier: 1, ringEquipped: true });
   expect(read().expectedWins).toBe(0);
   encounter.restartAtYard();
   expect(read()).toMatchObject({ phase: 'ready', expectedWins: 1, playerHp: 2259, lastSkillDamage: 0 });
@@ -66,11 +66,23 @@ it.each(HARBOR_JOBS)('lets a %s claim the first victory and reenter as the same 
   expect(world.animate).toHaveBeenCalledWith({ type: 'victory' }, job);
   expect(read().lastPetDamage > 0).toBe(job === 'necromancer');
   encounter.setFighter(null);
-  encounter.setFighter({ ...fresh, wins: 1, ringEquipped: true });
+  encounter.setFighter({ ...fresh, wins: 1, ringTier: 1, ringEquipped: true });
   expect(read()).toMatchObject({ phase: 'ready', ownerId: job, expectedWins: 1, enemyHp: 610 });
   expect(read().maxHp).toBeGreaterThan(firstHealth);
   encounter.challenge();
   encounter.attack();
   for (let tick = 0; tick < 200 && !read().lastSkillDamage; tick++) encounter.tick(0.01);
   expect(read().lastSkillDamage).toBeGreaterThan(firstHit);
+});
+
+it('rebuilds the next opponent and attacks when only the equipped ring tier changes', () => {
+  const { encounter, read, hero } = setup();
+  const before: HarborCharacter = { ...hero, wins: 3, ringTier: 1, ringEquipped: true };
+  encounter.setFighter(before);
+  encounter.setFighter({ ...before, ringTier: 2 });
+  expect(read()).toMatchObject({ phase: 'ready', expectedWins: 3, maxHp: 2262, enemyHp: 610 });
+  encounter.challenge();
+  encounter.attack();
+  for (let tick = 0; tick < 100 && !read().lastSkillDamage; tick++) encounter.tick(0.01);
+  expect(read()).toMatchObject({ phase: 'fighting', lastSkillDamage: 138, enemyHp: 472 });
 });

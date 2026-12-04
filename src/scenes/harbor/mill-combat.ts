@@ -1,6 +1,7 @@
 import { MILL_ATTACKS } from '../../data/world/mill-attacks';
+import { BRIAR_BAND, millPrimaryStat } from '../../data/world/harbor-progression';
 import { classKit, freezeClassProfile } from '../../systems/classes/profile';
-import { harborProgress, type HarborJob } from './character-profile';
+import { harborProgress, type HarborCharacter, type HarborJob } from './character-profile';
 import type { GroundPoint } from './movement';
 
 export const MILL_COMBAT = {
@@ -33,16 +34,17 @@ export interface MillCombatStats {
   readonly cooldownMs: number;
 }
 
-export function millCombatStats(character: { job: HarborJob; wins: number; ringEquipped: boolean }): MillCombatStats {
-  const { job, wins, ringEquipped } = character;
+export function millCombatStats(character: Pick<HarborCharacter, 'job' | 'wins' | 'ringTier' | 'ringEquipped'>): MillCombatStats {
+  const { job, wins, ringTier, ringEquipped } = character;
   const { level } = harborProgress(wins);
   const { key, ranged, pet: hasPet } = MILL_ATTACKS[job];
-  const primary = ranged ? 'int' : 'str';
+  const primary = millPrimaryStat(job);
+  const ringBonus = ringEquipped ? ringTier * BRIAR_BAND.primaryStatPerTier : 0;
   const profile = freezeClassProfile({
     job,
     baseLevel: 10,
     jobLevel: 10,
-    stats: { str: 1, agi: 1, vit: 5 + level, int: 1, dex: 1, luk: 1, [primary]: 15 + 5 * Number(ringEquipped) },
+    stats: { str: 1, agi: 1, vit: 5 + level, int: 1, dex: 1, luk: 1, [primary]: 15 + ringBonus },
   });
   const skills = classKit('player', profile);
   const skill = skills.find(entry => entry.key === key && entry.hotkey === '1');

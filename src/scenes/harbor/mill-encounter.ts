@@ -106,7 +106,8 @@ export function createMillEncounter(world: MillWorld) {
   return {
     setFighter(next: HarborCharacter | null) {
       const changed = hero?.id !== next?.id;
-      const growthChanged = hero?.wins !== next?.wins || hero?.ringEquipped !== next?.ringEquipped;
+      const growthChanged = hero?.wins !== next?.wins || hero?.ringEquipped !== next?.ringEquipped ||
+        hero?.ringTier !== next?.ringTier;
       hero = next;
       if (changed) {
         world.rest();
