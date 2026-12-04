@@ -1,0 +1,305 @@
+{
+  "build": "2cbf9e20ffae418d3f247aced117707ed1cacd63",
+  "date": "2026-12-04",
+  "browser": "桌面 Chrome，既有符文港 QA 名冊",
+  "flow": "五職各從兩勝開始。第三勝領獎並手動升階後，關閉整個遊戲分頁，再由同一本機來源重開，檢查裝備並完成第四勝。",
+  "result": "PASS",
+  "consoleErrors": {
+    "thirdVictoryTab": 0,
+    "reopenedTab": 0
+  },
+  "skillMeasurement": "首擊取遊戲的技能命中欄。死靈法師第三場擷取時，敵方生命另包括已結算的骷髏傷害。",
+  "characters": [
+    {
+      "job": "barbarian",
+      "skill": "揮斧",
+      "primaryStat": "STR",
+      "third": {
+        "before": {
+          "level": 2,
+          "xp": 200,
+          "wins": 2
+        },
+        "playerStartHP": 2259,
+        "enemyStartHP": 610,
+        "firstSkillHit": 137,
+        "enemyHPWhenRead": 473,
+        "claimed": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "upgrade": {
+        "manual": true,
+        "tier": 2,
+        "bonusWhileWorn": 10,
+        "atCap": true
+      },
+      "reopened": {
+        "tier": 2,
+        "ringEquipped": true,
+        "before": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "fourth": {
+        "playerStartHP": 2262,
+        "enemyStartHP": 610,
+        "firstSkillHit": 138,
+        "enemyHPWhenRead": 472,
+        "claimed": {
+          "level": 3,
+          "xp": 400,
+          "wins": 4
+        }
+      }
+    },
+    {
+      "job": "paladin",
+      "skill": "聖擊",
+      "primaryStat": "STR",
+      "third": {
+        "before": {
+          "level": 2,
+          "xp": 200,
+          "wins": 2
+        },
+        "playerStartHP": 2234,
+        "enemyStartHP": 610,
+        "firstSkillHit": 168,
+        "enemyHPWhenRead": 442,
+        "claimed": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "upgrade": {
+        "manual": true,
+        "tier": 2,
+        "bonusWhileWorn": 10,
+        "atCap": true
+      },
+      "reopened": {
+        "tier": 2,
+        "ringEquipped": true,
+        "before": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "fourth": {
+        "playerStartHP": 2237,
+        "enemyStartHP": 610,
+        "firstSkillHit": 170,
+        "enemyHPWhenRead": 440,
+        "claimed": {
+          "level": 3,
+          "xp": 400,
+          "wins": 4
+        }
+      }
+    },
+    {
+      "job": "assassin",
+      "skill": "穿刺",
+      "primaryStat": "STR",
+      "third": {
+        "before": {
+          "level": 2,
+          "xp": 200,
+          "wins": 2
+        },
+        "playerStartHP": 2209,
+        "enemyStartHP": 610,
+        "firstSkillHit": 137,
+        "enemyHPWhenRead": 473,
+        "claimed": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "upgrade": {
+        "manual": true,
+        "tier": 2,
+        "bonusWhileWorn": 10,
+        "atCap": true
+      },
+      "reopened": {
+        "tier": 2,
+        "ringEquipped": true,
+        "before": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "fourth": {
+        "playerStartHP": 2211,
+        "enemyStartHP": 610,
+        "firstSkillHit": 138,
+        "enemyHPWhenRead": 472,
+        "claimed": {
+          "level": 3,
+          "xp": 400,
+          "wins": 4
+        }
+      }
+    },
+    {
+      "job": "necromancer",
+      "skill": "骨矛",
+      "primaryStat": "INT",
+      "third": {
+        "before": {
+          "level": 2,
+          "xp": 200,
+          "wins": 2
+        },
+        "playerStartHP": 2183,
+        "enemyStartHP": 610,
+        "firstSkillHit": 213,
+        "enemyHPWhenRead": 344,
+        "claimed": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "upgrade": {
+        "manual": true,
+        "tier": 2,
+        "bonusWhileWorn": 10,
+        "atCap": true
+      },
+      "reopened": {
+        "tier": 2,
+        "ringEquipped": true,
+        "before": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "fourth": {
+        "playerStartHP": 2185,
+        "enemyStartHP": 610,
+        "firstSkillHit": 217,
+        "enemyHPWhenRead": 393,
+        "claimed": {
+          "level": 3,
+          "xp": 400,
+          "wins": 4
+        }
+      }
+    },
+    {
+      "job": "druid",
+      "skill": "自然之怒",
+      "primaryStat": "INT",
+      "third": {
+        "before": {
+          "level": 2,
+          "xp": 200,
+          "wins": 2
+        },
+        "playerStartHP": 2219,
+        "enemyStartHP": 610,
+        "firstSkillHit": 213,
+        "enemyHPWhenRead": 397,
+        "claimed": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "upgrade": {
+        "manual": true,
+        "tier": 2,
+        "bonusWhileWorn": 10,
+        "atCap": true
+      },
+      "reopened": {
+        "tier": 2,
+        "ringEquipped": true,
+        "before": {
+          "level": 3,
+          "xp": 300,
+          "wins": 3
+        }
+      },
+      "fourth": {
+        "playerStartHP": 2220,
+        "enemyStartHP": 610,
+        "firstSkillHit": 217,
+        "enemyHPWhenRead": 393,
+        "claimed": {
+          "level": 3,
+          "xp": 400,
+          "wins": 4
+        }
+      }
+    }
+  ],
+  "unwornUpgrade": {
+    "job": "paladin",
+    "equippedBeforeUpgrade": false,
+    "equippedAfterUpgrade": false,
+    "equippedAfterManualEquip": true
+  },
+  "locale": {
+    "changedTo": "en",
+    "verified": [
+      "第四勝 HUD",
+      "Briar Band · Tier 2",
+      "INT +10 while equipped",
+      "Maximum tier reached"
+    ],
+    "restored": "zh"
+  },
+  "retries": [
+    {
+      "phase": "third",
+      "jobs": [
+        "barbarian",
+        "assassin"
+      ],
+      "observed": "站著互打曾落敗，當時仍為 2 勝、200 經驗。回庭後，野蠻人以點地閃開預警，刺客改用遊戲的 1 鍵出招，重打後正常領取第三勝。"
+    },
+    {
+      "phase": "third",
+      "jobs": [
+        "necromancer"
+      ],
+      "observed": "工具等候畫面逾時。讀回同場畫面後已出現可領獎，接續領取，無需重打。"
+    },
+    {
+      "phase": "reopen",
+      "jobs": [
+        "assassin"
+      ],
+      "observed": "首次重開時瀏覽器工具未能取得分頁。重新連接後讀回二階指環並完成第四戰。"
+    },
+    {
+      "phase": "upgrade",
+      "jobs": [
+        "paladin",
+        "druid"
+      ],
+      "observed": "工具起初將加成文字判讀失敗，改以遊戲畫面核對 +10、最高階與穿戴狀態後確認通過。"
+    }
+  ],
+  "limits": [
+    "第一、二勝沿用前輪 QA 名冊。",
+    "瀏覽器驗收未注入儲存寫入故障。失敗後保留前一筆資料及重試由 Vitest 驗證。"
+  ],
+  "screenshots": [
+    "paladin-upgraded-unworn.jpg",
+    "assassin-4-first-hit.jpg"
+  ]
+}
