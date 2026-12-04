@@ -54,22 +54,46 @@ class Glb:
         indices = struct.pack("<" + "H" * len(values), *values)
         self.primitive["indices"] = self.accessor(self.add_view(indices), len(values), "SCALAR", 5123)
 
-    def add_png(self, width, height):
+    def add_png(self, width, height, *, pixels=True):
         def chunk(kind, data):
             return (struct.pack(">I", len(data)) + kind + data
                     + struct.pack(">I", zlib.crc32(kind + data)))
         payload = (
             b"\x89PNG\r\n\x1a\n"
             + chunk(b"IHDR", struct.pack(">II5B", width, height, 8, 2, 0, 0, 0))
-            + chunk(b"IDAT", zlib.compress((b"\0" * (1 + width * 3)) * height))
+            + (chunk(b"IDAT", zlib.compress((b"\0" * (1 + width * 3)) * height)) if pixels else b"")
             + chunk(b"IEND", b"")
         )
+        self.add_texture(payload, "image/png")
+
+    def add_texture(self, payload, mime):
         view = self.add_view(payload)
-        self.doc["images"] = [{"bufferView": view, "mimeType": "image/png"}]
+        self.doc["images"] = [{"bufferView": view, "mimeType": mime}]
         self.doc["textures"] = [{"source": 0}]
         self.doc["materials"][0]["pbrMetallicRoughness"] = {
             "baseColorTexture": {"index": 0}
         }
+        uv = self.accessor(self.add_view(b"\0" * 24), 3, "VEC2")
+        self.primitive["attributes"]["TEXCOORD_0"] = uv
+
+    def add_skin(self):
+        self.set_hero()
+        self.doc["nodes"][0]["skin"] = 0
+        inverse = struct.pack("<16f", 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1)
+        self.doc["skins"] = [{"joints": [1], "skeleton": 1,
+                             "inverseBindMatrices": self.accessor(self.add_view(inverse), 1, "MAT4")}]
+        attributes = self.primitive["attributes"]
+        attributes["JOINTS_0"] = self.accessor(self.add_view(b"\0" * 12), 3, "VEC4", 5121)
+        attributes["WEIGHTS_0"] = self.accessor(
+            self.add_view(struct.pack("<12f", *([1, 0, 0, 0] * 3))), 3, "VEC4")
+
+    def add_animation(self):
+        time = self.accessor(self.add_view(struct.pack("<2f", 0, 1)), 2, "SCALAR")
+        output = self.accessor(self.add_view(struct.pack("<6f", 0, 0, 0, 0, 1, 0)), 2)
+        self.doc["animations"] = [{
+            "channels": [{"sampler": 0, "target": {"node": 0, "path": "translation"}}],
+            "samplers": [{"input": time, "output": output}],
+        }]
 
     def set_hero(self):
         self.doc["nodes"][0].update(name="Root_Hero", children=[1])
@@ -173,6 +197,25 @@ class ValidateGlbTest(unittest.TestCase):
         self.fixture.doc["scenes"][0]["nodes"].append(1)
         self.fails("triangle count")
 
+    def test_character_hard_budgets(self):
+        for kind in ("hero", "creature"):
+            with self.subTest(kind=kind):
+                self.fixture = Glb()
+                if kind == "hero":
+                    self.fixture.set_hero()
+                else:
+                    self.fixture.doc["nodes"][0]["name"] = "Briarback"
+                self.fixture.doc["materials"].append({})
+                self.fixture.doc["meshes"][0]["primitives"].append({**self.fixture.primitive, "material": 1})
+                self.fixture.add_indices([0, 1, 2] * 14_999)
+                report = self.check(kind)
+                self.assertEqual((report["triangles"], report["material_count"]), (15_000, 2))
+                self.fixture.add_indices([0, 1, 2] * 15_000)
+                self.fails("triangle count exceeds 15000", kind)
+                self.fixture.add_indices([0, 1, 2] * 14_999)
+                self.fixture.doc["materials"].append({})
+                self.fails("require 1–2 PBR materials", kind)
+
     def test_rejects_oversize_file(self):
         self.path.write_bytes(b"\0" * (BUDGETS["accessory"][1] + 1))
         with self.assertRaisesRegex(InvalidAsset, "GLB size"):
@@ -227,6 +270,50 @@ class ValidateGlbTest(unittest.TestCase):
         self.fixture.doc["bufferViews"][0]["byteLength"] = 8
         self.fails("accessor exceeds")
 
+    def test_rejects_invalid_normal_reference_and_count(self):
+        attributes = self.fixture.primitive["attributes"]
+        attributes["NORMAL"] = 999
+        self.fails("index 999 is out of bounds")
+        attributes["NORMAL"] = self.fixture.add_positions([(0, 1, 0)])
+        self.fails("NORMAL count differs from POSITION")
+
+    def test_rejects_missing_selected_texture_coordinates(self):
+        self.fixture.add_png(1, 1)
+        self.fixture.doc["materials"][0]["pbrMetallicRoughness"]["baseColorTexture"]["texCoord"] = 1
+        self.fails("missing TEXCOORD")
+        self.fixture.primitive["attributes"]["TEXCOORD_1"] = 999
+        self.fails("index 999 is out of bounds")
+
+    def test_rejects_invalid_skin_reference(self):
+        self.fixture.doc["nodes"][0]["skin"] = 999
+        self.fails("index 999 is out of bounds")
+
+    def test_validates_skin_joints_and_inverse_bind_references(self):
+        self.fixture.add_skin()
+        self.assertEqual(self.check("hero")["triangles"], 1)
+        skin = self.fixture.doc["skins"][0]
+        skin["joints"] = [999]
+        self.fails("skin joint is not in the default scene", "hero")
+        skin["joints"] = [1]
+        skin["inverseBindMatrices"] = 999
+        self.fails("index 999 is out of bounds", "hero")
+
+    def test_rejects_joint_slot_outside_skin(self):
+        self.fixture.add_skin()
+        self.fixture.primitive["attributes"]["JOINTS_0"] = self.fixture.accessor(
+            self.fixture.add_view(b"\x01" * 12), 3, "VEC4", 5121)
+        self.fails("joint indices in range", "hero")
+
+    def test_validates_animation_sampler_and_target_references(self):
+        self.fixture.add_animation()
+        self.assertEqual(self.check()["triangles"], 1)
+        animation = self.fixture.doc["animations"][0]
+        animation["channels"][0]["target"]["node"] = 999
+        self.fails("index 999 is out of bounds")
+        animation["channels"][0]["target"]["node"] = 0
+        animation["samplers"][0]["output"] = 999
+        self.fails("index 999 is out of bounds")
+
     def test_rejects_line_hair_or_points(self):
         for mode in range(4):
             with self.subTest(mode=mode):
@@ -242,6 +329,28 @@ class ValidateGlbTest(unittest.TestCase):
         self.assertEqual(self.check()["embedded_texture_dimensions"], [[1024, 1]])
         self.fixture.add_png(1, 1025)
         self.fails("embedded texture 1x1025")
+
+    def test_rejects_png_without_pixel_data(self):
+        self.fixture.add_png(1, 1, pixels=False)
+        self.fails("invalid embedded PNG image")
+
+    def test_decodes_jpeg_and_rejects_truncation(self):
+        from PIL import Image
+
+        payload = io.BytesIO()
+        Image.new("RGB", (16, 4)).save(payload, format="JPEG")
+        self.fixture.add_texture(payload.getvalue(), "image/jpeg")
+        self.assertEqual(self.check()["embedded_texture_dimensions"], [[16, 4]])
+        self.fixture.add_texture(payload.getvalue()[:-6], "image/jpeg")
+        self.fails("invalid embedded JPEG image")
+
+    def test_malformed_pbr_returns_clean_cli_failure(self):
+        self.fixture.doc["materials"][0]["pbrMetallicRoughness"] = []
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            result = main([str(self.fixture.save(self.path)), "--kind", "prop", "--json"])
+        self.assertEqual(result, 1)
+        self.assertIn("invalid core PBR material data", json.loads(output.getvalue())["error"])
 
     def test_rejects_uri_even_when_image_has_buffer_view(self):
         self.fixture.add_png(1, 1)
