@@ -29,6 +29,15 @@ def strip(name, mat, pairs):
     return mesh(name, vertices, faces, [mat])
 
 
+def ribbon(aura_name, aura, edge_name, edge, outer, inner):
+    # Share borders instead of drawing the translucent edge over the aura.
+    vertices = [point for (left, right), (inner_left, inner_right) in zip(outer, inner, strict=True)
+                for point in (left, inner_left, inner_right, right)]
+    faces = [(i, i + 1, i + 5, i + 4) for i in range(0, len(vertices) - 4, 2)]
+    mesh(aura_name, vertices, faces, [aura])
+    strip(edge_name, edge, inner)
+
+
 def arc(name, mat, start, end, steps, inner, outer, lift=lambda t: 0):
     pairs = []
     for step in range(steps + 1):
@@ -132,11 +141,11 @@ def holy_strike():
     sunlight = glow("Holy strike saffron aura", (1, 0.66, 0.15), 0.82, 0.50)
     core = glow("Holy strike white-gold edge", (1, 0.95, 0.52), 1.60, 0.96)
     # The overhead cut drops into a luminous seal at the forward point of contact.
-    for name, mat, width in (("Holy_Arc", sunlight, 0.22), ("Holy_Edge", core, 0.054)):
-        strip(name, mat, [((-width * spread, y, z), (width * spread, y, z))
-                         for y, z, spread in ((-0.14, 0.69, .07), (-0.39, 0.61, .28),
-                                              (-0.69, 0.43, .67), (-0.91, 0.20, 1.0),
-                                              (-1.08, -0.10, .72), (-1.30, -0.22, .04))])
+    profile = ((-0.14, 0.69, .07), (-0.39, 0.61, .28), (-0.69, 0.43, .67),
+               (-0.91, 0.20, 1.0), (-1.08, -0.10, .72), (-1.30, -0.22, .04))
+    outer, inner = ([((-width * spread, y, z), (width * spread, y, z)) for y, z, spread in profile]
+                    for width in (0.22, 0.054))
+    ribbon("Holy_Arc", sunlight, "Holy_Edge", core, outer, inner)
     pairs = []
     for step in range(41):
         angle = step * pi / 20
@@ -150,16 +159,16 @@ def pierce():
     edge = glow("Pierce pale steel", (0.88, 0.78, 1), 0.97, 0.94)
     for side, end in ((-1, 1.28), (1, 1.17)):
         suffix = "L" if side < 0 else "R"
-        for label, mat, width in (("Trail", veil, 0.095), ("Edge", edge, 0.025)):
-            pairs = []
-            for i in range(17):
-                t = i / 16
-                x = side * (0.32 * (1 - t) + 0.043)
-                y = -0.20 - (end - 0.20) * t
-                z = side * 0.09 + 0.04 * (1 - t)
-                radius = max(0.004, width * sin(pi * t) * (0.5 + t))
+        outer, inner = [], []
+        for i in range(17):
+            t = i / 16
+            x = side * (0.32 * (1 - t) + 0.043)
+            y = -0.20 - (end - 0.20) * t
+            z = side * 0.09 + 0.04 * (1 - t)
+            spread = sin(pi * t) * (0.5 + t)
+            for pairs, radius in ((outer, max(0.004, 0.095 * spread)), (inner, max(0.002, 0.025 * spread))):
                 pairs.append(((x - radius, y, z - radius * 0.45), (x + radius, y, z + radius * 0.45)))
-            strip(f"Pierce_{label}_{suffix}", mat, pairs)
+        ribbon(f"Pierce_Trail_{suffix}", veil, f"Pierce_Edge_{suffix}", edge, outer, inner)
 
 
 def wrath():
