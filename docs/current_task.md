@@ -1,3 +1,7 @@
+# 港外 1–5 級模型審查交接
+
+模型工作依專案擁有者指示暫緩至週一。接續時，沿用 [Tripo 模型生成點數授權](../AGENTS.md#runehaven-模型生成點數授權)，先核對既有資產和任務。全數備齊後，獨立子代理依[模型清單與評分規範](art_bible/level1-5-model-gate.md)逐件驗收綁定、部件拆分及紋理生成的實機效果。此階段待驗。
+
 # 五職磨坊 Cloudflare Pages 交付
 
 第一版以五職磨坊試玩為基線。PR 跑既有 CI 與 Pages 建置。合併到 `main` 後，Linux、Windows 和資料重現檢查全數通過，才將同次 CI 建置產物交給 Cloudflare Pages。部署前核對產物版本和目前 `main`。工作流及 Cloudflare 專案設定見 [發布步驟](qa/five-class-pages/README.md)。
