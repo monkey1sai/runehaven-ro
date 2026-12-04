@@ -31,6 +31,11 @@ function pagesRelease(): Plugin {
         }
         const commit = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
         this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ commit }) + '\n' });
+        // Match the retired download before Pages looks up static assets at this URL.
+        this.emitFile({
+          type: 'asset', fileName: '_redirects',
+          source: '/assets/world/harbor/effects/briar-band.glb /retired/briar-band 302\n',
+        });
         this.emitFile({
           type: 'asset', fileName: '404.html',
           source: '<!doctype html><meta charset="utf-8"><title>找不到頁面</title><p>找不到頁面</p><a href="/">返回 Runehaven</a>',
