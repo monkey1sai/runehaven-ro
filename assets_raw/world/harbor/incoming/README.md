@@ -1,5 +1,7 @@
 # Tripo Studio 與 Blender 模型交接
 
+角色優先從 Tripo「我的資產」選取可用基底；專案收到使用者的自製模型時，也可從本機往個人庫交接。用 Studio 匯入授權傳送指定模型檔，完成匯入後，以同帳號讀回模型 ID，記錄來源檔雜湊與版本，供下次直接找回加工。Bridge 用於將已選定的 Studio 模型送進 Blender。
+
 這裡保存選定版本的原始 GLB。日常製作從 Tripo Studio 經 DCC Bridge 將選定的模型送入該資產的 Blender 工作檔；核對網格與貼圖後另存可編輯副本，再匯出遊戲 GLB。下表列出兩個試點的來源檔位置；往後新增的港口資產使用 `<asset_id>/tripo_base.glb`。美術審稿看兩張總覽，Tripo 的 Multi-view to 3D 使用各自獨立的三張 PNG。
 
 此專案也可透過 Tripo Studio 官方 MCP 連線。Codex 使用專案級 HTTP 端點 `https://msapi.tripo3d.ai/mcp` 與瀏覽器 OAuth，憑證由 Codex 管理。本批造型已核准，由 Codex 使用 Studio 點數透過 MCP 為野蠻人與荊背獸各生成一次。若回應中斷，以原任務識別碼查詢，禁止自動重送。[Tripo 官方連線指南](https://www.tripo3d.ai/product-doc/mcp/mcp-guide)
