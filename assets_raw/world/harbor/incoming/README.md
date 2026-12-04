@@ -2,6 +2,8 @@
 
 這裡收使用者選定的 Tripo 原始基底。美術審稿看兩張總覽，Tripo 的 Multi-view to 3D 使用各自獨立的三張 PNG。
 
+此專案也可透過 Tripo Studio 官方 MCP 連線。Codex 使用專案級 HTTP 端點 `https://msapi.tripo3d.ai/mcp` 與瀏覽器 OAuth，憑證由 Codex 管理。此次授權涵蓋連線和唯讀工具探索。試點停在審圖；使用者可在網頁手動生成並交回 GLB，若改為委託 Codex 代為生成，先確認核准圖、資產與可用點數。[Tripo 官方連線指南](https://www.tripo3d.ai/product-doc/mcp/mcp-guide)
+
 | 試點 | 審稿總覽 | 上傳用圖片 | 選好後放置的檔案 |
 |---|---|---|---|
 | 野蠻人 | [三視圖](concepts/barbarian/turnaround.png) | [前](concepts/barbarian/front.png) · [側](concepts/barbarian/side.png) · [背](concepts/barbarian/back.png) | `barbarian/tripo_base.glb` |
