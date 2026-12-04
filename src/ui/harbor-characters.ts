@@ -530,6 +530,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     setLanguage(next: Language) {
       language = next;
       render();
+      if (active() && !panel && !inputBlocked()) canvas.focus({ preventScroll: true });
     },
   };
 }
