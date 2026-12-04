@@ -1,6 +1,6 @@
 import type { HarborBattleView } from '../scenes/harbor/actors';
 import { MILL_ATTACKS } from '../data/world/mill-attacks';
-import { harborProgress, type HarborCharacter } from '../scenes/harbor/character-profile';
+import { canUpgradeBriarBand, harborProgress, type HarborCharacter } from '../scenes/harbor/character-profile';
 
 const copy = {
   zh: {
@@ -109,7 +109,7 @@ export function wireHarborBattle(actions: {
     challenge.hidden = !ready || !view.near;
     skill.hidden = retreat.hidden = !fighting;
     claim.hidden = !victory || claimed;
-    gear.hidden = !claimed || hero.ringEquipped;
+    gear.hidden = !claimed || (hero.ringEquipped && !canUpgradeBriarBand(hero));
     back.hidden = ready || fighting || (victory && !claimed);
     walk.disabled = challenge.disabled = retreat.disabled = claim.disabled = gear.disabled = back.disabled = busy;
     skill.disabled = busy || !view.inRange || view.cooldownMs > 0 || view.castMs > 0;

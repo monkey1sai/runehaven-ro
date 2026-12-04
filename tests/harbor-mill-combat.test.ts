@@ -4,7 +4,7 @@ import { HARBOR_JOBS } from '../src/scenes/harbor/character-profile';
 import { createMillCombat, MILL_COMBAT, millCombatStats, type MillCombatPositions } from '../src/scenes/harbor/mill-combat';
 
 const close: MillCombatPositions = { player: { x: 0, z: 2 }, enemy: { x: 0, z: 0 }, companion: { x: 1, z: 0 } };
-const first = { wins: 0, ringEquipped: false };
+const first = { wins: 0, ringTier: 0 as const, ringEquipped: false };
 
 describe('the mill encounter', () => {
   it.each([
@@ -16,8 +16,8 @@ describe('the mill encounter', () => {
   ] as const)('applies $job’s slot-1 attack, level growth, and ring bonuses to combat', ({ job, key, hp, hit, pet, range, windup, cooldown }) => {
     expect(MILL_ATTACKS[job]).toMatchObject({ key, ranged: range === 8, pet: pet[0] > 0 });
     const initial = millCombatStats({ job, ...first });
-    const leveled = millCombatStats({ job, wins: 1, ringEquipped: false });
-    const equipped = millCombatStats({ job, wins: 1, ringEquipped: true });
+    const leveled = millCombatStats({ job, wins: 1, ringTier: 1, ringEquipped: false });
+    const equipped = millCombatStats({ job, wins: 1, ringTier: 1, ringEquipped: true });
     expect(initial).toMatchObject({ level: 1, maxHp: hp[0], skillDamage: hit[0], petDamage: pet[0], range, windupMs: windup, cooldownMs: cooldown });
     expect(leveled).toMatchObject({ level: 2, maxHp: hp[1], skillDamage: hit[0], petDamage: pet[0] });
     expect(equipped).toMatchObject({ level: 2, maxHp: hp[1], skillDamage: hit[1], petDamage: pet[1] });
@@ -32,6 +32,19 @@ describe('the mill encounter', () => {
       expect(battle.step(1, positions)).toEqual([{ type: 'player-hit', amount: damage }]);
       expect(battle.read()).toMatchObject({ enemyHp: MILL_COMBAT.enemyMaxHp - damage, cooldownMs: cooldown - windup });
     }
+  });
+
+  it.each([
+    ['barbarian', 2262, 138], ['paladin', 2237, 170], ['assassin', 2211, 138],
+    ['necromancer', 2185, 217], ['druid', 2220, 217],
+  ] as const)('gives %s the second tier bonus only when worn at the same level', (job, maxHp, skillDamage) => {
+    const firstTier = millCombatStats({ job, wins: 3, ringTier: 1, ringEquipped: true });
+    const secondTier = millCombatStats({ job, wins: 3, ringTier: 2, ringEquipped: true });
+    expect(secondTier).toMatchObject({ level: 3, maxHp, skillDamage });
+    expect(secondTier.skillDamage).toBeGreaterThan(firstTier.skillDamage);
+    const unworn = millCombatStats({ job, wins: 3, ringTier: 2, ringEquipped: false });
+    expect(unworn).toEqual(millCombatStats({ job, wins: 3, ringTier: 1, ringEquipped: false }));
+    expect(unworn.skillDamage).toBeLessThan(firstTier.skillDamage);
   });
 
   it('rechecks range at impact, and enforces windup and cooldown', () => {

@@ -84,7 +84,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .character-choice:disabled[aria-pressed=false] { opacity: .55; }
 #class-description, #equipped-offhand, #ring-effect { color: #d1ded3; font-size: 13px; line-height: 1.55; margin-top: 14px; }
 #ring-equipment { margin-top: 14px; }
-#ring-toggle { width: 100%; }
+#ring-toggle, #ring-upgrade { width: 100%; }
+#ring-upgrade { margin-top: 8px; }
+#ring-upgrade:disabled { opacity: .55; }
 .name-field { display: grid; gap: 6px; margin-top: 16px; color: #d6dfce; font-size: 13px; }
 .name-field input {
   min-width: 0; width: 100%; color: #f2f1e2; background: #15231e;
