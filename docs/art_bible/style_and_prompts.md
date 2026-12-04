@@ -20,8 +20,8 @@ details legible on a 1024 atlas. No scene, props, dramatic shadows, perspective,
 cinematic photography, bokeh, type, overlay or detached insets.
 ~~~
 
-- **野蠻人**。寬肩、厚前臂、收腰；左肩暗紅斜帶連到右髖，正背面接續。粗眉深眼、鈍鼻、濃鬍與束起的亂髮構成成熟獵人面相。厚頸、粗掌、袒臂與單側分層肩甲構成主要輪廓。用赭褐磨皮、暗鐵鉚釘、修補縫線與舊傷表現粗獷感。保持空手 A-pose，斧頭另掛 `Grip_R`。[待審三視圖](../../assets_raw/world/harbor/incoming/concepts/barbarian/turnaround.png)
-- **荊背獸**。低頭線、厚肩、收腹、分趾蹄；肩覆苔綠樹皮，沿背脊三根琥珀尖刺前高後低。側圖能數清三刺，前後圖遵守遮擋。臉部辨識點為短獠牙和低位琥珀眼。[待審三視圖](../../assets_raw/world/harbor/incoming/concepts/briarback/turnaround.png)
+- **野蠻人**。寬肩、厚前臂、收腰；左肩暗紅斜帶連到右髖，正背面接續。粗眉深眼、鈍鼻、濃鬍與束起的亂髮構成成熟獵人面相。厚頸、粗掌、袒臂與單側分層肩甲構成主要輪廓。用赭褐磨皮、暗鐵鉚釘、修補縫線與舊傷表現粗獷感。保持空手 A-pose，斧頭另掛 `Grip_R`。[核准三視圖](../../assets_raw/world/harbor/incoming/concepts/barbarian/turnaround.png)
+- **荊背獸**。低頭線、厚肩、收腹、分趾蹄；肩覆苔綠樹皮，沿背脊三根琥珀尖刺前高後低。側圖能數清三刺，前後圖遵守遮擋。臉部辨識點為短獠牙和低位琥珀眼。[核准三視圖](../../assets_raw/world/harbor/incoming/concepts/briarback/turnaround.png)
 
 Tripo 每個角度各存一張圖。沿視圖間的空白拆圖，以同尺寸畫布、相同比例與地線保留背刺、蹄底與手掌。總覽供審稿。[上傳用的六張獨立視圖](../../assets_raw/world/harbor/incoming/README.md)
 
