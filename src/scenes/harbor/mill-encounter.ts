@@ -10,6 +10,11 @@ export interface HarborBattleView {
   expectedWins: number;
   near: boolean;
   inRange: boolean;
+  basicInRange: boolean;
+  basicIntervalMs: number;
+  basicRemainingMs: number;
+  basicWinding: boolean;
+  lastBasicDamage: number;
   missed: boolean;
   playerHp: number;
   maxHp: number;
@@ -30,7 +35,6 @@ interface MillWorld {
   companion: GroundPoint;
   panelOpen(): boolean;
   walkTo(target: GroundPoint): void;
-  cancelWalk(): void;
   rest(): void;
   resetEnemy(): void;
   chase(seconds: number): void;
@@ -43,6 +47,7 @@ export function createMillEncounter(world: MillWorld) {
   let combat: ReturnType<typeof createMillCombat> | undefined;
   let expectedWins = 0;
   let lastSkillDamage = 0, lastPetDamage = 0, lastEnemyDamage = 0;
+  let lastBasicDamage = 0;
   let dodged = false;
   let missed = false;
   let nextReadout = 0;
@@ -57,6 +62,10 @@ export function createMillEncounter(world: MillWorld) {
     return {
       phase: current?.phase ?? 'ready', job: hero?.job ?? null, ownerId: hero?.id ?? null, expectedWins,
       near: Boolean(stats && distance() <= 8), inRange: Boolean(stats && distance() <= stats.range), missed,
+      basicInRange: Boolean(stats && distance() <= stats.basicRange),
+      basicIntervalMs: stats?.basicIntervalMs ?? 0,
+      basicRemainingMs: Math.ceil(current?.basicRemainingMs ?? 0),
+      basicWinding: current?.basicWinding ?? false, lastBasicDamage,
       playerHp: current?.playerHp ?? 0, maxHp: stats?.maxHp ?? 0,
       enemyHp: current?.enemyHp ?? 0, enemyMaxHp: current?.enemyMaxHp ?? 0,
       lastSkillDamage, lastPetDamage, lastEnemyDamage, dodged,
@@ -77,7 +86,7 @@ export function createMillEncounter(world: MillWorld) {
     stats = hero ? millCombatStats(hero) : undefined;
     combat = stats ? createMillCombat(stats) : undefined;
     expectedWins = hero?.wins ?? 0;
-    lastSkillDamage = lastPetDamage = lastEnemyDamage = 0;
+    lastBasicDamage = lastSkillDamage = lastPetDamage = lastEnemyDamage = 0;
     dodged = false;
     missed = false;
     world.resetEnemy();
@@ -89,6 +98,7 @@ export function createMillEncounter(world: MillWorld) {
       if (event.type === 'player-start') missed = false;
       if (event.type === 'player-miss') missed = true;
       if (event.type === 'player-hit') lastSkillDamage = event.amount;
+      if (event.type === 'basic-hit') lastBasicDamage = event.amount;
       if (event.type === 'pet-hit') lastPetDamage = event.amount;
       if (event.type === 'enemy-hit') lastEnemyDamage = event.amount;
       if (event.type === 'enemy-warn') dodged = false;
@@ -98,15 +108,14 @@ export function createMillEncounter(world: MillWorld) {
     if (events.length) publish();
   }
   function challenge() {
-    if (!combat || world.panelOpen() || phase() !== 'ready' || distance() > 8) return;
-    world.cancelWalk();
+    if (!combat || !stats || world.panelOpen() || phase() !== 'ready' || distance() > stats.basicRange) return;
     combat.engage();
     publish();
   }
   return {
     setFighter(next: HarborCharacter | null) {
       const changed = hero?.id !== next?.id;
-      const growthChanged = hero?.wins !== next?.wins || hero?.ringEquipped !== next?.ringEquipped ||
+      const growthChanged = hero?.gear !== next?.gear || hero?.wins !== next?.wins || hero?.ringEquipped !== next?.ringEquipped ||
         hero?.ringTier !== next?.ringTier;
       hero = next;
       if (changed) {
@@ -149,6 +158,6 @@ export function createMillEncounter(world: MillWorld) {
     },
     get phase() { return phase(); },
     get supported() { return Boolean(stats); },
-    get approachRange() { return stats ? Math.max(1.5, stats.range - 0.45) : 2.25; },
+    get approachRange() { return stats?.basicRange ?? 2.25; },
   };
 }
