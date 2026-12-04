@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { defineConfig, type Plugin } from 'vite';
 import { harborAssets, harborCreatures, harborHeroes } from './src/data/world/harbor-assets';
-import { harborMillEffects } from './src/data/world/harbor-mill-effects';
+import { pagesMillEffects } from './src/data/world/harbor-mill-effects';
 
 const pagesFileLimit = 25 * 1024 * 1024;
 
@@ -14,7 +14,7 @@ function pagesRelease(): Plugin {
     generateBundle: {
       order: 'post',
       handler(_, bundle) {
-        const groups = [harborAssets, harborCreatures, harborHeroes, harborMillEffects];
+        const groups = [harborAssets, harborCreatures, harborHeroes, pagesMillEffects];
         for (const group of groups) {
           for (const { url } of Object.values(group)) {
             if (!/^\/assets\/world\/harbor\/[a-z0-9/-]+\.glb$/.test(url)) {

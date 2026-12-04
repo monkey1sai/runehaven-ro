@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import '@babylonjs/loaders/glTF';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
@@ -7,7 +8,7 @@ import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Quaternion } from '@babylonjs/core/Maths/math.vector';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
-import { harborMillEffects } from '../../data/world/harbor-mill-effects';
+import { harborMillEffects, pagesMillEffects } from '../../data/world/harbor-mill-effects';
 import type { HarborJob } from './character-profile';
 import type { GroundPoint } from './movement';
 
@@ -41,7 +42,7 @@ function opacity(meshes: readonly AbstractMesh[], value: number) {
 }
 
 export async function loadMillEffects(scene: Scene) {
-  const effects = Object.keys(harborMillEffects) as EffectId[];
+  const effects = Object.keys(import.meta.env.MODE === 'pages' ? pagesMillEffects : harborMillEffects) as EffectId[];
   const loaded = await Promise.allSettled(effects.map(async id => ({
     id,
     asset: await LoadAssetContainerAsync(harborMillEffects[id].url, scene),
@@ -212,6 +213,7 @@ export async function loadMillEffects(scene: Scene) {
       clearWarning();
     },
     wearRing(heroRoot: TransformNode | null, equipped: boolean) {
+      if (!ring) return;
       const grip = equipped ? heroRoot?.getChildTransformNodes().find(node => node.name === 'Grip_L') : undefined;
       ring.root.setEnabled(Boolean(grip));
       ring.root.parent = grip ?? null;

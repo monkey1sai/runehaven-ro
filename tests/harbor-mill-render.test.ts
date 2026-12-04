@@ -7,8 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadMillEffects } from '../src/scenes/harbor/mill-effects';
 
 vi.mock('../src/data/world/harbor-mill-effects', async importOriginal => {
-  const { harborMillEffects } = await importOriginal<typeof import('../src/data/world/harbor-mill-effects')>();
+  const { harborMillEffects, pagesMillEffects } = await importOriginal<typeof import('../src/data/world/harbor-mill-effects')>();
   return {
+    pagesMillEffects,
     harborMillEffects: Object.fromEntries(Object.entries(harborMillEffects).map(([id, asset]) => [
       id,
       { ...asset, url: 'data:model/gltf-binary;base64,' + readFileSync('public' + asset.url).toString('base64') },
@@ -26,6 +27,21 @@ describe('Harbor mill effects', () => {
     scene = new Scene(engine);
   });
   afterEach(() => engine.dispose());
+
+  it('loads the Pages combat effects and supports equipped characters without a ring mesh', async () => {
+    vi.stubEnv('MODE', 'pages');
+    try {
+      const visual = await loadMillEffects(scene);
+      expect(effect('ring')).toBeNull();
+      for (const id of ['warning', 'axe', 'spear', 'holyStrike', 'pierce', 'wrath']) {
+        expect(effect(id)).toBeTruthy();
+      }
+      visual.wearRing(new TransformNode('equipped hero', scene), true);
+      visual.dispose();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
 
   it('lands spear tip at the current target on the combat clock and clears both attacks', async () => {
     const visual = await loadMillEffects(scene);
