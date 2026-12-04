@@ -1,3 +1,7 @@
+# 五職磨坊 Cloudflare Pages 交付
+
+第一版以五職磨坊試玩為基線。PR 跑既有 CI 與 Pages 建置。合併到 `main` 後，Linux、Windows 和資料重現檢查全數通過，才將同次 CI 建置產物交給 Cloudflare Pages。部署前核對產物版本和目前 `main`。工作流及 Cloudflare 專案設定見 [發布步驟](qa/five-class-pages/README.md)。
+
 # 五職磨坊自動攻擊
 
 五職磨坊自動攻擊已可在[本機試玩入口](http://127.0.0.1:5199/)遊玩。左鍵點荊背獸會追到武器射程並自動出手，WASD 或點地可接手走位，按 `1` 或點技能格施放職業技能。五職在 Chrome 各用兩把主手連續命中，換上 +20 AGI 主手後兩次命中的間隔都縮短，五人各自完成首勝、領獎，重開讀回裝備後各自再打贏一場，達到 200 經驗、2 勝。玩法版本 `905741f`，492 項測試與正式建置通過。[實玩紀錄與畫面](qa/mill-auto-attacks/README.md) · [實作計畫](superpowers/plans/2026-12-04-mill-auto-attacks.md)
