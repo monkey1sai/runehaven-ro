@@ -1,0 +1,52 @@
+{
+  "blankMeta": {
+    "canvas": null,
+    "focus": true,
+    "gpu": null,
+    "hidden": false,
+    "resources": [],
+    "viewport": [
+      1527,
+      812,
+      1.100000023841858
+    ]
+  },
+  "blankR": {
+    "focus": true,
+    "hidden": false,
+    "low": 59.288537549400296,
+    "median": 59.88023952096851,
+    "n": 300,
+    "p95": 16.80000000000291
+  },
+  "oldMeta": {
+    "canvas": [
+      1680,
+      761
+    ],
+    "focus": true,
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4060 Ti (0x00002803) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "hidden": false,
+    "resources": [
+      {
+        "body": 792852,
+        "ms": 23.90000009536743,
+        "transferred": 793152,
+        "url": "http://localhost:5187/assets/world/harbor/heroes/barbarian.glb"
+      }
+    ],
+    "viewport": [
+      1680,
+      893,
+      1
+    ]
+  },
+  "oldR": {
+    "focus": true,
+    "hidden": false,
+    "low": 0.9835743090390436,
+    "median": 0.9836710603974116,
+    "n": 5,
+    "p95": 1016.7000000000044
+  }
+}
