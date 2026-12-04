@@ -1,0 +1,52 @@
+{
+  "checkedAt": "2026-10-22T17:08:06.2176489+08:00",
+  "configurationNonblankNoncommentLinesEqual": true,
+  "projectSettingKeys": "three MCP activations, two plugin MCP activations, REA Ghidra/Java paths",
+  "nativeReadbacks": [
+    {
+      "scope": "main",
+      "server": "playwright",
+      "enabled": true,
+      "nativeReadback": "PASS",
+      "matchesMain": true
+    },
+    {
+      "scope": "main",
+      "server": "rea",
+      "enabled": true,
+      "nativeReadback": "PASS",
+      "matchesMain": true
+    },
+    {
+      "scope": "main",
+      "server": "unreal-engine",
+      "enabled": true,
+      "nativeReadback": "PASS",
+      "matchesMain": true
+    },
+    {
+      "scope": "worktree",
+      "server": "playwright",
+      "enabled": true,
+      "nativeReadback": "PASS",
+      "matchesMain": true
+    },
+    {
+      "scope": "worktree",
+      "server": "rea",
+      "enabled": true,
+      "nativeReadback": "PASS",
+      "matchesMain": true
+    },
+    {
+      "scope": "worktree",
+      "server": "unreal-engine",
+      "enabled": true,
+      "nativeReadback": "PASS",
+      "matchesMain": true
+    }
+  ],
+  "scopedDiffCheck": "PASS",
+  "runningSessionPluginReloadVerified": false,
+  "engineConnectionVerified": false
+}

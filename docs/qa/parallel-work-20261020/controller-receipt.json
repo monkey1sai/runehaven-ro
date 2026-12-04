@@ -1,0 +1,45 @@
+{
+  "schema": "rh-parallel-controller-summary/1",
+  "historical": true,
+  "at": "2026-10-20T06:48:38.610Z",
+  "merge": "696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd",
+  "pr": "https://github.com/monkey1sai/runehaven-ro/pull/3",
+  "onlyAssignedDocPaths": true,
+  "overlappingWorkerPaths": [],
+  "parallelExecutionVerified": true,
+  "workers": {
+    "specRebind": {
+      "statusAtReadback": "COMPLETED",
+      "controllerNodeTests": "15/15 PASS",
+      "independentReview": "PENDING",
+      "mergedAtReadback": false
+    },
+    "m0Portable": {
+      "statusAtReadback": "HELD",
+      "timedOut": true,
+      "archiveSha256": "c309573535cc6427908bffe9e094ac07b41a750f9f50c7521a7045f618e62a89",
+      "archiveBytes": 3037979,
+      "controllerPayloadFilesVerified": 199,
+      "controllerPayloadBytesVerified": 6407408,
+      "controllerCommandLogsVerified": 7,
+      "completionReceiptExists": false,
+      "independentReview": "PENDING",
+      "mergedAtReadback": false
+    }
+  },
+  "cleanClone": {
+    "head": "696cbca1d525bec3fb4c67a3f340ec08e3d1e0cd",
+    "independentInitiallyEmptyLfsStorage": true,
+    "lfsFiles": 3,
+    "lfsTotalBytes": 5147205,
+    "mainTests": 25,
+    "tools": 3,
+    "specDesignTests": 14,
+    "build": "PASS",
+    "clean": true
+  },
+  "protectedFilesVerified": 16,
+  "originalCandidateFilesVerified": 185,
+  "M1AtReadback": "NOT_STARTED",
+  "ownerApprovalAtReadback": "PENDING"
+}

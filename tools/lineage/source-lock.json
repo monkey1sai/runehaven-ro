@@ -1,0 +1,95 @@
+{
+  "schema": "rh-classic-source-lock/1",
+  "repository": "monkey1sai/classic",
+  "commit": "103e6f6c9dd83545959d8e87d3f59f8de1f40ef0",
+  "databaseProfile": "m10-baseline-no-updates",
+  "database": "db/l1jdb_m10.sql",
+  "appliedUpdates": [],
+  "generated": "src/data/generated/lineage-classic-rewards.json",
+  "files": [
+    {
+      "path": "COPYING",
+      "bytes": 18092,
+      "gitBlob": "d159169d1050894d3ea3b98e1c965c4058208fe1",
+      "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643"
+    },
+    {
+      "path": "config/rates.properties",
+      "bytes": 2768,
+      "gitBlob": "b3ef099074447f3a931400de2ea619afec811fed",
+      "sha256": "b573e87757ed26fa9fde8026df0774993590db796724ff8634ea323cf19b7ab4"
+    },
+    {
+      "path": "config/server.properties",
+      "bytes": 8282,
+      "gitBlob": "759015314666d72a6a41a70c25425dfb5d4ca3e1",
+      "sha256": "ee9d019eaab09d8306c95e31dea40ed3796a192761a74802f7b01473ae4b7e82"
+    },
+    {
+      "path": "src/l1j/server/server/datatables/DropTable.java",
+      "bytes": 12966,
+      "gitBlob": "ca26cfee398f6c0e6ca4e4440833bbfc6ae8ab53",
+      "sha256": "c880ac008d4a251fdeeded189687f10603d9f41e7e68b089d16931e778eedb70"
+    },
+    {
+      "path": "src/l1j/server/server/datatables/ExpTable.java",
+      "bytes": 4562,
+      "gitBlob": "a5be75963732933a8dccae6560f94630debd5398",
+      "sha256": "412af681e1aeb6efb6a0a1b511f348b5108827224a5964e1afcc9829a6537591"
+    },
+    {
+      "path": "src/l1j/server/server/model/Instance/L1MonsterInstance.java",
+      "bytes": 20220,
+      "gitBlob": "8a98a2563552f91e4279e1c04162e3451bb55f8c",
+      "sha256": "a39efa0e032b206291abf36a6a945400a902476f217a61fbcb52ae9464c5b5f3"
+    },
+    {
+      "path": "src/l1j/server/server/templates/L1Drop.java",
+      "bytes": 1265,
+      "gitBlob": "d4d8ee5fd250a59ad4443f760c6a6e4fb5bee8f4",
+      "sha256": "f1d04c2b422416982f5d2d1fb3ed9db7778fc2d35ae8016d0bf46433c9a745e7"
+    },
+    {
+      "path": "src/l1j/server/server/utils/CalcExp.java",
+      "bytes": 20402,
+      "gitBlob": "f3e5f478b85fac6e2ce056fb910f582f93c5fd66",
+      "sha256": "923c93de4382e28db9d7003c143d1eec0d125c288ef2d250b23e5360e1fd5d5e"
+    },
+    {
+      "path": "db/l1jdb_m10.sql",
+      "bytes": 8470706,
+      "gitBlob": "06fcce115d66842a32a04a4d8a64f42a9457c8d4",
+      "sha256": "aa7221196c3504ce8ea002de262aef57b01838d7899f29937df82b5df09dedcb"
+    },
+    {
+      "path": "src/l1j/server/Config.java",
+      "bytes": 56665,
+      "gitBlob": "aea31de8d5c4d0cef08aac33c7ab8f2c5a7f0419",
+      "sha256": "5972ce77a59eff253ef502ca2c2938bdcda4fb9a7d69b26322c4d84d30f25e6b"
+    },
+    {
+      "path": "src/l1j/server/server/datatables/DropItemTable.java",
+      "bytes": 2675,
+      "gitBlob": "13bed5abe600a3b316f9ac95ae48770de98e0af3",
+      "sha256": "0ac08c7f90026e4c0977f2b88f6fe01931fa881903aba64031770b1cb26a8ee5"
+    },
+    {
+      "path": "src/l1j/server/server/datatables/MapsTable.java",
+      "bytes": 8974,
+      "gitBlob": "f20331bb222df50890ec94298426742e0e64d676",
+      "sha256": "573990de6886b8235076afc666cb84e95e6fedcd078442aab8604df8165f8b07"
+    },
+    {
+      "path": "src/l1j/server/server/model/item/L1ItemId.java",
+      "bytes": 5167,
+      "gitBlob": "fc9de2a1c501108aa526b11a0151e02f058d90e2",
+      "sha256": "5dd815aec67b591ff3a47dced11235cefc4da0aac1e770506114d62e1d4e70ec"
+    },
+    {
+      "path": "config/charsettings.properties",
+      "bytes": 1246,
+      "gitBlob": "f82ddc034b8e59a87d3487b06f38637dbe3714ab",
+      "sha256": "a95ba2cae4e193d1ebe1ac9ed0c975bb3632ff6cecdd1423266a96bb42c03258"
+    }
+  ]
+}

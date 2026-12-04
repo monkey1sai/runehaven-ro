@@ -3,6 +3,7 @@
 .gitignore text eol=lf
 .gitkeep text eol=lf
 tools/rathena/LICENSE.rathena text eol=lf
+tools/lineage/LICENSE.classic text eol=lf
 *.ts text eol=lf
 *.js text eol=lf
 *.mjs text eol=lf
