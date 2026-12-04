@@ -83,6 +83,32 @@ describe('harbor character roster', () => {
     await copy.close();
   });
 
+  it('restores each mill winner with its own equipped ring and commits only that hero’s second win', async () => {
+    const backend = memoryRoster();
+    const store = createHarborCharacterStore(backend.access);
+    for (const job of HARBOR_JOBS) {
+      await store.create(job, HARBOR_CLASSES[job].name.zh);
+      const reward = await store.claimVictory(job, 0);
+      expect(activeHarborCharacter(reward.roster)).toMatchObject({ job, wins: 1, ringEquipped: false });
+      expect((await store.equipRing(job, true)).status).toBe('ok');
+    }
+    await store.close();
+
+    const reopened = createHarborCharacterStore(backend.access);
+    const rematched = new Set<HarborJob>();
+    for (const job of HARBOR_JOBS) {
+      expect(activeHarborCharacter((await reopened.select(job)).roster)).toMatchObject({ job, wins: 1, ringEquipped: true });
+      const second = await reopened.claimVictory(job, 1);
+      expect(second.status).toBe('ok');
+      rematched.add(job);
+      for (const saved of second.roster.characters) {
+        expect(saved.wins).toBe(rematched.has(saved.job) ? 2 : 1);
+        expect(saved.ringEquipped).toBe(true);
+      }
+    }
+    await reopened.close();
+  });
+
   it('does not publish a changed weapon when the storage write aborts', async () => {
     const backend = memoryRoster();
     const store = createHarborCharacterStore(backend.access);

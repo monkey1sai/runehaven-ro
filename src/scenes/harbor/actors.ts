@@ -3,6 +3,7 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
 import { soundEngine } from '../../audio/roSoundEngine';
 import { harborCreatures, harborHeroes } from '../../data/world/harbor-assets';
+import { MILL_ATTACKS } from '../../data/world/mill-attacks';
 import { loadAnimatedModel, type HarborModel } from './animated-model';
 import type { HarborCharacter, HarborGear, HarborJob } from './character-profile';
 import { createMillEncounter, millPatrolStart, type HarborBattleView } from './mill-encounter';
@@ -96,7 +97,7 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
           player.rotation.y = Math.atan2(enemyMount.position.x - player.position.x, enemyMount.position.z - player.position.z);
           current?.act('Action');
           effects.strike(job, player.position, enemyMount.position, event.windupMs);
-          if (job === 'necromancer') soundEngine.playCastStart();
+          if (MILL_ATTACKS[job].ranged) soundEngine.playCastStart();
           break;
         case 'player-hit':
           casting = false;
@@ -138,7 +139,8 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
         case 'defeat':
         case 'retreated':
           cancelMovement();
-          effects.clear();
+          if (event.type === 'victory') effects.clearWarning();
+          else effects.clear();
           enemy.move(false);
           if (event.type === 'victory') enemy.setVisible(false);
           break;
@@ -208,7 +210,7 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
     if (!current) return;
     if (!previewing && battle.phase === 'fighting') { battle.attack(); return; }
     if (!previewing && battle.phase !== 'ready') return;
-    const casts = currentJob === 'necromancer' || currentJob === 'druid';
+    const casts = currentJob && MILL_ATTACKS[currentJob].ranged;
     if (!previewing && enemyDistance() < (casts ? 6 : 2.8)) {
       faceOpponent();
       enemy.act('Hit');

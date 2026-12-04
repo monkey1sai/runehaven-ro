@@ -1,12 +1,11 @@
-import type { HarborCharacter } from './character-profile';
+import type { HarborCharacter, HarborJob } from './character-profile';
 import { createMillCombat, millCombatStats, MILL_COMBAT, type MillCombatEvent, type MillCombatPhase } from './mill-combat';
 import type { GroundPoint } from './movement';
 
-type MillJob = 'barbarian' | 'necromancer';
 export const millPatrolStart = { x: 12.9, z: 43 };
 export interface HarborBattleView {
   phase: MillCombatPhase;
-  job: MillJob | null;
+  job: HarborJob | null;
   ownerId: string | null;
   expectedWins: number;
   near: boolean;
@@ -35,7 +34,7 @@ interface MillWorld {
   rest(): void;
   resetEnemy(): void;
   chase(seconds: number): void;
-  animate(event: MillCombatEvent, job: MillJob): void;
+  animate(event: MillCombatEvent, job: HarborJob): void;
 }
 
 export function createMillEncounter(world: MillWorld) {
@@ -50,14 +49,13 @@ export function createMillEncounter(world: MillWorld) {
   let lastReadout = '';
   const listeners = new Set<(state: HarborBattleView) => void>();
 
-  const job = () => hero?.job === 'barbarian' || hero?.job === 'necromancer' ? hero.job : null;
   const distance = () => Math.hypot(world.player.x - world.enemy.x, world.player.z - world.enemy.z);
   const phase = () => combat?.read().phase ?? 'ready';
-  const positions = () => ({ player: world.player, enemy: world.enemy, companion: job() === 'necromancer' ? world.companion : undefined });
+  const positions = () => ({ player: world.player, enemy: world.enemy, companion: hero?.job === 'necromancer' ? world.companion : undefined });
   const read = (): HarborBattleView => {
     const current = combat?.read();
     return {
-      phase: current?.phase ?? 'ready', job: job(), ownerId: hero?.id ?? null, expectedWins,
+      phase: current?.phase ?? 'ready', job: hero?.job ?? null, ownerId: hero?.id ?? null, expectedWins,
       near: Boolean(stats && distance() <= 8), inRange: Boolean(stats && distance() <= stats.range), missed,
       playerHp: current?.playerHp ?? 0, maxHp: stats?.maxHp ?? 0,
       enemyHp: current?.enemyHp ?? 0, enemyMaxHp: current?.enemyMaxHp ?? 0,
@@ -76,8 +74,7 @@ export function createMillEncounter(world: MillWorld) {
     for (const listener of listeners) listener(view);
   }
   function reset() {
-    const fighter = job();
-    stats = hero && fighter ? millCombatStats({job: fighter, wins: hero.wins, ringEquipped: hero.ringEquipped}) : undefined;
+    stats = hero ? millCombatStats(hero) : undefined;
     combat = stats ? createMillCombat(stats) : undefined;
     expectedWins = hero?.wins ?? 0;
     lastSkillDamage = lastPetDamage = lastEnemyDamage = 0;
@@ -87,8 +84,7 @@ export function createMillEncounter(world: MillWorld) {
     publish();
   }
   function dispatch(events: readonly MillCombatEvent[]) {
-    const fighter = job();
-    if (!fighter) return;
+    if (!hero) return;
     for (const event of events) {
       if (event.type === 'player-start') missed = false;
       if (event.type === 'player-miss') missed = true;
@@ -97,7 +93,7 @@ export function createMillEncounter(world: MillWorld) {
       if (event.type === 'enemy-hit') lastEnemyDamage = event.amount;
       if (event.type === 'enemy-warn') dodged = false;
       if (event.type === 'enemy-dodge') dodged = true;
-      world.animate(event, fighter);
+      world.animate(event, hero.job);
     }
     if (events.length) publish();
   }

@@ -349,7 +349,11 @@ export async function startHarbor(
     });
 
     function stepMotion(step: number) {
-      if (actors.panelOpen || !actors.travelAllowed) { walking = false; return; }
+      if (actors.panelOpen || !actors.travelAllowed) {
+        walking = false;
+        actors.step(step);
+        return;
+      }
       const position = player.position;
       if (approachingEnemy) {
         const target = actors.enemyMount.position;

@@ -1,5 +1,5 @@
 import { expect, it, vi } from 'vitest';
-import type { HarborCharacter } from '../src/scenes/harbor/character-profile';
+import { HARBOR_JOBS, type HarborCharacter } from '../src/scenes/harbor/character-profile';
 import { createMillEncounter, type HarborBattleView } from '../src/scenes/harbor/mill-encounter';
 
 function setup() {
@@ -46,7 +46,31 @@ it('forgets an unfinished fight when its owning tab or character releases contro
   expect(read()).toMatchObject({ phase: 'ready', ownerId: null, expectedWins: 0, lastSkillDamage: 0 });
   encounter.setFighter(hero);
   expect(read()).toMatchObject({ phase: 'ready', playerHp: 2257, enemyHp: 610 });
-  encounter.setFighter({ ...hero, job: 'druid', id: 'druid' });
+});
+
+it.each(HARBOR_JOBS)('lets a %s claim the first victory and reenter as the same equipped fighter', job => {
+  const { encounter, world, read, hero } = setup();
+  const fresh = { ...hero, id: job, job };
+  encounter.setFighter(fresh);
+  const firstHealth = read().maxHp;
   encounter.challenge();
-  expect(read()).toMatchObject({ phase: 'ready', job: null });
+  expect(read()).toMatchObject({ phase: 'fighting', job, ownerId: job, enemyHp: 610 });
+  let firstHit = 0;
+  for (let tick = 0; tick < 6000 && encounter.phase === 'fighting'; tick++) {
+    encounter.attack();
+    encounter.tick(0.01);
+    if (!firstHit) firstHit = read().lastSkillDamage;
+  }
+  expect(read()).toMatchObject({ phase: 'victory', enemyHp: 0, expectedWins: 0 });
+  expect(firstHit).toBeGreaterThan(0);
+  expect(world.animate).toHaveBeenCalledWith({ type: 'victory' }, job);
+  expect(read().lastPetDamage > 0).toBe(job === 'necromancer');
+  encounter.setFighter(null);
+  encounter.setFighter({ ...fresh, wins: 1, ringEquipped: true });
+  expect(read()).toMatchObject({ phase: 'ready', ownerId: job, expectedWins: 1, enemyHp: 610 });
+  expect(read().maxHp).toBeGreaterThan(firstHealth);
+  encounter.challenge();
+  encounter.attack();
+  for (let tick = 0; tick < 200 && !read().lastSkillDamage; tick++) encounter.tick(0.01);
+  expect(read().lastSkillDamage).toBeGreaterThan(firstHit);
 });

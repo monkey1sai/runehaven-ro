@@ -7,7 +7,7 @@
 | `stage.blend` | 石灰岩鋪面、藍石鑲邊、岸牆、港燈、旗幟、碼頭、帆船、燈塔與遠島。石材、雪松、布料和潮水各有內嵌色彩與法線貼圖。 |
 | `heroes.blend` | 五職建角、持具與動作，各職獨立匯出至 `heroes/`。 |
 | `creatures.blend` | 骷髏隨從與荊背獸，各自保留可編輯骨架，分別匯出至 `creatures/minion.glb` 和 `creatures/enemy.glb`。 |
-| `mill-effects.blend` | 磨坊戰鬥使用的斧刃弧光、骨矛、衝頂警示圈及左手荊棘指環，分別匯出至 `effects/`。四份 [來源記錄](../../../src/data/world/harbor-mill-effects.ts) 標明各自集合、GLB 與節點。 |
+| `mill-effects.blend` | 磨坊五職的斧刃弧光、聖擊、穿刺、骨矛、自然之怒，以及衝頂警示圈和荊棘指環，分別匯出至 `effects/`。七份[來源記錄](../../../src/data/world/harbor-mill-effects.ts)標明各自集合、GLB 與節點。 |
 | `traveler.blend` | 早期練習庭用的旅人，保留臉部、兜帽、繡邊斗篷、皮靴、背卷與指南針。 |
 | `dummy.blend` | 訓練木人的本地衍生母檔，保留靶布、原始圖集與樞紐，加上木紋、皮革、繩結與接縫。 |
 | `sky.blend` | 360° 晨空，內嵌原創 3072 × 768 晨雲貼圖，使用不受場景光源影響的材質。 |

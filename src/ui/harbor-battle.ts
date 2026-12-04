@@ -1,10 +1,11 @@
 import type { HarborBattleView } from '../scenes/harbor/actors';
+import { MILL_ATTACKS } from '../data/world/mill-attacks';
 import { harborProgress, type HarborCharacter } from '../scenes/harbor/character-profile';
 
 const copy = {
   zh: {
-    title: '磨坊遭遇', walk: '前往水車磨坊', challenge: '挑戰荊背獸', cleave: '揮斧',
-    spear: '骨矛', retreat: '撤退', claim: '領取獎勵', retry: '重試領獎',
+    title: '磨坊遭遇', walk: '前往水車磨坊', challenge: '挑戰荊背獸',
+    retreat: '撤退', claim: '領取獎勵', retry: '重試領獎',
     gear: '打開裝備', back: '回練習庭準備再戰', recover: '回練習庭休整',
     enemy: '荊背獸', hp: '生命', level: '探索等級', xp: '經驗', wins: '勝場',
     damage: '技能命中', pet: '骷髏命中', received: '受到傷害', dodged: '已避開衝頂',
@@ -20,8 +21,8 @@ const copy = {
     retreated: '已撤退。回練習庭重新出發。',
   },
   en: {
-    title: 'Mill encounter', walk: 'Walk to the watermill', challenge: 'Challenge Briarback', cleave: 'Cleave',
-    spear: 'Bone Spear', retreat: 'Retreat', claim: 'Claim rewards', retry: 'Retry claim',
+    title: 'Mill encounter', walk: 'Walk to the watermill', challenge: 'Challenge Briarback',
+    retreat: 'Retreat', claim: 'Claim rewards', retry: 'Retry claim',
     gear: 'Open equipment', back: 'Return to yard for a rematch', recover: 'Recover in the yard',
     enemy: 'Briarback', hp: 'HP', level: 'Exploration level', xp: 'XP', wins: 'Wins',
     damage: 'Skill hit', pet: 'Skeleton hit', received: 'Damage taken', dodged: 'Dodged the charge',
@@ -114,7 +115,7 @@ export function wireHarborBattle(actions: {
     skill.disabled = busy || !view.inRange || view.cooldownMs > 0 || view.castMs > 0;
     setText(walk, t.walk);
     setText(challenge, t.challenge);
-    setText(skillName, view.job === 'barbarian' ? t.cleave : t.spear);
+    setText(skillName, MILL_ATTACKS[hero.job].name[language]);
     setText(retreat, t.retreat);
     setText(claim, claimFailed ? t.retry : t.claim);
     setText(gear, t.gear);
