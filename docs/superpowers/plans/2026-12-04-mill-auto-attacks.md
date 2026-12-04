@@ -20,7 +20,7 @@
 
 ## 工作與驗證
 
-- [ ] **規則**。在 `mill-combat.ts` 擴充 `millCombatStats` 與 `createMillCombat`。輸出 `basicRange/basicIntervalMs/basicWindupMs/basicDamage`；快照提供 `basicRemainingMs/basicWinding`；事件 `basic-start` 攜帶 `windupMs`、`basic-hit` 攜帶 `amount`、`basic-miss`。獨立週期與射程檢查；用 `tests/harbor-mill-combat.test.ts` 驗五職、1592/1464 ms、極端值、技能取代及終局。
-- [ ] **輸入、追擊與呈現**。`scene.ts` 合併按鈕及點怪的追擊意圖，`mill-encounter.ts` 區分技能與普攻距離，`actors.ts`、`mill-effects.ts` 負責動作、音效和遠程投射。測試接近時才交戰、保留手動走位、離開視窗與渲染事件。
-- [ ] **操作列與裝備**。`index.html`、`src/ui/harbor*.ts` 與樣式顯示普攻進度及快捷鍵 1，裝備候選用 `millCombatStats` 比較週期與有效 AGI。將受擊演示限於預覽，檢查窄畫面與雙語標籤。
-- [ ] **整合**。跑 `npm test`、`npm run build`，獨立審查，再從正式入口檢查五職普攻、走位、鍵鼠技能、換裝及重開再戰，逐項記錄觀測。
+- [x] **規則**。在 `mill-combat.ts` 擴充 `millCombatStats` 與 `createMillCombat`。輸出 `basicRange/basicIntervalMs/basicWindupMs/basicDamage`；快照提供 `basicRemainingMs/basicWinding`；事件 `basic-start` 攜帶 `windupMs`、`basic-hit` 攜帶 `amount`、`basic-miss`。獨立週期與射程檢查；用 `tests/harbor-mill-combat.test.ts` 驗五職、1592/1464 ms、極端值、技能取代及終局。
+- [x] **輸入、追擊與呈現**。`scene.ts` 合併按鈕及點怪的追擊意圖，`mill-encounter.ts` 區分技能與普攻距離，`actors.ts`、`mill-effects.ts` 負責動作、音效和遠程投射。測試接近時才交戰、保留手動走位、離開視窗與渲染事件。
+- [x] **操作列與裝備**。`index.html`、`src/ui/harbor*.ts` 與樣式顯示普攻進度及快捷鍵 1，裝備候選用 `millCombatStats` 比較週期與有效 AGI。將受擊演示限於預覽，檢查窄畫面與雙語標籤。
+- [x] **整合**。跑 `npm test`、`npm run build`，獨立審查，再從正式入口檢查五職普攻、走位、鍵鼠技能、換裝及重開再戰，逐項記錄觀測。

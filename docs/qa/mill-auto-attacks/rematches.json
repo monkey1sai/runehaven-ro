@@ -1,0 +1,77 @@
+{
+  "assassin": {
+    "source": "mouse-rematch-assassin-visual-1796380516092.json",
+    "start": 610,
+    "basic_hit_hp": [
+      602,
+      594,
+      586
+    ],
+    "interval_ms": [
+      1284.2,
+      1281.6
+    ],
+    "reward": "探索等級 2 · 經驗 200 · 勝場 2",
+    "console_messages": []
+  },
+  "barbarian": {
+    "source": "mouse-rematch-barbarian-visual-1796380605523.json",
+    "start": 610,
+    "basic_hit_hp": [
+      601,
+      592,
+      583
+    ],
+    "interval_ms": [
+      1466.7,
+      1468.8
+    ],
+    "reward": "探索等級 2 · 經驗 200 · 勝場 2",
+    "console_messages": []
+  },
+  "druid": {
+    "source": "mouse-rematch-druid-visual-1796380574858.json",
+    "start": 610,
+    "basic_hit_hp": [
+      600,
+      590,
+      580
+    ],
+    "interval_ms": [
+      1647.3,
+      1633
+    ],
+    "reward": "探索等級 2 · 經驗 200 · 勝場 2",
+    "console_messages": []
+  },
+  "necromancer": {
+    "source": "mouse-rematch-necromancer-visual-1796380544860.json",
+    "start": 610,
+    "basic_hit_hp": [
+      600,
+      590,
+      580
+    ],
+    "interval_ms": [
+      1831.7,
+      1816.9
+    ],
+    "reward": "探索等級 2 · 經驗 200 · 勝場 2",
+    "console_messages": []
+  },
+  "paladin": {
+    "source": "mouse-rematch-paladin-visual-1796380485822.json",
+    "start": 610,
+    "basic_hit_hp": [
+      601,
+      592,
+      583
+    ],
+    "interval_ms": [
+      1650.1,
+      1650.3
+    ],
+    "reward": "探索等級 2 · 經驗 200 · 勝場 2",
+    "console_messages": []
+  }
+}

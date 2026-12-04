@@ -1,0 +1,372 @@
+[
+  {
+    "job": "assassin",
+    "gear": "alternate",
+    "source": "case-assassin-alternate-1796380122471.json",
+    "equipment": [
+      "赤紋彎刃 · 已裝備 · 有效 AGI 21 · 1.284 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 602,
+        "readout": "普攻命中 8",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 594,
+        "readout": "普攻命中 8",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 586,
+        "readout": "普攻命中 8 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1285.1,
+      1281.3
+    ],
+    "skill_input": "click",
+    "skill_hit_feedback": "普攻命中 8 · 技能命中 135 · 受到傷害 360",
+    "skill_hit_enemy_hp": 451,
+    "reward": "探索等級 2 · 經驗 100 · 勝場 1",
+    "console_messages": []
+  },
+  {
+    "job": "assassin",
+    "gear": "primary",
+    "source": "case-assassin-primary-1796380091991.json",
+    "equipment": [
+      "暗潮短匕 · 已裝備 · 有效 AGI 1 · 1.396 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 602,
+        "readout": "普攻命中 8",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 594,
+        "readout": "普攻命中 8",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 586,
+        "readout": "普攻命中 8 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1399.6,
+      1396.7
+    ],
+    "skill_input": "press",
+    "skill_hit_feedback": "普攻命中 8 · 技能命中 135 · 受到傷害 360",
+    "skill_hit_enemy_hp": 451,
+    "reward": null,
+    "console_messages": []
+  },
+  {
+    "job": "barbarian",
+    "gear": "alternate",
+    "source": "case-barbarian-alternate-1796380008695.json",
+    "equipment": [
+      "餘燼破斧 · 已裝備 · 有效 AGI 21 · 1.464 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 601,
+        "readout": "普攻命中 9",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 592,
+        "readout": "普攻命中 9",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 583,
+        "readout": "普攻命中 9 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1466.5,
+      1466.8
+    ],
+    "skill_input": "click",
+    "skill_hit_feedback": "普攻命中 9 · 技能命中 135 · 受到傷害 360",
+    "skill_hit_enemy_hp": 448,
+    "reward": "探索等級 2 · 經驗 100 · 勝場 1",
+    "console_messages": []
+  },
+  {
+    "job": "barbarian",
+    "gear": "primary",
+    "source": "case-barbarian-primary-1796379950966.json",
+    "equipment": [
+      "鐵脊戰斧 · 已裝備 · 有效 AGI 1 · 1.592 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 601,
+        "readout": "普攻命中 9",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 592,
+        "readout": "普攻命中 9",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 583,
+        "readout": "普攻命中 9 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1541.7,
+      1595.3
+    ],
+    "skill_input": "press",
+    "skill_hit_feedback": "Auto hit 9 · Skill hit 135 · Damage taken 360",
+    "skill_hit_enemy_hp": 448,
+    "reward": null,
+    "console_messages": []
+  },
+  {
+    "job": "druid",
+    "gear": "alternate",
+    "source": "case-druid-alternate-1796380219107.json",
+    "equipment": [
+      "萌芽長杖 · 已裝備 · 有效 AGI 21 · 1.648 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 600,
+        "readout": "普攻命中 10",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 590,
+        "readout": "普攻命中 10",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 580,
+        "readout": "普攻命中 10 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1650.9,
+      1648.6
+    ],
+    "skill_input": "click",
+    "skill_hit_feedback": "普攻命中 10 · 技能命中 209 · 受到傷害 360",
+    "skill_hit_enemy_hp": 371,
+    "reward": "探索等級 2 · 經驗 100 · 勝場 1",
+    "console_messages": []
+  },
+  {
+    "job": "druid",
+    "gear": "primary",
+    "source": "case-druid-primary-1796380189076.json",
+    "equipment": [
+      "山梣枝杖 · 已裝備 · 有效 AGI 1 · 1.792 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 600,
+        "readout": "普攻命中 10",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 590,
+        "readout": "普攻命中 10",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 580,
+        "readout": "普攻命中 10 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1782.4,
+      1786.7
+    ],
+    "skill_input": "press",
+    "skill_hit_feedback": "普攻命中 10 · 技能命中 209 · 受到傷害 360",
+    "skill_hit_enemy_hp": 371,
+    "reward": null,
+    "console_messages": []
+  },
+  {
+    "job": "necromancer",
+    "gear": "alternate",
+    "source": "case-necromancer-alternate-1796380170354.json",
+    "equipment": [
+      "魂燈法杖 · 已裝備 · 有效 AGI 21 · 1.832 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 600,
+        "readout": "普攻命中 10",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 590,
+        "readout": "普攻命中 10",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 580,
+        "readout": "普攻命中 10 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1853.8,
+      1811.9
+    ],
+    "skill_input": "click",
+    "skill_hit_feedback": "普攻命中 10 · 技能命中 209 · 受到傷害 360",
+    "skill_hit_enemy_hp": 371,
+    "reward": "探索等級 2 · 經驗 100 · 勝場 1",
+    "console_messages": []
+  },
+  {
+    "job": "necromancer",
+    "gear": "primary",
+    "source": "case-necromancer-primary-1796380141557.json",
+    "equipment": [
+      "霜骨法杖 · 已裝備 · 有效 AGI 1 · 1.992 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 600,
+        "readout": "普攻命中 10",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 590,
+        "readout": "普攻命中 10",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 580,
+        "readout": "普攻命中 10 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1999.3,
+      1990.9
+    ],
+    "skill_input": "press",
+    "skill_hit_feedback": "普攻命中 10 · 技能命中 209 · 受到傷害 360",
+    "skill_hit_enemy_hp": 371,
+    "reward": null,
+    "console_messages": []
+  },
+  {
+    "job": "paladin",
+    "gear": "alternate",
+    "source": "case-paladin-alternate-1796380073590.json",
+    "equipment": [
+      "晨光權槌 · 已裝備 · 有效 AGI 21 · 1.648 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 601,
+        "readout": "普攻命中 9",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 592,
+        "readout": "普攻命中 9",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 583,
+        "readout": "普攻命中 9 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1646,
+      1650.8
+    ],
+    "skill_input": "click",
+    "skill_hit_feedback": "普攻命中 9 · 技能命中 166 · 受到傷害 360",
+    "skill_hit_enemy_hp": 417,
+    "reward": "探索等級 2 · 經驗 100 · 勝場 1",
+    "console_messages": []
+  },
+  {
+    "job": "paladin",
+    "gear": "primary",
+    "source": "case-paladin-primary-1796380042239.json",
+    "equipment": [
+      "港衛長劍 · 已裝備 · 有效 AGI 1 · 1.792 秒／擊"
+    ],
+    "visible_basic_hits": [
+      {
+        "enemy_hp": 601,
+        "readout": "普攻命中 9",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 592,
+        "readout": "普攻命中 9",
+        "focused": true,
+        "visibility": "visible"
+      },
+      {
+        "enemy_hp": 583,
+        "readout": "普攻命中 9 · 受到傷害 360",
+        "focused": true,
+        "visibility": "visible"
+      }
+    ],
+    "observed_intervals_ms": [
+      1783.4,
+      1810.5
+    ],
+    "skill_input": "press",
+    "skill_hit_feedback": "普攻命中 9 · 技能命中 166 · 受到傷害 360",
+    "skill_hit_enemy_hp": 417,
+    "reward": null,
+    "console_messages": []
+  }
+]
