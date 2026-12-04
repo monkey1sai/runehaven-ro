@@ -128,25 +128,82 @@ def briar_band():
         thorn.rotation_euler.z = side * radians(26)
 
 
+def holy_strike():
+    sunlight = glow("Holy strike saffron aura", (1, 0.66, 0.15), 0.82, 0.50)
+    core = glow("Holy strike white-gold edge", (1, 0.95, 0.52), 1.60, 0.96)
+    # The overhead cut drops into a luminous seal at the forward point of contact.
+    for name, mat, width in (("Holy_Arc", sunlight, 0.22), ("Holy_Edge", core, 0.054)):
+        strip(name, mat, [((-width * spread, y, z), (width * spread, y, z))
+                         for y, z, spread in ((-0.14, 0.69, .07), (-0.39, 0.61, .28),
+                                              (-0.69, 0.43, .67), (-0.91, 0.20, 1.0),
+                                              (-1.08, -0.10, .72), (-1.30, -0.22, .04))])
+    pairs = []
+    for step in range(41):
+        angle = step * pi / 20
+        pairs.append(tuple((radius * sin(angle), -1.02 + radius * cos(angle), -0.235)
+                           for radius in (0.23, 0.28)))
+    strip("Holy_Seal", sunlight, pairs)
+
+
+def pierce():
+    veil = glow("Pierce amethyst trail", (0.62, 0.095, 0.43), 0.76, 0.52)
+    edge = glow("Pierce pale steel", (0.88, 0.78, 1), 0.97, 0.94)
+    for side, end in ((-1, 1.28), (1, 1.17)):
+        suffix = "L" if side < 0 else "R"
+        for label, mat, width in (("Trail", veil, 0.095), ("Edge", edge, 0.025)):
+            pairs = []
+            for i in range(17):
+                t = i / 16
+                x = side * (0.32 * (1 - t) + 0.043)
+                y = -0.20 - (end - 0.20) * t
+                z = side * 0.09 + 0.04 * (1 - t)
+                radius = max(0.004, width * sin(pi * t) * (0.5 + t))
+                pairs.append(((x - radius, y, z - radius * 0.45), (x + radius, y, z + radius * 0.45)))
+            strip(f"Pierce_{label}_{suffix}", mat, pairs)
+
+
+def wrath():
+    green = glow("Wrath leaf mantle", (0.15, 0.78, 0.12), 0.76, 0.55)
+    seed = glow("Wrath bright thorn", (0.61, 0.90, 0.14), 1.16)
+    husk = glow("Wrath greenseed husk", (0.073, 0.28, 0.026), 0.39)
+    shape("Wrath_Seed", bpy.ops.mesh.primitive_ico_sphere_add, husk,
+          (0, -0.18, 0), (0.108, 0.195, 0.086), subdivisions=2)
+    mesh("Wrath_Thorn", [(0, -0.46, 0), (-0.039, -0.31, 0), (0, -0.31, 0.034),
+                        (0.039, -0.31, 0), (0, -0.31, -0.034)],
+         [(0, 1, 2), (0, 2, 3), (0, 3, 4), (0, 4, 1), (1, 4, 3, 2)], [seed])
+    for side in (-1, 1):
+        strip("Wrath_Leaf_L" if side < 0 else "Wrath_Leaf_R", green,
+              [((side * x, y, z), (side * (x - width), y, z + width * 0.65))
+               for x, y, z, width in ((0.095, 0.35, -0.004, 0.002), (0.19, 0.18, -0.025, 0.049),
+                                      (0.18, -0.03, 0.036, 0.080), (0.132, -0.20, 0.075, 0.062),
+                                      (0.036, -0.33, 0.02, 0.005))])
+
+
+def arrange_master(roots):
+    positions = [(-2.75, 0), (-0.90, 0), (0.85, 0), (2.65, 0),
+                 (-1.85, 2.15), (0.12, 2.15), (2.05, 2.15)]
+    for root, (x, y) in zip(roots, positions, strict=True):
+        root.location.x = x
+        root.location.y = y
+
+
 def preview(path, roots):
     scene = bpy.context.scene
     scene.world = bpy.data.worlds.new("Dawn-gray surround")
     scene.world.color = (0.16, 0.20, 0.25)
-    for root, offset in zip(roots, (-2.75, -0.90, 0.85, 2.65), strict=True):
-        root.location.x = offset
-    roots[-1].scale = (7, 7, 7)
+    roots[3].scale = (7, 7, 7)
     stage = material("Studio ground", (0.16, 0.141, 0.114), 0.88)
     shape("Studio backdrop", bpy.ops.mesh.primitive_plane_add, stage, (0, 0, -0.13), (200, 200, 1))
     bpy.ops.object.camera_add(location=(0, -7, 8))
     scene.camera = bpy.context.object
-    scene.camera.rotation_euler = (Vector((0, 0, 0)) - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
+    scene.camera.rotation_euler = (Vector((0, 0.70, 0)) - scene.camera.location).to_track_quat("-Z", "Y").to_euler()
     scene.camera.data.type = "ORTHO"
     scene.camera.data.ortho_scale = 7.1
     bpy.ops.object.light_add(type="AREA", location=(0, -1, 4))
     bpy.context.object.data.energy = 550
     bpy.context.object.data.size = 6
     scene.render.resolution_x = 1120
-    scene.render.resolution_y = 440
+    scene.render.resolution_y = 650
     scene.render.resolution_percentage = 100
     scene.render.filepath = str(path.resolve())
     bpy.ops.render.render(write_still=True)
@@ -164,6 +221,9 @@ def main():
         ("bone-spear", "FX_Bone_Spear", bone_spear),
         ("ground-warning", "FX_Ground_Warning", ground_warning),
         ("briar-band", "Briar_Band", briar_band),
+        ("holy-strike", "FX_Holy_Strike", holy_strike),
+        ("pierce", "FX_Pierce", pierce),
+        ("wrath", "FX_Wrath", wrath),
     )
     roots = []
     for filename, root_name, build in spec:
@@ -186,8 +246,7 @@ def main():
         bpy.ops.export_scene.gltf(filepath=str(output / (filename + ".glb")),
                                   export_format="GLB", use_selection=True, export_yup=True,
                                   export_animations=False)
-    for root, offset in zip(roots, (-2.75, -0.90, 0.85, 2.65), strict=True):
-        root.location.x = offset
+    arrange_master(roots)
     bpy.ops.object.select_all(action="DESELECT")
     bpy.context.preferences.filepaths.save_version = 0
     bpy.ops.wm.save_as_mainfile(filepath=str(SOURCE / "mill-effects.blend"), compress=True)

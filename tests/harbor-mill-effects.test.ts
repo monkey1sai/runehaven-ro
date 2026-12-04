@@ -58,6 +58,23 @@ describe('harbor mill art', () => {
         expect(bounds('Briar_Circlet').maximumWorld.x).toBeCloseTo(0.0415, 4);
         expect(bounds('Briar_Emerald').minimumWorld.z).toBeGreaterThan(0.035);
       }
+      if (effect === 'holyStrike') {
+        expect(bounds('Holy_Edge').maximumWorld.z).toBeCloseTo(1.30, 4);
+        expect(bounds('Holy_Edge').maximumWorld.y).toBeGreaterThan(0.6);
+        expect(bounds('Holy_Seal').maximumWorld.y).toBeLessThan(-0.2);
+        expect(byName('Holy_Arc').material!.needAlphaBlending()).toBe(true);
+      }
+      if (effect === 'pierce') {
+        expect(bounds('Pierce_Edge_L').maximumWorld.z).toBeCloseTo(1.28, 4);
+        expect(bounds('Pierce_Edge_R').maximumWorld.z).toBeCloseTo(1.17, 4);
+        expect(bounds('Pierce_Edge_L').centerWorld.x * bounds('Pierce_Edge_R').centerWorld.x).toBeLessThan(0);
+        expect(byName('Pierce_Trail_L').material!.needAlphaBlending()).toBe(true);
+      }
+      if (effect === 'wrath') {
+        expect(bounds('Wrath_Thorn').maximumWorld.z).toBeCloseTo(0.46, 4);
+        expect(bounds('Wrath_Leaf_L').minimumWorld.z).toBeCloseTo(-0.35, 4);
+        expect(byName('Wrath_Leaf_L').material!.needAlphaBlending()).toBe(true);
+      }
     } finally {
       engine.dispose();
     }
