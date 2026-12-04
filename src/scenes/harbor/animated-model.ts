@@ -10,6 +10,7 @@ export interface HarborModel {
   equip(gear: 'primary' | 'alternate'): void;
   move(walking: boolean): void;
   act(action: 'Action' | 'Hit', speed?: number): void;
+  cancelAction(): void;
   setVisible(visible: boolean): void;
   dispose(): void;
 }
@@ -77,8 +78,8 @@ export async function loadAnimatedModel(
     let current: Clip | undefined;
     let gear: 'primary' | 'alternate' | undefined;
     const redrawShadows = () => shadows.getShadowMap()?.resetRefreshCounter();
-    const play = (clip: Clip, speed = 1) => {
-      if (disposed || !visible || current === clip) return;
+    const play = (clip: Clip, speed = 1, replay = false) => {
+      if (disposed || !visible || (current === clip && !replay)) return;
       if (current) clips.get(current)?.stop(true);
       current = clip;
       clips.get(clip)?.start(clip === 'Idle' || clip === 'Run', speed);
@@ -116,7 +117,8 @@ export async function loadAnimatedModel(
         walking = isWalking;
         if (current !== 'Action' && current !== 'Hit') playLocomotion();
       },
-      act: play,
+      act(action, speed) { play(action, speed, action === 'Action'); },
+      cancelAction() { if (current === 'Action') playLocomotion(); },
       setVisible(value) {
         if (disposed || visible === value) return;
         visible = value;

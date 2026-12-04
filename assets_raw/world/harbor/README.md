@@ -5,7 +5,8 @@
 | 母檔 | 遊戲中的內容 |
 | --- | --- |
 | `stage.blend` | 石灰岩鋪面、藍石鑲邊、岸牆、港燈、旗幟、碼頭、帆船、燈塔與遠島。石材、雪松、布料和潮水各有內嵌色彩與法線貼圖。 |
-| `heroes.blend` | 五職建角、持具與動作，各職獨立匯出至 `heroes/`。 |
+| `heroes.blend` | 五職的既有建角模型、持具與動作，原模型各自匯出至 `heroes/`。 |
+| `pilot/barbarian/barbarian-game.blend` | 野蠻人試點的蒙皮模型、兩把戰斧與四段動作，自 `Root_Hero` 匯出至 `heroes/barbarian-tripo.glb`，供試點分支的建角和戰鬥共用。 |
 | `creatures.blend` | 骷髏隨從與荊背獸，各自保留可編輯骨架，分別匯出至 `creatures/minion.glb` 和 `creatures/enemy.glb`。 |
 | `mill-effects.blend` | 磨坊五職的斧刃弧光、聖擊、穿刺、骨矛、自然之怒，以及衝頂警示圈和荊棘指環，分別匯出至 `effects/`。七份[來源記錄](../../../src/data/world/harbor-mill-effects.ts)標明各自集合、GLB 與節點。 |
 | `traveler.blend` | 早期練習庭用的旅人，保留臉部、兜帽、繡邊斗篷、皮靴、背卷與指南針。 |
@@ -40,6 +41,7 @@ blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python to
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/asset_pipeline/build_harbor_route_landmarks.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/asset_pipeline/build_harbor_world_blockout.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/asset_pipeline/build_harbor_heroes.py
+blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/asset_pipeline/build_harbor_barbarian.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/asset_pipeline/build_harbor_creatures.py
 blender -b --factory-startup --disable-autoexec --python-exit-code 1 --python tools/asset_pipeline/build_harbor_mill_effects.py
 ```

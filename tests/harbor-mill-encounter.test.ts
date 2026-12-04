@@ -48,6 +48,59 @@ it('forgets an unfinished fight when its owning tab or character releases contro
   expect(read()).toMatchObject({ phase: 'ready', playerHp: 2257, enemyHp: 610 });
 });
 
+it('starts the encounter at weapon range and keeps the same swing on repeated engagement', () => {
+  const { world, encounter, read } = setup();
+  world.player.z = 36;
+  encounter.challenge();
+  encounter.tick(0.5);
+  expect(read().phase).toBe('ready');
+  world.player.z = 42;
+  encounter.challenge();
+  encounter.tick(0.1);
+  encounter.challenge();
+  for (let i = 0; i < 70; ++i) encounter.tick(0.01);
+  expect(read().lastBasicDamage).toBeGreaterThan(0);
+  expect(read().lastSkillDamage).toBe(0);
+  expect(world.animate.mock.calls.filter(([e]) => e.type === 'basic-start')).toHaveLength(1);
+  world.player.z = 34;
+  encounter.tick(0.11);
+  expect(read()).toMatchObject({ phase: 'fighting', basicInRange: false });
+});
+
+it.each(HARBOR_JOBS)('refreshes %s swing speed after changing only its weapon', job => {
+  const { encounter, read, hero } = setup();
+  const fighter = { ...hero, id: job, job };
+  encounter.setFighter(fighter);
+  const before = read().basicIntervalMs;
+  encounter.setFighter({ ...fighter, gear: 'alternate' });
+  expect(read().basicIntervalMs).toBeLessThan(before);
+  expect(read().basicIntervalMs).toBeGreaterThanOrEqual(800);
+  if (job === 'barbarian') expect([before, read().basicIntervalMs]).toEqual([1592, 1464]);
+});
+
+it.each(HARBOR_JOBS)('matches the %s HUD weapon interval to three unassisted impacts with either weapon', job => {
+  for (const gear of ['primary', 'alternate'] as const) {
+    const { encounter, world, read, hero } = setup();
+    let time = 0;
+    const impacts: number[] = [];
+    world.animate.mockImplementation(event => {
+      if (event.type === 'basic-hit') impacts.push(time);
+    });
+    encounter.setFighter({ ...hero, id: job, job, gear });
+    encounter.challenge();
+    const interval = read().basicIntervalMs;
+    while (impacts.length < 3 && time < 6500) {
+      time += 4;
+      encounter.tick(0.004);
+    }
+    expect(impacts).toHaveLength(3);
+    expect(Math.abs(impacts[1] - impacts[0] - interval)).toBeLessThanOrEqual(4);
+    expect(Math.abs(impacts[2] - impacts[1] - interval)).toBeLessThanOrEqual(4);
+    expect(read().lastSkillDamage).toBe(0);
+    expect(read().lastPetDamage).toBe(0);
+  }
+});
+
 it.each(HARBOR_JOBS)('lets a %s claim the first victory and reenter as the same equipped fighter', job => {
   const { encounter, world, read, hero } = setup();
   const fresh = { ...hero, id: job, job };

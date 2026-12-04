@@ -48,7 +48,7 @@
                 <span></span><small></small>
               </button>
               <p id="ring-effect" aria-live="polite"></p>
-              <button type="button" class="character-choice" id="ring-upgrade" disabled></button>
+              <button type="button" class="character-choice" id="ring-upgrade" aria-disabled="true"></button>
             </div>
           </div>
         </aside>
@@ -64,10 +64,16 @@
             <span id="mill-enemy-label"></span>
             <meter id="mill-enemy-hp" aria-labelledby="mill-enemy-label" min="0" max="1" value="0"></meter>
           </div>
+          <div class="mill-auto" id="mill-auto" hidden>
+            <div class="mill-auto-label"><strong id="mill-auto-title">自動普攻</strong><span id="mill-auto-state"></span></div>
+            <progress id="mill-auto-progress" aria-labelledby="mill-auto-title" max="1" value="0"></progress>
+          </div>
           <div class="mill-actions">
             <button type="button" id="mill-walk">前往水車磨坊</button>
             <button type="button" id="mill-challenge" hidden>挑戰荊背獸</button>
-            <button type="button" id="mill-skill" aria-keyshortcuts="1" hidden><kbd aria-hidden="true">1</kbd> <span></span></button>
+            <button type="button" id="mill-skill" aria-keyshortcuts="1" aria-labelledby="mill-skill-name" aria-describedby="mill-timing" hidden>
+              <kbd aria-hidden="true">1</kbd><span id="mill-skill-name"></span><small id="mill-timing"></small>
+            </button>
             <button type="button" id="mill-retreat" hidden>撤退</button>
             <button type="button" id="mill-claim" hidden>領取獎勵</button>
             <button type="button" id="mill-equip" hidden>打開裝備</button>
@@ -75,14 +81,13 @@
           </div>
           <p id="mill-hits" hidden></p>
           <p id="mill-message" role="status" hidden></p>
-          <p id="mill-timing" hidden></p>
         </section>
         <output id="status" data-mode="loading" aria-live="polite">正在進入練習庭…</output>
-        <p id="controls"><kbd>WASD</kbd> 移動 <span>·</span> 點地面前往 <span>·</span> 點木人選取</p>
+        <p id="controls"><kbd>WASD</kbd> 移動 <span>·</span> 點地前往 <span>·</span> <kbd>Q</kbd> <kbd>E</kbd> 或右拖轉視角 <span>·</span> 滾輪縮放</p>
         <p id="preview-controls" hidden><kbd>Q</kbd> <kbd>E</kbd> <span>或在畫面上右拖旋轉角色</span></p>
         <div class="character-practice" id="character-practice" hidden>
-          <button type="button" id="practice-action" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd> <span>練習動作</span></button>
-          <button type="button" id="practice-hit" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd> <span>練習受擊</span></button>
+          <button type="button" id="practice-action"><span>練習動作</span></button>
+          <button type="button" id="practice-hit"><span>練習受擊</span></button>
         </div>
         <a id="scale-map" href="./world-blockout.html">全境路線白盒</a>
         <a id="legacy" href="./foundation.html">舊版研究場</a>

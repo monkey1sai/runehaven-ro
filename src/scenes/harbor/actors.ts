@@ -29,7 +29,7 @@ export interface HarborActors {
 export const fittingRoom = { x: 2.5, z: -2 };
 
 export async function createHarborActors(scene: Scene, player: TransformNode, shadows: ShadowGenerator,
-  cancelMovement: () => void, walkTo: (target: GroundPoint) => void) {
+  cancelMovement: () => void, walkTo: (target: GroundPoint) => void, beginPursuit: () => void) {
   const stand = new TransformNode('character fitting', scene);
   stand.position.set(fittingRoom.x, 0, fittingRoom.z);
   stand.rotation.y = Math.PI - 0.16;
@@ -51,10 +51,10 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
   let previewing = false;
   let panelOpen = true;
   let enemyHeading = 1;
-  let enemyRest = 0;
   let companionPlanIn = 0;
   let winding = false;
   let casting = false;
+  let basicWinding = false;
   let companionPath: GroundPoint[] = [];
   const library = new Map<HarborJob, Promise<HarborModel>>();
 
@@ -68,13 +68,24 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
     companion.move(false);
   }
 
+  function faceEnemy() {
+    player.rotation.y = Math.atan2(enemyMount.position.x - player.position.x, enemyMount.position.z - player.position.z);
+  }
+
+  function cancelBasic() {
+    if (!basicWinding) return;
+    basicWinding = false;
+    current?.cancelAction();
+    effects.clearBasic();
+  }
+
   const battle = createMillEncounter({
     player: player.position, enemy: enemyMount.position, companion: companionMount.position,
-    panelOpen: () => panelOpen || previewing, walkTo, cancelWalk: cancelMovement, rest,
+    panelOpen: () => panelOpen || previewing, walkTo, rest,
     resetEnemy() {
+      cancelBasic();
       effects.clear();
       winding = casting = false;
-      enemyRest = 0;
       enemyHeading = 1;
       enemyMount.position.set(millPatrolStart.x, 0, millPatrolStart.z);
       enemy.move(false);
@@ -92,9 +103,30 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
     },
     animate(event, job) {
       switch (event.type) {
+        case 'basic-start': {
+          basicWinding = true;
+          const ranged = job === 'necromancer' || job === 'druid';
+          faceEnemy();
+          // These clips reach their contact pose at Blender frame 15 (from frame 1 at 30 fps).
+          const contactMs = ranged ? event.windupMs / 2 : event.windupMs;
+          current?.act('Action', 14_000 / (30 * contactMs));
+          if (ranged) effects.basicBolt(job, player.position, enemyMount.position, event.windupMs);
+          break;
+        }
+        case 'basic-hit':
+          basicWinding = false;
+          if (!MILL_ATTACKS[job].ranged) faceEnemy();
+          effects.landBasic(enemyMount.position);
+          if (!winding) enemy.act('Hit');
+          soundEngine.playHitNormal();
+          break;
+        case 'basic-miss':
+          cancelBasic();
+          break;
         case 'player-start':
+          cancelBasic();
           casting = true;
-          player.rotation.y = Math.atan2(enemyMount.position.x - player.position.x, enemyMount.position.z - player.position.z);
+          faceEnemy();
           current?.act('Action');
           effects.strike(job, player.position, enemyMount.position, event.windupMs);
           if (MILL_ATTACKS[job].ranged) soundEngine.playCastStart();
@@ -123,7 +155,7 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
           break;
         case 'enemy-hit':
           winding = false;
-          if (!casting) current?.act('Hit');
+          if (!casting && !basicWinding) current?.act('Hit');
           soundEngine.playHitNormal();
           effects.clearWarning();
           break;
@@ -139,6 +171,7 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
         case 'defeat':
         case 'retreated':
           cancelMovement();
+          cancelBasic();
           if (event.type === 'victory') effects.clearWarning();
           else effects.clear();
           enemy.move(false);
@@ -198,36 +231,22 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
     return Math.hypot(player.position.x - enemyMount.position.x, player.position.z - enemyMount.position.z);
   }
 
-  function faceOpponent() {
-    const dx = enemyMount.position.x - player.position.x;
-    const dz = enemyMount.position.z - player.position.z;
-    player.rotation.y = Math.atan2(dx, dz);
-    enemyMount.rotation.y = Math.atan2(-dx, -dz);
-    enemyRest = 1.1;
-  }
-
-  function playAction() {
+  function playPracticeAction() {
     if (!current) return;
-    if (!previewing && battle.phase === 'fighting') { battle.attack(); return; }
-    if (!previewing && battle.phase !== 'ready') return;
-    const casts = currentJob && MILL_ATTACKS[currentJob].ranged;
-    if (!previewing && enemyDistance() < (casts ? 6 : 2.8)) {
-      faceOpponent();
-      enemy.act('Hit');
-    }
+    if (!previewing && (panelOpen || battle.phase !== 'ready')) return;
     current.act('Action');
     if (companionVisible) companion.act('Action');
-    if (casts) soundEngine.playCastStart();
+    if (currentJob && MILL_ATTACKS[currentJob].ranged) soundEngine.playCastStart();
     else soundEngine.playHitNormal();
   }
 
+  function playAction() {
+    if (previewing) playPracticeAction();
+    else if (current && !panelOpen && battle.phase === 'fighting') battle.attack();
+  }
+
   function playHit() {
-    if (!current) return;
-    if (!previewing && battle.phase !== 'ready') return;
-    if (!previewing && enemyDistance() < 3) {
-      faceOpponent();
-      enemy.act('Action');
-    }
+    if (!current || !previewing) return;
     current.act('Hit');
     if (companionVisible) companion.act('Hit');
     soundEngine.playHitNormal();
@@ -258,19 +277,23 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
   }
 
   return {
-    showHero, playAction, playHit,
+    showHero, playAction, playPracticeAction, playHit,
     setFighter(hero: HarborCharacter | null) {
       saved = hero;
       battle.setFighter(hero);
       effects.wearRing(current?.root ?? null, Boolean(hero?.ringEquipped && currentJob === hero.job));
     },
-    watchBattle: battle.watchBattle, walkToMill: battle.walkToMill, challenge: battle.challenge,
+    watchBattle: battle.watchBattle, walkToMill: battle.walkToMill,
+    challenge() {
+      if (battle.supported && !panelOpen && !previewing && (battle.phase === 'ready' || battle.phase === 'fighting')) {
+        beginPursuit();
+      }
+    },
     retreatBattle: battle.retreatBattle, restartAtYard: battle.restartAtYard,
     get approachRange() { return battle.approachRange; },
     get travelAllowed() { return battle.phase === 'ready' || battle.phase === 'fighting'; },
     engageTarget() {
-      if (battle.supported && battle.phase === 'ready') battle.challenge();
-      playAction();
+      if (battle.supported && !panelOpen && !previewing && battle.phase === 'ready') battle.challenge();
     },
     step(seconds: number) {
       if (panelOpen || previewing) return;
@@ -288,8 +311,7 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
       current?.move(walking && !panelOpen && !previewing);
       if (previewing || panelOpen) return;
       if (battle.phase !== 'ready') return;
-      enemyRest = Math.max(0, enemyRest - seconds);
-      const patrol = enemyRest === 0 && enemyDistance() < 20;
+      const patrol = enemyDistance() < 20;
       enemy.move(patrol);
       if (patrol) {
         if (enemyMount.position.z >= 48) enemyHeading = -1;

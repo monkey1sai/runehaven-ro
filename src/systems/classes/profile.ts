@@ -16,10 +16,14 @@ const issued=new WeakSet<ClassProfile>();
 const keys=['str','agi','vit','int','dex','luk'] as const;
 const exact=(v:unknown,k:readonly string[]):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v)&&Object.getPrototypeOf(v)===Object.prototype&&Object.keys(v).length===k.length&&k.every(x=>Object.hasOwn(v,x));
 function freeze<T>(v:T):T {if(v&&typeof v==='object'){Object.values(v).forEach(freeze);Object.freeze(v);}return v;}
+export function classAttackIntervalMs(job:ClassJob,{agi,dex}:Pick<RoBaseStats,'agi'|'dex'>):number {
+ const delay=C.jobs[job].delay;
+ return Math.max(200,delay-Math.trunc(delay*(4*agi+dex)/1000));
+}
 /** Naked class calculation: original class rows, existing RO six-stat formulas. No equipment or implicit bonuses. */
 function derive(job:ClassJob,level:ClassLevel,s:RoBaseStats):RoDerivedStats {
- const row=C.growth.stages[level][job],delay=C.jobs[job].delay;
- const interval=Math.max(200,delay-Math.trunc(delay*(4*s.agi+s.dex)/1000));
+ const row=C.growth.stages[level][job];
+ const interval=classAttackIntervalMs(job,s);
  return {totalStats:{...s},bonusStats:{str:0,agi:0,vit:0,int:0,dex:0,luk:0},
  maxHp:Math.floor(row.hp*(1+s.vit*.01)),maxSp:Math.floor(row.sp*(1+s.int*.01)),
  statusAtk:s.str+Math.floor(s.str/10)**2+Math.floor(s.dex/5)+Math.floor(s.luk/5),

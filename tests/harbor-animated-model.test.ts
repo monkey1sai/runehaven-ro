@@ -113,6 +113,20 @@ describe('Harbor animated model', () => {
     expect(scene.animationGroups).toHaveLength(0);
   });
 
+  it('restarts a repeated action at its new speed and cancels into the requested locomotion', async () => {
+    const actor = await loadAnimatedModel(scene, actorSource(), parent, shadows);
+    const action = scene.getAnimationGroupByName('Action')!;
+    actor.act('Action', 2);
+    action.goToFrame(action.to / 2);
+    actor.move(true);
+    actor.act('Action', 3);
+    expect(action.speedRatio).toBe(3);
+    expect(action.animatables[0].masterFrame).toBe(action.from);
+    expect(scene.animationGroups.filter(group => group.isPlaying)).toEqual([action]);
+    actor.cancelAction();
+    expect(scene.animationGroups.filter(group => group.isPlaying).map(group => group.name)).toEqual(['Run']);
+  });
+
   it('releases imports that finish after the parent has been disposed', async () => {
     const pending = loadAnimatedModel(scene, actorSource(), parent, shadows, true);
     parent.dispose();

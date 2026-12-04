@@ -532,8 +532,8 @@ def attack_poses(kind):
     return [(1, {}), (9, prepare), (15, impact), (20, follow), (31, {})]
 
 
-def add_tracks(kind, joints):
-    clips = {
+def animation_clips(kind):
+    return {
         "Idle": [(1 + i*12, idle_pose(i/4)) for i in range(5)],
         "Run": [(1 + i*3, run_pose(i/8)) for i in range(9)],
         "Action": attack_poses(kind),
@@ -541,6 +541,10 @@ def add_tracks(kind, joints):
                             "thighL": (-14, 0, 0), "shinL": (-19, 0, 0)}),
                 (12, {"body": (7, -5, 4), "head": (3, -5, 0), "armR": (20, 6, 0), "armL": (22, -8, -4)}), (21, {})],
     }
+
+
+def add_tracks(kind, joints):
+    clips = animation_clips(kind)
     for role, obj in joints.items():
         data = obj.animation_data_create()
         for clip, keys in clips.items():

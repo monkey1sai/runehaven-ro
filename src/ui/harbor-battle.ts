@@ -8,10 +8,11 @@ const copy = {
     retreat: '撤退', claim: '領取獎勵', retry: '重試領獎',
     gear: '打開裝備', back: '回練習庭準備再戰', recover: '回練習庭休整',
     enemy: '荊背獸', hp: '生命', level: '探索等級', xp: '經驗', wins: '勝場',
-    damage: '技能命中', pet: '骷髏命中', received: '受到傷害', dodged: '已避開衝頂',
+    basicDamage: '普攻命中', damage: '技能命中', pet: '骷髏命中', received: '受到傷害', dodged: '已避開衝頂',
     warning: '荊背獸準備衝頂。用 WASD 或點地離開警示範圍。',
     outOfRange: '距離太遠，靠近荊背獸再出招。', missed: '未命中，出招時荊背獸已離開攻擊範圍。',
-    cast: '出招', cooldown: '冷卻',
+    auto: '自動普攻', tooFar: '目標太遠', awaitingBattle: '等候交戰', startBattle: '交戰後可施放',
+    winding: '起手中', next: '下一擊', ready: '就緒', cast: '出招', cooldown: '冷卻',
     victory: (xp: number) => `荊背獸已擊敗，可領取 ${xp} 經驗。`,
     firstVictory: (xp: number) => `荊背獸已擊敗，可領取 ${xp} 經驗與荊棘指環。`,
     claimed: (xp: number) => `已取得 ${xp} 經驗。`,
@@ -25,10 +26,11 @@ const copy = {
     retreat: 'Retreat', claim: 'Claim rewards', retry: 'Retry claim',
     gear: 'Open equipment', back: 'Return to yard for a rematch', recover: 'Recover in the yard',
     enemy: 'Briarback', hp: 'HP', level: 'Exploration level', xp: 'XP', wins: 'Wins',
-    damage: 'Skill hit', pet: 'Skeleton hit', received: 'Damage taken', dodged: 'Dodged the charge',
+    basicDamage: 'Auto hit', damage: 'Skill hit', pet: 'Skeleton hit', received: 'Damage taken', dodged: 'Dodged the charge',
     warning: 'Briarback is winding up. Use WASD or click outside the warning area.',
     outOfRange: 'Move closer to Briarback to attack.', missed: 'Briarback moved out of range before the hit.',
-    cast: 'Casting', cooldown: 'Cooldown',
+    auto: 'Auto attack', tooFar: 'Out of range', awaitingBattle: 'Awaiting combat', startBattle: 'Available in combat',
+    winding: 'Winding up', next: 'Next hit', ready: 'Ready', cast: 'Casting', cooldown: 'Cooldown',
     victory: (xp: number) => `Briarback is down. Claim ${xp} XP.`,
     firstVictory: (xp: number) => `Briarback is down. Claim ${xp} XP and the Briar Band.`,
     claimed: (xp: number) => `Received ${xp} XP.`,
@@ -56,6 +58,10 @@ export function wireHarborBattle(actions: {
   const enemy = document.getElementById('mill-enemy')!;
   const enemyLabel = document.getElementById('mill-enemy-label')!;
   const enemyMeter = document.getElementById('mill-enemy-hp') as HTMLMeterElement;
+  const auto = document.getElementById('mill-auto')!;
+  const autoTitle = document.getElementById('mill-auto-title')!;
+  const autoState = document.getElementById('mill-auto-state')!;
+  const autoProgress = document.getElementById('mill-auto-progress') as HTMLProgressElement;
   const hits = document.getElementById('mill-hits')!;
   const message = document.getElementById('mill-message')!;
   const timing = document.getElementById('mill-timing')!;
@@ -72,7 +78,7 @@ export function wireHarborBattle(actions: {
   const claim = button('mill-claim', actions.claim);
   const gear = button('mill-equip', actions.gear);
   const back = button('mill-return', actions.returnToYard);
-  const skillName = skill.querySelector('span')!;
+  const skillName = document.getElementById('mill-skill-name')!;
 
   function setText(element: HTMLElement, value: string) {
     if (element.textContent !== value) element.textContent = value;
@@ -105,14 +111,29 @@ export function wireHarborBattle(actions: {
     enemyMeter.value = view.enemyHp;
     setText(enemyLabel, `${t.enemy} ${view.enemyHp}/${view.enemyMaxHp}`);
 
+    auto.hidden = !ready && !fighting;
+    const basicInterval = view.basicIntervalMs || 1;
+    autoProgress.max = basicInterval;
+    autoProgress.value = fighting ? Math.max(0, basicInterval - view.basicRemainingMs) : 0;
+    setText(autoTitle, t.auto);
+    const nextHit = view.basicRemainingMs > 0 ? `${t.next} ${(view.basicRemainingMs / 1000).toFixed(1)}s` : '';
+    let basicStatus: string = t.awaitingBattle;
+    if (fighting) {
+      if (!view.basicInRange) basicStatus = t.tooFar;
+      else if (view.basicWinding) basicStatus = nextHit ? `${t.winding} · ${nextHit}` : t.winding;
+      else basicStatus = nextHit || t.ready;
+    }
+    setText(autoState, basicStatus);
+
     walk.hidden = !ready || view.near;
     challenge.hidden = !ready || !view.near;
-    skill.hidden = retreat.hidden = !fighting;
+    skill.hidden = !ready && !fighting;
+    retreat.hidden = !fighting;
     claim.hidden = !victory || claimed;
     gear.hidden = !claimed || (hero.ringEquipped && !canUpgradeBriarBand(hero));
     back.hidden = ready || fighting || (victory && !claimed);
     walk.disabled = challenge.disabled = retreat.disabled = claim.disabled = gear.disabled = back.disabled = busy;
-    skill.disabled = busy || !view.inRange || view.cooldownMs > 0 || view.castMs > 0;
+    skill.disabled = busy || !fighting || !view.inRange || view.cooldownMs > 0 || view.castMs > 0;
     setText(walk, t.walk);
     setText(challenge, t.challenge);
     setText(skillName, MILL_ATTACKS[hero.job].name[language]);
@@ -122,6 +143,7 @@ export function wireHarborBattle(actions: {
     setText(back, victory ? t.back : t.recover);
 
     const hitDetails = [
+      view.lastBasicDamage > 0 ? `${t.basicDamage} ${view.lastBasicDamage}` : '',
       view.lastSkillDamage > 0 ? `${t.damage} ${view.lastSkillDamage}` : '',
       view.lastPetDamage > 0 ? `${t.pet} ${view.lastPetDamage}` : '',
       view.lastEnemyDamage > 0 ? `${t.received} ${view.lastEnemyDamage}` : '',
@@ -140,13 +162,16 @@ export function wireHarborBattle(actions: {
     else if (view.phase === 'retreated') feedback = t.retreated;
     else if (fighting && view.warningMs > 0) feedback = t.warning;
     else if (fighting && view.missed) feedback = t.missed;
-    else if (fighting && !view.inRange) feedback = t.outOfRange;
     message.hidden = !feedback;
     setText(message, feedback);
 
     const counter = view.castMs > 0 ? t.cast : t.cooldown;
     const remaining = view.castMs || view.cooldownMs;
-    timing.hidden = !fighting || remaining <= 0;
-    setText(timing, remaining > 0 ? `${counter} ${(remaining / 1000).toFixed(1)}s` : '');
+    const skillStatus = [
+      remaining > 0 ? `${counter} ${(remaining / 1000).toFixed(1)}s` : '',
+      !view.inRange ? t.tooFar : '',
+    ].filter(Boolean).join(' · ');
+    setText(timing, ready ? t.startBattle : skillStatus || t.ready);
+    skill.title = fighting && !view.inRange ? t.outOfRange : '';
   };
 }

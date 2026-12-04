@@ -1,6 +1,9 @@
 import '@babylonjs/loaders/glTF';
 import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
+import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { LoadAssetContainerAsync } from '@babylonjs/core/Loading/sceneLoader';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import { Color3 } from '@babylonjs/core/Maths/math.color';
 import { Quaternion } from '@babylonjs/core/Maths/math.vector';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
@@ -29,6 +32,9 @@ type Strike = {
   windupMs: number;
   elapsedMs: number;
 };
+
+const boltColor = { necromancer: '#89c8ca', druid: '#bfcb77' };
+const boltFadeMs = 55;
 
 function opacity(meshes: readonly AbstractMesh[], value: number) {
   for (const mesh of meshes) mesh.visibility = value;
@@ -72,8 +78,34 @@ export async function loadMillEffects(scene: Scene) {
 
   const mounted = Object.fromEntries(assets.map(asset => [asset.id, mount(asset)]));
   const { warning, ring } = mounted;
+  const bolt = CreateSphere('Mill basic bolt', { diameter: 0.14, segments: 8 }, scene);
+  const boltMaterial = new StandardMaterial('Mill basic bolt glow', scene);
+  boltMaterial.disableLighting = true;
+  bolt.material = boltMaterial;
+  bolt.scaling.z = 2;
+  bolt.isPickable = false;
+  bolt.setEnabled(false);
+  let basic: Omit<Strike, 'motion'> | undefined;
   let strike: Strike | undefined;
   let disposed = false;
+  const clearBasic = () => {
+    basic = undefined;
+    bolt.setEnabled(false);
+  };
+  function updateBasic(dtMs: number) {
+    if (!basic) return;
+    basic.elapsedMs += dtMs;
+    const { elapsedMs, windupMs, from, target } = basic;
+    const launchMs = windupMs / 2;
+    if (elapsedMs < launchMs) return;
+    if (elapsedMs >= windupMs + boltFadeMs) { clearBasic(); return; }
+    const progress = Math.min(1, (elapsedMs - launchMs) / launchMs);
+    const dx = target.x - from.x, dz = target.z - from.z;
+    bolt.position.set(from.x + dx * progress, 1.18 - 0.28 * progress, from.z + dz * progress);
+    bolt.rotation.y = Math.atan2(dx, dz);
+    bolt.visibility = 1 - Math.max(0, elapsedMs - windupMs) / boltFadeMs;
+    bolt.setEnabled(true);
+  }
   const clearStrike = () => {
     if (strike) mounted[strike.motion.effect].root.setEnabled(false);
     strike = undefined;
@@ -83,6 +115,7 @@ export async function loadMillEffects(scene: Scene) {
     if (disposed) return;
     disposed = true;
     scene.onDisposeObservable.removeCallback(dispose);
+    bolt.dispose(false, true);
     for (const effect of Object.values(mounted)) effect.dispose();
   };
   scene.onDisposeObservable.addOnce(dispose);
@@ -94,7 +127,20 @@ export async function loadMillEffects(scene: Scene) {
       warning.root.setEnabled(true);
     },
     clearWarning,
+    basicBolt(job: keyof typeof boltColor, from: GroundPoint, target: GroundPoint, windupMs: number) {
+      clearBasic();
+      boltMaterial.emissiveColor = Color3.FromHexString(boltColor[job]);
+      basic = { from: { x: from.x, z: from.z }, target: { x: target.x, z: target.z }, windupMs, elapsedMs: 0 };
+    },
+    landBasic(target: GroundPoint) {
+      if (!basic) return;
+      basic.target = { x: target.x, z: target.z };
+      basic.elapsedMs = basic.windupMs;
+      updateBasic(0);
+    },
+    clearBasic,
     strike(job: HarborJob, from: GroundPoint, target: GroundPoint, windupMs: number) {
+      clearBasic();
       clearStrike();
       strike = {
         motion: motion[job],
@@ -105,6 +151,14 @@ export async function loadMillEffects(scene: Scene) {
       };
     },
     aim(target: GroundPoint, from?: GroundPoint) {
+      if (basic && basic.elapsedMs < basic.windupMs) {
+        basic.target.x = target.x;
+        basic.target.z = target.z;
+        if (from && basic.elapsedMs < basic.windupMs / 2) {
+          basic.from.x = from.x;
+          basic.from.z = from.z;
+        }
+      }
       if (!strike || strike.elapsedMs >= strike.windupMs) return;
       strike.target.x = target.x;
       strike.target.z = target.z;
@@ -116,6 +170,7 @@ export async function loadMillEffects(scene: Scene) {
       }
     },
     update(dtMs: number) {
+      updateBasic(dtMs);
       if (!strike) return;
       strike.elapsedMs += dtMs;
       const { motion, elapsedMs, windupMs, from, target } = strike;
@@ -152,6 +207,7 @@ export async function loadMillEffects(scene: Scene) {
     },
     clearStrike,
     clear() {
+      clearBasic();
       clearStrike();
       clearWarning();
     },

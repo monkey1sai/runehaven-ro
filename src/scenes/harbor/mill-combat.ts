@@ -1,6 +1,6 @@
 import { MILL_ATTACKS } from '../../data/world/mill-attacks';
 import { BRIAR_BAND, millPrimaryStat } from '../../data/world/harbor-progression';
-import { classKit, freezeClassProfile } from '../../systems/classes/profile';
+import { classAttackIntervalMs, classKit, freezeClassProfile } from '../../systems/classes/profile';
 import { harborProgress, type HarborCharacter, type HarborJob } from './character-profile';
 import type { GroundPoint } from './movement';
 
@@ -20,6 +20,10 @@ export const MILL_COMBAT = {
   rangedWindupMs: 920,
   rangedLimit: 8,
   petDelayMs: 350,
+  alternateGearAgi: 20,
+  basicIntervalMultiplier: 4,
+  meleeBasicWindupMs: 240,
+  rangedBasicWindupMs: 360,
 } as const;
 
 export interface MillCombatStats {
@@ -32,12 +36,17 @@ export interface MillCombatStats {
   readonly range: number;
   readonly windupMs: number;
   readonly cooldownMs: number;
+  readonly basicRange: number;
+  readonly basicIntervalMs: number;
+  readonly basicWindupMs: number;
+  readonly basicDamage: number;
+  readonly effectiveAgi: number;
 }
 
-export function millCombatStats(character: Pick<HarborCharacter, 'job' | 'wins' | 'ringTier' | 'ringEquipped'>): MillCombatStats {
-  const { job, wins, ringTier, ringEquipped } = character;
+export function millCombatStats(character: Pick<HarborCharacter, 'job' | 'wins' | 'ringTier' | 'ringEquipped'> & Partial<Pick<HarborCharacter, 'gear'>>): MillCombatStats {
+  const { job, wins, ringTier, ringEquipped, gear = 'primary' } = character;
   const { level } = harborProgress(wins);
-  const { key, ranged, pet: hasPet } = MILL_ATTACKS[job];
+  const { key, ranged, pet: hasPet, basicDamage } = MILL_ATTACKS[job];
   const primary = millPrimaryStat(job);
   const ringBonus = ringEquipped ? ringTier * BRIAR_BAND.primaryStatPerTier : 0;
   const profile = freezeClassProfile({
@@ -48,18 +57,28 @@ export function millCombatStats(character: Pick<HarborCharacter, 'job' | 'wins' 
   });
   const skills = classKit('player', profile);
   const skill = skills.find(entry => entry.key === key && entry.hotkey === '1');
+  const basic = skills.find(entry => entry.key === 'basic');
   const damage = skill?.effects.find(effect => effect.type === 'damage');
-  if (!skill || !damage) throw new Error(`Missing primary Mill attack for ${job}`);
+  if (!skill || !damage || !basic) throw new Error(`Missing Mill attack for ${job}`);
   const pet = hasPet ? skills.find(entry => entry.key === 'summon')?.effects.find(effect => effect.type === 'pet') : undefined;
+  const range = Math.min(skill.range / 1000, MILL_COMBAT.rangedLimit);
+  const effectiveAgi = profile.derived.totalStats.agi + (gear === 'alternate' ? MILL_COMBAT.alternateGearAgi : 0);
+  const interval = gear === 'primary' ? profile.derived.attackIntervalMs :
+    classAttackIntervalMs(job, { agi: effectiveAgi, dex: profile.derived.totalStats.dex });
   return {
     job, level,
     maxHp: profile.quantities.health,
     skillDamage: Math.round(damage.amount),
     petDamage: Math.round(pet?.amount ?? 0),
     petRange: (pet?.range ?? 0) / 1000,
-    range: Math.min(skill.range / 1000, MILL_COMBAT.rangedLimit),
+    range,
     windupMs: ranged ? MILL_COMBAT.rangedWindupMs : MILL_COMBAT.meleeWindupMs,
     cooldownMs: ranged ? MILL_COMBAT.rangedCooldownMs : MILL_COMBAT.meleeCooldownMs,
+    basicRange: ranged ? range : basic.range / 1000,
+    basicIntervalMs: MILL_COMBAT.basicIntervalMultiplier * interval,
+    basicWindupMs: ranged ? MILL_COMBAT.rangedBasicWindupMs : MILL_COMBAT.meleeBasicWindupMs,
+    basicDamage,
+    effectiveAgi,
   };
 }
 
@@ -85,12 +104,17 @@ export interface MillCombatSnapshot {
   elapsedMs: number;
   cooldownMs: number;
   castMs: number;
+  basicRemainingMs: number;
+  basicWinding: boolean;
   warning: MillWarning | null;
 }
 
 export type MillCombatEvent =
   | { type: 'player-start'; windupMs: number }
   | { type: 'player-hit'; amount: number }
+  | { type: 'basic-start'; windupMs: number }
+  | { type: 'basic-hit'; amount: number }
+  | { type: 'basic-miss' }
   | { type: 'enemy-hit'; amount: number }
   | { type: 'pet-hit'; amount: number; ownerJob: 'necromancer' }
   | ({ type: 'enemy-warn' } & MillWarning)
@@ -105,6 +129,8 @@ export function createMillCombat(stats: MillCombatStats) {
   let enemyHp: number = MILL_COMBAT.enemyMaxHp;
   let cooldownAt = 0;
   let strikeAt = Infinity;
+  let basicReadyAt = 0;
+  let basicStrikeAt = Infinity;
   let petStrikeAt = Infinity;
   let nextWarningAt: number = MILL_COMBAT.firstWarningMs;
   let warning: { center: GroundPoint; hitAt: number } | undefined;
@@ -119,7 +145,7 @@ export function createMillCombat(stats: MillCombatStats) {
 
   function finish(outcome: 'victory' | 'defeat' | 'retreated'): MillCombatEvent {
     phase = outcome;
-    strikeAt = petStrikeAt = Infinity;
+    strikeAt = basicStrikeAt = petStrikeAt = Infinity;
     warning = undefined;
     return { type: outcome };
   }
@@ -132,12 +158,15 @@ export function createMillCombat(stats: MillCombatStats) {
     if (phase !== 'fighting' || !Number.isFinite(deltaMs) || deltaMs <= 0) return [];
     const separation = distance(positions.player, positions.enemy);
     if (separation > MILL_COMBAT.leashRange) return retreat();
+    const inBasicRange = separation <= stats.basicRange;
     const events: MillCombatEvent[] = [];
     const end = Math.min(MILL_COMBAT.limitMs, elapsedMs + deltaMs);
     while (phase === 'fighting') {
       const warnAt = separation <= MILL_COMBAT.enemyRange ? Math.max(elapsedMs, nextWarningAt) : Infinity;
       const enemyStrikeAt = warning?.hitAt ?? Infinity;
-      const nextAt = Math.min(strikeAt, petStrikeAt, enemyStrikeAt, warnAt);
+      const basicStartAt = inBasicRange && basicStrikeAt === Infinity && strikeAt === Infinity ?
+        Math.max(elapsedMs, basicReadyAt) : Infinity;
+      const nextAt = Math.min(strikeAt, petStrikeAt, enemyStrikeAt, warnAt, basicStrikeAt, basicStartAt);
       if (nextAt > end || nextAt >= MILL_COMBAT.limitMs) break;
       elapsedMs = nextAt;
 
@@ -178,10 +207,28 @@ export function createMillCombat(stats: MillCombatStats) {
         continue;
       }
 
-      const center = { x: positions.player.x, z: positions.player.z };
-      warning = { center, hitAt: elapsedMs + MILL_COMBAT.warningMs };
-      nextWarningAt = elapsedMs + MILL_COMBAT.enemyCooldownMs;
-      events.push({ type: 'enemy-warn', center: { ...center }, radius: MILL_COMBAT.warningRadius, remainingMs: MILL_COMBAT.warningMs });
+      if (warnAt === nextAt) {
+        const center = { x: positions.player.x, z: positions.player.z };
+        warning = { center, hitAt: elapsedMs + MILL_COMBAT.warningMs };
+        nextWarningAt = elapsedMs + MILL_COMBAT.enemyCooldownMs;
+        events.push({ type: 'enemy-warn', center: { ...center }, radius: MILL_COMBAT.warningRadius, remainingMs: MILL_COMBAT.warningMs });
+        continue;
+      }
+      if (basicStrikeAt === nextAt) {
+        basicStrikeAt = Infinity;
+        if (inBasicRange) {
+          const amount = Math.min(enemyHp, stats.basicDamage);
+          enemyHp -= amount;
+          events.push({ type: 'basic-hit', amount });
+          if (enemyHp === 0) events.push(finish('victory'));
+        } else {
+          events.push({ type: 'basic-miss' });
+        }
+        continue;
+      }
+      basicReadyAt = elapsedMs + stats.basicIntervalMs;
+      basicStrikeAt = elapsedMs + stats.basicWindupMs;
+      events.push({ type: 'basic-start', windupMs: stats.basicWindupMs });
     }
     if (phase === 'fighting') {
       elapsedMs = end;
@@ -192,16 +239,22 @@ export function createMillCombat(stats: MillCombatStats) {
 
   return {
     read(): MillCombatSnapshot {
+      const basicWinding = basicStrikeAt !== Infinity;
+      const nextBasicImpact = basicWinding ? basicStrikeAt :
+        Math.max(elapsedMs, basicReadyAt, strikeAt === Infinity ? 0 : strikeAt) + stats.basicWindupMs;
       return {
         phase, playerHp, enemyHp, enemyMaxHp: MILL_COMBAT.enemyMaxHp, elapsedMs,
         cooldownMs: Math.max(0, cooldownAt - elapsedMs),
         castMs: Number.isFinite(strikeAt) ? Math.max(0, strikeAt - elapsedMs) : 0,
+        basicRemainingMs: phase === 'fighting' ? nextBasicImpact - elapsedMs : 0,
+        basicWinding,
         warning: snapshotWarning(),
       };
     },
     engage() { if (phase === 'ready') phase = 'fighting'; },
     attack(positions: MillCombatPositions): MillCombatEvent[] {
-      if (phase !== 'fighting' || cooldownAt > elapsedMs || distance(positions.player, positions.enemy) > stats.range) return [];
+      if (phase !== 'fighting' || strikeAt !== Infinity || cooldownAt > elapsedMs || distance(positions.player, positions.enemy) > stats.range) return [];
+      basicStrikeAt = Infinity;
       cooldownAt = elapsedMs + stats.cooldownMs;
       strikeAt = elapsedMs + stats.windupMs;
       return [{ type: 'player-start', windupMs: stats.windupMs }];

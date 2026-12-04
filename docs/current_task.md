@@ -1,3 +1,23 @@
+# 五職磨坊 Cloudflare Pages 交付
+
+第一版以五職磨坊試玩為基線。PR 跑既有 CI 與 Pages 建置。合併到 `main` 後，Linux、Windows 和資料重現檢查全數通過，才將同次 CI 建置產物交給 Cloudflare Pages。部署前核對產物版本和目前 `main`。工作流及 Cloudflare 專案設定見 [發布步驟](qa/five-class-pages/README.md)。
+
+# 五職磨坊自動攻擊
+
+五職磨坊自動攻擊已可在[本機試玩入口](http://127.0.0.1:5199/)遊玩。左鍵點荊背獸會追到武器射程並自動出手，WASD 或點地可接手走位，按 `1` 或點技能格施放職業技能。五職在 Chrome 各用兩把主手連續命中，換上 +20 AGI 主手後兩次命中的間隔都縮短，五人各自完成首勝、領獎，重開讀回裝備後各自再打贏一場，達到 200 經驗、2 勝。玩法版本 `905741f`，492 項測試與正式建置通過。[實玩紀錄與畫面](qa/mill-auto-attacks/README.md) · [實作計畫](superpowers/plans/2026-12-04-mill-auto-attacks.md)
+
+# WebGL 2 混合美術管線與正交圖試點
+
+**目前交付為本機試玩。** 磨坊實玩、模型規格與武器穿模抽樣已有結果。120 秒效能驗收待補；已保存的前台樣本為 30.03 FPS，隔離重測時 Chrome 將分頁標記為隱藏。先恢復可見的遊戲分頁再量測。[完整實機紀錄與效能原始資料](qa/tripo-barbarian-game/README.md)
+
+野蠻人已接入試玩分支的 Babylon.js 正式入口。[可編輯母檔](../assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend)及[遊戲 GLB](../public/assets/world/harbor/heroes/barbarian-tripo.glb)保留兩把可換戰斧及 Idle、Run、Action、Hit。匯出後共 11,820 三角面、2 個 PBR 材質、3 張內嵌 1024² 貼圖、3,522,780 bytes；身高 1.951 m。獨立解碼確認跑步時靴底在地面以下 1.2 mm 至地面以上 20.0 mm 之間，揮斧 1 秒。Chrome 讀回同一 GLB，重開後換斧再戰並領獎，畫面顯示等級 2、200 經驗與 2 勝。[規格報告](qa/tripo-barbarian-game/glb-validation.json) · [角色正面](qa/tripo-barbarian-game/final-02-ember.jpg) · [磨坊跑動](qa/tripo-barbarian-game/final-05-mill-run.jpg) · [再戰領獎](qa/tripo-barbarian-game/final-09-claimed.jpg)
+
+2026-12-04，Tripo Studio MCP 野蠻人 HD 2.5 任務 `01a24042-cca9-7207-8fb3-bec70412447f` 已成功，模型 `01a24043-cbe7-77ea-94fd-b734e169f246`。使用核准的前、左、背三圖，單次生成。以 HTTP/2 下載的[原始基底](../assets_raw/world/harbor/incoming/barbarian/tripo_base.glb)為 2,410,396 bytes，SHA-256 `1c2b813fea8c8e76820e326f4b6bf30a32ed9fefbb78f5a78e80b1fabb342610`。
+
+Blender 5.2.2 透過 MCP 已匯入。原始幾何為 19,986 三角面、一個網格與一個已指派材質，內嵌色彩、法線、ORM 三張 2048² 貼圖。在[可編輯副本](../assets_raw/world/harbor/pilot/barbarian/barbarian-base.blend)將正面對齊 −Y，調至約 1.95 m，腳底距 Z=0 小於 1 mm。[Blender 造型對照](qa/tripo-barbarian-base/blender-turnaround.jpg)可見粗壯肩臂、單側肩甲、斜帶和完整空手輪廓，眉眼舊傷與肩甲邊緣的細節較概念圖柔和。荊背獸本輪沿用既有資產。
+
+2026-12-04 使用者核准野蠻人與荊背獸三視圖，授權 Codex 透過 Tripo MCP 使用 Studio 點數各生成一次，禁止自動重試。將交付的原始 GLB 放進 [incoming 交接目錄](../assets_raw/world/harbor/incoming/README.md)。收到基底後才進 Blender 整理與 Babylon 正式相機驗收。建築採模組化製作，武器與技能幾何採低模，動態拖尾與粒子由 Babylon 播放。[製作流程與預算](art_bible/3d_asset_pipeline.md) · [風格模板與兩張核准圖](art_bible/style_and_prompts.md)
+
 # 水車磨坊第三勝與二階荊棘指環（2026-12-04，已完成）
 
 在現有裝備欄接續 [第一區成長規則](gdd/35_first_region_journey.md)。五職領取第三勝後達探索等級 3，可手動把荊棘指環升至二階。升階保留原本的穿戴狀態。戴上二階指環時享有 +10 主屬性，沿用現有 Blender 指環。

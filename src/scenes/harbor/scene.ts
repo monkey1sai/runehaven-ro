@@ -183,6 +183,7 @@ export async function startHarbor(
     let mode: HarborState['mode'] = 'loading';
     let location: ReturnType<typeof routeLocation> = 'yard';
     let contextLost = false;
+    let resumeFrame = true;
     let shadowDirty = false;
     let walking = false;
     const clock = new HarborMovementClock();
@@ -205,6 +206,15 @@ export async function startHarbor(
       clock.reset();
       walking = false;
     };
+    const beginPursuit = () => {
+      if (approachingEnemy) return;
+      keys.clear();
+      path = [];
+      waypoint = 0;
+      select(false);
+      approachingEnemy = true;
+      nextEnemyPlan = 0;
+    };
     const actors = await createHarborActors(scene, player, shadows, () => {
       resetInput();
       path = [];
@@ -219,13 +229,16 @@ export async function startHarbor(
       select(false);
       path = route;
       waypoint = 0;
-    });
+    }, beginPursuit);
     const stopCameraWatch = actors.watchBattle(view => {
       if (view.phase === 'fighting' && !fightFramed) {
         const enemy = actors.enemyMount.position;
         const bearing = Math.atan2(enemy.x - player.position.x, enemy.z - player.position.z);
         desiredOrbit = combatOrbit + millOpeningOrbit(yaw + combatOrbit, bearing);
         fightFramed = true;
+      } else if (view.phase !== 'ready' && view.phase !== 'fighting') {
+        approachingEnemy = false;
+        path = [];
       } else if (view.phase === 'ready') {
         desiredOrbit = 0;
         fightFramed = false;
@@ -233,7 +246,7 @@ export async function startHarbor(
     });
     scene.onDisposeObservable.addOnce(stopCameraWatch);
     const updateMotion = () => {
-      if (contextLost || document.hidden) return;
+      if (contextLost || document.hidden || !document.hasFocus()) return;
       clock.advance(performance.now(), stepMotion);
       setMode(walking ? 'moving' : selected ? 'selected' : 'ready');
     };
@@ -275,9 +288,7 @@ export async function startHarbor(
       canvas.focus({ preventScroll: true });
       updateMotion();
       if (pick.pickedMesh.isDescendantOf(actors.enemyMount)) {
-        select(false);
-        approachingEnemy = true;
-        nextEnemyPlan = 0;
+        beginPursuit();
         return;
       }
       if (targets.has(pick.pickedMesh)) {
@@ -287,17 +298,15 @@ export async function startHarbor(
         reaction = 0.46;
         setMode('selected');
         soundEngine.playUiClick();
-        if (Math.hypot(player.position.x, player.position.z) < 3) actors.playAction();
+        if (Math.hypot(player.position.x, player.position.z) < 3) actors.playPracticeAction();
         return;
       }
       const target = pick.pickedMesh.name.startsWith('Tree_Blocker') ? { x: 1, z: 22 } : pick.pickedPoint;
       const nextPath = harborClickPath(player.position, target);
-      if (nextPath.length) {
-        select(false);
-        approachingEnemy = false;
-        path = nextPath;
-        waypoint = 0;
-      }
+      select(false);
+      approachingEnemy = false;
+      path = nextPath;
+      waypoint = 0;
     }, input);
 
     window.addEventListener('keydown', event => {
@@ -313,8 +322,8 @@ export async function startHarbor(
         }
         return;
       }
-      if (actors.panelOpen) return;
-      if (event.code === 'Digit1' || event.code === 'Digit2') {
+      if (actors.panelOpen && !actors.previewing) return;
+      if (event.code === 'Digit1' || (actors.previewing && event.code === 'Digit2')) {
         event.preventDefault();
         if (!event.repeat) {
           if (event.code === 'Digit1') actors.playAction();
@@ -322,6 +331,7 @@ export async function startHarbor(
         }
         return;
       }
+      if (actors.panelOpen) return;
       if (!MOVE_KEYS.has(event.code)) return;
       event.preventDefault();
       updateMotion();
@@ -334,13 +344,18 @@ export async function startHarbor(
       if (keys.has(event.code)) updateMotion();
       keys.delete(event.code);
     }, input);
-    window.addEventListener('blur', resetInput, input);
+    const resetFrameClocks = () => {
+      resetInput();
+      resumeFrame = true;
+    };
+    window.addEventListener('blur', resetFrameClocks, input);
+    window.addEventListener('focus', resetFrameClocks, input);
     canvas.addEventListener('blur', resetInput, input);
-    document.addEventListener('visibilitychange', resetInput, input);
+    document.addEventListener('visibilitychange', resetFrameClocks, input);
 
     renderer.onContextLostObservable.add(() => {
       contextLost = true;
-      resetInput();
+      resetFrameClocks();
       setMode('error', 'WebGL 2 context lost');
     });
     renderer.onContextRestoredObservable.add(() => {
@@ -358,9 +373,8 @@ export async function startHarbor(
       if (approachingEnemy) {
         const target = actors.enemyMount.position;
         if (Math.hypot(target.x - position.x, target.z - position.z) <= actors.approachRange) {
-          approachingEnemy = false;
           path = [];
-          actors.engageTarget();
+          if (!fightFramed) actors.engageTarget();
         } else if ((nextEnemyPlan -= step) <= 0) {
           nextEnemyPlan = 0.45;
           path = harborClickPath(position, target);
@@ -415,7 +429,11 @@ export async function startHarbor(
     setMode('ready');
     onReady(actors);
     renderer.runRenderLoop(() => {
-      if (contextLost || document.hidden) return;
+      if (contextLost || document.hidden || !document.hasFocus()) return;
+      // Babylon measures time since the last render; discard the same inactive time as combat.
+      scene.animationTimeScale = resumeFrame ? 0 : 1;
+      if (resumeFrame) lastWheelFrame = performance.now();
+      resumeFrame = false;
       updateMotion();
       const { x, z } = player.position;
       const travel = Math.min(1, Math.max(0, (z + 0.2) / 6));

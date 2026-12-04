@@ -26,7 +26,7 @@ h1 { font-size: 15px; font-weight: 550; letter-spacing: .06em; }
 h1 span, #controls span { color: #8caa9c; }
 button, a, input { font: inherit; }
 button { cursor: pointer; }
-button:disabled { cursor: default; }
+button:is(:disabled, [aria-disabled=true]) { cursor: default; }
 .ribbon-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; min-width: 0; }
 .ribbon-actions button, #retry, #close-drawer, #reconnect-character, .character-practice button, .mill-actions button {
   border: 1px solid #697c6d; border-radius: 4px; padding: 5px 12px;
@@ -36,7 +36,7 @@ button:disabled { cursor: default; }
 .ribbon-actions button[aria-expanded=true] { border-color: #c0a365; background: #3c3e2b; }
 .ribbon-actions button:disabled { opacity: .56; }
 #active-character { color: #efdc9e; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 14rem; }
-button:not(:disabled):hover, a:hover { color: #fff0b5; }
+button:not(:disabled, [aria-disabled=true]):hover, a:hover { color: #fff0b5; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #edcd79; outline-offset: 3px; }
 .harbor-layout {
   min-height: 0;
@@ -81,12 +81,15 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
   background: linear-gradient(100deg, #47432e, #2e3629);
 }
 .character-choice[aria-pressed=true] small { color: #f4dc9a; }
-.character-choice:disabled[aria-pressed=false] { opacity: .55; }
+.character-choice:is(:disabled, [aria-disabled=true])[aria-pressed=false] { opacity: .55; }
+#gear-choices .character-choice { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; }
+#gear-choices small { max-width: none; }
+#gear-choices small:last-child { grid-column: 1 / -1; white-space: normal; font-variant-numeric: tabular-nums; }
 #class-description, #equipped-offhand, #ring-effect { color: #d1ded3; font-size: 13px; line-height: 1.55; margin-top: 14px; }
 #ring-equipment { margin-top: 14px; }
 #ring-toggle, #ring-upgrade { width: 100%; }
 #ring-upgrade { margin-top: 8px; }
-#ring-upgrade:disabled { opacity: .55; }
+#ring-upgrade[aria-disabled=true] { opacity: .55; }
 .name-field { display: grid; gap: 6px; margin-top: 16px; color: #d6dfce; font-size: 13px; }
 .name-field input {
   min-width: 0; width: 100%; color: #f2f1e2; background: #15231e;
@@ -112,6 +115,7 @@ kbd { font: 600 11px/1.3 Consolas, monospace; letter-spacing: .04em; border: 1px
 #scale-map { margin-left: auto; }
 .character-practice { display: flex; flex-wrap: wrap; gap: 5px; }
 .character-practice button { padding: 3px 8px; font-size: 12px; }
+.character-practice button[aria-disabled=true] { opacity: .55; }
 .mill-battle {
   flex: 1 0 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center;
   gap: 7px 18px; border-bottom: 1px solid #42564e; padding-bottom: 7px;
@@ -122,17 +126,23 @@ kbd { font: 600 11px/1.3 Consolas, monospace; letter-spacing: .04em; border: 1px
 .mill-health meter::-webkit-meter-bar { background: #2c3934; border: 0; }
 .mill-health meter::-webkit-meter-optimum-value { background: #86bc93; }
 .mill-enemy meter::-webkit-meter-optimum-value { background: #d48767; }
+.mill-auto { display: grid; gap: 3px; min-width: min(180px, 100%); }
+.mill-auto-label { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 8px; line-height: 1.15; }
+#mill-auto-title { color: #efdba0; }
+#mill-auto-state, #mill-timing { color: #c9d8cd; font-size: 11px; }
+#mill-auto-progress { width: 100%; height: 6px; accent-color: #d6bd73; }
 #mill-progress { color: #efdba0; }
 .mill-actions { display: flex; flex-wrap: wrap; gap: 6px; }
 .mill-actions button { padding: 5px 9px; font-size: 12px; }
 .mill-actions button:disabled { opacity: .55; }
+#mill-skill { display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: 4px 7px; border-color: #9b8654; }
+#mill-skill:disabled { opacity: .85; }
 #mill-skill:not(:disabled), #mill-claim:not(:disabled), #mill-challenge { border-color: #c2a66a; color: #ffeba9; }
 #mill-message { color: #f5ddb0; }
 .mill-battle[data-warning=true] #mill-message { font-weight: 650; color: #ffc084; }
-#mill-hits, #mill-timing { color: #c9d8cd; }
+#mill-hits { color: #c9d8cd; }
 .harbor[data-mill-locked] :is(#scale-map, #legacy) { display: none; }
 .harbor[data-in-encounter] #status { display: none; }
-.harbor-layout[data-drawer=open] + .controls .character-practice kbd { display: none; }
 #character-notice { flex-basis: 100%; color: #e5d5a7; font-size: 12px; }
 #character-notice[data-kind=error] { color: #ffd2b0; }
 .harbor[data-read-only] :is(#status, #scale-map, #legacy) { display: none; }

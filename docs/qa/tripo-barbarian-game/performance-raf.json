@@ -1,0 +1,14 @@
+{
+  "canvas": [
+    1919,
+    936
+  ],
+  "finished": false,
+  "focusSamples": 2314,
+  "frameP95": 33.5,
+  "frames": 2313,
+  "hiddenSamples": 0,
+  "medianFps": 30.030030030027405,
+  "onePercentLow": 1.894432735797662,
+  "spanMs": 84016.8
+}

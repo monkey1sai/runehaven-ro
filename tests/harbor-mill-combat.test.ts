@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { MILL_ATTACKS } from '../src/data/world/mill-attacks';
 import { HARBOR_JOBS } from '../src/scenes/harbor/character-profile';
 import { createMillCombat, MILL_COMBAT, millCombatStats, type MillCombatPositions } from '../src/scenes/harbor/mill-combat';
+import { classAttackIntervalMs } from '../src/systems/classes/profile';
 
 const close: MillCombatPositions = { player: { x: 0, z: 2 }, enemy: { x: 0, z: 0 }, companion: { x: 1, z: 0 } };
 const first = { wins: 0, ringTier: 0 as const, ringEquipped: false };
@@ -29,7 +30,9 @@ describe('the mill encounter', () => {
       expect(battle.attack({ ...positions, player: { x: 0, z: range + 0.01 } })).toEqual([]);
       expect(battle.attack(positions)).toEqual([{ type: 'player-start', windupMs: windup }]);
       expect(battle.step(windup - 1, positions)).toEqual([]);
-      expect(battle.step(1, positions)).toEqual([{ type: 'player-hit', amount: damage }]);
+      expect(battle.step(1, positions)).toEqual([
+        { type: 'player-hit', amount: damage }, { type: 'basic-start', windupMs: stats.basicWindupMs },
+      ]);
       expect(battle.read()).toMatchObject({ enemyHp: MILL_COMBAT.enemyMaxHp - damage, cooldownMs: cooldown - windup });
     }
   });
@@ -77,9 +80,9 @@ describe('the mill encounter', () => {
       get z() { return this._z; }
     }
     const positions = { ...close, player: new PlayerPosition() };
-    const warning = battle.step(MILL_COMBAT.firstWarningMs, positions)[0];
+    const warning = battle.step(MILL_COMBAT.firstWarningMs, positions).find(event => event.type === 'enemy-warn');
     expect(warning).toEqual({ type: 'enemy-warn', center: close.player, radius: MILL_COMBAT.warningRadius, remainingMs: MILL_COMBAT.warningMs });
-    positions.player.x += 2.2;
+    positions.player.x += 2.3;
     expect(battle.read().warning?.center).toEqual(close.player);
     expect(battle.step(MILL_COMBAT.warningMs - 1, positions)).toEqual([]);
     expect(battle.read().warning?.remainingMs).toBe(1);
@@ -93,7 +96,9 @@ describe('the mill encounter', () => {
     battle.engage();
     battle.attack(close);
     const cast = battle.step(stats.windupMs, close);
-    expect(cast).toEqual([{ type: 'player-hit', amount: stats.skillDamage }]);
+    expect(cast).toEqual([
+      { type: 'player-hit', amount: stats.skillDamage }, { type: 'basic-start', windupMs: stats.basicWindupMs },
+    ]);
     expect(battle.step(MILL_COMBAT.petDelayMs, close)).toContainEqual({ type: 'pet-hit', amount: stats.petDamage, ownerJob: 'necromancer' });
 
     const distantPet = createMillCombat(stats);
@@ -144,10 +149,11 @@ describe('the mill encounter', () => {
     const stats = millCombatStats({ job: 'necromancer', ...first });
     const timedOut = createMillCombat(stats);
     timedOut.engage();
-    const far = { ...close, player: { x: 0, z: 7 } };
+    const far = { ...close, player: { x: 0, z: 9 } };
     expect(timedOut.step(MILL_COMBAT.limitMs - stats.windupMs, far)).toEqual([]);
-    expect(timedOut.attack(far)).toHaveLength(1);
-    expect(timedOut.step(stats.windupMs, far)).toEqual([{ type: 'retreated' }]);
+    const atRange = { ...close, player: { x: 0, z: 8 } };
+    expect(timedOut.attack(atRange)).toHaveLength(1);
+    expect(timedOut.step(stats.windupMs, atRange)).toEqual([{ type: 'retreated' }]);
     expect(timedOut.read().enemyHp).toBe(MILL_COMBAT.enemyMaxHp);
 
     const escaped = createMillCombat(stats);
@@ -156,5 +162,123 @@ describe('the mill encounter', () => {
     expect(escaped.step(1, { ...close, player: { x: 0, z: 16 } })).toEqual([{ type: 'retreated' }]);
     expect(escaped.read()).toMatchObject({ phase: 'retreated', castMs: 0, enemyHp: MILL_COMBAT.enemyMaxHp });
     expect(escaped.step(stats.cooldownMs, close)).toEqual([]);
+  });
+});
+
+describe('Mill automatic basic attacks', () => {
+  it.each([
+    ['barbarian', 3, 1592, 1464], ['paladin', 3, 1792, 1648], ['assassin', 3, 1396, 1284],
+    ['necromancer', 8, 1992, 1832], ['druid', 8, 1792, 1648],
+  ] as const)('uses the %s weapon formula and lands three swings at each exact gear interval', (job, range, primary, alternate) => {
+    const initial = millCombatStats({ job, ...first });
+    expect(initial).toEqual(millCombatStats({ job, ...first, gear: 'primary' }));
+    const equipped = millCombatStats({ job, ...first, gear: 'alternate' });
+    expect(initial).toMatchObject({ basicRange: range, effectiveAgi: 1, basicIntervalMs: primary });
+    expect(equipped).toEqual({ ...initial, effectiveAgi: 21, basicIntervalMs: alternate });
+    expect(initial.basicDamage).toBeLessThan(initial.skillDamage);
+
+    const positions = { ...close, player: { x: 0, z: range } };
+    for (const stats of [initial, equipped]) {
+      const battle = createMillCombat(stats);
+      battle.engage();
+      for (let swing = 0; swing < 3; swing++) {
+        if (swing > 0) {
+          expect(battle.read().basicRemainingMs).toBe(stats.basicIntervalMs);
+          expect(battle.step(stats.basicIntervalMs - stats.basicWindupMs, positions)).toEqual([{ type: 'basic-start', windupMs: stats.basicWindupMs }]);
+        } else {
+          expect(battle.step(1, positions)).toEqual([{ type: 'basic-start', windupMs: stats.basicWindupMs }]);
+        }
+        expect(battle.read()).toMatchObject({ basicWinding: true, basicRemainingMs: stats.basicWindupMs - (swing === 0 ? 1 : 0) });
+        battle.engage();
+        expect(battle.step(battle.read().basicRemainingMs, positions)).toEqual([{ type: 'basic-hit', amount: stats.basicDamage }]);
+      }
+      expect(battle.read().enemyHp).toBe(MILL_COMBAT.enemyMaxHp - 3 * stats.basicDamage);
+    }
+  });
+
+  it('scales monotonically to the 800 ms Mill floor with DEX held fixed', () => {
+    let previous = Infinity;
+    for (let agi = 1; agi <= 119; agi++) {
+      const interval = MILL_COMBAT.basicIntervalMultiplier * classAttackIntervalMs('assassin', { agi, dex: 99 });
+      expect(interval).toBeLessThanOrEqual(previous);
+      expect(interval).toBeGreaterThanOrEqual(800);
+      previous = interval;
+    }
+    expect(previous).toBe(800);
+  });
+
+  it('misses at impact and keeps one ready swing through time spent out of range', () => {
+    const stats = millCombatStats({ job: 'barbarian', ...first });
+    const battle = createMillCombat(stats);
+    const far = { ...close, player: { x: 0, z: stats.basicRange + 0.01 } };
+    battle.engage();
+    expect(battle.step(1, close)).toEqual([{ type: 'basic-start', windupMs: stats.basicWindupMs }]);
+    expect(battle.step(stats.basicWindupMs - 1, far)).toEqual([{ type: 'basic-miss' }]);
+    expect(battle.step(stats.basicIntervalMs * 3, far)).toEqual([]);
+    expect(battle.read().enemyHp).toBe(MILL_COMBAT.enemyMaxHp);
+    expect(battle.step(1, close)).toEqual([{ type: 'enemy-warn', center: close.player, radius: MILL_COMBAT.warningRadius, remainingMs: MILL_COMBAT.warningMs }, { type: 'basic-start', windupMs: stats.basicWindupMs }]);
+    expect(battle.step(stats.basicWindupMs - 1, close)).toEqual([{ type: 'basic-hit', amount: stats.basicDamage }]);
+  });
+
+  it('lets a legal skill replace a swing without resetting the original cadence', () => {
+    const stats = millCombatStats({ job: 'barbarian', ...first });
+    const battle = createMillCombat(stats);
+    const positions = { ...close, player: { x: 0, z: stats.basicRange } };
+    battle.engage();
+    battle.step(stats.basicWindupMs - 1, positions);
+    expect(battle.attack({ ...positions, player: { x: 0, z: 4 } })).toEqual([]);
+    expect(battle.read().basicWinding).toBe(true);
+    expect(battle.attack(positions)).toEqual([{ type: 'player-start', windupMs: stats.windupMs }]);
+    expect(battle.read().basicWinding).toBe(false);
+    expect(battle.step(1, positions)).toEqual([]);
+    expect(battle.step(stats.windupMs - 1, positions)).toEqual([{ type: 'player-hit', amount: stats.skillDamage }]);
+    expect(battle.read().basicRemainingMs).toBe(stats.basicIntervalMs + 1 - stats.windupMs);
+    expect(battle.step(battle.read().basicRemainingMs - stats.basicWindupMs, positions)).toEqual([{ type: 'basic-start', windupMs: stats.basicWindupMs }]);
+    expect(battle.attack(positions)).toEqual([]);
+    expect(battle.step(stats.basicWindupMs, positions)).toEqual([{ type: 'basic-hit', amount: stats.basicDamage }]);
+  });
+
+  it('starts just one fresh windup after a skill that spans several basic intervals', () => {
+    const stats = { ...millCombatStats({ job: 'druid', ...first }), windupMs: 5000 };
+    const battle = createMillCombat(stats);
+    const positions = { ...close, player: { x: 0, z: stats.basicRange } };
+    battle.engage();
+    battle.step(1, positions);
+    battle.attack(positions);
+    expect(battle.step(stats.windupMs - 1, positions)).toEqual([]);
+    expect(battle.read()).toMatchObject({ basicRemainingMs: 1 + stats.basicWindupMs, basicWinding: false });
+    expect(battle.step(1, positions)).toEqual([{ type: 'player-hit', amount: stats.skillDamage }, { type: 'basic-start', windupMs: stats.basicWindupMs }]);
+    expect(battle.step(stats.basicWindupMs, positions)).toEqual([{ type: 'basic-hit', amount: stats.basicDamage }]);
+  });
+
+  it('resolves a lethal enemy strike before a simultaneous basic hit and clears pending attacks', () => {
+    const stats = { ...millCombatStats({ job: 'barbarian', ...first }), maxHp: MILL_COMBAT.enemyDamage, basicDamage: MILL_COMBAT.enemyMaxHp,
+      basicWindupMs: MILL_COMBAT.firstWarningMs + MILL_COMBAT.warningMs };
+    const battle = createMillCombat(stats);
+    battle.engage();
+    expect(battle.step(stats.basicWindupMs, close).map(event => event.type)).toEqual(['basic-start', 'enemy-warn', 'enemy-hit', 'defeat']);
+    expect(battle.read()).toMatchObject({ enemyHp: MILL_COMBAT.enemyMaxHp, basicRemainingMs: 0, basicWinding: false });
+  });
+
+  it('settles victory or retreat once while a basic swing is active, including at the time limit', () => {
+    const stats = { ...millCombatStats({ job: 'barbarian', ...first }), basicDamage: MILL_COMBAT.enemyMaxHp };
+    const victory = createMillCombat(stats);
+    victory.engage();
+    expect(victory.step(stats.basicWindupMs, close).map(event => event.type)).toEqual(['basic-start', 'basic-hit', 'victory']);
+    expect(victory.step(stats.basicIntervalMs, close)).toEqual([]);
+    const retreat = createMillCombat(stats);
+    retreat.engage();
+    retreat.step(1, close);
+    expect(retreat.retreat()).toEqual([{ type: 'retreated' }]);
+    expect(retreat.read()).toMatchObject({ enemyHp: MILL_COMBAT.enemyMaxHp, basicRemainingMs: 0, basicWinding: false });
+    expect(retreat.step(stats.basicWindupMs, close)).toEqual([]);
+
+    const timedOut = createMillCombat(stats);
+    timedOut.engage();
+    const positions = { ...close, player: { x: 0, z: stats.basicRange } };
+    timedOut.step(MILL_COMBAT.limitMs - stats.basicWindupMs, { ...close, player: { x: 0, z: 4 } });
+    expect(timedOut.step(stats.basicWindupMs - 1, positions)).toEqual([{ type: 'basic-start', windupMs: stats.basicWindupMs }]);
+    expect(timedOut.step(1, positions)).toEqual([{ type: 'retreated' }]);
+    expect(timedOut.read()).toMatchObject({ enemyHp: MILL_COMBAT.enemyMaxHp, basicRemainingMs: 0, basicWinding: false });
   });
 });

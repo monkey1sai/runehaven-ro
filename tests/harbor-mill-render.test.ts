@@ -90,6 +90,40 @@ describe('Harbor mill effects', () => {
     expect(hero.isDisposed()).toBe(false);
   });
 
+  it('flies a small basic bolt to the confirmed target and keeps the skill impact visible', async () => {
+    const visual = await loadMillEffects(scene);
+    const bolt = scene.getMeshByName('Mill basic bolt')!;
+    const from = { x: 1, z: 1 };
+    const target = { x: 1, z: 7 };
+    visual.strike('necromancer', from, target, 920);
+    visual.update(920);
+    const spear = effect('spear');
+    expect(spear.isEnabled()).toBe(true);
+
+    visual.basicBolt('necromancer', from, target, 360);
+    expect(spear.isEnabled()).toBe(true);
+    visual.update(179);
+    expect(bolt.isEnabled()).toBe(false);
+    visual.update(91);
+    expect(bolt.isEnabled()).toBe(true);
+    expect(bolt.isPickable).toBe(false);
+    expect(bolt.position.z).toBeCloseTo(4);
+    visual.landBasic({ x: 2, z: 6 });
+    expect(bolt.position.x).toBe(2);
+    expect(bolt.position.y).toBeCloseTo(0.9);
+    expect(bolt.position.z).toBe(6);
+    visual.update(56);
+    expect(bolt.isEnabled()).toBe(false);
+
+    visual.basicBolt('druid', from, target, 360);
+    visual.update(270);
+    expect(bolt.isEnabled()).toBe(true);
+    visual.strike('druid', from, target, 920);
+    expect(bolt.isEnabled()).toBe(false);
+    visual.dispose();
+    expect(scene.getMeshByName('Mill basic bolt')).toBeNull();
+  });
+
   it.each([
     { job: 'paladin', id: 'holyStrike', reach: 1.30, beforeMs: 125, afterMs: 185 },
     { job: 'assassin', id: 'pierce', reach: 1.28, beforeMs: 80, afterMs: 100 },

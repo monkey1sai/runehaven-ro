@@ -1,5 +1,6 @@
 import type { HarborActors, HarborBattleView } from '../scenes/harbor/actors';
 import { BRIAR_BAND, millPrimaryStat } from '../data/world/harbor-progression';
+import { millCombatStats } from '../scenes/harbor/mill-combat';
 import {
   activeHarborCharacter, canUpgradeBriarBand, createHarborCharacterStore, HARBOR_CHARACTER_NAME_LIMIT, HARBOR_CLASSES, HARBOR_JOBS,
   type HarborCharacter, type HarborGear, type HarborJob,
@@ -11,6 +12,7 @@ const labels = {
     roster: '角色', choose: '選擇職業', equipment: '裝備', close: '返回遊戲',
     create: '建立並進入', enter: '進入遊戲', name: '角色名稱（選填）', active: '目前角色', saved: '已建立',
     new: '新角色', current: '已裝備', equip: '換上', offhand: '副手',
+    swingRate: (agi: number, intervalMs: number) => `有效 AGI ${agi} · ${(intervalMs / 1000).toFixed(3)} 秒／擊`,
     ring: '荊棘指環', wearRing: '穿戴荊棘指環', removeRing: '取下荊棘指環',
     ringTier: (tier: number) => tier === 2 ? '二階' : '一階',
     ringEffect: (stat: string, bonus: number) => `穿戴時 ${stat} +${bonus}`,
@@ -33,6 +35,7 @@ const labels = {
     roster: 'Characters', choose: 'Choose a class', equipment: 'Equipment', close: 'Return to game',
     create: 'Create and enter', enter: 'Enter game', name: 'Character name (optional)', active: 'Active character', saved: 'Created',
     new: 'New character', current: 'Equipped', equip: 'Equip', offhand: 'Off hand',
+    swingRate: (agi: number, intervalMs: number) => `Effective AGI ${agi} · ${(intervalMs / 1000).toFixed(3)}s per hit`,
     ring: 'Briar Band', wearRing: 'Equip Briar Band', removeRing: 'Remove Briar Band',
     ringTier: (tier: number) => `Tier ${tier}`,
     ringEffect: (stat: string, bonus: number) => `${stat} +${bonus} while equipped`,
@@ -62,12 +65,12 @@ const descriptions = {
 } satisfies Record<HarborJob, Record<'zh' | 'en', string>>;
 
 type Language = keyof typeof labels;
-type Label = Exclude<keyof typeof labels.zh, 'ringTier' | 'ringEffect' | 'ringUpgradeLocked'>;
+type Label = Exclude<keyof typeof labels.zh, 'ringTier' | 'ringEffect' | 'ringUpgradeLocked' | 'swingRate'>;
 type Panel = 'roster' | 'equipment' | null;
 type ReadResult = Awaited<ReturnType<ReturnType<typeof createHarborCharacterStore>['read']>>;
 
 const gearChoices: readonly HarborGear[] = ['primary', 'alternate'];
-const worldKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'Digit1', 'Digit2']);
+const worldKeys = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'Digit1']);
 
 export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   const find = <ElementType extends HTMLElement>(id: string) => document.getElementById(id) as ElementType;
@@ -178,9 +181,12 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
       void showCurrent();
     }, chooseList),
   }));
-  const equipmentChoices = gearChoices.map(gear => ({
-    gear, ...makeChoice(() => void equip(gear), gearList),
-  }));
+  const equipmentChoices = gearChoices.map(gear => {
+    const choice = makeChoice(() => void equip(gear), gearList);
+    const rate = document.createElement('small');
+    choice.button.append(rate);
+    return { gear, ...choice, rate };
+  });
 
   function slotsText(character: HarborCharacter | undefined) {
     if (!character) return label('new');
@@ -208,9 +214,8 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     const engaged = battleLocked();
     const locked = blocked || changing || !result || Boolean(storageWarning) || !actors || engaged;
     const expectedView = viewFor(selectedJob, saved?.gear ?? 'primary', true);
-    const canRehearse = Boolean(hero && !blocked && panel !== 'roster' && !changing && !loadingModel &&
-      (panel === 'equipment' || !battle?.job) &&
-      rendered === viewFor(hero.job, hero.gear, panel === 'equipment'));
+    const showRehearsal = Boolean(hero && !blocked && panel === 'equipment');
+    const canRehearse = Boolean(showRehearsal && hero && !changing && !loadingModel && rendered === viewFor(hero.job, hero.gear, true));
     layout.dataset.drawer = drawerOpen ? 'open' : 'closed';
     shell.toggleAttribute('data-read-only', readOnly);
     shell.toggleAttribute('data-mill-locked', engaged);
@@ -253,14 +258,16 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     confirmButton.textContent = label(saved ? 'enter' : 'create');
     confirmButton.disabled = locked || loadingModel || rendered !== expectedView;
 
-    if (hero) {
+    if (hero && panel === 'equipment') {
       const equipment = HARBOR_CLASSES[hero.job].equipment;
-      for (const {gear, button, name, detail} of equipmentChoices) {
+      for (const {gear, button, name, detail, rate} of equipmentChoices) {
         const equipped = gear === hero.gear;
-        button.disabled = locked || loadingModel || equipped;
+        button.setAttribute('aria-disabled', String(locked || loadingModel || equipped));
         button.setAttribute('aria-pressed', String(equipped));
         name.textContent = equipment[gear][language];
         detail.textContent = label(equipped ? 'current' : 'equip');
+        const { effectiveAgi, basicIntervalMs } = millCombatStats({ ...hero, gear });
+        rate.textContent = labels[language].swingRate(effectiveAgi, basicIntervalMs);
       }
       const secondary = HARBOR_CLASSES[hero.job].offhand;
       offhand.hidden = !secondary;
@@ -269,7 +276,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     ringEquipment.hidden = !hero?.ringTier;
     if (hero?.ringTier) {
       const canUpgrade = canUpgradeBriarBand(hero);
-      ring.disabled = locked || loadingModel;
+      ring.setAttribute('aria-disabled', String(locked || loadingModel));
       ring.setAttribute('aria-pressed', String(hero.ringEquipped));
       ring.setAttribute('aria-label', label(hero.ringEquipped ? 'removeRing' : 'wearRing'));
       ringName.textContent = `${label('ring')} · ${labels[language].ringTier(hero.ringTier)}`;
@@ -277,7 +284,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
       ringEffect.textContent = labels[language].ringEffect(
         millPrimaryStat(hero.job).toUpperCase(), hero.ringTier * BRIAR_BAND.primaryStatPerTier,
       );
-      ringUpgrade.disabled = locked || loadingModel || !canUpgrade;
+      ringUpgrade.setAttribute('aria-disabled', String(locked || loadingModel || !canUpgrade));
       ringUpgrade.textContent = canUpgrade ? label('ringUpgrade') : hero.ringTier === 2
         ? label('ringUpgradeDone') : labels[language].ringUpgradeLocked(BRIAR_BAND.upgradeWins);
     }
@@ -285,16 +292,9 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     const action = hero?.job === 'barbarian' ? 'swing' : hero?.job === 'necromancer' ? 'cast' : 'action';
     actionLabel.textContent = label(action);
     hitLabel.textContent = label('hit');
-    if (drawerOpen) {
-      actionButton.removeAttribute('aria-keyshortcuts');
-      hitButton.removeAttribute('aria-keyshortcuts');
-    } else {
-      actionButton.setAttribute('aria-keyshortcuts', '1');
-      hitButton.setAttribute('aria-keyshortcuts', '2');
-    }
-    training.hidden = !canRehearse;
-    actionButton.disabled = !canRehearse;
-    hitButton.disabled = !canRehearse;
+    training.hidden = !showRehearsal;
+    actionButton.setAttribute('aria-disabled', String(!canRehearse));
+    hitButton.setAttribute('aria-disabled', String(!canRehearse));
     const problem = readOnly ? 'read-only' : warning ?? storageWarning;
     const message = problem ?? (changing ? 'saving' : loadingModel || !result ? 'loading' : undefined);
     notice.textContent = message ? label(message) : '';
@@ -387,7 +387,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
 
   async function equip(gear: HarborGear) {
     const hero = active();
-    if (inputBlocked() || battleLocked() || !hero || !result || storageBlocked(result.status) || changing || loadingModel || hero.gear === gear) return;
+    if (panel !== 'equipment' || inputBlocked() || battleLocked() || !hero || !result || storageBlocked(result.status) || changing || loadingModel || hero.gear === gear) return;
     const access = accessGeneration;
     changing = true;
     warning = undefined;
@@ -413,7 +413,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
   async function changeRing(upgrade: boolean) {
     const hero = active();
     const action = upgrade ? ringUpgrade : ring;
-    if (!hero || panel !== 'equipment' || action.disabled || ringEquipment.hidden) return;
+    if (!hero || panel !== 'equipment' || action.getAttribute('aria-disabled') === 'true' || ringEquipment.hidden) return;
     const access = accessGeneration;
     changing = true;
     warning = undefined;
@@ -475,8 +475,8 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     warning = undefined;
     render();
   });
-  actionButton.addEventListener('click', () => { actors?.playAction(); canvas.focus({ preventScroll: true }); });
-  hitButton.addEventListener('click', () => { actors?.playHit(); canvas.focus({ preventScroll: true }); });
+  actionButton.addEventListener('click', () => { if (actionButton.getAttribute('aria-disabled') === 'false') actors?.playAction(); });
+  hitButton.addEventListener('click', () => { if (hitButton.getAttribute('aria-disabled') === 'false') actors?.playHit(); });
 
   async function refreshAccess() {
     const access = ++accessGeneration;
@@ -530,6 +530,7 @@ export function wireHarborCharacters(canvas: HTMLCanvasElement) {
     setLanguage(next: Language) {
       language = next;
       render();
+      if (active() && !panel && !inputBlocked()) canvas.focus({ preventScroll: true });
     },
   };
 }
