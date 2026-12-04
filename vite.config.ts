@@ -21,6 +21,7 @@ function pagesRelease(): Plugin {
               this.error(`Invalid harbor GLB path: ${url}`);
             }
             const source = readFileSync(`public${url}`);
+            if (source.length > pagesFileLimit) this.error(`Pages 25 MiB file limit: ${url}`);
             if (source.length < 20 || source.toString('ascii', 0, 4) !== 'glTF'
                 || source.readUInt32LE(4) !== 2 || source.readUInt32LE(8) !== source.length) {
               this.error(`Invalid GLB or unhydrated Git LFS object: public${url}`);
