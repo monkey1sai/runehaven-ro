@@ -5,16 +5,25 @@ import { Quaternion } from '@babylonjs/core/Maths/math.vector';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
 import { harborMillEffects } from '../../data/world/harbor-mill-effects';
+import type { HarborJob } from './character-profile';
 import type { GroundPoint } from './movement';
 
-const effects = ['axe', 'spear', 'warning', 'ring'] as const;
-const spearFlightMs = 250;
-const spearTipOffset = 0.46;
-const axeSweepMs = 260;
-const axeFollowThroughMs = 110;
+type EffectId = keyof typeof harborMillEffects;
+type AttackMotion = { effect: Exclude<EffectId, 'warning' | 'ring'> } & (
+  | { mode: 'flight'; flightMs: number; tip: number; lift: number }
+  | { mode: 'melee'; beforeMs: number; afterMs: number; reach: number; turn: number }
+);
+
+const motion: Readonly<Record<HarborJob, AttackMotion>> = {
+  barbarian: { effect: 'axe', mode: 'melee', beforeMs: 150, afterMs: 110, reach: 1.30, turn: 1.30 },
+  paladin: { effect: 'holyStrike', mode: 'melee', beforeMs: 125, afterMs: 185, reach: 1.30, turn: 0.40 },
+  assassin: { effect: 'pierce', mode: 'melee', beforeMs: 80, afterMs: 100, reach: 1.28, turn: 0 },
+  necromancer: { effect: 'spear', mode: 'flight', flightMs: 250, tip: 0.46, lift: 0 },
+  druid: { effect: 'wrath', mode: 'flight', flightMs: 330, tip: 0.46, lift: 0.32 },
+};
 
 type Strike = {
-  job: 'barbarian' | 'necromancer';
+  motion: AttackMotion;
   from: GroundPoint;
   target: GroundPoint;
   windupMs: number;
@@ -26,6 +35,7 @@ function opacity(meshes: readonly AbstractMesh[], value: number) {
 }
 
 export async function loadMillEffects(scene: Scene) {
+  const effects = Object.keys(harborMillEffects) as EffectId[];
   const loaded = await Promise.allSettled(effects.map(async id => ({
     id,
     asset: await LoadAssetContainerAsync(harborMillEffects[id].url, scene),
@@ -60,23 +70,20 @@ export async function loadMillEffects(scene: Scene) {
     };
   }
 
-  const [axe, spear, warning, ring] = assets.map(mount);
+  const mounted = Object.fromEntries(assets.map(asset => [asset.id, mount(asset)]));
+  const { warning, ring } = mounted;
   let strike: Strike | undefined;
   let disposed = false;
   const clearStrike = () => {
+    if (strike) mounted[strike.motion.effect].root.setEnabled(false);
     strike = undefined;
-    axe.root.setEnabled(false);
-    spear.root.setEnabled(false);
   };
   const clearWarning = () => warning.root.setEnabled(false);
   const dispose = () => {
     if (disposed) return;
     disposed = true;
     scene.onDisposeObservable.removeCallback(dispose);
-    axe.dispose();
-    spear.dispose();
-    warning.dispose();
-    ring.dispose();
+    for (const effect of Object.values(mounted)) effect.dispose();
   };
   scene.onDisposeObservable.addOnce(dispose);
 
@@ -87,10 +94,10 @@ export async function loadMillEffects(scene: Scene) {
       warning.root.setEnabled(true);
     },
     clearWarning,
-    strike(job: Strike['job'], from: GroundPoint, target: GroundPoint, windupMs: number) {
+    strike(job: HarborJob, from: GroundPoint, target: GroundPoint, windupMs: number) {
       clearStrike();
       strike = {
-        job,
+        motion: motion[job],
         from: { x: from.x, z: from.z },
         target: { x: target.x, z: target.z },
         windupMs,
@@ -101,7 +108,8 @@ export async function loadMillEffects(scene: Scene) {
       if (!strike || strike.elapsedMs >= strike.windupMs) return;
       strike.target.x = target.x;
       strike.target.z = target.z;
-      const launch = strike.job === 'necromancer' ? Math.max(0, strike.windupMs - spearFlightMs) : strike.windupMs;
+      const lead = strike.motion.mode === 'flight' ? strike.motion.flightMs : 0;
+      const launch = Math.max(0, strike.windupMs - lead);
       if (from && strike.elapsedMs < launch) {
         strike.from.x = from.x;
         strike.from.z = from.z;
@@ -110,34 +118,37 @@ export async function loadMillEffects(scene: Scene) {
     update(dtMs: number) {
       if (!strike) return;
       strike.elapsedMs += dtMs;
-      const { job, elapsedMs, windupMs, from, target } = strike;
+      const { motion, elapsedMs, windupMs, from, target } = strike;
+      const { root, meshes } = mounted[motion.effect];
       const dx = target.x - from.x;
       const dz = target.z - from.z;
       const distance = Math.hypot(dx, dz);
       const facing = Math.atan2(dx, dz);
-      if (job === 'necromancer') {
-        const flight = Math.min(windupMs, spearFlightMs);
+      if (motion.mode === 'flight') {
+        const flight = Math.min(windupMs, motion.flightMs);
         if (elapsedMs < windupMs - flight) return;
         if (elapsedMs > windupMs + 55) { clearStrike(); return; }
         const progress = flight ? Math.min(1, (elapsedMs - windupMs + flight) / flight) : 1;
-        const tipOffset = Math.min(spearTipOffset, distance * 0.8);
+        const tipOffset = Math.min(motion.tip, distance * 0.8);
         const path = distance ? (1 - tipOffset / distance) * progress : 0;
-        spear.root.position.set(from.x + dx * path, 1.18 - 0.28 * progress, from.z + dz * path);
-        spear.root.rotation.y = facing;
-        spear.root.scaling.z = tipOffset / spearTipOffset;
-        spear.root.setEnabled(true);
+        const height = 1.18 - 0.28 * progress + motion.lift * Math.sin(Math.PI * progress);
+        root.position.set(from.x + dx * path, height, from.z + dz * path);
+        root.rotation.y = facing;
+        root.scaling.z = tipOffset / motion.tip;
+        opacity(meshes, Math.max(0, 1 - Math.max(0, elapsedMs - windupMs) / 55));
+        root.setEnabled(true);
         return;
       }
-      const start = Math.max(0, windupMs - (axeSweepMs - axeFollowThroughMs));
-      const finish = windupMs + axeFollowThroughMs;
+      const start = Math.max(0, windupMs - motion.beforeMs);
+      const finish = windupMs + motion.afterMs;
       if (elapsedMs < start) return;
       if (elapsedMs >= finish) { clearStrike(); return; }
       const progress = (elapsedMs - start) / (finish - start);
-      axe.root.position.set(from.x, 1.02, from.z);
-      axe.root.rotation.y = facing + (progress - 0.58) * 1.3;
-      axe.root.scaling.z = Math.max(0.8, distance / 1.3);
-      opacity(axe.meshes, Math.min(1, progress * 6, (1 - progress) * 4));
-      axe.root.setEnabled(true);
+      root.position.set(from.x, 1.02, from.z);
+      root.rotation.y = facing + motion.turn * (elapsedMs - windupMs) / (finish - start);
+      root.scaling.z = Math.max(0.8, distance / motion.reach);
+      opacity(meshes, Math.min(1, progress * 6, (1 - progress) * 4));
+      root.setEnabled(true);
     },
     clearStrike,
     clear() {

@@ -89,4 +89,47 @@ describe('Harbor mill effects', () => {
     expect(effect('ring')).toBeNull();
     expect(hero.isDisposed()).toBe(false);
   });
+
+  it.each([
+    { job: 'paladin', id: 'holyStrike', reach: 1.30, beforeMs: 125, afterMs: 185 },
+    { job: 'assassin', id: 'pierce', reach: 1.28, beforeMs: 80, afterMs: 100 },
+  ] as const)('aims $job’s own model at the opponent on impact', async ({ job, id, reach, beforeMs, afterMs }) => {
+    const visual = await loadMillEffects(scene);
+    const attack = effect(id);
+    visual.strike(job, new Vector3(1, 0, 4), new Vector3(3, 0, 4), 480);
+    visual.update(480 - beforeMs - 1);
+    expect(attack.isEnabled()).toBe(false);
+    visual.aim({ x: 4, z: 3 }, { x: 2, z: 3 });
+    visual.update(beforeMs + 1);
+    expect(attack.isEnabled()).toBe(true);
+    const tip = Vector3.TransformCoordinates(new Vector3(0, 0, reach), attack.computeWorldMatrix());
+    expect(tip.x).toBeCloseTo(4);
+    expect(tip.z).toBeCloseTo(3);
+    expect(effect('axe').isEnabled()).toBe(false);
+    visual.update(afterMs);
+    expect(attack.isEnabled()).toBe(false);
+  });
+
+  it('arcs the druid seed from its launch point and reaches the aimed target at resolution', async () => {
+    const visual = await loadMillEffects(scene);
+    const seed = effect('wrath');
+    visual.strike('druid', new Vector3(2, 0, 1), new Vector3(4, 0, 7), 920);
+    visual.update(589);
+    expect(seed.isEnabled()).toBe(false);
+    visual.update(1);
+    expect(seed.position.asArray()).toEqual([2, 1.18, 1]);
+    visual.aim({ x: 4, z: 7 }, { x: 30, z: 30 });
+    visual.update(165);
+    expect(seed.isEnabled()).toBe(true);
+    expect(seed.position.y).toBeGreaterThan(1.18);
+    expect(seed.position.x).toBeLessThan(4);
+    visual.aim({ x: 5, z: 7 });
+    visual.update(165);
+    const tip = Vector3.TransformCoordinates(new Vector3(0, 0, 0.46), seed.computeWorldMatrix());
+    expect(tip.x).toBeCloseTo(5);
+    expect(tip.z).toBeCloseTo(7);
+    expect(effect('spear').isEnabled()).toBe(false);
+    visual.clearStrike();
+    expect(seed.isEnabled()).toBe(false);
+  });
 });
