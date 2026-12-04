@@ -46,6 +46,50 @@ FVector ForestMovement::ScreenDirection(float Up, float Right, float CameraYaw)
         .GetClampedToMaxSize(1.f);
 }
 
+namespace
+{
+FVector SteerManualMovement(const AForestCharacter& Character, const FVector& Input,
+                           const FVector& PriorDirection, float DeltaSeconds, bool bUseNavigation)
+{
+    const FVector Start = Character.GetActorLocation();
+    const auto* Capsule = Character.GetCapsuleComponent();
+    const auto Shape = FCollisionShape::MakeCapsule(Capsule->GetScaledCapsuleRadius(),
+                                                   Capsule->GetScaledCapsuleHalfHeight());
+    FCollisionQueryParams Query(SCENE_QUERY_STAT(ForestManualMovement), false, &Character);
+    auto* World = Character.GetWorld();
+    const auto* Navigation = bUseNavigation ? FNavigationSystem::GetCurrent<UNavigationSystemV1>(World) : nullptr;
+    const double ProbeTime = FMath::Clamp(static_cast<double>(DeltaSeconds), .02, .05);
+    const double ProbeDistance = GetDefault<UForestSettings>()->MoveSpeed * ProbeTime * Input.Size2D();
+    const FVector Forward = Input.GetSafeNormal2D();
+
+    auto IsClear = [&](const FVector& Direction)
+    {
+        const FVector End = Start + Direction * ProbeDistance;
+        if (World->SweepTestByChannel(Start, End, FQuat::Identity, ECC_Pawn, Shape, Query))
+            return false;
+        // The fixed-step combat mover also rejects endpoints off the navigation mesh.
+        if (!Navigation) return true;
+        FNavLocation Projected;
+        return Navigation->ProjectPointToNavigation(End, Projected, FVector(25,25,150))
+            && FVector::Dist2D(End, Projected.Location) <= .1;
+    };
+    if (IsClear(Forward)) return Input;
+
+    const FVector Right = FVector::CrossProduct(FVector::UpVector, Forward);
+    const double PreferredSide = FVector::DotProduct(PriorDirection, Right) < -.1 ? -1.0 : 1.0;
+    // Try the smallest heading correction first. Bias ties toward the current sliding side.
+    for (const double Angle : {30.0, 60.0, 90.0})
+    {
+        for (const double Side : {PreferredSide, -PreferredSide})
+        {
+            const FVector Candidate = Forward.RotateAngleAxis(Angle * Side, FVector::UpVector);
+            if (IsClear(Candidate)) return Candidate * Input.Size2D();
+        }
+    }
+    return Input; // Let the actual movement sweep advance as far as possible in a tight corner.
+}
+}
+
 AForestCharacter::AForestCharacter()
 {
     PrimaryActorTick.bCanEverTick = true;
@@ -154,7 +198,7 @@ void AForestController::SetupInputComponent()
     InputComponent->BindAxis(TEXT("MoveRight"), this, &AForestController::MoveRight);
     InputComponent->BindAxis(TEXT("Orbit"), this, &AForestController::Orbit);
     InputComponent->BindAxis(TEXT("Zoom"), this, &AForestController::Zoom);
-    InputComponent->BindAction(TEXT("ClickMove"), IE_Pressed, this, &AForestController::ClickGround);
+    InputComponent->BindAction(TEXT("ClickMove"), IE_Pressed, this, &AForestController::ClickGround).bExecuteWhenPaused = true;
     InputComponent->BindAction(TEXT("OrbitHold"), IE_Pressed, this, &AForestController::BeginOrbit);
     InputComponent->BindAction(TEXT("OrbitHold"), IE_Released, this, &AForestController::EndOrbit).bExecuteWhenPaused = true;
     InputComponent->BindAction(TEXT("ResetView"), IE_Pressed, this, &AForestController::ResetView);
@@ -182,8 +226,11 @@ FVector AForestController::GetCombatMoveIntent(float DeltaSeconds)
         if (!Manual.IsNearlyZero())
         {
             if (IsClickMoving()) CancelPath(TEXT("WASD control"));
-            Intent=Manual;
-            LastMoveDirection=Manual;
+            const auto* Walker = Cast<AForestCharacter>(ControlledPawn);
+            Intent = Walker
+                ? SteerManualMovement(*Walker, Manual, LastMoveDirection, DeltaSeconds, Duel && Duel->IsRunning())
+                : Manual;
+            LastMoveDirection = Intent;
         }
         else if (IsClickMoving())
         {
@@ -244,28 +291,89 @@ void AForestController::ClickGround()
     }
 }
 
+namespace
+{
+UNavigationPath* WalkPath(APawn& Pawn,const FVector& Goal)
+{
+    auto* Path=UNavigationSystemV1::FindPathToLocationSynchronously(&Pawn,Pawn.GetNavAgentLocation(),Goal,&Pawn);
+    return Path && Path->IsValid() && !Path->IsPartial() && Path->PathPoints.Num()>=2 ? Path : nullptr;
+}
+
+UNavigationPath* ApproachObstacle(APawn& Pawn, UNavigationSystemV1& Nav, const FHitResult& Hit)
+{
+    auto* Solid=Hit.GetComponent();
+    if (!Solid || Solid->GetCollisionResponseToChannel(ECC_Pawn)!=ECR_Block) return nullptr;
+    const FVector Feet=Pawn.GetNavAgentLocation();
+    const FBox Bounds=Solid->Bounds.GetBox();
+    // Flat ground outside the playable area is not an obstacle to approach.
+    if (Bounds.Max.Z<Feet.Z+Pawn.GetSimpleCollisionRadius()*.5) return nullptr;
+    const float Radius=Pawn.GetSimpleCollisionRadius();
+    const float HalfHeight=Pawn.GetSimpleCollisionHalfHeight();
+    const FVector Anchor(Hit.ImpactPoint.X,Hit.ImpactPoint.Y,Feet.Z);
+    const FVector TowardsPawn=(Feet-Anchor).GetSafeNormal2D(UE_SMALL_NUMBER,FVector::ForwardVector);
+    TArray<FVector> Candidates;
+    // Sample the clicked footprint, with the pawn-facing side first for equal distances.
+    const double Reach=FMath::Clamp(Bounds.GetExtent().Size2D()+Radius*2,Radius*3.,Radius*10.);
+    for (double Ring=0;Ring<=Reach+Radius;Ring+=Radius)
+    {
+        const int32 Count=Ring>0?12:1;
+        for (int32 I=0;I<Count;++I)
+        {
+            const FVector Sample=Anchor+TowardsPawn.RotateAngleAxis(360.*I/Count,FVector::UpVector)*Ring;
+            FNavLocation Ground;
+            if (!Nav.ProjectPointToNavigation(Sample,Ground,FVector(Radius,Radius,HalfHeight))) continue;
+            if (Candidates.ContainsByPredicate([&](const FVector& P){return P.Equals(Ground.Location,2.);})) continue;
+            Candidates.Add(Ground.Location);
+        }
+    }
+    Candidates.StableSort([&](const FVector& A,const FVector& B){
+        return FVector::DistSquared2D(A,Anchor)<FVector::DistSquared2D(B,Anchor);
+    });
+    const FVector Lift(0,0,HalfHeight+2);
+    const auto Capsule=FCollisionShape::MakeCapsule(Radius,HalfHeight);
+    for (const FVector& Candidate:Candidates)
+    {
+        // Movable scenery can occupy a baked navigation polygon (e.g. the training pillar).
+        FHitResult Block;
+        if (Solid->SweepComponent(Block,Candidate+Lift,Candidate+Lift+FVector(0,0,1),FQuat::Identity,Capsule)) continue;
+        auto* Path=WalkPath(Pawn,Candidate);
+        if (!Path) continue;
+        bool bClear=true;
+        for (int32 I=1;I<Path->PathPoints.Num();++I)
+            if (Solid->SweepComponent(Block,Path->PathPoints[I-1]+Lift,Path->PathPoints[I]+Lift,FQuat::Identity,Capsule))
+            {bClear=false;break;}
+        if (bClear) return Path;
+    }
+    return nullptr;
+}
+}
+
 bool AForestController::MoveAtScreenPosition(FVector2D Screen)
 {
-    if (IsPaused() || bOrbiting || !GetPawn()) return false;
+    if (bOrbiting || !GetPawn()) return false;
     if (Duel && Duel->HandleClick(Screen)) return false;
+    if (IsPaused()) return false;
     if (Duel && !Duel->AllowsMovement()) return false;
     // The informational HUD owns its rectangle; clicks there must not move.
     if (!Duel && Screen.X >= 24 && Screen.X <= 540 && Screen.Y >= 24 && Screen.Y <= 170) return false;
-    CancelPath(TEXT("Choose walkable ground"));
     int32 Width, Height; GetViewportSize(Width,Height);
     if (!FMath::IsFinite(Screen.X) || !FMath::IsFinite(Screen.Y) || Screen.X<0 || Screen.Y<0 || Screen.X>=Width || Screen.Y>=Height) return false;
     FHitResult Hit;
-    if (!GetHitResultAtScreenPosition(Screen,ECC_Visibility,false,Hit) || Hit.ImpactNormal.Z < .7f) return false;
+    if (!GetHitResultAtScreenPosition(Screen,ECC_Visibility,false,Hit)) return false;
     auto* Nav = FNavigationSystem::GetCurrent<UNavigationSystemV1>(GetWorld());
     FNavLocation Destination;
-    if (!Nav || !Nav->ProjectPointToNavigation(Hit.ImpactPoint,Destination,FVector(30,30,60)))
-    { MoveStatus=TEXT("No walkable route here"); return false; }
-    // A click must not silently jump off a rock, outside the arena or across a wall.
-    if (FVector::Dist2D(Destination.Location,Hit.ImpactPoint)>30.f || FMath::Abs(Destination.Location.Z-Hit.ImpactPoint.Z)>30.f)
-    { MoveStatus=TEXT("Choose walkable ground"); return false; }
-    MovePath=UNavigationSystemV1::FindPathToLocationSynchronously(this,GetPawn()->GetNavAgentLocation(),Destination.Location,GetPawn());
-    if (!MovePath || !MovePath->IsValid() || MovePath->IsPartial() || MovePath->PathPoints.Num()<2)
-    { MovePath=nullptr; MoveStatus=TEXT("Destination unreachable"); return false; }
+    if (!Nav) return false;
+    UNavigationPath* NewPath=nullptr;
+    if (Hit.ImpactNormal.Z>=.7f && Nav->ProjectPointToNavigation(Hit.ImpactPoint,Destination,FVector(30,30,60))
+        && FVector::Dist2D(Destination.Location,Hit.ImpactPoint)<=30.f && FMath::Abs(Destination.Location.Z-Hit.ImpactPoint.Z)<=30.f)
+        NewPath=WalkPath(*GetPawn(),Destination.Location);
+    if (!NewPath) NewPath=ApproachObstacle(*GetPawn(),*Nav,Hit);
+    if (!NewPath)
+    {
+        if (!IsClickMoving()) MoveStatus=TEXT("Destination unreachable");
+        return false;
+    }
+    MovePath=NewPath;
     MovePoints=MovePath->PathPoints; PathIndex=1;
     ProgressPosition=GetPawn()->GetActorLocation(); StuckSeconds=0.f;
     MoveStatus=TEXT("Moving to marker");

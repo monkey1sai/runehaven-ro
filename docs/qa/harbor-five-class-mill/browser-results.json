@@ -1,0 +1,1168 @@
+{
+  "build": "4a62555",
+  "origin": "http://127.0.0.1:5196/",
+  "battles": [
+    {
+      "job": "paladin",
+      "round": 1,
+      "skill": "聖擊",
+      "start": {
+        "identity": [
+          "聖騎士",
+          "晨盾"
+        ],
+        "level": 1,
+        "xp": 0,
+        "wins": 0,
+        "hp": 2233,
+        "maxHp": 2233,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "聖騎士",
+            "晨盾"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1873,
+          "maxHp": 2233,
+          "enemyHp": 444,
+          "enemyMax": 610,
+          "skillHit": 166
+        },
+        {
+          "identity": [
+            "聖騎士",
+            "晨盾"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1513,
+          "maxHp": 2233,
+          "enemyHp": 278,
+          "enemyMax": 610,
+          "skillHit": 166
+        },
+        {
+          "identity": [
+            "聖騎士",
+            "晨盾"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 793,
+          "maxHp": 2233,
+          "enemyHp": 112,
+          "enemyMax": 610,
+          "skillHit": 166
+        },
+        {
+          "identity": [
+            "聖騎士",
+            "晨盾"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 433,
+          "maxHp": 2233,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 112
+        }
+      ],
+      "capturedFrames": 23,
+      "claim": {
+        "identity": [
+          "聖騎士",
+          "晨盾"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 433,
+        "maxHp": 2233,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 112,
+        "reward": "已取得 100 經驗，荊棘指環可在裝備欄穿戴。"
+      }
+    },
+    {
+      "job": "assassin",
+      "round": 1,
+      "skill": "穿刺",
+      "start": {
+        "identity": [
+          "刺客",
+          "影刃"
+        ],
+        "level": 1,
+        "xp": 0,
+        "wins": 0,
+        "hp": 2207,
+        "maxHp": 2207,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1847,
+          "maxHp": 2207,
+          "enemyHp": 475,
+          "enemyMax": 610,
+          "skillHit": 135
+        },
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1487,
+          "maxHp": 2207,
+          "enemyHp": 340,
+          "enemyMax": 610,
+          "skillHit": 135
+        },
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 767,
+          "maxHp": 2207,
+          "enemyHp": 205,
+          "enemyMax": 610,
+          "skillHit": 135
+        },
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 407,
+          "maxHp": 2207,
+          "enemyHp": 70,
+          "enemyMax": 610,
+          "skillHit": 135
+        },
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 47,
+          "maxHp": 2207,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 70
+        }
+      ],
+      "capturedFrames": 21,
+      "claim": {
+        "identity": [
+          "刺客",
+          "影刃"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 47,
+        "maxHp": 2207,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 70,
+        "reward": "已取得 100 經驗，荊棘指環可在裝備欄穿戴。"
+      }
+    },
+    {
+      "job": "druid",
+      "round": 1,
+      "skill": "自然之怒",
+      "start": {
+        "identity": [
+          "德魯伊",
+          "青芽"
+        ],
+        "level": 1,
+        "xp": 0,
+        "wins": 0,
+        "hp": 2215,
+        "maxHp": 2215,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "德魯伊",
+            "青芽"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1855,
+          "maxHp": 2215,
+          "enemyHp": 401,
+          "enemyMax": 610,
+          "skillHit": 209
+        },
+        {
+          "identity": [
+            "德魯伊",
+            "青芽"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1495,
+          "maxHp": 2215,
+          "enemyHp": 192,
+          "enemyMax": 610,
+          "skillHit": 209
+        },
+        {
+          "identity": [
+            "德魯伊",
+            "青芽"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 775,
+          "maxHp": 2215,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 192
+        }
+      ],
+      "capturedFrames": 30,
+      "claim": {
+        "identity": [
+          "德魯伊",
+          "青芽"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 775,
+        "maxHp": 2215,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 192,
+        "reward": "已取得 100 經驗，荊棘指環可在裝備欄穿戴。"
+      }
+    },
+    {
+      "job": "barbarian",
+      "round": 1,
+      "skill": "揮斧",
+      "start": {
+        "identity": [
+          "野蠻人",
+          "斧衛"
+        ],
+        "level": 1,
+        "xp": 0,
+        "wins": 0,
+        "hp": 2257,
+        "maxHp": 2257,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 2257,
+          "maxHp": 2257,
+          "enemyHp": 475,
+          "enemyMax": 610,
+          "skillHit": 135
+        },
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1537,
+          "maxHp": 2257,
+          "enemyHp": 340,
+          "enemyMax": 610,
+          "skillHit": 135
+        },
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1177,
+          "maxHp": 2257,
+          "enemyHp": 205,
+          "enemyMax": 610,
+          "skillHit": 135
+        },
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 817,
+          "maxHp": 2257,
+          "enemyHp": 70,
+          "enemyMax": 610,
+          "skillHit": 135
+        },
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 457,
+          "maxHp": 2257,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 70
+        }
+      ],
+      "claim": {
+        "identity": [
+          "野蠻人",
+          "斧衛"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 457,
+        "maxHp": 2257,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 70,
+        "reward": "已取得 100 經驗，荊棘指環可在裝備欄穿戴。"
+      }
+    },
+    {
+      "job": "necromancer",
+      "round": 1,
+      "skill": "骨矛",
+      "start": {
+        "identity": [
+          "死靈法師",
+          "骨燈"
+        ],
+        "level": 1,
+        "xp": 0,
+        "wins": 0,
+        "hp": 2181,
+        "maxHp": 2181,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "死靈法師",
+            "骨燈"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 2181,
+          "maxHp": 2181,
+          "enemyHp": 401,
+          "enemyMax": 610,
+          "skillHit": 209
+        },
+        {
+          "identity": [
+            "死靈法師",
+            "骨燈"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 1461,
+          "maxHp": 2181,
+          "enemyHp": 140,
+          "enemyMax": 610,
+          "skillHit": 209,
+          "skeletonHit": 52
+        },
+        {
+          "identity": [
+            "死靈法師",
+            "骨燈"
+          ],
+          "level": 1,
+          "xp": 0,
+          "wins": 0,
+          "hp": 741,
+          "maxHp": 2181,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 88,
+          "skeletonHit": 52
+        }
+      ],
+      "claim": {
+        "identity": [
+          "死靈法師",
+          "骨燈"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 741,
+        "maxHp": 2181,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 88,
+        "skeletonHit": 52,
+        "reward": "已取得 100 經驗，荊棘指環可在裝備欄穿戴。"
+      }
+    },
+    {
+      "job": "necromancer",
+      "round": 2,
+      "skill": "骨矛",
+      "start": {
+        "identity": [
+          "死靈法師",
+          "骨燈"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 2183,
+        "maxHp": 2183,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "死靈法師",
+            "骨燈"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 2183,
+          "maxHp": 2183,
+          "enemyHp": 397,
+          "enemyMax": 610,
+          "skillHit": 213
+        },
+        {
+          "identity": [
+            "死靈法師",
+            "骨燈"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1463,
+          "maxHp": 2183,
+          "enemyHp": 344,
+          "enemyMax": 610,
+          "skillHit": 213,
+          "skeletonHit": 53
+        },
+        {
+          "identity": [
+            "死靈法師",
+            "骨燈"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 743,
+          "maxHp": 2183,
+          "enemyHp": 78,
+          "enemyMax": 610,
+          "skillHit": 213,
+          "skeletonHit": 53
+        },
+        {
+          "identity": [
+            "死靈法師",
+            "骨燈"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 743,
+          "maxHp": 2183,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 78,
+          "skeletonHit": 53
+        }
+      ],
+      "claim": {
+        "identity": [
+          "死靈法師",
+          "骨燈"
+        ],
+        "level": 2,
+        "xp": 200,
+        "wins": 2,
+        "hp": 743,
+        "maxHp": 2183,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 78,
+        "skeletonHit": 53,
+        "reward": "已取得 100 經驗。"
+      }
+    },
+    {
+      "job": "barbarian",
+      "round": 2,
+      "skill": "揮斧",
+      "start": {
+        "identity": [
+          "野蠻人",
+          "斧衛"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 2259,
+        "maxHp": 2259,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1899,
+          "maxHp": 2259,
+          "enemyHp": 473,
+          "enemyMax": 610,
+          "skillHit": 137
+        },
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1539,
+          "maxHp": 2259,
+          "enemyHp": 336,
+          "enemyMax": 610,
+          "skillHit": 137
+        },
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1179,
+          "maxHp": 2259,
+          "enemyHp": 199,
+          "enemyMax": 610,
+          "skillHit": 137
+        },
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 819,
+          "maxHp": 2259,
+          "enemyHp": 62,
+          "enemyMax": 610,
+          "skillHit": 137
+        },
+        {
+          "identity": [
+            "野蠻人",
+            "斧衛"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 99,
+          "maxHp": 2259,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 62
+        }
+      ],
+      "claim": {
+        "identity": [
+          "野蠻人",
+          "斧衛"
+        ],
+        "level": 2,
+        "xp": 200,
+        "wins": 2,
+        "hp": 99,
+        "maxHp": 2259,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 62,
+        "reward": "已取得 100 經驗。"
+      }
+    },
+    {
+      "job": "druid",
+      "round": 2,
+      "skill": "自然之怒",
+      "start": {
+        "identity": [
+          "德魯伊",
+          "青芽"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 2219,
+        "maxHp": 2219,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "德魯伊",
+            "青芽"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 2219,
+          "maxHp": 2219,
+          "enemyHp": 397,
+          "enemyMax": 610,
+          "skillHit": 213
+        },
+        {
+          "identity": [
+            "德魯伊",
+            "青芽"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1499,
+          "maxHp": 2219,
+          "enemyHp": 184,
+          "enemyMax": 610,
+          "skillHit": 213
+        },
+        {
+          "identity": [
+            "德魯伊",
+            "青芽"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 779,
+          "maxHp": 2219,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 184
+        }
+      ],
+      "claim": {
+        "identity": [
+          "德魯伊",
+          "青芽"
+        ],
+        "level": 2,
+        "xp": 200,
+        "wins": 2,
+        "hp": 779,
+        "maxHp": 2219,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 184,
+        "reward": "已取得 100 經驗。"
+      }
+    },
+    {
+      "job": "assassin",
+      "round": 2,
+      "skill": "穿刺",
+      "start": {
+        "identity": [
+          "刺客",
+          "影刃"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 2209,
+        "maxHp": 2209,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 2209,
+          "maxHp": 2209,
+          "enemyHp": 473,
+          "enemyMax": 610,
+          "skillHit": 137
+        },
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1489,
+          "maxHp": 2209,
+          "enemyHp": 336,
+          "enemyMax": 610,
+          "skillHit": 137
+        },
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1129,
+          "maxHp": 2209,
+          "enemyHp": 199,
+          "enemyMax": 610,
+          "skillHit": 137
+        },
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 769,
+          "maxHp": 2209,
+          "enemyHp": 62,
+          "enemyMax": 610,
+          "skillHit": 137
+        },
+        {
+          "identity": [
+            "刺客",
+            "影刃"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 409,
+          "maxHp": 2209,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 62
+        }
+      ],
+      "claim": {
+        "identity": [
+          "刺客",
+          "影刃"
+        ],
+        "level": 2,
+        "xp": 200,
+        "wins": 2,
+        "hp": 409,
+        "maxHp": 2209,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 62,
+        "reward": "已取得 100 經驗。"
+      }
+    },
+    {
+      "job": "paladin",
+      "round": 2,
+      "skill": "聖擊",
+      "start": {
+        "identity": [
+          "聖騎士",
+          "晨盾"
+        ],
+        "level": 2,
+        "xp": 100,
+        "wins": 1,
+        "hp": 2234,
+        "maxHp": 2234,
+        "enemyHp": 610,
+        "enemyMax": 610
+      },
+      "hits": [
+        {
+          "identity": [
+            "聖騎士",
+            "晨盾"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 2234,
+          "maxHp": 2234,
+          "enemyHp": 442,
+          "enemyMax": 610,
+          "skillHit": 168
+        },
+        {
+          "identity": [
+            "聖騎士",
+            "晨盾"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1514,
+          "maxHp": 2234,
+          "enemyHp": 274,
+          "enemyMax": 610,
+          "skillHit": 168
+        },
+        {
+          "identity": [
+            "聖騎士",
+            "晨盾"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 1154,
+          "maxHp": 2234,
+          "enemyHp": 106,
+          "enemyMax": 610,
+          "skillHit": 168
+        },
+        {
+          "identity": [
+            "聖騎士",
+            "晨盾"
+          ],
+          "level": 2,
+          "xp": 100,
+          "wins": 1,
+          "hp": 794,
+          "maxHp": 2234,
+          "enemyHp": 0,
+          "enemyMax": 610,
+          "skillHit": 106
+        }
+      ],
+      "claim": {
+        "identity": [
+          "聖騎士",
+          "晨盾"
+        ],
+        "level": 2,
+        "xp": 200,
+        "wins": 2,
+        "hp": 794,
+        "maxHp": 2234,
+        "enemyHp": 0,
+        "enemyMax": 610,
+        "skillHit": 106,
+        "reward": "已取得 100 經驗。"
+      }
+    }
+  ],
+  "equipment": [
+    {
+      "job": "paladin",
+      "when": "firstWin",
+      "name": "晨盾",
+      "mainHand": "晨光權槌",
+      "readout": [
+        "- generic \"聖騎士\": 晨盾",
+        "- button \"晨光權槌 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- paragraph: 副手 · 紋章盾",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "assassin",
+      "when": "firstWin",
+      "name": "影刃",
+      "mainHand": "赤紋彎刃",
+      "readout": [
+        "- generic \"刺客\": 影刃",
+        "- button \"赤紋彎刃 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- paragraph: 副手 · 副手短匕",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "druid",
+      "when": "firstWin",
+      "name": "青芽",
+      "mainHand": "萌芽長杖",
+      "readout": [
+        "- generic \"德魯伊\": 青芽",
+        "- button \"萌芽長杖 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "barbarian",
+      "when": "firstWin",
+      "name": "斧衛",
+      "mainHand": "餘燼破斧",
+      "readout": [
+        "- generic \"野蠻人\": 斧衛",
+        "- button \"餘燼破斧 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "necromancer",
+      "when": "firstWin",
+      "name": "骨燈",
+      "mainHand": "魂燈法杖",
+      "readout": [
+        "- generic \"死靈法師\": 骨燈",
+        "- button \"魂燈法杖 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "necromancer",
+      "when": "reopened",
+      "name": "骨燈",
+      "mainHand": "魂燈法杖",
+      "readout": [
+        "- generic \"死靈法師\": 骨燈",
+        "- button \"魂燈法杖 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "barbarian",
+      "when": "reopened",
+      "name": "斧衛",
+      "mainHand": "餘燼破斧",
+      "readout": [
+        "- generic \"野蠻人\": 斧衛",
+        "- button \"餘燼破斧 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "druid",
+      "when": "reopened",
+      "name": "青芽",
+      "mainHand": "萌芽長杖",
+      "readout": [
+        "- generic \"德魯伊\": 青芽",
+        "- button \"萌芽長杖 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "assassin",
+      "when": "reopened",
+      "name": "影刃",
+      "mainHand": "赤紋彎刃",
+      "readout": [
+        "- generic \"刺客\": 影刃",
+        "- button \"赤紋彎刃 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- paragraph: 副手 · 副手短匕",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    },
+    {
+      "job": "paladin",
+      "when": "reopened",
+      "name": "晨盾",
+      "mainHand": "晨光權槌",
+      "readout": [
+        "- generic \"聖騎士\": 晨盾",
+        "- button \"晨光權槌 已裝備\" [disabled] [pressed]:",
+        "- generic: 已裝備",
+        "- paragraph: 副手 · 紋章盾",
+        "- button \"取下荊棘指環\" [pressed]:",
+        "- generic: 已裝備"
+      ]
+    }
+  ],
+  "consoleErrors": [
+    {
+      "phase": "first",
+      "errors": []
+    },
+    {
+      "phase": "second",
+      "errors": []
+    }
+  ],
+  "closedTab": "1345608159",
+  "reopenedTab": "1345608187",
+  "savedAfterSecond": [
+    {
+      "job": "paladin",
+      "identity": [
+        "聖騎士",
+        "晨盾"
+      ],
+      "level": 2,
+      "xp": 200,
+      "wins": 2,
+      "hp": 2234,
+      "maxHp": 2234
+    },
+    {
+      "job": "assassin",
+      "identity": [
+        "刺客",
+        "影刃"
+      ],
+      "level": 2,
+      "xp": 200,
+      "wins": 2,
+      "hp": 2209,
+      "maxHp": 2209
+    },
+    {
+      "job": "druid",
+      "identity": [
+        "德魯伊",
+        "青芽"
+      ],
+      "level": 2,
+      "xp": 200,
+      "wins": 2,
+      "hp": 2219,
+      "maxHp": 2219
+    },
+    {
+      "job": "barbarian",
+      "identity": [
+        "野蠻人",
+        "斧衛"
+      ],
+      "level": 2,
+      "xp": 200,
+      "wins": 2,
+      "hp": 2259,
+      "maxHp": 2259
+    },
+    {
+      "job": "necromancer",
+      "identity": [
+        "死靈法師",
+        "骨燈"
+      ],
+      "level": 2,
+      "xp": 200,
+      "wins": 2,
+      "hp": 2183,
+      "maxHp": 2183
+    }
+  ],
+  "finalEffects": {
+    "build": "27a250b",
+    "actions": [
+      {
+        "job": "paladin",
+        "frames": 22,
+        "hit": 168,
+        "remaining": 442
+      },
+      {
+        "job": "assassin",
+        "frames": 23,
+        "hit": 137,
+        "remaining": 473
+      }
+    ],
+    "consoleErrors": []
+  }
+}

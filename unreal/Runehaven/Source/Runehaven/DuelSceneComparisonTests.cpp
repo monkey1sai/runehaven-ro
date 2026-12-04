@@ -31,7 +31,7 @@ public:
         switch(Phase)
         {
         case 0:
-            if(Now-Started<3)return false;PC->Resume();PC->ResetView();Tap(PC,EKeys::F4);Next(1);break;
+            if(Now-Started<3)return false;PC->Resume();PC->ResetView();D->HandleKey(EKeys::H);Tap(PC,EKeys::F4);Next(1);break;
         case 1:
             Test->TestEqual(TEXT("Expected class"),D->PlayerJob,Attack<2?FString(TEXT("swordsman")):FString(TEXT("magician")));
             Test->TestEqual(TEXT("Class change clears A"),Comparison(D),FString(TEXT("no-reference")));
@@ -76,7 +76,7 @@ public:
             if(!ReadyDraft(D))break;SetDraft(PC,VectorB());Test->TestEqual(TEXT("Applied B remains equal cost"),Comparison(D),FString(TEXT("same-cost")));Click(PC,100,418);CheckA(D);Next(10);break;
         case 151:
             if(!ReadyDraft(D))break;Click(PC,720,418);Test->TestEqual(TEXT("Clear A via product button"),Comparison(D),FString(TEXT("no-reference")));Click(PC,520,418);Click(PC,300,418);
-            ClickBuild(PC,Attack<2?0:3);Test->TestTrue(TEXT("Preset preserves pinned A"),D->StatReference.Profile().IsValid());
+            D->HandleKey(EKeys::H);ClickBuild(PC,Attack<2?0:3);Test->TestTrue(TEXT("Preset preserves pinned A"),D->StatReference.Profile().IsValid());
             if(Attack==1){++Attack;Tap(PC,EKeys::F4);Next(1);}else{Tap(PC,EKeys::F12);Next(152);}break;
         case 152:
             Test->TestEqual(TEXT("Exercise clears A"),Comparison(D),FString(TEXT("no-reference")));Test->TestFalse(TEXT("Fixed exercise pin rejected"),D->PinStatsReference());return true;

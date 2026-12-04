@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 export const PORT = 18943;
-export const VERSIONS = Object.freeze({ server: '0.5.30', sdk: '1.32.1', ws: '8.22.0' });
+export const VERSIONS = Object.freeze({ server: '0.5.30', sdk: '1.32.1', ws: '8.23.1' });
 export const KEYS = Object.freeze(['W','A','S','D','M','B','G','Tab','Enter','Escape','One','Two','Three','Four','Five','Six','Q','E','R','T','X','F1','F3','F8']);
 const fields = { missing: [], start: [], policy: [], play: [], stop: [], audit: [], close: [], key: ['key'], screenshot: ['filename'] };
 export function commandOf(value) {

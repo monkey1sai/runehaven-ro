@@ -1,5 +1,6 @@
 #include "DuelScene.h"
 #include "ForestGame.h"
+#include "RunehavenHudLanguage.h"
 #include "Dom/JsonObject.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
@@ -9,7 +10,7 @@ void UDuelSceneComponent::DrawMagePractice(AForestHUD& H)
 {
     const float S=FMath::Min(H.GameCanvas()->SizeX/1280.f,H.GameCanvas()->SizeY/720.f);
     const FLinearColor Mint(.35f,.94f,.8f),Gold(.98f,.84f,.44f),Muted(.63f,.74f,.76f);
-    auto T=[&](const FString& V,double X,double Y,FLinearColor C,double Scale){H.DrawText(V,C,X*S,Y*S,GEngine->GetMediumFont(),S*Scale);};
+    auto T=[&](const FString& V,double X,double Y,FLinearColor C,double Scale){FRunehavenHudLanguage::Draw(H,V,C,X*S,Y*S,S*Scale);};
     H.DrawRect(FLinearColor(.015f,.04f,.045f,.95f),24*S,152*S,516*S,94*S);
     T(bMagePractice?TEXT("M  MAGE DUEL  /  leave for Free training"):TEXT("M  Choose mage duel / mixed builds + tactical partner"),36,158,Gold,.8);
     if(!bMagePractice){T(TEXT("Manual play / 5 opponent policies / key exchanges after the round"),36,189,Muted,.68);return;}
@@ -25,7 +26,7 @@ void UDuelSceneComponent::DrawRoundNotes(AForestHUD& H)
     const float S=FMath::Min(H.GameCanvas()->SizeX/1280.f,H.GameCanvas()->SizeY/720.f);
     const float X=H.GameCanvas()->SizeX/S*.5f-450,Y=H.GameCanvas()->SizeY/S*.5f-100;
     const FLinearColor Mint(.35f,.94f,.8f),Gold(.98f,.84f,.44f),Muted(.63f,.74f,.76f);
-    auto T=[&](const FString& V,double A,double B,FLinearColor C,double Scale){H.DrawText(V,C,(X+A)*S,(Y+B)*S,GEngine->GetMediumFont(),S*Scale);};
+    auto T=[&](const FString& V,double A,double B,FLinearColor C,double Scale){FRunehavenHudLanguage::Draw(H,V,C,(X+A)*S,(Y+B)*S,S*Scale);};
     H.DrawRect(FLinearColor(.015f,.04f,.045f,.96f),X*S,Y*S,900*S,340*S);
     T(TEXT("KEY EXCHANGES / OBSERVED EVENTS"),22,16,Gold,1.05);
     T(TEXT("Chronological observations; hidden enemy events omitted. No causal verdict or ranking."),22,46,Muted,.69);

@@ -31,7 +31,7 @@ public:
         switch(Phase)
         {
         case 0:
-            if(Now-Started<3)return false;PC->Resume();PC->ResetView();ViewMode=GEngine->GameViewport->ViewModeIndex;Tap(PC,EKeys::F4);Next(1);break;
+            if(Now-Started<3)return false;PC->Resume();PC->ResetView();D->HandleKey(EKeys::H);ViewMode=GEngine->GameViewport->ViewModeIndex;Tap(PC,EKeys::F4);Next(1);break;
         case 1:
             Test->TestEqual(TEXT("Sword selected via F4"),D->PlayerJob,FString(TEXT("swordsman")));ClickBuild(PC,3);Seed=D->BuildPreviewSnapshot();Tap(PC,EKeys::C);Next(2);break;
         case 2:
@@ -85,13 +85,13 @@ public:
                 History=D->FeedbackSnapshot();
                 if(Attack==0){Tap(PC,EKeys::F3);Next(30,.3);}
                 else if(Attack==1){Tap(PC,EKeys::F4);Next(40);}
-                else if(Attack==2){Open(PC);Step(PC,3,-1);Apply(PC);++Attack;Next(14);}
-                else{ClickBuild(PC,3);Test->TestFalse(TEXT("Preset clears custom"),D->HasCustomStats());Test->TestEqual(TEXT("Preset does not mutate notes"),D->FeedbackSnapshot(),History);Next(50);}
+                else if(Attack==2){D->HandleKey(EKeys::H);Open(PC);Step(PC,3,-1);Apply(PC);++Attack;Next(14);}
+                else{D->HandleKey(EKeys::H);ClickBuild(PC,3);Test->TestFalse(TEXT("Preset clears custom"),D->HasCustomStats());Test->TestEqual(TEXT("Preset does not mutate notes"),D->FeedbackSnapshot(),History);Next(50);}
             }break;
         case 30:
             Test->TestTrue(TEXT("Same custom replay starts"),D->IsRunning());Test->TestEqual(TEXT("Replay exact custom"),Encode(D->PlayerProfile),Before);Tap(PC,EKeys::F8);Next(31);break;
         case 31:
-            Test->TestTrue(TEXT("Same custom equality"),Parse(D->FeedbackSnapshot())->GetStringField(TEXT("comparison")).StartsWith(TEXT("Same setup")));Save(D->FeedbackSnapshot(),TEXT("same-custom-summary.json"));History=D->FeedbackSnapshot();Open(PC);Step(PC,0,1);Test->TestEqual(TEXT("Draft leaves notes immutable"),D->FeedbackSnapshot(),History);Cancel(PC);Test->TestEqual(TEXT("Cancel leaves custom immutable"),D->BuildPreviewSnapshot(),Before);Open(PC);Step(PC,0,1);Apply(PC);Test->TestEqual(TEXT("Apply leaves notes immutable"),D->FeedbackSnapshot(),History);++Attack;Next(14);break;
+            Test->TestTrue(TEXT("Same custom equality"),Parse(D->FeedbackSnapshot())->GetStringField(TEXT("comparison")).StartsWith(TEXT("Same setup")));Save(D->FeedbackSnapshot(),TEXT("same-custom-summary.json"));History=D->FeedbackSnapshot();D->HandleKey(EKeys::H);Open(PC);Step(PC,0,1);Test->TestEqual(TEXT("Draft leaves notes immutable"),D->FeedbackSnapshot(),History);Cancel(PC);Test->TestEqual(TEXT("Cancel leaves custom immutable"),D->BuildPreviewSnapshot(),Before);Open(PC);Step(PC,0,1);Apply(PC);Test->TestEqual(TEXT("Apply leaves notes immutable"),D->FeedbackSnapshot(),History);++Attack;Next(14);break;
         case 40:
             Test->TestFalse(TEXT("Class change clears custom"),D->HasCustomStats());Test->TestEqual(TEXT("Mage chosen"),D->PlayerJob,FString(TEXT("magician")));ClickBuild(PC,7);Open(PC);Step(PC,2,-1);Step(PC,3,1);Step(PC,1,1);Capture(D,TEXT("mage-editor"));Phase=41;break;
         case 41:Apply(PC);++Attack;Next(14);break;

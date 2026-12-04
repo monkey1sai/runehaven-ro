@@ -1,0 +1,14 @@
+{
+  "id": "f4e991f7-bb3b-494a-a009-3f92059fbe98",
+  "name": "create",
+  "pid": 39968,
+  "code": 0,
+  "passed": true,
+  "tests": [
+    {
+      "name": "Runehaven.FirstRegion.Journey",
+      "state": "Success",
+      "messages": []
+    }
+  ]
+}

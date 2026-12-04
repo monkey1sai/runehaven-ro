@@ -1,10 +1,10 @@
 {
   "scope": "node_modules tree excluding top-level .bin and .package-lock.json",
-  "sha256": "916d8b2d3abfecef31bdb2f4c3520f74b5f2784b1a9a5e9827f81dbd1ee869d5",
+  "sha256": "e0d50f88fc602b5c9a7fa9a6a5f43634662887de326ed843948a9bdd3f95a32b",
   "versions": {
     "server": "0.5.30",
     "sdk": "1.32.1",
-    "ws": "8.22.0"
+    "ws": "8.23.1"
   },
-  "note": "body-parser patched to 2.4.0; upstream installed runtime is not modified"
+  "note": "Generated from npm ci --ignore-scripts using this repository's runtime/package-lock.json."
 }

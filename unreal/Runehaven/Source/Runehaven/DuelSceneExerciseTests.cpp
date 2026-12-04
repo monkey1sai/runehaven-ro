@@ -65,11 +65,11 @@ public:
         else if(Phase==21&&D->Exercise.Finished())
         {Test->TestTrue(TEXT("Actual covered recovery succeeds"),D->Exercise.Passed());Capture(D,TEXT("cover-result"));Wait=Now+.7;Phase=22;}
         else if(Phase==22&&Now>Wait)
-        {int32 W,H;PC->GetViewportSize(W,H);const double Scale=FMath::Min(double(W)/1280,double(H)/720);const auto Before=PC->GetPawn()->GetActorLocation();Test->TestTrue(TEXT("Mode HUD consumes screen click"),D->HandleClick(FVector2D(W-200*Scale,190*Scale)));Test->TestEqual(TEXT("HUD click selected free mode"),D->ExerciseMode,0);Test->TestFalse(TEXT("HUD click cannot start traversal"),PC->IsClickMoving());Test->TestTrue(TEXT("HUD click did not move actor"),Before.Equals(PC->GetPawn()->GetActorLocation()));Tap(PC,EKeys::F3);Wait=Now+.4;Phase=23;}
+        {int32 W,H;PC->GetViewportSize(W,H);const double Scale=FMath::Min(double(W)/1280,double(H)/720);const auto Before=PC->GetPawn()->GetActorLocation();D->HandleClick(FVector2D(453*Scale,27*Scale));Test->TestTrue(TEXT("Mode HUD consumes screen click"),D->HandleClick(FVector2D(W-200*Scale,190*Scale)));Test->TestEqual(TEXT("HUD click selected free mode"),D->ExerciseMode,0);Test->TestFalse(TEXT("HUD click cannot start traversal"),PC->IsClickMoving());Test->TestTrue(TEXT("HUD click did not move actor"),Before.Equals(PC->GetPawn()->GetActorLocation()));Tap(PC,EKeys::F3);Wait=Now+.4;Phase=23;}
         else if(Phase==23&&Now>Wait)
         {Test->TestTrue(TEXT("Free training still runs"),D->IsRunning());Test->TestFalse(TEXT("Free mode has no exercise observer state"),D->Exercise.Active());Tap(PC,EKeys::F8);GEngine->Exec(PC->GetWorld(),TEXT("r.SetRes 1024x768w"));Wait=Now+1;Phase=24;}
         else if(Phase==24&&Now>Wait)
-        {int32 W,H;PC->GetViewportSize(W,H);const double Scale=FMath::Min(double(W)/1280,double(H)/720);Test->TestTrue(TEXT("Scaled HUD consumes selection click"),D->HandleClick(FVector2D(W-200*Scale,190*Scale)));Test->TestEqual(TEXT("Scaled click selects exercise"),D->ExerciseMode,1);Capture(D,TEXT("scaled-selection"));Wait=Now+.7;Phase=25;}
+        {int32 W,H;PC->GetViewportSize(W,H);const double Scale=FMath::Min(double(W)/1280,double(H)/720);D->HandleClick(FVector2D(453*Scale,27*Scale));Test->TestTrue(TEXT("Scaled HUD consumes selection click"),D->HandleClick(FVector2D(W-200*Scale,190*Scale)));Test->TestEqual(TEXT("Scaled click selects exercise"),D->ExerciseMode,1);Capture(D,TEXT("scaled-selection"));Wait=Now+.7;Phase=25;}
         else if(Phase==25&&Now>Wait)
         {Restore(PC);GEngine->Exec(PC->GetWorld(),TEXT("r.SetRes 1280x720w"));return true;}
         return false;

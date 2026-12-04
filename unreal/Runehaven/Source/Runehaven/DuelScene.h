@@ -10,6 +10,7 @@
 #include "DuelStatDraft.h"
 #include "DuelMagePractice.h"
 #include "DuelRoundNotes.h"
+#include "FirstRegionProgress.h"
 #include "DuelScene.generated.h"
 
 class AForestController;
@@ -18,6 +19,7 @@ class AForestHUD;
 class FJsonObject;
 class UInputComponent;
 class UMaterialInstanceDynamic;
+class UMaterialInterface;
 class UAudioComponent;
 class AStaticMeshActor;
 
@@ -117,7 +119,13 @@ public:
     bool SelectMagePolicy(int32 Index);
     FString MagePracticeSnapshot() const;
     FString NotesSnapshot() const;
+    FString FirstRegionSnapshot() const;
 private:
+    enum class ETrainingPanel { None, Setup, Mage, Exercise, Help };
+    ETrainingPanel TrainingPanel = ETrainingPanel::None;
+    bool bHudHidden=false;
+    int32 VisibilityToolIndex() const;
+    void ToggleTrainingPanel(ETrainingPanel Panel);
     friend class FGrowthPauseCommand;
     friend class FSceneTerminalCommand;
     friend class FSceneV2Command;
@@ -138,6 +146,26 @@ private:
     friend class FMageStrategySceneCommand;
     friend class FMagePracticeSceneCommand;
     bool MageSetupUnlocked() const;
+    bool bFirstRegion=false,bFirstRegionRewardPending=false;
+    bool bFirstRegionRewardSuperseded=false;
+    FString FirstRegionJob,FirstRegionOutcome,FirstRegionPath,TrainingPlayerJob;
+    TUniquePtr<FFirstRegionProgress> FirstRegionProgress;
+    int32 FirstRegionSequence=0,FirstRegionEnemyAttacks=0;
+    int64 NextFirstRegionAttack=0;
+    bool UsesFiveClassKit() const {return bClassMode||bFirstRegion;}
+    void InitFirstRegion();
+    void SetFirstRegionMode(bool bEnabled);
+    bool FirstRegionKey(FKey Key);
+    bool FirstRegionClick(FVector2D Screen,FVector2D Size);
+    void DrawFirstRegion(AForestHUD& HUD);
+    const FFirstRegionCharacter* FirstRegionCharacter() const;
+    bool IssueFirstRegionProfiles(TSharedPtr<const FDuelProfile>& Player,TSharedPtr<const FDuelProfile>& Monster,FString& EnemyCatalog,FString& Error) const;
+    void StartFirstRegionEnemy(UMaterialInterface* Pulse);
+    void ObserveFirstRegionEnemy(int64 At);
+    FVector2D FirstRegionEnemyMovement() const;
+    void FinishFirstRegion(const FString& Outcome);
+    void SaveFirstRegionReward();
+    static const TCHAR* FirstRegionEnemyName();
     bool bMagePractice=false,bShowNotes=false;
     int32 MageMixed=0,MagePolicy=0;
     FString MageSource,PracticeSource,PracticeError;

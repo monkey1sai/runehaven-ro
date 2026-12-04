@@ -1,6 +1,6 @@
 # Runehaven Unreal MCP 安全橋接
 
-沿用 `unreal-engine-mcp-server 0.5.30`、SDK `1.32.1`、ws `8.22.0`，透過真正的 stdio MCP client/server 操作 Editor PIE。相依 body-parser 固定修補至 2.4.0，消除 GHSA-27r3-jxmh-p828；舊安裝須使用本 lockfile 的 runtime。CLI 是受限的本機會話啟動器，不是通用 Editor 管理介面；安全邊界由原生插件再次執行。正式獎勵與保存未接入。
+本機會話透過 stdio MCP client/server 操作 Editor PIE，使用 `unreal-engine-mcp-server 0.5.30`、SDK `1.32.1` 與 ws `8.23.1`。本工具的 lockfile 固定 body-parser 2.4.0、@hono/node-server 2.1.11、cross-spawn 7.1.2 及 hono 4.13.23。原生插件會再次檢查 CLI 傳來的操作。
 
 ## 使用
 
