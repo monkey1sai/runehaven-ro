@@ -1,3 +1,7 @@
+# WebGL 2 混合美術管線與正交圖試點
+
+野蠻人與荊背獸目前停在白底正交三視圖審稿。工具已確定為 Tripo AI。使用者審圖後會手動生成、挑選並將 GLB 放進 [incoming 交接目錄](../assets_raw/world/harbor/incoming/README.md)。收到基底後才進 Blender 整理與 Babylon 正式相機驗收。建築採模組化製作，武器與技能幾何採低模，動態拖尾與粒子由 Babylon 播放。[製作流程與預算](art_bible/3d_asset_pipeline.md) · [風格模板與兩張審稿圖](art_bible/style_and_prompts.md)
+
 # 水車磨坊第三勝與二階荊棘指環（2026-12-04，已完成）
 
 在現有裝備欄接續 [第一區成長規則](gdd/35_first_region_journey.md)。五職領取第三勝後達探索等級 3，可手動把荊棘指環升至二階。升階保留原本的穿戴狀態。戴上二階指環時享有 +10 主屬性，沿用現有 Blender 指環。
