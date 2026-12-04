@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { MILL_ATTACKS } from '../src/data/world/mill-attacks';
 import { HARBOR_JOBS } from '../src/scenes/harbor/character-profile';
 import { createMillCombat, MILL_COMBAT, millCombatStats, type MillCombatPositions } from '../src/scenes/harbor/mill-combat';
 
@@ -6,12 +7,31 @@ const close: MillCombatPositions = { player: { x: 0, z: 2 }, enemy: { x: 0, z: 0
 const first = { wins: 0, ringEquipped: false };
 
 describe('the mill encounter', () => {
-  it('derives the slot-1 attack, ring bonuses and HP from existing class rules', () => {
-    for (const job of HARBOR_JOBS) expect(millCombatStats({ job, ...first }).skillDamage).toBeGreaterThan(0);
-    expect(millCombatStats({ job: 'barbarian', ...first })).toMatchObject({ level: 1, maxHp: 2257, skillDamage: 135, petDamage: 0, range: 3 });
-    expect(millCombatStats({ job: 'barbarian', wins: 1, ringEquipped: true })).toMatchObject({ level: 2, maxHp: 2259, skillDamage: 137 });
-    expect(millCombatStats({ job: 'necromancer', ...first })).toMatchObject({ level: 1, maxHp: 2181, skillDamage: 209, petDamage: 52, range: 8 });
-    expect(millCombatStats({ job: 'necromancer', wins: 1, ringEquipped: true })).toMatchObject({ level: 2, maxHp: 2183, skillDamage: 213, petDamage: 53 });
+  it.each([
+    { job: 'barbarian', key: 'cleave', hp: [2257, 2259], hit: [135, 137], pet: [0, 0], range: 3, windup: 480, cooldown: 3900 },
+    { job: 'paladin', key: 'holyStrike', hp: [2233, 2234], hit: [166, 168], pet: [0, 0], range: 3, windup: 480, cooldown: 3900 },
+    { job: 'assassin', key: 'pierce', hp: [2207, 2209], hit: [135, 137], pet: [0, 0], range: 3, windup: 480, cooldown: 3900 },
+    { job: 'necromancer', key: 'boneSpear', hp: [2181, 2183], hit: [209, 213], pet: [52, 53], range: 8, windup: 920, cooldown: 5600 },
+    { job: 'druid', key: 'wrath', hp: [2215, 2219], hit: [209, 213], pet: [0, 0], range: 8, windup: 920, cooldown: 5600 },
+  ] as const)('applies $job’s slot-1 attack, level growth, and ring bonuses to combat', ({ job, key, hp, hit, pet, range, windup, cooldown }) => {
+    expect(MILL_ATTACKS[job]).toMatchObject({ key, ranged: range === 8, pet: pet[0] > 0 });
+    const initial = millCombatStats({ job, ...first });
+    const leveled = millCombatStats({ job, wins: 1, ringEquipped: false });
+    const equipped = millCombatStats({ job, wins: 1, ringEquipped: true });
+    expect(initial).toMatchObject({ level: 1, maxHp: hp[0], skillDamage: hit[0], petDamage: pet[0], range, windupMs: windup, cooldownMs: cooldown });
+    expect(leveled).toMatchObject({ level: 2, maxHp: hp[1], skillDamage: hit[0], petDamage: pet[0] });
+    expect(equipped).toMatchObject({ level: 2, maxHp: hp[1], skillDamage: hit[1], petDamage: pet[1] });
+
+    for (const [stats, damage] of [[leveled, hit[0]], [equipped, hit[1]]] as const) {
+      const battle = createMillCombat(stats);
+      const positions = { ...close, player: { x: 0, z: range } };
+      battle.engage();
+      expect(battle.attack({ ...positions, player: { x: 0, z: range + 0.01 } })).toEqual([]);
+      expect(battle.attack(positions)).toEqual([{ type: 'player-start', windupMs: windup }]);
+      expect(battle.step(windup - 1, positions)).toEqual([]);
+      expect(battle.step(1, positions)).toEqual([{ type: 'player-hit', amount: damage }]);
+      expect(battle.read()).toMatchObject({ enemyHp: MILL_COMBAT.enemyMaxHp - damage, cooldownMs: cooldown - windup });
+    }
   });
 
   it('rechecks range at impact, and enforces windup and cooldown', () => {
@@ -70,20 +90,26 @@ describe('the mill encounter', () => {
     expect(distantPet.step(MILL_COMBAT.petDelayMs, { ...close, companion: { x: 10, z: 0 } })).toEqual([]);
   });
 
-  it.each(['barbarian', 'necromancer'] as const)('settles each %s victory once, with a 3–5 cast opening fight', job => {
+  it.each(HARBOR_JOBS)('settles each %s victory once, with a 3–5 cast opening fight', job => {
     const stats = millCombatStats({ job, ...first });
     const battle = createMillCombat(stats);
     const casts = [];
+    let victories = 0;
     battle.engage();
     while (battle.read().phase === 'fighting') {
       battle.attack(close);
-      casts.push(...battle.step(stats.cooldownMs, close).filter(event => event.type === 'player-hit'));
+      const events = battle.step(stats.cooldownMs, close);
+      casts.push(...events.filter(event => event.type === 'player-hit'));
+      victories += events.filter(event => event.type === 'victory').length;
+      if (!MILL_ATTACKS[job].pet) expect(events.some(event => event.type === 'pet-hit')).toBe(false);
     }
     const state = battle.read();
     expect(state.phase).toBe('victory');
+    expect(victories).toBe(1);
     expect(state.playerHp).toBeGreaterThan(0);
     expect(state.enemyHp).toBe(0);
     expect(state.elapsedMs).toBeGreaterThanOrEqual(12_000);
+    expect(state.elapsedMs).toBeLessThanOrEqual(25_000);
     expect(casts.length).toBeGreaterThanOrEqual(3);
     expect(casts.length).toBeLessThanOrEqual(5);
     expect(casts[0]).toEqual({ type: 'player-hit', amount: stats.skillDamage });

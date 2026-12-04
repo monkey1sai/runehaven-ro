@@ -1,3 +1,4 @@
+import { MILL_ATTACKS } from '../../data/world/mill-attacks';
 import { classKit, freezeClassProfile } from '../../systems/classes/profile';
 import { harborProgress, type HarborJob } from './character-profile';
 import type { GroundPoint } from './movement';
@@ -35,7 +36,7 @@ export interface MillCombatStats {
 export function millCombatStats(character: { job: HarborJob; wins: number; ringEquipped: boolean }): MillCombatStats {
   const { job, wins, ringEquipped } = character;
   const { level } = harborProgress(wins);
-  const ranged = job === 'necromancer' || job === 'druid';
+  const { key, ranged, pet: hasPet } = MILL_ATTACKS[job];
   const primary = ranged ? 'int' : 'str';
   const profile = freezeClassProfile({
     job,
@@ -44,10 +45,10 @@ export function millCombatStats(character: { job: HarborJob; wins: number; ringE
     stats: { str: 1, agi: 1, vit: 5 + level, int: 1, dex: 1, luk: 1, [primary]: 15 + 5 * Number(ringEquipped) },
   });
   const skills = classKit('player', profile);
-  const skill = skills.find(entry => entry.hotkey === '1');
+  const skill = skills.find(entry => entry.key === key && entry.hotkey === '1');
   const damage = skill?.effects.find(effect => effect.type === 'damage');
   if (!skill || !damage) throw new Error(`Missing primary Mill attack for ${job}`);
-  const pet = job === 'necromancer' ? skills.find(entry => entry.key === 'summon')?.effects.find(effect => effect.type === 'pet') : undefined;
+  const pet = hasPet ? skills.find(entry => entry.key === 'summon')?.effects.find(effect => effect.type === 'pet') : undefined;
   return {
     job, level,
     maxHp: profile.quantities.health,
