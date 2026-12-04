@@ -6,9 +6,11 @@ import { harborAssets, harborCreatures, harborHeroes, type HarborAsset } from '.
 
 interface GlbDocument {
   asset: { version: string };
-  nodes: { name?: string; children?: number[]; mesh?: number }[];
+  nodes: { name?: string; children?: number[]; mesh?: number; skin?: number }[];
   scene?: number;
   scenes: { nodes: number[] }[];
+  meshes?: { primitives: { attributes: Record<string, number> }[] }[];
+  skins?: { joints: number[] }[];
   animations?: { name: string; channels: { target: { node: number; path: string } }[] }[];
   images?: { bufferView?: number; uri?: string }[];
   textures?: { source: number }[];
@@ -72,6 +74,22 @@ describe('harbor asset provenance', () => {
       expect(clips.find(clip => clip.name === name)!.channels.length).toBeGreaterThan(1);
     }
   });
+  it('drives the skinned barbarian body in each motion clip', () => {
+    const { document } = readGlb(harborHeroes.barbarian.url);
+    const body = document.nodes.find(node => node.mesh !== undefined && node.skin !== undefined)!;
+    expect(body).toBeDefined();
+    for (const { attributes } of document.meshes![body.mesh!].primitives) {
+      expect(attributes.JOINTS_0).toBeTypeOf('number');
+      expect(attributes.WEIGHTS_0).toBeTypeOf('number');
+    }
+    const joints = document.skins![body.skin!].joints;
+    for (const clip of document.animations!) {
+      const movingJoints = new Set(clip.channels.filter(({ target }) =>
+        target.path === 'rotation' && joints.includes(target.node)).map(({ target }) => target.node));
+      expect(movingJoints.size, clip.name).toBeGreaterThan(1);
+    }
+  });
+
   it('ships embedded surface detail for paving and water, and the unlit dawn sky', () => {
     const { document: stage } = readGlb(harborAssets.stage.url);
     for (const name of ['Weathered golden limestone', 'Harbor tidal water']) {

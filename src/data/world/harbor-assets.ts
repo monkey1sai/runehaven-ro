@@ -29,7 +29,15 @@ function creatureAsset(id: string, root: string): HarborAsset {
 }
 
 export const harborHeroes = {
-  barbarian: heroAsset('barbarian'), paladin: heroAsset('paladin'), assassin: heroAsset('assassin'),
+  barbarian: {
+    ...heroAsset('barbarian'),
+    url: '/assets/world/harbor/heroes/barbarian-tripo.glb',
+    source: {
+      workspace: 'agyGame', version: 'harbor-barbarian-tripo-v1',
+      blend: 'assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend', objects: ['Root_Hero'],
+    },
+  },
+  paladin: heroAsset('paladin'), assassin: heroAsset('assassin'),
   necromancer: heroAsset('necromancer'), druid: heroAsset('druid'),
 };
 export const harborCreatures = { enemy: creatureAsset('enemy', 'Briarback'), minion: creatureAsset('minion', 'Skeleton_Minion') };
