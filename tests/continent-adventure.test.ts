@@ -7,7 +7,7 @@ import { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/loaders/glTF';
 import { afterEach, expect, it, vi } from 'vitest';
 import { CLASS_CATALOG } from '../src/config/classes';
-import { continentEncounters, continentOpponent, fieldCreatures, mineralBeetleOpenSeconds } from '../src/data/world/continent-encounters';
+import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, mineralBeetleOpenSeconds } from '../src/data/world/continent-encounters';
 import layout from '../src/data/world/world-blockout.json';
 import { normalizeAdventureGrowth, readAdventureGrowth } from '../src/scenes/harbor/adventure-growth';
 import {
@@ -150,9 +150,10 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
   const engine = new NullEngine();
   const first = continentEncounters[0];
 
-  function open() {
+  function open(territory = first) {
     let hud!: ContinentHudState;
-    let position = { x: first.x, z: first.z - 4.5 };
+    const targetName = territory.name ?? fieldCreatures[territory.species].name;
+    let position = { x: territory.x, z: territory.z - 4.5 };
     const scene = new Scene(engine);
     const player = new TransformNode('Player', scene);
     const store = createHarborCharacterStore(access, CONTINENT_ROSTER_KEY);
@@ -164,7 +165,8 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
     return { adventure, state: () => hud,
       growth: () => hud.growth!,
       async saved() { return activeHarborCharacter((await store.read()).roster)!; },
-      targetActor: () => scene.getTransformNodeByName('石臼甲蟲')!,
+      targetName,
+      targetActor: () => scene.getTransformNodeByName(targetName)!,
       companion: () => scene.getTransformNodeByName('Continent skeleton companion')!,
       playerPosition: () => position,
       moveTo: (point: GroundPoint) => { position = point; },
@@ -182,7 +184,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
   function startBattle(view: ReturnType<typeof open>) {
     const { adventure, state } = view;
     expect(adventure.target()).toBe(true);
-    expect(state().target?.name).toBe('石臼甲蟲');
+    expect(state().target?.name).toBe(view.targetName);
     adventure.attack();
   }
 
@@ -210,9 +212,12 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
     let petHit = false;
     for (let frame = 0; frame < 550 && !state().canClaim; frame++) {
       adventure.tick(0.1, false);
-      if (state().notice?.includes('骷髏攻擊')) {
-        if (!petHit) {
-          const pet = view.companion().position;
+      if (job === 'necromancer' && !petHit) {
+        const companion = view.companion();
+        const clips = companion.getChildTransformNodes()[0].metadata as { clip: string }[];
+        petHit = clips.some(({ clip }) => clip === 'Action');
+        if (petHit) {
+          const pet = companion.position;
           const enemy = view.targetActor().position;
           const owner = view.playerPosition();
           const petGap = Math.hypot(pet.x - enemy.x, pet.z - enemy.z);
@@ -223,11 +228,10 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
           const sideDistance = Math.abs(ownerX * (pet.z - enemy.z) - ownerZ * (pet.x - enemy.x)) / Math.hypot(ownerX, ownerZ);
           expect(sideDistance).toBeGreaterThan(0.6);
         }
-        petHit = true;
       }
       if (state().skillReady) adventure.skill();
     }
-    expect(state()).toMatchObject({ canClaim: true, target: { name: '石臼甲蟲', hp: 0 } });
+    expect(state()).toMatchObject({ canClaim: true, target: { name: view.targetName, hp: 0 } });
     if (job === 'necromancer') expect(petHit).toBe(summon);
   }
 
@@ -245,7 +249,9 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       adventure.tick(0.05, false);
       if ((key === 'smash' || key === 'verdict') && !view.growth().secondaryReady && state().skillReady) adventure.skill();
     }
-    expect(view.growth().secondaryReady, key).toBe(true);
+    expect(view.growth().secondaryReady,
+      `${key}: ${view.growth().secondaryHint}, ${state().target?.hp} HP, ${view.growth().resourceLabel}`).toBe(true);
+    if (key === 'verdict') expect(view.growth().resourceLabel).toContain('聖能 3 / 3');
     const beforeCastHp = state().target!.hp;
     adventure.castLearnedSkill();
 
@@ -267,7 +273,8 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
         adventure.tick(0.05, false);
         skillDamage = state().target!.hp < hp && isSkillHit();
       }
-      expect(skillDamage, key).toBe(true);
+      expect(skillDamage, `${key}: ${beforeCastHp} → ${state().target!.hp} HP, ${state().notice}`).toBe(true);
+      if (key === 'verdict' && !state().canClaim) expect(view.growth().resourceLabel).toContain('聖能 0 / 3');
     }
   }
 
@@ -337,7 +344,9 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       expect(starter.state().equipComparison).toMatchObject(equippedComparison);
     } finally { await starter.close(); }
 
-    const restored = open();
+    // A mineral beetle survives the three Holy Strikes needed to power Verdict and provides a real, gated damage window.
+    const rematch = job === 'paladin' ? continentEncounters.find(entry => entry.species === 'mineralBeetle')! : first;
+    const restored = open(rematch);
     try {
       await restored.adventure.select(job);
       expect(restored.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
@@ -351,8 +360,11 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       win(restored, { started: true });
       await restored.adventure.claim();
       expect(restored.adventure.claimedWins()).toBe(2);
-      expect((await restored.saved()).growth).toMatchObject({ baseXp: 200, jobXp: 120 });
-      expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 100 }, job: { level: 2, xp: 60 } });
+      const reward = continentVictoryReward(rematch);
+      expect((await restored.saved()).growth).toMatchObject({ baseXp: 100 + reward.baseXp, jobXp: 60 + reward.jobXp });
+      expect(restored.growth()).toMatchObject(job === 'paladin' ?
+        { base: { level: 3, xp: 95 }, job: { level: 3, xp: 15 } } :
+        { base: { level: 2, xp: 100 }, job: { level: 2, xp: 60 } });
       if (job === 'necromancer') {
         restored.moveTo({ x: first.x, z: first.z - 4.5 });
         restored.adventure.tick(25.1, false);
