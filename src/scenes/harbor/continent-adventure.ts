@@ -21,13 +21,15 @@ import {
   HARBOR_CLASSES, activeHarborCharacter, createHarborCharacterStore, harborProgress,
   type HarborCharacter, type HarborJob,
 } from './character-profile';
-import { createMillCombat, millCombatStats, type MillCombatEvent, type MillCombatPositions } from './mill-combat';
+import { createMillCombat, millCombatStats, type MillCombatEvent, type MillCombatPositions, type MillCombatStats } from './mill-combat';
 import type { GroundPoint } from './movement';
 
 export const CONTINENT_ROSTER_KEY = 'runehaven.p1-continent.roster';
 const loadRadiusM = 68, unloadRadiusM = 88, searchRadiusM = 33, respawnSeconds = 25;
 const companionCombatGapM = 2.45, companionBodyClearanceM = 1.95;
 const distance = (a: GroundPoint, b: GroundPoint) => Math.hypot(a.x - b.x, a.z - b.z);
+const otherGear = (gear: HarborCharacter['gear']) => gear === 'primary' ? 'alternate' : 'primary';
+type GearStats = Pick<MillCombatStats, 'effectiveAgi' | 'basicIntervalMs'>;
 
 export interface ContinentHudState {
   job: HarborJob;
@@ -44,6 +46,7 @@ export interface ContinentHudState {
   canClaim?: boolean;
   equipped?: string;
   equipTarget?: string;
+  equipComparison?: { current: GearStats; replacement: GearStats };
 }
 
 interface AdventureWorld {
@@ -77,6 +80,7 @@ export function createContinentAdventure(
   const failed = new Set<number>();
   let character: HarborCharacter | undefined;
   let stats: ReturnType<typeof millCombatStats> | undefined;
+  let equipComparison: ContinentHudState['equipComparison'];
   let hero: HarborModel | undefined;
   let companion: HarborModel | undefined;
   let closed = false;
@@ -230,6 +234,17 @@ export function createContinentAdventure(
     }
   }
 
+  function updateCharacter(saved: HarborCharacter) {
+    character = saved;
+    const current = millCombatStats(saved);
+    stats = current;
+    equipComparison = saved.wins > 0 ? {
+      current,
+      replacement: millCombatStats({ ...saved, gear: otherGear(saved.gear) }),
+    } : undefined;
+    return current;
+  }
+
   function showState() {
     if (!character || !stats) return;
     const current = combat?.read();
@@ -247,7 +262,8 @@ export function createContinentAdventure(
       canClaim: current?.phase === 'victory' && !saving && writable,
       canEquip: character.wins > 0 && !saving && writable && !['fighting', 'victory'].includes(current?.phase ?? ''),
       equipped: HARBOR_CLASSES[character.job].equipment[character.gear].zh,
-      equipTarget: HARBOR_CLASSES[character.job].equipment[character.gear === 'primary' ? 'alternate' : 'primary'].zh,
+      equipTarget: HARBOR_CLASSES[character.job].equipment[otherGear(character.gear)].zh,
+      equipComparison,
       notice,
     });
   }
@@ -564,10 +580,10 @@ export function createContinentAdventure(
       register(companion.root.getChildMeshes());
     }
     writable = next.status === 'ok';
-    character = next.roster.characters.find(entry => entry.job === job) ??
+    const saved: HarborCharacter = next.roster.characters.find(entry => entry.job === job) ??
       { id: job, name: HARBOR_CLASSES[job].name.zh, job, gear: 'primary', wins: 0, ringTier: 0, ringEquipped: false };
-    stats = millCombatStats(character);
-    hero.equip(character.gear);
+    updateCharacter(saved);
+    hero.equip(saved.gear);
     if (!writable) notice = '此分頁可遊玩，存檔目前唯讀。請關閉其他六區試玩分頁再重開。';
     else notice = '過橋後，磨坊小徑有石臼甲蟲。點怪物或按「鎖定」選定目標。';
     showState();
@@ -589,8 +605,7 @@ export function createContinentAdventure(
     if (next.status === 'ok' && saved) {
       defeated.respawnAt = elapsed + respawnSeconds;
       resetBattle();
-      character = saved;
-      stats = millCombatStats(saved);
+      updateCharacter(saved);
       notice = '已領取 100 經驗' + (saved.wins === 1 ? '，升到 Lv.2 並取得替換武器。' :
         saved.wins === 3 ? '，升到 Lv.3。' : '。');
       if (defeated.data.id && world.onEnemyClaimed?.(defeated.data.id)) notice += '礦道救援已回報，手札已更新。';
@@ -605,7 +620,7 @@ export function createContinentAdventure(
     if (!character || !character.wins || saving || !writable || combat?.read().phase === 'fighting' ||
         combat?.read().phase === 'victory') return;
     const previous = character;
-    const gear = character.gear === 'primary' ? 'alternate' : 'primary';
+    const gear = otherGear(character.gear);
     saving = true;
     const next = await store.equip(gear, character.id);
     saving = false;
@@ -613,10 +628,9 @@ export function createContinentAdventure(
     const saved = activeHarborCharacter(next.roster);
     if (next.status === 'ok' && saved) {
       resetBattle();
-      character = saved;
-      stats = millCombatStats(saved);
+      const current = updateCharacter(saved);
       hero?.equip(saved.gear);
-      notice = '已裝備' + HARBOR_CLASSES[saved.job].equipment[gear].zh + `，普攻間隔 ${(stats.basicIntervalMs / 1000).toFixed(1)} 秒。`;
+      notice = '已裝備' + HARBOR_CLASSES[saved.job].equipment[gear].zh + `，普攻間隔 ${(current.basicIntervalMs / 1000).toFixed(2)} 秒。`;
       receipt = { text: notice, until: elapsed + 7 };
     } else {
       notice = '換裝尚未存檔。請關閉其他試玩分頁後重試。';

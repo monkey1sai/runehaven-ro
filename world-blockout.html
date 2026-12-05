@@ -129,7 +129,11 @@
             <output class="continent-notice" id="continent-notice" aria-live="polite" hidden></output>
             <div class="continent-actions" role="group" aria-label="戰鬥操作">
               <button class="continent-reward" type="button" id="continent-claim" hidden>領取戰利品</button>
-              <button class="continent-reward" type="button" id="continent-equip" hidden></button>
+              <button class="continent-reward" type="button" id="continent-equip" aria-labelledby="continent-equip-label" aria-describedby="continent-equip-interval continent-equip-agi" hidden>
+                <span id="continent-equip-label"></span>
+                <span class="continent-equip-stat" id="continent-equip-interval" hidden></span>
+                <span class="continent-equip-stat" id="continent-equip-agi" hidden></span>
+              </button>
               <button type="button" id="continent-target" aria-keyshortcuts="R"><kbd aria-hidden="true">R</kbd>鎖定</button>
               <button type="button" id="continent-attack" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>攻擊</button>
               <button type="button" id="continent-skill" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd><span id="continent-skill-label">技能</span></button>

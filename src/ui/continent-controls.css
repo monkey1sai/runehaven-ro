@@ -103,6 +103,8 @@
 #continent-skill { background: linear-gradient(145deg, #695235f5, #302e23fc); }
 .continent-actions .continent-reward { grid-column: 1 / -1; background: #cfb277; color: #19271b; }
 .continent-actions .continent-reward:hover { color: #101a12; }
+#continent-equip { flex-direction: column; gap: 2px; }
+.continent-equip-stat { font-size: 11px; font-variant-numeric: tabular-nums; }
 .continent-joystick {
   position: absolute;
   display: none;

@@ -148,6 +148,9 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
   const skillLabel = document.querySelector<HTMLElement>('#continent-skill-label')!;
   const target = document.querySelector<HTMLButtonElement>('#continent-target')!;
   const equip = document.querySelector<HTMLButtonElement>('#continent-equip')!;
+  const equipLabel = document.querySelector<HTMLElement>('#continent-equip-label')!;
+  const equipInterval = document.querySelector<HTMLElement>('#continent-equip-interval')!;
+  const equipAgi = document.querySelector<HTMLElement>('#continent-equip-agi')!;
   const claim = document.querySelector<HTMLButtonElement>('#continent-claim')!;
 
   let mapOpen = false;
@@ -306,7 +309,17 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
       }
       skillLabel.textContent = state.skillLabel;
       skill.disabled = state.skillReady === false;
-      showText(equip, state.canEquip && actions.equip && state.equipTarget ? `換上${state.equipTarget}` : undefined);
+      equip.hidden = !(state.canEquip && actions.equip && state.equipTarget && state.equipComparison);
+      if (!equip.hidden && state.equipComparison) {
+        showText(equipLabel, `換上${state.equipTarget}`);
+        const { current, replacement } = state.equipComparison;
+        const currentSeconds = (current.basicIntervalMs / 1000).toFixed(2);
+        const replacementSeconds = (replacement.basicIntervalMs / 1000).toFixed(2);
+        showText(equipInterval, currentSeconds !== replacementSeconds
+          ? `普攻間隔 ${currentSeconds} → ${replacementSeconds} 秒` : undefined);
+        showText(equipAgi, current.effectiveAgi !== replacement.effectiveAgi
+          ? `敏捷 AGI ${current.effectiveAgi} → ${replacement.effectiveAgi}` : undefined);
+      }
       claim.hidden = !state.canClaim || !actions.claim;
       showText(notice, state.notice);
     },

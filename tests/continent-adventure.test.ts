@@ -193,28 +193,34 @@ it('plays, claims once, upgrades, reopens and wins again for each profession in 
 
   try {
     for (const job of HARBOR_JOBS) {
+      const base = { job, wins: 1, ringTier: 1, ringEquipped: false } as const;
+      const primaryStats = millCombatStats(base);
+      const alternateStats = millCombatStats({ ...base, gear: 'alternate' });
+      expect(alternateStats.basicIntervalMs).toBeLessThan(primaryStats.basicIntervalMs);
+      expect(alternateStats.effectiveAgi).toBeGreaterThan(primaryStats.effectiveAgi);
       const starter = open();
       try {
         await starter.adventure.select(job);
         expect(starter.state()).toMatchObject({ job, level: 1, xp: 0 });
+        expect(starter.state().equipComparison).toBeUndefined();
         win(starter, job === 'barbarian');
         await Promise.all([starter.adventure.claim(), starter.adventure.claim()]);
         expect(starter.adventure.claimedWins()).toBe(1);
         expect(starter.state()).toMatchObject({ level: 2, xp: 100, canEquip: true });
         expect(starter.state().equipTarget).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
+        expect(starter.state().equipComparison).toEqual({ current: primaryStats, replacement: alternateStats });
         await starter.adventure.equip();
         expect(starter.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
         expect(starter.state().equipTarget).toBe(HARBOR_CLASSES[job].equipment.primary.zh);
-        const base = { job, wins: 1, ringTier: 0, ringEquipped: false } as const;
-        const changedInterval = millCombatStats({ ...base, gear: 'alternate' }).basicIntervalMs;
-        expect(changedInterval).toBeLessThan(millCombatStats(base).basicIntervalMs);
-        expect(starter.state().notice).toContain(`${(changedInterval / 1000).toFixed(1)} 秒`);
+        expect(starter.state().equipComparison).toEqual({ current: alternateStats, replacement: primaryStats });
+        expect(starter.state().notice).toContain(`${(alternateStats.basicIntervalMs / 1000).toFixed(2)} 秒`);
       } finally { await starter.close(); }
 
       const restored = open();
       try {
         await restored.adventure.select(job);
         expect(restored.state()).toMatchObject({ level: 2, xp: 100, equipped: HARBOR_CLASSES[job].equipment.alternate.zh });
+        expect(restored.state().equipComparison).toEqual({ current: alternateStats, replacement: primaryStats });
         win(restored);
         await restored.adventure.claim();
         expect(restored.adventure.claimedWins()).toBe(2);
