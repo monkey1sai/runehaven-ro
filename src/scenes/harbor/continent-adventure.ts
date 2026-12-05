@@ -12,7 +12,11 @@ import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
-import { continentEncounters, continentOpponent, fieldCreatures, mineralBeetleOpenSeconds } from '../../data/world/continent-encounters';
+import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, millPracticeBeetle, mineralBeetleOpenSeconds } from '../../data/world/continent-encounters';
+import type { RoStatKey } from '../../data/stats/types';
+import type { ContinentGrowthHud } from '../../ui/continent-controls';
+import { growthPanel, practiceHints, resourceNames, skillHint } from './adventure-growth-hud';
+import { normalizeAdventureGrowth, readAdventureGrowth, type AdventureGrowth } from './adventure-growth';
 import { harborCreatures, harborHeroes } from '../../data/world/harbor-assets';
 import { MILL_ATTACKS } from '../../data/world/mill-attacks';
 import { soundEngine } from '../../audio/roSoundEngine';
@@ -21,29 +25,34 @@ import {
   HARBOR_CLASSES, activeHarborCharacter, createHarborCharacterStore, harborProgress,
   type HarborCharacter, type HarborJob,
 } from './character-profile';
-import { createMillCombat, millCombatStats, type MillCombatEvent, type MillCombatPositions } from './mill-combat';
+import { createMillCombat, millCombatStats, type MillCombatEvent, type MillCombatPhase, type MillCombatPositions, type MillCombatStats } from './mill-combat';
 import type { GroundPoint } from './movement';
 
 export const CONTINENT_ROSTER_KEY = 'runehaven.p1-continent.roster';
 const loadRadiusM = 68, unloadRadiusM = 88, searchRadiusM = 33, respawnSeconds = 25;
 const companionCombatGapM = 2.45, companionBodyClearanceM = 1.95;
 const distance = (a: GroundPoint, b: GroundPoint) => Math.hypot(a.x - b.x, a.z - b.z);
+const otherGear = (gear: HarborCharacter['gear']) => gear === 'primary' ? 'alternate' : 'primary';
+type GearStats = Pick<MillCombatStats, 'effectiveAgi' | 'basicIntervalMs'>;
 
 export interface ContinentHudState {
+  growth?: ContinentGrowthHud;
   job: HarborJob;
   level: number;
   hp: number;
   maxHp: number;
   xp?: number;
   nextLevelXp?: number;
-  target?: { name: string; hp: number; maxHp: number };
+  target?: { name: string; hp: number; maxHp: number; effect?: string };
   skillLabel: string;
   skillReady?: boolean;
+  skillHint?: string;
   notice?: string;
   canEquip?: boolean;
   canClaim?: boolean;
   equipped?: string;
   equipTarget?: string;
+  equipComparison?: { current: GearStats; replacement: GearStats };
 }
 
 interface AdventureWorld {
@@ -54,6 +63,7 @@ interface AdventureWorld {
   heightAt(point: GroundPoint): number;
   clearPath?(from: GroundPoint, to: GroundPoint): boolean;
   walkTo(point: GroundPoint): void;
+  walkFlank?(side: GroundPoint, rear: GroundPoint): void;
   present(state: ContinentHudState): void;
   onEnemyClaimed?(id: string): boolean;
 }
@@ -77,6 +87,13 @@ export function createContinentAdventure(
   const failed = new Set<number>();
   let character: HarborCharacter | undefined;
   let stats: ReturnType<typeof millCombatStats> | undefined;
+  let equipComparison: ContinentHudState['equipComparison'];
+  let growth: AdventureGrowth;
+  let panel: ContinentGrowthHud;
+  let slottedSkill: string | undefined;
+  let defaultSkill: string | undefined;
+  let encounterId: string | undefined;
+  let playerMoving = false;
   let hero: HarborModel | undefined;
   let companion: HarborModel | undefined;
   let closed = false;
@@ -109,6 +126,9 @@ export function createContinentAdventure(
   targetRing.material = targetMaterial;
   const normalTarget = Color3.FromHexString('#ffd46b');
   const exposedTarget = Color3.FromHexString('#71f79b');
+  const rearSpot = CreateTorus('Backstab position', { diameter: 0.95, thickness: 0.13, tessellation: 32 }, scene);
+  const rearMaterial = markerMaterial('Backstab blue', '#49baff');
+  rearSpot.material = rearMaterial;
   const warningDisc = CreateDisc('Field enemy warning', { radius: 1, tessellation: 28 }, scene);
   warningDisc.rotation.x = Math.PI / 2;
   const discMaterial = markerMaterial('Incoming attack warning', '#e2512e', 0.45);
@@ -119,7 +139,7 @@ export function createContinentAdventure(
   const bolt = CreateSphere('Field skill projectile', { diameter: 0.26, segments: 8 }, scene);
   const boltMaterial = markerMaterial('Field skill glow', '#9bd95a');
   bolt.material = boltMaterial;
-  const indicators = [targetRing, warningDisc, bolt, warningLane];
+  const indicators = [targetRing, rearSpot, warningDisc, bolt, warningLane];
   for (const mesh of indicators) {
     mesh.isPickable = false;
     mesh.setEnabled(false);
@@ -230,24 +250,65 @@ export function createContinentAdventure(
     }
   }
 
+  function updateCharacter(saved: HarborCharacter) {
+    character = saved;
+    growth = normalizeAdventureGrowth(saved.job, saved.growth);
+    const view = readAdventureGrowth(saved.job, growth);
+    const build = { baseLevel: view.baseLevel, jobLevel: view.jobLevel, stats: growth.stats, learnedSkills: growth.learnedSkills };
+    const current = millCombatStats(saved, build);
+    defaultSkill = saved.adventureSkill ?? growth.learnedSkills[0];
+    slottedSkill = defaultSkill;
+    panel = growthPanel(saved.job, view, slottedSkill);
+    stats = current;
+    equipComparison = saved.wins > 0 ? {
+      current,
+      replacement: millCombatStats({ ...saved, gear: otherGear(saved.gear) }, build),
+    } : undefined;
+    return current;
+  }
+
   function showState() {
     if (!character || !stats) return;
     const current = combat?.read();
-    const xp = harborProgress(character.wins).xp;
+    const { xp, level } = harborProgress(character.wins);
+    const inCombat = current?.phase === 'fighting' || current?.phase === 'victory' || approach;
+    const at = selected && combat ? positions(selected) : undefined;
+    const primary = combat?.skillStatus(MILL_ATTACKS[character.job].key, at);
+    const secondary = slottedSkill && combat ? combat.skillStatus(slottedSkill, at) : undefined;
+    const resourceKind = current?.resourceKind;
+    const resource = current?.phase === 'fighting' && resourceKind && current.resource !== undefined ?
+      (resourceNames[resourceKind] ?? resourceKind) + ' ' + current.resource + ' / ' + current.resourceMax : undefined;
+    const secondaryResource = current?.secondaryMax ? ' · ' + (character.job === 'paladin' ? '聖能' : '連擊點') +
+      ' ' + current.secondary + ' / ' + current.secondaryMax : '';
     const opponent = selected ? continentOpponent(selected.data) : undefined;
+    const practiceOpponent = practiceTarget(current?.phase);
+    const flank = slottedSkill === 'backstab' && secondary?.reason === 'rear' && !!(current?.warning || current?.shellOpen) && !!world.walkFlank;
+    const effect = current?.phase === 'fighting' ? current.targetEffect : undefined;
     world.present({
-      job: character.job, level: stats.level, xp,
-      nextLevelXp: stats.level === 1 ? 100 : stats.level === 2 ? 300 : undefined,
+      job: character.job, level, xp,
+      nextLevelXp: level === 1 ? 100 : level === 2 ? 300 : undefined,
+      growth: { ...panel, canEdit: writable && !inCombat && !saving, inCombat,
+        resourceLabel: resource ? resource + secondaryResource : undefined,
+        secondaryReady: current?.phase === 'fighting' && !!secondary?.ready,
+        canFlank: flank,
+        practiceTarget: practiceOpponent?.root.name,
+        secondaryHint: flank ? '按一次繞到藍圈，就位後再按背刺' : practiceOpponent && slottedSkill ? practiceHints[slottedSkill]
+          : current && secondary && !secondary.ready ? skillHint(secondary, character.job, current) : undefined },
       hp: current?.playerHp ?? stats.maxHp, maxHp: stats.maxHp,
       target: selected && opponent ? {
-        name: selected.root.name, hp: current?.enemyHp ?? opponent.enemyMaxHp, maxHp: opponent.enemyMaxHp,
+        name: selected.root.name + (current?.phase === 'fighting' && current.shellOpen !== undefined
+          ? current.shellOpen ? ' · 開殼，趁現在反擊' : ' · 閉殼減傷' : ''),
+        hp: current?.enemyHp ?? opponent.enemyMaxHp, maxHp: opponent.enemyMaxHp,
+        effect: effect ? (effect.kind === 'dot' ? '腐蝕詛咒' : '根鬚定身') + ' · ' + (Math.ceil(effect.remainingMs / 100) / 10).toFixed(1) + ' 秒' : undefined,
       } : undefined,
-      skillLabel: MILL_ATTACKS[character.job].name.zh,
-      skillReady: current?.phase === 'fighting' && !current.cooldownMs && !current.castMs,
+      skillLabel: skillName(MILL_ATTACKS[character.job].key),
+      skillReady: current?.phase === 'fighting' && primary?.ready,
+      skillHint: current?.phase === 'fighting' && primary ? skillHint(primary, character.job, current) : undefined,
       canClaim: current?.phase === 'victory' && !saving && writable,
-      canEquip: character.wins > 0 && !saving && writable && !['fighting', 'victory'].includes(current?.phase ?? ''),
+      canEquip: character.wins > 0 && !saving && writable && !inCombat,
       equipped: HARBOR_CLASSES[character.job].equipment[character.gear].zh,
-      equipTarget: HARBOR_CLASSES[character.job].equipment[character.gear === 'primary' ? 'alternate' : 'primary'].zh,
+      equipTarget: HARBOR_CLASSES[character.job].equipment[otherGear(character.gear)].zh,
+      equipComparison,
       notice,
     });
   }
@@ -261,10 +322,14 @@ export function createContinentAdventure(
       enemy.model.move(false);
     }
     combat = undefined;
+    encounterId = undefined;
+    if (panel && slottedSkill !== defaultSkill) selectCombatSlot(defaultSkill);
+    companionRoot.setEnabled(false);
     selected = undefined;
     approach = false;
     clearWarning();
     targetRing.setEnabled(false);
+    rearSpot.setEnabled(false);
     bolt.setEnabled(false);
     projectile = undefined;
   }
@@ -317,15 +382,28 @@ export function createContinentAdventure(
     return false;
   }
 
+  function practiceTarget(phase: MillCombatPhase | undefined) {
+    if (!slottedSkill || saving || approach) return;
+    if (phase === 'fighting' || phase === 'victory') return;
+    const resident = residents.get(continentEncounters.indexOf(millPracticeBeetle));
+    if (resident && !resident.respawnAt && distance(world.playerPosition(), resident.root.position) < loadRadiusM) return resident;
+  }
+
+  function practice() {
+    const opponent = practiceTarget(combat?.read().phase);
+    if (opponent && selectEnemy(opponent)) begin();
+  }
+
   function positions(enemy: EnemyActor): MillCombatPositions {
     const from = world.playerPosition();
     const companionPosition = companionRoot.position;
     const companionGap = distance(companionPosition, enemy.root.position);
     return {
       player: from, enemy: enemy.root.position,
+      playerMoving, enemyFacing: { x: Math.sin(enemy.root.rotation.y), z: Math.cos(enemy.root.rotation.y) },
       companion: companion && companionGap >= companionBodyClearanceM && companionGap <= (stats?.petRange ?? 0) &&
         !blocked(companionPosition, enemy.root.position) ? companionPosition : undefined,
-      lineOfSight: distance(from, enemy.root.position) <= 15 && !blocked(from, enemy.root.position),
+      lineOfSight: !blocked(from, enemy.root.position),
     };
   }
 
@@ -337,16 +415,17 @@ export function createContinentAdventure(
     if (!character) return;
     const job = character.job;
     const ranged = MILL_ATTACKS[job].ranged;
+    let finishingHit: string | undefined;
     for (const event of events) {
       switch (event.type) {
         case 'basic-start':
         case 'player-start': {
           aim(player, enemy.root.position);
-          hero?.act('Action', 14_000 / (30 * event.windupMs));
-          if (ranged) {
+          hero?.act('Action', 14_000 / (30 * Math.max(220, event.windupMs)));
+          if (ranged && !(event.type === 'player-start' && event.selfTarget)) {
             const start = player.position.add(new Vector3(0, 1.2, 0));
             const end = enemy.root.position.add(new Vector3(0, 0.75, 0));
-            const duration = event.windupMs / 1000;
+            const duration = Math.max(0.12, event.windupMs / 1000);
             boltMaterial.emissiveColor = Color3.FromHexString(job === 'druid' ? '#a4e35c' : '#c4b0fa');
             projectile = { start, end, duration, until: elapsed + duration };
             bolt.setEnabled(true);
@@ -357,13 +436,14 @@ export function createContinentAdventure(
         case 'basic-hit':
         case 'player-hit':
         case 'pet-hit':
+          finishingHit = event.type === 'player-hit' ? skillName(event.skillKey) + '命中，造成 ' + event.amount + ' 傷害，' : undefined;
           const state = combat?.read();
           if (!state?.warning && !state?.shellOpen) enemy.model.act('Hit');
           if (event.type === 'pet-hit') {
             aim(companionRoot, enemy.root.position);
             companion?.act('Action');
           }
-          notice = `${event.type === 'pet-hit' ? '骷髏攻擊' : event.type === 'player-hit' ? MILL_ATTACKS[job].name.zh : '普攻'}命中，造成 ${event.amount} 傷害`;
+          notice = `${event.type === 'pet-hit' ? '骷髏攻擊' : event.type === 'player-hit' ? skillName(event.skillKey) : '普攻'}命中，造成 ${event.amount} 傷害`;
           if (combat?.read().shellOpen === false) notice += '（礦殼減傷）';
           soundEngine.playHitNormal();
           break;
@@ -383,11 +463,24 @@ export function createContinentAdventure(
             positionAt(warningDisc, event.center, 0.15);
             warningDisc.scaling.setAll(event.radius);
             warningDisc.setEnabled(true);
-            notice = mineral ? '礦殼甲蟲蓄力震地。離開橘圈，目標環轉綠後反擊！' :
+            notice = mineral ? enemy.root.name + '蓄力震地。離開橘圈，目標環轉綠後反擊！' :
               enemy.root.name + '準備攻擊。移出橘色區域！';
           }
           break;
         }
+        case 'player-heal':
+        case 'player-effect':
+          notice = skillName(event.skillKey) + (event.type === 'player-heal' ? '恢復生命。' : '已生效。');
+          break;
+        case 'enemy-cancelled':
+          clearWarning();
+          enemy.model.cancelAction();
+          break;
+        case 'enemy-interrupt':
+          clearWarning();
+          enemy.model.cancelAction();
+          notice = skillName(event.skillKey) + '打斷了目標。';
+          break;
         case 'enemy-hit':
           clearWarning();
           if (!hero?.playingAction) hero?.act('Hit');
@@ -406,7 +499,10 @@ export function createContinentAdventure(
           enemy.root.setEnabled(false);
           targetRing.setEnabled(false);
           clearWarning();
-          if (writable) notice = '擊敗' + enemy.root.name + '。按「領取戰利品」存入 100 經驗。';
+          if (writable) {
+            const reward = continentVictoryReward(enemy.data);
+            notice = `${finishingHit ?? ''}擊敗${enemy.root.name}。可領取 Base ${reward.baseXp}、Job ${reward.jobXp} 經驗。`;
+          }
           else {
             enemy.respawnAt = elapsed + respawnSeconds;
             resetBattle();
@@ -433,6 +529,7 @@ export function createContinentAdventure(
       if (approach) world.walkTo(at.player);
       approach = false;
       if (current.phase === 'ready') {
+        encounterId = character!.wins + ':' + crypto.getRandomValues(new Uint32Array(4)).join('-');
         combat.engage();
         notice = '已開戰，範圍內會自動普攻。';
       }
@@ -478,6 +575,7 @@ export function createContinentAdventure(
   function tick(seconds: number, walking: boolean) {
     if (closed || seconds < 0 || !Number.isFinite(seconds)) return;
     elapsed += seconds;
+    playerMoving = walking;
     if (receipt && elapsed >= receipt.until) {
       if (notice === receipt.text) notice = '';
       receipt = undefined;
@@ -491,8 +589,9 @@ export function createContinentAdventure(
       const goal = phase >= pause && phase < 2 * pause + travel ? enemy.wanderTo : enemy.data;
       moveActor(enemy.root, enemy.model, goal, seconds, speed, 0);
     }
-    if (companion) {
-      if (selected && combat?.read().phase === 'fighting') {
+    companionRoot.setEnabled(combat?.read().companionActive === true);
+    if (companion && companionRoot.isEnabled()) {
+      if (selected && combat?.read().companionAttacking) {
         const flank = companionFlank(selected.root.position, world.playerPosition());
         moveActor(companionRoot, companion, flank, seconds, 4.6, 0.08);
       } else moveActor(companionRoot, companion, world.playerPosition(), seconds, 4.6, 0.9);
@@ -510,7 +609,8 @@ export function createContinentAdventure(
       if (combat?.read().phase === 'fighting') {
         const behavior = continentOpponent(enemy.data);
         if (!current.warning && !current.shellOpen && distance(world.playerPosition(), enemy.data) <= behavior.leashRange) {
-          moveActor(enemy.root, enemy.model, world.playerPosition(), seconds, fieldCreatures[enemy.data.species].speed,
+          moveActor(enemy.root, enemy.model, world.playerPosition(), seconds,
+            fieldCreatures[enemy.data.species].speed * (current.enemyMovementMultiplier ?? 1),
             Math.min(behavior.enemyRange * 0.78, stats.basicRange * 0.86));
         }
         if (distance(world.playerPosition(), enemy.data) > behavior.leashRange + 4) dispatch(combat.retreat(), enemy);
@@ -525,6 +625,13 @@ export function createContinentAdventure(
       if (targetRing.isEnabled()) {
         positionAt(targetRing, enemy.root.position, 0.07);
         targetMaterial.emissiveColor.copyFrom(combat?.read().shellOpen ? exposedTarget : normalTarget);
+      }
+      const markRear = slottedSkill === 'backstab' && combat?.read().phase === 'fighting';
+      rearSpot.setEnabled(markRear);
+      if (markRear) {
+        const yaw = enemy.root.rotation.y;
+        positionAt(rearSpot, { x: enemy.root.position.x - 2 * Math.sin(yaw),
+          z: enemy.root.position.z - 2 * Math.cos(yaw) }, 0.1);
       }
     }
     if (projectile) {
@@ -564,11 +671,13 @@ export function createContinentAdventure(
       register(companion.root.getChildMeshes());
     }
     writable = next.status === 'ok';
-    character = next.roster.characters.find(entry => entry.job === job) ??
+    const saved: HarborCharacter = next.roster.characters.find(entry => entry.job === job) ??
       { id: job, name: HARBOR_CLASSES[job].name.zh, job, gear: 'primary', wins: 0, ringTier: 0, ringEquipped: false };
-    stats = millCombatStats(character);
-    hero.equip(character.gear);
+    updateCharacter(saved);
+    hero.equip(saved.gear);
     if (!writable) notice = '此分頁可遊玩，存檔目前唯讀。請關閉其他六區試玩分頁再重開。';
+    else if (slottedSkill && distance(world.playerPosition(), millPracticeBeetle) < loadRadiusM)
+      notice = '已裝備' + skillName(slottedSkill) + '。按「前往試招」到磨坊練習。';
     else notice = '過橋後，磨坊小徑有石臼甲蟲。點怪物或按「鎖定」選定目標。';
     showState();
     const first = continentEncounters.findIndex(area => distance(area, world.playerPosition()) < loadRadiusM);
@@ -577,22 +686,26 @@ export function createContinentAdventure(
   }
 
   async function claim() {
-    if (!character || !selected || combat?.read().phase !== 'victory' || saving || !writable) return;
+    if (!character || !selected || !encounterId || combat?.read().phase !== 'victory' || saving || !writable) return;
     saving = true;
     showState();
     const defeated = selected;
     const previous = character;
-    const next = await store.claimVictory(previous.id, previous.wins);
+    const reward = continentVictoryReward(defeated.data);
+    const oldBase = panel.base.level, oldJob = panel.job.level;
+    const oldGrowth = growth;
+    const next = await store.claimAdventureVictory(previous.id, previous.wins, reward, encounterId);
     saving = false;
     if (closed || character !== previous || selected !== defeated) return;
     const saved = activeHarborCharacter(next.roster);
     if (next.status === 'ok' && saved) {
       defeated.respawnAt = elapsed + respawnSeconds;
       resetBattle();
-      character = saved;
-      stats = millCombatStats(saved);
-      notice = '已領取 100 經驗' + (saved.wins === 1 ? '，升到 Lv.2 並取得替換武器。' :
-        saved.wins === 3 ? '，升到 Lv.3。' : '。');
+      updateCharacter(saved);
+      notice = `已領取 Base ${growth.baseXp - oldGrowth.baseXp}、Job ${growth.jobXp - oldGrowth.jobXp} 經驗。`;
+      if (panel.base.level > oldBase) notice += ` Base Lv.${panel.base.level}，可分配素質點。`;
+      if (panel.job.level > oldJob) notice += ` Job Lv.${panel.job.level}，可學習招式。`;
+      if (saved.wins === 1) notice += ' 取得替換武器。';
       if (defeated.data.id && world.onEnemyClaimed?.(defeated.data.id)) notice += '礦道救援已回報，手札已更新。';
       receipt = { text: notice, until: elapsed + 7 };
     } else {
@@ -602,10 +715,10 @@ export function createContinentAdventure(
   }
 
   async function equip() {
-    if (!character || !character.wins || saving || !writable || combat?.read().phase === 'fighting' ||
+    if (!character || !character.wins || saving || approach || !writable || combat?.read().phase === 'fighting' ||
         combat?.read().phase === 'victory') return;
     const previous = character;
-    const gear = character.gear === 'primary' ? 'alternate' : 'primary';
+    const gear = otherGear(character.gear);
     saving = true;
     const next = await store.equip(gear, character.id);
     saving = false;
@@ -613,14 +726,84 @@ export function createContinentAdventure(
     const saved = activeHarborCharacter(next.roster);
     if (next.status === 'ok' && saved) {
       resetBattle();
-      character = saved;
-      stats = millCombatStats(saved);
+      const current = updateCharacter(saved);
       hero?.equip(saved.gear);
-      notice = '已裝備' + HARBOR_CLASSES[saved.job].equipment[gear].zh + `，普攻間隔 ${(stats.basicIntervalMs / 1000).toFixed(1)} 秒。`;
+      notice = '已裝備' + HARBOR_CLASSES[saved.job].equipment[gear].zh + `，普攻間隔 ${(current.basicIntervalMs / 1000).toFixed(2)} 秒。`;
       receipt = { text: notice, until: elapsed + 7 };
     } else {
       notice = '換裝尚未存檔。請關閉其他試玩分頁後重試。';
     }
+    showState();
+  }
+
+  function skillName(key?: string) {
+    return panel?.skills.find(skill => skill.id === key)?.name ?? (character ? MILL_ATTACKS[character.job].name.zh : '技能');
+  }
+
+  function selectCombatSlot(key: string | undefined) {
+    slottedSkill = key;
+    panel = { ...panel, skills: panel.skills.map(skill => ({ ...skill, selected: skill.id === key })) };
+  }
+
+  function cycleSkill() {
+    if (combat?.read().phase !== 'fighting') return;
+    const choices = panel.skills.filter(skill => skill.active);
+    if (choices.length < 2) return;
+    const index = choices.findIndex(skill => skill.id === slottedSkill);
+    selectCombatSlot(choices[(index + 1) % choices.length].id);
+    showState();
+  }
+
+  async function train(action: { stat: RoStatKey } | { learn: string } | { slot: string }) {
+    if (!character || !writable || saving || approach || combat?.read().phase === 'fighting' || combat?.read().phase === 'victory') return;
+    if ('slot' in action && action.slot === defaultSkill) return;
+    const previous = character;
+    saving = true;
+    showState();
+    const next = 'stat' in action ? await store.allocateStat(previous.id, action.stat, growth)
+      : 'learn' in action ? await store.learnSkill(previous.id, action.learn, growth)
+      : await store.setAdventureSkill(previous.id, action.slot, growth, previous.adventureSkill);
+    saving = false;
+    if (closed || character !== previous) return;
+    const saved = activeHarborCharacter(next.roster);
+    if (next.status === 'ok' && saved) {
+      // A selected opponent still holds the combat snapshot from before training.
+      resetBattle();
+      updateCharacter(saved);
+      notice = 'stat' in action ? `${action.stat.toUpperCase()} 已提升至 ${growth.stats[action.stat]}。`
+        : 'learn' in action ? '已學會' + skillName(action.learn) + '。' : '已裝備' + skillName(action.slot) + '。';
+    } else {
+      notice = next.status === 'invalid-input' ? '目前無法使用點數或選擇這項技能。' : '儲存失敗，請重新開啟角色再試。';
+    }
+    showState();
+  }
+
+  function cast(key?: string) {
+    if (!character || !selected || !combat || !key || combat.read().phase !== 'fighting') return;
+    const at = positions(selected);
+    const status = combat.skillStatus(key, at);
+    const state = combat.read();
+    if (key === 'backstab' && status.reason === 'rear' && (state.warning || state.shellOpen) && world.walkFlank) {
+      const yaw = selected.root.rotation.y;
+      const fx = Math.sin(yaw), fz = Math.cos(yaw);
+      const rear = { x: at.enemy.x - 2 * fx, z: at.enemy.z - 2 * fz };
+      const nearSide = (at.player.x - at.enemy.x) * fz - (at.player.z - at.enemy.z) * fx >= 0 ? 1 : -1;
+      for (const side of [nearSide, -nearSide]) {
+        const via = { x: at.enemy.x + side * 2.2 * fz, z: at.enemy.z - side * 2.2 * fx };
+        if (blocked(at.player, via) || blocked(via, rear)) continue;
+        world.walkFlank(via, rear);
+        notice = '移向背側；就位後按背刺。';
+        showState();
+        return;
+      }
+      notice = '兩側都有障礙，先將敵人引到空地。';
+      showState();
+      return;
+    }
+    if (status.ready) {
+      notice = '施放' + skillName(key) + '。';
+      dispatch(combat.attack(at, key), selected);
+    } else notice = skillHint(status, character.job, state) ?? '目前無法施放。';
     showState();
   }
 
@@ -629,7 +812,11 @@ export function createContinentAdventure(
   }
 
   return {
-    select, tick, claim, equip,
+    select, tick, claim, equip, cycleSkill, practice,
+    allocateStat: (stat: RoStatKey) => train({ stat }),
+    learnSkill: (key: string) => train({ learn: key }),
+    selectSkill: (key: string) => train({ slot: key }),
+    castLearnedSkill: () => cast(slottedSkill),
     claimedWins() { return character?.wins ?? 0; },
     target: nearest,
     cancelApproach() { approach = false; },
@@ -644,14 +831,7 @@ export function createContinentAdventure(
       begin();
     },
     skill() {
-      if (!character || !selected || !combat || !stats || combat.read().phase !== 'fighting') return;
-      const at = positions(selected);
-      if (!at.lineOfSight || distance(at.player, at.enemy) > stats.range) {
-        notice = '技能距離不足或視線受阻。';
-        showState();
-        return;
-      }
-      dispatch(combat.attack(at), selected);
+      if (character) cast(MILL_ATTACKS[character.job].key);
     },
     meshes() {
       return [...(hero?.root.getChildMeshes() ?? []), ...(companion?.root.getChildMeshes() ?? []),
@@ -667,7 +847,7 @@ export function createContinentAdventure(
       companion?.dispose();
       companionRoot.dispose();
       for (const mesh of indicators) mesh.dispose();
-      for (const material of [targetMaterial, discMaterial, frostMaterial, boltMaterial]) material.dispose();
+      for (const material of [targetMaterial, rearMaterial, discMaterial, frostMaterial, boltMaterial]) material.dispose();
     },
   };
 }

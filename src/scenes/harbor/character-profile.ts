@@ -1,5 +1,11 @@
 import type { ClassJob } from '../../systems/classes/profile';
+import { SIX_STAT_KEYS } from '../../config/sixStatPvp';
+import type { RoStatKey } from '../../data/stats/types';
 import { BRIAR_BAND } from '../../data/world/harbor-progression';
+import {
+  awardAdventureExperience, isAdventureGrowth, learnAdventureSkill, normalizeAdventureGrowth,
+  spendAdventureStatPoint, type AdventureExperience, type AdventureGrowth,
+} from './adventure-growth';
 
 export type HarborJob = ClassJob;
 export type HarborGear = 'primary' | 'alternate';
@@ -54,6 +60,8 @@ export const HARBOR_CHARACTER_NAME_LIMIT = 20;
 const XP_PER_VICTORY = 100;
 const MAX_VICTORIES = Math.floor(Number.MAX_SAFE_INTEGER / XP_PER_VICTORY);
 
+type AdventureRewardReceipt = Readonly<AdventureExperience & { encounterId: string; wins: number }>;
+
 export interface HarborCharacter {
   readonly id: string;
   readonly job: HarborJob;
@@ -62,10 +70,13 @@ export interface HarborCharacter {
   readonly wins: number;
   readonly ringTier: 0 | 1 | 2;
   readonly ringEquipped: boolean;
+  readonly growth?: AdventureGrowth;
+  readonly lastAdventureReward?: AdventureRewardReceipt;
+  readonly adventureSkill?: string;
 }
 
 export interface HarborRoster {
-  readonly version: 3;
+  readonly version: 3 | 4;
   readonly activeId: string | null;
   readonly characters: readonly HarborCharacter[];
 }
@@ -102,26 +113,68 @@ function isVictoryCount(value: unknown): value is number {
   return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 && value <= MAX_VICTORIES;
 }
 
-function readCharacter(value: unknown, version: 1 | 2 | 3): HarborCharacter | null {
-  const fieldCount = version === 1 ? 4 : version === 2 ? 6 : 7;
-  if (!isObject(value) || Object.keys(value).length !== fieldCount ||
+function isExperience(value: unknown): value is number {
+  return typeof value === 'number' && Number.isSafeInteger(value) && value >= 0;
+}
+
+function isEncounterId(value: unknown, expectedWins: number): value is string {
+  if (typeof value !== 'string') return false;
+  // A completed encounter cannot be replayed as a request against a newer victory count.
+  const prefix = expectedWins + ':';
+  return value.startsWith(prefix) && /^[a-z0-9-]{1,64}$/i.test(value.slice(prefix.length));
+}
+
+function isAdventureRewardReceipt(value: unknown, wins: number): value is AdventureRewardReceipt {
+  return isObject(value) && Object.keys(value).length === 4 &&
+    isVictoryCount(value.wins) && value.wins >= 1 && value.wins <= wins &&
+    isEncounterId(value.encounterId, value.wins - 1) && isExperience(value.baseXp) && isExperience(value.jobXp);
+}
+
+function sameAdventureGrowth(current: AdventureGrowth, expected: AdventureGrowth) {
+  return current.baseXp === expected.baseXp && current.jobXp === expected.jobXp &&
+    SIX_STAT_KEYS.every(stat => current.stats[stat] === expected.stats[stat]) &&
+    current.learnedSkills.length === expected.learnedSkills.length &&
+    expected.learnedSkills.every(skill => current.learnedSkills.includes(skill));
+}
+
+function readCharacter(value: unknown, version: 1 | 2 | 3 | 4): HarborCharacter | null {
+  if (!isObject(value)) return null;
+  const hasGrowth = version === 4 && Object.hasOwn(value, 'growth');
+  const hasReceipt = hasGrowth && Object.hasOwn(value, 'lastAdventureReward');
+  const hasSlot = hasGrowth && Object.hasOwn(value, 'adventureSkill');
+  const fieldCount = version === 1 ? 4 : version === 2 ? 6 : 7 + Number(hasGrowth) + Number(hasReceipt) + Number(hasSlot);
+  if (Object.keys(value).length !== fieldCount ||
       !isJob(value.job) || value.id !== value.job || typeof value.name !== 'string' ||
       normalizeName(value.name) !== value.name || !isGear(value.gear)) return null;
 
   const wins = version === 1 ? 0 : value.wins;
   const ringEquipped = version === 1 ? false : value.ringEquipped;
   if (!isVictoryCount(wins) || typeof ringEquipped !== 'boolean') return null;
-  const ringTier = version === 3 ? value.ringTier : wins > 0 ? 1 : 0;
+  const ringTier = version >= 3 ? value.ringTier : wins > 0 ? 1 : 0;
   if (ringTier !== 0 && ringTier !== 1 && ringTier !== 2) return null;
   if ((ringTier === 0) !== (wins === 0) || (ringTier === 0 && ringEquipped) ||
       (ringTier === 2 && wins < BRIAR_BAND.upgradeWins)) return null;
-  return { id: value.job, job: value.job, name: value.name, gear: value.gear, wins, ringTier, ringEquipped };
+  const character: HarborCharacter = {
+    id: value.job, job: value.job, name: value.name, gear: value.gear, wins, ringTier, ringEquipped,
+  };
+  if (!hasGrowth) return character;
+  if (!isAdventureGrowth(value.job, value.growth)) return null;
+  const receipt = isAdventureRewardReceipt(value.lastAdventureReward, wins) ? value.lastAdventureReward : undefined;
+  const skill = typeof value.adventureSkill === 'string' ? value.adventureSkill : undefined;
+  if (hasReceipt && !receipt) return null;
+  if (hasSlot && (skill === undefined || !value.growth.learnedSkills.includes(skill))) return null;
+  return {
+    ...character,
+    growth: value.growth,
+    ...(hasReceipt && receipt ? { lastAdventureReward: receipt } : {}),
+    ...(hasSlot && skill !== undefined ? { adventureSkill: skill } : {}),
+  };
 }
 
 function readRoster(raw: unknown): HarborRosterResult {
   if (raw === undefined) return result('ok');
   if (!isObject(raw) || typeof raw.version !== 'number' || !Number.isInteger(raw.version)) return result('invalid-save');
-  if (raw.version !== 1 && raw.version !== 2 && raw.version !== 3) return result('unsupported-version');
+  if (raw.version !== 1 && raw.version !== 2 && raw.version !== 3 && raw.version !== 4) return result('unsupported-version');
   const { activeId, version } = raw;
   if (Object.keys(raw).length !== 3 || !Array.isArray(raw.characters) || raw.characters.length > HARBOR_JOBS.length) {
     return result('invalid-save');
@@ -133,7 +186,7 @@ function readRoster(raw: unknown): HarborRosterResult {
       (characters.length ? !characters.some(character => character.id === activeId) : activeId !== null)) {
     return result('invalid-save');
   }
-  return result('ok', { version: 3, activeId: activeId as string | null, characters });
+  return result('ok', { version: version === 4 ? 4 : 3, activeId: activeId as string | null, characters });
 }
 
 // Keep reads and writes in one native IndexedDB transaction so an opened view cannot write a stale envelope.
@@ -262,7 +315,20 @@ export function createHarborCharacterStore(access?: RosterAccess, key = HARBOR_R
       if (typeof changed === 'string') return result(changed, roster);
       if (changed === active) return result('ok', roster);
       const characters = roster.characters.map(character => character.id === active.id ? changed : character);
-      return result('ok', { ...roster, characters });
+      return result('ok', { ...roster, version: changed.growth ? 4 : roster.version, characters });
+    });
+  }
+
+  function updateGrowth(
+    expectedActiveId: string, expectedGrowth: AdventureGrowth,
+    update: (active: HarborCharacter, growth: AdventureGrowth) => AdventureGrowth | null,
+  ) {
+    return updateActive(expectedActiveId, active => {
+      if (!isAdventureGrowth(active.job, expectedGrowth)) return 'invalid-input';
+      const growth = active.growth ?? normalizeAdventureGrowth(active.job, undefined);
+      if (!sameAdventureGrowth(growth, expectedGrowth)) return 'conflict';
+      const changed = update(active, growth);
+      return changed ? { ...active, growth: changed } : 'invalid-input';
     });
   }
 
@@ -304,6 +370,41 @@ export function createHarborCharacterStore(access?: RosterAccess, key = HARBOR_R
         if (active.wins === expectedWins + 1) return active;
         if (active.wins !== expectedWins) return 'conflict';
         return { ...active, wins: active.wins + 1, ringTier: active.ringTier || 1 };
+      });
+    },
+    claimAdventureVictory(expectedActiveId: string, expectedWins: number, reward: AdventureExperience, encounterId: string) {
+      const baseXp = reward?.baseXp;
+      const jobXp = reward?.jobXp;
+      return updateActive(expectedActiveId, active => {
+        if (!isVictoryCount(expectedWins) || expectedWins === MAX_VICTORIES || !isEncounterId(encounterId, expectedWins) ||
+            !isExperience(baseXp) || !isExperience(jobXp)) return 'invalid-input';
+        const receipt = active.lastAdventureReward;
+        if (receipt?.encounterId === encounterId) return receipt.baseXp === baseXp && receipt.jobXp === jobXp ? active : 'conflict';
+        if (active.wins !== expectedWins) return 'conflict';
+
+        const wins = active.wins + 1;
+        const growth = active.growth ?? normalizeAdventureGrowth(active.job, undefined);
+        return {
+          ...active, wins, ringTier: active.ringTier || 1,
+          growth: awardAdventureExperience(growth, { baseXp, jobXp }),
+          lastAdventureReward: { encounterId, wins, baseXp, jobXp },
+        };
+      });
+    },
+    allocateStat(expectedActiveId: string, stat: RoStatKey, expectedGrowth: AdventureGrowth) {
+      return updateGrowth(expectedActiveId, expectedGrowth, (active, growth) => spendAdventureStatPoint(active.job, growth, stat));
+    },
+    learnSkill(expectedActiveId: string, key: string, expectedGrowth: AdventureGrowth) {
+      return updateGrowth(expectedActiveId, expectedGrowth, (active, growth) => learnAdventureSkill(active.job, growth, key));
+    },
+    setAdventureSkill(expectedActiveId: string, key: string, expectedGrowth: AdventureGrowth, expectedSkill?: string) {
+      return updateActive(expectedActiveId, active => {
+        if (!isAdventureGrowth(active.job, expectedGrowth)) return 'invalid-input';
+        if (!active.growth || !sameAdventureGrowth(active.growth, expectedGrowth)) return 'conflict';
+        if (!active.growth.learnedSkills.includes(key)) return 'invalid-input';
+        if (active.adventureSkill === key) return active;
+        if (active.adventureSkill !== expectedSkill) return 'conflict';
+        return { ...active, adventureSkill: key };
       });
     },
     equipRing(expectedActiveId: string, equipped: boolean) {

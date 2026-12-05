@@ -23,28 +23,45 @@ export const fieldCreatures = {
 // The mineral beetle Action first reaches full shell spread at source frame 14 (clip frame 13 at 24 FPS).
 export const mineralBeetleOpenSeconds = 13 / 24;
 type Creature = keyof typeof fieldCreatures;
-type Territory = Pick<MillEnemy, 'enemyMaxHp' | 'enemyDamage'> & GroundPoint & { species: Creature; name?: string; id?: string };
+// Per-victory adventure XP for the harbor, plains, forest, mines, mountains and sanctuary.
+const rewards = [
+  { baseXp: 100, jobXp: 60 }, { baseXp: 130, jobXp: 75 }, { baseXp: 185, jobXp: 90 },
+  { baseXp: 235, jobXp: 105 }, { baseXp: 290, jobXp: 120 }, { baseXp: 340, jobXp: 135 },
+] as const;
+type Territory = Pick<MillEnemy, 'enemyMaxHp' | 'enemyDamage'> & GroundPoint & {
+  species: Creature; name?: string; id?: string; rewardTier: 0 | 1 | 2 | 3 | 4 | 5;
+};
+
+export function continentVictoryReward(territory: Territory) {
+  return rewards[territory.rewardTier];
+}
+
+export const millPracticeBeetle = {
+  x: 12, z: 41, name: '磨坊厚殼甲蟲', species: 'mineralBeetle',
+  rewardTier: 0, enemyMaxHp: 760, enemyDamage: 180,
+} as const satisfies Territory;
 
 export const continentEncounters: readonly Territory[] = [
-  { x: 8.2, z: 33, species: 'beetle', enemyMaxHp: 300, enemyDamage: 180 },
-  { x: 14.3, z: 54, species: 'heron', enemyMaxHp: 330, enemyDamage: 190 },
-  { x: 27, z: 96, species: 'briarback', enemyMaxHp: 385, enemyDamage: 215 },
-  { x: -69, z: 168, species: 'beetle', enemyMaxHp: 395, enemyDamage: 226 },
-  { x: -201, z: 259, species: 'briarback', enemyMaxHp: 430, enemyDamage: 232 },
-  { x: -253, z: 304, species: 'beetle', enemyMaxHp: 420, enemyDamage: 225 },
-  { x: -363, z: 544, species: 'briarback', enemyMaxHp: 480, enemyDamage: 262, name: '河谷荊背獸' },
-  { x: -401, z: 770, species: 'briarback', enemyMaxHp: 540, enemyDamage: 280, name: '幽林荊背獸' },
-  { x: -291, z: 948, species: 'heron', enemyMaxHp: 455, enemyDamage: 250 },
-  { x: -498, z: 985, species: 'heron', enemyMaxHp: 510, enemyDamage: 270 },
+  { x: 8.2, z: 33, species: 'beetle', rewardTier: 0, enemyMaxHp: 300, enemyDamage: 180 },
+  { x: 14.3, z: 54, species: 'heron', rewardTier: 0, enemyMaxHp: 330, enemyDamage: 190 },
+  { x: 27, z: 96, species: 'briarback', rewardTier: 1, enemyMaxHp: 385, enemyDamage: 215 },
+  { x: -69, z: 168, species: 'beetle', rewardTier: 1, enemyMaxHp: 395, enemyDamage: 226 },
+  { x: -201, z: 259, species: 'briarback', rewardTier: 1, enemyMaxHp: 430, enemyDamage: 232 },
+  { x: -253, z: 304, species: 'beetle', rewardTier: 1, enemyMaxHp: 420, enemyDamage: 225 },
+  { x: -363, z: 544, species: 'briarback', rewardTier: 2, enemyMaxHp: 480, enemyDamage: 262, name: '河谷荊背獸' },
+  { x: -401, z: 770, species: 'briarback', rewardTier: 2, enemyMaxHp: 540, enemyDamage: 280, name: '幽林荊背獸' },
+  { x: -291, z: 948, species: 'heron', rewardTier: 2, enemyMaxHp: 455, enemyDamage: 250 },
+  { x: -498, z: 985, species: 'heron', rewardTier: 2, enemyMaxHp: 510, enemyDamage: 270 },
   { x: MINE_RESCUE.quarry.x, z: MINE_RESCUE.quarry.z, id: MINE_RESCUE.quarryId, name: MINE_RESCUE.quarry.label,
-    species: 'mineralBeetle', enemyMaxHp: 525, enemyDamage: 270 },
-  { x: 412, z: 801, species: 'mineralBeetle', enemyMaxHp: 585, enemyDamage: 290, name: '深礦甲蟲' },
-  { x: 516, z: 727, species: 'mineralBeetle', enemyMaxHp: 550, enemyDamage: 279 },
-  { x: -275, z: 1293, species: 'frostHeron', enemyMaxHp: 575, enemyDamage: 298 },
-  { x: 52, z: 1286, species: 'briarback', enemyMaxHp: 690, enemyDamage: 316, name: '厚霜荊背獸' },
-  { x: 610, z: 1034, species: 'briarback', enemyMaxHp: 650, enemyDamage: 303, name: '厚霜荊背獸' },
-  { x: 604, z: 291, species: 'beetle', enemyMaxHp: 680, enemyDamage: 305, name: '符文石臼甲蟲' },
-  { x: 624, z: 168, species: 'briarback', enemyMaxHp: 720, enemyDamage: 335, name: '聖所荊背獸' },
+    species: 'mineralBeetle', rewardTier: 3, enemyMaxHp: 525, enemyDamage: 270 },
+  { x: 412, z: 801, species: 'mineralBeetle', rewardTier: 3, enemyMaxHp: 585, enemyDamage: 290, name: '深礦甲蟲' },
+  { x: 516, z: 727, species: 'mineralBeetle', rewardTier: 3, enemyMaxHp: 550, enemyDamage: 279 },
+  { x: -275, z: 1293, species: 'frostHeron', rewardTier: 4, enemyMaxHp: 575, enemyDamage: 298 },
+  { x: 52, z: 1286, species: 'briarback', rewardTier: 4, enemyMaxHp: 690, enemyDamage: 316, name: '厚霜荊背獸' },
+  { x: 610, z: 1034, species: 'briarback', rewardTier: 4, enemyMaxHp: 650, enemyDamage: 303, name: '厚霜荊背獸' },
+  { x: 604, z: 291, species: 'beetle', rewardTier: 5, enemyMaxHp: 680, enemyDamage: 305, name: '符文石臼甲蟲' },
+  { x: 624, z: 168, species: 'briarback', rewardTier: 5, enemyMaxHp: 720, enemyDamage: 335, name: '聖所荊背獸' },
+  millPracticeBeetle,
 ];
 
 export function continentOpponent(territory: Territory): MillEnemy {

@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CLASS_CATALOG } from '../src/config/classes';
+import { readAdventureGrowth } from '../src/scenes/harbor/adventure-growth';
 import {
   HARBOR_CLASSES, HARBOR_JOBS, activeHarborCharacter, canUpgradeBriarBand, createHarborCharacterStore, harborProgress,
   type HarborJob,
@@ -122,7 +123,7 @@ describe('harbor character roster', () => {
   });
 
   it.each([
-    { raw: { version: 4, activeId: 'ancient', characters: [] }, status: 'unsupported-version' },
+    { raw: { version: 5, activeId: 'ancient', characters: [] }, status: 'unsupported-version' },
     { raw: { version: 1, activeId: 'paladin', characters: [] }, status: 'invalid-save' },
     { raw: { version: 1, activeId: null, characters: new Array(1) }, status: 'invalid-save' },
     { raw: null, status: 'invalid-save' },
@@ -314,5 +315,109 @@ describe('harbor character roster', () => {
     expect((await store.upgradeRing('barbarian')).status).toBe('invalid-save');
     expect(backend.raw()).toBe(raw);
     await store.close();
+  });
+
+  it('migrates gear, ring and wins without crediting old wins as adventure experience', async () => {
+    const veteran = { id: 'barbarian', job: 'barbarian', name: '斧衛', gear: 'alternate', wins: 3, ringTier: 2, ringEquipped: true };
+    const raw = { version: 3, activeId: 'barbarian', characters: [veteran] };
+    const backend = memoryRoster(raw);
+    const store = createHarborCharacterStore(backend.access);
+    const reward = { baseXp: 1, jobXp: 2 };
+    const claim = () => store.claimAdventureVictory('barbarian', 3, reward, '3:beetle-first');
+
+    expect(activeHarborCharacter((await store.read()).roster)).toEqual(veteran);
+    backend.failWrite();
+    expect((await claim()).status).toBe('unavailable');
+    expect(backend.raw()).toBe(raw);
+    backend.failWrite(false);
+    const [first, retry] = await Promise.all([claim(), claim()]);
+    expect(first.roster.version).toBe(4);
+    expect(retry).toEqual(first);
+    expect(activeHarborCharacter(first.roster)).toMatchObject({
+      ...veteran,
+      wins: 4,
+      growth: reward,
+      lastAdventureReward: { encounterId: '3:beetle-first', wins: 4, ...reward },
+    });
+    expect((await store.claimAdventureVictory('barbarian', 3, { ...reward, jobXp: 3 }, '3:beetle-first')).status).toBe('conflict');
+    expect((await store.claimAdventureVictory('barbarian', 3, reward, '3:another')).status).toBe('conflict');
+    expect((await store.claimAdventureVictory('barbarian', 4, reward, '3:beetle-first')).status).toBe('invalid-input');
+    await store.close();
+
+    const reopened = createHarborCharacterStore(backend.access);
+    expect(await reopened.read()).toEqual(first);
+    expect(await reopened.claimAdventureVictory('barbarian', 3, reward, '3:beetle-first')).toEqual(first);
+    const millWin = await reopened.claimVictory('barbarian', 4);
+    expect(millWin.roster.version).toBe(4);
+    expect(activeHarborCharacter(millWin.roster)).toEqual({ ...activeHarborCharacter(first.roster), wins: 5 });
+    expect((await reopened.claimAdventureVictory('barbarian', 4, reward, '4:stale-adventure')).status).toBe('conflict');
+    await reopened.close();
+  });
+
+  it('commits each growth choice once and restores the chosen learned skill', async () => {
+    const backend = memoryRoster();
+    const owner = createHarborCharacterStore(backend.access);
+    const readOnly = createHarborCharacterStore(backend.access);
+    const job = 'barbarian';
+    await owner.create(job, '斧衛');
+    const reward = { baseXp: 1_000_000, jobXp: 1_000_000 };
+    const victory = await owner.claimAdventureVictory(job, 0, reward, '0:beetle');
+    const growth = activeHarborCharacter(victory.roster)!.growth!;
+
+    expect((await readOnly.allocateStat(job, 'agi', growth)).status).toBe('read-only');
+    const [raised, repeated] = await Promise.all([
+      owner.allocateStat(job, 'agi', growth), owner.allocateStat(job, 'agi', growth),
+    ]);
+    expect(raised.status).toBe('ok');
+    expect(repeated.status).toBe('conflict');
+    const allocated = activeHarborCharacter(raised.roster)!.growth!;
+    expect(allocated.stats.agi).toBe(growth.stats.agi + 1);
+
+    const [firstSkill, secondSkill] = readAdventureGrowth(job, allocated).skills.filter(skill => skill.canLearn);
+    expect((await owner.setAdventureSkill(job, firstSkill.key, allocated)).status).toBe('invalid-input');
+    backend.failWrite();
+    expect((await owner.learnSkill(job, firstSkill.key, allocated)).status).toBe('unavailable');
+    expect(activeHarborCharacter((await owner.read()).roster)?.growth).toEqual(allocated);
+    backend.failWrite(false);
+    const learned = await owner.learnSkill(job, firstSkill.key, allocated);
+    const oneSkill = activeHarborCharacter(learned.roster)!.growth!;
+    expect((await owner.learnSkill(job, firstSkill.key, allocated)).status).toBe('conflict');
+    const second = await owner.learnSkill(job, secondSkill.key, oneSkill);
+    const bothSkills = activeHarborCharacter(second.roster)!.growth!;
+    const equipped = await owner.setAdventureSkill(job, secondSkill.key, bothSkills);
+    expect(equipped.status).toBe('ok');
+    expect((await owner.setAdventureSkill(job, firstSkill.key, bothSkills)).status).toBe('conflict');
+    expect(await owner.setAdventureSkill(job, secondSkill.key, bothSkills)).toEqual(equipped);
+
+    await owner.create('druid', '溪谷');
+    expect((await owner.allocateStat(job, 'agi', bothSkills)).status).toBe('conflict');
+    expect((await owner.claimAdventureVictory(job, 1, reward, '1:stale-character')).status).toBe('conflict');
+    await owner.close();
+    const restored = await readOnly.select(job);
+    expect(activeHarborCharacter(restored.roster)).toEqual(activeHarborCharacter(equipped.roster));
+    await readOnly.close();
+  });
+
+  it('preserves the raw V4 record when saved growth or the receipt is malformed', async () => {
+    const source = memoryRoster();
+    const owner = createHarborCharacterStore(source.access);
+    await owner.create('barbarian', '斧衛');
+    const saved = await owner.claimAdventureVictory('barbarian', 0, { baseXp: 1, jobXp: 1 }, '0:beetle');
+    const character = activeHarborCharacter(saved.roster)!;
+    await owner.close();
+
+    for (const corrupt of [
+      { ...character, growth: { ...character.growth, baseXp: -1 } },
+      { ...character, lastAdventureReward: { ...character.lastAdventureReward, encounterId: '1:wrong-sequence' } },
+      { ...character, adventureSkill: 'unknown' },
+    ]) {
+      const raw = { ...saved.roster, characters: [corrupt] };
+      const backend = memoryRoster(raw);
+      const reader = createHarborCharacterStore(backend.access);
+      expect((await reader.read()).status).toBe('invalid-save');
+      expect((await reader.claimVictory('barbarian', 1)).status).toBe('invalid-save');
+      expect(backend.raw()).toBe(raw);
+      await reader.close();
+    }
   });
 });

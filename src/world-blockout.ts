@@ -189,6 +189,7 @@ async function start() {
     const adventure = createContinentAdventure({
       scene, shadows, player, playerPosition: () => position, heightAt: navigation.heightAt,
       clearPath: navigation.canTraverse, walkTo: point => setDestination(point),
+      walkFlank: (side, rear) => { followPath = [side, rear]; walkingTo = undefined; },
       present: state => controls?.render(state),
       onEnemyClaimed: id => reportEnemyClaim?.(id) ?? false,
     });
@@ -201,6 +202,12 @@ async function start() {
       target: () => adventure.target(),
       claim: () => adventure.claim(),
       equip: () => adventure.equip(),
+      allocateStat: id => adventure.allocateStat(id),
+      learnSkill: id => adventure.learnSkill(id),
+      selectSkill: id => adventure.selectSkill(id),
+      castLearnedSkill: () => adventure.castLearnedSkill(),
+      cycleSkill: () => adventure.cycleSkill(),
+      practice: () => adventure.practice(),
     }, scope.signal);
     scope.signal.addEventListener('abort', () => adventure.dispose(), { once: true });
     status.value = '選好職業即可出發。';

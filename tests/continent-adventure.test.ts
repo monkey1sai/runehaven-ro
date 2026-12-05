@@ -6,12 +6,14 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/loaders/glTF';
 import { afterEach, expect, it, vi } from 'vitest';
-import { continentEncounters, continentOpponent, fieldCreatures, mineralBeetleOpenSeconds } from '../src/data/world/continent-encounters';
+import { CLASS_CATALOG } from '../src/config/classes';
+import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, millPracticeBeetle, mineralBeetleOpenSeconds } from '../src/data/world/continent-encounters';
 import layout from '../src/data/world/world-blockout.json';
+import { normalizeAdventureGrowth, readAdventureGrowth } from '../src/scenes/harbor/adventure-growth';
 import {
   CONTINENT_ROSTER_KEY, createContinentAdventure, type ContinentHudState,
 } from '../src/scenes/harbor/continent-adventure';
-import { HARBOR_CLASSES, HARBOR_JOBS, createHarborCharacterStore } from '../src/scenes/harbor/character-profile';
+import { HARBOR_CLASSES, HARBOR_JOBS, activeHarborCharacter, createHarborCharacterStore } from '../src/scenes/harbor/character-profile';
 import { createContinentNavigation } from '../src/scenes/harbor/continent-navigation';
 import { continentFootprints, continentSolids } from '../src/scenes/harbor/continent-obstacles';
 import { loadContinentPort } from '../src/scenes/harbor/continent-port';
@@ -33,6 +35,12 @@ vi.mock('../src/scenes/harbor/animated-model', () => ({
 }));
 
 afterEach(() => vi.unstubAllGlobals());
+
+function continentStats(character: Parameters<typeof millCombatStats>[0], savedGrowth?: ReturnType<typeof normalizeAdventureGrowth>) {
+  const growth = normalizeAdventureGrowth(character.job, savedGrowth);
+  const { baseLevel, jobLevel, stats } = readAdventureGrowth(character.job, growth);
+  return millCombatStats(character, { baseLevel, jobLevel, stats, learnedSkills: growth.learnedSkills });
+}
 
 it('drapes the exact frost strike footprint continuously along and across a slope', async () => {
   const engine = new NullEngine();
@@ -77,6 +85,42 @@ it('drapes the exact frost strike footprint continuously along and across a slop
   } finally { game.dispose(); scene.dispose(); engine.dispose(); }
 });
 
+it('removes the live frost warning when a learned stun cancels the attack', async () => {
+  const engine = new NullEngine();
+  const scene = new Scene(engine);
+  const territory = continentEncounters.find(entry => entry.species === 'frostHeron')!;
+  const opponent = continentOpponent(territory);
+  const character = {
+    id: 'barbarian', job: 'barbarian', name: '霜脊斥候', gear: 'primary', wins: 7,
+    ringTier: 1, ringEquipped: false, adventureSkill: 'control',
+    growth: { ...normalizeAdventureGrowth('barbarian', undefined), baseXp: 700, jobXp: 420, learnedSkills: ['control'] },
+  };
+  const store = createHarborCharacterStore(async visit =>
+    visit({ version: 4, activeId: character.id, characters: [character] }).result, CONTINENT_ROSTER_KEY);
+  let hud!: ContinentHudState;
+  const game = createContinentAdventure({
+    scene, shadows: {} as ShadowGenerator, player: new TransformNode('Player', scene),
+    playerPosition: () => ({ x: territory.x, z: territory.z - 2 }), heightAt: () => 0,
+    walkTo: () => {}, present: state => { hud = state; },
+  }, store);
+  try {
+    await game.select('barbarian');
+    expect(hud.growth!.job.level).toBe(5);
+    game.attack();
+    game.tick(opponent.firstWarningMs / 1000, false);
+    const lane = scene.getMeshByName('Frost strike lane')!;
+    expect(lane.isEnabled()).toBe(true);
+    expect(hud.growth!.skills.find(skill => skill.id === 'control')).toMatchObject({ learned: true, selected: true });
+    expect(hud.growth!.secondaryReady).toBe(true);
+    const hp = hud.hp;
+    game.castLearnedSkill();
+    game.tick(0.2, false);
+    expect(lane.isEnabled()).toBe(false);
+    game.tick(opponent.warningMs / 1000, false);
+    expect(hud.hp).toBe(hp);
+  } finally { game.dispose(); await store.close(); scene.dispose(); engine.dispose(); }
+});
+
 it('aligns the mineral beetle Action tell, held shell pose and full-damage recovery window', async () => {
   const engine = new NullEngine();
   const scene = new Scene(engine);
@@ -104,7 +148,7 @@ it('aligns the mineral beetle Action tell, held shell pose and full-damage recov
     const anchored = actor.position.clone();
     position = { x: actor.position.x, z: actor.position.z - 2.1 };
     const previous = hud.target!.hp;
-    const stats = millCombatStats({ job: 'barbarian', wins: 0, ringTier: 0, ringEquipped: false });
+    const stats = continentStats({ job: 'barbarian', wins: 0, ringTier: 0, ringEquipped: false });
     game.skill();
     game.tick(stats.windupMs / 1000, true);
     expect(previous - hud.target!.hp).toBe(stats.skillDamage);
@@ -117,52 +161,80 @@ it('aligns the mineral beetle Action tell, held shell pose and full-damage recov
   } finally { game.dispose(); scene.dispose(); engine.dispose(); }
 });
 
-it('plays, claims once, upgrades, reopens and wins again for each profession in the isolated continent roster', async () => {
+const jobTwoSkill = {
+  barbarian: 'smash', paladin: 'verdict', assassin: 'backstab', necromancer: 'corruption', druid: 'roots',
+} as const;
+
+it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the continent save', async job => {
   vi.stubGlobal('navigator', {
     locks: { async request(name: string, _options: LockOptions, visit: LockGrantedCallback<unknown>) {
       expect(name).toContain(CONTINENT_ROSTER_KEY);
       return visit({} as Lock);
     } },
   });
-  const saves = new Map<string, unknown>();
+  let savedRoster: unknown;
+  let writes = 0;
   const access: NonNullable<Parameters<typeof createHarborCharacterStore>[0]> = async (visit, writer) => {
-    const result = visit(structuredClone(saves.get(CONTINENT_ROSTER_KEY)));
+    const result = visit(structuredClone(savedRoster));
     if (result.next !== undefined) {
       expect(writer?.aborted).toBe(false);
-      saves.set(CONTINENT_ROSTER_KEY, structuredClone(result.next));
+      savedRoster = structuredClone(result.next);
+      writes++;
     }
     return result.result;
   };
   const engine = new NullEngine();
   const first = continentEncounters[0];
 
-  function open() {
+  function open(territory = first, spawn = territory) {
     let hud!: ContinentHudState;
-    let position = { x: first.x, z: first.z - 4.5 };
+    const targetName = territory.name ?? fieldCreatures[territory.species].name;
+    let position = { x: spawn.x, z: spawn.z - 4.5 };
     const scene = new Scene(engine);
     const player = new TransformNode('Player', scene);
     const store = createHarborCharacterStore(access, CONTINENT_ROSTER_KEY);
+    let blockSidePaths = false;
     const adventure = createContinentAdventure({
       player, scene, shadows: {} as ShadowGenerator,
-      playerPosition: () => position, heightAt: () => 0, clearPath: () => true,
+      playerPosition: () => position, heightAt: () => 0,
+      clearPath: (_from, to) => {
+        if (!blockSidePaths) return true;
+        const target = scene.getTransformNodeByName(targetName)!.position;
+        return to.x === target.x && to.z === target.z;
+      },
       walkTo: point => { position = point; }, present: state => { hud = state; },
+      walkFlank: (_side, rear) => { position = rear; },
     }, store);
     return { adventure, state: () => hud,
+      growth: () => hud.growth!,
+      async saved() { return activeHarborCharacter((await store.read()).roster)!; },
+      targetName,
+      targetActor: () => scene.getTransformNodeByName(targetName)!,
+      companion: () => scene.getTransformNodeByName('Continent skeleton companion')!,
+      playerPosition: () => position,
+      moveTo: (point: GroundPoint) => { position = point; },
+      obstructFlanks: (blocked: boolean) => { blockSidePaths = blocked; },
       moveSideways: (metres: number) => { position = { ...position, x: position.x + metres }; },
       otherTarget: () => scene.getMeshByName('Select 潮灣鷺'),
       showingWarning: () => scene.getMeshByName('Field enemy warning')?.isEnabled(),
       async close() {
-      adventure.dispose();
-      await store.close();
-      scene.dispose();
-    } };
+        adventure.dispose();
+        await store.close();
+        scene.dispose();
+      },
+    };
   }
 
-  function win(view: ReturnType<typeof open>, evade = false) {
+  function startBattle(view: ReturnType<typeof open>) {
     const { adventure, state } = view;
     expect(adventure.target()).toBe(true);
-    expect(state().target?.name).toBe('石臼甲蟲');
+    expect(state().target?.name).toBe(view.targetName);
     adventure.attack();
+  }
+
+  function win(view: ReturnType<typeof open>, { evade = false, summon = false, started = false } = {}) {
+    const { adventure, state } = view;
+    if (!started) startBattle(view);
     if (evade) {
       const hp = state().hp;
       for (let frame = 0; frame < 50 && !state().notice?.includes('準備攻擊'); frame++) adventure.tick(0.1, false);
@@ -184,42 +256,200 @@ it('plays, claims once, upgrades, reopens and wins again for each profession in 
     let petHit = false;
     for (let frame = 0; frame < 550 && !state().canClaim; frame++) {
       adventure.tick(0.1, false);
-      if (state().notice?.includes('骷髏攻擊')) petHit = true;
+      if (job === 'necromancer' && !petHit) {
+        const companion = view.companion();
+        const clips = companion.getChildTransformNodes()[0].metadata as { clip: string }[];
+        petHit = clips.some(({ clip }) => clip === 'Action');
+        if (petHit) {
+          const pet = companion.position;
+          const enemy = view.targetActor().position;
+          const owner = view.playerPosition();
+          const petGap = Math.hypot(pet.x - enemy.x, pet.z - enemy.z);
+          expect(petGap).toBeGreaterThanOrEqual(1.95);
+          expect(petGap).toBeLessThanOrEqual(3);
+          const ownerX = owner.x - enemy.x;
+          const ownerZ = owner.z - enemy.z;
+          const sideDistance = Math.abs(ownerX * (pet.z - enemy.z) - ownerZ * (pet.x - enemy.x)) / Math.hypot(ownerX, ownerZ);
+          expect(sideDistance).toBeGreaterThan(0.6);
+        }
+      }
       if (state().skillReady) adventure.skill();
     }
-    expect(state()).toMatchObject({ canClaim: true, target: { name: '石臼甲蟲', hp: 0 } });
-    if (state().job === 'necromancer') expect(petHit).toBe(true);
+    expect(state()).toMatchObject({ canClaim: true, target: { name: view.targetName, hp: 0 } });
+    if (job === 'necromancer') expect(petHit).toBe(summon);
   }
 
-  try {
-    for (const job of HARBOR_JOBS) {
-      const starter = open();
-      try {
-        await starter.adventure.select(job);
-        expect(starter.state()).toMatchObject({ job, level: 1, xp: 0 });
-        win(starter, job === 'barbarian');
-        await Promise.all([starter.adventure.claim(), starter.adventure.claim()]);
-        expect(starter.adventure.claimedWins()).toBe(1);
-        expect(starter.state()).toMatchObject({ level: 2, xp: 100, canEquip: true });
-        expect(starter.state().equipTarget).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
-        await starter.adventure.equip();
-        expect(starter.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
-        expect(starter.state().equipTarget).toBe(HARBOR_CLASSES[job].equipment.primary.zh);
-        const base = { job, wins: 1, ringTier: 0, ringEquipped: false } as const;
-        const changedInterval = millCombatStats({ ...base, gear: 'alternate' }).basicIntervalMs;
-        expect(changedInterval).toBeLessThan(millCombatStats(base).basicIntervalMs);
-        expect(starter.state().notice).toContain(`${(changedInterval / 1000).toFixed(1)} 秒`);
-      } finally { await starter.close(); }
+  function useLearnedSkill(view: ReturnType<typeof open>, key: string) {
+    const { adventure, state } = view;
+    const skillName = CLASS_CATALOG.jobs[job].kit.find(skill => skill.key === key)!.template.name;
+    if (key === 'backstab') {
+      for (let frame = 0; frame < 100 && !view.showingWarning(); frame++) adventure.tick(0.05, false);
+      expect(view.showingWarning()).toBe(true);
+      expect(view.growth().canFlank).toBe(true);
+      const before = view.state().target!.hp;
+      const front = { ...view.playerPosition() };
+      view.obstructFlanks(true);
+      adventure.castLearnedSkill();
+      expect(view.state().notice).toContain('兩側都有障礙');
+      expect(view.playerPosition()).toEqual(front);
+      expect(view.state().target!.hp).toBe(before);
+      view.obstructFlanks(false);
+      adventure.castLearnedSkill();
+      expect(view.state().target!.hp).toBe(before);
+      expect(view.state().notice).toContain('移向背側');
+      adventure.tick(0.15, true);
+    }
+    for (let frame = 0; frame < 300 && !view.growth().secondaryReady; frame++) {
+      adventure.tick(0.05, false);
+      if ((key === 'smash' || key === 'verdict') && !view.growth().secondaryReady && state().skillReady) adventure.skill();
+    }
+    expect(view.growth().secondaryReady,
+      `${key}: ${view.growth().secondaryHint}, ${state().target?.hp} HP, ${view.growth().resourceLabel}`).toBe(true);
+    if (key === 'verdict') expect(view.growth().resourceLabel).toContain('聖能 3 / 3');
+    const beforeCastHp = state().target!.hp;
+    adventure.castLearnedSkill();
 
-      const restored = open();
-      try {
-        await restored.adventure.select(job);
-        expect(restored.state()).toMatchObject({ level: 2, xp: 100, equipped: HARBOR_CLASSES[job].equipment.alternate.zh });
+    if (key === 'roots') {
+      const applied = skillName + '已生效。';
+      for (let frame = 0; frame < 26 && state().notice !== applied; frame++) adventure.tick(0.05, false);
+      expect(state().notice).toBe(applied);
+      const enemy = view.targetActor();
+      const rooted = enemy.position.clone();
+      const owner = view.playerPosition();
+      expect(Math.hypot(rooted.x - owner.x, rooted.z - owner.z)).toBeGreaterThan(1.9);
+      adventure.tick(0.3, false);
+      expect(enemy.position).toEqual(rooted);
+    } else if (key !== 'summon') {
+      const isSkillHit = () => state().notice?.includes(`${skillName}命中`) === true;
+      let skillDamage = state().target!.hp < beforeCastHp && isSkillHit();
+      for (let frame = 0; frame < 120 && !skillDamage; frame++) {
+        const hp = state().target!.hp;
+        adventure.tick(0.05, false);
+        skillDamage = state().target!.hp < hp && isSkillHit();
+      }
+      expect(skillDamage, `${key}: ${beforeCastHp} → ${state().target!.hp} HP, ${state().notice}`).toBe(true);
+      if (key === 'verdict' && !state().canClaim) expect(view.growth().resourceLabel).toContain('聖能 0 / 3');
+    }
+  }
+
+  const secondSkill = jobTwoSkill[job];
+  const skillState = (view: ReturnType<typeof open>, key: string) =>
+    view.growth().skills.find(skill => skill.id === key);
+
+  let equippedComparison: ContinentHudState['equipComparison'];
+  try {
+    const starter = open();
+    try {
+      await starter.adventure.select(job);
+      expect(starter.state()).toMatchObject({ job, level: 1, xp: 0 });
+      expect(starter.growth()).toMatchObject({ base: { level: 1, xp: 0 }, job: { level: 1, xp: 0 } });
+      expect(skillState(starter, secondSkill)).toMatchObject({ learned: false, canLearn: false });
+      expect(starter.growth().practiceTarget).toBeUndefined();
+      expect(starter.state().equipComparison).toBeUndefined();
+
+      win(starter, { evade: job === 'barbarian' });
+      const beforeClaim = writes;
+      await Promise.all([starter.adventure.claim(), starter.adventure.claim()]);
+      expect(writes - beforeClaim).toBe(1);
+      expect(starter.adventure.claimedWins()).toBe(1);
+      expect(starter.state()).toMatchObject({ canEquip: true, equipTarget: HARBOR_CLASSES[job].equipment.alternate.zh });
+      expect(starter.growth()).toMatchObject({ base: { level: 2, xp: 0 }, job: { level: 2, xp: 0 } });
+      expect((await starter.saved()).growth).toMatchObject({ baseXp: 100, jobXp: 60 });
+
+      // Fresh points and the newly unlocked skill are available, but spending is allowed only out of combat.
+      starter.moveTo({ x: first.x, z: first.z - 5 });
+      starter.adventure.tick(25.1, false);
+      startBattle(starter);
+      for (let frame = 0; frame < 30 && !starter.state().skillReady; frame++) starter.adventure.tick(0.1, false);
+      expect(starter.state().skillReady).toBe(true);
+      expect(starter.growth()).toMatchObject({ inCombat: true, canEdit: false });
+      const beforeIllegalEdit = writes;
+      await starter.adventure.allocateStat('agi');
+      await starter.adventure.learnSkill(secondSkill);
+      expect(writes).toBe(beforeIllegalEdit);
+      starter.moveTo({ x: first.x, z: first.z - 20 });
+      starter.adventure.tick(0.15, true);
+      expect(starter.growth().canEdit).toBe(true);
+
+      const unallocated = starter.state().equipComparison!.current;
+      const available = starter.growth().statPoints;
+      const agi = starter.growth().stats.find(stat => stat.id === 'agi')!;
+      expect(agi.cost).toBeGreaterThan(0);
+      await starter.adventure.allocateStat('agi');
+      expect(starter.growth().statPoints).toBe(available - agi.cost!);
+      expect(starter.growth().stats.find(stat => stat.id === 'agi')?.value).toBe(agi.value + 1);
+      expect(starter.state().equipComparison!.current.basicIntervalMs).toBeLessThan(unallocated.basicIntervalMs);
+
+      const skillPoints = starter.growth().skillPoints;
+      expect(skillState(starter, secondSkill)).toMatchObject({ learned: false, canLearn: true });
+      await starter.adventure.learnSkill(secondSkill);
+      expect(skillState(starter, secondSkill)).toMatchObject({ learned: true, canLearn: false });
+      expect(starter.growth().skillPoints).toBe(skillPoints - 1);
+      const trained = await starter.saved();
+      const primaryStats = continentStats(trained, trained.growth);
+      const alternateStats = continentStats({ ...trained, gear: 'alternate' }, trained.growth);
+      expect(alternateStats.basicIntervalMs).toBeLessThan(primaryStats.basicIntervalMs);
+      expect(alternateStats.effectiveAgi).toBeGreaterThan(primaryStats.effectiveAgi);
+      expect(starter.state().equipComparison).toMatchObject({ current: primaryStats, replacement: alternateStats });
+
+      await starter.adventure.equip();
+      equippedComparison = { current: alternateStats, replacement: primaryStats };
+      expect(starter.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
+      expect(starter.state().equipTarget).toBe(HARBOR_CLASSES[job].equipment.primary.zh);
+      expect(starter.state().equipComparison).toMatchObject(equippedComparison);
+    } finally { await starter.close(); }
+
+    // A mineral beetle survives the three Holy Strikes needed to power Verdict and provides a real, gated damage window.
+    const rematch = job === 'paladin' ? millPracticeBeetle : first;
+    const restored = open(rematch, first);
+    try {
+      await restored.adventure.select(job);
+      expect(restored.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
+      expect(restored.state().equipComparison).toMatchObject(equippedComparison!);
+      expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 0 }, job: { level: 2, xp: 0 } });
+      expect(skillState(restored, secondSkill)).toMatchObject({ learned: true });
+      await restored.adventure.selectSkill(secondSkill);
+      expect(skillState(restored, secondSkill)?.selected).toBe(true);
+      if (job === 'paladin') {
+        restored.adventure.tick(0.2, false);
+        expect(restored.growth().practiceTarget).toBe(millPracticeBeetle.name);
+        restored.adventure.practice();
+        for (let i = 0; i < 12 && !restored.state().skillReady; i++) restored.adventure.tick(0.1, false);
+        expect(restored.state().target?.name).toContain(millPracticeBeetle.name);
+        expect(restored.growth().secondaryHint).toContain('聖能 0／3');
+        restored.adventure.skill();
+        for (let i = 0; i < 20 && !restored.state().skillHint?.startsWith('冷卻'); i++) restored.adventure.tick(0.1, false);
+        expect(restored.state().skillHint).toMatch(/冷卻 .* 秒/);
+        expect(restored.growth().practiceTarget).toBeUndefined();
+      } else startBattle(restored);
+      useLearnedSkill(restored, secondSkill);
+      win(restored, { started: true });
+      await restored.adventure.claim();
+      expect(restored.adventure.claimedWins()).toBe(2);
+      const reward = continentVictoryReward(rematch);
+      expect((await restored.saved()).growth).toMatchObject({ baseXp: 100 + reward.baseXp, jobXp: 60 + reward.jobXp });
+      expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 100 }, job: { level: 2, xp: 60 } });
+      if (job === 'necromancer') {
+        restored.moveTo({ x: first.x, z: first.z - 4.5 });
+        restored.adventure.tick(25.1, false);
         win(restored);
         await restored.adventure.claim();
-        expect(restored.adventure.claimedWins()).toBe(2);
-        expect(restored.state().xp).toBe(200);
-      } finally { await restored.close(); }
+        expect(restored.growth().job.level).toBe(3);
+        await restored.adventure.learnSkill('summon');
+        expect(skillState(restored, 'summon')).toMatchObject({ learned: true });
+      }
+    } finally { await restored.close(); }
+
+    if (job === 'necromancer') {
+      const summoner = open();
+      try {
+        await summoner.adventure.select(job);
+        expect(skillState(summoner, 'summon')).toMatchObject({ learned: true });
+        await summoner.adventure.selectSkill('summon');
+        startBattle(summoner);
+        useLearnedSkill(summoner, 'summon');
+        win(summoner, { started: true, summon: true });
+      } finally { await summoner.close(); }
     }
   } finally { engine.dispose(); }
 });
@@ -242,7 +472,7 @@ it('places every encounter within walking and melee range from the shipped road 
     const unreachable = [];
     for (const [index, enemy] of continentEncounters.entries()) {
       const road = closestBlockoutRoad(enemy);
-      let position = index < 3 ? blockoutStart : road.center;
+      let position = index < 3 || enemy === millPracticeBeetle ? blockoutStart : road.center;
       const route = navigation.path(position, enemy);
       for (let i = 0; route.length && i < 6000; i++) {
         position = navigation.step(position, route, { x: 0, z: 0 }, 1 / 30);
@@ -326,24 +556,10 @@ it('places every encounter within walking and melee range from the shipped road 
       await adventure.select('necromancer');
       adventure.attack();
       adventure.skill();
-      const skeleton = scene.getTransformNodeByName('Continent skeleton companion')!;
-      const { petDamage, basicDamage } = millCombatStats({ job: 'necromancer', wins: 0, ringTier: 0, ringEquipped: false });
-      let hit = false;
-      for (let i = 0; i < 100 && !hit; i++) {
-        const previousHp = hud.target!.hp;
+      for (let i = 0; i < 100; i++) {
         adventure.tick(1 / 30, false);
-        const lost = previousHp - hud.target!.hp;
-        hit = lost === petDamage || lost === petDamage + basicDamage;
+        expect(hud.notice).not.toContain('骷髏攻擊');
       }
-      expect(hit, JSON.stringify({ position, enemy: firstActor.position, skeleton: skeleton.position, hud,
-        companionClear: walkLine(skeleton.position, firstActor.position) })).toBe(true);
-      const petGap = Math.hypot(skeleton.position.x - firstActor.position.x, skeleton.position.z - firstActor.position.z);
-      expect(petGap).toBeGreaterThanOrEqual(1.95);
-      expect(petGap).toBeLessThanOrEqual(3);
-      const ownerX = position.x - firstActor.position.x, ownerZ = position.z - firstActor.position.z;
-      const sideDistance = Math.abs(ownerX * (skeleton.position.z - firstActor.position.z) -
-        ownerZ * (skeleton.position.x - firstActor.position.x)) / Math.hypot(ownerX, ownerZ);
-      expect(sideDistance).toBeGreaterThan(0.6);
     } finally { adventure.dispose(); }
   } finally { scene.dispose(); engine.dispose(); }
 }, 60_000);
