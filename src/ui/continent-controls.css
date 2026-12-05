@@ -356,6 +356,9 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
   .continent-job-list button small { font-size: 11px; }
 }
 @media (any-pointer: coarse) {
+  #continent-hud[data-combat] .continent-player :is(.continent-growth-meters, .continent-xp, .continent-equipment, #continent-growth-open:disabled) {
+    display: none;
+  }
   .continent-joystick { display: block; }
   .continent-camera-controls { display: flex; }
   .continent-desktop-guide, .continent-actions kbd { display: none; }
