@@ -1,0 +1,624 @@
+{
+  "candidate": "5fcd5b2c6097f9b4b79b6e6fda1da8b17a099e45",
+  "target": "5fcd5b2c6097f9b4b79b6e6fda1da8b17a099e45",
+  "scoringUnits": 60,
+  "completeUnits": 4,
+  "assessedWeightPercent": 26.0,
+  "earnedFromAssessedFields": 24.55017543859649,
+  "knownWeightedLoss": 1.4498245614035088,
+  "upperBound": 98.5501754385965,
+  "actualScore": null,
+  "gate": "HELD",
+  "staleReviews": [],
+  "unverifiedEvidence": {},
+  "incompleteEvidence": [
+    "barbarian",
+    "paladin",
+    "assassin",
+    "necromancer",
+    "druid",
+    "barbarian-primary",
+    "barbarian-alternate",
+    "barbarian-g14",
+    "barbarian-g15",
+    "paladin-primary",
+    "paladin-alternate",
+    "paladin-offhand",
+    "paladin-g14",
+    "paladin-g15",
+    "assassin-primary",
+    "assassin-alternate",
+    "assassin-offhand",
+    "assassin-g14",
+    "assassin-g15",
+    "necromancer-primary",
+    "necromancer-alternate",
+    "necromancer-g14",
+    "necromancer-g15",
+    "druid-primary",
+    "druid-alternate",
+    "druid-g14",
+    "druid-g15",
+    "briar-band-tier-1",
+    "briar-band-tier-2",
+    "millstone-beetle",
+    "mooring-heron",
+    "skeleton-minion",
+    "gate-armorer",
+    "city-gate",
+    "practice-courtyard",
+    "causeway-roads",
+    "bridge-deck",
+    "bridge-rail",
+    "mill-building",
+    "mill-waterwheel",
+    "ferry-boat",
+    "shore-terrain",
+    "shore-water",
+    "millstone-bank",
+    "river-boulder",
+    "driftwood",
+    "mooring-post",
+    "mooring-line-slack",
+    "mooring-line-taut",
+    "rescue-rope",
+    "bank-ladder",
+    "wood-cleat",
+    "axe-sweep",
+    "holy-strike",
+    "pierce",
+    "bone-spear",
+    "wrath"
+  ],
+  "scores": {
+    "barbarian": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": 19,
+      "contact": null,
+      "parts": null,
+      "source": 15
+    },
+    "paladin": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": 18,
+      "contact": null,
+      "parts": null,
+      "source": 15
+    },
+    "assassin": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": 16,
+      "contact": null,
+      "parts": null,
+      "source": 15
+    },
+    "necromancer": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": 18,
+      "contact": null,
+      "parts": null,
+      "source": 15
+    },
+    "druid": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": 17,
+      "contact": null,
+      "parts": null,
+      "source": 15
+    },
+    "barbarian-primary": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "barbarian-alternate": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "barbarian-g14": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "barbarian-g15": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "paladin-primary": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "paladin-alternate": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "paladin-offhand": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "paladin-g14": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "paladin-g15": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "assassin-primary": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "assassin-alternate": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "assassin-offhand": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "assassin-g14": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "assassin-g15": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "necromancer-primary": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "necromancer-alternate": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "necromancer-g14": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "necromancer-g15": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "druid-primary": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "druid-alternate": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "druid-g14": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "druid-g15": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "briar-band-tier-1": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "briar-band-tier-2": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "briarback": {
+      "silhouette": 24,
+      "color": 9,
+      "material": 8,
+      "camera": 19,
+      "contact": 8,
+      "parts": 9,
+      "source": 15
+    },
+    "millstone-beetle": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "mooring-heron": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "skeleton-minion": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "gate-armorer": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "akui": {
+      "silhouette": 25,
+      "color": 10,
+      "material": 9,
+      "camera": 20,
+      "contact": 10,
+      "parts": 10,
+      "source": 15
+    },
+    "city-gate": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "practice-courtyard": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "causeway-roads": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "bridge-deck": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "bridge-rail": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "mill-building": {
+      "silhouette": null,
+      "color": 8,
+      "material": 8,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": 15
+    },
+    "mill-waterwheel": {
+      "silhouette": null,
+      "color": 9,
+      "material": 9,
+      "camera": null,
+      "contact": 10,
+      "parts": 10,
+      "source": 15
+    },
+    "ferry-boat": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "shore-terrain": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "shore-water": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "millstone-bank": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "river-boulder": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "driftwood": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "mooring-post": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "mooring-line-slack": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "mooring-line-taut": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "rescue-rope": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "bank-ladder": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "wood-cleat": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "sharpening-station": {
+      "silhouette": 25,
+      "color": 9,
+      "material": 9,
+      "camera": 20,
+      "contact": 10,
+      "parts": 10,
+      "source": 15
+    },
+    "axe-sweep": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "holy-strike": {
+      "silhouette": null,
+      "color": null,
+      "material": null,
+      "camera": null,
+      "contact": null,
+      "parts": null,
+      "source": null
+    },
+    "pierce": {
+      "silhouette": 25,
+      "color": 10,
+      "material": 10,
+      "camera": 20,
+      "contact": 5,
+      "parts": null,
+      "source": 15
+    },
+    "bone-spear": {
+      "silhouette": 25,
+      "color": 10,
+      "material": 10,
+      "camera": 20,
+      "contact": 7,
+      "parts": null,
+      "source": 15
+    },
+    "wrath": {
+      "silhouette": null,
+      "color": 9,
+      "material": 10,
+      "camera": 19,
+      "contact": 6,
+      "parts": null,
+      "source": null
+    },
+    "ground-warning": {
+      "silhouette": 25,
+      "color": 10,
+      "material": 10,
+      "camera": 20,
+      "contact": 10,
+      "parts": 10,
+      "source": 15
+    }
+  }
+}
