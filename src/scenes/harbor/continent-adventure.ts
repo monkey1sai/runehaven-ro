@@ -285,9 +285,11 @@ export function createContinentAdventure(
         secondaryHint: secondary && !secondary.ready ? skillHint(secondary.reason) : undefined },
       hp: current?.playerHp ?? stats.maxHp, maxHp: stats.maxHp,
       target: selected && opponent ? {
-        name: selected.root.name, hp: current?.enemyHp ?? opponent.enemyMaxHp, maxHp: opponent.enemyMaxHp,
+        name: selected.root.name + (current?.phase === 'fighting' && current.shellOpen !== undefined
+          ? current.shellOpen ? ' · 開殼，趁現在反擊' : ' · 閉殼減傷' : ''),
+        hp: current?.enemyHp ?? opponent.enemyMaxHp, maxHp: opponent.enemyMaxHp,
       } : undefined,
-      skillLabel: MILL_ATTACKS[character.job].name.zh,
+      skillLabel: skillName(MILL_ATTACKS[character.job].key),
       skillReady: current?.phase === 'fighting' && combat?.skillStatus(MILL_ATTACKS[character.job].key, at).ready,
       canClaim: current?.phase === 'victory' && !saving && writable,
       canEquip: character.wins > 0 && !saving && writable && !inCombat,
