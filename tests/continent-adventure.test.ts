@@ -166,6 +166,14 @@ const jobTwoSkill = {
 } as const;
 
 it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the continent save', async job => {
+  let encounterRolls = 0;
+  const fixedLoot = job === 'barbarian' ? vi.spyOn(crypto, 'getRandomValues').mockImplementation(array => {
+    if (array instanceof Uint32Array) {
+      array.fill(0);
+      array[1] = ++encounterRolls;
+    }
+    return array;
+  }) : undefined;
   vi.stubGlobal('navigator', {
     locks: { async request(name: string, _options: LockOptions, visit: LockGrantedCallback<unknown>) {
       expect(name).toContain(CONTINENT_ROSTER_KEY);
@@ -215,7 +223,9 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       moveTo: (point: GroundPoint) => { position = point; },
       obstructFlanks: (blocked: boolean) => { blockSidePaths = blocked; },
       moveSideways: (metres: number) => { position = { ...position, x: position.x + metres }; },
-      otherTarget: () => scene.getMeshByName('Select 潮灣鷺'),
+      otherTarget: () => scene.meshes.find(mesh =>
+        mesh.name.startsWith('Select ') && mesh.isEnabled() && mesh.parent !== scene.getTransformNodeByName(targetName),
+      ) ?? null,
       showingWarning: () => scene.getMeshByName('Field enemy warning')?.isEnabled(),
       async close() {
         adventure.dispose();
@@ -349,12 +359,30 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
 
       win(starter, { evade: job === 'barbarian' });
       const beforeClaim = writes;
+      const beforeClaimRolls = encounterRolls;
       await Promise.all([starter.adventure.claim(), starter.adventure.claim()]);
       expect(writes - beforeClaim).toBe(1);
+      expect(encounterRolls).toBe(beforeClaimRolls);
       expect(starter.adventure.claimedWins()).toBe(1);
       expect(starter.state()).toMatchObject({ canEquip: true, equipTarget: HARBOR_CLASSES[job].equipment.alternate.zh });
       expect(starter.growth()).toMatchObject({ base: { level: 2, xp: 0 }, job: { level: 2, xp: 0 } });
       expect((await starter.saved()).growth).toMatchObject({ baseXp: 100, jobXp: 60 });
+      if (job === 'barbarian') {
+        expect(starter.state().notice).toContain('首次取得石殼短衣');
+        expect(starter.state().fieldGear).toMatchObject({
+          equipped: '未穿戴野外護甲', canChange: true,
+          items: [{ name: '石殼短衣', equipped: false, owned: true, materialCount: 1 }],
+        });
+        const before = starter.state().maxHp;
+        await starter.adventure.equipFieldGear('shell-coat');
+        const after = starter.state().maxHp;
+        expect(after).toBeGreaterThan(before);
+        expect(starter.state().notice).toContain('生命 ' + before + ' → ' + after);
+        expect(starter.state().fieldGear?.equipped).toBe('石殼短衣');
+        expect((await starter.saved()).lastAdventureReward).toMatchObject({
+          fieldLoot: { armorId: 'shell-coat', materials: 1, directDrop: true },
+        });
+      }
 
       // Fresh points and the newly unlocked skill are available, but spending is allowed only out of combat.
       starter.moveTo({ x: first.x, z: first.z - 5 });
@@ -404,6 +432,12 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
     const restored = open(rematch, first);
     try {
       await restored.adventure.select(job);
+      if (job === 'barbarian') {
+        const saved = await restored.saved();
+        expect(restored.state().fieldGear?.equipped).toBe('石殼短衣');
+        expect(restored.state().maxHp).toBe(continentStats(saved, saved.growth).maxHp);
+        expect(restored.state().notice).not.toContain('首次取得石殼短衣');
+      }
       expect(restored.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
       expect(restored.state().equipComparison).toMatchObject(equippedComparison!);
       expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 0 }, job: { level: 2, xp: 0 } });
@@ -426,6 +460,13 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       win(restored, { started: true });
       await restored.adventure.claim();
       expect(restored.adventure.claimedWins()).toBe(2);
+      if (job === 'barbarian') {
+        expect(restored.state().notice).not.toContain('首次取得石殼短衣');
+        expect(restored.state().fieldGear?.items[0]).toMatchObject({ owned: true, equipped: true, materialCount: 2 });
+        expect((await restored.saved()).lastAdventureReward).toMatchObject({
+          wins: 2, fieldLoot: { armorId: 'shell-coat', materials: 1, directDrop: true },
+        });
+      }
       const reward = continentVictoryReward(rematch);
       expect((await restored.saved()).growth).toMatchObject({ baseXp: 100 + reward.baseXp, jobXp: 60 + reward.jobXp });
       expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 100 }, job: { level: 2, xp: 60 } });
@@ -451,7 +492,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
         win(summoner, { started: true, summon: true });
       } finally { await summoner.close(); }
     }
-  } finally { engine.dispose(); }
+  } finally { engine.dispose(); fixedLoot?.mockRestore(); }
 });
 
 it('places every encounter within walking and melee range from the shipped road network', async () => {
