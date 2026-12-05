@@ -1,0 +1,72 @@
+import beetle from '../../../assets_raw/world/harbor/pilot/shore-quality/millstone-beetle-front-window/creature.glb?url';
+import briarback from '../../../assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb?url';
+import heron from '../../../assets_raw/world/harbor/pilot/mooring-heron/creature.glb?url';
+import mineralBeetle from '../../../assets_raw/world/harbor/pilot/continent-mineral-beetle/creature.glb?url';
+import frostHeron from '../../../assets_raw/world/harbor/pilot/continent-frost-heron/creature.glb?url';
+import type { MillEnemy } from '../../scenes/harbor/mill-combat';
+import type { GroundPoint } from '../../scenes/harbor/movement';
+import { MINE_RESCUE } from './continent-roadside';
+
+const harborCreatures = {
+  beetle: { name: '石臼甲蟲', url: beetle, scale: 1.45, height: 1.1, speed: 1.45,
+    wander: { offset: { x: 0.72, z: 0.84 }, speed: 0.55, pause: 3.6, travel: 2.5 } },
+  briarback: { name: '荊背獸', url: briarback, scale: 1, height: 1.75, speed: 2.75,
+    wander: { offset: { x: -2.75, z: 1.1 }, speed: 0.98, pause: 2.4, travel: 3.4 } },
+  heron: { name: '潮灣鷺', url: heron, scale: 1.2, height: 1.55, speed: 3.1,
+    wander: { offset: { x: 0.8, z: -1.95 }, speed: 0.72, pause: 4.1, travel: 3.2 } },
+} as const;
+export const fieldCreatures = {
+  ...harborCreatures,
+  mineralBeetle: { ...harborCreatures.beetle, name: '礦殼甲蟲', url: mineralBeetle, height: 1.65 },
+  frostHeron: { ...harborCreatures.heron, name: '霜脊長喙鷺', url: frostHeron, height: 1.85 },
+} as const;
+// The mineral beetle Action first reaches full shell spread at source frame 14 (clip frame 13 at 24 FPS).
+export const mineralBeetleOpenSeconds = 13 / 24;
+type Creature = keyof typeof fieldCreatures;
+type Territory = Pick<MillEnemy, 'enemyMaxHp' | 'enemyDamage'> & GroundPoint & { species: Creature; name?: string; id?: string };
+
+export const continentEncounters: readonly Territory[] = [
+  { x: 8.2, z: 33, species: 'beetle', enemyMaxHp: 300, enemyDamage: 180 },
+  { x: 14.3, z: 54, species: 'heron', enemyMaxHp: 330, enemyDamage: 190 },
+  { x: 27, z: 96, species: 'briarback', enemyMaxHp: 385, enemyDamage: 215 },
+  { x: -69, z: 168, species: 'beetle', enemyMaxHp: 395, enemyDamage: 226 },
+  { x: -201, z: 259, species: 'briarback', enemyMaxHp: 430, enemyDamage: 232 },
+  { x: -253, z: 304, species: 'beetle', enemyMaxHp: 420, enemyDamage: 225 },
+  { x: -363, z: 544, species: 'briarback', enemyMaxHp: 480, enemyDamage: 262, name: '河谷荊背獸' },
+  { x: -401, z: 770, species: 'briarback', enemyMaxHp: 540, enemyDamage: 280, name: '幽林荊背獸' },
+  { x: -291, z: 948, species: 'heron', enemyMaxHp: 455, enemyDamage: 250 },
+  { x: -498, z: 985, species: 'heron', enemyMaxHp: 510, enemyDamage: 270 },
+  { x: MINE_RESCUE.quarry.x, z: MINE_RESCUE.quarry.z, id: MINE_RESCUE.quarryId, name: MINE_RESCUE.quarry.label,
+    species: 'mineralBeetle', enemyMaxHp: 525, enemyDamage: 270 },
+  { x: 412, z: 801, species: 'mineralBeetle', enemyMaxHp: 585, enemyDamage: 290, name: '深礦甲蟲' },
+  { x: 516, z: 727, species: 'mineralBeetle', enemyMaxHp: 550, enemyDamage: 279 },
+  { x: -275, z: 1293, species: 'frostHeron', enemyMaxHp: 575, enemyDamage: 298 },
+  { x: 52, z: 1286, species: 'briarback', enemyMaxHp: 690, enemyDamage: 316, name: '厚霜荊背獸' },
+  { x: 610, z: 1034, species: 'briarback', enemyMaxHp: 650, enemyDamage: 303, name: '厚霜荊背獸' },
+  { x: 604, z: 291, species: 'beetle', enemyMaxHp: 680, enemyDamage: 305, name: '符文石臼甲蟲' },
+  { x: 624, z: 168, species: 'briarback', enemyMaxHp: 720, enemyDamage: 335, name: '聖所荊背獸' },
+];
+
+export function continentOpponent(territory: Territory): MillEnemy {
+  const { species, enemyMaxHp, enemyDamage } = territory;
+  if (species === 'mineralBeetle') return {
+    enemyMaxHp, enemyDamage, leashRange: 15, enemyRange: 3.1,
+    firstWarningMs: 1500, warningMs: 1900, warningRadius: 3.1, enemyCooldownMs: 6200,
+    warningPlacement: 'enemy', shell: { closedDamageMultiplier: 0.68, recoveryMs: 2600 },
+  };
+  if (species === 'frostHeron') return {
+    enemyMaxHp, enemyDamage, leashRange: 15, enemyRange: 5.6,
+    firstWarningMs: 800, warningMs: 1050, warningRadius: 0.87, enemyCooldownMs: 3000,
+    warningPlacement: 'lane', laneLength: 6.4,
+  };
+  const quick = species === 'heron';
+  const shell = species === 'beetle';
+  return {
+    enemyMaxHp, enemyDamage, leashRange: 15,
+    enemyRange: shell ? 1.9 : quick ? 3 : 2.35,
+    firstWarningMs: shell ? 1900 : 1150,
+    warningMs: shell ? 1500 : quick ? 950 : 1250,
+    warningRadius: shell ? 1.45 : quick ? 1.8 : 2.3,
+    enemyCooldownMs: shell ? 4050 : quick ? 2850 : 3600,
+  };
+}

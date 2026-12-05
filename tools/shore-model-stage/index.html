@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>符文港模型試演</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #152126; color: #f4efe0; font: 1rem system-ui, sans-serif; }
+    header { padding: .75rem 1rem; }
+    h1 { font-size: 1.2rem; margin: 0 0 .75rem; }
+    fieldset { display: flex; gap: .65rem 1rem; flex-wrap: wrap; align-items: center; border: 0; margin: 0; padding: .4rem 0; }
+    label { display: inline-flex; gap: .45rem; align-items: center; }
+    select, button, input { color-scheme: dark; font: inherit; }
+    input[type=number] { width: 5rem; }
+    output { display: block; overflow-wrap: anywhere; }
+    #evidence { margin: .4rem 0; font-size: .85rem; }
+    main { position: relative; }
+    canvas { display: block; width: 100%; height: 72vh; }
+    #ref-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>符文港模型試演</h1>
+    <output id="status" aria-live="polite">準備港口場景</output>
+    <fieldset id="controls" disabled>
+      <label>正式資產 <select id="asset"></select></label>
+      <label>工作樹候選 <select id="candidate"></select></label>
+      <label>本機候選模型 <input id="local-asset" type="file" accept=".glb"></label>
+      <button id="clear-subject" type="button">清除檢視模型</button>
+      <label>場景 <select id="place"><option value="mill">磨坊</option><option value="gate">城門</option><option value="ferry">渡口淺灘</option></select></label>
+      <label>鏡位 <select id="view"><option value="game">正式遊玩</option><option value="front">正交前</option><option value="side">正交右</option><option value="back">正交後</option></select></label>
+      <label>主手 <select id="gear"><option value="primary">主手一</option><option value="alternate">主手二</option></select></label>
+      <label>轉身角度 <input id="heading" type="number" min="-180" max="180" step="1" value="0"></label>
+      <label>鏡頭方位 <input id="camera-heading" type="number" min="-180" max="180" step="1" value="0"></label>
+      <label>位置 X <input id="offset-x" type="number" step="0.05" value="0"></label>
+      <label>位置 Y <input id="offset-y" type="number" step="0.05" value="0"></label>
+      <label>位置 Z <input id="offset-z" type="number" step="0.05" value="0"></label>
+      <label><input id="mill-wheel" type="checkbox"> 播放水車</label>
+    </fieldset>
+    <fieldset id="motion" disabled>
+      <label>動作 <select id="clip"></select></label>
+      <button id="play" type="button">播放</button>
+      <button id="pause" type="button">暫停</button>
+      <label>動作進度 % <input id="position" type="number" min="0" max="100" step="any" value="0"></label>
+      <button id="seek" type="button">定位影格</button>
+      <button id="run-replay" type="button">重播跑轉停</button>
+      <label>移動取幀 <select id="run-moment">
+        <option value="launch">起跑</option><option value="turn">轉向</option><option value="stop">急停</option>
+      </select></label>
+      <button id="run-sample" type="button">定格移動畫面</button>
+      <button id="run-exit" type="button">回到姿勢檢視</button>
+    </fieldset>
+    <fieldset id="wardrobe" disabled>
+      <button id="vest" type="button" aria-pressed="false">穿旅裝背心 G14</button>
+      <button id="boots" type="button" aria-pressed="false">穿河灘靴 G15</button>
+    </fieldset>
+    <fieldset id="ring-controls" disabled>
+      <label>荊棘指環 <select id="ring-tier"><option value="1">一階</option><option value="2">二階</option></select></label>
+      <button id="ring-wear" type="button" aria-pressed="false">穿戴指環</button>
+      <label><input id="ring-closeup" type="checkbox"> 左手近看（暫隱副手）</label>
+      <output id="ring-evidence" aria-live="polite"></output>
+    </fieldset>
+    <fieldset id="effect-controls" disabled>
+      <label>磨坊技能 <select id="stage-skill">
+        <option value="barbarian">野蠻人斧弧</option>
+        <option value="necromancer">死靈法師骨矛</option>
+        <option value="paladin">聖騎士聖擊</option>
+        <option value="assassin">刺客穿刺</option>
+        <option value="druid">德魯伊荊籽</option>
+        <option value="warning">荊背獸地面預警</option>
+      </select></label>
+      <label><input id="align-stage-grip" type="checkbox" checked> 武器軌跡／握點比對</label>
+      <label><input id="stage-published-barbarian" type="checkbox"> 技能試演使用已發行野蠻人</label>
+      <label>荊籽外觀 <select id="stage-wrath-finish" disabled>
+        <option value="baseline">既有荊籽</option>
+        <option value="gold" selected>金核候選</option>
+      </select></label>
+      <button id="stage-launch" type="button">技能出手</button>
+      <button id="stage-hit" type="button">技能命中</button>
+      <button id="stage-strike-replay" type="button">播放完整技能</button>
+      <button id="stage-strike-cancel" type="button" disabled>停止並復原姿勢</button>
+      <output id="stage-strike-status" aria-live="polite"></output>
+    </fieldset>
+    <fieldset id="creature-controls" disabled>
+      <button id="heron-perch" type="button">纜樁鷺棲位</button>
+      <label>鷺的動作幀 <select id="perch-pose" disabled>
+        <option value="stand">站定</option>
+        <option value="probe">探頭</option>
+        <option value="airborne">離樁</option>
+        <option value="land">落回棲位</option>
+        <option value="reset">復位</option>
+      </select></label>
+      <button id="skeleton-run" type="button">骷髏跟跑</button>
+      <button id="skeleton-action" type="button">骷髏出手</button>
+    </fieldset>
+    <fieldset id="comparison" disabled>
+      <label>地標版本 <select id="landmark-mode">
+        <option value="original">原始地標</option>
+        <option value="modules">模組化地標候選</option>
+      </select></label>
+      <label>固定場景取景 <select id="fixed-shot">
+        <option value="bridgeSouth">橋南往北</option><option value="bridgeNorth">橋北往南</option>
+        <option value="millWheel:0">水輪 0 秒</option><option value="millWheel:1">水輪 0.75 秒</option>
+        <option value="millWheel:turn">水輪完整轉動</option>
+        <option value="bankLadder:0">短梯 收起</option><option value="bankLadder:1">短梯 半放</option>
+        <option value="bankLadder:2">短梯 放下</option>
+      </select></label>
+      <button id="fixed-go" type="button">定位場景取景</button>
+      <button id="fixed-exit" type="button">離開場景取景</button>
+      <button id="default-layout" type="button">載入工作樹渡口配置</button>
+      <label>渡口植被 <select id="foliage-mode" disabled>
+        <option value="original">原始樹群</option>
+        <option value="candidate">三棵梣樹候選</option>
+          <option value="low-west">低矮西岸灌木候選</option>
+      </select></label>
+      <button id="akui-ladder" type="button">阿葵扶梯</button>
+      <button id="armorer-sharpen" type="button">磨刀匠磨刀</button>
+      <label>渡口配置 <input id="layout" type="file" accept=".json"></label>
+      <label>配置中的模型 <input id="props" type="file" accept=".glb" multiple></label>
+      <button id="clear-props" type="button">清除配置模型</button>
+      <label>參考圖 <input id="reference" type="file" accept=".png,.jpg,.jpeg,.webp"></label>
+      <label>參考圖透明度 <input id="opacity" type="range" min="0" max="100" value="35"></label>
+    </fieldset>
+    <output id="evidence"></output>
+  </header>
+  <main>
+    <canvas id="stage" aria-label="正式港口 3D 場景"></canvas>
+    <img id="ref-image" alt="比對參考圖" hidden>
+  </main>
+  <script type="module" src="/src/scenes/harbor/model-stage.ts"></script>
+</body>
+</html>

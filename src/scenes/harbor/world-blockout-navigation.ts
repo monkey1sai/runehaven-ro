@@ -1,4 +1,5 @@
 import layout from '../../data/world/world-blockout.json';
+import { inMeadow, meadowBoundarySlide, meadowEntrances, type MeadowExploration } from './meadow-exploration';
 import { MOVE_SPEED, type GroundPoint } from './movement';
 
 function roadPoint([x, z, width, height]: number[]) {
@@ -66,6 +67,7 @@ export function confineToBlockoutRoad(point: GroundPoint): GroundPoint {
 
 export function walkBlockoutStep(
   from: GroundPoint, path: GroundPoint[], direction: GroundPoint, seconds: number,
+  meadow?: MeadowExploration,
 ): GroundPoint {
   while (path.length && distance(path[0], from) < 0.01) path.shift();
   const target = path[0];
@@ -75,10 +77,21 @@ export function walkBlockoutStep(
   if (!length) return from;
   const stride = MOVE_SPEED * seconds / length;
   const fraction = target ? Math.min(1, stride) : stride;
-  return confineToBlockoutRoad({ x: from.x + dx * fraction, z: from.z + dz * fraction });
+  const destination = { x: from.x + dx * fraction, z: from.z + dz * fraction };
+  if (!meadow || !(inMeadow(from) || inMeadow(destination))) return confineToBlockoutRoad(destination);
+  const accepts = (point: GroundPoint) =>
+    (inMeadow(point) || distance(point, confineToBlockoutRoad(point)) < 0.001) && meadow.clear(from, point);
+  if (accepts(destination)) return destination;
+  if (inMeadow(from) && !inMeadow(destination)) {
+    const slide = meadowBoundarySlide(from, destination);
+    if (slide && accepts(slide)) return slide;
+  }
+  const slides = [{ x: from.x, z: destination.z }, { x: destination.x, z: from.z }];
+  slides.sort((a, b) => distance(b, from) - distance(a, from));
+  return slides.find(accepts) ?? from;
 }
 
-export function blockoutClickPath(from: GroundPoint, target: GroundPoint, mapView: boolean): GroundPoint[] {
+function roadClickPath(from: GroundPoint, target: GroundPoint, mapView: boolean): GroundPoint[] {
   const source = closestBlockoutRoad(from);
   const goal = closestBlockoutRoad(target);
   if (goal.gap > goal.width + (mapView ? 40 : 2)) return [];
@@ -126,4 +139,27 @@ export function blockoutClickPath(from: GroundPoint, target: GroundPoint, mapVie
   }
   waypoints.push(source.center);
   return waypoints.reverse();
+}
+
+export function blockoutClickPath(
+  from: GroundPoint, target: GroundPoint, mapView: boolean, meadow?: MeadowExploration,
+): GroundPoint[] {
+  if (!meadow) return roadClickPath(from, target, mapView);
+  const explore = !mapView && inMeadow(target);
+  const canStartOnRoad = distance(from, confineToBlockoutRoad(from)) < 0.001;
+  if (!explore && canStartOnRoad) return roadClickPath(from, target, mapView);
+  if (explore && inMeadow(from)) return meadow.path(from, target);
+  let shortest: GroundPoint[] = [];
+  let bestLength = Infinity;
+  for (const access of meadowEntrances) {
+    const first = explore ? roadClickPath(from, access, false) : meadow.path(from, access);
+    const second = explore ? meadow.path(access, target) : roadClickPath(access, target, mapView);
+    if (!first.length || !second.length) continue;
+    const route = [...first, ...second];
+    const length = route.reduce((total, step, index) => total + distance(step, route[index - 1] ?? from), 0);
+    if (length >= bestLength) continue;
+    shortest = route;
+    bestLength = length;
+  }
+  return shortest;
 }

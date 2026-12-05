@@ -1,11 +1,12 @@
 import { NullEngine } from '@babylonjs/core/Engines/nullEngine';
 import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight';
 import { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
-import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import { Quaternion, Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { Scene } from '@babylonjs/core/scene';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { loadAnimatedModel } from '../src/scenes/harbor/animated-model';
+import { mineralBeetleOpenSeconds } from '../src/data/world/continent-encounters';
 
 function actorSource(names = ['Idle', 'Run', 'Action', 'Hit']) {
   const data = Buffer.alloc(68);
@@ -91,11 +92,14 @@ describe('Harbor animated model', () => {
     expect(playing()).toEqual(['Idle']);
     actor.act('Action');
     actor.move(true);
+    expect(actor.playingAction).toBe(true);
     expect(playing()).toEqual(['Rig|Action']);
     scene.animationGroups.find(group => group.name === 'Rig|Action')?.stop();
     expect(playing()).toEqual(['Run']);
+    expect(actor.playingAction).toBe(false);
     actor.act('Action');
     actor.act('Hit');
+    expect(actor.playingAction).toBe(false);
     expect(playing()).toEqual(['Hit']);
     actor.setVisible(false);
     expect(actor.root.isEnabled()).toBe(false);
@@ -127,6 +131,37 @@ describe('Harbor animated model', () => {
     expect(scene.animationGroups.filter(group => group.isPlaying).map(group => group.name)).toEqual(['Run']);
   });
 
+  it('keeps the actual mineral beetle shell bones open through hits and closes into locomotion when released', async () => {
+    const path = new URL('../assets_raw/world/harbor/pilot/continent-mineral-beetle/creature.glb', import.meta.url);
+    const actor = await loadAnimatedModel(scene, new Uint8Array(readFileSync(path)), parent, shadows);
+    const action = scene.getAnimationGroupByName('Action')!;
+    const shell = ['shell_L', 'shell_R'].map(name => scene.getTransformNodeByName(name)!);
+    const rotations = () => shell.map(node => node.rotationQuaternion!.clone());
+    actor.act('Action', mineralBeetleOpenSeconds / 1.9);
+    action.goToFrame(action.from);
+    const closed = rotations();
+    actor.holdAction(mineralBeetleOpenSeconds);
+    const opened = rotations();
+    for (const [i, rotation] of opened.entries()) {
+      expect(Math.abs(Quaternion.Dot(closed[i], rotation))).toBeLessThan(0.98);
+    }
+    expect(action.isPlaying).toBe(false);
+    expect(action.animatables[0].masterFrame).toBeCloseTo(mineralBeetleOpenSeconds * action.targetedAnimations[0].animation.framePerSecond);
+
+    actor.act('Hit');
+    actor.move(true);
+    expect(scene.animationGroups.filter(group => group.isPlaying)).toEqual([]);
+    expect(rotations()).toEqual(opened);
+    actor.move(false);
+    actor.cancelAction();
+    const idle = scene.getAnimationGroupByName('Idle')!;
+    expect(idle.isPlaying).toBe(true);
+    idle.goToFrame(idle.from);
+    for (const [i, rotation] of rotations().entries()) {
+      expect(Math.abs(Quaternion.Dot(opened[i], rotation))).toBeLessThan(0.98);
+    }
+  });
+
   it('releases imports that finish after the parent has been disposed', async () => {
     const pending = loadAnimatedModel(scene, actorSource(), parent, shadows, true);
     parent.dispose();
@@ -136,3 +171,4 @@ describe('Harbor animated model', () => {
     expect(shadows.getShadowMap()?.renderList).toHaveLength(0);
   });
 });
+import { readFileSync } from 'node:fs';

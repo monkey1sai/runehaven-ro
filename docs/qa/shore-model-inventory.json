@@ -1,0 +1,2971 @@
+{
+  "candidateCommit": "6f61961b3fd261813e926d6c6234db14a0fa1858",
+  "rubric": "docs/art_bible/level1-5-model-gate.md",
+  "playback": "tools/shore-model-stage/README.md",
+  "reviewStatus": "HELD",
+  "weightedScore": null,
+  "gate": "先補齊逐件適用參考及所有必要影格，由獨立評審逐件填分。六類加權原始分數須嚴格大於 98/100，缺項不給分。",
+  "recompute": [
+    "從已取回 LFS 實體的候選工作樹逐檔重算 SHA-256。files 的鍵是相對 repo 根目錄的路徑。大型資產需符合 git show <candidateCommit>:<path> 所列的 LFS oid 及 size。",
+    "標 sourceBytes=git-blob 的文字檔用 Git 儲存內容計算，避免 Windows CRLF 改變 digest。其他檔案用工作樹原始位元組。",
+    "reviewGlb 以本機模型試演輸出的 SHA 核對。正式套件或內嵌武器依 nodes 獨立定位。用 Blender 的母檔和配對輸出重驗。",
+    "格數依 model-stage 說明或各筆證據。記錄 MCP 操作、各關鍵影格及輸出 SHA。evidence 的工程、歷史或離屏結果只支持欄內所列主張。",
+    "數量以六類獨立列驗證。穿戴共 24 列含十主手、二副手、兩階指環、五件 G14 及五件 G15。橋、輪軸、岩石及繩態分列按實物對照。",
+    "待核對兩個纜繩狀態後，按 scoringUnit 合為同一件；各狀態都要有影格，避免用兩種姿勢重複計權。"
+  ],
+  "expectedItemCounts": {
+    "players": 5,
+    "wearablesAndWeapons": 24,
+    "creaturesAndMinion": 4,
+    "npcs": 2,
+    "sceneryAndProps": 20,
+    "skillGeometry": 6
+  },
+  "categories": {
+    "players": {
+      "weightPercent": 30,
+      "items": [
+        {
+          "id": "barbarian",
+          "name": "野蠻人",
+          "editableBlend": "assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend",
+          "reviewGlb": "public/assets/world/harbor/heroes/barbarian-tripo.glb",
+          "origin": "沿用正式野蠻人 GLB",
+          "nodes": [
+            "Root_Hero",
+            "Grip_R",
+            "Grip_L",
+            "Gear_primary",
+            "Gear_alternate"
+          ],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/barbarian/turnaround.png",
+              "scope": "該職正側背造型基準；驗收以同地線三視圖核對"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "整合版正式相機的起跑、轉身、急停、出手及受擊完整組圖；同尺度正側背重疊和獨立分項分數"
+          ],
+          "score": null
+        },
+        {
+          "id": "paladin",
+          "name": "聖騎士",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin.glb",
+          "origin": "工作樹本機試演角色",
+          "nodes": [
+            "Root_Hero",
+            "Grip_R",
+            "Grip_L",
+            "Gear_primary",
+            "Gear_alternate",
+            "Gear_offhand"
+          ],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "references": [
+            {
+              "file": "docs/art_bible/hero-paladin-turnaround.png",
+              "scope": "該職正側背造型基準；驗收以同地線三視圖核對"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "整合版正式相機的起跑、轉身、急停、出手及受擊完整組圖；同尺度正側背重疊和獨立分項分數"
+          ],
+          "score": null
+        },
+        {
+          "id": "assassin",
+          "name": "刺客",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb",
+          "origin": "工作樹本機試演角色",
+          "nodes": [
+            "Root_Hero",
+            "Grip_R",
+            "Grip_L",
+            "Gear_primary",
+            "Gear_alternate",
+            "Gear_offhand"
+          ],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "references": [
+            {
+              "file": "docs/art_bible/hero-assassin-turnaround.png",
+              "scope": "該職正側背造型基準；驗收以同地線三視圖核對"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "整合版正式相機的起跑、轉身、急停、出手及受擊完整組圖；同尺度正側背重疊和獨立分項分數"
+          ],
+          "score": null
+        },
+        {
+          "id": "necromancer",
+          "name": "死靈法師",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb",
+          "origin": "工作樹本機試演角色",
+          "nodes": [
+            "Root_Hero",
+            "Grip_R",
+            "Grip_L",
+            "Gear_primary",
+            "Gear_alternate"
+          ],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "references": [
+            {
+              "file": "docs/art_bible/hero-necromancer-turnaround.png",
+              "scope": "該職正側背造型基準；驗收以同地線三視圖核對"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/current_task.md",
+              "scope": "e68acace 修訂與側面差距交接；舊 rig 檢查 SHA 不代表此版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "整合版正式相機的起跑、轉身、急停、出手及受擊完整組圖；同尺度正側背重疊和獨立分項分數",
+            "以 e68acace 重跑正式角色硬規格與此版衣靴配對；側面衣襬和書袋重驗"
+          ],
+          "score": null
+        },
+        {
+          "id": "druid",
+          "name": "德魯伊",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb",
+          "origin": "工作樹本機試演角色",
+          "nodes": [
+            "Root_Hero",
+            "Grip_R",
+            "Grip_L",
+            "Gear_primary",
+            "Gear_alternate"
+          ],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "references": [
+            {
+              "file": "docs/art_bible/hero-druid-turnaround.png",
+              "scope": "該職正側背造型基準；驗收以同地線三視圖核對"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/rig-check.json",
+              "scope": "修訂本體骨架/動作讀回"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/stage-trace.json",
+              "scope": "持杖試演診斷"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/grip-action-comparison.png",
+              "scope": "同幀握杖前後對照；非前景 MCP"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "整合版正式相機的起跑、轉身、急停、出手及受擊完整組圖；同尺度正側背重疊和獨立分項分數",
+            "重驗本體 290e02c9 與既有衣靴的配對、握杖及腕部變形"
+          ],
+          "score": null
+        }
+      ]
+    },
+    "wearablesAndWeapons": {
+      "weightPercent": 15,
+      "items": [
+        {
+          "id": "barbarian-primary",
+          "name": "鐵脊戰斧",
+          "editableBlend": "assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend",
+          "reviewGlb": "public/assets/world/harbor/heroes/barbarian-tripo.glb",
+          "origin": "沿用正式野蠻人 GLB；附件內嵌",
+          "nodes": [
+            "Gear_primary"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "barbarian-alternate",
+          "name": "餘燼破斧",
+          "editableBlend": "assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend",
+          "reviewGlb": "public/assets/world/harbor/heroes/barbarian-tripo.glb",
+          "origin": "沿用正式野蠻人 GLB；附件內嵌",
+          "nodes": [
+            "Gear_alternate"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "barbarian-g14",
+          "name": "野蠻人旅裝背心",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/barbarian/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/barbarian/g14-vest.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "public/assets/world/harbor/heroes/barbarian-tripo.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-traveler-vest-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "核對肩肘、開口及胸前扣件。"
+          ],
+          "score": null
+        },
+        {
+          "id": "barbarian-g15",
+          "name": "野蠻人河灘靴",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/barbarian/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/barbarian/g15-boots.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "public/assets/world/harbor/heroes/barbarian-tripo.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/river-tread-boots-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "靴底離地／入地和鞋尖完整性仍須用新版實機核對。"
+          ],
+          "score": null
+        },
+        {
+          "id": "paladin-primary",
+          "name": "港衛長劍",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_primary"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "paladin-alternate",
+          "name": "晨光權槌",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_alternate"
+          ],
+          "ancestor": "Grip_R",
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-quality/morninglight-mace.blend",
+            "assets_raw/world/harbor/pilot/shore-quality/morninglight-mace.glb"
+          ],
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "paladin-offhand",
+          "name": "紋章盾",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_offhand"
+          ],
+          "ancestor": "Grip_L",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "paladin-g14",
+          "name": "聖騎士旅裝背心",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/g14-vest.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-quality/paladin.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-traveler-vest-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "核對肩肘、開口及胸前扣件。"
+          ],
+          "score": null
+        },
+        {
+          "id": "paladin-g15",
+          "name": "聖騎士河灘靴",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/g15-boots.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-quality/paladin.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/river-tread-boots-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "靴底離地／入地和鞋尖完整性仍須用新版實機核對。"
+          ],
+          "score": null
+        },
+        {
+          "id": "assassin-primary",
+          "name": "暗潮短匕",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_primary"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "assassin-alternate",
+          "name": "赤紋彎刃",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_alternate"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "assassin-offhand",
+          "name": "副手短匕",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_offhand"
+          ],
+          "ancestor": "Grip_L",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "assassin-g14",
+          "name": "刺客旅裝背心",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/g14-vest.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-traveler-vest-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "核對肩肘、開口及胸前扣件。"
+          ],
+          "score": null
+        },
+        {
+          "id": "assassin-g15",
+          "name": "刺客河灘靴",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/g15-boots.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/river-tread-boots-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "靴底離地／入地和鞋尖完整性仍須用新版實機核對。"
+          ],
+          "score": null
+        },
+        {
+          "id": "necromancer-primary",
+          "name": "霜骨法杖",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_primary"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/current_task.md",
+              "scope": "e68acace 修訂與側面差距交接；舊 rig 檢查 SHA 不代表此版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "necromancer-alternate",
+          "name": "魂燈法杖",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_alternate"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/current_task.md",
+              "scope": "e68acace 修訂與側面差距交接；舊 rig 檢查 SHA 不代表此版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "necromancer-g14",
+          "name": "死靈法師旅裝背心",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/necromancer/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/necromancer/g14-vest.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-traveler-vest-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "核對肩肘、開口及胸前扣件。",
+            "衣靴使用較早的身形證據；須重驗與此版職業 GLB 的骨架和接觸。"
+          ],
+          "score": null
+        },
+        {
+          "id": "necromancer-g15",
+          "name": "死靈法師河灘靴",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/necromancer/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/necromancer/g15-boots.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/river-tread-boots-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "靴底離地／入地和鞋尖完整性仍須用新版實機核對。",
+            "衣靴使用較早的身形證據；須重驗與此版職業 GLB 的骨架和接觸。"
+          ],
+          "score": null
+        },
+        {
+          "id": "druid-primary",
+          "name": "山梣枝杖",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_primary"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/rig-check.json",
+              "scope": "修訂本體骨架/動作讀回"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/stage-trace.json",
+              "scope": "持杖試演診斷"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/grip-action-comparison.png",
+              "scope": "同幀握杖前後對照；非前景 MCP"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "druid-alternate",
+          "name": "萌芽長杖",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb",
+          "origin": "工作樹本機試演角色；附件內嵌",
+          "nodes": [
+            "Gear_alternate"
+          ],
+          "ancestor": "Grip_R",
+          "references": [
+            {
+              "file": "docs/art_bible/five-hero-lineup.png",
+              "scope": "武器輪廓參考，逐件辨識以職業拆件說明為準"
+            },
+            {
+              "file": "docs/art_bible/five-hero-redesign.md",
+              "scope": "武器造型、正確手別及掛點的逐職書面參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/rig-check.json",
+              "scope": "修訂本體骨架/動作讀回"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/stage-trace.json",
+              "scope": "持杖試演診斷"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-heroes/druid/grip-action-comparison.png",
+              "scope": "同幀握杖前後對照；非前景 MCP"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "目前條目證實本體內含對應掛點與網格；待取主手切換／副手持續可見、鏡位輪廓、手掌接觸及出手動態。獨立逐件圖板不足的角度待確認。"
+          ],
+          "score": null
+        },
+        {
+          "id": "druid-g14",
+          "name": "德魯伊旅裝背心",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/druid/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/druid/g14-vest.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-traveler-vest-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "核對肩肘、開口及胸前扣件。",
+            "衣靴使用較早的身形證據；須重驗與此版職業 GLB 的骨架和接觸。"
+          ],
+          "score": null
+        },
+        {
+          "id": "druid-g15",
+          "name": "德魯伊河灘靴",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/druid/wardrobe-fit.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/druid/g15-boots.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/river-tread-boots-turnaround.png",
+              "scope": "跨體型標準造型參考"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            },
+            {
+              "file": "docs/qa/shore-wardrobe-fit/fit-check.json",
+              "scope": "衣靴原始布林相交及逐格鞋尖射線，未證明同版人物實機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "取當前本體穿脫、轉身及屈伸影格，核對輪廓、材質與穿插。",
+            "靴底離地／入地和鞋尖完整性仍須用新版實機核對。",
+            "衣靴使用較早的身形證據；須重驗與此版職業 GLB 的骨架和接觸。"
+          ],
+          "score": null
+        },
+        {
+          "id": "briar-band-tier-1",
+          "name": "荊棘指環1階",
+          "editableBlend": "assets_raw/world/harbor/mill-effects.blend",
+          "reviewGlb": "public/assets/world/harbor/effects/briar-band.glb",
+          "origin": "兩階共用同一既有 Blender／GLB；只在本機核對",
+          "nodes": [
+            "Briar_Band",
+            "Briar_Circlet",
+            "Briar_Emerald"
+          ],
+          "references": [
+            {
+              "file": "docs/qa/harbor-mill-first-battle/blender-effects.png",
+              "scope": "原件 Blender 預覽；依銅環、雙棘爪與綠寶石比較。"
+            },
+            {
+              "file": "public/assets/world/harbor/effects/briar-band.glb",
+              "scope": "本機原件 3ae03811，與兩階受評模型共用。"
+            },
+            {
+              "file": "docs/gdd/35_first_region_journey.md",
+              "scope": "兩階穿戴與升級規則，支援區分遊戲狀態。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/barbarian-reopened-ring.jpg",
+              "scope": "歷史實玩畫面；據以重放，不用作現行發布驗收。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "兩階各自需要本機同版狀態取幀。正式站指環外觀仍依下架範圍處理。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "兩階沿用同一造型。核對銅環、雙棘爪與綠寶石。"
+          }
+        },
+        {
+          "id": "briar-band-tier-2",
+          "name": "荊棘指環2階",
+          "editableBlend": "assets_raw/world/harbor/mill-effects.blend",
+          "reviewGlb": "public/assets/world/harbor/effects/briar-band.glb",
+          "origin": "兩階共用同一既有 Blender／GLB；只在本機核對",
+          "nodes": [
+            "Briar_Band",
+            "Briar_Circlet",
+            "Briar_Emerald"
+          ],
+          "references": [
+            {
+              "file": "docs/qa/harbor-mill-first-battle/blender-effects.png",
+              "scope": "原件 Blender 預覽；依銅環、雙棘爪與綠寶石比較。"
+            },
+            {
+              "file": "public/assets/world/harbor/effects/briar-band.glb",
+              "scope": "本機原件 3ae03811，與兩階受評模型共用。"
+            },
+            {
+              "file": "docs/gdd/35_first_region_journey.md",
+              "scope": "兩階穿戴與升級規則，支援區分遊戲狀態。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/barbarian-reopened-ring.jpg",
+              "scope": "歷史實玩畫面；據以重放，不用作現行發布驗收。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-wardrobe-fit/assets-check.json",
+              "scope": "與檔案 SHA 逐項核對才適用；後修德魯伊、死靈法師沿用資料僅為舊版"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "兩階各自需要本機同版狀態取幀。正式站指環外觀仍依下架範圍處理。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "兩階沿用同一造型。核對銅環、雙棘爪與綠寶石。"
+          }
+        }
+      ]
+    },
+    "creaturesAndMinion": {
+      "weightPercent": 25,
+      "items": [
+        {
+          "id": "briarback",
+          "name": "荊背獸",
+          "editableBlend": "assets_raw/world/harbor/pilot/tripo-briarback/briarback.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/briarback/turnaround.png",
+              "scope": "核准三視圖；三根背刺"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-creatures/glb-audit.json",
+              "scope": "GLB 規格、骨架與片段；同 SHA 才能採用"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/tripo-briarback/evidence/mill-preview.json",
+              "scope": "歷史 Chrome 磨坊；同 GLB 的舊環境"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "需在整合版本 MCP 正式相機取低頭蓄力、推進及命中／躲開；輪廓、材質與四足接地重驗。"
+          ],
+          "score": null
+        },
+        {
+          "id": "millstone-beetle",
+          "name": "石臼甲蟲",
+          "editableBlend": "assets_raw/world/harbor/pilot/millstone-beetle/creature.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/millstone-beetle/creature.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/millstone-beetle-turnaround.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-creatures/glb-audit.json",
+              "scope": "GLB 規格、骨架與片段；同 SHA 才能採用"
+            },
+            {
+              "file": "docs/current_task.md",
+              "scope": "獨立 Chrome 觀察候選 4da2432b 的四段殼態"
+            },
+            {
+              "file": "docs/qa/shore-creatures/beetle-orthographic.jpg",
+              "scope": "Blender 正交補充"
+            }
+          ],
+          "sameVersionMcpVisual": "PARTIAL: 4da2432b 同 GLB 目視四殼態記錄存在，尚缺整合版完整可定位影格",
+          "missing": [
+            "待收齊可交付的四張整合版正式相機影格（0／25／36.111111／100%）與同版參考比對，含腿與影子。"
+          ],
+          "score": null
+        },
+        {
+          "id": "mooring-heron",
+          "name": "纜樁鷺",
+          "editableBlend": "assets_raw/world/harbor/pilot/mooring-heron/creature.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/mooring-heron/creature.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-slack.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mooring-heron-turnaround.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mooring-heron-action.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-creatures/glb-audit.json",
+              "scope": "GLB 規格、骨架與片段；同 SHA 才能採用"
+            },
+            {
+              "file": "docs/qa/shore-creatures/heron-mooring-contact.json",
+              "scope": "真實鷺與纜樁 GLB 的逐格足底量測，最深 −14.23 mm"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "整合版正式相機取站定、探頭、離樁、落足與復位；實際檢查腳趾穿入樁面。"
+          ],
+          "score": null
+        },
+        {
+          "id": "skeleton-minion",
+          "name": "死靈骷髏",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/skeleton-minion.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/minion.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Skeleton_Minion"
+          ],
+          "clips": [
+            "Idle",
+            "Run",
+            "Action",
+            "Hit"
+          ],
+          "references": [
+            {
+              "file": "public/assets/world/harbor/creatures/minion.glb",
+              "scope": "原正式 GLB 6e112417，造型、材質與姿勢比較基準。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/bone-spear.jpg",
+              "scope": "首版磨坊構圖，用於重放骷髏與死靈法師同場。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/shore-creatures/glb-audit.json",
+              "scope": "GLB 規格、骨架與片段；同 SHA 才能採用"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/minion-compare.png",
+              "scope": "Blender 同鏡位對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "正式相機須取得候選骷髏跟跑、揮擊接觸與收勢，核對肋骨、腰布、肩甲與短劍辨識。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "沿用正式骷髏的象牙骨與清楚肋骨、紫色腰布、暗色肩甲及短劍。"
+          }
+        }
+      ]
+    },
+    "npcs": {
+      "weightPercent": 10,
+      "items": [
+        {
+          "id": "gate-armorer",
+          "name": "港門磨刀匠",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/gate-armorer.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/gate-armorer.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "clips": [
+            "Sharpen",
+            "Inspect"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-station.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/gate-armorer-turnaround.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/rig-check.json",
+              "scope": "GLB 骨架、片段與規格讀回"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/contact-check.json",
+              "scope": "Blender 重匯接觸；正式相機未複驗"
+            },
+            {
+              "file": "docs/qa/shore-npc-contacts/README.md",
+              "scope": "新版 NPC 近拍、接觸對位與檢查數值"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "整合版正式相機 取磨刀 25%、50% 與收勢，辨別刀刃沿石面移動。"
+          ],
+          "score": null
+        },
+        {
+          "id": "akui",
+          "name": "渡工阿葵",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/akui.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/akui.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "clips": [
+            "HoldLadder",
+            "Walk",
+            "WaitForRescue"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/shore-bank-ladder.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/akui-turnaround.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/rig-check.json",
+              "scope": "GLB 骨架、片段與規格讀回"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/contact-check.json",
+              "scope": "Blender 重匯接觸；正式相機未複驗"
+            },
+            {
+              "file": "docs/qa/shore-npc-contacts/README.md",
+              "scope": "新版 NPC 近拍、接觸對位與檢查數值"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "整合版正式相機 取求救、雙手握梯、換步與上岸踩穩，核對水線遮擋。"
+          ],
+          "score": null
+        }
+      ]
+    },
+    "sceneryAndProps": {
+      "weightPercent": 15,
+      "items": [
+        {
+          "id": "city-gate",
+          "name": "城門",
+          "editableBlend": "assets_raw/world/harbor/route-landmarks.blend",
+          "reviewGlb": "public/assets/world/harbor/route-landmarks.glb",
+          "origin": "沿用現行正式整包；以指定 Blender/GLB 節點逐件評審",
+          "nodes": [
+            "Route_CityGate",
+            "Gate_Stonework"
+          ],
+          "references": [
+            {
+              "file": "docs/qa/harbor-route-20261203/gate.jpg",
+              "scope": "歷史同區正式畫面；適合作鏡位與重用造型基準，未證明剪影已核准"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/harbor-route-20261203/shore-slice-reuse.md",
+              "scope": "正式既有場景 SHA、面數、輪軸與取證方法"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "城門相對練習庭位置、入口、石材和輪廓。",
+            "沿用正式版本地檔；歷史鏡頭需按整合版本重拍"
+          ],
+          "score": null
+        },
+        {
+          "id": "practice-courtyard",
+          "name": "城門練習庭",
+          "editableBlend": "assets_raw/world/harbor/stage.blend",
+          "reviewGlb": "public/assets/world/harbor/stage.glb",
+          "origin": "沿用現行正式整包；以指定 Blender/GLB 節點逐件評審",
+          "nodes": [
+            "Ground_Courtyard",
+            "Quay_Stonework"
+          ],
+          "references": [
+            {
+              "file": "docs/qa/harbor-route-20261203/gate.jpg",
+              "scope": "歷史同區正式畫面；適合作鏡位與重用造型基準，未證明剪影已核准"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/harbor-route-20261203/shore-slice-reuse.md",
+              "scope": "正式既有場景 SHA、面數、輪軸與取證方法"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "同鏡核對接地、庭院排布與離開練習庭的可辨入口。",
+            "沿用正式版本地檔；歷史鏡頭需按整合版本重拍"
+          ],
+          "score": null
+        },
+        {
+          "id": "causeway-roads",
+          "name": "道路",
+          "editableBlend": "assets_raw/world/harbor/route-land.blend",
+          "reviewGlb": "public/assets/world/harbor/route-land.glb",
+          "origin": "沿用現行正式整包；以指定 Blender/GLB 節點逐件評審",
+          "nodes": [
+            "Road_QuayStones",
+            "Road_MillTrack"
+          ],
+          "references": [
+            {
+              "file": "docs/qa/harbor-route-20261203/causeway.jpg",
+              "scope": "歷史同區正式畫面；適合作鏡位與重用造型基準，未證明剪影已核准"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/harbor-route-20261203/shore-slice-reuse.md",
+              "scope": "正式既有場景 SHA、面數、輪軸與取證方法"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "同鏡核對路面銜接、材質和避讓寬度。",
+            "沿用正式版本地檔；歷史鏡頭需按整合版本重拍"
+          ],
+          "score": null
+        },
+        {
+          "id": "bridge-deck",
+          "name": "木橋橋面",
+          "editableBlend": "assets_raw/world/harbor/route-land.blend",
+          "reviewGlb": "public/assets/world/harbor/route-land.glb",
+          "origin": "沿用現行正式整包；以指定 Blender/GLB 節點逐件評審",
+          "nodes": [
+            "Road_CedarDeck",
+            "Causeway_Substructure"
+          ],
+          "references": [
+            {
+              "file": "docs/qa/harbor-route-20261203/causeway.jpg",
+              "scope": "歷史同區正式畫面；適合作鏡位與重用造型基準，未證明剪影已核准"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/harbor-route-20261203/shore-slice-reuse.md",
+              "scope": "正式既有場景 SHA、面數、輪軸與取證方法"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "同鏡核對上下橋路緣、方向、落足與接地。",
+            "沿用正式版本地檔；歷史鏡頭需按整合版本重拍"
+          ],
+          "score": null
+        },
+        {
+          "id": "bridge-rail",
+          "name": "橋欄杆",
+          "editableBlend": "assets_raw/world/harbor/route-land.blend",
+          "reviewGlb": "public/assets/world/harbor/route-land.glb",
+          "origin": "沿用現行正式整包；以指定 Blender/GLB 節點逐件評審",
+          "nodes": [
+            "Rail_Causeway"
+          ],
+          "references": [
+            {
+              "file": "docs/qa/harbor-route-20261203/rail.jpg",
+              "scope": "歷史同區正式畫面；適合作鏡位與重用造型基準，未證明剪影已核准"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/harbor-route-20261203/shore-slice-reuse.md",
+              "scope": "正式既有場景 SHA、面數、輪軸與取證方法"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "同鏡核對欄杆與橋面接縫、通行遮擋。",
+            "沿用正式版本地檔；歷史鏡頭需按整合版本重拍"
+          ],
+          "score": null
+        },
+        {
+          "id": "mill-building",
+          "name": "磨坊",
+          "editableBlend": "assets_raw/world/harbor/route-landmarks.blend",
+          "reviewGlb": "public/assets/world/harbor/route-landmarks.glb",
+          "origin": "沿用現行正式整包；以指定 Blender/GLB 節點逐件評審",
+          "nodes": [
+            "Route_Mill",
+            "Mill_HalfTimber",
+            "Mill_Shakes"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "docs/qa/harbor-route-20261203/mill.jpg",
+              "scope": "歷史同區正式畫面；適合作鏡位與重用造型基準，未證明剪影已核准"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/harbor-route-20261203/shore-slice-reuse.md",
+              "scope": "正式既有場景 SHA、面數、輪軸與取證方法"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "同鏡核對梁柱位置、尺度、材質和輪軸固定點。",
+            "沿用正式版本地檔；歷史鏡頭需按整合版本重拍"
+          ],
+          "score": null
+        },
+        {
+          "id": "mill-waterwheel",
+          "name": "磨坊水車",
+          "editableBlend": "assets_raw/world/harbor/route-landmarks.blend",
+          "reviewGlb": "public/assets/world/harbor/route-landmarks.glb",
+          "origin": "沿用現行正式整包；以指定 Blender/GLB 節點逐件評審",
+          "nodes": [
+            "Mill_Wheel",
+            "Mill_Paddles"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "docs/qa/harbor-route-20261203/wheel.jpg",
+              "scope": "歷史同區正式畫面；適合作鏡位與重用造型基準，未證明剪影已核准"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/harbor-route-20261203/shore-slice-reuse.md",
+              "scope": "正式既有場景 SHA、面數、輪軸與取證方法"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "固定鏡位相隔約 0.75 秒的兩張現行截圖，觀察約 22° 轉動和穩定輪心。",
+            "沿用正式版本地檔；歷史鏡頭需按整合版本重拍"
+          ],
+          "score": null
+        },
+        {
+          "id": "ferry-boat",
+          "name": "渡船與靠岸設施",
+          "editableBlend": "assets_raw/world/harbor/route-landmarks.blend",
+          "reviewGlb": "public/assets/world/harbor/route-landmarks.glb",
+          "origin": "沿用現行正式整包；以指定 Blender/GLB 節點逐件評審",
+          "nodes": [
+            "Route_Ferry",
+            "Ferry_Launch",
+            "Ferry_Waymark"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "docs/qa/harbor-route-20261203/ferry.jpg",
+              "scope": "歷史同區正式畫面；適合作鏡位與重用造型基準，未證明剪影已核准"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "docs/qa/harbor-route-20261203/shore-slice-reuse.md",
+              "scope": "正式既有場景 SHA、面數、輪軸與取證方法"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "同鏡核對船、岸線、路燈與梯繩位置。",
+            "沿用正式版本地檔；歷史鏡頭需按整合版本重拍"
+          ],
+          "score": null
+        },
+        {
+          "id": "shore-terrain",
+          "name": "淺灘地形與遠岸植被",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Lookdev_Worn_Landing_Bank",
+            "Lookdev_Warm_Ferry_Track",
+            "Lookdev_Shore_Wildflowers"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json",
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-staging.blend"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/shore-overview-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/babylon-ferry-lookdev.jpg",
+              "scope": "歷史 Babylon 同鏡圖；此圖原 SHA 須依交接比對"
+            },
+            {
+              "file": "docs/current_task.md",
+              "scope": "最新版 beec7b61 離屏同鏡審查，早一版 e7f2cabf 有前景觀察"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "現行 beec7b61 的整合版 MCP 截圖與同畫幅參考核對，含岸面曲線、暖色土路、植被、水光和原有場景叠合。"
+          ],
+          "score": null
+        },
+        {
+          "id": "shore-water",
+          "name": "淺灘水面與水流",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Lookdev_Shorewater",
+            "Lookdev_Painted_River_Current"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json",
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-staging.blend"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/shore-overview-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/babylon-ferry-lookdev.jpg",
+              "scope": "歷史 Babylon 同鏡圖；此圖原 SHA 須依交接比對"
+            },
+            {
+              "file": "docs/current_task.md",
+              "scope": "最新版 beec7b61 離屏同鏡審查，早一版 e7f2cabf 有前景觀察"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "現行 beec7b61 的整合版 MCP 截圖與同畫幅參考核對，含岸面曲線、暖色土路、植被、水光和原有場景叠合。"
+          ],
+          "score": null
+        },
+        {
+          "id": "millstone-bank",
+          "name": "淺灘石臼",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-millstone-bank.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Hand_hewn_perforated_millstone",
+            "Drystone support plinth"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：石臼孔洞、刻紋、苔斑與地面接觸。"
+          ],
+          "score": null
+        },
+        {
+          "id": "river-boulder",
+          "name": "淺灘巨石",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-millstone-bank.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "River_boulder_from_harbor"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：巨石岸線位置、接地、濕石反光。"
+          ],
+          "score": null
+        },
+        {
+          "id": "driftwood",
+          "name": "漂木",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-driftwood.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Driftwood_Root_and_Branch",
+            "Driftwood_Trunk_and_Waterline"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：濕木色塊、水線、接地與避讓。"
+          ],
+          "score": null
+        },
+        {
+          "id": "mooring-post",
+          "name": "纜樁",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-slack.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Mooring_Posts",
+            "Rope_Anchor_Left",
+            "Rope_Anchor_Right"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：木樁落地、橫栓與繩著力點、鷺落腳位置。"
+          ],
+          "score": null
+        },
+        {
+          "id": "mooring-line-slack",
+          "name": "跨岸纜繩・鬆弛態",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-slack.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Span_Flax_Rope"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：鬆繩輪廓和兩端接觸。"
+          ],
+          "score": null,
+          "scoringUnit": "mooring-line"
+        },
+        {
+          "id": "mooring-line-taut",
+          "name": "跨岸纜繩・繃緊態",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-taut.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Span_Flax_Rope.001",
+            "Rope_Anchor_Left_Taut",
+            "Rope_Anchor_Right_Taut"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-slack.glb"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：拉緊後繩身與兩端連接，重放時須自選本機候選。"
+          ],
+          "score": null,
+          "scoringUnit": "mooring-line"
+        },
+        {
+          "id": "rescue-rope",
+          "name": "救援盤繩",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-rope.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Shore_RescueRope"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：正常遊玩距離辨識繩圈與落地位置。"
+          ],
+          "score": null
+        },
+        {
+          "id": "bank-ladder",
+          "name": "翻梯",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-bank-ladder.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Ladder_Hinge",
+            "Bank_Ladder_Leaf",
+            "Tread_01",
+            "Tread_02",
+            "Tread_03",
+            "Tread_04"
+          ],
+          "clips": [
+            "Lower_Bank_Ladder"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：收起、旋轉至放下、兩端接合、阿葵握踩與避讓。"
+          ],
+          "score": null
+        },
+        {
+          "id": "wood-cleat",
+          "name": "木繫纜栓",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/shore-wood-cleat.glb",
+          "origin": "本機試演候選",
+          "nodes": [
+            "Hand_Dressed_Cleat"
+          ],
+          "pairedFiles": [
+            "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+          ],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png",
+              "scope": "對照基準；仍需評審核對適用核准版本"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json",
+              "scope": "模組幾何及梯軸；與檔案 SHA 核對適用版本"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-rescue/README.md",
+              "scope": "渡口組裝、基準相機及新版離屏同鏡對照"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "待整合版正式相機逐件核對：繫纜栓在遊戲鏡位可辨，木基接地。"
+          ],
+          "score": null
+        },
+        {
+          "id": "sharpening-station",
+          "name": "磨刀台",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-station.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-station.glb",
+          "origin": "本機試演候選",
+          "nodes": [],
+          "references": [
+            {
+              "file": "assets_raw/world/harbor/route-landmarks.blend",
+              "scope": "現有港口 Blender 材質庫，提供木色與石面材質。"
+            },
+            {
+              "file": "tools/asset_pipeline/build_harbor_sharpening_station.py",
+              "scope": "台板寬度、石面高度、四腳、止擋與取樣測法。"
+            },
+            {
+              "file": "docs/qa/shore-npc-contacts/armorer-sharpen-25-percent.jpg",
+              "scope": "25% 歷史 Blender 接觸與材質近拍，供造型比對。"
+            },
+            {
+              "file": "docs/qa/shore-npc-contacts/armorer-sharpen-50-percent.jpg",
+              "scope": "50% 歷史 Blender 接觸及刀刃轉移，供造型比對。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-contact-check.json",
+              "scope": "磨刀刀刃／石面距離與接觸工程檢查"
+            },
+            {
+              "file": "docs/qa/shore-npc-contacts/gate-armorer-station-10.jpg",
+              "scope": "Blender 近拍；非正式相機"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "用整合版正式相機讓磨刀匠重放刀刃接觸及滑移；比對四腳接地、木石材質、石面與止擋。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "港口既有蜂蜜色雪松（Honey cedar）和棕灰切石（Harbor roan ashlar），台板寬 0.83 m、石面高 1.0025 m、四腳加固與兩端止擋。"
+          }
+        }
+      ]
+    },
+    "skillGeometry": {
+      "weightPercent": 5,
+      "items": [
+        {
+          "id": "axe-sweep",
+          "name": "斧弧",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/skill-materials.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/axe-sweep.glb",
+          "origin": "本機優先載入的新材質候選",
+          "nodes": [
+            "FX_Axe_Sweep",
+            "Sweep_Arc",
+            "Sweep_Trail"
+          ],
+          "references": [
+            {
+              "file": "public/assets/world/harbor/effects/axe-sweep.glb",
+              "scope": "磨坊原正式 GLB 92e75a，輪廓、組件及材質基準。"
+            },
+            {
+              "file": "docs/gdd/35_first_region_journey.md",
+              "scope": "第一區 GDD 的戰鬥可讀性及技能／預警行為。"
+            },
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式效果容器和原始各子節點，與 GLB 一起採用為基準。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/cleave.jpg",
+              "scope": "同招式歷史磨坊畫面，供重放鏡位及可讀性比對。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式模型的已定義根和各個幾何節點"
+            },
+            {
+              "file": "tools/shore-model-stage/README.md",
+              "scope": "相同引擎的出手／命中事件和握點取證步驟"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "現行正式鏡位拍攝野蠻人技能出手、命中或清除前幀，記錄效果根、事件位置、握點差及材質；對照核定基準。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "斧弧、尾跡、刃光與碎光；玩家能辨認武器掃過的方向和攻擊位置。"
+          }
+        },
+        {
+          "id": "holy-strike",
+          "name": "聖擊",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/skill-materials.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/holy-strike.glb",
+          "origin": "本機優先載入的新材質候選",
+          "nodes": [
+            "FX_Holy_Strike",
+            "Holy_Arc",
+            "Holy_Seal"
+          ],
+          "references": [
+            {
+              "file": "public/assets/world/harbor/effects/holy-strike.glb",
+              "scope": "磨坊原正式 GLB 4ada65，輪廓、組件及材質基準。"
+            },
+            {
+              "file": "docs/gdd/35_first_region_journey.md",
+              "scope": "第一區 GDD 的戰鬥可讀性及技能／預警行為。"
+            },
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式效果容器和原始各子節點，與 GLB 一起採用為基準。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/cleave.jpg",
+              "scope": "首版歷史磨坊鏡位及曝光基準；畫面為斧弧，該技能的比較仍依正式 GLB 和 GDD。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式模型的已定義根和各個幾何節點"
+            },
+            {
+              "file": "tools/shore-model-stage/README.md",
+              "scope": "相同引擎的出手／命中事件和握點取證步驟"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "現行正式鏡位拍攝聖騎士技能出手、命中或清除前幀，記錄效果根、事件位置、握點差及材質；對照核定基準。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "聖擊弧面、金色刃光與聖印；劍或權槌的落擊可辨。"
+          }
+        },
+        {
+          "id": "pierce",
+          "name": "穿刺",
+          "editableBlend": "assets_raw/world/harbor/mill-effects.blend",
+          "reviewGlb": "public/assets/world/harbor/effects/pierce.glb",
+          "origin": "沿用正式 GLB",
+          "nodes": [
+            "FX_Pierce",
+            "Pierce_Trail_L",
+            "Pierce_Trail_R"
+          ],
+          "references": [
+            {
+              "file": "public/assets/world/harbor/effects/pierce.glb",
+              "scope": "磨坊原正式 GLB e5429d，輪廓、組件及材質基準。"
+            },
+            {
+              "file": "docs/gdd/35_first_region_journey.md",
+              "scope": "第一區 GDD 的戰鬥可讀性及技能／預警行為。"
+            },
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式效果容器和原始各子節點，與 GLB 一起採用為基準。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/cleave.jpg",
+              "scope": "首版歷史磨坊鏡位及曝光基準；畫面為斧弧，該技能的比較仍依正式 GLB 和 GDD。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式模型的已定義根和各個幾何節點"
+            },
+            {
+              "file": "tools/shore-model-stage/README.md",
+              "scope": "相同引擎的出手／命中事件和握點取證步驟"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "現行正式鏡位拍攝刺客技能出手、命中或清除前幀，記錄效果根、事件位置、握點差及材質；對照核定基準。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "穿刺左右兩道尾跡與刃光；近身短刃突刺和收勢可辨。"
+          }
+        },
+        {
+          "id": "bone-spear",
+          "name": "骨矛",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/skill-materials.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/bone-spear.glb",
+          "origin": "本機優先載入的新材質候選",
+          "nodes": [
+            "FX_Bone_Spear",
+            "Spear_Blade",
+            "Spear_Focus"
+          ],
+          "references": [
+            {
+              "file": "public/assets/world/harbor/effects/bone-spear.glb",
+              "scope": "磨坊原正式 GLB 1c8f8e，輪廓、組件及材質基準。"
+            },
+            {
+              "file": "docs/gdd/35_first_region_journey.md",
+              "scope": "第一區 GDD 的戰鬥可讀性及技能／預警行為。"
+            },
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式效果容器和原始各子節點，與 GLB 一起採用為基準。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/bone-spear.jpg",
+              "scope": "同招式歷史磨坊畫面，供重放鏡位及可讀性比對。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式模型的已定義根和各個幾何節點"
+            },
+            {
+              "file": "tools/shore-model-stage/README.md",
+              "scope": "相同引擎的出手／命中事件和握點取證步驟"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "現行正式鏡位拍攝死靈法師技能出手、命中或清除前幀，記錄效果根、事件位置、握點差及材質；對照核定基準。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "青白骨矛、左右尾跡與聚光；玩家能辨認飛行方向和命中位置。"
+          }
+        },
+        {
+          "id": "wrath",
+          "name": "荊籽",
+          "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/skill-materials.blend",
+          "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/wrath.glb",
+          "origin": "本機優先載入的新材質候選",
+          "nodes": [
+            "FX_Wrath",
+            "Wrath_Seed",
+            "Wrath_Thorn"
+          ],
+          "references": [
+            {
+              "file": "public/assets/world/harbor/effects/wrath.glb",
+              "scope": "磨坊原正式 GLB 80c236，輪廓、組件及材質基準。"
+            },
+            {
+              "file": "docs/gdd/35_first_region_journey.md",
+              "scope": "第一區 GDD 的戰鬥可讀性及技能／預警行為。"
+            },
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式效果容器和原始各子節點，與 GLB 一起採用為基準。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/cleave.jpg",
+              "scope": "首版歷史磨坊鏡位及曝光基準；畫面為斧弧，該技能的比較仍依正式 GLB 和 GDD。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式模型的已定義根和各個幾何節點"
+            },
+            {
+              "file": "tools/shore-model-stage/README.md",
+              "scope": "相同引擎的出手／命中事件和握點取證步驟"
+            },
+            {
+              "file": "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+              "scope": "候選重建及 GLB 規格檢查；同 SHA 才能採用"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "現行正式鏡位拍攝德魯伊技能出手、命中或清除前幀，記錄效果根、事件位置、握點差及材質；對照核定基準。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "荊籽核心、枝刺與兩葉；施法後飛射路徑可辨。"
+          }
+        },
+        {
+          "id": "ground-warning",
+          "name": "衝頂地面預警",
+          "editableBlend": "assets_raw/world/harbor/mill-effects.blend",
+          "reviewGlb": "public/assets/world/harbor/effects/ground-warning.glb",
+          "origin": "沿用正式 GLB",
+          "nodes": [
+            "FX_Ground_Warning",
+            "Warning_Field",
+            "Warning_Outline"
+          ],
+          "references": [
+            {
+              "file": "public/assets/world/harbor/effects/ground-warning.glb",
+              "scope": "磨坊原正式 GLB def67e，輪廓、組件及材質基準。"
+            },
+            {
+              "file": "docs/gdd/35_first_region_journey.md",
+              "scope": "第一區 GDD 的戰鬥可讀性及技能／預警行為。"
+            },
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式效果容器和原始各子節點，與 GLB 一起採用為基準。"
+            },
+            {
+              "file": "docs/qa/harbor-mill-first-battle/ground-warning.jpg",
+              "scope": "同招式歷史磨坊畫面，供重放鏡位及可讀性比對。"
+            }
+          ],
+          "evidence": [
+            {
+              "file": "src/data/world/harbor-mill-effects.ts",
+              "scope": "正式模型的已定義根和各個幾何節點"
+            },
+            {
+              "file": "tools/shore-model-stage/README.md",
+              "scope": "相同引擎的出手／命中事件和握點取證步驟"
+            }
+          ],
+          "sameVersionMcpVisual": "NOT_RUN",
+          "missing": [
+            "現行正式鏡位拍攝荊背獸技能出手、命中或清除前幀，記錄效果根、事件位置、握點差及材質；對照核定基準。"
+          ],
+          "score": null,
+          "referenceReview": {
+            "reviewer": "tripo_rules_review",
+            "decision": "ACCEPT",
+            "appliesTo": "比較基準",
+            "criteria": "衝頂警示的中心區、外框、邊緣與箭形；出圈和落點可辨。"
+          }
+        }
+      ]
+    }
+  },
+  "files": {
+    "assets_raw/world/harbor/incoming/concepts/barbarian/turnaround.png": {
+      "sha256": "03a43edd63287a38622bca14d6b2f88a5938f410943b613072c94474d5d58bac",
+      "bytes": 1862397
+    },
+    "assets_raw/world/harbor/incoming/concepts/briarback/turnaround.png": {
+      "sha256": "6f2b7725566dc1b912a224188232a750d3728791c0aae0248bf654f7ef261155",
+      "bytes": 1429544
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/akui-turnaround.png": {
+      "sha256": "9cf8f3dcb4e5525c6a5785f2eaefcd11a53204852f8efe327b15be2d9e2f4aef",
+      "bytes": 1453132
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/ferry-camera-candidate.png": {
+      "sha256": "7f0184f928e9b8d8abb2513cffdc1813ca482dde0f39c39bdd042aa36f459d68",
+      "bytes": 2331675
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/gate-armorer-turnaround.png": {
+      "sha256": "862f59d4216dc27f6ccfa71bf4f3f9a34581a3ee7caeee02e02791b2e33da5bb",
+      "bytes": 1450411
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-camera-candidate.png": {
+      "sha256": "c40e21da6bebb9734d53e28ff58d40a0f961bb749a0379d6b2fe5dc2ed88b68b",
+      "bytes": 2389815
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-traveler-vest-turnaround.png": {
+      "sha256": "7dd05bb91ac8dfcb67691701664dd5d3acfe85dff4acc96d25ee6ca8806af571",
+      "bytes": 1809225
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/millstone-beetle-turnaround.png": {
+      "sha256": "3ea67cdc06872fcd1548dddeb78ee69ade302960cf71b86786cc2c0981e30ce6",
+      "bytes": 1745009
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/mooring-heron-action.png": {
+      "sha256": "71e13ee507c9f71f526a493c6b49df5ba95aa4774246e21475ba1282275d6c5c",
+      "bytes": 1416828
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/mooring-heron-turnaround.png": {
+      "sha256": "799ff765392d1ba20947a914015c205a513b04aaa37539d72751e6c6b80df6ff",
+      "bytes": 1402137
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/rescue-props-candidate.png": {
+      "sha256": "6175b7156e0446ffc22e8217c05fd082858c0595c413914a1c964d4cdbbaab2d",
+      "bytes": 1584413
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/river-tread-boots-turnaround.png": {
+      "sha256": "392ae4da509bdbb3aecb2ce9b145f06b19ff23a61935434da4feb6726ce93e4f",
+      "bytes": 1542602
+    },
+    "assets_raw/world/harbor/incoming/concepts/level-1-5/shore-overview-candidate.png": {
+      "sha256": "fff812baf7b0debd044ca930b7cbd124bcbb6123819b68ccf38b1e76d55dc2bf",
+      "bytes": 2577525
+    },
+    "assets_raw/world/harbor/mill-effects.blend": {
+      "sha256": "721811ac4f3173d55b1cd76e7f02e8f1ea067135af0c988b27e870b4fc8ae984",
+      "bytes": 142924
+    },
+    "assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend": {
+      "sha256": "b15bec81c1e83a0d39e2ed2428a4914e0cb6a420d59462dba02511a249bbab47",
+      "bytes": 3558555
+    },
+    "assets_raw/world/harbor/pilot/millstone-beetle/creature.blend": {
+      "sha256": "53a7a31c22c8545f1638e8b2010555c04cced30f069d2b41a2fefdeeb02ec02b",
+      "bytes": 3678657
+    },
+    "assets_raw/world/harbor/pilot/millstone-beetle/creature.glb": {
+      "sha256": "4da2432bc23a3e117fde3eb26aa9f033e4f5a4dcdc34db3e79e4322939516d0a",
+      "bytes": 3984900
+    },
+    "assets_raw/world/harbor/pilot/mooring-heron/creature.blend": {
+      "sha256": "b8f7433d71e3a3f364edb1f18426ec182efa3e742e5b7dc8364d31d40fda321c",
+      "bytes": 3636439
+    },
+    "assets_raw/world/harbor/pilot/mooring-heron/creature.glb": {
+      "sha256": "b2682feeff2f625e6750230a5b541814194403f5f81bb047e7bc7c8682c658e2",
+      "bytes": 3852628
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/axe-sweep.glb": {
+      "sha256": "cf79549d87d96921c84990450af19a36af51944711d1495d23723b0f2ab5f3ac",
+      "bytes": 13292
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/bone-spear.glb": {
+      "sha256": "b3b228626ae2b519b3c0d5e606e64dd2622c05b696ee10899bee8330c2a67ffd",
+      "bytes": 13608
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/evidence/minion-compare.png": {
+      "sha256": "95170b330e78ebab5315cfa14bcdec411fdb25453a0a16229dee40f3c8a3303f",
+      "bytes": 218124
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json": {
+      "sha256": "ed1e6d8bceb4020ac5aea3b7eac22add8f8a9581bea13f92c0fdfadbe0a30c11",
+      "bytes": 4600
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/holy-strike.glb": {
+      "sha256": "075d1335efebf87f1c3c33b8be5e816c1e2077abfcf8286e3a4e6fed1eb71df5",
+      "bytes": 6908
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/minion.glb": {
+      "sha256": "e835b3419c8d9459cb14ec884ca008abe00e55aff96a1e1a73c0b3cb011d0d38",
+      "bytes": 701200
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/morninglight-mace.blend": {
+      "sha256": "996e4ff54aac488e2a8812687a327d199638cc11cd46ac87619626630ee73c07",
+      "bytes": 3244041
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/morninglight-mace.glb": {
+      "sha256": "68825119cb087a8f47e9f085378090523a03926394964d518c7d5d102d9ab9bb",
+      "bytes": 71060
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/paladin.blend": {
+      "sha256": "812808b625bd7243dfaef9485724e7d33b411c32d9dffb04f5f6ab27bd4cdebc",
+      "bytes": 3776606
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/paladin.glb": {
+      "sha256": "d820772b3d02ba9f746a4cdd5d16230fef83528b43da8ea6c41f8a75e07b9801",
+      "bytes": 3755064
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/skeleton-minion.blend": {
+      "sha256": "2aa2ec8091c49369e36f25714c0447fa506491b943c3b53e2e902041d83315ae",
+      "bytes": 289484
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/skill-materials.blend": {
+      "sha256": "198a366ed75a6817eb81fc1be8bcfbee92b969d1dfa0e189c216225ac2fa75a5",
+      "bytes": 122729
+    },
+    "assets_raw/world/harbor/pilot/shore-quality/wrath.glb": {
+      "sha256": "595d35c8751b2b90157d5853cd17266aededac1dc7059f24c0f14ef8f404fac1",
+      "bytes": 13260
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/README.md": {
+      "sha256": "29bbb938ef965ed34837a758dfd8c8a00e30d15ed14ab74a4a3817f058c89850",
+      "bytes": 6807
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/babylon-ferry-lookdev.jpg": {
+      "sha256": "e16110f4b7dbd93561732e12158c05d4f626c4878564480cfdf553a5717c9765",
+      "bytes": 168330
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json": {
+      "sha256": "7b5664587a7e1a72dd4ed543bc68eaeef8a824d94d2123f7ba149efe184be729",
+      "bytes": 826
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.blend": {
+      "sha256": "69403fd26492ec079840cbebd32a1225562b76d03f8035c8ca5fc4ada0c6eb92",
+      "bytes": 1808964
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.glb": {
+      "sha256": "beec7b6155aa325a014a3682a57c92de66fec88c474ab4903ef53d78e7f1d457",
+      "bytes": 1918608
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/ferry-staging.blend": {
+      "sha256": "d87d2f8465cfd445b1b4a116cd1ea9c08b80549da882054fb2de7f93f7e2920a",
+      "bytes": 92859
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/geometry-check.json": {
+      "sha256": "5addb1a6b427d359c488f43b153c8582299a363c44ded2704b0ca38ef2c48902",
+      "bytes": 12915
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-bank-ladder.glb": {
+      "sha256": "bc7549dbd2d380e7d56b696e6f320a55cead5a5d286280144127c0510f692bfc",
+      "bytes": 591172
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-driftwood.glb": {
+      "sha256": "4d6b44d837f5831b45309b4d1650c48ad662f1342ad69420e3f408ac35b33595",
+      "bytes": 262548
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-millstone-bank.glb": {
+      "sha256": "70c82d0cc938fa901904d1683551d4bd110315baddac111529c1980d7a9f5d80",
+      "bytes": 316336
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-slack.glb": {
+      "sha256": "aabdcceda5bf74ae1fe31aaa58e102fa6a64a151a5c42efb605d83d652f819f2",
+      "bytes": 431296
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-taut.glb": {
+      "sha256": "de295099b07384b918b137ac9ea3d954aa221736dca078663d5ce7ebc354d052",
+      "bytes": 431360
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-modules.blend": {
+      "sha256": "51351e276c0fc7d71ffa81d7ec7167e0be682261d479c0a6b1e975fba4cf69a1",
+      "bytes": 964030
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-rescue-rope.glb": {
+      "sha256": "6523e004cec3c70b0ceb609ce7e2bba0ae84831e00492705aedaa5d639013993",
+      "bytes": 242876
+    },
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-wood-cleat.glb": {
+      "sha256": "be5de9ae2192a6315a7959ec00ffa3db860404e694c621d729b3feb704748264",
+      "bytes": 271444
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/akui.blend": {
+      "sha256": "d31348b6d08e55635f749e52c4c2f693b42ef0df469411ab5636bdc3cc945db4",
+      "bytes": 3974115
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/akui.glb": {
+      "sha256": "29e3271b3426a5ececea31f773d508734ae37cab68f9bddb72dd479291e4a412",
+      "bytes": 3997156
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/contact-check.json": {
+      "sha256": "5d58ca2c5f68d83c2f293320385a6df561a22192a18af0add4c4ad3f36bddb1a",
+      "bytes": 440
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/rig-check.json": {
+      "sha256": "7e5065908ea22c69614a83c00dbe2d959d4e54037b1bdf2f1a03c87ba455bab8",
+      "bytes": 252
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/g14-vest.glb": {
+      "sha256": "fb533a468f126fd9bc4549bc25209cbf79cb9a254419881596d60e115dc12559",
+      "bytes": 108792
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/g15-boots.glb": {
+      "sha256": "b87999a3a08a658af23cb3aabbcdf4379de306204f8d608cc6d7471179d3ba52",
+      "bytes": 106856
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/wardrobe-fit.blend": {
+      "sha256": "a5a5de97dccff6c337b5d25f4b37eb461749c612e094fcc4996636c567069ba4",
+      "bytes": 3617333
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/barbarian/g14-vest.glb": {
+      "sha256": "2acd9bd0a22b531d157b6e0b2927bb7cdfc4d080b8f68bc4424dfe880861b7e6",
+      "bytes": 106568
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/barbarian/g15-boots.glb": {
+      "sha256": "d8bcc4779ee6baa4ac857834568fd8f30d5bad81b678f32a4e3a1c9ec3fa0223",
+      "bytes": 107552
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/barbarian/wardrobe-fit.blend": {
+      "sha256": "b17852435586db00fb7f9f98c05298b4b88aaf9a65da9a7a05169cbf9ab9acca",
+      "bytes": 3604262
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/druid/g14-vest.glb": {
+      "sha256": "12b82f450c16f426bf4693ebff96783853ee62a39143e988b6ab426a9f3d0407",
+      "bytes": 108524
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/druid/g15-boots.glb": {
+      "sha256": "5e7e814ce73fa4247d908137c70749e3012844be9d438356dae66b05d666bb32",
+      "bytes": 109564
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/druid/wardrobe-fit.blend": {
+      "sha256": "762eb4f93b841f34d5dc6e97b28b37d5dadba77570d80014552dfeaf779961f1",
+      "bytes": 3575006
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/contact-check.json": {
+      "sha256": "b0cfafcd21d8125865b9bfe28127685fd51853df2d032fa862bc8d9acc6d7875",
+      "bytes": 246
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/gate-armorer.blend": {
+      "sha256": "4022604884a71ff337d97a9a7e88ed9962bc9490bfbcf42e399d2469f27745b6",
+      "bytes": 3742660
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/gate-armorer.glb": {
+      "sha256": "25c449c30548a6271a739427dbf3eddc814bd7b91b32b2318ae436c6a2d2e26f",
+      "bytes": 3591836
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/rig-check.json": {
+      "sha256": "f5683be738385a25e6d4e296c772e0de0e28990e962137d0d0697fa3918787bf",
+      "bytes": 140
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-contact-check.json": {
+      "sha256": "f1ed177a2279495cc10e63d378737b2e5bfe2db83b3f681fe9ed5acef6a7a24e",
+      "bytes": 7308
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-station.blend": {
+      "sha256": "d588b1f8e6bb4c6b5f47a27cb329a1ab60ec5a91b17cb02eaf84dfc3374977f4",
+      "bytes": 614017
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-station.glb": {
+      "sha256": "119e49dd22db633f110ca04d4f8ab9ba69ce2d10ae3d368260671b5dbd4870c9",
+      "bytes": 539164
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/necromancer/g14-vest.glb": {
+      "sha256": "c2e18c5ebbb251f9b444a773effff1c74bc1a85e79dd676090c0006a72bc4827",
+      "bytes": 109696
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/necromancer/g15-boots.glb": {
+      "sha256": "cbfd7ab0237e72d09f0408b1601154b9b7be811ada3da8e650bff82caf033acb",
+      "bytes": 108476
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/necromancer/wardrobe-fit.blend": {
+      "sha256": "da71dcb238e9470a72e85bb8886d3cbfabbb468dd026eff13bcf0aaaecb91749",
+      "bytes": 3512824
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/g14-vest.glb": {
+      "sha256": "79ef6f64c1491b4d2c4510891927952b62e2bb5118ffab422f28403dbef10a99",
+      "bytes": 109232
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/g15-boots.glb": {
+      "sha256": "ed07bc66949a4918c0b6cd72071a9bcde679ad8b3a240fec19470103974b7a11",
+      "bytes": 106872
+    },
+    "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/wardrobe-fit.blend": {
+      "sha256": "f4a6681a30be37b7f06d0def7b911c56f9795f6d567d69d18a8bcf955b4bc10f",
+      "bytes": 3813271
+    },
+    "assets_raw/world/harbor/pilot/tripo-briarback/briarback.blend": {
+      "sha256": "36d9e8ebb6ea76a4b8674467b17028ddcfba03e9f5b7cf021a4f70b945f2f026",
+      "bytes": 4279113
+    },
+    "assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb": {
+      "sha256": "8765d71db0047fdeaa9e3328d437e760eba0344af7a9c67cf162ad072abf39ed",
+      "bytes": 4170936
+    },
+    "assets_raw/world/harbor/pilot/tripo-briarback/evidence/mill-preview.json": {
+      "sha256": "24b6244470477ecd04afa7017f035805851f76cefad9eab67cba0d76a2c2d6f4",
+      "bytes": 693
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.blend": {
+      "sha256": "05d7e8e261f946c3d85801c642a550cb74aad29000b630c7098d8c24beaac0a5",
+      "bytes": 3580440
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb": {
+      "sha256": "471e9668be0f09a76b4a66b868a595738df9a8ed5914cdb2074b28488a93fa21",
+      "bytes": 3497924
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.blend": {
+      "sha256": "e08bb8f2d9b281aac9c5ea65acfc663b8dbdf8543c78ac74981882bdcb197143",
+      "bytes": 3532693
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb": {
+      "sha256": "290e02c90e33f498f54b30762dde20e1d05584d96d56307656a9323a7832cdc4",
+      "bytes": 3535128
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/druid/grip-action-comparison.png": {
+      "sha256": "c9d79dd58d7314d35cde1cacc8c4a18046d6b14cc07265e477075f17ef43e4d8",
+      "bytes": 438259
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/druid/rig-check.json": {
+      "sha256": "4bca5041910b001bd4b3ae6a2a8b932ca1b584532d812030bfb3bc852d5c0d0c",
+      "bytes": 862
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/druid/stage-trace.json": {
+      "sha256": "b92371895c912c2dea55976997895fd2d5ed982b35f96706cf37e44870697218",
+      "bytes": 3689
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.blend": {
+      "sha256": "0253ea39b3e5a8504428231fed91e826b3806a0deaf7e4406a5c2fca498ffab0",
+      "bytes": 3537185
+    },
+    "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb": {
+      "sha256": "e68acace119ebc2315339c178878ce47782248efda77777f4fffec4e4c3a4a8e",
+      "bytes": 3463716
+    },
+    "assets_raw/world/harbor/route-land.blend": {
+      "sha256": "fe1a9a65cb737074c240ffcb50c35af71926cff4dd57d4781098affeffe4902c",
+      "bytes": 2913718
+    },
+    "assets_raw/world/harbor/route-landmarks.blend": {
+      "sha256": "86165eaac9f0b4092956444b927f22fe6388f611466a3b67cd75617f3e8a464c",
+      "bytes": 989054
+    },
+    "assets_raw/world/harbor/stage.blend": {
+      "sha256": "be0c0703967db57d379beb4c2de83ba44c1fb1477130ca0d9fb98d75d61d5381",
+      "bytes": 1681210
+    },
+    "docs/art_bible/five-hero-lineup.png": {
+      "sha256": "11c6d371bdfae9204f13fa39b213ef07ddf1e9aee3ece332b24ac9b6ae1bbcfd",
+      "bytes": 2147508
+    },
+    "docs/art_bible/five-hero-redesign.md": {
+      "sha256": "aa6f5665a7bf834b897bf84a3cab5908841392c467617afd6b4682074f6ee3fa",
+      "bytes": 12240
+    },
+    "docs/art_bible/hero-assassin-turnaround.png": {
+      "sha256": "819279b2d844c7679064e09c6640ec198fc51e07a6b147c6b05bc3815f500c5a",
+      "bytes": 1470418
+    },
+    "docs/art_bible/hero-druid-turnaround.png": {
+      "sha256": "a29bcbc479013e07d34ead4ebed31c593b4f7af0565c70baa0a095e3bf6447c1",
+      "bytes": 1567515
+    },
+    "docs/art_bible/hero-necromancer-turnaround.png": {
+      "sha256": "2b0a71b0561525d17b3e72c8ff83296457967c9faa07dfb8f94143e265bc7f93",
+      "bytes": 1463959
+    },
+    "docs/art_bible/hero-paladin-turnaround.png": {
+      "sha256": "3fefcd9ace0699088cf928dac16e3265a7d14f77630b8f141ed79c308096e31b",
+      "bytes": 1516926
+    },
+    "docs/art_bible/level1-5-model-gate.md": {
+      "sha256": "331ec7e088476ba0e484e732cfec6f07bc8389746fd925a292520cf9b1b217d0",
+      "bytes": 5144
+    },
+    "docs/current_task.md": {
+      "sha256": "c9b1ab5a68b6544cd1ade0b5766cb4a64efd5360b478db28f77160cbc0c374b7",
+      "bytes": 144216
+    },
+    "docs/gdd/35_first_region_journey.md": {
+      "sha256": "94811c4c06604fdba477858de042cf44b785c579f7fd65faf5b5fc6196d95c5c",
+      "bytes": 4278
+    },
+    "docs/qa/harbor-mill-first-battle/barbarian-reopened-ring.jpg": {
+      "sha256": "f477a13449af43e65c2f8947f38b5af0a6d575bbc83d79120a29421d65c8a333",
+      "bytes": 113455
+    },
+    "docs/qa/harbor-mill-first-battle/blender-effects.png": {
+      "sha256": "6aacb32429435fa970c88d6b5013f1214e9cf15d8f2fb8f28293094e5863f3ab",
+      "bytes": 554657
+    },
+    "docs/qa/harbor-mill-first-battle/bone-spear.jpg": {
+      "sha256": "bfd5f327da7eb1a1234d1c4d209fcaeac8c227afd5d6df00dc07e80a97003c0e",
+      "bytes": 91513
+    },
+    "docs/qa/harbor-mill-first-battle/cleave.jpg": {
+      "sha256": "a8738162ccf8982f577e3af17100d5692590019e5c26b54cd0572bc6aede1c1c",
+      "bytes": 96608
+    },
+    "docs/qa/harbor-mill-first-battle/ground-warning.jpg": {
+      "sha256": "9227b5a5bacaa418952a40e191b75cd57ab19519a79690086d2d39bb99ae44be",
+      "bytes": 101228
+    },
+    "docs/qa/harbor-route-20261203/causeway.jpg": {
+      "sha256": "de8fd9afc77ec17c73bd8277f076e9df900284ce2d2ff457e11e9ebb3d5ee299",
+      "bytes": 121040
+    },
+    "docs/qa/harbor-route-20261203/ferry.jpg": {
+      "sha256": "3fef34b5fa94c8ba4e154ce4fbc1b753bf4d18afbb4d3c86fde3de5877d27d13",
+      "bytes": 89778
+    },
+    "docs/qa/harbor-route-20261203/gate.jpg": {
+      "sha256": "b9d42edfc71d0f32799c67789c89d1f0993b4a8bb5d23df509abb7ca232944ae",
+      "bytes": 120028
+    },
+    "docs/qa/harbor-route-20261203/mill.jpg": {
+      "sha256": "09bd5781ed6f055dd9a316d7c37822793b02349d10e4f288afa8c4c1b2b6c291",
+      "bytes": 109920
+    },
+    "docs/qa/harbor-route-20261203/rail.jpg": {
+      "sha256": "1094b9f9de682f0a7d0a4506128b6a50c3d8c16774f7a16ef5290d03017edd14",
+      "bytes": 113438
+    },
+    "docs/qa/harbor-route-20261203/shore-slice-reuse.md": {
+      "sha256": "0e6c0b05e7eec94bfce621dfc19ea1a90b7c27cc1005a7cb811c1e1ab1d615ce",
+      "bytes": 3505
+    },
+    "docs/qa/harbor-route-20261203/wheel.jpg": {
+      "sha256": "5ba09f656f461929c52ae229820739841075ae95d9c496ea9b142aa79f1a09fb",
+      "bytes": 108255
+    },
+    "docs/qa/shore-creatures/beetle-orthographic.jpg": {
+      "sha256": "c024568bfc44926ac090c18adaa31851dced97e6f6b5c0f42d8df93bbf046044",
+      "bytes": 103787
+    },
+    "docs/qa/shore-creatures/glb-audit.json": {
+      "sha256": "f2651a5bfc8ee8c2fa79cc7184bb07a34a251afad16fc056685fa30c44d25167",
+      "bytes": 5169
+    },
+    "docs/qa/shore-creatures/heron-mooring-contact.json": {
+      "sha256": "dc586a04b3ab6c7a0dfa40470c15006e83e4266dc3d2c58a1703473d8c1f5b5a",
+      "bytes": 600
+    },
+    "docs/qa/shore-npc-contacts/README.md": {
+      "sha256": "21b125d882a42ae8df864b00cd74eff5946f69c0ced5cc424f9956172e3765a1",
+      "bytes": 1114
+    },
+    "docs/qa/shore-npc-contacts/armorer-sharpen-25-percent.jpg": {
+      "sha256": "49bce04aff780aead02c4bce2c3492c859181d545888c4d6cb368b32f8c4e9c1",
+      "bytes": 22340
+    },
+    "docs/qa/shore-npc-contacts/armorer-sharpen-50-percent.jpg": {
+      "sha256": "16b1fe7c394b66938752254af1565eb56a92849bdb7d7a1be65028b1129ea597",
+      "bytes": 22321
+    },
+    "docs/qa/shore-npc-contacts/gate-armorer-station-10.jpg": {
+      "sha256": "fdba53f1ad9a363f58247d4272bdab49eb367453e23e9ad8c1fa82509b881e12",
+      "bytes": 22250
+    },
+    "docs/qa/shore-wardrobe-fit/assets-check.json": {
+      "sha256": "1d01eb54f01c9d683116188c389423ec99ee3838a94dc437cc2e2bd243dcd280",
+      "bytes": 15166
+    },
+    "docs/qa/shore-wardrobe-fit/fit-check.json": {
+      "sha256": "04995bea16bcbfadb5674e50150949f1e816cfa2256e091909047e1e705c2823",
+      "bytes": 33727
+    },
+    "public/assets/world/harbor/creatures/minion.glb": {
+      "sha256": "6e11241764603182e498d4157d5f45238d95eb4baae02e6bb8b2f72e6a041dcc",
+      "bytes": 459004
+    },
+    "public/assets/world/harbor/effects/axe-sweep.glb": {
+      "sha256": "92e75a1634a56893663474944c0d8a86b434dab5d459b3e98a75958ba0d37624",
+      "bytes": 13416
+    },
+    "public/assets/world/harbor/effects/bone-spear.glb": {
+      "sha256": "1c8f8e54847dc1fece11cbb0aedb51972ee57dff0255abb787057c004bdfe584",
+      "bytes": 13704
+    },
+    "public/assets/world/harbor/effects/briar-band.glb": {
+      "sha256": "3ae03811a44d7c89417d577963e74a7dcc9d1a7b54e61c455c1de0000ff0b8b5",
+      "bytes": 30392
+    },
+    "public/assets/world/harbor/effects/ground-warning.glb": {
+      "sha256": "def67e4a0791944b6f67b518d007c7171816e7c8ddc6625036d76c32e7a0ecf3",
+      "bytes": 13408
+    },
+    "public/assets/world/harbor/effects/holy-strike.glb": {
+      "sha256": "4ada65eb6892b4da2d4d187c3204f4592b42d5abd1f5b1d3a65d5f22993f78fd",
+      "bytes": 7028
+    },
+    "public/assets/world/harbor/effects/pierce.glb": {
+      "sha256": "e5429d6bf3e758cdf1f4fe0fd0c7d057621aef57fb764d74e14f60482f307081",
+      "bytes": 8764
+    },
+    "public/assets/world/harbor/effects/wrath.glb": {
+      "sha256": "80c2367c74c9ed6a92b09aa5f5cccb71e0831839a0e0f349bffd05a7a3990a74",
+      "bytes": 13384
+    },
+    "public/assets/world/harbor/heroes/barbarian-tripo.glb": {
+      "sha256": "1928db09cf54143c7e53e7fc92c381dee37e66bccc8cae9d14b86b586a5f814b",
+      "bytes": 3522780
+    },
+    "public/assets/world/harbor/route-land.glb": {
+      "sha256": "50a008d6e649fe6afaa3e6c14e1e4230d27a33b99997626d5950b142548e4a43",
+      "bytes": 4141176
+    },
+    "public/assets/world/harbor/route-landmarks.glb": {
+      "sha256": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+      "bytes": 1832884
+    },
+    "public/assets/world/harbor/stage.glb": {
+      "sha256": "8b9c3504c61359763eb5b7583482efb26bad70819a231730f428582758371481",
+      "bytes": 3533964
+    },
+    "src/data/world/harbor-mill-effects.ts": {
+      "sha256": "2a78e9089a45f2755e5842866a888fdf9f90fb34d32e4fe820f6088f86429916",
+      "bytes": 1361
+    },
+    "tools/asset_pipeline/build_harbor_sharpening_station.py": {
+      "sha256": "2bb5fce1e31d0b3ce9b13801cfed6905e513e45b14ffcee6e814a0da5453237f",
+      "bytes": 5436,
+      "sourceBytes": "git-blob"
+    },
+    "tools/shore-model-stage/README.md": {
+      "sha256": "966b4fede5ea8dbc0f5fd2af6d6f37c373378662eea7cd48f00afa2848363eca",
+      "bytes": 5738
+    }
+  },
+  "recomputeCommand": "python -c \"import hashlib,json,pathlib,subprocess; d=json.loads(pathlib.Path('docs/qa/shore-model-inventory.json').read_bytes()); hashes={p: hashlib.sha256(subprocess.check_output(['git','show',d['candidateCommit']+':'+p]) if f.get('sourceBytes')=='git-blob' else pathlib.Path(p).read_bytes()).hexdigest() for p,f in d['files'].items()}; bad=[p for p,h in hashes.items() if h!=d['files'][p]['sha256']]; assert not bad,bad; print(len(hashes),'SHA-256 verified')\" ",
+  "referenceReviewNote": "ACCEPT 僅核定可採用的比較基準。各受評版本仍須取齊同版遊戲影格，才能交獨立評審給分。 六件技能沿用 GDD、正式 GLB 和已有首版畫面，個別技能無單獨歷史圖時以正式 GLB 比對造型。"
+}

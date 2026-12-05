@@ -100,6 +100,29 @@ describe('harbor camera clearance', () => {
     expect(pick).toHaveBeenCalledTimes(6);
   });
 
+  it('restores hidden geometry and reprobes the same camera pose across a landmark swap', () => {
+    const original = box(0, -1);
+    original.layerMask = 2;
+    const candidate = box(0, -6);
+    const candidates = new Set([original]);
+    const probe = createHarborCameraProbe(scene, candidates);
+    expect(probe(torso, eye)).toBeCloseTo(0.4);
+    expect(original.layerMask).toBe(0);
+
+    candidates.delete(original);
+    candidates.add(candidate);
+    probe.restore();
+    expect(original.layerMask).toBe(2);
+    expect(original.isPickable).toBe(true);
+    expect(probe(torso, eye)).toBeCloseTo(0.525);
+
+    candidates.delete(candidate);
+    candidates.add(original);
+    probe.restore();
+    expect(probe(torso, eye)).toBeCloseTo(0.4);
+    expect(candidate.layerMask).not.toBe(0);
+  });
+
   it('keeps the legs visible at a low gate wall that clears the torso', () => {
     const wall = box(0, -2);
     wall.scaling.y = 0.35;

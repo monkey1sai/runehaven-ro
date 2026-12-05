@@ -1,0 +1,611 @@
+{
+  "blender": "5.2.2",
+  "heroes": {
+    "assassin": {
+      "kind": "hero",
+      "status": "PASS",
+      "triangles": 11955,
+      "material_count": 2,
+      "size_bytes": 3497924,
+      "bounds_m": {
+        "min": [
+          -0.5108211693796708,
+          -1.8767383153317496e-05,
+          -0.15586015582084656
+        ],
+        "max": [
+          0.4586794579779505,
+          1.715151071548462,
+          0.19412085805287596
+        ]
+      },
+      "measured_size_m": 1.7151698389316152,
+      "embedded_texture_dimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "required_nodes": [
+        "Root_Hero",
+        "Grip_R",
+        "Grip_L"
+      ],
+      "sha256": "471e9668be0f09a76b4a66b868a595738df9a8ed5914cdb2074b28488a93fa21",
+      "clips": [
+        "Action",
+        "Hit",
+        "Idle",
+        "Run"
+      ],
+      "gear": {
+        "Gear_primary": {
+          "triangles": 384,
+          "parent": "Grip_R"
+        },
+        "Gear_alternate": {
+          "triangles": 400,
+          "parent": "Grip_R"
+        },
+        "Gear_offhand": {
+          "triangles": 172,
+          "parent": "Grip_L"
+        }
+      },
+      "heroAsset": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb",
+      "sourceMaster": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.blend",
+      "masterSha256": "05d7e8e261f946c3d85801c642a550cb74aad29000b630c7098d8c24beaac0a5",
+      "g14-vest": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 888,
+        "material_count": 1,
+        "size_bytes": 108792,
+        "bounds_m": {
+          "min": [
+            -0.22875241935253143,
+            0.8530762791633606,
+            -0.17489510774612427
+          ],
+          "max": [
+            0.23072549700737,
+            1.4577817916870117,
+            0.18602415919303894
+          ]
+        },
+        "measured_size_m": 0.6047055125236511,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "fb533a468f126fd9bc4549bc25209cbf79cb9a254419881596d60e115dc12559"
+      },
+      "g15-boots": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 880,
+        "material_count": 1,
+        "size_bytes": 106856,
+        "bounds_m": {
+          "min": [
+            -0.2579803764820099,
+            -0.005518767517060041,
+            -0.11162439733743668
+          ],
+          "max": [
+            0.2539944350719452,
+            0.30386659502983093,
+            0.15926653146743774
+          ]
+        },
+        "measured_size_m": 0.5119748115539551,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "b87999a3a08a658af23cb3aabbcdf4379de306204f8d608cc6d7471179d3ba52"
+      }
+    },
+    "barbarian": {
+      "kind": "hero",
+      "status": "PASS",
+      "triangles": 11820,
+      "material_count": 2,
+      "size_bytes": 3522780,
+      "bounds_m": {
+        "min": [
+          -0.9209995498833066,
+          -0.001198131707496941,
+          -0.2977841794490814
+        ],
+        "max": [
+          0.7194183468818665,
+          1.949559211730957,
+          0.6913978226567568
+        ]
+      },
+      "measured_size_m": 1.950757343438454,
+      "embedded_texture_dimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "required_nodes": [
+        "Root_Hero",
+        "Grip_R",
+        "Grip_L"
+      ],
+      "sha256": "1928db09cf54143c7e53e7fc92c381dee37e66bccc8cae9d14b86b586a5f814b",
+      "clips": [
+        "Action",
+        "Hit",
+        "Idle",
+        "Run"
+      ],
+      "gear": {
+        "Gear_primary": {
+          "triangles": 948,
+          "parent": "Grip_R"
+        },
+        "Gear_alternate": {
+          "triangles": 1080,
+          "parent": "Grip_R"
+        }
+      },
+      "heroAsset": "public/assets/world/harbor/heroes/barbarian-tripo.glb",
+      "sourceMaster": "assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend",
+      "masterSha256": "b15bec81c1e83a0d39e2ed2428a4914e0cb6a420d59462dba02511a249bbab47",
+      "g14-vest": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 860,
+        "material_count": 1,
+        "size_bytes": 106568,
+        "bounds_m": {
+          "min": [
+            -0.353701651096344,
+            0.9697796106338501,
+            -0.2974451184272766
+          ],
+          "max": [
+            0.32958534359931946,
+            1.6009999513626099,
+            0.31741032004356384
+          ]
+        },
+        "measured_size_m": 0.6832869946956635,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "2acd9bd0a22b531d157b6e0b2927bb7cdfc4d080b8f68bc4424dfe880861b7e6"
+      },
+      "g15-boots": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 880,
+        "material_count": 1,
+        "size_bytes": 107552,
+        "bounds_m": {
+          "min": [
+            -0.4240020215511322,
+            -0.006698131561279297,
+            -0.20124971866607666
+          ],
+          "max": [
+            0.4273374378681183,
+            0.34512242674827576,
+            0.25553297996520996
+          ]
+        },
+        "measured_size_m": 0.8513394594192505,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "d8bcc4779ee6baa4ac857834568fd8f30d5bad81b678f32a4e3a1c9ec3fa0223"
+      }
+    },
+    "druid": {
+      "kind": "hero",
+      "status": "PASS",
+      "triangles": 14748,
+      "material_count": 2,
+      "size_bytes": 3534844,
+      "bounds_m": {
+        "min": [
+          -0.6566758343018405,
+          -5.034201603848487e-05,
+          -0.21849477291107178
+        ],
+        "max": [
+          0.6029452681541443,
+          1.779542088508606,
+          0.18068058788776398
+        ]
+      },
+      "measured_size_m": 1.7795924305246444,
+      "embedded_texture_dimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "required_nodes": [
+        "Root_Hero",
+        "Grip_R",
+        "Grip_L"
+      ],
+      "sha256": "f96751f3654f1983679f8a7749596d62da94701c30f11559cba3c9f007d27e00",
+      "clips": [
+        "Action",
+        "Hit",
+        "Idle",
+        "Run"
+      ],
+      "gear": {
+        "Gear_primary": {
+          "triangles": 2012,
+          "parent": "Grip_R"
+        },
+        "Gear_alternate": {
+          "triangles": 2452,
+          "parent": "Grip_R"
+        }
+      },
+      "heroAsset": "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb",
+      "sourceMaster": "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.blend",
+      "masterSha256": "4ed0270f4af9a15c60c2fcfd9906cd4fcf9682d563a0be7ef922ca76f0758b6a",
+      "g14-vest": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 860,
+        "material_count": 1,
+        "size_bytes": 108524,
+        "bounds_m": {
+          "min": [
+            -0.2639937102794647,
+            0.8847710490226746,
+            -0.24185021221637726
+          ],
+          "max": [
+            0.27875128388404846,
+            1.4872000217437744,
+            0.2095176875591278
+          ]
+        },
+        "measured_size_m": 0.6024289727210999,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "12b82f450c16f426bf4693ebff96783853ee62a39143e988b6ab426a9f3d0407"
+      },
+      "g15-boots": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 880,
+        "material_count": 1,
+        "size_bytes": 109564,
+        "bounds_m": {
+          "min": [
+            -0.30802541971206665,
+            -0.00555034214630723,
+            -0.15594972670078278
+          ],
+          "max": [
+            0.32315802574157715,
+            0.3151994049549103,
+            0.1914595067501068
+          ]
+        },
+        "measured_size_m": 0.6311834454536438,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "5e7e814ce73fa4247d908137c70749e3012844be9d438356dae66b05d666bb32"
+      }
+    },
+    "necromancer": {
+      "kind": "hero",
+      "status": "PASS",
+      "triangles": 13671,
+      "material_count": 2,
+      "size_bytes": 3404672,
+      "bounds_m": {
+        "min": [
+          -0.5381247708221366,
+          -0.00014967021706979722,
+          -0.25390225648880005
+        ],
+        "max": [
+          0.5074623227119446,
+          1.8804075717926025,
+          0.18640798330307007
+        ]
+      },
+      "measured_size_m": 1.8805572420096723,
+      "embedded_texture_dimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "required_nodes": [
+        "Root_Hero",
+        "Grip_R",
+        "Grip_L"
+      ],
+      "sha256": "47560a918ab45f4b74f0e8c4b4df7e839b371961e5f8180f00abd8c77786cf9c",
+      "clips": [
+        "Action",
+        "Hit",
+        "Idle",
+        "Run"
+      ],
+      "gear": {
+        "Gear_primary": {
+          "triangles": 1468,
+          "parent": "Grip_R"
+        },
+        "Gear_alternate": {
+          "triangles": 1204,
+          "parent": "Grip_R"
+        }
+      },
+      "heroAsset": "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb",
+      "sourceMaster": "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.blend",
+      "masterSha256": "0bc84b2bcc4e31b0f40b1345ce283fbd0cad6759e47d4a722a9ea4f9bd8d2a1a",
+      "g14-vest": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 888,
+        "material_count": 1,
+        "size_bytes": 109696,
+        "bounds_m": {
+          "min": [
+            -0.23912517726421356,
+            0.9357038140296936,
+            -0.17353279888629913
+          ],
+          "max": [
+            0.24021589756011963,
+            1.61434006690979,
+            0.20252665877342224
+          ]
+        },
+        "measured_size_m": 0.6786362528800964,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "c2e18c5ebbb251f9b444a773effff1c74bc1a85e79dd676090c0006a72bc4827"
+      },
+      "g15-boots": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 880,
+        "material_count": 1,
+        "size_bytes": 108476,
+        "bounds_m": {
+          "min": [
+            -0.2596539855003357,
+            -0.005649670492857695,
+            -0.09645511209964752
+          ],
+          "max": [
+            0.26050901412963867,
+            0.33295172452926636,
+            0.205407977104187
+          ]
+        },
+        "measured_size_m": 0.5201629996299744,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "cbfd7ab0237e72d09f0408b1601154b9b7be811ada3da8e650bff82caf033acb"
+      }
+    },
+    "paladin": {
+      "kind": "hero",
+      "status": "PASS",
+      "triangles": 13638,
+      "material_count": 2,
+      "size_bytes": 3755064,
+      "bounds_m": {
+        "min": [
+          -0.5521253083479152,
+          0.00028007992659695446,
+          -0.18298155069351196
+        ],
+        "max": [
+          0.5707280636283852,
+          1.8199883699417114,
+          0.23621869998408487
+        ]
+      },
+      "measured_size_m": 1.8197082900151145,
+      "embedded_texture_dimensions": [
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ],
+        [
+          1024,
+          1024
+        ]
+      ],
+      "required_nodes": [
+        "Root_Hero",
+        "Grip_R",
+        "Grip_L"
+      ],
+      "sha256": "d820772b3d02ba9f746a4cdd5d16230fef83528b43da8ea6c41f8a75e07b9801",
+      "clips": [
+        "Action",
+        "Hit",
+        "Idle",
+        "Run"
+      ],
+      "gear": {
+        "Gear_primary": {
+          "triangles": 384,
+          "parent": "Grip_R"
+        },
+        "Gear_alternate": {
+          "triangles": 2156,
+          "parent": "Grip_R"
+        },
+        "Gear_offhand": {
+          "triangles": 1064,
+          "parent": "Grip_L"
+        }
+      },
+      "heroAsset": "assets_raw/world/harbor/pilot/shore-quality/paladin.glb",
+      "sourceMaster": "assets_raw/world/harbor/pilot/shore-quality/paladin.blend",
+      "masterSha256": "812808b625bd7243dfaef9485724e7d33b411c32d9dffb04f5f6ab27bd4cdebc",
+      "g14-vest": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 888,
+        "material_count": 1,
+        "size_bytes": 109232,
+        "bounds_m": {
+          "min": [
+            -0.24479195475578308,
+            0.905494213104248,
+            -0.18603827059268951
+          ],
+          "max": [
+            0.24643667042255402,
+            1.5626400709152222,
+            0.19376042485237122
+          ]
+        },
+        "measured_size_m": 0.6571458578109741,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "79ef6f64c1491b4d2c4510891927952b62e2bb5118ffab422f28403dbef10a99"
+      },
+      "g15-boots": {
+        "kind": "accessory",
+        "status": "PASS",
+        "triangles": 880,
+        "material_count": 1,
+        "size_bytes": 106872,
+        "bounds_m": {
+          "min": [
+            -0.25072506070137024,
+            -0.005219920538365841,
+            -0.11814727634191513
+          ],
+          "max": [
+            0.2540867328643799,
+            0.3223179578781128,
+            0.16835954785346985
+          ]
+        },
+        "measured_size_m": 0.5048117935657501,
+        "embedded_texture_dimensions": [
+          [
+            16,
+            1
+          ]
+        ],
+        "required_nodes": [],
+        "sha256": "ed07bc66949a4918c0b6cd72071a9bcde679ad8b3a240fec19470103974b7a11"
+      }
+    }
+  },
+  "localRingTiers1And2": {
+    "kind": "accessory",
+    "status": "PASS",
+    "triangles": 800,
+    "material_count": 3,
+    "size_bytes": 30392,
+    "bounds_m": {
+      "min": [
+        -0.04149999842047691,
+        -0.014999999664723873,
+        -0.04149999842047691
+      ],
+      "max": [
+        0.04149999842047691,
+        0.014999999664723873,
+        0.059908960945904255
+      ]
+    },
+    "measured_size_m": 0.10140895936638117,
+    "embedded_texture_dimensions": [],
+    "required_nodes": [],
+    "sha256": "3ae03811a44d7c89417d577963e74a7dcc9d1a7b54e61c455c1de0000ff0b8b5"
+  }
+}

@@ -88,12 +88,14 @@ export interface MillCombatPositions {
   player: GroundPoint;
   enemy: GroundPoint;
   companion?: GroundPoint;
+  lineOfSight?: boolean;
 }
 
 interface MillWarning {
   center: GroundPoint;
   radius: number;
   remainingMs: number;
+  lane?: { forward: GroundPoint; length: number };
 }
 
 export interface MillCombatSnapshot {
@@ -107,6 +109,7 @@ export interface MillCombatSnapshot {
   basicRemainingMs: number;
   basicWinding: boolean;
   warning: MillWarning | null;
+  shellOpen?: boolean;
 }
 
 export type MillCombatEvent =
@@ -122,24 +125,35 @@ export type MillCombatEvent =
 
 const distance = (from: GroundPoint, to: GroundPoint) => Math.hypot(from.x - to.x, from.z - to.z);
 
-export function createMillCombat(stats: MillCombatStats) {
+export type MillEnemy = {
+  [Field in 'enemyMaxHp' | 'enemyDamage' | 'enemyRange' | 'firstWarningMs' | 'warningMs' |
+    'warningRadius' | 'enemyCooldownMs' | 'leashRange']: number;
+} & {
+  warningPlacement?: 'enemy' | 'lane';
+  laneLength?: number;
+  shell?: { closedDamageMultiplier: number; recoveryMs: number };
+};
+
+export function createMillCombat(stats: MillCombatStats, enemy: MillEnemy = MILL_COMBAT) {
   let phase: MillCombatPhase = 'ready';
   let elapsedMs = 0;
   let playerHp = stats.maxHp;
-  let enemyHp: number = MILL_COMBAT.enemyMaxHp;
+  let enemyHp = enemy.enemyMaxHp;
   let cooldownAt = 0;
   let strikeAt = Infinity;
   let basicReadyAt = 0;
   let basicStrikeAt = Infinity;
   let petStrikeAt = Infinity;
-  let nextWarningAt: number = MILL_COMBAT.firstWarningMs;
-  let warning: { center: GroundPoint; hitAt: number } | undefined;
+  let nextWarningAt = enemy.firstWarningMs;
+  let warning: (Omit<MillWarning, 'remainingMs'> & { hitAt: number }) | undefined;
+  let shellOpenUntil = 0;
 
   function snapshotWarning(): MillWarning | null {
     return warning ? {
       center: { ...warning.center },
-      radius: MILL_COMBAT.warningRadius,
+      radius: enemy.warningRadius,
       remainingMs: Math.max(0, warning.hitAt - elapsedMs),
+      ...(warning.lane ? { lane: { ...warning.lane, forward: { ...warning.lane.forward } } } : {}),
     } : null;
   }
 
@@ -154,15 +168,30 @@ export function createMillCombat(stats: MillCombatStats) {
     return phase === 'fighting' ? [finish('retreated')] : [];
   }
 
+  function damageEnemy(amount: number) {
+    if (!enemy.shell || elapsedMs < shellOpenUntil || amount <= 0) return Math.min(enemyHp, amount);
+    return Math.min(enemyHp, Math.max(1, Math.round(amount * enemy.shell.closedDamageMultiplier)));
+  }
+
+  function warningContains(player: GroundPoint, hazard: NonNullable<typeof warning>) {
+    if (!hazard.lane) return distance(player, hazard.center) <= hazard.radius;
+    const { forward, length } = hazard.lane;
+    const dx = player.x - hazard.center.x, dz = player.z - hazard.center.z;
+    const depth = dx * forward.x + dz * forward.z;
+    const side = Math.abs(dx * forward.z - dz * forward.x);
+    return depth >= 0 && depth <= length && side <= hazard.radius;
+  }
+
   function step(deltaMs: number, positions: MillCombatPositions): MillCombatEvent[] {
     if (phase !== 'fighting' || !Number.isFinite(deltaMs) || deltaMs <= 0) return [];
     const separation = distance(positions.player, positions.enemy);
-    if (separation > MILL_COMBAT.leashRange) return retreat();
-    const inBasicRange = separation <= stats.basicRange;
+    if (separation > enemy.leashRange) return retreat();
+    const canReach = positions.lineOfSight !== false;
+    const inBasicRange = canReach && separation <= stats.basicRange;
     const events: MillCombatEvent[] = [];
     const end = Math.min(MILL_COMBAT.limitMs, elapsedMs + deltaMs);
     while (phase === 'fighting') {
-      const warnAt = separation <= MILL_COMBAT.enemyRange ? Math.max(elapsedMs, nextWarningAt) : Infinity;
+      const warnAt = !warning && canReach && separation <= enemy.enemyRange ? Math.max(elapsedMs, nextWarningAt) : Infinity;
       const enemyStrikeAt = warning?.hitAt ?? Infinity;
       const basicStartAt = inBasicRange && basicStrikeAt === Infinity && strikeAt === Infinity ?
         Math.max(elapsedMs, basicReadyAt) : Infinity;
@@ -172,8 +201,9 @@ export function createMillCombat(stats: MillCombatStats) {
 
       // Resolve the enemy first at equal timestamps so a dead player cannot win the encounter.
       if (warning && enemyStrikeAt === nextAt) {
-        if (distance(positions.player, warning.center) <= MILL_COMBAT.warningRadius) {
-          const amount = Math.min(playerHp, MILL_COMBAT.enemyDamage);
+        if (enemy.shell) shellOpenUntil = elapsedMs + enemy.shell.recoveryMs;
+        if (canReach && warningContains(positions.player, warning)) {
+          const amount = Math.min(playerHp, enemy.enemyDamage);
           playerHp -= amount;
           events.push({ type: 'enemy-hit', amount });
           if (playerHp === 0) events.push(finish('defeat'));
@@ -185,8 +215,8 @@ export function createMillCombat(stats: MillCombatStats) {
       }
       if (strikeAt === nextAt) {
         strikeAt = Infinity;
-        if (separation <= stats.range) {
-          const amount = Math.min(enemyHp, stats.skillDamage);
+        if (canReach && separation <= stats.range) {
+          const amount = damageEnemy(stats.skillDamage);
           enemyHp -= amount;
           events.push({ type: 'player-hit', amount });
           if (enemyHp === 0) events.push(finish('victory'));
@@ -198,8 +228,8 @@ export function createMillCombat(stats: MillCombatStats) {
       }
       if (petStrikeAt === nextAt) {
         petStrikeAt = Infinity;
-        if (stats.job === 'necromancer' && positions.companion && distance(positions.companion, positions.enemy) <= stats.petRange) {
-          const amount = Math.min(enemyHp, stats.petDamage);
+        if (canReach && stats.job === 'necromancer' && positions.companion && distance(positions.companion, positions.enemy) <= stats.petRange) {
+          const amount = damageEnemy(stats.petDamage);
           enemyHp -= amount;
           events.push({ type: 'pet-hit', amount, ownerJob: stats.job });
           if (enemyHp === 0) events.push(finish('victory'));
@@ -208,16 +238,21 @@ export function createMillCombat(stats: MillCombatStats) {
       }
 
       if (warnAt === nextAt) {
-        const center = { x: positions.player.x, z: positions.player.z };
-        warning = { center, hitAt: elapsedMs + MILL_COMBAT.warningMs };
-        nextWarningAt = elapsedMs + MILL_COMBAT.enemyCooldownMs;
-        events.push({ type: 'enemy-warn', center: { ...center }, radius: MILL_COMBAT.warningRadius, remainingMs: MILL_COMBAT.warningMs });
+        const origin = enemy.warningPlacement ? positions.enemy : positions.player;
+        const center = { x: origin.x, z: origin.z };
+        const lane = enemy.warningPlacement === 'lane' && enemy.laneLength ? {
+          length: enemy.laneLength,
+          forward: separation > 0.001 ? { x: (positions.player.x - center.x) / separation, z: (positions.player.z - center.z) / separation } : { x: 0, z: 1 },
+        } : undefined;
+        warning = { center, radius: enemy.warningRadius, hitAt: elapsedMs + enemy.warningMs, lane };
+        nextWarningAt = elapsedMs + enemy.enemyCooldownMs;
+        events.push({ type: 'enemy-warn', ...snapshotWarning()! });
         continue;
       }
       if (basicStrikeAt === nextAt) {
         basicStrikeAt = Infinity;
         if (inBasicRange) {
-          const amount = Math.min(enemyHp, stats.basicDamage);
+          const amount = damageEnemy(stats.basicDamage);
           enemyHp -= amount;
           events.push({ type: 'basic-hit', amount });
           if (enemyHp === 0) events.push(finish('victory'));
@@ -243,17 +278,19 @@ export function createMillCombat(stats: MillCombatStats) {
       const nextBasicImpact = basicWinding ? basicStrikeAt :
         Math.max(elapsedMs, basicReadyAt, strikeAt === Infinity ? 0 : strikeAt) + stats.basicWindupMs;
       return {
-        phase, playerHp, enemyHp, enemyMaxHp: MILL_COMBAT.enemyMaxHp, elapsedMs,
+        phase, playerHp, enemyHp, enemyMaxHp: enemy.enemyMaxHp, elapsedMs,
         cooldownMs: Math.max(0, cooldownAt - elapsedMs),
         castMs: Number.isFinite(strikeAt) ? Math.max(0, strikeAt - elapsedMs) : 0,
         basicRemainingMs: phase === 'fighting' ? nextBasicImpact - elapsedMs : 0,
         basicWinding,
         warning: snapshotWarning(),
+        ...(enemy.shell ? { shellOpen: elapsedMs < shellOpenUntil } : {}),
       };
     },
     engage() { if (phase === 'ready') phase = 'fighting'; },
     attack(positions: MillCombatPositions): MillCombatEvent[] {
-      if (phase !== 'fighting' || strikeAt !== Infinity || cooldownAt > elapsedMs || distance(positions.player, positions.enemy) > stats.range) return [];
+      if (phase !== 'fighting' || strikeAt !== Infinity || cooldownAt > elapsedMs || positions.lineOfSight === false ||
+          distance(positions.player, positions.enemy) > stats.range) return [];
       basicStrikeAt = Infinity;
       cooldownAt = elapsedMs + stats.cooldownMs;
       strikeAt = elapsedMs + stats.windupMs;

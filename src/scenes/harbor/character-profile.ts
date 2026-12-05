@@ -142,9 +142,9 @@ type RosterAccess = (
   writer?: AbortSignal,
 ) => Promise<HarborRosterResult>;
 
-function openRoster(): Promise<IDBDatabase> {
+function openRoster(key: string): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(HARBOR_ROSTER_KEY, 1);
+    const request = indexedDB.open(key, 1);
     let blocked = false;
     request.onupgradeneeded = () => request.result.createObjectStore('roster');
     request.onblocked = () => {
@@ -156,8 +156,8 @@ function openRoster(): Promise<IDBDatabase> {
   });
 }
 
-const accessIndexedRoster: RosterAccess = async (visit, writer) => {
-  const db = await openRoster();
+const indexedRoster = (key: string): RosterAccess => async (visit, writer) => {
+  const db = await openRoster(key);
   try {
     if (writer?.aborted) throw new Error('Roster writer released');
     return await new Promise((resolve, reject) => {
@@ -190,7 +190,8 @@ function unavailable(error: unknown, previous?: HarborRoster): HarborRosterResul
   return result(status, previous);
 }
 
-export function createHarborCharacterStore(access: RosterAccess = accessIndexedRoster) {
+export function createHarborCharacterStore(access?: RosterAccess, key = HARBOR_ROSTER_KEY) {
+  const accessRoster = access ?? indexedRoster(key);
   let lifetime = new AbortController();
   let writer: Promise<AbortSignal | null> | undefined;
   let writerFinished: Promise<void> | undefined;
@@ -201,7 +202,7 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
     if (writer) return writer;
     if (closed || !globalThis.navigator?.locks) return Promise.resolve(null);
     writer = new Promise(resolve => {
-      writerFinished = navigator.locks.request<void>(HARBOR_ROSTER_KEY, { ifAvailable: true }, async lock => {
+      writerFinished = navigator.locks.request<void>(key, { ifAvailable: true }, async lock => {
         if (!lock || signal.aborted) { resolve(null); return; }
         await new Promise<void>(release => {
           signal.addEventListener('abort', () => release(), { once: true });
@@ -228,7 +229,7 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
   async function read(): Promise<HarborRosterResult> {
     const lease = await claimWriter();
     try {
-      const current = await access(raw => ({ result: readRoster(raw) }));
+      const current = await accessRoster(raw => ({ result: readRoster(raw) }));
       return lease && !lease.aborted ? current : result('read-only', current.roster);
     } catch (error) {
       return lease && !lease.aborted ? unavailable(error) : result('read-only');
@@ -239,7 +240,7 @@ export function createHarborCharacterStore(access: RosterAccess = accessIndexedR
     let previous: HarborRoster | undefined;
     try {
       const lease = await claimWriter();
-      return await access(raw => {
+      return await accessRoster(raw => {
         const current = readRoster(raw);
         if (!lease || lease.aborted) return { result: result('read-only', current.roster) };
         if (current.status !== 'ok') return { result: current };

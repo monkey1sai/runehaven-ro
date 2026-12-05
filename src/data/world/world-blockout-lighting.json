@@ -1,0 +1,8 @@
+{
+  "harbor":    { "mist": "#b4d7d9", "sky": "#fff2dc", "ground": "#796653", "sun": "#ffdcaa", "endM": 425 },
+  "grassland": { "mist": "#a6cee1", "sky": "#fff5db", "ground": "#71855c", "sun": "#fff0b9", "endM": 510 },
+  "forest":    { "mist": "#597d86", "sky": "#9cbbd2", "ground": "#44334e", "sun": "#c7ded5", "endM": 275 },
+  "mine":      { "mist": "#435b6b", "sky": "#9caac1", "ground": "#57433f", "sun": "#dcc39c", "endM": 245 },
+  "mountain":  { "mist": "#acbfd5", "sky": "#e0eafa", "ground": "#7e91ac", "sun": "#fff0d5", "endM": 550 },
+  "sanctuary": { "mist": "#715e87", "sky": "#c3b2dc", "ground": "#503a5e", "sun": "#e1c7f3", "endM": 310 }
+}
