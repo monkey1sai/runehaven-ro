@@ -1,8 +1,12 @@
 import { MILL_ATTACKS } from '../../data/world/mill-attacks';
 import { BRIAR_BAND, millPrimaryStat } from '../../data/world/harbor-progression';
-import { classAttackIntervalMs, classKit, freezeClassProfile } from '../../systems/classes/profile';
+import type { RoBaseStats } from '../../data/stats/types';
+import { sixTraits } from '../../systems/archStudy/sixStatPolicy';
+import { adventureClassProfile, classAttackIntervalMs, classKit, freezeClassProfile, type ClassSkill } from '../../systems/classes/profile';
+import type { ClassPolicy } from '../../systems/pvp/classRuntime';
 import { harborProgress, type HarborCharacter, type HarborJob } from './character-profile';
 import type { GroundPoint } from './movement';
+import { createAdventureCombat } from './adventure-combat';
 
 export const MILL_COMBAT = {
   enemyMaxHp: 610,
@@ -41,19 +45,38 @@ export interface MillCombatStats {
   readonly basicWindupMs: number;
   readonly basicDamage: number;
   readonly effectiveAgi: number;
+  readonly skills?: readonly ClassSkill[];
+  readonly adventurePolicy?: ClassPolicy;
+  readonly physicalReductionBp?: number;
 }
 
-export function millCombatStats(character: Pick<HarborCharacter, 'job' | 'wins' | 'ringTier' | 'ringEquipped'> & Partial<Pick<HarborCharacter, 'gear'>>): MillCombatStats {
+export interface MillCombatGrowth {
+  baseLevel: number;
+  jobLevel: number;
+  stats: RoBaseStats;
+  learnedSkills: readonly string[];
+}
+
+export function millCombatStats(
+  character: Pick<HarborCharacter, 'job' | 'wins' | 'ringTier' | 'ringEquipped'> & Partial<Pick<HarborCharacter, 'gear'>>,
+  growth?: MillCombatGrowth,
+): MillCombatStats {
   const { job, wins, ringTier, ringEquipped, gear = 'primary' } = character;
-  const { level } = harborProgress(wins);
+  const level = growth?.baseLevel ?? harborProgress(wins).level;
   const { key, ranged, pet: hasPet, basicDamage } = MILL_ATTACKS[job];
   const primary = millPrimaryStat(job);
   const ringBonus = ringEquipped ? ringTier * BRIAR_BAND.primaryStatPerTier : 0;
-  const profile = freezeClassProfile({
+  const builtInStats = { str: 1, agi: 1, vit: 5 + (growth ? 1 : level), int: 1, dex: 1, luk: 1, [primary]: 15 + ringBonus };
+  if (growth) {
+    for (const stat of Object.keys(builtInStats) as (keyof RoBaseStats)[]) {
+      builtInStats[stat] = Math.min(99, builtInStats[stat] + growth.stats[stat] - 1);
+    }
+  }
+  const profile = growth ? adventureClassProfile(job, growth.baseLevel, builtInStats) : freezeClassProfile({
     job,
     baseLevel: 10,
     jobLevel: 10,
-    stats: { str: 1, agi: 1, vit: 5 + level, int: 1, dex: 1, luk: 1, [primary]: 15 + ringBonus },
+    stats: builtInStats,
   });
   const skills = classKit('player', profile);
   const skill = skills.find(entry => entry.key === key && entry.hotkey === '1');
@@ -65,6 +88,17 @@ export function millCombatStats(character: Pick<HarborCharacter, 'job' | 'wins' 
   const effectiveAgi = profile.derived.totalStats.agi + (gear === 'alternate' ? MILL_COMBAT.alternateGearAgi : 0);
   const interval = gear === 'primary' ? profile.derived.attackIntervalMs :
     classAttackIntervalMs(job, { agi: effectiveAgi, dex: profile.derived.totalStats.dex });
+  const windupMs = growth && skill.castMs ? Math.round(skill.castMs * 0.6) :
+    ranged ? MILL_COMBAT.rangedWindupMs : MILL_COMBAT.meleeWindupMs;
+  const cooldownMs = ranged ? MILL_COMBAT.rangedCooldownMs : MILL_COMBAT.meleeCooldownMs;
+  const supportedSkills = growth && skills
+    .filter(entry => entry.key === key || (entry.key !== 'basic' && entry.key !== 'release' && growth.learnedSkills.includes(entry.key)))
+    .map(entry => ({
+      ...entry,
+      range: Math.min(entry.range / 1000, MILL_COMBAT.rangedLimit),
+      castMs: entry.key === key ? windupMs : Math.max(180, Math.round(entry.castMs * 0.6)),
+      cooldownMs: entry.key === key ? cooldownMs : entry.cooldownMs,
+    }));
   return {
     job, level,
     maxHp: profile.quantities.health,
@@ -72,13 +106,18 @@ export function millCombatStats(character: Pick<HarborCharacter, 'job' | 'wins' 
     petDamage: Math.round(pet?.amount ?? 0),
     petRange: (pet?.range ?? 0) / 1000,
     range,
-    windupMs: ranged ? MILL_COMBAT.rangedWindupMs : MILL_COMBAT.meleeWindupMs,
-    cooldownMs: ranged ? MILL_COMBAT.rangedCooldownMs : MILL_COMBAT.meleeCooldownMs,
+    windupMs,
+    cooldownMs,
     basicRange: ranged ? range : basic.range / 1000,
     basicIntervalMs: MILL_COMBAT.basicIntervalMultiplier * interval,
     basicWindupMs: ranged ? MILL_COMBAT.rangedBasicWindupMs : MILL_COMBAT.meleeBasicWindupMs,
-    basicDamage,
+    basicDamage: growth ? Math.round(basicDamage + (growth.stats.str - 1) * 0.5 + (growth.stats.luk - 1) * 0.35) : basicDamage,
     effectiveAgi,
+    ...(supportedSkills && {
+      skills: supportedSkills,
+      adventurePolicy: profile.resourcePolicy,
+      physicalReductionBp: sixTraits(profile.derived).physicalReductionBp,
+    }),
   };
 }
 
@@ -89,9 +128,11 @@ export interface MillCombatPositions {
   enemy: GroundPoint;
   companion?: GroundPoint;
   lineOfSight?: boolean;
+  enemyFacing?: GroundPoint;
+  playerMoving?: boolean;
 }
 
-interface MillWarning {
+export interface MillWarning {
   center: GroundPoint;
   radius: number;
   remainingMs: number;
@@ -110,18 +151,41 @@ export interface MillCombatSnapshot {
   basicWinding: boolean;
   warning: MillWarning | null;
   shellOpen?: boolean;
+  resource?: number;
+  resourceKind?: ClassPolicy['kind'];
+  resourceMax?: number;
+  secondary?: number;
+  secondaryMax?: number;
+  enemyMovementMultiplier?: number;
+  companionActive?: boolean;
+  companionAttacking?: boolean;
+  form?: 'human' | 'bear';
 }
 
 export type MillCombatEvent =
-  | { type: 'player-start'; windupMs: number }
-  | { type: 'player-hit'; amount: number }
+  | { type: 'player-start'; windupMs: number; skillKey?: string; selfTarget?: boolean }
+  | { type: 'player-hit'; amount: number; skillKey?: string }
+  | { type: 'player-heal'; amount: number; skillKey: string }
+  | { type: 'player-effect' | 'enemy-interrupt'; skillKey: string; detail?: string }
   | { type: 'basic-start'; windupMs: number }
   | { type: 'basic-hit'; amount: number }
   | { type: 'basic-miss' }
   | { type: 'enemy-hit'; amount: number }
   | { type: 'pet-hit'; amount: number; ownerJob: 'necromancer' }
   | ({ type: 'enemy-warn' } & MillWarning)
-  | { type: 'player-miss' | 'enemy-dodge' | 'victory' | 'defeat' | 'retreated' };
+  | { type: 'player-miss'; skillKey?: string }
+  | { type: 'enemy-dodge' | 'victory' | 'defeat' | 'retreated' };
+
+export interface MillSkillStatus { ready: boolean; reason?: string; cooldownMs: number }
+
+interface MillCombat {
+  read(): MillCombatSnapshot;
+  engage(): void;
+  attack(positions: MillCombatPositions, skillKey?: string): MillCombatEvent[];
+  skillStatus(key: string, positions?: MillCombatPositions): MillSkillStatus;
+  step(deltaMs: number, positions: MillCombatPositions): MillCombatEvent[];
+  retreat(): MillCombatEvent[];
+}
 
 const distance = (from: GroundPoint, to: GroundPoint) => Math.hypot(from.x - to.x, from.z - to.z);
 
@@ -134,7 +198,8 @@ export type MillEnemy = {
   shell?: { closedDamageMultiplier: number; recoveryMs: number };
 };
 
-export function createMillCombat(stats: MillCombatStats, enemy: MillEnemy = MILL_COMBAT) {
+export function createMillCombat(stats: MillCombatStats, enemy: MillEnemy = MILL_COMBAT): MillCombat {
+  if (stats.skills && stats.adventurePolicy) return createAdventureCombat(stats, enemy, stats.skills, stats.adventurePolicy);
   let phase: MillCombatPhase = 'ready';
   let elapsedMs = 0;
   let playerHp = stats.maxHp;
@@ -288,7 +353,19 @@ export function createMillCombat(stats: MillCombatStats, enemy: MillEnemy = MILL
       };
     },
     engage() { if (phase === 'ready') phase = 'fighting'; },
-    attack(positions: MillCombatPositions): MillCombatEvent[] {
+    skillStatus(key, positions) {
+      const cooldownMs = Math.max(0, cooldownAt - elapsedMs);
+      const reason = key !== MILL_ATTACKS[stats.job].key ? 'skill'
+        : phase !== 'fighting' ? 'phase'
+        : strikeAt !== Infinity ? 'casting'
+        : cooldownMs ? 'cooldown'
+        : positions?.lineOfSight === false ? 'line-of-sight'
+        : positions && distance(positions.player, positions.enemy) > stats.range ? 'range'
+        : undefined;
+      return { ready: !reason, reason, cooldownMs };
+    },
+    attack(positions: MillCombatPositions, skillKey?: string): MillCombatEvent[] {
+      if (skillKey !== undefined && skillKey !== MILL_ATTACKS[stats.job].key) return [];
       if (phase !== 'fighting' || strikeAt !== Infinity || cooldownAt > elapsedMs || positions.lineOfSight === false ||
           distance(positions.player, positions.enemy) > stats.range) return [];
       basicStrikeAt = Infinity;
