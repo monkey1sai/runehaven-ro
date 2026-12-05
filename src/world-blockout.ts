@@ -175,6 +175,10 @@ async function start() {
     let walkingTo: string | undefined;
     let walkingGoal: GroundPoint | undefined;
     let cameraYaw = 0;
+    let cameraDistance = 1;
+    let lastTouchOrbit = -Infinity;
+    let movementStick: number | undefined;
+    let stickYaw = 0;
     let orbitPointer: number | undefined;
     let lastPointerX = 0;
     let lastMoved = -Infinity;
@@ -195,7 +199,17 @@ async function start() {
     });
     if (scope.signal.aborted) { adventure.dispose(); return; }
     controls = bindContinentControls(canvas, {
-      orbit: deltaX => { cameraYaw -= deltaX * 0.008; },
+      orbit: deltaX => {
+        cameraYaw -= deltaX * 0.008;
+        lastTouchOrbit = performance.now();
+      },
+      zoom: factor => {
+        const next = Math.max(0.62, Math.min(1.28, cameraDistance * factor));
+        if (next === cameraDistance) return;
+        cameraDistance = next;
+        boomDistance = Infinity;
+        lastProbe = undefined;
+      },
       tap: interactAt,
       attack: () => adventure.attack(),
       skill: () => adventure.skill(),
@@ -278,7 +292,8 @@ async function start() {
       player.position.set(position.x, height, position.z);
       const forwardX = Math.sin(cameraYaw);
       const forwardZ = Math.cos(cameraYaw);
-      trail.position.set(position.x - forwardX * 14, height + 8.2, position.z - forwardZ * 14);
+      trail.position.set(position.x - forwardX * 14 * cameraDistance,
+        height + 1.38 + 6.82 * cameraDistance, position.z - forwardZ * 14 * cameraDistance);
       const hill = surface.heightAt(trail.position);
       if (hill != null) trail.position.y = Math.max(trail.position.y, hill + 1.1);
       sun.position.set(position.x - 18, height + 36, position.z - 10);
@@ -346,7 +361,8 @@ async function start() {
         }
         trail.position.y += lift;
       }
-      trail.setTarget(new Vector3(position.x + forwardX * 7.5 * zoom, height + 0.9, position.z + forwardZ * 7.5 * zoom));
+      const lookAhead = 7.5 * zoom * cameraDistance;
+      trail.setTarget(new Vector3(position.x + forwardX * lookAhead, height + 0.9, position.z + forwardZ * lookAhead));
       skyDome.position.copyFrom(trail.position);
     }
 
@@ -424,6 +440,7 @@ async function start() {
 
     function clearKeys() {
       keys.clear();
+      movementStick = undefined;
       movement.reset();
     }
 
@@ -452,7 +469,7 @@ async function start() {
     }, input);
     canvas.addEventListener('contextmenu', event => event.preventDefault(), input);
     canvas.addEventListener('pointerdown', event => {
-      if (event.button !== 2) return;
+      if (event.pointerType === 'touch' || event.button !== 2 || overview || controls.isMenuOpen()) return;
       orbitPointer = event.pointerId;
       lastPointerX = event.clientX;
       canvas.setPointerCapture(event.pointerId);
@@ -462,7 +479,9 @@ async function start() {
       cameraYaw -= (event.clientX - lastPointerX) * 0.008;
       lastPointerX = event.clientX;
     }, input);
-    canvas.addEventListener('lostpointercapture', () => { orbitPointer = undefined; }, input);
+    canvas.addEventListener('lostpointercapture', event => {
+      if (event.pointerId === orbitPointer) orbitPointer = undefined;
+    }, input);
     window.addEventListener('keydown', event => {
       if (overview) {
         if (event.key === 'Escape') {
@@ -486,8 +505,17 @@ async function start() {
 
     function walk(seconds: number) {
       const stick = controls.movement();
-      const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA')) + stick.x;
-      const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS')) + stick.z;
+      const id = controls.stickPointer();
+      if (id !== movementStick) {
+        movementStick = id;
+        stickYaw = cameraYaw;
+      } else if (id !== undefined) {
+        // Turn the movement basis smoothly as another finger orbits the camera.
+        const turn = cameraYaw - stickYaw;
+        stickYaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-seconds * 12));
+      }
+      const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
+      const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
       if (stick.x || stick.z) {
         followPath.length = 0;
         walkingTo = undefined;
@@ -495,8 +523,13 @@ async function start() {
       }
       const sin = Math.sin(cameraYaw);
       const cos = Math.cos(cameraYaw);
-      const direction = { x: right * cos + forward * sin, z: forward * cos - right * sin };
-      const strength = followPath.length ? 1 : Math.min(1, Math.hypot(right, forward));
+      const stickSin = Math.sin(stickYaw);
+      const stickCos = Math.cos(stickYaw);
+      const direction = {
+        x: right * cos + forward * sin + stick.x * stickCos + stick.z * stickSin,
+        z: forward * cos - right * sin + stick.z * stickCos - stick.x * stickSin,
+      };
+      const strength = followPath.length ? 1 : Math.min(1, Math.hypot(direction.x, direction.z));
       const next = navigation.step(position, followPath, direction, seconds * strength);
       if (walkingTo && !followPath.length && walkingGoal &&
           Math.hypot(next.x - walkingGoal.x, next.z - walkingGoal.z) > 0.1) walkingTo = undefined;
@@ -505,7 +538,8 @@ async function start() {
       if (Math.hypot(movedX, movedZ) <= 0.00001) return;
       lastMoved = performance.now();
       player.rotation.y = Math.atan2(movedX, movedZ);
-      if (followPath.length && orbitPointer === undefined && !controls.draggingCamera()) {
+      if (followPath.length && orbitPointer === undefined && !controls.draggingCamera() &&
+          lastMoved - lastTouchOrbit > 1400) {
         const turn = player.rotation.y - cameraYaw;
         cameraYaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, seconds * 4);
       }

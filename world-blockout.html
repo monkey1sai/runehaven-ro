@@ -134,6 +134,10 @@
           <div class="continent-joystick" id="continent-joystick" aria-hidden="true">
             <span></span>
           </div>
+          <div class="continent-camera-controls" role="group" aria-label="鏡頭距離">
+            <button type="button" id="continent-camera-near" aria-label="拉近鏡頭">+</button>
+            <button type="button" id="continent-camera-far" aria-label="拉遠鏡頭">−</button>
+          </div>
           <div class="continent-combat-ui">
             <output class="continent-notice" id="continent-notice" aria-live="polite" hidden></output>
             <div class="continent-actions" role="group" aria-label="戰鬥操作">
@@ -169,7 +173,7 @@
         <output id="status" aria-live="polite">正在載入地圖…</output>
         <p id="controls">
           <span class="continent-desktop-guide"><kbd>WASD</kbd> 移動 · 點地前往 · 右鍵拖曳環視</span>
-          <span class="continent-touch-guide">左側搖桿移動 · 點地前往 · 拖曳環視</span>
+          <span class="continent-touch-guide">點地或用搖桿移動 · 單指環視 · 雙指縮放</span>
         </p>
         <p id="atlas-controls" hidden>點地名開始徒步 <span class="continent-desktop-guide">· <kbd>Esc</kbd> 回到路上</span></p>
         <a id="legacy" href="./index.html">回到符文港</a>
@@ -180,6 +184,11 @@
         <h2 id="continent-growth-title">角色成長</h2>
         <button type="button" id="continent-growth-close" autofocus>返回</button>
       </header>
+      <section id="continent-field-gear" aria-labelledby="continent-field-gear-title" hidden>
+        <h3 id="continent-field-gear-title">防具</h3>
+        <p id="continent-field-gear-equipped"></p>
+        <ul class="continent-skill-list" id="continent-field-gear-list"></ul>
+      </section>
       <section aria-labelledby="continent-stat-points">
         <h3 id="continent-stat-points"></h3>
         <div class="continent-stat-list" id="continent-stat-list"></div>
