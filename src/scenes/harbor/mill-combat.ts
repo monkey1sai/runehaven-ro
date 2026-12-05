@@ -32,6 +32,7 @@ export const MILL_COMBAT = {
 } as const;
 
 export interface MillCombatStats {
+  readonly attributes: Readonly<RoBaseStats>;
   readonly job: HarborJob;
   readonly level: number;
   readonly maxHp: number;
@@ -122,6 +123,7 @@ export function millCombatStats(
     basicWindupMs: ranged ? MILL_COMBAT.rangedBasicWindupMs : MILL_COMBAT.meleeBasicWindupMs,
     basicDamage: growth ? Math.round(basicDamage + (growth.stats.str - 1 + armorStrength) * 0.5 + (growth.stats.luk - 1) * 0.35) : basicDamage,
     effectiveAgi,
+    attributes: { ...profile.derived.totalStats, agi: effectiveAgi },
     ...(supportedSkills && {
       skills: supportedSkills,
       adventurePolicy: profile.resourcePolicy,

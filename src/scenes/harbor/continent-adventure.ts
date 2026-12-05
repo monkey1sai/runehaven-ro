@@ -47,6 +47,11 @@ type FieldGearItem = {
 };
 
 function compareFieldGear(current: MillCombatStats, replacement: MillCombatStats) {
+  const changes: string[] = [];
+  for (const stat of Object.keys(current.attributes) as RoStatKey[]) {
+    const delta = replacement.attributes[stat] - current.attributes[stat];
+    if (delta) changes.push(stat.toUpperCase() + ' ' + (delta > 0 ? '+' : '') + delta);
+  }
   const comparisons = [
     { label: '生命', current: current.maxHp, replacement: replacement.maxHp, unit: '' },
     { label: '普攻', current: current.basicDamage, replacement: replacement.basicDamage, unit: '' },
@@ -56,8 +61,12 @@ function compareFieldGear(current: MillCombatStats, replacement: MillCombatStats
     { label: '物理減傷', current: (current.physicalReductionBp ?? 0) / 100,
       replacement: (replacement.physicalReductionBp ?? 0) / 100, unit: '%' },
   ];
-  return comparisons.filter(row => row.current !== row.replacement)
-    .map(row => row.label + ' ' + row.current + row.unit + ' → ' + row.replacement + row.unit).join(' · ') || '戰鬥數值相同';
+  for (const row of comparisons) {
+    if (row.current !== row.replacement) {
+      changes.push(row.label + ' ' + row.current + row.unit + ' → ' + row.replacement + row.unit);
+    }
+  }
+  return changes.join(' · ') || '戰鬥數值相同';
 }
 
 export interface ContinentHudState {
