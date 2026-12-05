@@ -111,6 +111,8 @@ export function createContinentAdventure(
   const residents = new Map<number, EnemyActor>();
   const pending = new Set<number>();
   const failed = new Set<number>();
+  const unloadedRespawns = new Map<number, number>();
+  const concurrentFieldLoads = 2;
   let character: HarborCharacter | undefined;
   let stats: ReturnType<typeof millCombatStats> | undefined;
   let equipComparison: ContinentHudState['equipComparison'];
@@ -234,7 +236,9 @@ export function createContinentAdventure(
     root.rotation.y = Math.PI;
     try {
       const model = await loadAnimatedModel(scene, species.url, root, shadows);
-      if (closed) { model.dispose(); root.dispose(); return; }
+      if (closed || distance(world.playerPosition(), data) > unloadRadiusM) {
+        model.dispose(); root.dispose(); return;
+      }
       model.root.scaling.setAll(species.scale);
       const hitbox = CreateBox('Select ' + root.name, { width: 1.45, depth: 1.65, height: species.height }, scene);
       hitbox.parent = root;
@@ -257,25 +261,41 @@ export function createContinentAdventure(
   }
 
   function removeResident(index: number, enemy: EnemyActor) {
+    if (enemy.respawnAt && !closed) unloadedRespawns.set(index, enemy.respawnAt);
     unregister(enemy.root.getChildMeshes());
     enemy.model.dispose();
     enemy.root.dispose();
     residents.delete(index);
   }
 
+  function nextResidents(position: GroundPoint) {
+    const candidates: { index: number; gap: number }[] = [];
+    for (const [index, territory] of continentEncounters.entries()) {
+      if (residents.has(index) || pending.has(index) || failed.has(index)) continue;
+      const gap = distance(position, territory);
+      if (gap >= loadRadiusM) continue;
+      const respawnAt = unloadedRespawns.get(index);
+      if (respawnAt !== undefined) {
+        if (elapsed < respawnAt || gap <= 4) continue;
+        unloadedRespawns.delete(index);
+      }
+      candidates.push({ index, gap });
+    }
+    return candidates.sort((a, b) => a.gap - b.gap).slice(0, Math.max(0, concurrentFieldLoads - pending.size));
+  }
+
   function scan() {
     const position = world.playerPosition();
-    for (const [index, territory] of continentEncounters.entries()) {
-      const gap = distance(position, territory);
-      const resident = residents.get(index);
-      if (!resident && gap < loadRadiusM) void loadResident(index);
-      if (resident && gap > unloadRadiusM && resident !== selected) removeResident(index, resident);
-      else if (resident?.respawnAt && elapsed >= resident.respawnAt && gap > 4) {
+    for (const [index, resident] of residents) {
+      const gap = distance(position, resident.data);
+      if (gap > unloadRadiusM && resident !== selected) removeResident(index, resident);
+      else if (resident.respawnAt && elapsed >= resident.respawnAt && gap > 4) {
         resident.respawnAt = 0;
-        positionAt(resident.root, territory);
+        positionAt(resident.root, resident.data);
         resident.root.setEnabled(true);
       }
     }
+    for (const { index } of nextResidents(position)) void loadResident(index);
   }
 
   function updateCharacter(saved: HarborCharacter) {
@@ -727,8 +747,8 @@ export function createContinentAdventure(
       notice = '已裝備' + skillName(slottedSkill) + '。按「前往試招」到磨坊練習。';
     else notice = '過橋後，磨坊小徑有石臼甲蟲。點怪物或按「鎖定」選定目標。';
     showState();
-    const first = continentEncounters.findIndex(area => distance(area, world.playerPosition()) < loadRadiusM);
-    if (first >= 0) await loadResident(first);
+    const [first] = nextResidents(world.playerPosition());
+    if (first) await loadResident(first.index);
     scan();
   }
 
