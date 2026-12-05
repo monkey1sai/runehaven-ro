@@ -174,7 +174,7 @@ export type MillCombatEvent =
   | { type: 'pet-hit'; amount: number; ownerJob: 'necromancer' }
   | ({ type: 'enemy-warn' } & MillWarning)
   | { type: 'player-miss'; skillKey?: string }
-  | { type: 'enemy-dodge' | 'victory' | 'defeat' | 'retreated' };
+  | { type: 'enemy-cancelled' | 'enemy-dodge' | 'victory' | 'defeat' | 'retreated' };
 
 export interface MillSkillStatus { ready: boolean; reason?: string; cooldownMs: number }
 

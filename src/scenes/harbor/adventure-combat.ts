@@ -7,6 +7,7 @@ import { MILL_COMBAT, type MillCombatEvent, type MillCombatPhase, type MillComba
 
 const basicId = 'rh:duel/v1/player/basic';
 const warningId = 'rh:duel/v1/enemy/warning';
+const summonTargetId = 'rh:duel/v1/player/summon-target';
 const fieldSkill = (id: string, name: string, castMs: number, amount: number): SkillDefinition => ({
   id, name, target: 'enemy', school: ['physical'], castMs, gcdMs: 0, cooldownMs: 0, cost: 0,
   prevention: 'silence', interruptible: true, effects: [{ type: 'damage', amount, damageKind: 'physical' }],
@@ -61,9 +62,16 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
       { id: 'player', name: 'Player', maxHealth: stats.maxHp, maxResource: policy.max, classPolicy: policy },
     ],
     skills: [fieldSkill(warningId, 'Warning', enemy.warningMs, enemy.enemyDamage),
-      fieldSkill(basicId, 'Basic attack', stats.basicWindupMs, stats.basicDamage), ...skills],
+      fieldSkill(basicId, 'Basic attack', stats.basicWindupMs, stats.basicDamage), ...skills,
+      ...(skillsByKey.has('summon') ? [{
+        ...fieldSkill(summonTargetId, 'Summon target', 0, 0),
+        effects: [{ type: 'petOrder' as const }],
+        class: { requiresPet: true },
+      }] : []),
+    ],
     eligibility(actor, skillId) {
       if (actor === 'enemy') return undefined;
+      if (skillId === summonTargetId) return separation() <= enemy.leashRange ? undefined : 'range';
       if (actor === 'player') return targeting(skillsById.get(skillId));
       const companion = positions?.companion;
       if (!positions || !companion || positions.lineOfSight === false ||
@@ -110,6 +118,10 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
         events.push({ type: 'player-start', windupMs: skill.castMs, skillKey: skill.key, selfTarget: skill.target === 'self' });
       if (event.type === 'cast-launched' && skill && !skill.effects.some(effect => ['damage', 'heal', 'lifesteal'].includes(effect.type)))
         events.push({ type: 'player-effect', skillKey: skill.key });
+      // Engaging an encounter selects its enemy. An awakened skeleton starts on that target.
+      // The learned command can still set it to follow and send it back into combat.
+      if (event.type === 'pet-summoned' && phase === 'fighting')
+        core.execute({ type: 'cast', actorId: 'player', skillId: summonTargetId, targetId: 'enemy' });
       if (event.type === 'damage') {
         if (event.actorId === 'enemy') {
           warning = null;
@@ -119,11 +131,12 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
         else if (stats.job === 'necromancer') events.push({ type: 'pet-hit', amount, ownerJob: 'necromancer' });
       }
       if (event.type === 'healed' && skill) events.push({ type: 'player-heal', amount, skillKey: skill.key });
-      if (event.type === 'cast-cancelled' && event.actorId === 'enemy') warning = null;
+      if (event.type === 'cast-cancelled' && event.actorId === 'enemy' && warning) {
+        warning = null;
+        events.push({ type: 'enemy-cancelled' });
+      }
       if (event.type === 'interrupted' && skill)
         events.push({ type: 'enemy-interrupt', skillKey: skill.key, detail: event.detail });
-      if (event.type === 'control-applied' && warning === null && skill)
-        events.push({ type: 'player-effect', skillKey: skill.key, detail: event.detail });
       if (event.type === 'attack-dodged' && event.actorId === 'enemy') {
         warning = null;
         events.push({ type: 'enemy-dodge' });
@@ -146,7 +159,8 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
       nextWarningAt = core.time + 100;
       return;
     }
-    const center = { ...(enemy.warningPlacement ? at.enemy : at.player) };
+    const origin = enemy.warningPlacement ? at.enemy : at.player;
+    const center = { x: origin.x, z: origin.z };
     const gap = separation();
     const lane = enemy.warningPlacement === 'lane' && enemy.laneLength ? {
       length: enemy.laneLength,
@@ -190,7 +204,8 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
       const castEnd = phase === 'fighting' ? player.cast?.endsAt ?? 0 : 0;
       const primary = skillsByKey.get(starter);
       return {
-        phase, playerHp: player.health, enemyHp: target.health, enemyMaxHp: enemy.enemyMaxHp, elapsedMs: core.time,
+        phase, playerHp: player.health, enemyHp: target.health, enemyMaxHp: enemy.enemyMaxHp,
+        elapsedMs: phase === 'retreated' && elapsed === MILL_COMBAT.limitMs ? elapsed : core.time,
         cooldownMs: Math.max(0, (primary ? player.cooldowns[primary.id] ?? 0 : 0) - core.time),
         castMs: basicWinding ? 0 : Math.max(0, castEnd - core.time),
         basicRemainingMs: phase !== 'fighting' ? 0 : (basicWinding ? castEnd :
@@ -221,7 +236,8 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
       positions = at;
       if (separation() > enemy.leashRange) return retreat();
       elapsed = Math.min(MILL_COMBAT.limitMs, elapsed + deltaMs);
-      const end = Math.floor(elapsed);
+      // A hit at the encounter deadline cannot award a victory.
+      const end = Math.min(MILL_COMBAT.limitMs - 1, Math.floor(elapsed));
       const events: MillCombatEvent[] = [];
       while (phase === 'fighting') {
         const cast = actors().player.cast;
@@ -239,7 +255,7 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
         }
         if (core.time >= end) break;
       }
-      if (phase === 'fighting' && end === MILL_COMBAT.limitMs) events.push(finish('retreated'));
+      if (phase === 'fighting' && elapsed === MILL_COMBAT.limitMs) events.push(finish('retreated'));
       return events;
     },
     retreat,

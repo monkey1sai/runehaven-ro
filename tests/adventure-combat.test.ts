@@ -69,6 +69,21 @@ describe('adventure growth combat', () => {
     );
   });
 
+  it('has the summoned skeleton attack the engaged enemy when the pet is in range', () => {
+    const battle = fight('necromancer', ['summon', 'command']);
+    expect(battle.skillStatus('command', close).reason).toBe('pet-missing');
+    battle.attack(close, 'summon');
+    const outOfPetRange = { ...close, companion: { x: 8, z: 0 } };
+    battle.step(1300, outOfPetRange);
+    expect(battle.read()).toMatchObject({ companionActive: true, companionAttacking: true });
+    expect(battle.step(2000, outOfPetRange)).not.toContainEqual(expect.objectContaining({ type: 'pet-hit' }));
+    expect(battle.step(2000, close)).toContainEqual(expect.objectContaining({ type: 'pet-hit' }));
+    battle.attack(close, 'command');
+    battle.step(200, close);
+    expect(battle.read().companionAttacking).toBe(false);
+    expect(battle.step(3000, close)).not.toContainEqual(expect.objectContaining({ type: 'pet-hit' }));
+  });
+
   it('cancels a moving druid cast, then applies and expires a real root', () => {
     const battle = fight('druid', ['roots']);
     expect(battle.skillStatus('roots', { ...close, playerMoving: true }).reason).toBe('moving');
@@ -85,7 +100,9 @@ describe('adventure growth combat', () => {
     const battle = fight('barbarian', ['interrupt']);
     expect(battle.step(1300, close)).toContainEqual(expect.objectContaining({ type: 'enemy-warn' }));
     battle.attack(close, 'interrupt');
-    expect(battle.step(200, close)).toContainEqual(expect.objectContaining({ type: 'enemy-interrupt', skillKey: 'interrupt' }));
+    const interruption = battle.step(200, close);
+    expect(interruption).toContainEqual({ type: 'enemy-cancelled' });
+    expect(interruption).toContainEqual(expect.objectContaining({ type: 'enemy-interrupt', skillKey: 'interrupt' }));
     expect(battle.read().warning).toBeNull();
     const shell = createMillCombat(stats('barbarian'), { ...enemy, shell: { closedDamageMultiplier: 0.25, recoveryMs: 1800 } });
     shell.engage();
@@ -95,6 +112,40 @@ describe('adventure growth combat', () => {
     expect(shell.read().shellOpen).toBe(true);
     shell.step(1800, close);
     expect(shell.read().shellOpen).toBe(false);
+  });
+
+  it('clears the warning when a control skill cancels the enemy cast', () => {
+    const battle = fight('barbarian', ['control']);
+    battle.step(1300, close);
+    expect(battle.read().warning).not.toBeNull();
+    battle.attack(close, 'control');
+    expect(battle.step(200, close)).toContainEqual({ type: 'enemy-cancelled' });
+    expect(battle.read()).toMatchObject({ warning: null, enemyMovementMultiplier: 0 });
+  });
+
+  it('calculates the lane from positions with Babylon-style accessors', () => {
+    class Position {
+      constructor(private readonly storedX: number, private readonly storedZ: number) {}
+      get x() { return this.storedX; }
+      get z() { return this.storedZ; }
+    }
+    const battle = createMillCombat(stats('druid'), { ...enemy, warningPlacement: 'lane', laneLength: 4 });
+    battle.engage();
+    battle.step(1300, { player: new Position(2, 3), enemy: new Position(2, 1) });
+    expect(battle.read().warning).toMatchObject({ center: { x: 2, z: 1 }, lane: { forward: { x: 0, z: 1 }, length: 4 } });
+  });
+
+  it('retreats when a lethal attack would land exactly at the encounter deadline', () => {
+    const build = stats('barbarian');
+    const battle = createMillCombat({ ...build, basicDamage: 10_000 }, enemy);
+    battle.engage();
+    const outsideRange = { ...close, player: { x: 0, z: 4 } };
+    const withinBasicRange = { ...close, player: { x: 0, z: 3 } };
+    battle.step(MILL_COMBAT.limitMs - build.basicWindupMs, outsideRange);
+    expect(battle.step(build.basicWindupMs, withinBasicRange)).toEqual([
+      { type: 'basic-start', windupMs: build.basicWindupMs }, { type: 'retreated' },
+    ]);
+    expect(battle.read()).toMatchObject({ phase: 'retreated', elapsedMs: MILL_COMBAT.limitMs, enemyHp: enemy.enemyMaxHp });
   });
 
   it('gives strength, agility, dexterity, intelligence, vitality and luck different combat effects', () => {
