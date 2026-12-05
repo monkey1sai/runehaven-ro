@@ -444,6 +444,10 @@ export function createContinentAdventure(
         case 'player-effect':
           notice = skillName(event.skillKey) + (event.type === 'player-heal' ? '恢復生命。' : '已生效。');
           break;
+        case 'enemy-cancelled':
+          clearWarning();
+          enemy.model.cancelAction();
+          break;
         case 'enemy-interrupt':
           clearWarning();
           enemy.model.cancelAction();
