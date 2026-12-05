@@ -441,6 +441,7 @@ function bindContinentGrowth<GearId extends string>(actions: ContinentControlAct
   ] as const).map(track => ({
     ...track,
     labelNode: document.querySelector<HTMLElement>('#continent-' + track.key + '-label')!,
+    panelLabel: dialog.querySelector<HTMLElement>('#continent-growth-' + track.key)!,
     meter: document.querySelector<HTMLProgressElement>('#continent-' + track.key + '-xp')!,
   }));
   const events = { signal };
@@ -581,10 +582,11 @@ function bindContinentGrowth<GearId extends string>(actions: ContinentControlAct
       if (toggle.textContent !== toggleLabel) toggle.textContent = toggleLabel;
       if ((!next || next.inCombat) && dialog.open) dialog.close();
       if (!next) return;
-      for (const { key, label, labelNode, meter } of tracks) {
+      for (const { key, label, labelNode, panelLabel, meter } of tracks) {
         const { level, xp, nextXp } = next[key];
         const text = label + ' Lv. ' + level + (nextXp === undefined ? ' · 上限' : ` · ${xp}/${nextXp}`);
         if (labelNode.textContent !== text) labelNode.textContent = text;
+        if (panelLabel.textContent !== text) panelLabel.textContent = text;
         meter.hidden = nextXp === undefined;
         if (nextXp !== undefined) {
           if (meter.max !== nextXp) meter.max = nextXp;
