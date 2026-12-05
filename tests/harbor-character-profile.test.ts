@@ -37,6 +37,88 @@ describe('harbor character roster', () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  it('settles field loot with Base and Job XP once, keeps the previous armor, and survives reopen', async () => {
+    const backend = memoryRoster();
+    const store = createHarborCharacterStore(backend.access);
+    await store.create('barbarian', '初戰');
+    const prior = await store.claimAdventureVictory('barbarian', 0, { baseXp: 100, jobXp: 60 }, '0:legacy');
+    expect(prior.roster.version).toBe(4);
+    const drop = { armorId: 'shell-coat', materials: 1, directDrop: true } as const;
+    const reward = { baseXp: 100, jobXp: 60, fieldLoot: drop };
+    backend.failWrite();
+    expect((await store.claimAdventureVictory('barbarian', 1, reward, '1:field-a')).status).toBe('unavailable');
+    expect(await store.read()).toEqual(prior);
+    backend.failWrite(false);
+
+    const first = await store.claimAdventureVictory('barbarian', 1, reward, '1:field-a');
+    expect(first.roster.version).toBe(5);
+    expect(activeHarborCharacter(first.roster)).toMatchObject({
+      wins: 2, growth: { baseXp: 200, jobXp: 120 },
+      fieldInventory: { items: { 'shell-coat': { materials: 1, owned: true } } },
+      lastAdventureReward: { fieldLoot: drop },
+    });
+    expect(activeHarborCharacter(first.roster)?.fieldInventory?.equipped).toBeUndefined();
+    expect(await store.claimAdventureVictory('barbarian', 1, reward, '1:field-a')).toEqual(first);
+    expect((await store.claimAdventureVictory('barbarian', 1, { ...reward, fieldLoot: { ...drop, directDrop: false } }, '1:field-a')).status).toBe('conflict');
+    expect((await store.equipFieldGear('barbarian', 'reed-mantle')).status).toBe('invalid-input');
+    expect((await store.equipFieldGear('barbarian', 'shell-coat')).status).toBe('ok');
+    await store.close();
+
+    const reopened = createHarborCharacterStore(backend.access);
+    const repeated = await reopened.claimAdventureVictory('barbarian', 1, reward, '1:field-a');
+    expect(activeHarborCharacter(repeated.roster)?.fieldInventory).toEqual({
+      items: { 'shell-coat': { materials: 1, owned: true } }, equipped: 'shell-coat',
+    });
+    const next = await reopened.claimAdventureVictory('barbarian', 2, reward, '2:field-b');
+    expect(activeHarborCharacter(next.roster)?.fieldInventory).toEqual({
+      items: { 'shell-coat': { materials: 2, owned: true } }, equipped: 'shell-coat',
+    });
+    expect((await reopened.claimAdventureVictory('barbarian', 1, reward, '1:field-a')).status).toBe('conflict');
+    expect((await reopened.claimVictory('barbarian', 3)).roster.version).toBe(5);
+    await reopened.close();
+  });
+
+  it('can craft armor once using common materials and compare slots without stale equipment writes', async () => {
+    const backend = memoryRoster();
+    const store = createHarborCharacterStore(backend.access);
+    await store.create('necromancer', '河灘鍛造');
+    const fieldLoot = { armorId: 'reed-mantle', materials: 1, directDrop: false } as const;
+    for (let wins = 0; wins < 3; wins++) {
+      expect((await store.claimAdventureVictory('necromancer', wins, { baseXp: 100, jobXp: 60, fieldLoot }, wins + ':heron')).status).toBe('ok');
+    }
+    expect((await store.equipFieldGear('necromancer', 'reed-mantle')).status).toBe('invalid-input');
+    const crafted = await store.craftFieldGear('necromancer', 'reed-mantle');
+    expect(activeHarborCharacter(crafted.roster)?.fieldInventory).toEqual({
+      items: { 'reed-mantle': { materials: 0, owned: true } },
+    });
+    expect(await store.craftFieldGear('necromancer', 'reed-mantle')).toEqual(crafted);
+    expect((await store.equipFieldGear('necromancer', 'reed-mantle')).status).toBe('ok');
+    await store.claimAdventureVictory('necromancer', 3, {
+      baseXp: 100, jobXp: 60, fieldLoot: { armorId: 'shell-coat', materials: 1, directDrop: true },
+    }, '3:beetle');
+    expect((await store.equipFieldGear('necromancer', 'shell-coat')).status).toBe('conflict');
+    expect((await store.equipFieldGear('necromancer', 'shell-coat', 'reed-mantle')).status).toBe('ok');
+    await store.create('paladin', '另一角色');
+    expect((await store.craftFieldGear('necromancer', 'reed-mantle')).status).toBe('conflict');
+    expect(activeHarborCharacter((await store.read()).roster)?.fieldInventory).toBeUndefined();
+    await store.claimAdventureVictory('paladin', 0, { baseXp: 1, jobXp: 1 }, '0:other');
+    expect((await store.read()).roster.version).toBe(5);
+    await store.close();
+  });
+
+  it('rejects a V5 save if its equipped armor is not owned', async () => {
+    const backend = memoryRoster();
+    const store = createHarborCharacterStore(backend.access);
+    await store.create('barbarian', '受損存檔');
+    await store.claimAdventureVictory('barbarian', 0, {
+      baseXp: 100, jobXp: 60, fieldLoot: { armorId: 'shell-coat', materials: 1, directDrop: false },
+    }, '0:shell');
+    const raw = backend.raw() as { characters: { fieldInventory: { equipped?: string } }[] };
+    raw.characters[0].fieldInventory.equipped = 'shell-coat';
+    expect((await store.read()).status).toBe('invalid-save');
+    await store.close();
+  });
+
   it('creates all five canonical jobs and loads each saved choice with its own weapon after reopen', async () => {
     const backend = memoryRoster();
     const entrance = createHarborCharacterStore(backend.access);
@@ -123,7 +205,7 @@ describe('harbor character roster', () => {
   });
 
   it.each([
-    { raw: { version: 5, activeId: 'ancient', characters: [] }, status: 'unsupported-version' },
+    { raw: { version: 6, activeId: 'ancient', characters: [] }, status: 'unsupported-version' },
     { raw: { version: 1, activeId: 'paladin', characters: [] }, status: 'invalid-save' },
     { raw: { version: 1, activeId: null, characters: new Array(1) }, status: 'invalid-save' },
     { raw: null, status: 'invalid-save' },

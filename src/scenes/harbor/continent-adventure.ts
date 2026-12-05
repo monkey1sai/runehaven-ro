@@ -13,6 +13,7 @@ import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
 import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, millPracticeBeetle, mineralBeetleOpenSeconds } from '../../data/world/continent-encounters';
+import { FIELD_ARMOR, fieldVictoryLoot, firstFieldAcquisition, isFieldArmorId, type FieldArmorId, type FieldVictoryLoot } from '../../data/world/continent-loot';
 import type { RoStatKey } from '../../data/stats/types';
 import type { ContinentGrowthHud } from '../../ui/continent-controls';
 import { growthPanel, practiceHints, resourceNames, skillHint } from './adventure-growth-hud';
@@ -34,6 +35,30 @@ const companionCombatGapM = 2.45, companionBodyClearanceM = 1.95;
 const distance = (a: GroundPoint, b: GroundPoint) => Math.hypot(a.x - b.x, a.z - b.z);
 const otherGear = (gear: HarborCharacter['gear']) => gear === 'primary' ? 'alternate' : 'primary';
 type GearStats = Pick<MillCombatStats, 'effectiveAgi' | 'basicIntervalMs'>;
+type FieldGearItem = {
+  id: FieldArmorId;
+  name: string;
+  owned: boolean;
+  equipped: boolean;
+  materialName: string;
+  materialCount: number;
+  craftCost: number;
+  comparison: string;
+};
+
+function compareFieldGear(current: MillCombatStats, replacement: MillCombatStats) {
+  const comparisons = [
+    { label: '生命', current: current.maxHp, replacement: replacement.maxHp, unit: '' },
+    { label: '普攻', current: current.basicDamage, replacement: replacement.basicDamage, unit: '' },
+    { label: '主技能傷害', current: current.skillDamage, replacement: replacement.skillDamage, unit: '' },
+    { label: '普攻間隔', current: current.basicIntervalMs, replacement: replacement.basicIntervalMs, unit: ' ms' },
+    { label: '施放時間', current: current.windupMs, replacement: replacement.windupMs, unit: ' ms' },
+    { label: '物理減傷', current: (current.physicalReductionBp ?? 0) / 100,
+      replacement: (replacement.physicalReductionBp ?? 0) / 100, unit: '%' },
+  ];
+  return comparisons.filter(row => row.current !== row.replacement)
+    .map(row => row.label + ' ' + row.current + row.unit + ' → ' + row.replacement + row.unit).join(' · ') || '戰鬥數值相同';
+}
 
 export interface ContinentHudState {
   growth?: ContinentGrowthHud;
@@ -53,6 +78,7 @@ export interface ContinentHudState {
   equipped?: string;
   equipTarget?: string;
   equipComparison?: { current: GearStats; replacement: GearStats };
+  fieldGear?: { equipped: string; canChange: boolean; items: readonly FieldGearItem[] };
 }
 
 interface AdventureWorld {
@@ -88,11 +114,13 @@ export function createContinentAdventure(
   let character: HarborCharacter | undefined;
   let stats: ReturnType<typeof millCombatStats> | undefined;
   let equipComparison: ContinentHudState['equipComparison'];
+  let fieldItems: FieldGearItem[] = [];
   let growth: AdventureGrowth;
   let panel: ContinentGrowthHud;
   let slottedSkill: string | undefined;
   let defaultSkill: string | undefined;
   let encounterId: string | undefined;
+  let encounterLoot: FieldVictoryLoot | undefined;
   let playerMoving = false;
   let hero: HarborModel | undefined;
   let companion: HarborModel | undefined;
@@ -264,6 +292,18 @@ export function createContinentAdventure(
       current,
       replacement: millCombatStats({ ...saved, gear: otherGear(saved.gear) }, build),
     } : undefined;
+    const inventory = saved.fieldInventory;
+    fieldItems = [];
+    if (inventory) {
+      for (const id of Object.keys(inventory.items).filter(isFieldArmorId)) {
+        const stock = inventory.items[id]!;
+        const gear = FIELD_ARMOR[id];
+        const replacement = millCombatStats({ ...saved, fieldInventory: { ...inventory, equipped: id } }, build);
+        fieldItems.push({ id, name: gear.name, owned: stock.owned, equipped: inventory.equipped === id,
+          materialName: gear.material, materialCount: stock.materials, craftCost: gear.cost,
+          comparison: compareFieldGear(current, replacement) });
+      }
+    }
     return current;
   }
 
@@ -309,6 +349,10 @@ export function createContinentAdventure(
       equipped: HARBOR_CLASSES[character.job].equipment[character.gear].zh,
       equipTarget: HARBOR_CLASSES[character.job].equipment[otherGear(character.gear)].zh,
       equipComparison,
+      fieldGear: fieldItems.length ? {
+        equipped: fieldItems.find(item => item.equipped)?.name ?? '未穿戴野外護甲',
+        canChange: writable && !inCombat && !saving, items: fieldItems,
+      } : undefined,
       notice,
     });
   }
@@ -323,6 +367,7 @@ export function createContinentAdventure(
     }
     combat = undefined;
     encounterId = undefined;
+    encounterLoot = undefined;
     if (panel && slottedSkill !== defaultSkill) selectCombatSlot(defaultSkill);
     companionRoot.setEnabled(false);
     selected = undefined;
@@ -529,7 +574,9 @@ export function createContinentAdventure(
       if (approach) world.walkTo(at.player);
       approach = false;
       if (current.phase === 'ready') {
-        encounterId = character!.wins + ':' + crypto.getRandomValues(new Uint32Array(4)).join('-');
+        const nonce = crypto.getRandomValues(new Uint32Array(4));
+        encounterId = character!.wins + ':' + nonce.join('-');
+        encounterLoot = fieldVictoryLoot(selected.data, nonce[0]);
         combat.engage();
         notice = '已開戰，範圍內會自動普攻。';
       }
@@ -686,12 +733,14 @@ export function createContinentAdventure(
   }
 
   async function claim() {
-    if (!character || !selected || !encounterId || combat?.read().phase !== 'victory' || saving || !writable) return;
+    if (!character || !selected || !encounterId || !encounterLoot ||
+        combat?.read().phase !== 'victory' || saving || !writable) return;
     saving = true;
     showState();
     const defeated = selected;
     const previous = character;
-    const reward = continentVictoryReward(defeated.data);
+    const loot = encounterLoot;
+    const reward = { ...continentVictoryReward(defeated.data), fieldLoot: loot };
     const oldBase = panel.base.level, oldJob = panel.job.level;
     const oldGrowth = growth;
     const next = await store.claimAdventureVictory(previous.id, previous.wins, reward, encounterId);
@@ -706,6 +755,14 @@ export function createContinentAdventure(
       if (panel.base.level > oldBase) notice += ` Base Lv.${panel.base.level}，可分配素質點。`;
       if (panel.job.level > oldJob) notice += ` Job Lv.${panel.job.level}，可學習招式。`;
       if (saved.wins === 1) notice += ' 取得替換武器。';
+      const first = firstFieldAcquisition(previous.fieldInventory, loot);
+      if (first === 'armor') {
+        const item = fieldItems.find(entry => entry.id === loot.armorId);
+        if (item) notice += ' 首次取得' + item.name + '。同槽比較 ' + item.comparison + '。';
+      } else if (first === 'materials') {
+        const item = FIELD_ARMOR[loot.armorId];
+        notice += ' 首次取得' + item.material + '，可用來製作' + item.name + '。';
+      }
       if (defeated.data.id && world.onEnemyClaimed?.(defeated.data.id)) notice += '礦道救援已回報，手札已更新。';
       receipt = { text: notice, until: elapsed + 7 };
     } else {
@@ -732,6 +789,32 @@ export function createContinentAdventure(
       receipt = { text: notice, until: elapsed + 7 };
     } else {
       notice = '換裝尚未存檔。請關閉其他試玩分頁後重試。';
+    }
+    showState();
+  }
+
+  async function changeFieldGear(id: FieldArmorId, action: 'equip' | 'craft') {
+    if (!character || !writable || saving || approach || combat?.read().phase === 'fighting' ||
+        combat?.read().phase === 'victory') return;
+    const previous = character;
+    const item = fieldItems.find(entry => entry.id === id);
+    if (!item || (action === 'equip' ? !item.owned || item.equipped : item.owned || item.materialCount < item.craftCost)) return;
+    saving = true;
+    showState();
+    const next = action === 'equip'
+      ? await store.equipFieldGear(previous.id, id, previous.fieldInventory?.equipped)
+      : await store.craftFieldGear(previous.id, id);
+    saving = false;
+    if (closed || character !== previous) return;
+    const saved = activeHarborCharacter(next.roster);
+    if (next.status === 'ok' && saved) {
+      resetBattle();
+      updateCharacter(saved);
+      notice = action === 'equip' ? '已穿上' + item.name + '。' + item.comparison + '。'
+        : '已製作' + item.name + '。同槽比較 ' + item.comparison + '。';
+      receipt = { text: notice, until: elapsed + 7 };
+    } else {
+      notice = '護甲變更尚未存檔。請確認目前角色與存檔狀態後重試。';
     }
     showState();
   }
@@ -813,6 +896,8 @@ export function createContinentAdventure(
 
   return {
     select, tick, claim, equip, cycleSkill, practice,
+    equipFieldGear: (id: FieldArmorId) => changeFieldGear(id, 'equip'),
+    craftFieldGear: (id: FieldArmorId) => changeFieldGear(id, 'craft'),
     allocateStat: (stat: RoStatKey) => train({ stat }),
     learnSkill: (key: string) => train({ learn: key }),
     selectSkill: (key: string) => train({ slot: key }),
