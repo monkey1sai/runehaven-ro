@@ -206,6 +206,7 @@ async function start() {
       selectSkill: id => adventure.selectSkill(id),
       castLearnedSkill: () => adventure.castLearnedSkill(),
       cycleSkill: () => adventure.cycleSkill(),
+      practice: () => adventure.practice(),
     }, scope.signal);
     scope.signal.addEventListener('abort', () => adventure.dispose(), { once: true });
     status.value = '選好職業即可出發。';

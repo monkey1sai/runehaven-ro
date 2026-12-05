@@ -123,6 +123,7 @@ interface ContinentControlActions {
   selectSkill?(id: string): void | Promise<unknown>;
   castLearnedSkill?(): void;
   cycleSkill?(): void;
+  practice?(): void;
 }
 
 interface GrowthTrack { level: number; xp: number; nextXp?: number }
@@ -137,6 +138,7 @@ export interface ContinentGrowthHud {
   secondaryReady?: boolean;
   secondaryHint?: string;
   resourceLabel?: string;
+  practiceTarget?: string;
   notice?: string;
   stats: ReadonlyArray<{ id: RoStatKey; value: number; cost?: number }>;
   skills: ReadonlyArray<{
@@ -172,6 +174,8 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
   const attack = document.querySelector<HTMLButtonElement>('#continent-attack')!;
   const skill = document.querySelector<HTMLButtonElement>('#continent-skill')!;
   const skillLabel = document.querySelector<HTMLElement>('#continent-skill-label')!;
+  const primaryHint = document.querySelector<HTMLElement>('#continent-primary-hint')!;
+  const practice = document.querySelector<HTMLButtonElement>('#continent-practice')!;
   const target = document.querySelector<HTMLButtonElement>('#continent-target')!;
   const equip = document.querySelector<HTMLButtonElement>('#continent-equip')!;
   const equipLabel = document.querySelector<HTMLElement>('#continent-equip-label')!;
@@ -271,7 +275,7 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
 
   const buttons: [HTMLButtonElement, (() => void) | undefined][] = [
     [attack, actions.attack], [skill, actions.skill], [target, actions.target],
-    [learnedSkill, actions.castLearnedSkill], [cycleSkill, actions.cycleSkill],
+    [learnedSkill, actions.castLearnedSkill], [cycleSkill, actions.cycleSkill], [practice, actions.practice],
   ];
   for (const [button, action] of buttons) {
     button.addEventListener('click', event => {
@@ -347,12 +351,14 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
       }
       skillLabel.textContent = state.skillLabel;
       skill.disabled = state.skillReady === false;
+      showText(primaryHint, state.skillHint);
       growth.render(state.growth);
       const selected = state.growth?.skills.find(entry => entry.learned && entry.active && entry.selected);
       learnedControls.hidden = learnedSkill.hidden = !selected || !actions.castLearnedSkill;
       const activeLearned = state.growth?.skills.filter(entry => entry.learned && entry.active).length ?? 0;
       cycleSkill.hidden = !state.growth?.inCombat || activeLearned < 2 || !actions.cycleSkill || learnedControls.hidden;
       learnedSkill.disabled = state.growth?.secondaryReady !== true;
+      showText(practice, state.growth?.practiceTarget && actions.practice ? '前往試招 · ' + state.growth.practiceTarget : undefined);
       if (learnedSkillLabel.textContent !== (selected?.name ?? '')) learnedSkillLabel.textContent = selected?.name ?? '';
       showText(learnedSkillHint, learnedSkill.disabled ? state.growth?.secondaryHint : undefined);
       showText(resource, state.growth?.resourceLabel);

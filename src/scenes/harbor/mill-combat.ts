@@ -176,7 +176,7 @@ export type MillCombatEvent =
   | { type: 'player-miss'; skillKey?: string }
   | { type: 'enemy-cancelled' | 'enemy-dodge' | 'victory' | 'defeat' | 'retreated' };
 
-export interface MillSkillStatus { ready: boolean; reason?: string; cooldownMs: number }
+export interface MillSkillStatus { ready: boolean; reason?: string; cooldownMs: number; gcdRemainingMs?: number; requiredResource?: number }
 
 interface MillCombat {
   read(): MillCombatSnapshot;

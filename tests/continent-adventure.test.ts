@@ -7,7 +7,7 @@ import { Scene } from '@babylonjs/core/scene';
 import '@babylonjs/loaders/glTF';
 import { afterEach, expect, it, vi } from 'vitest';
 import { CLASS_CATALOG } from '../src/config/classes';
-import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, mineralBeetleOpenSeconds } from '../src/data/world/continent-encounters';
+import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, millPracticeBeetle, mineralBeetleOpenSeconds } from '../src/data/world/continent-encounters';
 import layout from '../src/data/world/world-blockout.json';
 import { normalizeAdventureGrowth, readAdventureGrowth } from '../src/scenes/harbor/adventure-growth';
 import {
@@ -186,10 +186,10 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
   const engine = new NullEngine();
   const first = continentEncounters[0];
 
-  function open(territory = first) {
+  function open(territory = first, spawn = territory) {
     let hud!: ContinentHudState;
     const targetName = territory.name ?? fieldCreatures[territory.species].name;
-    let position = { x: territory.x, z: territory.z - 4.5 };
+    let position = { x: spawn.x, z: spawn.z - 4.5 };
     const scene = new Scene(engine);
     const player = new TransformNode('Player', scene);
     const store = createHarborCharacterStore(access, CONTINENT_ROSTER_KEY);
@@ -326,6 +326,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       expect(starter.state()).toMatchObject({ job, level: 1, xp: 0 });
       expect(starter.growth()).toMatchObject({ base: { level: 1, xp: 0 }, job: { level: 1, xp: 0 } });
       expect(skillState(starter, secondSkill)).toMatchObject({ learned: false, canLearn: false });
+      expect(starter.growth().practiceTarget).toBeUndefined();
       expect(starter.state().equipComparison).toBeUndefined();
 
       win(starter, { evade: job === 'barbarian' });
@@ -381,8 +382,8 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
     } finally { await starter.close(); }
 
     // A mineral beetle survives the three Holy Strikes needed to power Verdict and provides a real, gated damage window.
-    const rematch = job === 'paladin' ? continentEncounters.find(entry => entry.species === 'mineralBeetle')! : first;
-    const restored = open(rematch);
+    const rematch = job === 'paladin' ? millPracticeBeetle : first;
+    const restored = open(rematch, first);
     try {
       await restored.adventure.select(job);
       expect(restored.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
@@ -391,16 +392,25 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       expect(skillState(restored, secondSkill)).toMatchObject({ learned: true });
       await restored.adventure.selectSkill(secondSkill);
       expect(skillState(restored, secondSkill)?.selected).toBe(true);
-      startBattle(restored);
+      if (job === 'paladin') {
+        restored.adventure.tick(0.2, false);
+        expect(restored.growth().practiceTarget).toBe(millPracticeBeetle.name);
+        restored.adventure.practice();
+        for (let i = 0; i < 12 && !restored.state().skillReady; i++) restored.adventure.tick(0.1, false);
+        expect(restored.state().target?.name).toContain(millPracticeBeetle.name);
+        expect(restored.growth().secondaryHint).toContain('聖能 0／3');
+        restored.adventure.skill();
+        for (let i = 0; i < 20 && !restored.state().skillHint?.startsWith('冷卻'); i++) restored.adventure.tick(0.1, false);
+        expect(restored.state().skillHint).toMatch(/冷卻 .* 秒/);
+        expect(restored.growth().practiceTarget).toBeUndefined();
+      } else startBattle(restored);
       useLearnedSkill(restored, secondSkill);
       win(restored, { started: true });
       await restored.adventure.claim();
       expect(restored.adventure.claimedWins()).toBe(2);
       const reward = continentVictoryReward(rematch);
       expect((await restored.saved()).growth).toMatchObject({ baseXp: 100 + reward.baseXp, jobXp: 60 + reward.jobXp });
-      expect(restored.growth()).toMatchObject(job === 'paladin' ?
-        { base: { level: 3, xp: 95 }, job: { level: 3, xp: 15 } } :
-        { base: { level: 2, xp: 100 }, job: { level: 2, xp: 60 } });
+      expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 100 }, job: { level: 2, xp: 60 } });
       if (job === 'necromancer') {
         restored.moveTo({ x: first.x, z: first.z - 4.5 });
         restored.adventure.tick(25.1, false);
@@ -444,7 +454,7 @@ it('places every encounter within walking and melee range from the shipped road 
     const unreachable = [];
     for (const [index, enemy] of continentEncounters.entries()) {
       const road = closestBlockoutRoad(enemy);
-      let position = index < 3 ? blockoutStart : road.center;
+      let position = index < 3 || enemy === millPracticeBeetle ? blockoutStart : road.center;
       const route = navigation.path(position, enemy);
       for (let i = 0; route.length && i < 6000; i++) {
         position = navigation.step(position, route, { x: 0, z: 0 }, 1 / 30);

@@ -36,6 +36,11 @@ export function continentVictoryReward(territory: Territory) {
   return rewards[territory.rewardTier];
 }
 
+export const millPracticeBeetle = {
+  x: 12, z: 41, name: '磨坊厚殼甲蟲', species: 'mineralBeetle',
+  rewardTier: 0, enemyMaxHp: 760, enemyDamage: 180,
+} as const satisfies Territory;
+
 export const continentEncounters: readonly Territory[] = [
   { x: 8.2, z: 33, species: 'beetle', rewardTier: 0, enemyMaxHp: 300, enemyDamage: 180 },
   { x: 14.3, z: 54, species: 'heron', rewardTier: 0, enemyMaxHp: 330, enemyDamage: 190 },
@@ -56,6 +61,7 @@ export const continentEncounters: readonly Territory[] = [
   { x: 610, z: 1034, species: 'briarback', rewardTier: 4, enemyMaxHp: 650, enemyDamage: 303, name: '厚霜荊背獸' },
   { x: 604, z: 291, species: 'beetle', rewardTier: 5, enemyMaxHp: 680, enemyDamage: 305, name: '符文石臼甲蟲' },
   { x: 624, z: 168, species: 'briarback', rewardTier: 5, enemyMaxHp: 720, enemyDamage: 335, name: '聖所荊背獸' },
+  millPracticeBeetle,
 ];
 
 export function continentOpponent(territory: Territory): MillEnemy {

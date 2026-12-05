@@ -12,10 +12,10 @@ import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
-import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, mineralBeetleOpenSeconds } from '../../data/world/continent-encounters';
+import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, millPracticeBeetle, mineralBeetleOpenSeconds } from '../../data/world/continent-encounters';
 import type { RoStatKey } from '../../data/stats/types';
 import type { ContinentGrowthHud } from '../../ui/continent-controls';
-import { growthPanel, skillHint } from './adventure-growth-hud';
+import { growthPanel, resourceNames, skillHint } from './adventure-growth-hud';
 import { normalizeAdventureGrowth, readAdventureGrowth, type AdventureGrowth } from './adventure-growth';
 import { harborCreatures, harborHeroes } from '../../data/world/harbor-assets';
 import { MILL_ATTACKS } from '../../data/world/mill-attacks';
@@ -25,7 +25,7 @@ import {
   HARBOR_CLASSES, activeHarborCharacter, createHarborCharacterStore, harborProgress,
   type HarborCharacter, type HarborJob,
 } from './character-profile';
-import { createMillCombat, millCombatStats, type MillCombatEvent, type MillCombatPositions, type MillCombatStats } from './mill-combat';
+import { createMillCombat, millCombatStats, type MillCombatEvent, type MillCombatPhase, type MillCombatPositions, type MillCombatStats } from './mill-combat';
 import type { GroundPoint } from './movement';
 
 export const CONTINENT_ROSTER_KEY = 'runehaven.p1-continent.roster';
@@ -46,6 +46,7 @@ export interface ContinentHudState {
   target?: { name: string; hp: number; maxHp: number };
   skillLabel: string;
   skillReady?: boolean;
+  skillHint?: string;
   notice?: string;
   canEquip?: boolean;
   canClaim?: boolean;
@@ -268,9 +269,9 @@ export function createContinentAdventure(
     const { xp, level } = harborProgress(character.wins);
     const inCombat = current?.phase === 'fighting' || current?.phase === 'victory' || approach;
     const at = selected && combat ? positions(selected) : undefined;
+    const primary = combat?.skillStatus(MILL_ATTACKS[character.job].key, at);
     const secondary = slottedSkill && combat ? combat.skillStatus(slottedSkill, at) : undefined;
     const resourceKind = current?.resourceKind;
-    const resourceNames: Record<string, string> = { rage: '怒氣', mana: '法力', energy: '能量' };
     const resource = current?.phase === 'fighting' && resourceKind && current.resource !== undefined ?
       (resourceNames[resourceKind] ?? resourceKind) + ' ' + current.resource + ' / ' + current.resourceMax : undefined;
     const secondaryResource = current?.secondaryMax ? ' · ' + (character.job === 'paladin' ? '聖能' : '連擊點') +
@@ -282,7 +283,8 @@ export function createContinentAdventure(
       growth: { ...panel, canEdit: writable && !inCombat && !saving, inCombat,
         resourceLabel: resource ? resource + secondaryResource : undefined,
         secondaryReady: current?.phase === 'fighting' && !!secondary?.ready,
-        secondaryHint: secondary && !secondary.ready ? skillHint(secondary.reason) : undefined },
+        practiceTarget: practiceTarget(current?.phase)?.root.name,
+        secondaryHint: current && secondary && !secondary.ready ? skillHint(secondary, character.job, current) : undefined },
       hp: current?.playerHp ?? stats.maxHp, maxHp: stats.maxHp,
       target: selected && opponent ? {
         name: selected.root.name + (current?.phase === 'fighting' && current.shellOpen !== undefined
@@ -290,7 +292,8 @@ export function createContinentAdventure(
         hp: current?.enemyHp ?? opponent.enemyMaxHp, maxHp: opponent.enemyMaxHp,
       } : undefined,
       skillLabel: skillName(MILL_ATTACKS[character.job].key),
-      skillReady: current?.phase === 'fighting' && combat?.skillStatus(MILL_ATTACKS[character.job].key, at).ready,
+      skillReady: current?.phase === 'fighting' && primary?.ready,
+      skillHint: current?.phase === 'fighting' && primary ? skillHint(primary, character.job, current) : undefined,
       canClaim: current?.phase === 'victory' && !saving && writable,
       canEquip: character.wins > 0 && !saving && writable && !inCombat,
       equipped: HARBOR_CLASSES[character.job].equipment[character.gear].zh,
@@ -368,6 +371,18 @@ export function createContinentAdventure(
     return false;
   }
 
+  function practiceTarget(phase: MillCombatPhase | undefined) {
+    if (!slottedSkill || saving || approach) return;
+    if (phase === 'fighting' || phase === 'victory') return;
+    const resident = residents.get(continentEncounters.indexOf(millPracticeBeetle));
+    if (resident && !resident.respawnAt && distance(world.playerPosition(), resident.root.position) < loadRadiusM) return resident;
+  }
+
+  function practice() {
+    const opponent = practiceTarget(combat?.read().phase);
+    if (opponent && selectEnemy(opponent)) begin();
+  }
+
   function positions(enemy: EnemyActor): MillCombatPositions {
     const from = world.playerPosition();
     const companionPosition = companionRoot.position;
@@ -437,7 +452,7 @@ export function createContinentAdventure(
             positionAt(warningDisc, event.center, 0.15);
             warningDisc.scaling.setAll(event.radius);
             warningDisc.setEnabled(true);
-            notice = mineral ? '礦殼甲蟲蓄力震地。離開橘圈，目標環轉綠後反擊！' :
+            notice = mineral ? enemy.root.name + '蓄力震地。離開橘圈，目標環轉綠後反擊！' :
               enemy.root.name + '準備攻擊。移出橘色區域！';
           }
           break;
@@ -751,7 +766,7 @@ export function createContinentAdventure(
     if (status.ready) {
       notice = '施放' + skillName(key) + '。';
       dispatch(combat.attack(at, key), selected);
-    } else notice = skillHint(status.reason) ?? '目前無法施放。';
+    } else notice = skillHint(status, character.job, combat.read()) ?? '目前無法施放。';
     showState();
   }
 
@@ -760,7 +775,7 @@ export function createContinentAdventure(
   }
 
   return {
-    select, tick, claim, equip, cycleSkill,
+    select, tick, claim, equip, cycleSkill, practice,
     allocateStat: (stat: RoStatKey) => train({ stat }),
     learnSkill: (key: string) => train({ learn: key }),
     selectSkill: (key: string) => train({ slot: key }),

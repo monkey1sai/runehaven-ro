@@ -3,6 +3,7 @@ import type { ContinentGrowthHud } from '../../ui/continent-controls';
 import type { readAdventureGrowth } from './adventure-growth';
 import type { HarborJob } from './character-profile';
 import { MILL_ATTACKS } from '../../data/world/mill-attacks';
+import type { MillCombatSnapshot, MillSkillStatus } from './mill-combat';
 
 const effects: Record<string, string> = {
   cleave: '揮斧攻擊並累積怒氣。', smash: '消耗怒氣，給敵人一記重擊。', shift: '迅速接近敵人。',
@@ -38,7 +39,23 @@ export function growthPanel(job: HarborJob, view: ReturnType<typeof readAdventur
 const blockedSkills: Record<string, string> = {
   phase: '進入戰鬥後可用', skill: '尚未學會', moving: '請先站定', range: '目標不在距離內',
   'line-of-sight': '視線受阻', rear: '繞到敵人背面', casting: '正在施法', cooldown: '技能冷卻中',
-  gcd: '公共冷卻中', resource: '職業資源不足', secondary: '尚未累積足夠的聖能或連擊點',
+  gcd: '公共冷卻中',
   form: '需要熊形態', 'pet-missing': '請先召喚骷髏',
 };
-export const skillHint = (reason?: string) => reason ? blockedSkills[reason] ?? '目前無法施放' : undefined;
+export const resourceNames = { rage: '怒氣', mana: '法力', energy: '能量', legacy: '資源' } as const;
+
+export function skillHint(status: MillSkillStatus, job: HarborJob, state: MillCombatSnapshot) {
+  const { reason } = status;
+  if (!reason) return undefined;
+  if (reason === 'cooldown' || reason === 'gcd') {
+    const remaining = reason === 'gcd' ? status.gcdRemainingMs ?? 0 : status.cooldownMs;
+    return (reason === 'gcd' ? '共冷 ' : '冷卻 ') + (Math.ceil(remaining / 100) / 10).toFixed(1) + ' 秒';
+  }
+  if (reason === 'resource' || reason === 'secondary') {
+    const name = reason === 'secondary' ? (job === 'paladin' ? '聖能' : '連擊點') : resourceNames[state.resourceKind ?? 'legacy'];
+    const have = reason === 'secondary' ? state.secondary : state.resource;
+    const builder = reason === 'secondary' ? (job === 'paladin' ? ' · 用聖擊累積' : ' · 用穿刺累積') : '';
+    return name + ' ' + (have ?? 0) + '／' + status.requiredResource + builder;
+  }
+  return blockedSkills[reason] ?? '目前無法施放';
+}

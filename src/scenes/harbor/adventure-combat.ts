@@ -190,7 +190,11 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
       : skill.class?.requiredForm && skill.class.requiredForm !== player.classState?.form ? 'form'
       : skill.class?.requiresPet && !companion?.health ? 'pet-missing'
       : targetReason;
-    return { ready: !reason, reason, cooldownMs };
+    return { ready: !reason, reason, cooldownMs,
+      ...(reason === 'gcd' && { gcdRemainingMs: player.gcdUntil - core.time }),
+      ...(reason === 'resource' && { requiredResource: skill.cost }),
+      ...(reason === 'secondary' && { requiredResource: skill.class?.secondaryCost }),
+    };
   }
 
   function retreat(): MillCombatEvent[] {
