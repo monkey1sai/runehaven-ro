@@ -266,7 +266,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       adventure.tick(0.3, false);
       expect(enemy.position).toEqual(rooted);
     } else if (key !== 'summon') {
-      const isSkillHit = () => (state().notice?.includes(skillName) ?? false) && state().notice!.includes('傷害');
+      const isSkillHit = () => state().notice?.includes(`${skillName}命中`) === true;
       let skillDamage = state().target!.hp < beforeCastHp && isSkillHit();
       for (let frame = 0; frame < 120 && !skillDamage; frame++) {
         const hp = state().target!.hp;
