@@ -57,8 +57,8 @@ function compareFieldGear(current: MillCombatStats, replacement: MillCombatStats
     { label: '生命', current: current.maxHp, replacement: replacement.maxHp, unit: '' },
     { label: '普攻', current: current.basicDamage, replacement: replacement.basicDamage, unit: '' },
     { label: '主技能傷害', current: current.skillDamage, replacement: replacement.skillDamage, unit: '' },
-    { label: '普攻間隔', current: current.basicIntervalMs, replacement: replacement.basicIntervalMs, unit: ' ms' },
-    { label: '施放時間', current: current.windupMs, replacement: replacement.windupMs, unit: ' ms' },
+    { label: '普攻間隔', current: current.basicIntervalMs / 1000, replacement: replacement.basicIntervalMs / 1000, unit: ' 秒' },
+    { label: '施放時間', current: current.windupMs / 1000, replacement: replacement.windupMs / 1000, unit: ' 秒' },
     { label: '物理減傷', current: (current.physicalReductionBp ?? 0) / 100,
       replacement: (replacement.physicalReductionBp ?? 0) / 100, unit: '%' },
   ];
