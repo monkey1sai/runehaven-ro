@@ -278,6 +278,34 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
     }
   }, { ...input, capture: true });
 
+  function bindButton(button: HTMLButtonElement, activate: (byPointer: boolean) => void) {
+    let pressed: number | undefined;
+    let handled: number | undefined;
+    button.addEventListener('pointerdown', event => {
+      handled = undefined;
+      if (event.pointerType === 'touch' && !event.isPrimary) pressed = event.pointerId;
+    }, input);
+    // Chrome may omit click for a second finger while the first holds the stick.
+    button.addEventListener('pointerup', event => {
+      if (pressed !== event.pointerId) return;
+      pressed = undefined;
+      const rect = button.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) return;
+      handled = event.pointerId;
+      activate(true);
+    }, input);
+    for (const name of ['pointercancel', 'lostpointercapture'] as const) {
+      button.addEventListener(name, event => {
+        if (pressed === event.pointerId) pressed = undefined;
+      }, input);
+    }
+    button.addEventListener('click', event => {
+      if (handled !== undefined && handled === (event as PointerEvent).pointerId) return;
+      activate(event.detail > 0);
+    }, input);
+  }
+
   const buttons: [HTMLButtonElement, (() => void) | undefined][] = [
     [attack, actions.attack], [skill, actions.skill], [target, actions.target],
     [learnedSkill, actions.castLearnedSkill], [cycleSkill, actions.cycleSkill], [practice, actions.practice],
@@ -285,14 +313,14 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
     [document.querySelector<HTMLButtonElement>('#continent-camera-far')!, () => actions.zoom(1 / 0.88)],
   ];
   for (const [button, action] of buttons) {
-    button.addEventListener('click', event => {
+    bindButton(button, byPointer => {
       if (blocked() || button.hidden || button.disabled) return;
       action?.();
-      if (event.detail > 0) canvas.focus({ preventScroll: true });
-    }, input);
+      if (byPointer) canvas.focus({ preventScroll: true });
+    });
   }
   for (const [button, action] of [[claim, actions.claim], [equip, actions.equip]] as const) {
-    button.addEventListener('click', async event => {
+    bindButton(button, async byPointer => {
       if (blocked() || !action || button.hidden || button.disabled) return;
       button.disabled = true;
       try {
@@ -301,9 +329,9 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
         showText(notice, '操作失敗，請重試。');
       } finally {
         button.disabled = false;
-        if (event.detail > 0) canvas.focus({ preventScroll: true });
+        if (byPointer) canvas.focus({ preventScroll: true });
       }
-    }, input);
+    });
   }
   const shortcuts: Record<string, HTMLButtonElement> = {
     Digit1: attack, Digit2: skill, Digit3: learnedSkill, Digit4: cycleSkill, KeyR: target,
