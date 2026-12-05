@@ -15,7 +15,7 @@ import type { Scene } from '@babylonjs/core/scene';
 import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, millPracticeBeetle, mineralBeetleOpenSeconds } from '../../data/world/continent-encounters';
 import type { RoStatKey } from '../../data/stats/types';
 import type { ContinentGrowthHud } from '../../ui/continent-controls';
-import { growthPanel, resourceNames, skillHint } from './adventure-growth-hud';
+import { growthPanel, practiceHints, resourceNames, skillHint } from './adventure-growth-hud';
 import { normalizeAdventureGrowth, readAdventureGrowth, type AdventureGrowth } from './adventure-growth';
 import { harborCreatures, harborHeroes } from '../../data/world/harbor-assets';
 import { MILL_ATTACKS } from '../../data/world/mill-attacks';
@@ -43,7 +43,7 @@ export interface ContinentHudState {
   maxHp: number;
   xp?: number;
   nextLevelXp?: number;
-  target?: { name: string; hp: number; maxHp: number };
+  target?: { name: string; hp: number; maxHp: number; effect?: string };
   skillLabel: string;
   skillReady?: boolean;
   skillHint?: string;
@@ -63,6 +63,7 @@ interface AdventureWorld {
   heightAt(point: GroundPoint): number;
   clearPath?(from: GroundPoint, to: GroundPoint): boolean;
   walkTo(point: GroundPoint): void;
+  walkFlank?(side: GroundPoint, rear: GroundPoint): void;
   present(state: ContinentHudState): void;
   onEnemyClaimed?(id: string): boolean;
 }
@@ -125,6 +126,9 @@ export function createContinentAdventure(
   targetRing.material = targetMaterial;
   const normalTarget = Color3.FromHexString('#ffd46b');
   const exposedTarget = Color3.FromHexString('#71f79b');
+  const rearSpot = CreateTorus('Backstab position', { diameter: 0.95, thickness: 0.13, tessellation: 32 }, scene);
+  const rearMaterial = markerMaterial('Backstab blue', '#49baff');
+  rearSpot.material = rearMaterial;
   const warningDisc = CreateDisc('Field enemy warning', { radius: 1, tessellation: 28 }, scene);
   warningDisc.rotation.x = Math.PI / 2;
   const discMaterial = markerMaterial('Incoming attack warning', '#e2512e', 0.45);
@@ -135,7 +139,7 @@ export function createContinentAdventure(
   const bolt = CreateSphere('Field skill projectile', { diameter: 0.26, segments: 8 }, scene);
   const boltMaterial = markerMaterial('Field skill glow', '#9bd95a');
   bolt.material = boltMaterial;
-  const indicators = [targetRing, warningDisc, bolt, warningLane];
+  const indicators = [targetRing, rearSpot, warningDisc, bolt, warningLane];
   for (const mesh of indicators) {
     mesh.isPickable = false;
     mesh.setEnabled(false);
@@ -277,19 +281,25 @@ export function createContinentAdventure(
     const secondaryResource = current?.secondaryMax ? ' · ' + (character.job === 'paladin' ? '聖能' : '連擊點') +
       ' ' + current.secondary + ' / ' + current.secondaryMax : '';
     const opponent = selected ? continentOpponent(selected.data) : undefined;
+    const practiceOpponent = practiceTarget(current?.phase);
+    const flank = slottedSkill === 'backstab' && secondary?.reason === 'rear' && !!(current?.warning || current?.shellOpen) && !!world.walkFlank;
+    const effect = current?.phase === 'fighting' ? current.targetEffect : undefined;
     world.present({
       job: character.job, level, xp,
       nextLevelXp: level === 1 ? 100 : level === 2 ? 300 : undefined,
       growth: { ...panel, canEdit: writable && !inCombat && !saving, inCombat,
         resourceLabel: resource ? resource + secondaryResource : undefined,
         secondaryReady: current?.phase === 'fighting' && !!secondary?.ready,
-        practiceTarget: practiceTarget(current?.phase)?.root.name,
-        secondaryHint: current && secondary && !secondary.ready ? skillHint(secondary, character.job, current) : undefined },
+        canFlank: flank,
+        practiceTarget: practiceOpponent?.root.name,
+        secondaryHint: flank ? '按一次繞到藍圈，就位後再按背刺' : practiceOpponent && slottedSkill ? practiceHints[slottedSkill]
+          : current && secondary && !secondary.ready ? skillHint(secondary, character.job, current) : undefined },
       hp: current?.playerHp ?? stats.maxHp, maxHp: stats.maxHp,
       target: selected && opponent ? {
         name: selected.root.name + (current?.phase === 'fighting' && current.shellOpen !== undefined
           ? current.shellOpen ? ' · 開殼，趁現在反擊' : ' · 閉殼減傷' : ''),
         hp: current?.enemyHp ?? opponent.enemyMaxHp, maxHp: opponent.enemyMaxHp,
+        effect: effect ? (effect.kind === 'dot' ? '腐蝕詛咒' : '根鬚定身') + ' · ' + (Math.ceil(effect.remainingMs / 100) / 10).toFixed(1) + ' 秒' : undefined,
       } : undefined,
       skillLabel: skillName(MILL_ATTACKS[character.job].key),
       skillReady: current?.phase === 'fighting' && primary?.ready,
@@ -319,6 +329,7 @@ export function createContinentAdventure(
     approach = false;
     clearWarning();
     targetRing.setEnabled(false);
+    rearSpot.setEnabled(false);
     bolt.setEnabled(false);
     projectile = undefined;
   }
@@ -404,7 +415,7 @@ export function createContinentAdventure(
     if (!character) return;
     const job = character.job;
     const ranged = MILL_ATTACKS[job].ranged;
-    let finishingSkill: string | undefined;
+    let finishingHit: string | undefined;
     for (const event of events) {
       switch (event.type) {
         case 'basic-start':
@@ -425,7 +436,7 @@ export function createContinentAdventure(
         case 'basic-hit':
         case 'player-hit':
         case 'pet-hit':
-          finishingSkill = event.type === 'player-hit' ? event.skillKey : undefined;
+          finishingHit = event.type === 'player-hit' ? skillName(event.skillKey) + '命中，造成 ' + event.amount + ' 傷害，' : undefined;
           const state = combat?.read();
           if (!state?.warning && !state?.shellOpen) enemy.model.act('Hit');
           if (event.type === 'pet-hit') {
@@ -490,8 +501,7 @@ export function createContinentAdventure(
           clearWarning();
           if (writable) {
             const reward = continentVictoryReward(enemy.data);
-            const hit = finishingSkill ? skillName(finishingSkill) + '命中，' : '';
-            notice = `${hit}擊敗${enemy.root.name}。可領取 Base ${reward.baseXp}、Job ${reward.jobXp} 經驗。`;
+            notice = `${finishingHit ?? ''}擊敗${enemy.root.name}。可領取 Base ${reward.baseXp}、Job ${reward.jobXp} 經驗。`;
           }
           else {
             enemy.respawnAt = elapsed + respawnSeconds;
@@ -616,6 +626,13 @@ export function createContinentAdventure(
         positionAt(targetRing, enemy.root.position, 0.07);
         targetMaterial.emissiveColor.copyFrom(combat?.read().shellOpen ? exposedTarget : normalTarget);
       }
+      const markRear = slottedSkill === 'backstab' && combat?.read().phase === 'fighting';
+      rearSpot.setEnabled(markRear);
+      if (markRear) {
+        const yaw = enemy.root.rotation.y;
+        positionAt(rearSpot, { x: enemy.root.position.x - 2 * Math.sin(yaw),
+          z: enemy.root.position.z - 2 * Math.cos(yaw) }, 0.1);
+      }
     }
     if (projectile) {
       const t = Math.max(0, Math.min(1, 1 - (projectile.until - elapsed) / projectile.duration));
@@ -659,6 +676,8 @@ export function createContinentAdventure(
     updateCharacter(saved);
     hero.equip(saved.gear);
     if (!writable) notice = '此分頁可遊玩，存檔目前唯讀。請關閉其他六區試玩分頁再重開。';
+    else if (slottedSkill && distance(world.playerPosition(), millPracticeBeetle) < loadRadiusM)
+      notice = '已裝備' + skillName(slottedSkill) + '。按「前往試招」到磨坊練習。';
     else notice = '過橋後，磨坊小徑有石臼甲蟲。點怪物或按「鎖定」選定目標。';
     showState();
     const first = continentEncounters.findIndex(area => distance(area, world.playerPosition()) < loadRadiusM);
@@ -763,10 +782,28 @@ export function createContinentAdventure(
     if (!character || !selected || !combat || !key || combat.read().phase !== 'fighting') return;
     const at = positions(selected);
     const status = combat.skillStatus(key, at);
+    const state = combat.read();
+    if (key === 'backstab' && status.reason === 'rear' && (state.warning || state.shellOpen) && world.walkFlank) {
+      const yaw = selected.root.rotation.y;
+      const fx = Math.sin(yaw), fz = Math.cos(yaw);
+      const rear = { x: at.enemy.x - 2 * fx, z: at.enemy.z - 2 * fz };
+      const nearSide = (at.player.x - at.enemy.x) * fz - (at.player.z - at.enemy.z) * fx >= 0 ? 1 : -1;
+      for (const side of [nearSide, -nearSide]) {
+        const via = { x: at.enemy.x + side * 2.2 * fz, z: at.enemy.z - side * 2.2 * fx };
+        if (blocked(at.player, via) || blocked(via, rear)) continue;
+        world.walkFlank(via, rear);
+        notice = '移向背側；就位後按背刺。';
+        showState();
+        return;
+      }
+      notice = '兩側都有障礙，先將敵人引到空地。';
+      showState();
+      return;
+    }
     if (status.ready) {
       notice = '施放' + skillName(key) + '。';
       dispatch(combat.attack(at, key), selected);
-    } else notice = skillHint(status, character.job, combat.read()) ?? '目前無法施放。';
+    } else notice = skillHint(status, character.job, state) ?? '目前無法施放。';
     showState();
   }
 
@@ -810,7 +847,7 @@ export function createContinentAdventure(
       companion?.dispose();
       companionRoot.dispose();
       for (const mesh of indicators) mesh.dispose();
-      for (const material of [targetMaterial, discMaterial, frostMaterial, boltMaterial]) material.dispose();
+      for (const material of [targetMaterial, rearMaterial, discMaterial, frostMaterial, boltMaterial]) material.dispose();
     },
   };
 }

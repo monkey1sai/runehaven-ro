@@ -189,6 +189,7 @@ async function start() {
     const adventure = createContinentAdventure({
       scene, shadows, player, playerPosition: () => position, heightAt: navigation.heightAt,
       clearPath: navigation.canTraverse, walkTo: point => setDestination(point),
+      walkFlank: (side, rear) => { followPath = [side, rear]; walkingTo = undefined; },
       present: state => controls?.render(state),
       onEnemyClaimed: id => reportEnemyClaim?.(id) ?? false,
     });

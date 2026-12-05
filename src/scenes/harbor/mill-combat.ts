@@ -157,6 +157,7 @@ export interface MillCombatSnapshot {
   secondary?: number;
   secondaryMax?: number;
   enemyMovementMultiplier?: number;
+  targetEffect?: { kind: 'dot' | 'root'; remainingMs: number };
   companionActive?: boolean;
   companionAttacking?: boolean;
   form?: 'human' | 'bear';

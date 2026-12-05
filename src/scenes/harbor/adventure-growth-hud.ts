@@ -38,9 +38,17 @@ export function growthPanel(job: HarborJob, view: ReturnType<typeof readAdventur
 
 const blockedSkills: Record<string, string> = {
   phase: '進入戰鬥後可用', skill: '尚未學會', moving: '請先站定', range: '目標不在距離內',
-  'line-of-sight': '視線受阻', rear: '繞到敵人背面', casting: '正在施法', cooldown: '技能冷卻中',
+  'line-of-sight': '視線受阻', rear: '趁敵人蓄力，從側面繞到藍圈', casting: '正在施法', cooldown: '技能冷卻中',
   gcd: '公共冷卻中',
   form: '需要熊形態', 'pet-missing': '請先召喚骷髏',
+};
+
+export const practiceHints: Readonly<Partial<Record<string, string>>> = {
+  smash: '劈砍積怒，開殼時打重擊',
+  verdict: '聖擊累積三點聖能，開殼時裁決',
+  backstab: '蓄力時繞到藍圈，再按背刺',
+  corruption: '施咒後拉開，觀察持續傷害',
+  roots: '等甲蟲靠近，再定身拉開距離',
 };
 export const resourceNames = { rage: '怒氣', mana: '法力', energy: '能量', legacy: '資源' } as const;
 
@@ -49,12 +57,13 @@ export function skillHint(status: MillSkillStatus, job: HarborJob, state: MillCo
   if (!reason) return undefined;
   if (reason === 'cooldown' || reason === 'gcd') {
     const remaining = reason === 'gcd' ? status.gcdRemainingMs ?? 0 : status.cooldownMs;
-    return (reason === 'gcd' ? '共冷 ' : '冷卻 ') + (Math.ceil(remaining / 100) / 10).toFixed(1) + ' 秒';
+    return (reason === 'gcd' ? '公共冷卻 ' : '冷卻 ') + (Math.ceil(remaining / 100) / 10).toFixed(1) + ' 秒';
   }
   if (reason === 'resource' || reason === 'secondary') {
     const name = reason === 'secondary' ? (job === 'paladin' ? '聖能' : '連擊點') : resourceNames[state.resourceKind ?? 'legacy'];
     const have = reason === 'secondary' ? state.secondary : state.resource;
-    const builder = reason === 'secondary' ? (job === 'paladin' ? ' · 用聖擊累積' : ' · 用穿刺累積') : '';
+    const builder = reason === 'secondary' ? (job === 'paladin' ? ' · 用聖擊累積' : ' · 用穿刺累積')
+      : state.resourceKind === 'rage' ? ' · 用劈砍累積' : '';
     return name + ' ' + (have ?? 0) + '／' + status.requiredResource + builder;
   }
   return blockedSkills[reason] ?? '目前無法施放';

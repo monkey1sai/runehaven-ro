@@ -64,9 +64,14 @@ describe('adventure growth combat', () => {
     expect(battle.skillStatus('summon', close).reason).toBe('skill');
     battle.attack(close, 'corruption');
     expect(battle.step(700, close)).toContainEqual(expect.objectContaining({ type: 'player-effect', skillKey: 'corruption' }));
+    const duration = battle.read().targetEffect;
+    expect(duration?.kind).toBe('dot');
     expect(battle.step(2000, { ...close, lineOfSight: false })).toContainEqual(
       expect.objectContaining({ type: 'player-hit', skillKey: 'corruption' }),
     );
+    expect(battle.read().targetEffect?.remainingMs).toBe(duration!.remainingMs - 2000);
+    battle.step(duration!.remainingMs - 2000, close);
+    expect(battle.read().targetEffect).toBeUndefined();
   });
 
   it('has the summoned skeleton attack the engaged enemy when the pet is in range', () => {
@@ -92,8 +97,10 @@ describe('adventure growth combat', () => {
     battle.attack(close, 'roots');
     expect(battle.step(700, close)).toContainEqual(expect.objectContaining({ type: 'player-effect', skillKey: 'roots' }));
     expect(battle.read().enemyMovementMultiplier).toBe(0);
+    expect(battle.read().targetEffect?.kind).toBe('root');
     battle.step(3100, close);
     expect(battle.read().enemyMovementMultiplier).toBe(1);
+    expect(battle.read().targetEffect).toBeUndefined();
   });
 
   it('preserves warning and shell timings and allows a learned interrupt', () => {

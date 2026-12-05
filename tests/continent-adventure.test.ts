@@ -197,6 +197,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       player, scene, shadows: {} as ShadowGenerator,
       playerPosition: () => position, heightAt: () => 0, clearPath: () => true,
       walkTo: point => { position = point; }, present: state => { hud = state; },
+      walkFlank: (_side, rear) => { position = rear; },
     }, store);
     return { adventure, state: () => hud,
       growth: () => hud.growth!,
@@ -277,8 +278,11 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
     if (key === 'backstab') {
       for (let frame = 0; frame < 100 && !view.showingWarning(); frame++) adventure.tick(0.05, false);
       expect(view.showingWarning()).toBe(true);
-      const enemy = view.targetActor();
-      view.moveTo({ x: enemy.position.x - 2.1 * Math.sin(enemy.rotation.y), z: enemy.position.z - 2.1 * Math.cos(enemy.rotation.y) });
+      expect(view.growth().canFlank).toBe(true);
+      const before = view.state().target!.hp;
+      adventure.castLearnedSkill();
+      expect(view.state().target!.hp).toBe(before);
+      expect(view.state().notice).toContain('移向背側');
       adventure.tick(0.15, true);
     }
     for (let frame = 0; frame < 300 && !view.growth().secondaryReady; frame++) {

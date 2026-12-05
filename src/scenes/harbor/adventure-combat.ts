@@ -207,6 +207,7 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
       const basicWinding = phase === 'fighting' && player.cast?.skillId === basicId;
       const castEnd = phase === 'fighting' ? player.cast?.endsAt ?? 0 : 0;
       const primary = skillsByKey.get(starter);
+      const effect = target.classAuras?.find(aura => aura.sourceId === 'player' && (aura.kind === 'dot' || aura.kind === 'root'));
       return {
         phase, playerHp: player.health, enemyHp: target.health, enemyMaxHp: enemy.enemyMaxHp,
         elapsedMs: phase === 'retreated' && elapsed === MILL_COMBAT.limitMs ? elapsed : core.time,
@@ -216,6 +217,9 @@ export function createAdventureCombat(stats: MillCombatStats, enemy: MillEnemy, 
           Math.max(core.time, nextBasicAt, castEnd) + stats.basicWindupMs) - core.time,
         basicWinding, warning: readWarning(),
         ...(enemy.shell && { shellOpen: core.time < shellOpenUntil }),
+        ...(effect && (effect.kind === 'root' || effect.kind === 'dot') && {
+          targetEffect: { kind: effect.kind, remainingMs: effect.expiresAt - core.time },
+        }),
         resource: player.resource, resourceKind: policy.kind, resourceMax: policy.max,
         secondary: player.classState?.secondary, secondaryMax: policy.secondaryMax, form: player.classState?.form,
         enemyMovementMultiplier: target.auras.some(aura => aura.kind === 'control') ? 0 : core.movementMultiplier('enemy'),

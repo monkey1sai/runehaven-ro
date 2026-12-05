@@ -136,6 +136,7 @@ export interface ContinentGrowthHud {
   canEdit: boolean;
   inCombat?: boolean;
   secondaryReady?: boolean;
+  canFlank?: boolean;
   secondaryHint?: string;
   resourceLabel?: string;
   practiceTarget?: string;
@@ -170,6 +171,7 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
   const enemyName = document.querySelector<HTMLElement>('#continent-enemy-name')!;
   const enemyLife = document.querySelector<HTMLElement>('#continent-enemy-life')!;
   const enemyHp = document.querySelector<HTMLProgressElement>('#continent-enemy-hp')!;
+  const enemyEffect = document.querySelector<HTMLElement>('#continent-enemy-effect')!;
   const notice = document.querySelector<HTMLOutputElement>('#continent-notice')!;
   const attack = document.querySelector<HTMLButtonElement>('#continent-attack')!;
   const skill = document.querySelector<HTMLButtonElement>('#continent-skill')!;
@@ -348,6 +350,7 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
         enemyName.textContent = state.target.name;
         enemyLife.textContent = state.target.hp + ' / ' + state.target.maxHp;
         meter(enemyHp, state.target.hp, state.target.maxHp);
+        showText(enemyEffect, state.target.effect);
       }
       skillLabel.textContent = state.skillLabel;
       skill.disabled = state.skillReady === false;
@@ -357,10 +360,11 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
       learnedControls.hidden = learnedSkill.hidden = !selected || !actions.castLearnedSkill;
       const activeLearned = state.growth?.skills.filter(entry => entry.learned && entry.active).length ?? 0;
       cycleSkill.hidden = !state.growth?.inCombat || activeLearned < 2 || !actions.cycleSkill || learnedControls.hidden;
-      learnedSkill.disabled = state.growth?.secondaryReady !== true;
+      learnedSkill.disabled = !(state.growth?.secondaryReady || state.growth?.canFlank);
       showText(practice, state.growth?.practiceTarget && actions.practice ? '前往試招 · ' + state.growth.practiceTarget : undefined);
-      if (learnedSkillLabel.textContent !== (selected?.name ?? '')) learnedSkillLabel.textContent = selected?.name ?? '';
-      showText(learnedSkillHint, learnedSkill.disabled ? state.growth?.secondaryHint : undefined);
+      const learnedLabel = state.growth?.canFlank ? '繞背就位' : selected?.name ?? '';
+      if (learnedSkillLabel.textContent !== learnedLabel) learnedSkillLabel.textContent = learnedLabel;
+      showText(learnedSkillHint, state.growth?.secondaryHint);
       showText(resource, state.growth?.resourceLabel);
       equip.hidden = !(state.canEquip && actions.equip && state.equipTarget && state.equipComparison);
       if (!equip.hidden && state.equipComparison) {
