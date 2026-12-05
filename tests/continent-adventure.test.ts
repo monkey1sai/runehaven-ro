@@ -193,9 +193,15 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
     const scene = new Scene(engine);
     const player = new TransformNode('Player', scene);
     const store = createHarborCharacterStore(access, CONTINENT_ROSTER_KEY);
+    let blockSidePaths = false;
     const adventure = createContinentAdventure({
       player, scene, shadows: {} as ShadowGenerator,
-      playerPosition: () => position, heightAt: () => 0, clearPath: () => true,
+      playerPosition: () => position, heightAt: () => 0,
+      clearPath: (_from, to) => {
+        if (!blockSidePaths) return true;
+        const target = scene.getTransformNodeByName(targetName)!.position;
+        return to.x === target.x && to.z === target.z;
+      },
       walkTo: point => { position = point; }, present: state => { hud = state; },
       walkFlank: (_side, rear) => { position = rear; },
     }, store);
@@ -207,6 +213,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       companion: () => scene.getTransformNodeByName('Continent skeleton companion')!,
       playerPosition: () => position,
       moveTo: (point: GroundPoint) => { position = point; },
+      obstructFlanks: (blocked: boolean) => { blockSidePaths = blocked; },
       moveSideways: (metres: number) => { position = { ...position, x: position.x + metres }; },
       otherTarget: () => scene.getMeshByName('Select 潮灣鷺'),
       showingWarning: () => scene.getMeshByName('Field enemy warning')?.isEnabled(),
@@ -280,6 +287,13 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       expect(view.showingWarning()).toBe(true);
       expect(view.growth().canFlank).toBe(true);
       const before = view.state().target!.hp;
+      const front = { ...view.playerPosition() };
+      view.obstructFlanks(true);
+      adventure.castLearnedSkill();
+      expect(view.state().notice).toContain('兩側都有障礙');
+      expect(view.playerPosition()).toEqual(front);
+      expect(view.state().target!.hp).toBe(before);
+      view.obstructFlanks(false);
       adventure.castLearnedSkill();
       expect(view.state().target!.hp).toBe(before);
       expect(view.state().notice).toContain('移向背側');
