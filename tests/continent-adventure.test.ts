@@ -85,6 +85,41 @@ it('drapes the exact frost strike footprint continuously along and across a slop
   } finally { game.dispose(); scene.dispose(); engine.dispose(); }
 });
 
+it('removes the live frost warning when a learned stun cancels the attack', async () => {
+  const engine = new NullEngine();
+  const scene = new Scene(engine);
+  const territory = continentEncounters.find(entry => entry.species === 'frostHeron')!;
+  const opponent = continentOpponent(territory);
+  const character = {
+    id: 'barbarian', job: 'barbarian', name: '霜脊斥候', gear: 'primary', wins: 7,
+    ringTier: 0, ringEquipped: false, adventureSkill: 'control',
+    growth: { ...normalizeAdventureGrowth('barbarian', undefined), baseXp: 700, jobXp: 420, learnedSkills: ['control'] },
+  };
+  const store = createHarborCharacterStore(async visit =>
+    visit({ version: 4, activeId: character.id, characters: [character] }).result, CONTINENT_ROSTER_KEY);
+  let hud!: ContinentHudState;
+  const game = createContinentAdventure({
+    scene, shadows: {} as ShadowGenerator, player: new TransformNode('Player', scene),
+    playerPosition: () => ({ x: territory.x, z: territory.z - 2 }), heightAt: () => 0,
+    walkTo: () => {}, present: state => { hud = state; },
+  }, store);
+  try {
+    await game.select('barbarian');
+    game.attack();
+    game.tick(opponent.firstWarningMs / 1000, false);
+    const lane = scene.getMeshByName('Frost strike lane')!;
+    expect(lane.isEnabled()).toBe(true);
+    expect(hud.growth!.skills.find(skill => skill.id === 'control')).toMatchObject({ learned: true, selected: true });
+    expect(hud.growth!.secondaryReady).toBe(true);
+    const hp = hud.hp;
+    game.castLearnedSkill();
+    game.tick(0.2, false);
+    expect(lane.isEnabled()).toBe(false);
+    game.tick(opponent.warningMs / 1000, false);
+    expect(hud.hp).toBe(hp);
+  } finally { game.dispose(); await store.close(); scene.dispose(); engine.dispose(); }
+});
+
 it('aligns the mineral beetle Action tell, held shell pose and full-damage recovery window', async () => {
   const engine = new NullEngine();
   const scene = new Scene(engine);
