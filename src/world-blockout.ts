@@ -23,6 +23,7 @@ import { loadContinentEcology } from './scenes/harbor/continent-ecology';
 import { dressContinentHilltown } from './scenes/harbor/continent-hilltown';
 import { loadContinentTidalBanks } from './scenes/harbor/continent-tidal-banks';
 import { bindContinentControls, chooseContinentJob } from './ui/continent-controls';
+import type { FieldArmorId } from './data/world/continent-loot';
 import { installContinentJournal } from './scenes/harbor/continent-journal';
 import { continentHeightAt, createContinentSurface } from './scenes/harbor/continent-surface';
 import { createContinentDiscoveries, CONTINENT_DISCOVERIES } from './scenes/harbor/continent-discoveries';
@@ -188,7 +189,7 @@ async function start() {
     let lastHudUpdate = 0;
     let sampledPosition: GroundPoint | undefined;
     let groundHeight = 0;
-    let controls: ReturnType<typeof bindContinentControls>;
+    let controls: ReturnType<typeof bindContinentControls<FieldArmorId>>;
     let reportEnemyClaim: ((id: string) => boolean) | undefined;
     const adventure = createContinentAdventure({
       scene, shadows, player, playerPosition: () => position, heightAt: navigation.heightAt,
@@ -198,7 +199,7 @@ async function start() {
       onEnemyClaimed: id => reportEnemyClaim?.(id) ?? false,
     });
     if (scope.signal.aborted) { adventure.dispose(); return; }
-    controls = bindContinentControls(canvas, {
+    controls = bindContinentControls<FieldArmorId>(canvas, {
       orbit: deltaX => {
         cameraYaw -= deltaX * 0.008;
         lastTouchOrbit = performance.now();
@@ -216,6 +217,8 @@ async function start() {
       target: () => adventure.target(),
       claim: () => adventure.claim(),
       equip: () => adventure.equip(),
+      equipFieldGear: id => adventure.equipFieldGear(id),
+      craftFieldGear: id => adventure.craftFieldGear(id),
       allocateStat: id => adventure.allocateStat(id),
       learnSkill: id => adventure.learnSkill(id),
       selectSkill: id => adventure.selectSkill(id),
