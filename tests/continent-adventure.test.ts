@@ -17,6 +17,7 @@ import { HARBOR_CLASSES, HARBOR_JOBS, activeHarborCharacter, createHarborCharact
 import { createContinentNavigation } from '../src/scenes/harbor/continent-navigation';
 import { continentFootprints, continentSolids } from '../src/scenes/harbor/continent-obstacles';
 import { loadContinentPort } from '../src/scenes/harbor/continent-port';
+import { loadContinentShipyard } from '../src/scenes/harbor/continent-shipyard';
 import { continentHeightAt, createContinentSurface } from '../src/scenes/harbor/continent-surface';
 import { millCombatStats } from '../src/scenes/harbor/mill-combat';
 import type { GroundPoint } from '../src/scenes/harbor/movement';
@@ -496,6 +497,34 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
   } finally { engine.dispose(); fixedLoot?.mockRestore(); }
 });
 
+it.each([false, true])('releases a blocked attack order (route accepted: %s)', async routeAccepted => {
+  const engine = new NullEngine();
+  const scene = new Scene(engine);
+  const walkTo = vi.fn(() => routeAccepted);
+  let hud!: ContinentHudState;
+  const game = createContinentAdventure({
+    scene, shadows: {} as ShadowGenerator, player: new TransformNode('Player', scene),
+    playerPosition: () => blockoutStart, heightAt: () => 0, clearPath: () => false,
+    walkTo, present: state => { hud = state; },
+  }, createHarborCharacterStore(async visit => visit(undefined).result, CONTINENT_ROSTER_KEY));
+  try {
+    await game.select('barbarian');
+    game.attack();
+    expect(walkTo).toHaveBeenCalledTimes(1);
+    if (routeAccepted) {
+      expect(hud.notice).toContain('接近石臼甲蟲');
+      game.tick(0.8, false);
+      expect(walkTo).toHaveBeenCalledTimes(1);
+      game.tick(0.8, false);
+      expect(walkTo).toHaveBeenLastCalledWith(blockoutStart);
+    }
+    expect(hud.notice).toContain('無法接近石臼甲蟲');
+    expect(hud.skillReady).toBe(false);
+    game.tick(2, false);
+    expect(walkTo).toHaveBeenCalledTimes(routeAccepted ? 2 : 1);
+  } finally { game.dispose(); scene.dispose(); engine.dispose(); }
+});
+
 it('places every encounter within walking and melee range from the shipped road network', async () => {
   const engine = new NullEngine();
   const scene = new Scene(engine);
@@ -509,7 +538,8 @@ it('places every encounter within walking and melee range from the shipped road 
     root.rotation.y = Math.PI;
     for (const mesh of meshes) if (!mesh.parent) mesh.parent = root;
     const port = await loadContinentPort(scene, meshes, continentHeightAt, load);
-    const surface = createContinentSurface(continentFootprints(continentSolids(meshes), port.footprints));
+    const shipyard = await loadContinentShipyard(scene, meshes, load);
+    const surface = createContinentSurface(continentFootprints([...continentSolids(meshes), ...shipyard.solids], port.footprints));
     const navigation = createContinentNavigation(surface, port.platforms);
     const unreachable = [];
     for (const [index, enemy] of continentEncounters.entries()) {
@@ -538,12 +568,17 @@ it('places every encounter within walking and melee range from the shipped road 
 
     let position = blockoutStart;
     let route: GroundPoint[] = [];
+    const destinations: GroundPoint[] = [];
     let hud!: ContinentHudState;
     const first = continentEncounters[0];
     const adventure = createContinentAdventure({
       scene, player: new TransformNode('Player', scene), shadows: {} as ShadowGenerator,
       playerPosition: () => position, heightAt: navigation.heightAt, clearPath: walkLine,
-      walkTo: target => { route = navigation.path(position, target); }, present: state => { hud = state; },
+      walkTo: target => {
+        destinations.push(target);
+        route = navigation.path(position, target);
+        return route.length > 0;
+      }, present: state => { hud = state; },
     }, createHarborCharacterStore(async visit => visit(undefined).result, CONTINENT_ROSTER_KEY));
     try {
       await adventure.select('barbarian');
@@ -593,6 +628,8 @@ it('places every encounter within walking and melee range from the shipped road 
         adventure.tick(1 / 30, true);
       }
       expect(hud.skillReady).toBe(true);
+      expect(destinations).toHaveLength(2);
+      expect(destinations.at(-1)).toEqual(position);
       expect(Math.hypot(position.x - firstActor.position.x, position.z - firstActor.position.z)).toBeLessThanOrEqual(3);
 
       await adventure.select('necromancer');
@@ -602,6 +639,33 @@ it('places every encounter within walking and melee range from the shipped road 
         adventure.tick(1 / 30, false);
         expect(hud.notice).not.toContain('骷髏攻擊');
       }
+
+      // Leave the outer-bank beetle from melee range and follow the actual atlas route before attacking the Briarback.
+      const quarry = continentEncounters[2];
+      const bank = continentEncounters.find(territory => territory.id === 'outer-bank-beetle')!;
+      const meadow = layout.landmarks.find(landmark => landmark.id === 'meadow')!;
+      position = { x: bank.x - 1.5, z: bank.z };
+      await adventure.select('barbarian');
+      route = navigation.path(position, meadow, true);
+      for (let i = 0; i < 345; i++) {
+        position = navigation.step(position, route, { x: 0, z: 0 }, 1 / 30);
+        adventure.tick(1 / 30, true);
+      }
+      expect(adventure.target()).toBe(true);
+      expect(hud.target).toMatchObject({ name: fieldCreatures.briarback.name, hp: quarry.enemyMaxHp });
+      expect(hud.skillReady).toBe(false);
+      destinations.length = 0;
+      adventure.attack();
+      expect(route).toHaveLength(1);
+      for (let i = 0; i < 180 && !hud.skillReady; i++) {
+        position = navigation.step(position, route, { x: 0, z: 0 }, 1 / 30);
+        adventure.tick(1 / 30, true);
+      }
+      expect(hud.skillReady).toBe(true);
+      expect(destinations).toHaveLength(2);
+      expect(navigation.canTraverse(position, scene.getTransformNodeByName(fieldCreatures.briarback.name)!.position)).toBe(true);
+      adventure.tick(1.1, false);
+      expect(hud.target?.hp).toBeLessThan(quarry.enemyMaxHp);
     } finally { adventure.dispose(); }
   } finally { scene.dispose(); engine.dispose(); }
 }, 60_000);

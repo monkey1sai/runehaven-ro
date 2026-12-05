@@ -193,7 +193,7 @@ async function start() {
     let reportEnemyClaim: ((id: string) => boolean) | undefined;
     const adventure = createContinentAdventure({
       scene, shadows, player, playerPosition: () => position, heightAt: navigation.heightAt,
-      clearPath: navigation.canTraverse, walkTo: point => setDestination(point),
+      clearPath: navigation.canTraverse, walkTo: point => setDestination(point, true),
       walkFlank: (side, rear) => { followPath = [side, rear]; walkingTo = undefined; },
       present: state => controls?.render(state),
       onEnemyClaimed: id => reportEnemyClaim?.(id) ?? false,
@@ -451,9 +451,12 @@ async function start() {
       showOverview(!overview);
       (overview ? mapStops[0].button : canvas).focus({ preventScroll: true });
     }, input);
-    function setDestination(point: GroundPoint) {
-      followPath = navigation.path(position, point);
+    function setDestination(point: GroundPoint, exact = false) {
+      const route = navigation.path(position, point);
+      const end = route.at(-1);
+      followPath = exact && end && Math.hypot(end.x - point.x, end.z - point.z) > 0.05 ? [] : route;
       walkingTo = undefined;
+      return followPath.length > 0;
     }
     function interactAt(clientX: number, clientY: number) {
       if (overview || controls.isMenuOpen() || journal.isOpen()) return;

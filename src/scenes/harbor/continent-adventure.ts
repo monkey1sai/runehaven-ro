@@ -27,11 +27,12 @@ import {
   type HarborCharacter, type HarborJob,
 } from './character-profile';
 import { createMillCombat, millCombatStats, type MillCombatEvent, type MillCombatPhase, type MillCombatPositions, type MillCombatStats } from './mill-combat';
-import type { GroundPoint } from './movement';
+import { MOVE_SPEED, type GroundPoint } from './movement';
 
 export const CONTINENT_ROSTER_KEY = 'runehaven.p1-continent.roster';
 const loadRadiusM = 68, unloadRadiusM = 88, searchRadiusM = 33, respawnSeconds = 25;
 const companionCombatGapM = 2.45, companionBodyClearanceM = 1.95;
+const approachStallSeconds = 1.5;
 const distance = (a: GroundPoint, b: GroundPoint) => Math.hypot(a.x - b.x, a.z - b.z);
 const otherGear = (gear: HarborCharacter['gear']) => gear === 'primary' ? 'alternate' : 'primary';
 type GearStats = Pick<MillCombatStats, 'effectiveAgi' | 'basicIntervalMs'>;
@@ -97,7 +98,7 @@ interface AdventureWorld {
   playerPosition(): GroundPoint;
   heightAt(point: GroundPoint): number;
   clearPath?(from: GroundPoint, to: GroundPoint): boolean;
-  walkTo(point: GroundPoint): void;
+  walkTo(point: GroundPoint): boolean | void;
   walkFlank?(side: GroundPoint, rear: GroundPoint): void;
   present(state: ContinentHudState): void;
   onEnemyClaimed?(id: string): boolean;
@@ -140,8 +141,7 @@ export function createContinentAdventure(
   let writable = true;
   let selected: EnemyActor | undefined;
   let combat: ReturnType<typeof createMillCombat> | undefined;
-  let approach = false;
-  let nextApproach = 0;
+  let approach: { lastPosition: GroundPoint; lastProgressAt: number; deadline: number } | undefined;
   let elapsed = 0;
   let scanAt = 0;
   let presentAt = 0;
@@ -340,7 +340,7 @@ export function createContinentAdventure(
     if (!character || !stats) return;
     const current = combat?.read();
     const { xp, level } = harborProgress(character.wins);
-    const inCombat = current?.phase === 'fighting' || current?.phase === 'victory' || approach;
+    const inCombat = current?.phase === 'fighting' || current?.phase === 'victory' || !!approach;
     const at = selected && combat ? positions(selected) : undefined;
     const primary = combat?.skillStatus(MILL_ATTACKS[character.job].key, at);
     const secondary = slottedSkill && combat ? combat.skillStatus(slottedSkill, at) : undefined;
@@ -400,7 +400,7 @@ export function createContinentAdventure(
     if (panel && slottedSkill !== defaultSkill) selectCombatSlot(defaultSkill);
     companionRoot.setEnabled(false);
     selected = undefined;
-    approach = false;
+    stopApproach();
     clearWarning();
     targetRing.setEnabled(false);
     rearSpot.setEnabled(false);
@@ -593,6 +593,18 @@ export function createContinentAdventure(
     if (events.length) showState();
   }
 
+  function stopApproach() {
+    if (!approach) return;
+    approach = undefined;
+    world.walkTo(world.playerPosition());
+  }
+
+  function cannotApproach(enemy: EnemyActor) {
+    stopApproach();
+    notice = `無法接近${enemy.root.name}。請沿道路或從另一側靠近。`;
+    showState();
+  }
+
   function begin() {
     if (!selected || !combat || !stats) return;
     const current = combat.read();
@@ -600,8 +612,7 @@ export function createContinentAdventure(
     const at = positions(selected);
     const gap = distance(at.player, at.enemy);
     if (at.lineOfSight && gap <= stats.basicRange) {
-      if (approach) world.walkTo(at.player);
-      approach = false;
+      stopApproach();
       if (current.phase === 'ready') {
         const nonce = crypto.getRandomValues(new Uint32Array(4));
         encounterId = character!.wins + ':' + nonce.join('-');
@@ -609,14 +620,18 @@ export function createContinentAdventure(
         combat.engage();
         notice = '已開戰，範圍內會自動普攻。';
       }
-    } else {
-      approach = true;
-      nextApproach = elapsed + 0.7;
+    } else if (!approach) {
       // Route to the quarry itself when the direct shortcut cuts across an obstacle or water.
       const stop = Math.max(0, 1 - stats.basicRange * 0.72 / Math.max(gap, 0.01));
       const near = { x: at.player.x + (at.enemy.x - at.player.x) * stop,
         z: at.player.z + (at.enemy.z - at.player.z) * stop };
-      world.walkTo(at.lineOfSight && !blocked(near, at.enemy) ? near : at.enemy);
+      const direct = at.lineOfSight && !blocked(near, at.enemy);
+      if ((!direct || world.walkTo(near) === false) && world.walkTo(at.enemy) === false) {
+        cannotApproach(selected);
+        return;
+      }
+      approach = { lastPosition: { x: at.player.x, z: at.player.z }, lastProgressAt: elapsed,
+        deadline: elapsed + Math.max(10, gap * 2 / MOVE_SPEED + 5) };
       notice = '接近' + selected.root.name + '。';
     }
     showState();
@@ -675,13 +690,23 @@ export function createContinentAdventure(
     if (selected && combat && stats) {
       const enemy = selected;
       const current = combat.read();
-      const gap = distance(world.playerPosition(), enemy.root.position);
+      const here = world.playerPosition();
+      const gap = distance(here, enemy.root.position);
       if (current.phase === 'ready' && gap > unloadRadiusM) {
         resetBattle();
         notice = '目標太遠，已解除鎖定。沿道路靠近後可再鎖定。';
         showState();
       }
-      else if (approach && elapsed >= nextApproach) begin();
+      else if (approach) {
+        if (gap <= stats.basicRange && !blocked(here, enemy.root.position)) begin();
+        else {
+          if (distance(here, approach.lastPosition) >= 0.12) {
+            approach.lastPosition = { x: here.x, z: here.z };
+            approach.lastProgressAt = elapsed;
+          }
+          if (elapsed - approach.lastProgressAt >= approachStallSeconds || elapsed >= approach.deadline) cannotApproach(enemy);
+        }
+      }
       if (combat?.read().phase === 'fighting') {
         const behavior = continentOpponent(enemy.data);
         if (!current.warning && !current.shellOpen && distance(world.playerPosition(), enemy.data) <= behavior.leashRange) {
@@ -933,7 +958,12 @@ export function createContinentAdventure(
     castLearnedSkill: () => cast(slottedSkill),
     claimedWins() { return character?.wins ?? 0; },
     target: nearest,
-    cancelApproach() { approach = false; },
+    cancelApproach() {
+      if (!approach) return;
+      approach = undefined;
+      notice = '已停止自動接近。';
+      showState();
+    },
     isTargetMesh(mesh: AbstractMesh | null) { return !!enemyMesh(mesh); },
     pick(mesh: AbstractMesh | null) {
       const enemy = enemyMesh(mesh);
