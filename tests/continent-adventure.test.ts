@@ -92,7 +92,7 @@ it('removes the live frost warning when a learned stun cancels the attack', asyn
   const opponent = continentOpponent(territory);
   const character = {
     id: 'barbarian', job: 'barbarian', name: '霜脊斥候', gear: 'primary', wins: 7,
-    ringTier: 0, ringEquipped: false, adventureSkill: 'control',
+    ringTier: 1, ringEquipped: false, adventureSkill: 'control',
     growth: { ...normalizeAdventureGrowth('barbarian', undefined), baseXp: 700, jobXp: 420, learnedSkills: ['control'] },
   };
   const store = createHarborCharacterStore(async visit =>
@@ -105,6 +105,7 @@ it('removes the live frost warning when a learned stun cancels the attack', asyn
   }, store);
   try {
     await game.select('barbarian');
+    expect(hud.growth!.job.level).toBe(5);
     game.attack();
     game.tick(opponent.firstWarningMs / 1000, false);
     const lane = scene.getMeshByName('Frost strike lane')!;
