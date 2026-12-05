@@ -250,8 +250,9 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
     adventure.castLearnedSkill();
 
     if (key === 'roots') {
-      for (let frame = 0; frame < 26 && !state().notice?.includes(skillName); frame++) adventure.tick(0.05, false);
-      expect(state().notice).toContain(skillName);
+      const applied = skillName + '已生效。';
+      for (let frame = 0; frame < 26 && state().notice !== applied; frame++) adventure.tick(0.05, false);
+      expect(state().notice).toBe(applied);
       const enemy = view.targetActor();
       const rooted = enemy.position.clone();
       const owner = view.playerPosition();
@@ -343,7 +344,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       expect(restored.state().equipComparison).toMatchObject(equippedComparison!);
       expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 0 }, job: { level: 2, xp: 0 } });
       expect(skillState(restored, secondSkill)).toMatchObject({ learned: true });
-      restored.adventure.selectSkill(secondSkill);
+      await restored.adventure.selectSkill(secondSkill);
       expect(skillState(restored, secondSkill)?.selected).toBe(true);
       startBattle(restored);
       useLearnedSkill(restored, secondSkill);
@@ -368,7 +369,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       try {
         await summoner.adventure.select(job);
         expect(skillState(summoner, 'summon')).toMatchObject({ learned: true });
-        summoner.adventure.selectSkill('summon');
+        await summoner.adventure.selectSkill('summon');
         startBattle(summoner);
         useLearnedSkill(summoner, 'summon');
         win(summoner, { started: true, summon: true });
