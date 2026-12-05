@@ -62,6 +62,30 @@ export const continentEncounters: readonly Territory[] = [
   { x: 604, z: 291, species: 'beetle', rewardTier: 5, enemyMaxHp: 680, enemyDamage: 305, name: '符文石臼甲蟲' },
   { x: 624, z: 168, species: 'briarback', rewardTier: 5, enemyMaxHp: 720, enemyDamage: 335, name: '聖所荊背獸' },
   millPracticeBeetle,
+  // Shoreward feeding grounds. Six ordinary encounters through the outer bank
+  // reach Base 5 without repeating a spawn or requiring the practice opponent.
+  { x: 15, z: 31, id: 'mill-grain-beetle', name: '穀堤石臼甲蟲', species: 'beetle', rewardTier: 0, enemyMaxHp: 310, enemyDamage: 180 },
+  { x: 19, z: 65, id: 'ferry-reed-heron', name: '渡口蘆鷺', species: 'heron', rewardTier: 0, enemyMaxHp: 345, enemyDamage: 190 },
+  { x: 8, z: 81, id: 'outer-bank-beetle', name: '外灣石臼甲蟲', species: 'beetle', rewardTier: 1, enemyMaxHp: 360, enemyDamage: 195 },
+  // Fields and drainage channels outside the village.
+  { x: -14, z: 134, id: 'valley-ditch-heron', name: '田渠潮灣鷺', species: 'heron', rewardTier: 1, enemyMaxHp: 355, enemyDamage: 195 },
+  { x: -121, z: 183, id: 'valley-hedge-briarback', name: '籬坡荊背獸', species: 'briarback', rewardTier: 1, enemyMaxHp: 400, enemyDamage: 215 },
+  { x: -131, z: 193, id: 'valley-terrace-beetle', name: '梯田石臼甲蟲', species: 'beetle', rewardTier: 1, enemyMaxHp: 390, enemyDamage: 210 },
+  { x: -155, z: 212, id: 'meadow-canal-heron', name: '分水渠潮灣鷺', species: 'heron', rewardTier: 1, enemyMaxHp: 395, enemyDamage: 215 },
+  { x: -321, z: 325, id: 'meadow-grain-beetle', name: '穀田石臼甲蟲', species: 'beetle', rewardTier: 1, enemyMaxHp: 420, enemyDamage: 225 },
+  { x: -342, z: 382, id: 'meadow-pool-heron', name: '田畔潮灣鷺', species: 'heron', rewardTier: 1, enemyMaxHp: 425, enemyDamage: 225 },
+  { x: -366, z: 437, id: 'meadow-copse-briarback', name: '田林荊背獸', species: 'briarback', rewardTier: 1, enemyMaxHp: 445, enemyDamage: 235 },
+  { x: -372, z: 500, id: 'forest-gate-beetle', name: '入林石臼甲蟲', species: 'beetle', rewardTier: 2, enemyMaxHp: 450, enemyDamage: 240 },
+  // The wooded river approach, the logging camp outskirts, and the fork.
+  { x: -385, z: 586, id: 'forest-pool-heron', name: '林塘潮灣鷺', species: 'heron', rewardTier: 2, enemyMaxHp: 450, enemyDamage: 240 },
+  { x: -406, z: 642, id: 'forest-ferns-briarback', name: '蕨坡荊背獸', species: 'briarback', rewardTier: 2, enemyMaxHp: 485, enemyDamage: 255 },
+  { x: -421, z: 706, id: 'forest-trail-beetle', name: '林道石臼甲蟲', species: 'beetle', rewardTier: 2, enemyMaxHp: 485, enemyDamage: 255 },
+  { x: -410, z: 795, id: 'lumber-bank-heron', name: '林場濱鷺', species: 'heron', rewardTier: 2, enemyMaxHp: 490, enemyDamage: 260 },
+  { x: -407, z: 825, id: 'lumber-roots-beetle', name: '林根石臼甲蟲', species: 'beetle', rewardTier: 2, enemyMaxHp: 500, enemyDamage: 265 },
+  { x: -361, z: 867, id: 'lumber-edge-briarback', name: '伐木道荊背獸', species: 'briarback', rewardTier: 2, enemyMaxHp: 530, enemyDamage: 275 },
+  { x: -297, z: 843, id: 'fork-water-heron', name: '岔河潮灣鷺', species: 'heron', rewardTier: 2, enemyMaxHp: 500, enemyDamage: 265 },
+  { x: -265, z: 793, id: 'fork-alder-briarback', name: '赤楊荊背獸', species: 'briarback', rewardTier: 2, enemyMaxHp: 550, enemyDamage: 280 },
+  { x: -250, z: 730, id: 'fork-gravel-beetle', name: '碎石坪甲蟲', species: 'beetle', rewardTier: 2, enemyMaxHp: 515, enemyDamage: 270 },
 ];
 
 export function continentOpponent(territory: Territory): MillEnemy {
