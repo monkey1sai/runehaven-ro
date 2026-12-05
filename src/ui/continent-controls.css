@@ -377,3 +377,14 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
   .continent .controls { min-height: 34px; padding-top: 3px; }
   .continent-job-list { grid-template-columns: 1fr 1fr; }
 }
+@media (any-pointer: coarse) and (orientation: landscape) and (max-height: 430px) {
+  .continent-player {
+    top: 4px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0 8px;
+    padding: 3px 7px;
+  }
+  .continent-player > :is(.continent-vitals-title, .continent-life, #continent-player-hp) { grid-column: 1; }
+  .continent-player > :is(.continent-growth-meters, .continent-xp, .continent-equipment) { display: none; }
+  .continent-player > #continent-growth-open { grid-column: 2; grid-row: 1 / span 3; }
+}
