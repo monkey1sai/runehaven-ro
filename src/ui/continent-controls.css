@@ -1,0 +1,230 @@
+.continent { --hud-edge: clamp(10px, 2.3vw, 30px); }
+.continent .ribbon {
+  flex-wrap: nowrap;
+  padding-inline: max(var(--hud-edge), env(safe-area-inset-left)) max(var(--hud-edge), env(safe-area-inset-right));
+}
+.continent-ribbon-actions { display: flex; gap: 7px; margin-inline-start: auto; }
+.continent #map-view, #continent-jobs {
+  min-height: 44px;
+  padding: 6px 10px;
+  white-space: nowrap;
+  color: #f3eacc;
+  background: #20372f;
+  border: 1px solid #6e8475;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.continent .controls {
+  padding-inline: max(var(--hud-edge), env(safe-area-inset-left)) max(var(--hud-edge), env(safe-area-inset-right));
+  padding-bottom: max(8px, env(safe-area-inset-bottom));
+  font-size: 12px;
+}
+.continent-touch-guide { display: none; }
+#continent-hud {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+}
+.continent-player, .continent-enemy, .continent-notice {
+  color: #f4f0d9;
+  background: linear-gradient(135deg, #1e3730f2, #121f20ed);
+  border: 1px solid #a59364;
+  border-radius: 9px;
+  box-shadow: 0 5px 18px #0f201e5c;
+}
+.continent-player, .continent-enemy {
+  position: absolute;
+  top: 12px;
+  display: grid;
+  gap: 4px;
+  width: min(215px, calc(50% - var(--hud-edge) - 6px));
+  padding: 7px 9px;
+}
+.continent-player { left: max(var(--hud-edge), env(safe-area-inset-left)); }
+.continent-enemy { right: max(var(--hud-edge), env(safe-area-inset-right)); }
+.continent-vitals-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 6px; }
+.continent-vitals-title strong { font-size: 14px; color: #f3dfa5; }
+.continent-vitals-title span, .continent-life, .continent-equipment { color: #e2e7d4; font-size: 11px; }
+.continent-equipment { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.continent-vitals-title span, .continent-life { font-variant-numeric: tabular-nums; }
+.continent-bar { appearance: none; display: block; height: 6px; width: 100%; border: 0; border-radius: 8px; background: #394a3f; accent-color: #90bd89; overflow: hidden; }
+.continent-bar::-webkit-progress-bar { background: #394a3f; border-radius: 8px; }
+.continent-bar::-webkit-progress-value { background: #90bd89; border-radius: 8px; }
+.continent-bar::-moz-progress-bar { background: #90bd89; border-radius: 8px; }
+.continent-enemy .continent-bar { accent-color: #dd866a; }
+.continent-enemy .continent-bar::-webkit-progress-value { background: #dd866a; }
+.continent-enemy .continent-bar::-moz-progress-bar { background: #dd866a; }
+.continent-xp { height: 4px; accent-color: #e1b769; }
+.continent-xp::-webkit-progress-value { background: #e1b769; }
+.continent-xp::-moz-progress-bar { background: #e1b769; }
+.continent-combat-ui {
+  position: absolute;
+  display: grid;
+  justify-items: end;
+  gap: 7px;
+  right: max(var(--hud-edge), env(safe-area-inset-right));
+  bottom: 12px;
+  max-width: calc(100% - 2 * var(--hud-edge));
+}
+.continent-notice {
+  max-width: min(100%, 360px);
+  padding: 7px 12px;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+.continent-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(58px, auto));
+  align-items: end;
+  gap: 6px;
+}
+.continent-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 48px;
+  padding: 5px 8px;
+  border: 1px solid #c1a76d;
+  border-radius: 9px;
+  color: #f6ecd1;
+  background: linear-gradient(145deg, #455144f5, #1a2c25f7);
+  box-shadow: 0 6px 14px #0c191cb0;
+  pointer-events: auto;
+  touch-action: manipulation;
+  font-weight: 600;
+  font-size: 13px;
+}
+.continent-actions button:disabled { opacity: .66; border-color: #6c7c72; }
+.continent-actions button:active { background: #59654a; }
+#continent-skill { background: linear-gradient(145deg, #695235f5, #302e23fc); }
+.continent-actions .continent-reward { grid-column: 1 / -1; background: #cfb277; color: #19271b; }
+.continent-actions .continent-reward:hover { color: #101a12; }
+.continent-joystick {
+  position: absolute;
+  display: none;
+  bottom: 12px;
+  left: max(var(--hud-edge), env(safe-area-inset-left));
+  width: 100px;
+  aspect-ratio: 1;
+  border: 1px solid #e1cb91a6;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1b302496, #1b3024c9);
+  box-shadow: inset 0 0 0 5px #15242260;
+  pointer-events: auto;
+  touch-action: none;
+}
+.continent-joystick span {
+  position: absolute;
+  inset: 29%;
+  border: 1px solid #edd7a2;
+  border-radius: 50%;
+  background: linear-gradient(#b5a474, #6d7958);
+  box-shadow: 0 3px 13px #0c1716a8;
+  pointer-events: none;
+  transform: translate(var(--stick-x, 0px), var(--stick-y, 0px));
+}
+.continent-job-picker {
+  inset: 0;
+  width: min(830px, calc(100% - 26px));
+  max-height: 90vh;
+  max-height: 90dvh;
+  padding: clamp(14px, 4vw, 28px);
+  overflow-y: auto;
+  background: linear-gradient(145deg, #284036, #142424 65%);
+  border: 1px solid #c0a879;
+  border-radius: 14px;
+  box-shadow: 0 14px 72px #081512dd;
+  color: #f5ebce;
+}
+.continent-job-picker::backdrop { background: #0b1a1ccb; }
+.continent-picker-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+#continent-job-title {
+  color: #f3dea7;
+  font-size: clamp(21px, 5vw, 28px);
+  line-height: 1.2;
+  font-weight: 650;
+}
+#continent-job-cancel {
+  min-height: 44px; border: 0; background: none; color: #cbdbcb; text-decoration: underline; text-underline-offset: 4px;
+}
+.continent-job-list { display: grid; gap: 7px; margin-block: 15px; }
+.continent-job-list button {
+  --portrait-glow: #395445;
+  text-align: left;
+  min-height: 62px;
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 9px;
+  padding: 4px 9px 4px 4px;
+  color: #efe9d3;
+  background: #192f2b;
+  border: 1px solid #6e8271;
+  border-radius: 8px;
+}
+.continent-job-list button[data-job=barbarian] { --portrait-glow: #6b4532; }
+.continent-job-list button[data-job=paladin] { --portrait-glow: #67603d; }
+.continent-job-list button[data-job=assassin] { --portrait-glow: #455659; }
+.continent-job-list button[data-job=necromancer] { --portrait-glow: #4d465f; }
+.continent-job-list button[aria-pressed=true] { background: #3b4331; border-color: #e0c480; }
+.continent-job-list button[aria-pressed=true] strong { color: #ffe4a2; }
+.continent-job-list button strong { font-size: 15px; }
+.continent-job-list button small { font-size: 12px; color: #d8e6d2; }
+.continent-job-portrait {
+  display: block;
+  width: 100%;
+  height: 53px;
+  object-fit: cover;
+  object-position: center 19%;
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 50% 34%, var(--portrait-glow), #172924 78%);
+}
+@media (min-width: 650px) and (min-height: 551px) {
+  .continent-job-list { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .continent-job-list button {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    text-align: center;
+    align-content: start;
+    padding: 4px 4px 8px;
+  }
+  .continent-job-portrait { height: auto; aspect-ratio: 4/5; object-fit: contain; }
+}
+#continent-job-enter {
+  min-height: 46px;
+  width: 100%;
+  border: 1px solid #e0c797;
+  border-radius: 8px;
+  background: #dcc183;
+  color: #18251c;
+  font-weight: 650;
+}
+#continent-job-enter:hover { color: #111d16; background: #f7da8f; }
+@media (max-width: 560px) {
+  .continent .ribbon { gap: 6px; }
+  .continent .wordmark { font-size: 17px; }
+  .continent .controls { gap: 3px 12px; }
+  .continent #controls { font-size: 11px; }
+}
+@media (max-width: 359px) {
+  .continent h1 { display: none; }
+  .continent-actions { grid-template-columns: repeat(3, minmax(49px, auto)); }
+  .continent-actions button { font-size: 12px; padding-inline: 5px; }
+  .continent-job-list button small { font-size: 11px; }
+}
+@media (any-pointer: coarse) {
+  .continent-joystick { display: block; }
+  .continent-desktop-guide, .continent-actions kbd { display: none; }
+  .continent-touch-guide { display: inline; }
+  .continent-combat-ui { max-width: calc(100% - 108px - 2 * var(--hud-edge)); }
+}
+@media (orientation: landscape) and (max-height: 550px) {
+  .continent-joystick { width: 78px; bottom: 8px; }
+  .continent-combat-ui { bottom: 8px; }
+  .continent .controls { min-height: 34px; padding-top: 3px; }
+  .continent-job-list { grid-template-columns: 1fr 1fr; }
+}

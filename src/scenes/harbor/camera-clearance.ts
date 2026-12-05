@@ -44,7 +44,7 @@ export function createHarborCameraProbe(scene: Scene, candidates: ReadonlySet<Ab
     updateHiddenMeshes();
   });
 
-  return (focus: Vector3, desiredEye: Vector3, geometryRevision = 0, guardBody = false): number => {
+  const probe = (focus: Vector3, desiredEye: Vector3, geometryRevision = 0, guardBody = false): number => {
     if (lastFocus.equals(focus) && lastEye.equals(desiredEye) && lastGeometryRevision === geometryRevision && lastGuardBody === guardBody) return fraction;
     lastFocus.copyFrom(focus);
     ray.origin.copyFrom(focus);
@@ -93,4 +93,11 @@ export function createHarborCameraProbe(scene: Scene, candidates: ReadonlySet<Ab
     updateHiddenMeshes();
     return fraction;
   };
+  return Object.assign(probe, {
+    restore() {
+      nextHidden.clear();
+      updateHiddenMeshes();
+      lastGeometryRevision = NaN;
+    },
+  });
 }

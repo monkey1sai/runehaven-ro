@@ -1,0 +1,1558 @@
+{
+  "candidateCommit": "a3ca00b2c69032fc74d642a51dd9d839ca597118",
+  "inventoryCandidateCommit": "6f61961b3fd261813e926d6c6234db14a0fa1858",
+  "items": {
+    "barbarian": {
+      "glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 新版雙斧於 5428 背景取得角度與動作取樣。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-barbarian-axes/trace.json",
+          "sha256": "af93f9812929ce7809e85412d40f71f2989bb486c3c9407423d0dca36c4def09"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 21,
+        "color": 8,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.blend",
+      "assetCommit": "3ca2d17146ff70422eed94fe9673a5af6abc0b5e"
+    },
+    "assassin": {
+      "glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 隔離背景鏡位；最終資產使用 babylon-v2 trace，整合版為 efda89a。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 23,
+        "color": 8,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "assetCommit": "efda89a222d6d9df1ee2c1a956c690e134e9de33"
+    },
+    "paladin": {
+      "glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 作者 5479 背景正式鏡位，以整合版提交定位同一 GLB。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-paladin-armor/game-camera.json",
+          "sha256": "dd07e00c951d43862c4a141455de8ad8bc72beaddaafcc011887bf6abb71be10"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 22,
+        "color": 8,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.blend",
+      "assetCommit": "d56a812a929ece9c4558deb96872f007e8856db9"
+    },
+    "necromancer": {
+      "glb": "e68acace119ebc2315339c178878ce47782248efda77777f4fffec4e4c3a4a8e",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 同 GLB 的上一輪背景試演分項。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-player-body-scores-6f61961.md",
+          "sha256": "d72dfe6ddb793de19b86c674dff4994824796255e28873248867da8bbc846e85"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 19,
+        "color": 7,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "assetCommit": "6f61961b3fd261813e926d6c6234db14a0fa1858"
+    },
+    "druid": {
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "glb": "b0bce962bb64f0a67563e5e96e70b96ff9b1b29c4a323bd5e2f242b31f9cdecb",
+      "reviewer": "slice_spec_review",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "capture": "獨立評審親自從官方 MCP 開有頭 Chrome；啟動與結束均讀回 4921982，模型試演程式無未提交差異。",
+      "evidence": [
+        {
+          "path": "reviewer-druid-armorer-4921982/druid-ortho-front.yml",
+          "sha256": "1b6247a5ab2d939d0e811cbc7ee5de580834ae37221e62d975b7249bc6053a77"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/druid-ortho-side.yml",
+          "sha256": "1fe1a586ed66d0ab0c5c73254306489c816a62e8adcaf72ed5b86f472b2195ab"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/druid-ortho-back.yml",
+          "sha256": "ed14fb0851f2241aba66e54519b5e5b52bfde8cdc4a0cdd9a4c3402d76eb28d9"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/druid-game-idle.yml",
+          "sha256": "c9fe1b20b8868cc63f1ce1fb33805fdefe818665c4574c41e7e8ffd49ea83b1c"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/druid-run-50.yml",
+          "sha256": "09d3d74e55368f7f4fc23954ae458da4b8b40344c8eb5f6cad62fa4416ae5255"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/druid-action-50.yml",
+          "sha256": "387b54f4cacf6e8b6bad666c7d43a872fc528840dd8292d638254240e40f869f"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/druid-hit-50.yml",
+          "sha256": "70f9263b36a563b52a82ee73c05de3b3b1254452010b00c8d31dad0abf604600"
+        }
+      ],
+      "scores": {
+        "silhouette": 21,
+        "color": 8,
+        "material": 8,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "眉鼻及臉形、髮束、葉片過短鈍；樹皮、眉眼鬍鬚、皮膚頭髮和靴皮／樹皮反光差仍扣分。綁定及動作兩欄未驗。"
+    },
+    "barbarian-primary": {
+      "glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同本體 GLB、原裝右手。Idle 0%、Run 25%、Action 46.67%。受評手別與配裝來自逐幀讀回。 與本體同版。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-barbarian-axes/trace.json",
+          "sha256": "af93f9812929ce7809e85412d40f71f2989bb486c3c9407423d0dca36c4def09"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 20,
+        "color": 8,
+        "material": null,
+        "camera": 19,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "材質、握點接觸、轉腕與命中時序尚待。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.blend",
+      "assetCommit": "3ca2d17146ff70422eed94fe9673a5af6abc0b5e"
+    },
+    "barbarian-alternate": {
+      "glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同本體 GLB、原裝右手。Idle 0%、Run 25%、Action 46.67%。受評手別與配裝來自逐幀讀回。 與本體同版。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-barbarian-axes/trace.json",
+          "sha256": "af93f9812929ce7809e85412d40f71f2989bb486c3c9407423d0dca36c4def09"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": 9,
+        "material": null,
+        "camera": 19,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "餘燼破斧專屬核准剪影未驗；材質、握點接觸、轉腕與命中時序尚待。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.blend",
+      "assetCommit": "3ca2d17146ff70422eed94fe9673a5af6abc0b5e"
+    },
+    "paladin-primary": {
+      "glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-primary-side-Action-48.png",
+          "sha256": "2e77fdd394ff834f87f6143f4793ae9529f580f9e0a68bcbd2c82dd16a280cf7"
+        },
+        {
+          "path": "shore-official-mcp-recheck/paladin-primary-launch.png",
+          "sha256": "7d0d62849a1c60775108b29c8398224fb611e5ea2a0bb090ca566754640336e0"
+        },
+        {
+          "path": "shore-official-mcp-recheck/mcp-readback.json",
+          "sha256": "a939ef997207bd3fee6ecb0a1411ec6a80eaca790571e796177a7e2960421cd0"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 23,
+        "color": 9,
+        "material": 9,
+        "camera": 20,
+        "contact": 9,
+        "parts": 10,
+        "source": 15
+      },
+      "completeMcpEvidence": true,
+      "remaining": "直刃、金護手與右手接觸清楚，劍尖比例可讀；參考刃面較淺亮，護手兩翼較重。目前護手裝飾簡化。官方 MCP 出手讀到劍刃端。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.blend",
+      "gearPart": {
+        "node": "Gear_primary",
+        "sha256": "1e2b104da11740dc7826060a9ecba9f667e9b7d1a68803d3128dd7994fc255d5"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "正式遊玩鏡位的長劍 Grip_R 出手、切換和刃端，配合同 SHA 的右正交 Action。命中屬技能幾何另驗。"
+    },
+    "paladin-alternate": {
+      "glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-alternate-side-Action-48.png",
+          "sha256": "f7be50a544812a55d9f1809397547bb438af9f5a6591739eb9375803950f14b7"
+        },
+        {
+          "path": "shore-official-mcp-recheck/paladin-swap-clears-sweep.png",
+          "sha256": "2a9387655bfdbdf58cbe4d674d36484b89fe2989f5c6101f2f56620ba80f96ce"
+        },
+        {
+          "path": "shore-official-mcp-recheck/paladin-alternate-launch.png",
+          "sha256": "9865bb591875a4f0ac8c041149789617a0a388eea7f52e9a1ee1d1a56356f6ee"
+        },
+        {
+          "path": "shore-official-mcp-recheck/mcp-readback.json",
+          "sha256": "a939ef997207bd3fee6ecb0a1411ec6a80eaca790571e796177a7e2960421cd0"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 20,
+        "color": 8,
+        "material": 9,
+        "camera": 20,
+        "contact": 9,
+        "parts": 10,
+        "source": 15
+      },
+      "completeMcpEvidence": true,
+      "remaining": "淺黃有凸棱，錘頭球狀分瓣使『雙棱』不明；光照下仍像金銀分件。先換主手清掉舊弧，再出手讀到槌頭（弧光誤差 0.000 m）。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.blend",
+      "gearPart": {
+        "node": "Gear_alternate",
+        "sha256": "fa57d6f4710160562db17fc43fd8c2617cdfd9ec0bafad6f0f3b08eb67367daf"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "切換權槌清除舊弧，正常遊玩鏡位重新出手，Grip_R 與刃端正確。命中屬技能幾何另驗。"
+    },
+    "paladin-offhand": {
+      "glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-primary-side-Action-48.png",
+          "sha256": "2e77fdd394ff834f87f6143f4793ae9529f580f9e0a68bcbd2c82dd16a280cf7"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-alternate-side-Action-48.png",
+          "sha256": "f7be50a544812a55d9f1809397547bb438af9f5a6591739eb9375803950f14b7"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-wardrobe-game-Run-25.png",
+          "sha256": "4e6d2e09aa34fa24c2f82233bdd449637b6be6c0eb8251ab129f6d86ce576e92"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-wardrobe-game-Hit-40.png",
+          "sha256": "de94c24e1e435e39988e8e6cf5a2dcc81679ac65d6858bf01281280bc61ffb69"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 16,
+        "color": 5,
+        "material": 9,
+        "camera": 16,
+        "contact": 9,
+        "parts": 9,
+        "source": 15
+      },
+      "completeMcpEvidence": true,
+      "remaining": "左前臂跟著兩把主手切換，藍底金邊可辨；原畫及條文是胸口尺度的長形燈塔盾，實體是小圓角近八角盾。凸白塊不見燈塔及海浪圖案，鏡位只讀到小型藍盾；Run/Hit 保持左側，未見脫掛。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.blend",
+      "gearPart": {
+        "node": "Gear_offhand",
+        "sha256": "1086b1c4b47376a99072a209434799b0d944afc30222c71db58d0d3dadc6139c"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "兩主手的右側影格與正常 Run/Hit 均見盾維持在左前臂。造型扣分保留。"
+    },
+    "barbarian-g14": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab"
+      },
+      "remaining": "同版角色與衣靴組合尚未取得獨立可採欄位。"
+    },
+    "barbarian-g15": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab"
+      },
+      "remaining": "同版角色與衣靴組合尚未取得獨立可採欄位。"
+    },
+    "paladin-g14": {
+      "glb": "79ef6f64c1491b4d2c4510891927952b62e2bb5118ffab422f28403dbef10a99",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-wardrobe-game-Run-25.png",
+          "sha256": "4e6d2e09aa34fa24c2f82233bdd449637b6be6c0eb8251ab129f6d86ce576e92"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-wardrobe-game-Hit-40.png",
+          "sha256": "de94c24e1e435e39988e8e6cf5a2dcc81679ac65d6858bf01281280bc61ffb69"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-vest-removed.png",
+          "sha256": "b4e33c988abe0a871266912facd86678fac65a0a8397778dd55df9eded8f57c5"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/model-stage-run.ts"
+      ],
+      "scores": {
+        "silhouette": 19,
+        "color": 7,
+        "material": 8,
+        "camera": 18,
+        "contact": 8,
+        "parts": 8,
+        "source": 15
+      },
+      "completeMcpEvidence": false,
+      "remaining": "皮衣主輪廓和下擺可從正常鏡位分辨；原畫的黃銅三扣、側交叉綁帶與背交叉帶在所取相機下不清，肩甲夾著肩緣，Run 25% 看不全右臂孔。Hit 40% 沒見衣片脫落。",
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36",
+        "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/g15-boots.glb": "ed07bc66949a4918c0b6cd72071a9bcde679ad8b3a240fec19470103974b7a11"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "正式 Run 25%、Hit 40% 和穿脫已證；缺可驗肩肘屈曲交界的同版側或後斜動態。"
+    },
+    "paladin-g15": {
+      "glb": "ed07bc66949a4918c0b6cd72071a9bcde679ad8b3a240fec19470103974b7a11",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-wardrobe-game-Run-25.png",
+          "sha256": "4e6d2e09aa34fa24c2f82233bdd449637b6be6c0eb8251ab129f6d86ce576e92"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-wardrobe-game-Hit-40.png",
+          "sha256": "de94c24e1e435e39988e8e6cf5a2dcc81679ac65d6858bf01281280bc61ffb69"
+        },
+        {
+          "path": "shore-equipment-mcp/paladin-boots-removed.png",
+          "sha256": "32d333566221b2ea84b2af0c1080a79e951734989a47b2bd405a6efab7272824"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/model-stage-run.ts"
+      ],
+      "scores": {
+        "silhouette": 20,
+        "color": 8,
+        "material": 8,
+        "camera": 19,
+        "contact": 9,
+        "parts": 8,
+        "source": 15
+      },
+      "completeMcpEvidence": false,
+      "remaining": "短筒、棕皮及青綠靴口可讀，原畫靴口是粗編繩、外扣黃銅，畫面中較接近平帶。鞋底花紋不可見，Run 25% 臨地鞋尖完整，兩靴穿脫依序消失。",
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36",
+        "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/paladin/g14-vest.glb": "79ef6f64c1491b4d2c4510891927952b62e2bb5118ffab422f28403dbef10a99"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "穿脫及正式兩個正面動作幀已證；缺同版連續屈膝或能辨支撐腳切換的側視。"
+    },
+    "assassin-g14": {
+      "glb": "fb533a468f126fd9bc4549bc25209cbf79cb9a254419881596d60e115dc12559",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-wardrobe-game-Run-25.png",
+          "sha256": "f8b15f9a6842ef5feb0f8b6683270b615897f236e22b021797fcc17a7f5a15ba"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-wardrobe-game-Hit-40.png",
+          "sha256": "9bd8d7f051cdfc2989132a090dcd260660b7ebe5466d5d2e45624c794c80587e"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-vest-removed.png",
+          "sha256": "84edafc7fdca85bed63e26c6e2372d9a2dfc6fa838a43b84182833f8d0f2feda"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/model-stage-run.ts"
+      ],
+      "scores": {
+        "silhouette": 19,
+        "color": 7,
+        "material": 8,
+        "camera": 18,
+        "contact": 9,
+        "parts": 8,
+        "source": 15
+      },
+      "completeMcpEvidence": false,
+      "remaining": "棕色主體、淺肩片與無袖輪廓可分，加衣在正常距離可辨。正面鈕扣與側交叉綁帶在所取影格微弱，沒有看到完整背帶形狀。Run/Hit 已觀察未見肩口大面積穿插。",
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2",
+        "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/g15-boots.glb": "b87999a3a08a658af23cb3aabbcdf4379de306204f8d608cc6d7471179d3ba52"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "正式 Run 25%、Hit 40% 和穿脫已證；缺可驗肩肘屈曲交界的同版側或後斜動態。"
+    },
+    "assassin-g15": {
+      "glb": "b87999a3a08a658af23cb3aabbcdf4379de306204f8d608cc6d7471179d3ba52",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-wardrobe-game-Run-25.png",
+          "sha256": "f8b15f9a6842ef5feb0f8b6683270b615897f236e22b021797fcc17a7f5a15ba"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-wardrobe-game-Hit-40.png",
+          "sha256": "9bd8d7f051cdfc2989132a090dcd260660b7ebe5466d5d2e45624c794c80587e"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-boots-removed.png",
+          "sha256": "2da0a9c2e2111a1d6838b43479b1f5ff7530611a10e96086da81dba0ef4db97a"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/model-stage-run.ts"
+      ],
+      "scores": {
+        "silhouette": 20,
+        "color": 8,
+        "material": 8,
+        "camera": 19,
+        "contact": 9,
+        "parts": 9,
+        "source": 15
+      },
+      "completeMcpEvidence": false,
+      "remaining": "雙靴硬底和青綠口可讀；原畫外側扣和粗編織紋層次減弱。縮短腳尖後 Run/Hit 與同版右側出手未見底靴穿出。鞋底的三段人字紋沒在所取正常相機看到。",
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2",
+        "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/assassin/g14-vest.glb": "fb533a468f126fd9bc4549bc25209cbf79cb9a254419881596d60e115dc12559"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "穿脫及正式兩個正面動作幀已證；作者單張右側 Action 屬輔證，仍缺同版連續屈膝或支撐腳切換側視。"
+    },
+    "millstone-beetle": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/millstone-beetle-surface/creature.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/millstone-beetle-surface/creature.blend",
+      "glb": "df574446674778a715b300473edd0a2c08a183f5d752081a3cd213275a7e25ef",
+      "remaining": "正面半開青色仍是窄縫，葉脈與材質反應尚有落差。近側三足取樣可讀，背側足與全程接地未驗。",
+      "reviewer": "slice_spec_review",
+      "captureCommit": "a3ca00b2c69032fc74d642a51dd9d839ca597118",
+      "capture": "本批 a3ca00b 的獨立評審官方 MCP 有頭 Chrome 同鏡取證，選新候選 df574446。原版的圖和分數留在上一份快照。",
+      "evidence": [
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-0-action-0.yml",
+          "sha256": "2f96133cbdfea498348e27794921de9282d0ba608d5bcd76b4b7a3419ab651dc"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-0-action-100.yml",
+          "sha256": "b2a53f33ed607fde7aa25be9229aa4bb34ecd80d5ff686f321771715e7a8b4df"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-0-action-25.yml",
+          "sha256": "db38917611e5f618274d587bd6684b81a6ade959f0e9430815ecbd74006cfc89"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-0-action-36.111111.yml",
+          "sha256": "c6ec5103ba7af3da9a7de1d6bb39d36d6906ad046b306337e8d5a90d36addfc3"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-75-action-0.yml",
+          "sha256": "c1bea65b1d3ca113601c9c2f1b9eb487d011dd738605f82ae2d2c04f95c9244c"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-75-action-100.yml",
+          "sha256": "d67a0bd7e17997d80c870e3c2aff517b57dc88d424eb9cb14a616f8ae349fceb"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-75-action-25.yml",
+          "sha256": "047895068da7974e6af380d9b259860167598f16d874e8cf21a7e1f281b5e9b9"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-75-action-36.111111.yml",
+          "sha256": "c89ca81f5aba9f54d0465cd10aaeed77c8253b7b9eac5b7f9873ab04ad4f568d"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-75-hit-50.yml",
+          "sha256": "58ef13ca78f3d4170dc84dd17bb147ba9cd284a14df9125b70569c005a94a39f"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-75-run-25.yml",
+          "sha256": "e06488c8f6a73d301df40515ddb572c2e9b7a72557abcc7dd6a97819e28e0648"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-75-run-50.yml",
+          "sha256": "f226021e0de6af399644ced6bf0f86d59d36a98ed17bb69e063d68423b4c7529"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-game-75-run-75.yml",
+          "sha256": "e22326976102928f7a10dafee3a5b95dae7626e2657abd33077b3d8eeb8e37ac"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-side-open.yml",
+          "sha256": "bd25a090c3054044c7fe711b27f8be5f5404a00872f9cb9cfa03aabc4cfd9f49"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-world-launch.yml",
+          "sha256": "5e2056dea3dfd32ea1adc23c2c2e1a04513452135cc1447ba8cb755722e2c026"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-world-replay-finish.yml",
+          "sha256": "bcc90f472788ec4e41139bac288abd8cd42dfb432db24cc313002020a00d0b72"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-world-stop.yml",
+          "sha256": "4a34dc829356f7c23943225914c978b8318ca939de90298c87e6e869ab318678"
+        },
+        {
+          "path": "reviewer-beetle-surface-a3ca00b/new-world-turn.yml",
+          "sha256": "814528cd9727a355c05cea7abf6a5984a913bfadde342e9978bdbd6319c02d9c"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 24,
+        "color": 9,
+        "material": 9,
+        "camera": 19,
+        "contact": null,
+        "parts": 9,
+        "source": 15
+      },
+      "completeMcpEvidence": null
+    },
+    "mooring-heron": {
+      "glb": "b2682feeff2f625e6750230a5b541814194403f5f81bb047e7bc7c8682c658e2",
+      "reviewer": "slice_gate",
+      "capture": "前景固定纜樁組合；畫面列同版鷺與木樁 SHA。 5428 來源工作樹由 MCP 擷取者與主控確認；歷史試演與當前程式只差角色候選、持具和技能路徑，正式場景、相機、此組固定取景與模型 SHA 相同。",
+      "evidence": [
+        {
+          "path": "visible-model-independent-review/heron-stand.yml",
+          "sha256": "d0493ad9e3cce8477d99b2ac585ad99ba5d9f5de0f3382f8ff906e2becd48a08"
+        },
+        {
+          "path": "visible-model-independent-review/heron-probe.yml",
+          "sha256": "9afd7eb639da0aee9b9971900342672ad0533af8d289f3249d7f7e9d452279e5"
+        },
+        {
+          "path": "visible-model-independent-review/heron-airborne.yml",
+          "sha256": "2b0d9a8e79ddc9663d23e247b707b0ee0022e640c2734931c4849210d7fc7a33"
+        },
+        {
+          "path": "visible-model-independent-review/heron-land.yml",
+          "sha256": "6eab66a81e1b3f649cdd9c084cc92c5f65f858328eee633267cd6198f4d5c51b"
+        },
+        {
+          "path": "visible-model-independent-review/heron-reset.yml",
+          "sha256": "f07f53499cd7f78da6b07d2ab5c23d15e63913d03251c3a0e7043e1537523c7b"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-heron-perch.json",
+        "src/scenes/harbor/model-stage-creature-placement.ts",
+        "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": 10,
+        "material": null,
+        "camera": null,
+        "contact": 9,
+        "parts": 9,
+        "source": null
+      },
+      "completeMcpEvidence": null,
+      "remaining": "落足的左右高度與入木仍有偏差，探頭頸線過彎。正式相機五態已有圖，材質光照、正側背和其餘分項待評。",
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-slack.glb": "aabdcceda5bf74ae1fe31aaa58e102fa6a64a151a5c42efb605d83d652f819f2"
+      },
+      "captureCommit": "a2905e998773eca6131aa8c2592fcf50ff8266f9"
+    },
+    "gate-armorer": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-station.glb": "119e49dd22db633f110ca04d4f8ab9ba69ce2d10ae3d368260671b5dbd4870c9"
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "glb": "f02b25cd138b37a6cc68e93d23a34207a819796791c514f080c7f416b01550ba",
+      "reviewer": "slice_spec_review",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "capture": "獨立評審親自從官方 MCP 開有頭 Chrome；啟動與結束均讀回 4921982，模型試演程式無未提交差異。",
+      "evidence": [
+        {
+          "path": "reviewer-druid-armorer-4921982/armorer-sharpen-0.yml",
+          "sha256": "10b11b09acb58913fce13cbd93a63c6c203f15a6e806a9a1d0a91b2f215463dd"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/armorer-sharpen-25.yml",
+          "sha256": "f6c30225a3dbea5a3fc1f07cf7564d5ff1ac5231683ce04f7db847e24bbed62e"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/armorer-sharpen-50.yml",
+          "sha256": "1a2d1b05d76bc21cbab81fe75f3a4afa289534c9f973292f48f8c371a224ff79"
+        },
+        {
+          "path": "reviewer-druid-armorer-4921982/armorer-sharpen-75.yml",
+          "sha256": "0943d7cb82962b41b73c6db0f2334fbf572d9945db1aed0b5ef5f75338aee6e0"
+        }
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": 9,
+        "material": 9,
+        "camera": 18,
+        "contact": 10,
+        "parts": 9,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "刀面與淺灰磨石交界及反光差仍弱。新版刀刃 31 幀接觸檢查和四張正式相機圖支持綁定接觸；比例輪廓未評。"
+    },
+    "mill-building": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/landmark-modules/watermill.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/landmark-modules/harbor-landmark-modules.blend",
+      "glb": "fe6ae3bc66bc9ec3d51488350a73203a2b180875b288fe90ceca99524bdc1ec2",
+      "remaining": "新獨立模組，沿用原材質及位置參考；已存技術證據，獨立遊戲分項留空。"
+    },
+    "mill-waterwheel": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/landmark-modules/watermill.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/landmark-modules/harbor-landmark-modules.blend",
+      "glb": "fe6ae3bc66bc9ec3d51488350a73203a2b180875b288fe90ceca99524bdc1ec2",
+      "remaining": "新獨立模組，沿用原材質及位置參考；已存技術證據，獨立遊戲分項留空。"
+    },
+    "bank-ladder": {
+      "glb": "bc7549dbd2d380e7d56b696e6f320a55cead5a5d286280144127c0510f692bfc",
+      "reviewer": "tripo_rules_review",
+      "capture": "前景固定鏡位，逐幀快照上有受評檔案 SHA。 5428 來源工作樹由 MCP 擷取者與主控確認；歷史試演與當前程式只差角色候選、持具和技能路徑，正式場景、相機、此組固定取景與模型 SHA 相同。",
+      "evidence": [
+        {
+          "path": "visible-model-independent-review/fixed-bankLadder-0.yml",
+          "sha256": "beb3fbc406fc3feaedd2f2d782cd4560beb17363cbe98c7f4bc90c5b7bcd089c"
+        },
+        {
+          "path": "visible-model-independent-review/fixed-bankLadder-1.yml",
+          "sha256": "ef67689f3afb688d34b2a9a63a51357bc98598c2c6600ec18c42f0d5f261d168"
+        },
+        {
+          "path": "visible-model-independent-review/fixed-bankLadder-2.yml",
+          "sha256": "8be6a07a79f2ab939308eb0987e755c822336af5a284a5da34d519ee584acafd"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/shore-review-shots.ts"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": null,
+        "material": null,
+        "camera": null,
+        "contact": null,
+        "parts": 10,
+        "source": null
+      },
+      "completeMcpEvidence": null,
+      "remaining": "短梯與固定鏡位未更動，保留舊同 SHA 部件辨識 10。新渡口背景可能改變材質觀察，材質欄和其餘分項須同版重驗。",
+      "captureCommit": "a2905e998773eca6131aa8c2592fcf50ff8266f9"
+    },
+    "assassin-primary": {
+      "glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-primary-front-Action-50.png",
+          "sha256": "c2dbe8325a42466cb28a03d66edec3b5ed0ac049ce81d45451649e2f934c5c6e"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-wardrobe-game-Run-25.png",
+          "sha256": "f8b15f9a6842ef5feb0f8b6683270b615897f236e22b021797fcc17a7f5a15ba"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-wardrobe-game-Hit-40.png",
+          "sha256": "9bd8d7f051cdfc2989132a090dcd260660b7ebe5466d5d2e45624c794c80587e"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 20,
+        "color": 8,
+        "material": 9,
+        "camera": 18,
+        "contact": 8,
+        "parts": 10,
+        "source": 15
+      },
+      "completeMcpEvidence": true,
+      "remaining": "相比原畫窄而長的銀刃，實際刃身厚且偏藍，寬護手略搶重點。右掌朝上張指時仍能讀出握柄，掌指縫可見。",
+      "gearPart": {
+        "node": "Gear_primary",
+        "sha256": "4ee1caf3184aee0fc043eca1cd50c32777f7290e6d84c966daf17120cab6f804"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "正交 Action 及正式 Run/Hit 均能確認右手短匕、握柄及已扣分的小縫。"
+    },
+    "assassin-alternate": {
+      "glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-alternate-front-Action-50.png",
+          "sha256": "b3b3ac786c36309a9c801321a1b6e6144622a32c7d76a803b9b63e98f5d3884d"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 19,
+        "color": 9,
+        "material": 8,
+        "camera": 17,
+        "contact": 8,
+        "parts": 10,
+        "source": 15
+      },
+      "completeMcpEvidence": false,
+      "remaining": "文字指定彎刃紅脊。實際紅色填闊三角面，內彎弱、近鏡可一眼分開，正式鏡位刃色辨識受角度影響。與主手一同握點，掌指縫可見。",
+      "gearPart": {
+        "node": "Gear_alternate",
+        "sha256": "3a2e47ddf161fdd6570f5e4a36a27ec17869eb567246188bba093a4514067ca3"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "缺同版主手二的正式鏡位。原有補圖為右正交。"
+    },
+    "assassin-offhand": {
+      "glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-primary-front-Action-50.png",
+          "sha256": "c2dbe8325a42466cb28a03d66edec3b5ed0ac049ce81d45451649e2f934c5c6e"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-alternate-front-Action-50.png",
+          "sha256": "b3b3ac786c36309a9c801321a1b6e6144622a32c7d76a803b9b63e98f5d3884d"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-wardrobe-game-Run-25.png",
+          "sha256": "f8b15f9a6842ef5feb0f8b6683270b615897f236e22b021797fcc17a7f5a15ba"
+        },
+        {
+          "path": "shore-equipment-mcp/assassin-wardrobe-game-Hit-40.png",
+          "sha256": "9bd8d7f051cdfc2989132a090dcd260660b7ebe5466d5d2e45624c794c80587e"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 20,
+        "color": 9,
+        "material": 9,
+        "camera": 18,
+        "contact": 7,
+        "parts": 10,
+        "source": 15
+      },
+      "completeMcpEvidence": false,
+      "remaining": "兩次切換都保有左側的淺銀短刃，刃比原畫寬，柄及刀根在 Action 50% 貼髖且被左手遮住，握把讀不清；正式 Run/Hit 沒掉或換到右手。",
+      "gearPart": {
+        "node": "Gear_offhand",
+        "sha256": "aa6fc13d627f30d140ea181ffa396c4f514a3ed98adfd3235add237da2840820"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "兩主手狀態均查到左側短刃。刀柄及掌根被髖和手指遮住，尚缺另一動作角度。"
+    },
+    "necromancer-primary": {
+      "glb": "e68acace119ebc2315339c178878ce47782248efda77777f4fffec4e4c3a4a8e",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/necromancer-primary-side-Action-50.png",
+          "sha256": "ebf9e0a3ca3945c1bee91829b798c32f494c544068cbe29c0035c73447348414"
+        },
+        {
+          "path": "shore-wardrobe-headless-6f61961/necromancer-action.png",
+          "sha256": "fdfcab89278bff6de05caae7ea996beb67b6e5e99792845c116ba56c4f1011d8"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 16,
+        "color": 8,
+        "material": 8,
+        "camera": 17,
+        "contact": 8,
+        "parts": 9,
+        "source": 15
+      },
+      "completeMcpEvidence": false,
+      "remaining": "原畫是張開的高骨叉，青色晶體居中；目前叉齒短，頭中央厚圓像閉起的骨球。側視青色只在最外側露出，杖柄遠離手套外緣處有窄縫。",
+      "gearPart": {
+        "node": "Gear_primary",
+        "sha256": "496aac32626c109bb6d6a9bb75546cc66c0b468b7dcf4517be5d5272e8fb065e"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "MCP 僅有右正交 Action；同 SHA 正式鏡位為 headless 輔證。"
+    },
+    "necromancer-alternate": {
+      "glb": "e68acace119ebc2315339c178878ce47782248efda77777f4fffec4e4c3a4a8e",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/necromancer-alternate-side-Action-50.png",
+          "sha256": "d64f74cf4f58feb703dcc7a7a033b02d2a2daba1e989fd3a08e502f084973f54"
+        },
+        {
+          "path": "shore-equipment-mcp/necromancer-alternate-game-Action-50.png",
+          "sha256": "a5ca266f7d87779bb60ad78ca9137940507211931bf03915b373599c0448068f"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 19,
+        "color": 8,
+        "material": 8,
+        "camera": 18,
+        "contact": 8,
+        "parts": 10,
+        "source": 15
+      },
+      "completeMcpEvidence": false,
+      "remaining": "青燈頭與短框可辨；輪廓更像硬金屬筒，籠骨不清，內外青色層次較少。法杖跟右手換裝；側視柄被右手遮住，但外緣可見窄縫。",
+      "gearPart": {
+        "node": "Gear_alternate",
+        "sha256": "58d6a195a0e94b2bf6b274a22a7d503f2f6d7a39761b734a6cc26974fb1f0a4e"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "僅同一 Action 50% 的兩視角。尚缺正式 Idle 或 Run 持二，及能確認左側握柄和跟隨時的角度。"
+    },
+    "druid-primary": {
+      "glb": "b0bce962bb64f0a67563e5e96e70b96ff9b1b29c4a323bd5e2f242b31f9cdecb",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/druid-primary-side-Action-50.png",
+          "sha256": "f5bee950ebe9e21408c650e86f6f4963dafe64e5eb0e6609fba7b081221fbf61"
+        },
+        {
+          "path": "shore-equipment-mcp/druid-primary-game-Idle-0.png",
+          "sha256": "7dd7401632877881123099c93328ac73a1f8ff828e041fce866450bd3b3b11cd"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 16,
+        "color": 8,
+        "material": 8,
+        "camera": 17,
+        "contact": 8,
+        "parts": 10,
+        "source": 15
+      },
+      "completeMcpEvidence": true,
+      "remaining": "指定 Y 枝輪廓；側 Action 與兩把正常站姿可見枝叉收成短小末端，整支近直棒；木節與綠色末梢仍可讀。手指局部遮握把，無明顯移位。",
+      "gearPart": {
+        "node": "Gear_primary",
+        "sha256": "06620926109017f7b3a7938335fb3a97be3e3e1c4c394eaa2e33e6edff799e1e"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "兩把杖的正式 Idle、各自右正交 Action、切換讀回和右手跟隨均已觀察。"
+    },
+    "druid-alternate": {
+      "glb": "b0bce962bb64f0a67563e5e96e70b96ff9b1b29c4a323bd5e2f242b31f9cdecb",
+      "reviewer": "hero_camera_model_qa",
+      "captureCommit": "4921982b4472db928e9129e2604e6493bf526216",
+      "technicalReadbackCommit": "4a2196757b6b60aec8d4d0af51e4a5854a95299c",
+      "capture": "官方 Playwright MCP 有頭隔離 Chrome；實際角色／手別或衣靴 SHA 由 asset-identity 與 verified-steps 一起鎖定。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/wearables-scoring.json",
+          "sha256": "a4b82e378784466d05e3f7b7ba6c75b004f0d745ca7edfa819d96daa83ecb3ca"
+        },
+        {
+          "path": "shore-equipment-mcp/asset-identity.json",
+          "sha256": "dfbaa50114e112ff25d237eca1da28efde3e245987397fde690f2de4248721b1"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/druid-alternate-side-Action-50.png",
+          "sha256": "f6fcaafa71a1bc63ecce39f9a744eb163f971ebf4771a8977d4da362dfdaf95e"
+        },
+        {
+          "path": "shore-equipment-mcp/druid-alternate-game-Idle-0.png",
+          "sha256": "a1b76079425ce1c579cc2d5d86e60b46117714d5a058aae001e9700480fcf43e"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 17,
+        "color": 5,
+        "material": 8,
+        "camera": 17,
+        "contact": 8,
+        "parts": 10,
+        "source": 15
+      },
+      "completeMcpEvidence": true,
+      "remaining": "指示為青黃色新葉，實際是紫色和少量暖黃的小末端，體積偏厚且遠距離讀成色頭。保留右手與兩杖相同樞軸。",
+      "gearPart": {
+        "node": "Gear_alternate",
+        "sha256": "01fc3bf9ca7c0d88dda5f76ca1963fb2f37dfdf63dd7b655c3dfd107185afe22"
+      },
+      "approvedReference": true,
+      "evidenceCompletenessBasis": "兩把杖的正式 Idle、各自右正交 Action、切換讀回和右手跟隨均已觀察。"
+    },
+    "druid-g14": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb": "b0bce962bb64f0a67563e5e96e70b96ff9b1b29c4a323bd5e2f242b31f9cdecb"
+      },
+      "remaining": "同版角色與衣靴組合尚未取得獨立可採欄位。"
+    },
+    "druid-g15": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb": "b0bce962bb64f0a67563e5e96e70b96ff9b1b29c4a323bd5e2f242b31f9cdecb"
+      },
+      "remaining": "同版角色與衣靴組合尚未取得獨立可採欄位。"
+    },
+    "necromancer-g14": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb": "e68acace119ebc2315339c178878ce47782248efda77777f4fffec4e4c3a4a8e"
+      },
+      "remaining": "同版角色與衣靴組合尚未取得獨立可採欄位。"
+    },
+    "necromancer-g15": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/tripo-heroes/necromancer/necromancer.glb": "e68acace119ebc2315339c178878ce47782248efda77777f4fffec4e4c3a4a8e"
+      },
+      "remaining": "同版角色與衣靴組合尚未取得獨立可採欄位。"
+    },
+    "city-gate": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/landmark-modules/city-gate.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/landmark-modules/harbor-landmark-modules.blend",
+      "glb": "309015b7994f0cd510afdd0a1020337c1af1de9e17bfc9372613e75710d38f7d",
+      "remaining": "新獨立模組，沿用原材質及位置參考；已存技術證據，獨立遊戲分項留空。"
+    },
+    "ferry-boat": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/landmark-modules/ferry-landing.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/landmark-modules/harbor-landmark-modules.blend",
+      "glb": "503cc0407df48e68add8b5e3087be257e695a5036c29ca4ef90ea7ca5b3c3f46",
+      "remaining": "新獨立模組，沿用原材質及位置參考；已存技術證據，獨立遊戲分項留空。"
+    },
+    "shore-terrain": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.blend",
+      "glb": "04a87c02cefdfc0016f56f67c4688a15671a17bfe6976b297c3a5398ef2f610d",
+      "remaining": "新河谷遠景與水面；以新 SHA 重驗正式鏡位，舊總覽不計分。"
+    },
+    "shore-water": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.blend",
+      "glb": "04a87c02cefdfc0016f56f67c4688a15671a17bfe6976b297c3a5398ef2f610d",
+      "remaining": "新河谷遠景與水面；以新 SHA 重驗正式鏡位，舊總覽不計分。"
+    },
+    "briar-band-tier-1": {
+      "glb": "3ae03811a44d7c89417d577963e74a7dcc9d1a7b54e61c455c1de0000ff0b8b5",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "評審用 5487 的本機 DEV 試戴、官方 Playwright MCP 與已落盤圖；最終傳輸逾時。所見 9cddddee 佩戴證據只作對照。a3 的 5428 有同 GLB 單獨載入的前側畫面。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/ring-tryon/ring-scoring.json",
+          "sha256": "2d4e5dfe229590d72679d957eee31741c885a59b05fccf1670c7c4f8f04a1175"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-tryon/README.md",
+          "sha256": "8ee697da0d80ea2b13d5b5dbe33da81363dee8e6e6d9303e90587c3b1b723077"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-tryon/tier-1-game.png",
+          "sha256": "119fa68e0fdf4474ae19fb01a8a6c03ae9a544ea0875adb01ba6c310eb190c2f"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-tryon/tier-1-left-idle.png",
+          "sha256": "bf4bde75f1ef42a0fbc75e99f6d379c495a692ec15c32158e62696baee958d30"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-isolated-front.png",
+          "sha256": "42d1e059117f5cedbc2ef33274579d7b407fca9bac157e1daf5a48735da1de28"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-isolated-side.png",
+          "sha256": "ee962c7f169a78b40e4c1e0b9d5882fa3a5f1e3f0ea63813495e957047323514"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 22,
+        "color": 9,
+        "material": 9,
+        "camera": null,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "approvedReference": true,
+      "completeMcpEvidence": false,
+      "remaining": "本批 e6d27d2c 上的選階、佩戴、卸除、正常鏡位及手部跟隨尚待。沿用四個與持用角色無關的 55/60 欄位。"
+    },
+    "briar-band-tier-2": {
+      "glb": "3ae03811a44d7c89417d577963e74a7dcc9d1a7b54e61c455c1de0000ff0b8b5",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "評審用 5487 的本機 DEV 試戴、官方 Playwright MCP 與已落盤圖；最終傳輸逾時。所見 9cddddee 佩戴證據只作對照。a3 的 5428 有同 GLB 單獨載入的前側畫面。",
+      "evidence": [
+        {
+          "path": "shore-equipment-mcp/ring-tryon/ring-scoring.json",
+          "sha256": "2d4e5dfe229590d72679d957eee31741c885a59b05fccf1670c7c4f8f04a1175"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-tryon/README.md",
+          "sha256": "8ee697da0d80ea2b13d5b5dbe33da81363dee8e6e6d9303e90587c3b1b723077"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-tryon/tier-2-left-idle.png",
+          "sha256": "bf4bde75f1ef42a0fbc75e99f6d379c495a692ec15c32158e62696baee958d30"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-tryon/tier-2-left-action.png",
+          "sha256": "b89cf21835ecb44524f4375268bbb455de1a77cca2e0532dd82f53837f00a2aa"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-tryon/tier-2-game-action.png",
+          "sha256": "9089999ba7b0e61dcd9d4ccf1540fcf5a9d31e312d8ef682319dd1316db85c5a"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-tryon/removed-left-idle.png",
+          "sha256": "2eb6b956cd9a65bfafe0fc7003ab3f54897336444896f81b5bdad84abbf4d368"
+        },
+        {
+          "path": "shore-equipment-mcp/verified-steps.json",
+          "sha256": "0aff4a74d395ef0a1c73fec069d16a0bab3d3adc998eaf30ba1dd7cd8983b0eb"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-isolated-front.png",
+          "sha256": "42d1e059117f5cedbc2ef33274579d7b407fca9bac157e1daf5a48735da1de28"
+        },
+        {
+          "path": "shore-equipment-mcp/ring-isolated-side.png",
+          "sha256": "ee962c7f169a78b40e4c1e0b9d5882fa3a5f1e3f0ea63813495e957047323514"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 22,
+        "color": 9,
+        "material": 9,
+        "camera": null,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "approvedReference": true,
+      "completeMcpEvidence": false,
+      "remaining": "本批 e6d27d2c 上的選階、佩戴、卸除、正常鏡位及手部跟隨尚待。沿用四個與持用角色無關的 55/60 欄位。"
+    }
+  },
+  "captureLimit": "此快照固定 a3ca00b，而非較晚的開發分支。既有項目只沿用相同模型及對應場景；a3ca00b 以前的差異限有關武器預設、候選標籤及武器切換清除效果的分支。納入 4921982 至 4a21967 的新評分，兩者到 a3ca00b 的模型試演程式檔相同。獨立報告不代表所有必要 MCP 動態已完成。",
+  "excludedEvidence": {
+    "differentWeaponHost": [
+      {
+        "id": "barbarian-primary",
+        "reportedBodySha256": "9cddddeef23f0fd3881d86ab376deca6fa0978edd642cb24e5a016fdb1f91a3e",
+        "selectedBodySha256": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab"
+      },
+      {
+        "id": "barbarian-alternate",
+        "reportedBodySha256": "9cddddeef23f0fd3881d86ab376deca6fa0978edd642cb24e5a016fdb1f91a3e",
+        "selectedBodySha256": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab"
+      }
+    ],
+    "pending": "新版盾、杖、外套仍在獨立製作，不選入。現有六技能無本組獨立分項；指環兩階只帶入純物件與來源欄，所選 e6 的佩戴證據待驗。"
+  }
+}

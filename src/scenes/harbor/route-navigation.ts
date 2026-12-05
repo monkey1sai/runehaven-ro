@@ -1,4 +1,4 @@
-import { DUMMY_CLEARANCE, moveOnGround, type GroundPoint } from './movement';
+import { DUMMY_CLEARANCE, MOVE_SPEED, moveOnGround, type GroundPoint } from './movement';
 
 const EPSILON = 1e-8;
 const YARD_EDGE = 5.68;
@@ -109,6 +109,21 @@ export function harborRouteStep(from: GroundPoint, delta: GroundPoint): GroundPo
     remaining = { x: contact.tangent.x * slide, z: contact.tangent.z * slide };
   }
   return point;
+}
+
+export function stepHarborLocomotion(position: GroundPoint, rotation: { y: number }, dx: number, dz: number, step: number): boolean {
+  const distance = Math.hypot(dx, dz);
+  if (distance < 0.03) return false;
+  const fraction = Math.min(1, step * MOVE_SPEED / distance);
+  const next = harborRouteStep(position, { x: dx * fraction, z: dz * fraction });
+  const moveX = next.x - position.x;
+  const moveZ = next.z - position.z;
+  if (Math.hypot(moveX, moveZ) <= 0.0001) return false;
+  const turn = Math.atan2(moveX, moveZ) - rotation.y;
+  rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, step * 15);
+  position.x = next.x;
+  position.z = next.z;
+  return true;
 }
 
 function adjacentGround(pick: GroundPoint, from: GroundPoint): GroundPoint {

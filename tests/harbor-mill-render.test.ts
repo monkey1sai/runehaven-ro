@@ -4,7 +4,8 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import { Scene } from '@babylonjs/core/scene';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { loadMillEffects } from '../src/scenes/harbor/mill-effects';
+import { pagesMillEffects } from '../src/data/world/harbor-mill-effects';
+import { loadMillEffects, millEffectCue } from '../src/scenes/harbor/mill-effects';
 
 vi.mock('../src/data/world/harbor-mill-effects', async importOriginal => {
   const { harborMillEffects, pagesMillEffects } = await importOriginal<typeof import('../src/data/world/harbor-mill-effects')>();
@@ -27,6 +28,67 @@ describe('Harbor mill effects', () => {
     scene = new Scene(engine);
   });
   afterEach(() => engine.dispose());
+
+  it('loads only the selected inspection geometry and holds a real launch or hit cue', async () => {
+    for (const [job, windupMs] of [
+      ['barbarian', 480], ['paladin', 480], ['assassin', 480], ['necromancer', 920], ['druid', 920],
+    ] as const) {
+      const { id, launchMs } = millEffectCue(job, windupMs);
+      const bytes = new Uint8Array(readFileSync('public' + pagesMillEffects[id].url));
+      const visual = await loadMillEffects(scene, { id, bytes });
+      const attack = effect(id);
+      const from = { x: 0, z: 0 }, target = { x: 0, z: 3 };
+      expect(effect('ring')).toBeNull();
+      expect(effect('warning')).toBeNull();
+      visual.strike(job, from, target, windupMs);
+      visual.update(launchMs - 1);
+      expect(attack.isEnabled()).toBe(false);
+      visual.update(25);
+      expect(attack.isEnabled()).toBe(true);
+      visual.update(windupMs - launchMs - 24);
+      expect(attack.isEnabled()).toBe(true);
+      visual.dispose();
+    }
+    const id = 'warning';
+    const bytes = new Uint8Array(readFileSync('public' + pagesMillEffects[id].url));
+    const visual = await loadMillEffects(scene, { id, bytes });
+    visual.showWarning({ x: 2, z: 3 }, 2.1);
+    expect(effect(id).position.asArray()).toEqual([2, 0.018, 3]);
+    expect(effect('ring')).toBeNull();
+    visual.dispose();
+    await expect(loadMillEffects(scene, { id: 'axe', bytes })).rejects.toThrow('FX_Axe_Sweep');
+  });
+
+  it('measures a real mesh against the event origin and can compare a right-grip staging correction', async () => {
+    const aimed = { x: 1, z: 4 };
+    const shoulder = { x: 0, z: 1 };
+    const grip = new Vector3(0.7, 1.43, 1.8);
+    for (const [job, id, windup] of [['paladin', 'holyStrike', 480], ['necromancer', 'spear', 920]] as const) {
+      const { launchMs } = millEffectCue(job, windup);
+      const bytes = new Uint8Array(readFileSync('public' + pagesMillEffects[id].url));
+      const visual = await loadMillEffects(scene, { id, bytes });
+      visual.strike(job, shoulder, aimed, windup);
+      visual.update(launchMs + 24);
+      const original = visual.inspectGrip(grip, false);
+      const shifted = visual.inspectGrip(grip, true);
+      expect(original.eventOrigin.x).toBe(shoulder.x);
+      expect(original.eventOrigin.z).toBe(shoulder.z);
+      expect(Vector3.Distance(grip, shifted.renderedOrigin)).toBeLessThan(Vector3.Distance(grip, original.renderedOrigin));
+      if (job === 'paladin') {
+        expect(Vector3.Distance(grip, shifted.renderedOrigin)).toBeLessThan(1e-5);
+        expect(Vector3.Distance(original.renderedTip, shifted.renderedTip)).toBeLessThan(1e-5);
+        visual.strike(job, shoulder, aimed, windup);
+        visual.update(windup);
+        const replayed = visual.inspectGrip(grip, false);
+        expect(Vector3.Distance(replayed.renderedTip, replayed.eventTarget)).toBeLessThan(1e-5);
+      } else {
+        visual.update(windup - launchMs - 24);
+        const landed = visual.inspectGrip(grip, true);
+        expect(Vector3.Distance(landed.renderedTip, landed.eventTarget)).toBeLessThan(1e-5);
+      }
+      visual.dispose();
+    }
+  });
 
   it('loads the Pages combat effects and supports equipped characters without a ring mesh', async () => {
     vi.stubEnv('MODE', 'pages');

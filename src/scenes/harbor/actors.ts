@@ -9,6 +9,7 @@ import type { HarborCharacter, HarborGear, HarborJob } from './character-profile
 import { createMillEncounter, millPatrolStart, type HarborBattleView } from './mill-encounter';
 import { loadMillEffects } from './mill-effects';
 import { MILL_COMBAT } from './mill-combat';
+import { hasWeaponSweep, meleeActionSpeed, weaponSweepSampler } from './mill-weapon-sweep';
 import { MOVE_SPEED, type GroundPoint } from './movement';
 import { harborClickPath, harborRouteStep } from './route-navigation';
 
@@ -57,6 +58,7 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
   let basicWinding = false;
   let companionPath: GroundPoint[] = [];
   const library = new Map<HarborJob, Promise<HarborModel>>();
+  const weaponSamplers = new WeakMap<HarborModel, ReturnType<typeof weaponSweepSampler>>();
 
   function rest() {
     cancelMovement();
@@ -127,12 +129,18 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
           cancelBasic();
           casting = true;
           faceEnemy();
-          current?.act('Action');
-          effects.strike(job, player.position, enemyMount.position, event.windupMs);
+          current?.act('Action', hasWeaponSweep(job) ? meleeActionSpeed(job, event.windupMs) : 1);
+          let readWeapon;
+          if (current && hasWeaponSweep(job)) {
+            readWeapon = weaponSamplers.get(current) ?? weaponSweepSampler(current.root, job);
+            weaponSamplers.set(current, readWeapon);
+          }
+          effects.strike(job, player.position, enemyMount.position, event.windupMs, readWeapon);
           if (MILL_ATTACKS[job].ranged) soundEngine.playCastStart();
           break;
         case 'player-hit':
           casting = false;
+          effects.landStrike(enemyMount.position);
           if (job === 'necromancer') {
             companionMount.rotation.y = Math.atan2(enemyMount.position.x - companionMount.position.x, enemyMount.position.z - companionMount.position.z);
             // The skeleton's authored swing reaches its target at frame 14, starting at frame 1 at 30 fps.
@@ -256,6 +264,10 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
     const from = companionMount.position;
     const yaw = player.rotation.y;
     const attacking = battle.phase === 'fighting';
+    const facingEnemy = attacking && companion.playingAction;
+    if (facingEnemy) {
+      companionMount.rotation.y = Math.atan2(enemyMount.position.x - from.x, enemyMount.position.z - from.z);
+    }
     const x = attacking ? enemyMount.position.x - 0.78 : player.position.x - 0.7 * Math.cos(yaw) - 0.95 * Math.sin(yaw);
     const z = attacking ? enemyMount.position.z - 0.65 : player.position.z + 0.7 * Math.sin(yaw) - 0.95 * Math.cos(yaw);
     companionPlanIn -= seconds;
@@ -271,7 +283,7 @@ export async function createHarborActors(scene: Scene, player: TransformNode, sh
     if (gap < 0.06) { companionPath.shift(); return; }
     const step = Math.min(1, (MOVE_SPEED + 1.2) * seconds / gap);
     const to = harborRouteStep(from, { x: dx * step, z: dz * step });
-    companionMount.rotation.y = Math.atan2(dx, dz);
+    if (!facingEnemy) companionMount.rotation.y = Math.atan2(dx, dz);
     companion.move(Math.hypot(to.x - from.x, to.z - from.z) > 0.001);
     from.set(to.x, 0, to.z);
   }

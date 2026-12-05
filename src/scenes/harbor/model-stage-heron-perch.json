@@ -1,0 +1,14 @@
+{
+  "asset": "shore-mooring-slack",
+  "cap": [0.94, 1.331, 0],
+  "birdLocalContact": [-0.015, 0.007, 0.185],
+  "relativeHeading": 3.141592653589793,
+  "cameraHeadingDegrees": -24,
+  "actionFrames": {
+    "stand": 1,
+    "probe": 15,
+    "airborne": 29,
+    "land": 35,
+    "reset": 46
+  }
+}

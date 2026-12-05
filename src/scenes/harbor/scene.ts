@@ -18,11 +18,22 @@ import { soundEngine } from '../../audio/roSoundEngine';
 import { harborAssets } from '../../data/world/harbor-assets';
 import { gateSideView, harborCameraX, harborFieldOfView, harborView, millOpeningOrbit } from './framing';
 import { createHarborCameraProbe } from './camera-clearance';
-import { HarborMovementClock, MOVE_SPEED, type GroundPoint } from './movement';
-import { harborClickPath, harborRouteStep, routeLocation } from './route-navigation';
+import { HarborMovementClock, type GroundPoint } from './movement';
+import { harborClickPath, routeLocation, stepHarborLocomotion } from './route-navigation';
 import { createHarborActors, fittingRoom, type HarborActors } from './actors';
 
 type HarborState = { mode: 'loading' | 'ready' | 'selected' | 'moving' | 'error'; location?: ReturnType<typeof routeLocation>; message?: string };
+
+export type HarborInspection = (view: {
+  scene: Scene;
+  bridgeReviewProof?: string;
+  camera: FreeCamera;
+  shadows: ShadowGenerator;
+  aim: (target: Vector3) => void;
+  follow: (point: GroundPoint, seconds: number, reset: boolean) => void;
+  showScenery: (visible: boolean) => void;
+  updateLandmarkOccluders: (meshes: readonly AbstractMesh[]) => void;
+}) => () => void;
 
 const MOVE_KEYS = new Set(['KeyW', 'KeyA', 'KeyS', 'KeyD']);
 const CLICKABLE_SOLIDS = ['Quay_Stonework', 'Gate_Lanterns', 'Quay_Supplies', 'Rail_', 'Tree_Blocker', 'Gate_Stonework'];
@@ -31,6 +42,7 @@ export async function startHarbor(
   canvas: HTMLCanvasElement,
   onState: (state: HarborState) => void,
   onReady: (controls: HarborActors) => void,
+  inspect?: HarborInspection,
 ): Promise<() => void> {
   onState({ mode: 'loading' });
   const listeners = new AbortController();
@@ -114,7 +126,13 @@ export async function startHarbor(
       }
       return model;
     };
-    const landscape = [...stage.value.meshes, ...road.value.meshes, ...landmarks.value.meshes];
+    const riverRoad = attachModel('river road', road.value.meshes);
+    riverRoad.rotation.y = Math.PI;
+    const bridgeReview = import.meta.env.DEV && import.meta.env.MODE === 'bridge-review'
+      && new URLSearchParams(window.location.search).get('bridgeWood') === 'painted'
+      ? await (await import('./bridge-review')).mountBridgeReview(scene, road.value, riverRoad)
+      : undefined;
+    const landscape = [...stage.value.meshes, ...(bridgeReview?.meshes ?? road.value.meshes), ...landmarks.value.meshes];
     const ground = new Set(landscape.filter(mesh => mesh.name.startsWith('Ground') || mesh.name.startsWith('Road_')));
     const walkTargets = new Set(landscape.filter(mesh =>
       ground.has(mesh) || CLICKABLE_SOLIDS.some(name => mesh.name.startsWith(name)),
@@ -144,8 +162,8 @@ export async function startHarbor(
     }
     const skyDome = attachModel('harbor dawn', sky.value.meshes);
     skyDome.rotation.y = Math.PI;
-    attachModel('river road', road.value.meshes).rotation.y = Math.PI;
-    attachModel('river landmarks', landmarks.value.meshes).rotation.y = Math.PI;
+    const riverLandmarks = attachModel('river landmarks', landmarks.value.meshes);
+    riverLandmarks.rotation.y = Math.PI;
     const courtyard = attachModel('harbor courtyard', stage.value.meshes);
     // The playable riverbanks replace the old horizon-only hills. Moor the cutter clear of the new bridge.
     scene.getNodeByName('Harbor_Headlands')?.setEnabled(false);
@@ -166,6 +184,75 @@ export async function startHarbor(
     }
     await shadows.forceCompilationAsync();
     await scene.whenReadyAsync();
+
+    const look = Vector3.Zero();
+    const torso = Vector3.Zero();
+    const desiredEye = Vector3.Zero();
+    const recoveringEye = Vector3.Zero();
+    const cameraSolids = new Set(landscape.filter(mesh => mesh.getTotalVertices() > 0 && (
+      landmarks.value.meshes.includes(mesh) || /^(Tree_Blocker|Shore_(AshGrove|East|West)|Rail_|Gate_Lanterns|Quay_Stonework|Harbor_Banners)/.test(mesh.name)
+    )));
+    const probe = createHarborCameraProbe(scene, cameraSolids);
+    let cameraArm = 1;
+    const sunOrigin = sun.position.clone();
+    function follow(position: GroundPoint, viewYaw: number, zoom: number, frameSeconds: number, wheelRevision: number) {
+      const { x, z } = position;
+      const travel = Math.min(1, Math.max(0, (z + 0.2) / 6));
+      const anchorX = harborCameraX(x, z, horizontalSlope);
+      const orbit = Math.min(1, Math.abs(Math.sin(viewYaw / 2)) * 3 + Math.abs(1 - zoom) * 4);
+      const support = Math.max(travel, orbit);
+      look.set(anchorX + (x - anchorX) * support, harborView.targetHeight,
+        harborView.targetZ + (z - harborView.targetZ) * support);
+      const overhead = gateSideView(z, viewYaw);
+      const distance = (harborView.targetZ - harborView.z) * zoom * (1 - overhead) + 0.95 * overhead;
+      const height = (harborView.height - look.y + travel * 0.75) * zoom * (1 - overhead) + 6.5 * overhead;
+      desiredEye.set(look.x - Math.sin(viewYaw) * distance,
+        look.y + height, look.z - Math.cos(viewYaw) * distance);
+      torso.set(x, 1.16, z);
+      const recoveringArm = Math.min(1, cameraArm + frameSeconds * 1.8);
+      Vector3.LerpToRef(torso, desiredEye, recoveringArm, recoveringEye);
+      cameraArm = recoveringArm * probe(torso, recoveringEye, wheelRevision, z > 0.5 && z < 11.5);
+      Vector3.LerpToRef(torso, desiredEye, cameraArm, camera.position);
+      Vector3.LerpToRef(torso, look, cameraArm, look);
+    }
+
+    if (import.meta.env.DEV && inspect) {
+      let landmarkOccluders: readonly AbstractMesh[] = [];
+      const updateInspection = inspect({
+        scene, camera, shadows, bridgeReviewProof: bridgeReview?.proof,
+        aim(target) {
+          probe.restore();
+          camera.setTarget(target);
+          skyDome.position.set(camera.position.x, 0, camera.position.z);
+          sun.position.set(sunOrigin.x + target.x, sunOrigin.y, sunOrigin.z + target.z);
+          shadowMap?.resetRefreshCounter();
+        },
+        follow(point, seconds, reset) {
+          if (reset) cameraArm = 1;
+          follow(point, 0, 1, seconds, 0);
+          camera.setTarget(look);
+          skyDome.position.set(camera.position.x, 0, camera.position.z);
+          sun.position.set(sunOrigin.x + point.x, sunOrigin.y, sunOrigin.z + point.z);
+          shadowMap?.resetRefreshCounter();
+        },
+        showScenery(visible) {
+          for (const root of [courtyard, riverRoad, riverLandmarks, skyDome, trainingDummy]) root.setEnabled(visible);
+        },
+        updateLandmarkOccluders(meshes) {
+          for (const mesh of landmarkOccluders) cameraSolids.delete(mesh);
+          landmarkOccluders = meshes;
+          for (const mesh of meshes) cameraSolids.add(mesh);
+          probe.restore();
+        },
+      });
+      onState({ mode: 'ready' });
+      renderer.runRenderLoop(() => {
+        if (document.hidden) return;
+        updateInspection();
+        scene.render();
+      });
+      return dispose;
+    }
 
     let selected = false;
     let reaction = 0;
@@ -387,23 +474,8 @@ export async function startHarbor(
       const viewYaw = yaw + combatOrbit;
       const dx = destination ? destination.x - position.x : right * Math.cos(viewYaw) + forward * Math.sin(viewYaw);
       const dz = destination ? destination.z - position.z : forward * Math.cos(viewYaw) - right * Math.sin(viewYaw);
-      const distance = Math.hypot(dx, dz);
-      if (destination && distance < 0.03) waypoint++;
-      walking = false;
-      if (distance >= 0.03) {
-        const fraction = Math.min(1, step * MOVE_SPEED / distance);
-        const next = harborRouteStep(position, { x: dx * fraction, z: dz * fraction });
-        const moveX = next.x - position.x;
-        const moveZ = next.z - position.z;
-        walking = Math.hypot(moveX, moveZ) > 0.0001;
-        if (walking) {
-          const angle = Math.atan2(moveX, moveZ);
-          const turn = angle - player.rotation.y;
-          player.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, step * 15);
-          position.x = next.x;
-          position.z = next.z;
-        }
-      }
+      if (destination && Math.hypot(dx, dz) < 0.03) waypoint++;
+      walking = stepHarborLocomotion(position, player.rotation, dx, dz, step);
       const oldTilt = trainingDummy.rotation.x;
       reaction = Math.max(0, reaction - step);
       trainingDummy.rotation.x = Math.sin((0.46 - reaction) * 34) * reaction * 0.28;
@@ -411,16 +483,6 @@ export async function startHarbor(
       actors.step(step);
     }
 
-    const look = Vector3.Zero();
-    const torso = Vector3.Zero();
-    const desiredEye = Vector3.Zero();
-    const recoveringEye = Vector3.Zero();
-    const cameraSolids = new Set(landscape.filter(mesh => mesh.getTotalVertices() > 0 && (
-      landmarks.value.meshes.includes(mesh) || /^(Tree_Blocker|Shore_(AshGrove|East|West)|Rail_|Gate_Lanterns|Quay_Stonework|Harbor_Banners)/.test(mesh.name)
-    )));
-    const probe = createHarborCameraProbe(scene, cameraSolids);
-    let cameraArm = 1;
-    const sunOrigin = sun.position.clone();
     const wheelPosition = wheel.computeWorldMatrix(true).getTranslation();
     let wheelRevision = 0;
     let lastAnimatedShadow = 0;
@@ -436,22 +498,10 @@ export async function startHarbor(
       resumeFrame = false;
       updateMotion();
       const { x, z } = player.position;
-      const travel = Math.min(1, Math.max(0, (z + 0.2) / 6));
       const now = performance.now();
       const frameSeconds = Math.min(0.1, (now - lastWheelFrame) / 1000);
       combatOrbit += (desiredOrbit - combatOrbit) * (1 - Math.exp(-6 * frameSeconds));
       const viewYaw = yaw + combatOrbit;
-      const anchorX = harborCameraX(x, z, horizontalSlope);
-      const orbit = Math.min(1, Math.abs(Math.sin(viewYaw / 2)) * 3 + Math.abs(1 - zoom) * 4);
-      const follow = Math.max(travel, orbit);
-      look.set(anchorX + (x - anchorX) * follow, harborView.targetHeight,
-        harborView.targetZ + (z - harborView.targetZ) * follow);
-      const overhead = gateSideView(z, viewYaw);
-      const distance = (harborView.targetZ - harborView.z) * zoom * (1 - overhead) + 0.95 * overhead;
-      const height = (harborView.height - look.y + travel * 0.75) * zoom * (1 - overhead) + 6.5 * overhead;
-      desiredEye.set(look.x - Math.sin(viewYaw) * distance,
-        look.y + height, look.z - Math.cos(viewYaw) * distance);
-      torso.set(x, 1.16, z);
       actors.update(Math.min(0.5, (now - lastWheelFrame) / 1000), walking);
       const nearWheel = Math.hypot(x - wheelPosition.x, z - wheelPosition.z) < 17;
       wheel.rotate(Axis.X, frameSeconds * 0.52);
@@ -462,11 +512,7 @@ export async function startHarbor(
         camera.position.set(fittingRoom.x + 0.12, 1.22, fittingRoom.z - 3.85);
         probe(look, camera.position);
       } else {
-        const recoveringArm = Math.min(1, cameraArm + frameSeconds * 1.8);
-        Vector3.LerpToRef(torso, desiredEye, recoveringArm, recoveringEye);
-        cameraArm = recoveringArm * probe(torso, recoveringEye, wheelRevision, z > 0.5 && z < 11.5);
-        Vector3.LerpToRef(torso, desiredEye, cameraArm, camera.position);
-        Vector3.LerpToRef(torso, look, cameraArm, look);
+        follow(player.position, viewYaw, zoom, frameSeconds, wheelRevision);
       }
       camera.setTarget(look);
       skyDome.position.set(camera.position.x, 0, camera.position.z);

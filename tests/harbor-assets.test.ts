@@ -55,6 +55,13 @@ function checkSource(asset: HarborAsset, document: GlbDocument) {
 }
 
 describe('harbor asset provenance', () => {
+  it.each(['paladin', 'assassin', 'necromancer', 'druid'] as const)('loads the Blender-reviewed %s export at the normal game entry', job => {
+    const { url, source } = harborHeroes[job];
+    expect(url).toBe(`/assets/world/harbor/heroes/${job}-tripo.glb`);
+    const authoringExport = source.blend.replace(/\.blend$/, '.glb');
+    expect(readFileSync(resolve('public', '.' + url)).equals(readFileSync(authoringExport))).toBe(true);
+  });
+
   it('preserves the one-second barbarian axe swing used by mill combat', () => {
     const { document } = readGlb(harborHeroes.barbarian.url);
     const swing = document.animations!.find(clip => clip.name === 'Action')!;

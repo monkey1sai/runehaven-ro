@@ -1,0 +1,124 @@
+.continent-journal-toggle,
+.continent-journal-prompt,
+.continent-journal button {
+  min-block-size: 44px;
+  padding: 6px 12px;
+  border: 1px solid #6b806a;
+  border-radius: 6px;
+  background: #243d35;
+  color: #fff0ce;
+  font: inherit;
+  cursor: pointer;
+}
+
+.continent-journal-toggle {
+  min-inline-size: 44px;
+  padding-inline: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.continent-journal-toggle:disabled { opacity: .55; cursor: default; }
+
+.continent-journal-prompt {
+  position: absolute;
+  z-index: 3;
+  inset: min(104px, 25%) auto auto 50%;
+  transform: translateX(-50%);
+  max-inline-size: calc(100% - 24px);
+  background: #24352e;
+  border-color: #c2a976;
+  font-size: 14px;
+}
+
+.continent-journal-prompt[hidden] { display: none; }
+
+.continent-road-markers {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.continent-road-markers span {
+  position: absolute;
+  inset: 0 auto auto 0;
+  padding: 4px 7px;
+  color: #fff0c4;
+  background: #27382eeb;
+  border: 1px solid #c6a96c;
+  border-radius: 5px;
+  font: 600 12px/1.25 system-ui, sans-serif;
+  white-space: nowrap;
+}
+
+.continent-road-markers span::after {
+  content: '';
+  position: absolute;
+  inset: 100% auto auto calc(50% - 4px);
+  border: 4px solid transparent;
+  border-block-start-color: #c6a96c;
+}
+
+.continent-road-markers .completed {
+  color: #cff8df;
+  border-color: #7bb491;
+}
+
+.continent-journal {
+  width: min(34rem, calc(100% - 24px));
+  max-block-size: min(80dvh, 38rem);
+  box-sizing: border-box;
+  padding: clamp(12px, 4vw, 24px);
+  overflow: auto;
+  border: 1px solid #a88f63;
+  border-radius: 12px;
+  background: #162a26;
+  color: #efe6d2;
+  font: 15px/1.55 system-ui, sans-serif;
+  overscroll-behavior: contain;
+}
+
+.continent-journal::backdrop { background: #081411a3; }
+
+.continent-journal header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.continent-journal :is(h2, h3, p) { margin: 0; }
+.continent-journal h2 { color: #ffe0a0; font-size: 1.2rem; }
+.continent-journal h3 { font-size: 1.05rem; }
+
+.continent-journal nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.continent-journal nav button { padding-inline: 4px; font-size: 13px; }
+.continent-journal nav [aria-pressed='true'] { color: #211e17; background: #edcf93; border-color: #ffe0a0; }
+
+.continent-journal article {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 14px;
+  padding-block-start: 14px;
+  border-block-start: 1px solid #4e675a;
+}
+
+.continent-journal [data-journal-contact] { font-size: 13px; color: #ddc393; }
+.continent-journal [data-journal-task] { color: #b7e3d2; }
+.continent-journal [data-journal-actions] { display: flex; flex-wrap: wrap; gap: 8px; }
+.continent-journal [role='status'] { color: #ffd293; }
+.continent-journal [role='status']:empty { display: none; }
+
+.continent-journal button:focus-visible,
+.continent-journal-toggle:focus-visible,
+.continent-journal-prompt:focus-visible {
+  outline: 2px solid #ffdda1;
+  outline-offset: 2px;
+}

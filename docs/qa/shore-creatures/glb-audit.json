@@ -1,0 +1,254 @@
+{
+  "MillstoneBeetle": {
+    "file": "assets_raw/world/harbor/pilot/millstone-beetle/creature.glb",
+    "sha256": "6ae4dc08aea582e4bfdf493739ab5790bd5a4d28b83c7914e27ab128209a88cd",
+    "joints": 26,
+    "clips": [
+      "Action",
+      "Hit",
+      "Idle",
+      "Run"
+    ],
+    "motion": {
+      "Run": {
+        "hip_1_L": 0.26992,
+        "hip_2_L": 0.26992,
+        "hip_3_L": 0.26992,
+        "hip_1_R": 0.26992,
+        "hip_2_R": 0.26992,
+        "hip_3_R": 0.26992
+      },
+      "Action": {
+        "shell_L": 0.24881,
+        "shell_R": 0.24881,
+        "wing_L": 0.20519,
+        "wing_R": 0.20519
+      },
+      "shellPoses": {
+        "closed": {
+          "L": {
+            "rotationDelta": 0.0,
+            "wingScale": 0.12
+          },
+          "R": {
+            "rotationDelta": 0.0,
+            "wingScale": 0.12
+          }
+        },
+        "halfOpen": {
+          "L": {
+            "rotationDelta": 0.11906,
+            "wingScale": 0.89
+          },
+          "R": {
+            "rotationDelta": 0.11906,
+            "wingScale": 0.89
+          }
+        },
+        "open": {
+          "L": {
+            "rotationDelta": 0.24881,
+            "wingScale": 1.0
+          },
+          "R": {
+            "rotationDelta": 0.24881,
+            "wingScale": 1.0
+          }
+        },
+        "reset": {
+          "L": {
+            "rotationDelta": 0.0,
+            "wingScale": 0.12
+          },
+          "R": {
+            "rotationDelta": 0.0,
+            "wingScale": 0.12
+          }
+        }
+      }
+    },
+    "triangles": 14992,
+    "material_count": 2,
+    "size_bytes": 3989964,
+    "bounds_m": {
+      "min": [
+        -0.6539999842643738,
+        -2.428854486424825e-06,
+        -0.7666656551529217
+      ],
+      "max": [
+        0.6539999842643738,
+        0.9995250248729999,
+        0.7691447734832764
+      ]
+    },
+    "measured_size_m": 0.9995274537274863,
+    "embedded_texture_dimensions": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        896,
+        896
+      ]
+    ],
+    "required_nodes": [
+      "MillstoneBeetle"
+    ]
+  },
+  "MooringHeron": {
+    "file": "assets_raw/world/harbor/pilot/mooring-heron/creature.glb",
+    "sha256": "b2682feeff2f625e6750230a5b541814194403f5f81bb047e7bc7c8682c658e2",
+    "joints": 25,
+    "clips": [
+      "Action",
+      "Hit",
+      "Idle",
+      "Run"
+    ],
+    "motion": {
+      "Action": {
+        "neck_1": 0.68404,
+        "wing_L": 0.26722,
+        "wing_R": 0.26722,
+        "toe_2_L": 0.11339,
+        "toe_2_R": 0.11339
+      }
+    },
+    "triangles": 12000,
+    "material_count": 1,
+    "size_bytes": 3852628,
+    "bounds_m": {
+      "min": [
+        -0.2429504096508026,
+        -0.000818584521766752,
+        -0.5780766010284424
+      ],
+      "max": [
+        0.24313662946224213,
+        1.6004352569580078,
+        0.5780313014984131
+      ]
+    },
+    "measured_size_m": 1.6012538414797746,
+    "embedded_texture_dimensions": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        768,
+        768
+      ]
+    ],
+    "required_nodes": [
+      "MooringHeron"
+    ]
+  },
+  "Briarback": {
+    "file": "assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb",
+    "sha256": "8765d71db0047fdeaa9e3328d437e760eba0344af7a9c67cf162ad072abf39ed",
+    "joints": 17,
+    "clips": [
+      "Action",
+      "Hit",
+      "Idle",
+      "Run"
+    ],
+    "motion": {
+      "Run": {
+        "front_hip_L": 0.44003,
+        "front_hip_R": 0.44003,
+        "rear_hip_L": 0.38922,
+        "rear_hip_R": 0.38922
+      },
+      "Action": {
+        "head": 0.22641,
+        "shoulder": 0.15692
+      }
+    },
+    "triangles": 12882,
+    "material_count": 1,
+    "size_bytes": 4170936,
+    "bounds_m": {
+      "min": [
+        -0.3878365755081177,
+        0.0,
+        -0.8490082621574402
+      ],
+      "max": [
+        0.38697195053100586,
+        1.2899999618530273,
+        0.8489553928375244
+      ]
+    },
+    "measured_size_m": 1.2899999618530273,
+    "embedded_texture_dimensions": [
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ],
+      [
+        1024,
+        1024
+      ]
+    ],
+    "required_nodes": [
+      "Briarback"
+    ]
+  },
+  "Skeleton_Minion": {
+    "file": "assets_raw/world/harbor/pilot/shore-quality/minion.glb",
+    "sha256": "e835b3419c8d9459cb14ec884ca008abe00e55aff96a1e1a73c0b3cb011d0d38",
+    "joints": 16,
+    "clips": [
+      "Action",
+      "Hit",
+      "Idle",
+      "Run"
+    ],
+    "motion": {
+      "Run": {
+        "thigh_L": 0.58474,
+        "thigh_R": 0.58474
+      },
+      "Action": {
+        "arm_R": 0.89481,
+        "forearm_R": 0.68179
+      }
+    },
+    "triangles": 12140,
+    "material_count": 2,
+    "size_bytes": 701200,
+    "bounds_m": {
+      "min": [
+        -0.3999999761581421,
+        0.0,
+        -0.1290000081062317
+      ],
+      "max": [
+        0.4869999587535858,
+        1.649999976158142,
+        0.15600000321865082
+      ]
+    },
+    "measured_size_m": 1.649999976158142,
+    "embedded_texture_dimensions": [],
+    "required_nodes": [
+      "Skeleton_Minion"
+    ]
+  }
+}

@@ -1,0 +1,673 @@
+import type { ShadowGenerator } from '@babylonjs/core/Lights/Shadows/shadowGenerator';
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial';
+import { Color3 } from '@babylonjs/core/Maths/math.color';
+import { Vector3 } from '@babylonjs/core/Maths/math.vector';
+import '@babylonjs/core/Culling/Octrees/octreeSceneComponent';
+import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
+import { Mesh } from '@babylonjs/core/Meshes/mesh';
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
+import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder';
+import { CreateDisc } from '@babylonjs/core/Meshes/Builders/discBuilder';
+import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
+import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder';
+import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
+import type { Scene } from '@babylonjs/core/scene';
+import { continentEncounters, continentOpponent, fieldCreatures, mineralBeetleOpenSeconds } from '../../data/world/continent-encounters';
+import { harborCreatures, harborHeroes } from '../../data/world/harbor-assets';
+import { MILL_ATTACKS } from '../../data/world/mill-attacks';
+import { soundEngine } from '../../audio/roSoundEngine';
+import { loadAnimatedModel, type HarborModel } from './animated-model';
+import {
+  HARBOR_CLASSES, activeHarborCharacter, createHarborCharacterStore, harborProgress,
+  type HarborCharacter, type HarborJob,
+} from './character-profile';
+import { createMillCombat, millCombatStats, type MillCombatEvent, type MillCombatPositions } from './mill-combat';
+import type { GroundPoint } from './movement';
+
+export const CONTINENT_ROSTER_KEY = 'runehaven.p1-continent.roster';
+const loadRadiusM = 68, unloadRadiusM = 88, searchRadiusM = 33, respawnSeconds = 25;
+const companionCombatGapM = 2.45, companionBodyClearanceM = 1.95;
+const distance = (a: GroundPoint, b: GroundPoint) => Math.hypot(a.x - b.x, a.z - b.z);
+
+export interface ContinentHudState {
+  job: HarborJob;
+  level: number;
+  hp: number;
+  maxHp: number;
+  xp?: number;
+  nextLevelXp?: number;
+  target?: { name: string; hp: number; maxHp: number };
+  skillLabel: string;
+  skillReady?: boolean;
+  notice?: string;
+  canEquip?: boolean;
+  canClaim?: boolean;
+  equipped?: string;
+  equipTarget?: string;
+}
+
+interface AdventureWorld {
+  scene: Scene;
+  shadows: ShadowGenerator;
+  player: TransformNode;
+  playerPosition(): GroundPoint;
+  heightAt(point: GroundPoint): number;
+  clearPath?(from: GroundPoint, to: GroundPoint): boolean;
+  walkTo(point: GroundPoint): void;
+  present(state: ContinentHudState): void;
+  onEnemyClaimed?(id: string): boolean;
+}
+
+interface EnemyActor {
+  readonly data: typeof continentEncounters[number];
+  readonly root: TransformNode;
+  readonly model: HarborModel;
+  readonly hitbox: AbstractMesh;
+  readonly wanderTo: GroundPoint;
+  respawnAt: number;
+}
+
+export function createContinentAdventure(
+  world: AdventureWorld,
+  store = createHarborCharacterStore(undefined, CONTINENT_ROSTER_KEY),
+) {
+  const { scene, shadows, player } = world;
+  const residents = new Map<number, EnemyActor>();
+  const pending = new Set<number>();
+  const failed = new Set<number>();
+  let character: HarborCharacter | undefined;
+  let stats: ReturnType<typeof millCombatStats> | undefined;
+  let hero: HarborModel | undefined;
+  let companion: HarborModel | undefined;
+  let closed = false;
+  let saving = false;
+  let writable = true;
+  let selected: EnemyActor | undefined;
+  let combat: ReturnType<typeof createMillCombat> | undefined;
+  let approach = false;
+  let nextApproach = 0;
+  let elapsed = 0;
+  let scanAt = 0;
+  let presentAt = 0;
+  let notice = '過橋後，磨坊小徑有石臼甲蟲。點怪物或按「鎖定」選定目標。';
+  let changeId = 0;
+  let receipt: { text: string; until: number } | undefined;
+  const companionRoot = new TransformNode('Continent skeleton companion', scene);
+  const blocked = (from: GroundPoint, to: GroundPoint) => world.clearPath?.(from, to) === false;
+
+  function markerMaterial(name: string, color: string, alpha = 1) {
+    const material = new StandardMaterial(name, scene);
+    material.disableLighting = true;
+    material.emissiveColor = Color3.FromHexString(color);
+    material.alpha = alpha;
+    material.backFaceCulling = false;
+    return material;
+  }
+
+  const targetRing = CreateTorus('Field enemy selection', { diameter: 1.55, thickness: 0.065, tessellation: 24 }, scene);
+  const targetMaterial = markerMaterial('Target amber', '#ffd46b');
+  targetRing.material = targetMaterial;
+  const normalTarget = Color3.FromHexString('#ffd46b');
+  const exposedTarget = Color3.FromHexString('#71f79b');
+  const warningDisc = CreateDisc('Field enemy warning', { radius: 1, tessellation: 28 }, scene);
+  warningDisc.rotation.x = Math.PI / 2;
+  const discMaterial = markerMaterial('Incoming attack warning', '#e2512e', 0.45);
+  warningDisc.material = discMaterial;
+  const frostMaterial = markerMaterial('Frost lunge warning', '#3e38c9', 0.62);
+  const warningLane = new Mesh('Frost strike lane', scene);
+  warningLane.material = frostMaterial;
+  const bolt = CreateSphere('Field skill projectile', { diameter: 0.26, segments: 8 }, scene);
+  const boltMaterial = markerMaterial('Field skill glow', '#9bd95a');
+  bolt.material = boltMaterial;
+  const indicators = [targetRing, warningDisc, bolt, warningLane];
+  for (const mesh of indicators) {
+    mesh.isPickable = false;
+    mesh.setEnabled(false);
+  }
+  let projectile: { start: Vector3; end: Vector3; until: number; duration: number } | undefined;
+
+  function clearWarning() {
+    warningDisc.setEnabled(false);
+    warningLane.setEnabled(false);
+  }
+
+  function showWarningLane(center: GroundPoint, forward: GroundPoint, length: number, radius: number) {
+    const rows = Math.ceil(length / 0.3);
+    const columns = Math.ceil(2 * radius / 0.3);
+    const positions: number[] = [];
+    const indices: number[] = [];
+    for (let row = 0; row <= rows; row++) {
+      const depth = length * row / rows;
+      for (let column = 0; column <= columns; column++) {
+        const side = 2 * radius * column / columns - radius;
+        const x = center.x + forward.x * depth + forward.z * side;
+        const z = center.z + forward.z * depth - forward.x * side;
+        positions.push(x - center.x, world.heightAt({ x, z }) + 0.19, z - center.z);
+        if (row === rows || column === columns) continue;
+        const index = row * (columns + 1) + column;
+        const nextRow = index + columns + 1;
+        indices.push(index, nextRow, index + 1, nextRow, nextRow + 1, index + 1);
+      }
+    }
+    const data = new VertexData();
+    data.positions = positions;
+    data.indices = indices;
+    data.applyToMesh(warningLane);
+    warningLane.position.set(center.x, 0, center.z);
+    warningLane.setEnabled(true);
+  }
+
+  function register(meshes: readonly AbstractMesh[]) {
+    // Actor meshes load after the view has built its static octree.
+    scene.selectionOctree?.dynamicContent.push(...meshes);
+  }
+  register(indicators);
+
+  function unregister(meshes: readonly AbstractMesh[]) {
+    const dynamic = scene.selectionOctree?.dynamicContent;
+    if (!dynamic) return;
+    for (const mesh of meshes) {
+      const index = dynamic.indexOf(mesh);
+      if (index >= 0) dynamic.splice(index, 1);
+    }
+  }
+
+  const positionAt = (root: TransformNode, at: GroundPoint, offset = 0) => {
+    root.position.set(at.x, world.heightAt(at) + offset, at.z);
+  };
+
+  async function loadResident(index: number) {
+    if (closed || residents.has(index) || pending.has(index) || failed.has(index)) return;
+    const data = continentEncounters[index];
+    const species = fieldCreatures[data.species];
+    pending.add(index);
+    const root = new TransformNode(data.name ?? species.name, scene);
+    positionAt(root, data);
+    root.rotation.y = Math.PI;
+    try {
+      const model = await loadAnimatedModel(scene, species.url, root, shadows);
+      if (closed) { model.dispose(); root.dispose(); return; }
+      model.root.scaling.setAll(species.scale);
+      const hitbox = CreateBox('Select ' + root.name, { width: 1.45, depth: 1.65, height: species.height }, scene);
+      hitbox.parent = root;
+      hitbox.position.y = species.height * 0.5;
+      hitbox.visibility = 0;
+      const { offset } = species.wander;
+      const outward = { x: data.x + offset.x, z: data.z + offset.z };
+      const wanderTo = blocked(data, outward) ? data : outward;
+      register(root.getChildMeshes());
+      residents.set(index, { data, root, model, hitbox, wanderTo, respawnAt: 0 });
+    } catch {
+      if (!closed) {
+        failed.add(index);
+        notice = '附近的怪物模型載入失敗。重新開啟頁面可重試。';
+      }
+      root.dispose();
+    } finally {
+      pending.delete(index);
+    }
+  }
+
+  function removeResident(index: number, enemy: EnemyActor) {
+    unregister(enemy.root.getChildMeshes());
+    enemy.model.dispose();
+    enemy.root.dispose();
+    residents.delete(index);
+  }
+
+  function scan() {
+    const position = world.playerPosition();
+    for (const [index, territory] of continentEncounters.entries()) {
+      const gap = distance(position, territory);
+      const resident = residents.get(index);
+      if (!resident && gap < loadRadiusM) void loadResident(index);
+      if (resident && gap > unloadRadiusM && resident !== selected) removeResident(index, resident);
+      else if (resident?.respawnAt && elapsed >= resident.respawnAt && gap > 4) {
+        resident.respawnAt = 0;
+        positionAt(resident.root, territory);
+        resident.root.setEnabled(true);
+      }
+    }
+  }
+
+  function showState() {
+    if (!character || !stats) return;
+    const current = combat?.read();
+    const xp = harborProgress(character.wins).xp;
+    const opponent = selected ? continentOpponent(selected.data) : undefined;
+    world.present({
+      job: character.job, level: stats.level, xp,
+      nextLevelXp: stats.level === 1 ? 100 : stats.level === 2 ? 300 : undefined,
+      hp: current?.playerHp ?? stats.maxHp, maxHp: stats.maxHp,
+      target: selected && opponent ? {
+        name: selected.root.name, hp: current?.enemyHp ?? opponent.enemyMaxHp, maxHp: opponent.enemyMaxHp,
+      } : undefined,
+      skillLabel: MILL_ATTACKS[character.job].name.zh,
+      skillReady: current?.phase === 'fighting' && !current.cooldownMs && !current.castMs,
+      canClaim: current?.phase === 'victory' && !saving && writable,
+      canEquip: character.wins > 0 && !saving && writable && !['fighting', 'victory'].includes(current?.phase ?? ''),
+      equipped: HARBOR_CLASSES[character.job].equipment[character.gear].zh,
+      equipTarget: HARBOR_CLASSES[character.job].equipment[character.gear === 'primary' ? 'alternate' : 'primary'].zh,
+      notice,
+    });
+  }
+
+  function resetBattle() {
+    const enemy = selected;
+    if (enemy && !enemy.respawnAt) {
+      if (combat?.read().phase === 'victory') enemy.respawnAt = elapsed + respawnSeconds;
+      positionAt(enemy.root, enemy.data);
+      enemy.model.cancelAction();
+      enemy.model.move(false);
+    }
+    combat = undefined;
+    selected = undefined;
+    approach = false;
+    clearWarning();
+    targetRing.setEnabled(false);
+    bolt.setEnabled(false);
+    projectile = undefined;
+  }
+
+  function selectEnemy(enemy: EnemyActor) {
+    const phase = combat?.read().phase;
+    if (!character || !stats || saving || phase === 'victory' || enemy.respawnAt) return false;
+    if (phase === 'fighting' && selected !== enemy) {
+      notice = '仍在交戰。擊敗目前目標或拉開距離後，才能鎖定其他怪物。';
+      showState();
+      return true;
+    }
+    if (distance(world.playerPosition(), enemy.root.position) > unloadRadiusM) {
+      notice = '目標太遠。沿道路靠近後再鎖定。';
+      showState();
+      return true;
+    }
+    if (selected !== enemy || phase === 'defeat' || phase === 'retreated') {
+      resetBattle();
+      selected = enemy;
+      enemy.model.move(false);
+      combat = createMillCombat(stats, continentOpponent(enemy.data));
+      notice = '已選定' + enemy.root.name + '。按「攻擊」接近並開戰。';
+    }
+    targetRing.setEnabled(true);
+    showState();
+    return true;
+  }
+
+  function nearest() {
+    const from = world.playerPosition();
+    let result: EnemyActor | undefined;
+    let closest = searchRadiusM;
+    for (const enemy of residents.values()) {
+      const gap = distance(from, enemy.root.position);
+      if (enemy.respawnAt || gap >= closest) continue;
+      // The first quarry is visible across the bridge from the gate. Traversing the bridge requires the road route.
+      if (enemy.data !== continentEncounters[0] && blocked(from, enemy.root.position)) continue;
+      closest = gap;
+      result = enemy;
+    }
+    if (result) return selectEnemy(result);
+    const closestSite = continentEncounters.reduce((a, b) => distance(from, a) <= distance(from, b) ? a : b);
+    const bearing = Math.atan2(closestSite.x - from.x, closestSite.z - from.z);
+    const direction = ['北', '東北', '東', '東南', '南', '西南', '西', '西北'][(Math.round(bearing / (Math.PI / 4)) + 8) % 8];
+    const gap = Math.round(distance(from, closestSite));
+    notice = gap < 6 ? '附近暫時沒有可鎖定的怪物。沿路探索，稍後再回來。'
+      : `附近沒有可鎖定的怪物。${direction}方約 ${gap} 公尺是${fieldCreatures[closestSite.species].name}活動區。`;
+    showState();
+    return false;
+  }
+
+  function positions(enemy: EnemyActor): MillCombatPositions {
+    const from = world.playerPosition();
+    const companionPosition = companionRoot.position;
+    const companionGap = distance(companionPosition, enemy.root.position);
+    return {
+      player: from, enemy: enemy.root.position,
+      companion: companion && companionGap >= companionBodyClearanceM && companionGap <= (stats?.petRange ?? 0) &&
+        !blocked(companionPosition, enemy.root.position) ? companionPosition : undefined,
+      lineOfSight: distance(from, enemy.root.position) <= 15 && !blocked(from, enemy.root.position),
+    };
+  }
+
+  function aim(root: TransformNode, at: GroundPoint) {
+    root.rotation.y = Math.atan2(at.x - root.position.x, at.z - root.position.z);
+  }
+
+  function dispatch(events: readonly MillCombatEvent[], enemy: EnemyActor) {
+    if (!character) return;
+    const job = character.job;
+    const ranged = MILL_ATTACKS[job].ranged;
+    for (const event of events) {
+      switch (event.type) {
+        case 'basic-start':
+        case 'player-start': {
+          aim(player, enemy.root.position);
+          hero?.act('Action', 14_000 / (30 * event.windupMs));
+          if (ranged) {
+            const start = player.position.add(new Vector3(0, 1.2, 0));
+            const end = enemy.root.position.add(new Vector3(0, 0.75, 0));
+            const duration = event.windupMs / 1000;
+            boltMaterial.emissiveColor = Color3.FromHexString(job === 'druid' ? '#a4e35c' : '#c4b0fa');
+            projectile = { start, end, duration, until: elapsed + duration };
+            bolt.setEnabled(true);
+            soundEngine.playCastStart();
+          }
+          break;
+        }
+        case 'basic-hit':
+        case 'player-hit':
+        case 'pet-hit':
+          const state = combat?.read();
+          if (!state?.warning && !state?.shellOpen) enemy.model.act('Hit');
+          if (event.type === 'pet-hit') {
+            aim(companionRoot, enemy.root.position);
+            companion?.act('Action');
+          }
+          notice = `${event.type === 'pet-hit' ? '骷髏攻擊' : event.type === 'player-hit' ? MILL_ATTACKS[job].name.zh : '普攻'}命中，造成 ${event.amount} 傷害`;
+          if (combat?.read().shellOpen === false) notice += '（礦殼減傷）';
+          soundEngine.playHitNormal();
+          break;
+        case 'enemy-warn': {
+          enemy.model.move(false);
+          aim(enemy.root, world.playerPosition());
+          const contactSeconds = enemy.data.species === 'mineralBeetle' ? mineralBeetleOpenSeconds : 14 / 30;
+          enemy.model.act('Action', contactSeconds * 1000 / event.remainingMs);
+          if (event.lane) {
+            const { forward, length } = event.lane;
+            showWarningLane(event.center, forward, length, event.radius);
+            notice = '霜脊長喙鷺準備霜刺。向側邊跨出藍色直線！';
+          } else {
+            const mineral = enemy.data.species === 'mineralBeetle';
+            discMaterial.emissiveColor = Color3.FromHexString(mineral ? '#f57529' : '#e2512e');
+            discMaterial.alpha = mineral ? 0.68 : 0.45;
+            positionAt(warningDisc, event.center, 0.15);
+            warningDisc.scaling.setAll(event.radius);
+            warningDisc.setEnabled(true);
+            notice = mineral ? '礦殼甲蟲蓄力震地。離開橘圈，目標環轉綠後反擊！' :
+              enemy.root.name + '準備攻擊。移出橘色區域！';
+          }
+          break;
+        }
+        case 'enemy-hit':
+          clearWarning();
+          if (!hero?.playingAction) hero?.act('Hit');
+          notice = `受到 ${event.amount} 傷害`;
+          soundEngine.playHitNormal();
+          break;
+        case 'enemy-dodge':
+          clearWarning();
+          notice = combat?.read().shellOpen ? '閃避成功。礦殼露出破綻，現在反擊！' : '閃避成功';
+          break;
+        case 'player-miss':
+        case 'basic-miss':
+          notice = '攻擊落空，確認距離與視線。';
+          break;
+        case 'victory':
+          enemy.root.setEnabled(false);
+          targetRing.setEnabled(false);
+          clearWarning();
+          if (writable) notice = '擊敗' + enemy.root.name + '。按「領取戰利品」存入 100 經驗。';
+          else {
+            enemy.respawnAt = elapsed + respawnSeconds;
+            resetBattle();
+            notice = '戰鬥勝利。此分頁目前唯讀，本場未存入獎勵。';
+          }
+          break;
+        case 'retreated':
+        case 'defeat':
+          notice = event.type === 'defeat' ? '遭擊倒，生命已恢復。可以再挑戰。' : '已脫離戰鬥。';
+          resetBattle();
+          break;
+      }
+    }
+    if (events.length) showState();
+  }
+
+  function begin() {
+    if (!selected || !combat || !stats) return;
+    const current = combat.read();
+    if (current.phase !== 'ready' && current.phase !== 'fighting') return;
+    const at = positions(selected);
+    const gap = distance(at.player, at.enemy);
+    if (at.lineOfSight && gap <= stats.basicRange) {
+      if (approach) world.walkTo(at.player);
+      approach = false;
+      if (current.phase === 'ready') {
+        combat.engage();
+        notice = '已開戰，範圍內會自動普攻。';
+      }
+    } else {
+      approach = true;
+      nextApproach = elapsed + 0.7;
+      // Route to the quarry itself when the direct shortcut cuts across an obstacle or water.
+      const stop = Math.max(0, 1 - stats.basicRange * 0.72 / Math.max(gap, 0.01));
+      const near = { x: at.player.x + (at.enemy.x - at.player.x) * stop,
+        z: at.player.z + (at.enemy.z - at.player.z) * stop };
+      world.walkTo(at.lineOfSight && !blocked(near, at.enemy) ? near : at.enemy);
+      notice = '接近' + selected.root.name + '。';
+    }
+    showState();
+  }
+
+  function moveActor(root: TransformNode, model: HarborModel, toward: GroundPoint, seconds: number, speed: number, stopGap: number) {
+    const gap = distance(root.position, toward);
+    const stride = Math.min(Math.max(0, gap - stopGap), speed * seconds);
+    if (stride < 0.01) { model.move(false); return; }
+    const goal = { x: root.position.x + (toward.x - root.position.x) * stride / gap,
+      z: root.position.z + (toward.z - root.position.z) * stride / gap };
+    if (blocked(root.position, goal)) { model.move(false); return; }
+    aim(root, toward);
+    positionAt(root, goal);
+    model.move(true);
+  }
+
+  function companionFlank(enemy: GroundPoint, owner: GroundPoint) {
+    const towardOwner = Math.atan2(owner.z - enemy.z, owner.x - enemy.x);
+    const occupiedAngle = Math.atan2(companionRoot.position.z - enemy.z, companionRoot.position.x - enemy.x);
+    // Favor the side already occupied by the companion so it does not cut across the creature when its owner turns.
+    const side = Math.sin(occupiedAngle - towardOwner) < 0 ? -0.62 : 0.62;
+    for (const angle of [towardOwner + side, towardOwner - side, towardOwner]) {
+      const change = Math.atan2(Math.sin(angle - occupiedAngle), Math.cos(angle - occupiedAngle));
+      const bearing = occupiedAngle + Math.max(-0.7, Math.min(0.7, change));
+      const flank = { x: enemy.x + Math.cos(bearing) * companionCombatGapM, z: enemy.z + Math.sin(bearing) * companionCombatGapM };
+      if (!blocked(enemy, flank)) return flank;
+    }
+    return companionRoot.position;
+  }
+
+  function tick(seconds: number, walking: boolean) {
+    if (closed || seconds < 0 || !Number.isFinite(seconds)) return;
+    elapsed += seconds;
+    if (receipt && elapsed >= receipt.until) {
+      if (notice === receipt.text) notice = '';
+      receipt = undefined;
+    }
+    hero?.move(walking);
+    if (elapsed >= scanAt) { scan(); scanAt = elapsed + 0.8; }
+    for (const [index, enemy] of residents) {
+      if (enemy === selected || enemy.respawnAt || distance(world.playerPosition(), enemy.data) > 44) continue;
+      const { speed, pause, travel } = fieldCreatures[enemy.data.species].wander;
+      const phase = (elapsed + index * 0.73) % (2 * (pause + travel));
+      const goal = phase >= pause && phase < 2 * pause + travel ? enemy.wanderTo : enemy.data;
+      moveActor(enemy.root, enemy.model, goal, seconds, speed, 0);
+    }
+    if (companion) {
+      if (selected && combat?.read().phase === 'fighting') {
+        const flank = companionFlank(selected.root.position, world.playerPosition());
+        moveActor(companionRoot, companion, flank, seconds, 4.6, 0.08);
+      } else moveActor(companionRoot, companion, world.playerPosition(), seconds, 4.6, 0.9);
+    }
+    if (selected && combat && stats) {
+      const enemy = selected;
+      const current = combat.read();
+      const gap = distance(world.playerPosition(), enemy.root.position);
+      if (current.phase === 'ready' && gap > unloadRadiusM) {
+        resetBattle();
+        notice = '目標太遠，已解除鎖定。沿道路靠近後可再鎖定。';
+        showState();
+      }
+      else if (approach && elapsed >= nextApproach) begin();
+      if (combat?.read().phase === 'fighting') {
+        const behavior = continentOpponent(enemy.data);
+        if (!current.warning && !current.shellOpen && distance(world.playerPosition(), enemy.data) <= behavior.leashRange) {
+          moveActor(enemy.root, enemy.model, world.playerPosition(), seconds, fieldCreatures[enemy.data.species].speed,
+            Math.min(behavior.enemyRange * 0.78, stats.basicRange * 0.86));
+        }
+        if (distance(world.playerPosition(), enemy.data) > behavior.leashRange + 4) dispatch(combat.retreat(), enemy);
+        else {
+          const events = combat.step(seconds * 1000, positions(enemy));
+          const shellOpen = combat.read().shellOpen;
+          if (shellOpen && !current.shellOpen) enemy.model.holdAction(mineralBeetleOpenSeconds);
+          if (!shellOpen && current.shellOpen) enemy.model.cancelAction();
+          dispatch(events, enemy);
+        }
+      }
+      if (targetRing.isEnabled()) {
+        positionAt(targetRing, enemy.root.position, 0.07);
+        targetMaterial.emissiveColor.copyFrom(combat?.read().shellOpen ? exposedTarget : normalTarget);
+      }
+    }
+    if (projectile) {
+      const t = Math.max(0, Math.min(1, 1 - (projectile.until - elapsed) / projectile.duration));
+      Vector3.LerpToRef(projectile.start, projectile.end, t, bolt.position);
+      if (t >= 1) { bolt.setEnabled(false); projectile = undefined; }
+    }
+    if (elapsed >= presentAt) { presentAt = elapsed + 0.15; showState(); }
+  }
+
+  async function select(job: HarborJob) {
+    const id = ++changeId;
+    const [profile, model] = await Promise.all([
+      store.read(), loadAnimatedModel(scene, harborHeroes[job].url, player, shadows, true),
+    ]);
+    if (closed || id !== changeId) { model.dispose(); return; }
+    const exists = profile.roster.characters.some(entry => entry.job === job);
+    const next = profile.status === 'ok'
+      ? exists ? await store.select(job) : await store.create(job, HARBOR_CLASSES[job].name.zh)
+      : profile;
+    if (closed || id !== changeId) { model.dispose(); return; }
+    const newCompanion = job === 'necromancer' && !companion
+      ? await loadAnimatedModel(scene, harborCreatures.minion.url, companionRoot, shadows) : undefined;
+    if (closed || id !== changeId) { model.dispose(); newCompanion?.dispose(); return; }
+    resetBattle();
+    if (hero) { unregister(hero.root.getChildMeshes()); hero.dispose(); }
+    hero = model;
+    register(hero.root.getChildMeshes());
+    if (job !== 'necromancer' && companion) {
+      unregister(companion.root.getChildMeshes());
+      companion.dispose();
+      companion = undefined;
+    }
+    if (newCompanion) {
+      companion = newCompanion;
+      positionAt(companionRoot, { x: world.playerPosition().x - 0.85, z: world.playerPosition().z - 0.5 });
+      register(companion.root.getChildMeshes());
+    }
+    writable = next.status === 'ok';
+    character = next.roster.characters.find(entry => entry.job === job) ??
+      { id: job, name: HARBOR_CLASSES[job].name.zh, job, gear: 'primary', wins: 0, ringTier: 0, ringEquipped: false };
+    stats = millCombatStats(character);
+    hero.equip(character.gear);
+    if (!writable) notice = '此分頁可遊玩，存檔目前唯讀。請關閉其他六區試玩分頁再重開。';
+    else notice = '過橋後，磨坊小徑有石臼甲蟲。點怪物或按「鎖定」選定目標。';
+    showState();
+    const first = continentEncounters.findIndex(area => distance(area, world.playerPosition()) < loadRadiusM);
+    if (first >= 0) await loadResident(first);
+    scan();
+  }
+
+  async function claim() {
+    if (!character || !selected || combat?.read().phase !== 'victory' || saving || !writable) return;
+    saving = true;
+    showState();
+    const defeated = selected;
+    const previous = character;
+    const next = await store.claimVictory(previous.id, previous.wins);
+    saving = false;
+    if (closed || character !== previous || selected !== defeated) return;
+    const saved = activeHarborCharacter(next.roster);
+    if (next.status === 'ok' && saved) {
+      defeated.respawnAt = elapsed + respawnSeconds;
+      resetBattle();
+      character = saved;
+      stats = millCombatStats(saved);
+      notice = '已領取 100 經驗' + (saved.wins === 1 ? '，升到 Lv.2 並取得替換武器。' :
+        saved.wins === 3 ? '，升到 Lv.3。' : '。');
+      if (defeated.data.id && world.onEnemyClaimed?.(defeated.data.id)) notice += '礦道救援已回報，手札已更新。';
+      receipt = { text: notice, until: elapsed + 7 };
+    } else {
+      notice = '存檔尚未完成。請關閉其他試玩分頁後再按「領取戰利品」。';
+    }
+    showState();
+  }
+
+  async function equip() {
+    if (!character || !character.wins || saving || !writable || combat?.read().phase === 'fighting' ||
+        combat?.read().phase === 'victory') return;
+    const previous = character;
+    const gear = character.gear === 'primary' ? 'alternate' : 'primary';
+    saving = true;
+    const next = await store.equip(gear, character.id);
+    saving = false;
+    if (closed || character !== previous) return;
+    const saved = activeHarborCharacter(next.roster);
+    if (next.status === 'ok' && saved) {
+      resetBattle();
+      character = saved;
+      stats = millCombatStats(saved);
+      hero?.equip(saved.gear);
+      notice = '已裝備' + HARBOR_CLASSES[saved.job].equipment[gear].zh + `，普攻間隔 ${(stats.basicIntervalMs / 1000).toFixed(1)} 秒。`;
+      receipt = { text: notice, until: elapsed + 7 };
+    } else {
+      notice = '換裝尚未存檔。請關閉其他試玩分頁後重試。';
+    }
+    showState();
+  }
+
+  function enemyMesh(mesh: AbstractMesh | null) {
+    return mesh ? [...residents.values()].find(enemy => enemy.hitbox === mesh && !enemy.respawnAt && mesh.isEnabled()) : undefined;
+  }
+
+  return {
+    select, tick, claim, equip,
+    claimedWins() { return character?.wins ?? 0; },
+    target: nearest,
+    cancelApproach() { approach = false; },
+    isTargetMesh(mesh: AbstractMesh | null) { return !!enemyMesh(mesh); },
+    pick(mesh: AbstractMesh | null) {
+      const enemy = enemyMesh(mesh);
+      return enemy ? selectEnemy(enemy) : false;
+    },
+    attack() {
+      if (!character || saving || combat?.read().phase === 'victory') return;
+      if (!selected && !nearest()) return;
+      begin();
+    },
+    skill() {
+      if (!character || !selected || !combat || !stats || combat.read().phase !== 'fighting') return;
+      const at = positions(selected);
+      if (!at.lineOfSight || distance(at.player, at.enemy) > stats.range) {
+        notice = '技能距離不足或視線受阻。';
+        showState();
+        return;
+      }
+      dispatch(combat.attack(at), selected);
+    },
+    meshes() {
+      return [...(hero?.root.getChildMeshes() ?? []), ...(companion?.root.getChildMeshes() ?? []),
+        ...[...residents.values()].flatMap(enemy => enemy.model.root.getChildMeshes())];
+    },
+    dispose() {
+      if (closed) return;
+      closed = true;
+      void store.close();
+      for (const [index, enemy] of residents) removeResident(index, enemy);
+      unregister([...indicators, ...(hero?.root.getChildMeshes() ?? []), ...companionRoot.getChildMeshes()]);
+      hero?.dispose();
+      companion?.dispose();
+      companionRoot.dispose();
+      for (const mesh of indicators) mesh.dispose();
+      for (const material of [targetMaterial, discMaterial, frostMaterial, boltMaterial]) material.dispose();
+    },
+  };
+}

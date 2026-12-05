@@ -1,0 +1,16 @@
+{
+  "meshSha256": {
+    "assets_raw/world/harbor/pilot/mooring-heron/creature.glb": "b2682feeff2f625e6750230a5b541814194403f5f81bb047e7bc7c8682c658e2",
+    "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-slack.glb": "aabdcceda5bf74ae1fe31aaa58e102fa6a64a151a5c42efb605d83d652f819f2"
+  },
+  "capHeightM": 1.331,
+  "footGapMm": {
+    "stand": {"L": 10.78, "R": -6.27},
+    "probe": {"L": 10.78, "R": -6.27},
+    "airborne": {"L": 85.01, "R": 91.7},
+    "land": {"L": -6.99, "R": -0.3},
+    "reset": {"L": 10.78, "R": -6.27}
+  },
+  "minimumGapAcrossActionMm": -14.23,
+  "framesMeasured": 46
+}

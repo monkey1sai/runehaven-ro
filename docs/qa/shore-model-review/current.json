@@ -1,0 +1,586 @@
+{
+  "candidateCommit": "d56a812a929ece9c4558deb96872f007e8856db9",
+  "inventoryCandidateCommit": "6f61961b3fd261813e926d6c6234db14a0fa1858",
+  "items": {
+    "barbarian": {
+      "glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 新版雙斧於 5428 背景取得角度與動作取樣。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-barbarian-axes/trace.json",
+          "sha256": "af93f9812929ce7809e85412d40f71f2989bb486c3c9407423d0dca36c4def09"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 21,
+        "color": 8,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.blend",
+      "assetCommit": "3ca2d17146ff70422eed94fe9673a5af6abc0b5e"
+    },
+    "assassin": {
+      "glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 隔離背景鏡位；最終資產使用 babylon-v2 trace，整合版為 efda89a。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 23,
+        "color": 8,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "assetCommit": "efda89a222d6d9df1ee2c1a956c690e134e9de33"
+    },
+    "paladin": {
+      "glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 作者 5479 背景正式鏡位，以整合版提交定位同一 GLB。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-paladin-armor/game-camera.json",
+          "sha256": "dd07e00c951d43862c4a141455de8ad8bc72beaddaafcc011887bf6abb71be10"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 22,
+        "color": 8,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.blend",
+      "assetCommit": "d56a812a929ece9c4558deb96872f007e8856db9"
+    },
+    "necromancer": {
+      "glb": "e68acace119ebc2315339c178878ce47782248efda77777f4fffec4e4c3a4a8e",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 同 GLB 的上一輪背景試演分項。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-player-body-scores-6f61961.md",
+          "sha256": "d72dfe6ddb793de19b86c674dff4994824796255e28873248867da8bbc846e85"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 19,
+        "color": 7,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "assetCommit": "6f61961b3fd261813e926d6c6234db14a0fa1858"
+    },
+    "druid": {
+      "glb": "290e02c90e33f498f54b30762dde20e1d05584d96d56307656a9323a7832cdc4",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同 GLB 的正交圖、正式 Babylon 相機單幀及 GLB 讀回。獨立讀圖與規格複驗；完整 MCP 動態尚待。 同 GLB 的上一輪背景試演分項。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-player-body-scores-6f61961.md",
+          "sha256": "d72dfe6ddb793de19b86c674dff4994824796255e28873248867da8bbc846e85"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": 8,
+        "material": null,
+        "camera": 20,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "缺新版空手同地線 A-pose 背面；等多角度材質，以及原裝連續起跑、急停、轉身、出手、受擊與腳底接觸。",
+      "assetCommit": "6f61961b3fd261813e926d6c6234db14a0fa1858"
+    },
+    "barbarian-primary": {
+      "glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同本體 GLB、原裝右手。Idle 0%、Run 25%、Action 46.67%。受評手別與配裝來自逐幀讀回。 與本體同版。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-barbarian-axes/trace.json",
+          "sha256": "af93f9812929ce7809e85412d40f71f2989bb486c3c9407423d0dca36c4def09"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 20,
+        "color": 8,
+        "material": null,
+        "camera": 19,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "材質、握點接觸、轉腕與命中時序尚待。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.blend",
+      "assetCommit": "3ca2d17146ff70422eed94fe9673a5af6abc0b5e"
+    },
+    "barbarian-alternate": {
+      "glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab",
+      "reviewer": "hero_camera_model_qa",
+      "capture": "同本體 GLB、原裝右手。Idle 0%、Run 25%、Action 46.67%。受評手別與配裝來自逐幀讀回。 與本體同版。 版本欄定位受評資產，整批前景試演的程式 commit 尚無此份報告可證。",
+      "evidence": [
+        {
+          "path": "shore-player-models-recheck-20261205.md",
+          "sha256": "3b7f2f7af17224a5ecd50c84e1feedc835de3ef2c7ef1306d0631053b45a77bb"
+        },
+        {
+          "path": "shore-barbarian-axes/trace.json",
+          "sha256": "af93f9812929ce7809e85412d40f71f2989bb486c3c9407423d0dca36c4def09"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": 9,
+        "material": null,
+        "camera": 19,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "餘燼破斧專屬核准剪影未驗；材質、握點接觸、轉腕與命中時序尚待。",
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.blend",
+      "assetCommit": "3ca2d17146ff70422eed94fe9673a5af6abc0b5e"
+    },
+    "paladin-primary": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.blend",
+      "remaining": "新版聖騎本體內嵌裝備；逐件尚無獨立評分。"
+    },
+    "paladin-alternate": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.blend",
+      "remaining": "新版聖騎本體內嵌裝備；逐件尚無獨立評分。"
+    },
+    "paladin-offhand": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.blend",
+      "remaining": "新版聖騎本體內嵌裝備；逐件尚無獨立評分。"
+    },
+    "barbarian-g14": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab"
+      },
+      "remaining": "新版現行身形是配裝組合的一部分；待逐件核對穿脫、動作、足底與遮擋。"
+    },
+    "barbarian-g15": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab"
+      },
+      "remaining": "新版現行身形是配裝組合的一部分；待逐件核對穿脫、動作、足底與遮擋。"
+    },
+    "paladin-g14": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36"
+      },
+      "remaining": "新版現行身形是配裝組合的一部分；待逐件核對穿脫、動作、足底與遮擋。"
+    },
+    "paladin-g15": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-quality/paladin-armor/paladin.glb": "33160f1043a115ddb3a03fdcc487c17fa79b9701979b159911501b6235a7cc36"
+      },
+      "remaining": "新版現行身形是配裝組合的一部分；待逐件核對穿脫、動作、足底與遮擋。"
+    },
+    "assassin-g14": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2"
+      },
+      "remaining": "新版現行身形是配裝組合的一部分；待逐件核對穿脫、動作、足底與遮擋。"
+    },
+    "assassin-g15": {
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2"
+      },
+      "remaining": "新版現行身形是配裝組合的一部分；待逐件核對穿脫、動作、足底與遮擋。"
+    },
+    "millstone-beetle": {
+      "glb": "6ae4dc08aea582e4bfdf493739ab5790bd5a4d28b83c7914e27ab128209a88cd",
+      "reviewer": "slice_spec_review",
+      "capture": "b3c40a8 前景正式相機八幀；與記錄候選的模型試演程式檔無差異。 5428 來源工作樹由 MCP 擷取者與主控確認。八幀沒有連續地面軌，工具歷程未另驗 OS 前景。",
+      "evidence": [
+        {
+          "path": "visible-model-b3c40a8-review/beetle-action-0.yml",
+          "sha256": "0031b738ba1a3bc7b5a4c4c13ae3d726c1f5e02ad11fc65b3b2b4c9c588a0f2c"
+        },
+        {
+          "path": "visible-model-b3c40a8-review/beetle-action-25.yml",
+          "sha256": "e50f98d9f7708c0bf88ffd70e0ecc063172b3fa7e13557c75257be0d80e4bf94"
+        },
+        {
+          "path": "visible-model-b3c40a8-review/beetle-action-36.111111.yml",
+          "sha256": "6b8fe1680c984450816e4a85b7cd25bc1a299f71645af13c1329c4f95764c756"
+        },
+        {
+          "path": "visible-model-b3c40a8-review/beetle-action-100.yml",
+          "sha256": "15d1b4d3d275d1668b281249a28b8f0bea14f0f21a34a704815ed71cfe0d3ab2"
+        },
+        {
+          "path": "visible-model-b3c40a8-review/beetle-run-25.yml",
+          "sha256": "7306ee182ae7ecd743e1897741ceb56a5983074e73dc7fa2aff2d42e61c72493"
+        },
+        {
+          "path": "visible-model-b3c40a8-review/beetle-run-50.yml",
+          "sha256": "b3f4ab84e20eb3df35fa717c67c6b86e02f88760c334c2f65b36987bdbf32864"
+        },
+        {
+          "path": "visible-model-b3c40a8-review/beetle-run-75.yml",
+          "sha256": "5b46732d4bcad74d2726d628ec43b20fb01e0b56dd8b0dc0c251138b66feef05"
+        },
+        {
+          "path": "visible-model-b3c40a8-review/beetle-hit-50.yml",
+          "sha256": "1abaceff9d6a4932c16e8dc889200bc234159bcaf6930afa852c672640eabc8f"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": 23,
+        "color": 9,
+        "material": 9,
+        "camera": 18,
+        "contact": null,
+        "parts": 9,
+        "source": 15
+      },
+      "completeMcpEvidence": null,
+      "remaining": "連續移動時的六足接地未驗。",
+      "captureCommit": "b3c40a823438bdda4426a7e524519cad157712bd"
+    },
+    "mooring-heron": {
+      "glb": "b2682feeff2f625e6750230a5b541814194403f5f81bb047e7bc7c8682c658e2",
+      "reviewer": "slice_gate",
+      "capture": "前景固定纜樁組合；畫面列同版鷺與木樁 SHA。 5428 來源工作樹由 MCP 擷取者與主控確認；歷史試演與當前程式只差角色候選、持具和技能路徑，正式場景、相機、此組固定取景與模型 SHA 相同。",
+      "evidence": [
+        {
+          "path": "visible-model-independent-review/heron-stand.yml",
+          "sha256": "d0493ad9e3cce8477d99b2ac585ad99ba5d9f5de0f3382f8ff906e2becd48a08"
+        },
+        {
+          "path": "visible-model-independent-review/heron-probe.yml",
+          "sha256": "9afd7eb639da0aee9b9971900342672ad0533af8d289f3249d7f7e9d452279e5"
+        },
+        {
+          "path": "visible-model-independent-review/heron-airborne.yml",
+          "sha256": "2b0d9a8e79ddc9663d23e247b707b0ee0022e640c2734931c4849210d7fc7a33"
+        },
+        {
+          "path": "visible-model-independent-review/heron-land.yml",
+          "sha256": "6eab66a81e1b3f649cdd9c084cc92c5f65f858328eee633267cd6198f4d5c51b"
+        },
+        {
+          "path": "visible-model-independent-review/heron-reset.yml",
+          "sha256": "f07f53499cd7f78da6b07d2ab5c23d15e63913d03251c3a0e7043e1537523c7b"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-heron-perch.json",
+        "src/scenes/harbor/model-stage-creature-placement.ts",
+        "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": 10,
+        "material": null,
+        "camera": null,
+        "contact": 9,
+        "parts": 9,
+        "source": null
+      },
+      "completeMcpEvidence": null,
+      "remaining": "落足的左右高度與入木仍有偏差，探頭頸線過彎。正式相機五態已有圖，材質光照、正側背和其餘分項待評。",
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-rescue/shore-mooring-slack.glb": "aabdcceda5bf74ae1fe31aaa58e102fa6a64a151a5c42efb605d83d652f819f2"
+      },
+      "captureCommit": "a2905e998773eca6131aa8c2592fcf50ff8266f9"
+    },
+    "gate-armorer": {
+      "glb": "25c449c30548a6271a739427dbf3eddc814bd7b91b32b2318ae436c6a2d2e26f",
+      "reviewer": "tripo_rules_review",
+      "capture": "前景正式鏡位磨刀關鍵幀；各自鎖定磨刀台與磨刀匠。 5428 來源工作樹由 MCP 擷取者與主控確認；歷史試演與當前程式只差角色候選、持具和技能路徑，正式場景、相機、此組固定取景與模型 SHA 相同。",
+      "evidence": [
+        {
+          "path": "visible-model-independent-review/armorer-25.yml",
+          "sha256": "4c4df7c7da2599709134d2e8bc43d062340176fa43fb9cd446b33b835d11e051"
+        },
+        {
+          "path": "visible-model-independent-review/armorer-50.yml",
+          "sha256": "c5341cd597c354a6f9451abae4fa4e590df50e028205946d176c191b4782e860"
+        },
+        {
+          "path": "visible-model-independent-review/armorer-75.yml",
+          "sha256": "1a57d207904479b2272f884bdbdef786a47da79ebcb02d6b6650f9003bda3425"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": null,
+        "material": null,
+        "camera": null,
+        "contact": null,
+        "parts": 7,
+        "source": null
+      },
+      "completeMcpEvidence": null,
+      "remaining": "正常遊戲距離的刀刃與磨石近似一條亮線；部件／動作 7。其餘欄及連續接觸待複評。",
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/sharpening-station.glb": "119e49dd22db633f110ca04d4f8ab9ba69ce2d10ae3d368260671b5dbd4870c9"
+      },
+      "captureCommit": "a2905e998773eca6131aa8c2592fcf50ff8266f9"
+    },
+    "mill-building": {
+      "glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+      "reviewer": "tripo_rules_review",
+      "capture": "前景固定鏡位，逐幀快照上有受評檔案 SHA。 5428 來源工作樹由 MCP 擷取者與主控確認；歷史試演與當前程式只差角色候選、持具和技能路徑，正式場景、相機、此組固定取景與模型 SHA 相同。",
+      "evidence": [
+        {
+          "path": "visible-model-independent-review/fixed-millWheel-0.yml",
+          "sha256": "bab2ea330fb8f4a81f094914f0b57528cabff57e87839cbc287a241a3c5dfa80"
+        },
+        {
+          "path": "visible-model-independent-review/fixed-millWheel-1.yml",
+          "sha256": "cad7f5f56121d8984648e33c2a992897c270acdc445dca477e604a5393f2fe6c"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/shore-review-shots.ts"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": null,
+        "material": 7,
+        "camera": null,
+        "contact": null,
+        "parts": null,
+        "source": null
+      },
+      "completeMcpEvidence": null,
+      "remaining": "獨立取證已判材料反光；磨坊其餘獨立分項待驗。 固定近景仍可見等距細密材質而弱化參考的手繪塊面。",
+      "captureCommit": "a2905e998773eca6131aa8c2592fcf50ff8266f9"
+    },
+    "mill-waterwheel": {
+      "glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+      "reviewer": "tripo_rules_review",
+      "capture": "前景固定鏡位，逐幀快照上有受評檔案 SHA。 5428 來源工作樹由 MCP 擷取者與主控確認；歷史試演與當前程式只差角色候選、持具和技能路徑，正式場景、相機、此組固定取景與模型 SHA 相同。",
+      "evidence": [
+        {
+          "path": "visible-model-independent-review/fixed-millWheel-0.yml",
+          "sha256": "bab2ea330fb8f4a81f094914f0b57528cabff57e87839cbc287a241a3c5dfa80"
+        },
+        {
+          "path": "visible-model-independent-review/fixed-millWheel-1.yml",
+          "sha256": "cad7f5f56121d8984648e33c2a992897c270acdc445dca477e604a5393f2fe6c"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/shore-review-shots.ts"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": null,
+        "material": 8,
+        "camera": null,
+        "contact": null,
+        "parts": 10,
+        "source": null
+      },
+      "completeMcpEvidence": null,
+      "remaining": "22.35° 變化和固定輪心可查；其餘獨立分項待驗。 固定近景仍可見等距細密材質而弱化參考的手繪塊面。",
+      "captureCommit": "a2905e998773eca6131aa8c2592fcf50ff8266f9"
+    },
+    "bank-ladder": {
+      "glb": "bc7549dbd2d380e7d56b696e6f320a55cead5a5d286280144127c0510f692bfc",
+      "reviewer": "tripo_rules_review",
+      "capture": "前景固定鏡位，逐幀快照上有受評檔案 SHA。 5428 來源工作樹由 MCP 擷取者與主控確認；歷史試演與當前程式只差角色候選、持具和技能路徑，正式場景、相機、此組固定取景與模型 SHA 相同。",
+      "evidence": [
+        {
+          "path": "visible-model-independent-review/fixed-bankLadder-0.yml",
+          "sha256": "beb3fbc406fc3feaedd2f2d782cd4560beb17363cbe98c7f4bc90c5b7bcd089c"
+        },
+        {
+          "path": "visible-model-independent-review/fixed-bankLadder-1.yml",
+          "sha256": "ef67689f3afb688d34b2a9a63a51357bc98598c2c6600ec18c42f0d5f261d168"
+        },
+        {
+          "path": "visible-model-independent-review/fixed-bankLadder-2.yml",
+          "sha256": "8be6a07a79f2ab939308eb0987e755c822336af5a284a5da34d519ee584acafd"
+        }
+      ],
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/shore-review-shots.ts"
+      ],
+      "scores": {
+        "silhouette": null,
+        "color": null,
+        "material": 8,
+        "camera": null,
+        "contact": null,
+        "parts": 10,
+        "source": null
+      },
+      "completeMcpEvidence": null,
+      "remaining": "三姿勢與樞軸可查；岸邊放下及其餘獨立分項待驗。 固定近景仍可見等距細密材質而弱化參考的手繪塊面。",
+      "captureCommit": "a2905e998773eca6131aa8c2592fcf50ff8266f9"
+    }
+  },
+  "captureLimit": "上界沿用獨立評審可判的分項；記錄各次取證版本或證據限制。候選替換 GLB、相關程式或配對輸入時，先刷新逐項證據再判分。"
+}

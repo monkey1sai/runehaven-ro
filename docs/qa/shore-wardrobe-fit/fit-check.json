@@ -1,0 +1,1234 @@
+{
+  "blender": "5.2.2 LTS",
+  "method": "Intersecting garment polygons per authored frame",
+  "assassin": {
+    "baseline": {
+      "blendSha256": "23fd9e8a5d4b93b2ce696a35f873e9d13aca7c9ea4a47dbee70cbc70b6fdba48",
+      "sampledFrames": 115,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 1829,
+            "upperTorsoIntersections": 686,
+            "maxPerFrame": 41,
+            "maxFrame": 35,
+            "minimumZ_m": 0.853095
+          },
+          {
+            "clip": "Run",
+            "intersections": 889,
+            "upperTorsoIntersections": 258,
+            "maxPerFrame": 69,
+            "maxFrame": 1,
+            "minimumZ_m": 0.778435
+          },
+          {
+            "clip": "Action",
+            "intersections": 1049,
+            "upperTorsoIntersections": 440,
+            "maxPerFrame": 52,
+            "maxFrame": 8,
+            "minimumZ_m": 0.853095
+          },
+          {
+            "clip": "Hit",
+            "intersections": 766,
+            "upperTorsoIntersections": 301,
+            "maxPerFrame": 57,
+            "maxFrame": 4,
+            "minimumZ_m": 0.853095
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 1176,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004019
+          },
+          {
+            "clip": "Run",
+            "intersections": 493,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 45,
+            "maxFrame": 5,
+            "minimumZ_m": 0.004019
+          },
+          {
+            "clip": "Action",
+            "intersections": 672,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004019
+          },
+          {
+            "clip": "Hit",
+            "intersections": 504,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004019
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 1127,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 23,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004019
+          },
+          {
+            "clip": "Run",
+            "intersections": 452,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 41,
+            "maxFrame": 13,
+            "minimumZ_m": 0.004019
+          },
+          {
+            "clip": "Action",
+            "intersections": 644,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 23,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004019
+          },
+          {
+            "clip": "Hit",
+            "intersections": 483,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 23,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004019
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 47,
+          "exposedAtRunQuarter": 9,
+          "mostExposedDuringRun": 9,
+          "sampledRunFrames": 17
+        },
+        "R": {
+          "sampledToeVertices": 49,
+          "exposedAtRunQuarter": 9,
+          "mostExposedDuringRun": 9,
+          "sampledRunFrames": 17
+        }
+      }
+    },
+    "candidate": {
+      "blendSha256": "a5a5de97dccff6c337b5d25f4b37eb461749c612e094fcc4996636c567069ba4",
+      "sampledFrames": 115,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 1829,
+            "upperTorsoIntersections": 686,
+            "maxPerFrame": 41,
+            "maxFrame": 35,
+            "minimumZ_m": 0.853095
+          },
+          {
+            "clip": "Run",
+            "intersections": 889,
+            "upperTorsoIntersections": 258,
+            "maxPerFrame": 69,
+            "maxFrame": 1,
+            "minimumZ_m": 0.778435
+          },
+          {
+            "clip": "Action",
+            "intersections": 1049,
+            "upperTorsoIntersections": 440,
+            "maxPerFrame": 52,
+            "maxFrame": 8,
+            "minimumZ_m": 0.853095
+          },
+          {
+            "clip": "Hit",
+            "intersections": 766,
+            "upperTorsoIntersections": 301,
+            "maxPerFrame": 57,
+            "maxFrame": 4,
+            "minimumZ_m": 0.853095
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 1519,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 31,
+            "maxFrame": 1,
+            "minimumZ_m": -0.005499
+          },
+          {
+            "clip": "Run",
+            "intersections": 497,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 31,
+            "maxFrame": 1,
+            "minimumZ_m": -0.006434
+          },
+          {
+            "clip": "Action",
+            "intersections": 868,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 31,
+            "maxFrame": 1,
+            "minimumZ_m": -0.005499
+          },
+          {
+            "clip": "Hit",
+            "intersections": 651,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 31,
+            "maxFrame": 1,
+            "minimumZ_m": -0.005564
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 1372,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 28,
+            "maxFrame": 1,
+            "minimumZ_m": -0.0055
+          },
+          {
+            "clip": "Run",
+            "intersections": 523,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 37,
+            "maxFrame": 11,
+            "minimumZ_m": -0.006261
+          },
+          {
+            "clip": "Action",
+            "intersections": 784,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 28,
+            "maxFrame": 1,
+            "minimumZ_m": -0.0055
+          },
+          {
+            "clip": "Hit",
+            "intersections": 588,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 28,
+            "maxFrame": 1,
+            "minimumZ_m": -0.0055
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 47,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 17
+        },
+        "R": {
+          "sampledToeVertices": 49,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 17
+        }
+      }
+    }
+  },
+  "barbarian": {
+    "baseline": {
+      "blendSha256": "6aa11919153bacd4e3b82726954621ffa80d780ffdf294114acdbf2ce599bfbf",
+      "sampledFrames": 126,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 2548,
+            "upperTorsoIntersections": 1421,
+            "maxPerFrame": 52,
+            "maxFrame": 1,
+            "minimumZ_m": 0.965877
+          },
+          {
+            "clip": "Run",
+            "intersections": 1276,
+            "upperTorsoIntersections": 701,
+            "maxPerFrame": 52,
+            "maxFrame": 1,
+            "minimumZ_m": 0.848087
+          },
+          {
+            "clip": "Action",
+            "intersections": 1596,
+            "upperTorsoIntersections": 882,
+            "maxPerFrame": 53,
+            "maxFrame": 15,
+            "minimumZ_m": 0.937182
+          },
+          {
+            "clip": "Hit",
+            "intersections": 1073,
+            "upperTorsoIntersections": 589,
+            "maxPerFrame": 52,
+            "maxFrame": 1,
+            "minimumZ_m": 0.936156
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 1176,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          },
+          {
+            "clip": "Run",
+            "intersections": 719,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 49,
+            "maxFrame": 7,
+            "minimumZ_m": -0.007377
+          },
+          {
+            "clip": "Action",
+            "intersections": 744,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": -0.004745
+          },
+          {
+            "clip": "Hit",
+            "intersections": 504,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": -0.01529
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 1421,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 29,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          },
+          {
+            "clip": "Run",
+            "intersections": 857,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 56,
+            "maxFrame": 19,
+            "minimumZ_m": 0.001502
+          },
+          {
+            "clip": "Action",
+            "intersections": 899,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 29,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          },
+          {
+            "clip": "Hit",
+            "intersections": 609,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 29,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 44,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 25
+        },
+        "R": {
+          "sampledToeVertices": 43,
+          "exposedAtRunQuarter": 4,
+          "mostExposedDuringRun": 4,
+          "sampledRunFrames": 25
+        }
+      }
+    },
+    "candidate": {
+      "blendSha256": "b17852435586db00fb7f9f98c05298b4b88aaf9a65da9a7a05169cbf9ab9acca",
+      "sampledFrames": 126,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 2548,
+            "upperTorsoIntersections": 1323,
+            "maxPerFrame": 52,
+            "maxFrame": 1,
+            "minimumZ_m": 0.965877
+          },
+          {
+            "clip": "Run",
+            "intersections": 1276,
+            "upperTorsoIntersections": 651,
+            "maxPerFrame": 52,
+            "maxFrame": 1,
+            "minimumZ_m": 0.848087
+          },
+          {
+            "clip": "Action",
+            "intersections": 1596,
+            "upperTorsoIntersections": 820,
+            "maxPerFrame": 53,
+            "maxFrame": 15,
+            "minimumZ_m": 0.937182
+          },
+          {
+            "clip": "Hit",
+            "intersections": 1073,
+            "upperTorsoIntersections": 547,
+            "maxPerFrame": 52,
+            "maxFrame": 1,
+            "minimumZ_m": 0.936156
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 1176,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": 0.003673
+          },
+          {
+            "clip": "Run",
+            "intersections": 719,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 49,
+            "maxFrame": 7,
+            "minimumZ_m": -0.009431
+          },
+          {
+            "clip": "Action",
+            "intersections": 744,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": -0.007049
+          },
+          {
+            "clip": "Hit",
+            "intersections": 504,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": -0.017521
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 735,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 15,
+            "maxFrame": 1,
+            "minimumZ_m": -0.006698
+          },
+          {
+            "clip": "Run",
+            "intersections": 507,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 42,
+            "maxFrame": 19,
+            "minimumZ_m": -0.010849
+          },
+          {
+            "clip": "Action",
+            "intersections": 465,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 15,
+            "maxFrame": 1,
+            "minimumZ_m": -0.006698
+          },
+          {
+            "clip": "Hit",
+            "intersections": 315,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 15,
+            "maxFrame": 1,
+            "minimumZ_m": -0.006698
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 44,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 25
+        },
+        "R": {
+          "sampledToeVertices": 43,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 25
+        }
+      }
+    }
+  },
+  "druid": {
+    "baseline": {
+      "blendSha256": "829af70043c86b248ced8ac7e94a7579b0dce69eb81acc840567c72c0777f904",
+      "sampledFrames": 134,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 4268,
+            "upperTorsoIntersections": 1215,
+            "maxPerFrame": 91,
+            "maxFrame": 32,
+            "minimumZ_m": 0.884821
+          },
+          {
+            "clip": "Run",
+            "intersections": 2007,
+            "upperTorsoIntersections": 904,
+            "maxPerFrame": 66,
+            "maxFrame": 19,
+            "minimumZ_m": 0.792751
+          },
+          {
+            "clip": "Action",
+            "intersections": 2037,
+            "upperTorsoIntersections": 841,
+            "maxPerFrame": 88,
+            "maxFrame": 2,
+            "minimumZ_m": 0.884821
+          },
+          {
+            "clip": "Hit",
+            "intersections": 1621,
+            "upperTorsoIntersections": 603,
+            "maxPerFrame": 91,
+            "maxFrame": 7,
+            "minimumZ_m": 0.884821
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 2058,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 42,
+            "maxFrame": 1,
+            "minimumZ_m": 0.00405
+          },
+          {
+            "clip": "Run",
+            "intersections": 1521,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 61,
+            "maxFrame": 8,
+            "minimumZ_m": -0.012709
+          },
+          {
+            "clip": "Action",
+            "intersections": 1302,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 42,
+            "maxFrame": 1,
+            "minimumZ_m": 0.001113
+          },
+          {
+            "clip": "Hit",
+            "intersections": 882,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 42,
+            "maxFrame": 1,
+            "minimumZ_m": -0.001583
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 1617,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 33,
+            "maxFrame": 1,
+            "minimumZ_m": 0.00405
+          },
+          {
+            "clip": "Run",
+            "intersections": 1269,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 57,
+            "maxFrame": 25,
+            "minimumZ_m": -0.012833
+          },
+          {
+            "clip": "Action",
+            "intersections": 1023,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 33,
+            "maxFrame": 1,
+            "minimumZ_m": 0.00405
+          },
+          {
+            "clip": "Hit",
+            "intersections": 693,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 33,
+            "maxFrame": 1,
+            "minimumZ_m": 0.00405
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 50,
+          "exposedAtRunQuarter": 10,
+          "mostExposedDuringRun": 10,
+          "sampledRunFrames": 33
+        },
+        "R": {
+          "sampledToeVertices": 48,
+          "exposedAtRunQuarter": 5,
+          "mostExposedDuringRun": 5,
+          "sampledRunFrames": 33
+        }
+      }
+    },
+    "candidate": {
+      "blendSha256": "762eb4f93b841f34d5dc6e97b28b37d5dadba77570d80014552dfeaf779961f1",
+      "sampledFrames": 134,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 4268,
+            "upperTorsoIntersections": 1215,
+            "maxPerFrame": 91,
+            "maxFrame": 32,
+            "minimumZ_m": 0.884821
+          },
+          {
+            "clip": "Run",
+            "intersections": 2007,
+            "upperTorsoIntersections": 904,
+            "maxPerFrame": 66,
+            "maxFrame": 19,
+            "minimumZ_m": 0.792751
+          },
+          {
+            "clip": "Action",
+            "intersections": 2037,
+            "upperTorsoIntersections": 841,
+            "maxPerFrame": 88,
+            "maxFrame": 2,
+            "minimumZ_m": 0.884821
+          },
+          {
+            "clip": "Hit",
+            "intersections": 1621,
+            "upperTorsoIntersections": 603,
+            "maxPerFrame": 91,
+            "maxFrame": 7,
+            "minimumZ_m": 0.884821
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 1176,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": -0.0055
+          },
+          {
+            "clip": "Run",
+            "intersections": 945,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 43,
+            "maxFrame": 8,
+            "minimumZ_m": -0.023357
+          },
+          {
+            "clip": "Action",
+            "intersections": 744,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": -0.010341
+          },
+          {
+            "clip": "Hit",
+            "intersections": 504,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 24,
+            "maxFrame": 1,
+            "minimumZ_m": -0.012838
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 1078,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 22,
+            "maxFrame": 1,
+            "minimumZ_m": -0.005279
+          },
+          {
+            "clip": "Run",
+            "intersections": 881,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 48,
+            "maxFrame": 25,
+            "minimumZ_m": -0.023299
+          },
+          {
+            "clip": "Action",
+            "intersections": 682,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 22,
+            "maxFrame": 1,
+            "minimumZ_m": -0.005279
+          },
+          {
+            "clip": "Hit",
+            "intersections": 462,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 22,
+            "maxFrame": 1,
+            "minimumZ_m": -0.005279
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 50,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 33
+        },
+        "R": {
+          "sampledToeVertices": 48,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 33
+        }
+      }
+    }
+  },
+  "necromancer": {
+    "baseline": {
+      "blendSha256": "c49326a849084d6223a2686fd2fb6063dce8a8d4354e70e639826482b8ef96b1",
+      "sampledFrames": 126,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 3028,
+            "upperTorsoIntersections": 713,
+            "maxPerFrame": 69,
+            "maxFrame": 32,
+            "minimumZ_m": 0.935853
+          },
+          {
+            "clip": "Run",
+            "intersections": 1533,
+            "upperTorsoIntersections": 262,
+            "maxPerFrame": 69,
+            "maxFrame": 4,
+            "minimumZ_m": 0.87305
+          },
+          {
+            "clip": "Action",
+            "intersections": 1642,
+            "upperTorsoIntersections": 378,
+            "maxPerFrame": 71,
+            "maxFrame": 26,
+            "minimumZ_m": 0.935853
+          },
+          {
+            "clip": "Hit",
+            "intersections": 1291,
+            "upperTorsoIntersections": 303,
+            "maxPerFrame": 78,
+            "maxFrame": 3,
+            "minimumZ_m": 0.935853
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 882,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 18,
+            "maxFrame": 1,
+            "minimumZ_m": 0.00415
+          },
+          {
+            "clip": "Run",
+            "intersections": 450,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 18,
+            "maxFrame": 1,
+            "minimumZ_m": -0.011937
+          },
+          {
+            "clip": "Action",
+            "intersections": 558,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 18,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004121
+          },
+          {
+            "clip": "Hit",
+            "intersections": 378,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 18,
+            "maxFrame": 1,
+            "minimumZ_m": 0.003851
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 1323,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 27,
+            "maxFrame": 1,
+            "minimumZ_m": 0.00415
+          },
+          {
+            "clip": "Run",
+            "intersections": 675,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 27,
+            "maxFrame": 1,
+            "minimumZ_m": -0.003641
+          },
+          {
+            "clip": "Action",
+            "intersections": 837,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 27,
+            "maxFrame": 1,
+            "minimumZ_m": 0.00415
+          },
+          {
+            "clip": "Hit",
+            "intersections": 567,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 27,
+            "maxFrame": 1,
+            "minimumZ_m": 0.00415
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 46,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 25
+        },
+        "R": {
+          "sampledToeVertices": 48,
+          "exposedAtRunQuarter": 6,
+          "mostExposedDuringRun": 6,
+          "sampledRunFrames": 25
+        }
+      }
+    },
+    "candidate": {
+      "blendSha256": "da71dcb238e9470a72e85bb8886d3cbfabbb468dd026eff13bcf0aaaecb91749",
+      "sampledFrames": 126,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 3028,
+            "upperTorsoIntersections": 713,
+            "maxPerFrame": 69,
+            "maxFrame": 32,
+            "minimumZ_m": 0.935853
+          },
+          {
+            "clip": "Run",
+            "intersections": 1533,
+            "upperTorsoIntersections": 262,
+            "maxPerFrame": 69,
+            "maxFrame": 4,
+            "minimumZ_m": 0.87305
+          },
+          {
+            "clip": "Action",
+            "intersections": 1642,
+            "upperTorsoIntersections": 378,
+            "maxPerFrame": 71,
+            "maxFrame": 26,
+            "minimumZ_m": 0.935853
+          },
+          {
+            "clip": "Hit",
+            "intersections": 1291,
+            "upperTorsoIntersections": 303,
+            "maxPerFrame": 78,
+            "maxFrame": 3,
+            "minimumZ_m": 0.935853
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 343,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 7,
+            "maxFrame": 1,
+            "minimumZ_m": 0.000816
+          },
+          {
+            "clip": "Run",
+            "intersections": 175,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 7,
+            "maxFrame": 1,
+            "minimumZ_m": -0.017085
+          },
+          {
+            "clip": "Action",
+            "intersections": 217,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 7,
+            "maxFrame": 1,
+            "minimumZ_m": 0.000787
+          },
+          {
+            "clip": "Hit",
+            "intersections": 147,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 7,
+            "maxFrame": 1,
+            "minimumZ_m": -0.001273
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 441,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 9,
+            "maxFrame": 1,
+            "minimumZ_m": -0.0055
+          },
+          {
+            "clip": "Run",
+            "intersections": 225,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 9,
+            "maxFrame": 1,
+            "minimumZ_m": -0.014884
+          },
+          {
+            "clip": "Action",
+            "intersections": 279,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 9,
+            "maxFrame": 1,
+            "minimumZ_m": -0.0055
+          },
+          {
+            "clip": "Hit",
+            "intersections": 189,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 9,
+            "maxFrame": 1,
+            "minimumZ_m": -0.0055
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 46,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 25
+        },
+        "R": {
+          "sampledToeVertices": 48,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 25
+        }
+      }
+    }
+  },
+  "paladin": {
+    "baseline": {
+      "blendSha256": "df3429bd1748fcb9f3dd322b632ce29cb0860c0cb985892e968daabc47e549d6",
+      "sampledFrames": 126,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 4181,
+            "upperTorsoIntersections": 807,
+            "maxPerFrame": 92,
+            "maxFrame": 9,
+            "minimumZ_m": 0.905494
+          },
+          {
+            "clip": "Run",
+            "intersections": 1714,
+            "upperTorsoIntersections": 427,
+            "maxPerFrame": 83,
+            "maxFrame": 23,
+            "minimumZ_m": 0.840836
+          },
+          {
+            "clip": "Action",
+            "intersections": 1937,
+            "upperTorsoIntersections": 535,
+            "maxPerFrame": 82,
+            "maxFrame": 2,
+            "minimumZ_m": 0.905494
+          },
+          {
+            "clip": "Hit",
+            "intersections": 1520,
+            "upperTorsoIntersections": 379,
+            "maxPerFrame": 95,
+            "maxFrame": 19,
+            "minimumZ_m": 0.905494
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 1372,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 28,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          },
+          {
+            "clip": "Run",
+            "intersections": 768,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 35,
+            "maxFrame": 1,
+            "minimumZ_m": 0.001934
+          },
+          {
+            "clip": "Action",
+            "intersections": 868,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 28,
+            "maxFrame": 1,
+            "minimumZ_m": 0.003647
+          },
+          {
+            "clip": "Hit",
+            "intersections": 588,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 28,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 1274,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 26,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          },
+          {
+            "clip": "Run",
+            "intersections": 653,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 30,
+            "maxFrame": 13,
+            "minimumZ_m": 0.002494
+          },
+          {
+            "clip": "Action",
+            "intersections": 806,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 26,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          },
+          {
+            "clip": "Hit",
+            "intersections": 546,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 26,
+            "maxFrame": 1,
+            "minimumZ_m": 0.004
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 50,
+          "exposedAtRunQuarter": 14,
+          "mostExposedDuringRun": 14,
+          "sampledRunFrames": 25
+        },
+        "R": {
+          "sampledToeVertices": 52,
+          "exposedAtRunQuarter": 10,
+          "mostExposedDuringRun": 10,
+          "sampledRunFrames": 25
+        }
+      }
+    },
+    "candidate": {
+      "blendSha256": "f4a6681a30be37b7f06d0def7b911c56f9795f6d567d69d18a8bcf955b4bc10f",
+      "sampledFrames": 126,
+      "parts": {
+        "G14_Mill_Traveler_Vest": [
+          {
+            "clip": "Idle",
+            "intersections": 4181,
+            "upperTorsoIntersections": 807,
+            "maxPerFrame": 92,
+            "maxFrame": 9,
+            "minimumZ_m": 0.905494
+          },
+          {
+            "clip": "Run",
+            "intersections": 1714,
+            "upperTorsoIntersections": 427,
+            "maxPerFrame": 83,
+            "maxFrame": 23,
+            "minimumZ_m": 0.840836
+          },
+          {
+            "clip": "Action",
+            "intersections": 1937,
+            "upperTorsoIntersections": 535,
+            "maxPerFrame": 82,
+            "maxFrame": 2,
+            "minimumZ_m": 0.905494
+          },
+          {
+            "clip": "Hit",
+            "intersections": 1520,
+            "upperTorsoIntersections": 379,
+            "maxPerFrame": 95,
+            "maxFrame": 19,
+            "minimumZ_m": 0.905494
+          }
+        ],
+        "G15_River_Tread_Boot_L": [
+          {
+            "clip": "Idle",
+            "intersections": 784,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 16,
+            "maxFrame": 1,
+            "minimumZ_m": -0.004998
+          },
+          {
+            "clip": "Run",
+            "intersections": 440,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 21,
+            "maxFrame": 1,
+            "minimumZ_m": -0.008633
+          },
+          {
+            "clip": "Action",
+            "intersections": 496,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 16,
+            "maxFrame": 1,
+            "minimumZ_m": -0.005464
+          },
+          {
+            "clip": "Hit",
+            "intersections": 336,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 16,
+            "maxFrame": 1,
+            "minimumZ_m": -0.006595
+          }
+        ],
+        "G15_River_Tread_Boot_R": [
+          {
+            "clip": "Idle",
+            "intersections": 686,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 14,
+            "maxFrame": 1,
+            "minimumZ_m": -0.00522
+          },
+          {
+            "clip": "Run",
+            "intersections": 348,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 17,
+            "maxFrame": 15,
+            "minimumZ_m": -0.00829
+          },
+          {
+            "clip": "Action",
+            "intersections": 434,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 14,
+            "maxFrame": 1,
+            "minimumZ_m": -0.00522
+          },
+          {
+            "clip": "Hit",
+            "intersections": 294,
+            "upperTorsoIntersections": 0,
+            "maxPerFrame": 14,
+            "maxFrame": 1,
+            "minimumZ_m": -0.00522
+          }
+        ]
+      },
+      "runToeCoverage": {
+        "L": {
+          "sampledToeVertices": 50,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 25
+        },
+        "R": {
+          "sampledToeVertices": 52,
+          "exposedAtRunQuarter": 0,
+          "mostExposedDuringRun": 0,
+          "sampledRunFrames": 25
+        }
+      }
+    }
+  }
+}

@@ -12,10 +12,10 @@ const courtyardObjects = [
   'Harbor_Beacon', 'Harbor_Headlands', 'Harbor_Pier', 'Harbor_Sailboat',
 ] as const;
 
-function heroAsset(job: string): HarborAsset {
+function heroAsset(job: string, blend: string, revision = 'v1'): HarborAsset {
   return {
-    id: 'harbor-hero-' + job, url: '/assets/world/harbor/heroes/' + job + '.glb',
-    source: { workspace: 'agyGame', version: 'harbor-actors-v1', blend: 'assets_raw/world/harbor/heroes.blend', objects: ['COL_' + job] },
+    id: 'harbor-hero-' + job, url: '/assets/world/harbor/heroes/' + job + '-tripo.glb',
+    source: { workspace: 'agyGame', version: 'harbor-' + job + '-tripo-' + revision, blend: 'assets_raw/world/harbor/pilot/' + blend, objects: ['Root_Hero'] },
     nodes: ['Root_Hero', 'Grip_R', 'Grip_L', 'Gear_primary', 'Gear_alternate'],
   };
 }
@@ -29,16 +29,11 @@ function creatureAsset(id: string, root: string): HarborAsset {
 }
 
 export const harborHeroes = {
-  barbarian: {
-    ...heroAsset('barbarian'),
-    url: '/assets/world/harbor/heroes/barbarian-tripo.glb',
-    source: {
-      workspace: 'agyGame', version: 'harbor-barbarian-tripo-v1',
-      blend: 'assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend', objects: ['Root_Hero'],
-    },
-  },
-  paladin: heroAsset('paladin'), assassin: heroAsset('assassin'),
-  necromancer: heroAsset('necromancer'), druid: heroAsset('druid'),
+  barbarian: heroAsset('barbarian', 'barbarian/barbarian-game.blend'),
+  paladin: heroAsset('paladin', 'shore-quality/paladin-pauldrons/paladin.blend', 'v2'),
+  assassin: heroAsset('assassin', 'tripo-heroes/assassin/assassin.blend'),
+  necromancer: heroAsset('necromancer', 'shore-quality/necromancer-tailored-hem/necromancer.blend'),
+  druid: heroAsset('druid', 'shore-quality/druid-silhouette/druid.blend', 'v2'),
 };
 export const harborCreatures = { enemy: creatureAsset('enemy', 'Briarback'), minion: creatureAsset('minion', 'Skeleton_Minion') };
 

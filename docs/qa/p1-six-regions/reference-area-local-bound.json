@@ -1,0 +1,237 @@
+{
+  "anchor": [
+    -9448.55,
+    68.236,
+    56.3225
+  ],
+  "candidate_tiles": 3,
+  "counted_zone_ids": [
+    12,
+    40,
+    44
+  ],
+  "detour_portals": false,
+  "exclude_liquid_chunks": true,
+  "human_height_source_units": {
+    "female": {
+      "collision_height": 1.9129999876022339,
+      "display_id": 50,
+      "display_scale": 1.0,
+      "geo_box_z": [
+        -0.002222999930381775,
+        1.924934983253479
+      ],
+      "model_id": 50,
+      "model_name": "Character\\Human\\Female\\HumanFemale.mdx",
+      "model_scale": 1.0,
+      "visual_box_height": 1.9271579831838608
+    },
+    "male": {
+      "collision_height": 2.0309998989105225,
+      "display_id": 49,
+      "display_scale": 1.0,
+      "geo_box_z": [
+        -0.0006939999875612557,
+        2.129199981689453
+      ],
+      "model_id": 49,
+      "model_name": "Character\\Human\\Male\\HumanMale.mdx",
+      "model_scale": 1.0,
+      "visual_box_height": 2.1298939816770144
+    }
+  },
+  "input_manifest": {
+    "dbc/AreaTable.dbc": {
+      "bytes": 366962,
+      "sha256": "eb4bcfa77b03aed853c4783ac260a4259970effaad5b8a74d868783b4dbdc44e"
+    },
+    "dbc/ChrRaces.dbc": {
+      "bytes": 6201,
+      "sha256": "3d3e1443e8e97b1810275a45bc3f0588c83d876d04121401cc5adaa02f507bcd"
+    },
+    "dbc/CreatureDisplayInfo.dbc": {
+      "bytes": 1610064,
+      "sha256": "a12109c610ca82af993d7c8562617ad88ab538293649f89ee0e4bed7ce85a37a"
+    },
+    "dbc/CreatureModelData.dbc": {
+      "bytes": 197135,
+      "sha256": "2ff650f7a1b20a7edb088ffaa88f13b747b63a2a29ee6e3dc3c0d475d5ccdfe2"
+    },
+    "maps/0004831.map": {
+      "bytes": 74786,
+      "sha256": "f46c285aef800cf6b0688f02821c73abe89d5915218421541a332b2e465b14b5"
+    },
+    "maps/0004931.map": {
+      "bytes": 116946,
+      "sha256": "72b32b150724cc1a09135ef231953f285b9196e957003274ded89b63dfaf4273"
+    },
+    "maps/0004932.map": {
+      "bytes": 112158,
+      "sha256": "84382d1d542bd68a55d06bf0f39967a05801f0aff6486704dc72ccbf86cb89aa"
+    },
+    "mmaps/0004831.mmtile": {
+      "bytes": 1246844,
+      "sha256": "ca147d37485001e274ea573b37a56e7f6e083de3e34fae0122378cda719e162b"
+    },
+    "mmaps/0004931.mmtile": {
+      "bytes": 1057104,
+      "sha256": "00f54fde22616c61526977a7a4257438c922deca4f10ced8857ad90d4158bd27"
+    },
+    "mmaps/0004932.mmtile": {
+      "bytes": 1009020,
+      "sha256": "d1325abf8375f29ae94d81fb65d5d130a25eac3eb09c69734ea2f7afacf511f2"
+    }
+  },
+  "loaded_nav_tiles": 3,
+  "lower_normalized_m2": {
+    "female": 183964.05836328253,
+    "male": 150609.25000000012
+  },
+  "lower_source_u2": 254177.65930751248,
+  "missing_nav_tiles": [],
+  "portal_counts": {
+    "49,31 to 48,31": 26,
+    "49,32 to 49,31": 48
+  },
+  "reachable_ground_polygons": 5473,
+  "reference_h_below_means_area_shortfall": 2.2581415448285376,
+  "rejected_nav_tiles": {},
+  "relevant_tiles": 3,
+  "source_commit": "cefe45546e001f7745022479912dd140861a3647",
+  "step_source_units": 0.649550422243769,
+  "strict_liquid_transit": true,
+  "strict_zones": true,
+  "tiles": {
+    "48,31": {
+      "area_id_counts": {
+        "9": 20,
+        "12": 118,
+        "1519": 68,
+        "1617": 50
+      },
+      "bounds_detour": [
+        0.0,
+        2.1817779541015625,
+        -9066.666015625,
+        533.3333129882812,
+        384.12811279296875,
+        -8533.3330078125
+      ],
+      "detour_xy": [
+        13,
+        13
+      ],
+      "flags_area_histogram": {
+        "1/1": 6044,
+        "8/8": 432
+      },
+      "goldshire_candidates": [],
+      "ground_polygons": 6044,
+      "nonreciprocal_link_count": 0,
+      "polygons": 6476,
+      "reachable_ground_polygons": 1661,
+      "rejected_polygons": [],
+      "walkable_height_radius_climb": [
+        1.5999995470046997,
+        0.5333331823348999,
+        1.5999995470046997
+      ],
+      "zones": {
+        "12": {
+          "approx_union_source_u2": 61680.24293394145,
+          "lower_source_u2": 58337.44706439202
+        }
+      }
+    },
+    "49,31": {
+      "area_id_counts": {
+        "12": 172,
+        "87": 32,
+        "89": 13,
+        "92": 34,
+        "1617": 5
+      },
+      "bounds_detour": [
+        0.0,
+        2.1817779541015625,
+        -9599.9990234375,
+        533.3333129882812,
+        235.24673461914062,
+        -9066.666015625
+      ],
+      "detour_xy": [
+        13,
+        12
+      ],
+      "flags_area_histogram": {
+        "1/1": 5227,
+        "8/8": 230
+      },
+      "goldshire_candidates": [
+        [
+          0.39259647369384965,
+          1866
+        ]
+      ],
+      "ground_polygons": 5227,
+      "nonreciprocal_link_count": 0,
+      "polygons": 5457,
+      "reachable_ground_polygons": 2622,
+      "rejected_polygons": [],
+      "walkable_height_radius_climb": [
+        1.5999995470046997,
+        0.5333331823348999,
+        1.5999995470046997
+      ],
+      "zones": {
+        "12": {
+          "approx_union_source_u2": 138580.9004877637,
+          "lower_source_u2": 134695.75968707888
+        }
+      }
+    },
+    "49,32": {
+      "area_id_counts": {
+        "9": 14,
+        "12": 61,
+        "18": 133,
+        "54": 7,
+        "59": 25,
+        "87": 16
+      },
+      "bounds_detour": [
+        -533.3333129882812,
+        2.1817779541015625,
+        -9599.9990234375,
+        0.0,
+        235.24673461914062,
+        -9066.666015625
+      ],
+      "detour_xy": [
+        12,
+        12
+      ],
+      "flags_area_histogram": {
+        "1/1": 4546,
+        "8/8": 643
+      },
+      "goldshire_candidates": [],
+      "ground_polygons": 4546,
+      "nonreciprocal_link_count": 0,
+      "polygons": 5189,
+      "reachable_ground_polygons": 1190,
+      "rejected_polygons": [],
+      "walkable_height_radius_climb": [
+        1.5999995470046997,
+        0.5333331823348999,
+        1.5999995470046997
+      ],
+      "zones": {
+        "12": {
+          "approx_union_source_u2": 63050.22844090755,
+          "lower_source_u2": 61144.45255604158
+        }
+      }
+    }
+  }
+}

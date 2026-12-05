@@ -85,7 +85,7 @@ def joint_layout():
     return bones
 
 
-def make_rig(body):
+def make_rig(body, layout=None):
     root = bpy.data.objects.new("Root_Hero", None)
     bpy.context.collection.objects.link(root)
     rig = bpy.data.objects.new("Harbor_Humanoid", bpy.data.armatures.new("Harbor_Humanoid"))
@@ -93,7 +93,7 @@ def make_rig(body):
     rig.parent = root
     activate(rig)
     bpy.ops.object.mode_set(mode="EDIT")
-    for name, (head, tail, parent) in joint_layout().items():
+    for name, (head, tail, parent) in (joint_layout() if layout is None else layout).items():
         bone = rig.data.edit_bones.new(name)
         bone.head, bone.tail = head, tail
         if parent:
@@ -213,9 +213,9 @@ def fit_run_height(rig, body, frames):
     pelvis.location = (0, 0, 0)
 
 
-def animate(rig, body):
+def animate(rig, body, kind="barbarian", clips=None, fit_floor=fit_run_height, floor_clips=("Run",)):
     data = rig.animation_data_create()
-    for clip, keys in animation_clips("barbarian").items():
+    for clip, keys in (animation_clips(kind) if clips is None else clips).items():
         for frame, pose in keys:
             for bone_name, role in CLIP_ROLES.items():
                 bone = rig.pose.bones[bone_name]
@@ -226,10 +226,10 @@ def animate(rig, body):
                 local.make_compatible(bone.rotation_quaternion)
                 bone.rotation_quaternion = local
                 bone.keyframe_insert(data_path="rotation_quaternion", frame=frame, group=bone_name)
-        if clip == "Run":
-            fit_run_height(rig, body, range(keys[0][0], keys[-1][0] + 1))
+        if clip in floor_clips:
+            fit_floor(rig, body, range(keys[0][0], keys[-1][0] + 1))
         action, slot = data.action, data.action_slot
-        action.name = "Barbarian_" + clip
+        action.name = kind.title() + "_" + clip
         data.action = None
         track = data.nla_tracks.new()
         track.name = clip
