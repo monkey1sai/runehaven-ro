@@ -373,6 +373,7 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
     render(state: ContinentHudState & { growth?: ContinentGrowthHud; fieldGear?: FieldGearHud<GearId> }) {
       hud.hidden = mapOpen;
       hud.toggleAttribute('data-combat', !!state.growth?.inCombat);
+      hud.toggleAttribute('data-receipt', !!state.showingReceipt);
       playerJob.textContent = HARBOR_CLASSES[state.job].name.zh;
       level.hidden = Boolean(state.growth);
       level.textContent = 'Lv. ' + state.level;

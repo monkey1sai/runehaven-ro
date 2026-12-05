@@ -371,6 +371,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       if (job === 'barbarian') {
         expect(starter.state().notice).toContain('首次取得石殼短衣');
         expect(starter.state().notice).toContain('VIT +3');
+        expect(starter.state().showingReceipt).toBe(true);
         expect(starter.state().fieldGear).toMatchObject({
           equipped: '未穿戴野外護甲', canChange: true,
           items: [{ name: '石殼短衣', equipped: false, owned: true, materialCount: 1 }],

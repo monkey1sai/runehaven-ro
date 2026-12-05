@@ -83,6 +83,7 @@ export interface ContinentHudState {
   skillReady?: boolean;
   skillHint?: string;
   notice?: string;
+  showingReceipt?: boolean;
   canEquip?: boolean;
   canClaim?: boolean;
   equipped?: string;
@@ -383,6 +384,7 @@ export function createContinentAdventure(
         canChange: writable && !inCombat && !saving, items: fieldItems,
       } : undefined,
       notice,
+      showingReceipt: !!receipt && notice === receipt.text,
     });
   }
 

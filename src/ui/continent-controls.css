@@ -337,7 +337,7 @@
 }
 #continent-job-enter:hover { color: #111d16; background: #f7da8f; }
 body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt, .continent-road-markers),
-.continent:has(#continent-hud[data-combat]) :is(.continent-journal-prompt, .continent-road-markers) {
+.continent:has(#continent-hud:is([data-combat], [data-receipt])) :is(.continent-journal-prompt, .continent-road-markers) {
   visibility: hidden;
 }
 @media (max-width: 560px) {

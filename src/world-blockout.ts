@@ -176,7 +176,7 @@ async function start() {
     let walkingTo: string | undefined;
     let walkingGoal: GroundPoint | undefined;
     let cameraYaw = 0;
-    let cameraDistance = 1;
+    let cameraDistance = window.matchMedia('(any-pointer: coarse) and (orientation: landscape) and (max-height: 430px)').matches ? 0.78 : 1;
     let lastTouchOrbit = -Infinity;
     let movementStick: number | undefined;
     let stickYaw = 0;
