@@ -116,7 +116,15 @@
             <span class="continent-life" id="continent-player-life"></span>
             <progress class="continent-bar" aria-label="角色生命" id="continent-player-hp"></progress>
             <progress class="continent-bar continent-xp" aria-label="升級進度" id="continent-player-xp" hidden></progress>
+            <div class="continent-growth-meters" id="continent-growth-meters" hidden>
+              <span id="continent-base-label">角色 Base Lv. 1</span>
+              <progress class="continent-bar continent-xp" aria-label="角色經驗" id="continent-base-xp"></progress>
+              <span id="continent-job-label">職業 Job Lv. 1</span>
+              <progress class="continent-bar continent-xp" aria-label="職業經驗" id="continent-job-xp"></progress>
+            </div>
+            <span class="continent-life" id="continent-resource" hidden></span>
             <span class="continent-equipment" id="continent-equipment" hidden></span>
+            <button type="button" id="continent-growth-open" aria-haspopup="dialog" aria-controls="continent-growth" hidden>成長</button>
           </section>
           <section class="continent-enemy" id="continent-enemy" aria-label="目標狀態" hidden>
             <div class="continent-vitals-title"><strong id="continent-enemy-name"></strong><span id="continent-enemy-life"></span></div>
@@ -137,6 +145,13 @@
               <button type="button" id="continent-target" aria-keyshortcuts="R"><kbd aria-hidden="true">R</kbd>鎖定</button>
               <button type="button" id="continent-attack" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>攻擊</button>
               <button type="button" id="continent-skill" aria-keyshortcuts="2"><kbd aria-hidden="true">2</kbd><span id="continent-skill-label">技能</span></button>
+              <div class="continent-learned-controls" id="continent-learned-controls" hidden>
+                <button type="button" id="continent-learned-skill" aria-keyshortcuts="3" aria-labelledby="continent-learned-skill-label" aria-describedby="continent-learned-skill-hint">
+                  <kbd aria-hidden="true">3</kbd><span id="continent-learned-skill-label"></span>
+                  <small id="continent-learned-skill-hint" hidden></small>
+                </button>
+                <button type="button" id="continent-cycle-skill" aria-keyshortcuts="4" hidden><kbd aria-hidden="true">4</kbd>切換招式</button>
+              </div>
             </div>
           </div>
         </div>
@@ -158,6 +173,21 @@
         <a id="legacy" href="./index.html">回到符文港</a>
       </footer>
     </main>
+    <dialog class="continent-growth" id="continent-growth" aria-labelledby="continent-growth-title">
+      <header class="continent-growth-heading">
+        <h2 id="continent-growth-title">角色成長</h2>
+        <button type="button" id="continent-growth-close" autofocus>返回</button>
+      </header>
+      <section aria-labelledby="continent-stat-points">
+        <h3 id="continent-stat-points"></h3>
+        <div class="continent-stat-list" id="continent-stat-list"></div>
+      </section>
+      <section aria-labelledby="continent-skill-points">
+        <h3 id="continent-skill-points"></h3>
+        <ul class="continent-skill-list" id="continent-skill-list"></ul>
+      </section>
+      <output id="continent-growth-notice" aria-live="polite" hidden></output>
+    </dialog>
     <dialog class="continent-job-picker" id="continent-job-picker" aria-labelledby="continent-job-title">
       <div class="continent-picker-heading">
         <h2 id="continent-job-title">選擇職業</h2>

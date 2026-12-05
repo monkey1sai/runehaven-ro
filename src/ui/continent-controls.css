@@ -58,6 +58,97 @@
 .continent-xp { height: 4px; accent-color: #e1b769; }
 .continent-xp::-webkit-progress-value { background: #e1b769; }
 .continent-xp::-moz-progress-bar { background: #e1b769; }
+.continent-growth-meters {
+  display: grid;
+  gap: 3px;
+  color: #ebdfbf;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+.continent-growth-meters[hidden] { display: none; }
+#continent-job-xp { accent-color: #baa6e3; }
+#continent-job-xp::-webkit-progress-value { background: #baa6e3; }
+#continent-job-xp::-moz-progress-bar { background: #baa6e3; }
+#continent-growth-open, .continent-growth button {
+  min-height: 44px;
+  padding: 4px 9px;
+  color: #f6ecd1;
+  background: #293f34;
+  border: 1px solid #a59364;
+  border-radius: 7px;
+  font-size: 13px;
+  touch-action: manipulation;
+}
+#continent-growth-open { pointer-events: auto; }
+#continent-growth-open:disabled, .continent-growth button:disabled { opacity: .68; }
+.continent-growth {
+  inset: 0;
+  width: min(470px, calc(100% - 24px));
+  max-height: 78vh;
+  max-height: 78dvh;
+  padding: 0 12px 12px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #f4f0d9;
+  background: #192f2b;
+  border: 1px solid #c0a879;
+  border-radius: 12px;
+  box-shadow: 0 10px 60px #081512a6;
+}
+.continent-growth::backdrop { background: #08151269; }
+.continent-growth-heading {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  background: #192f2b;
+  border-bottom: 1px solid #5d7062;
+}
+.continent-growth h2 { margin: 0; color: #f3dea7; font-size: 19px; }
+.continent-growth h3 { margin: 8px 0 6px; color: #f3dea7; font-size: 15px; }
+.continent-stat-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+.continent-stat-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  border: 1px solid #526759;
+  border-radius: 7px;
+  font-size: 12px;
+}
+.continent-stat-list span { flex: 1 0 auto; }
+.continent-skill-list { display: grid; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.continent-skill-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2px 8px;
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: #213830;
+}
+.continent-skill-list p, .continent-skill-list small {
+  color: #e2e7d4;
+  margin: 0;
+  font-size: 13px;
+  grid-column: 1 / -1;
+}
+.continent-growth output {
+  position: sticky;
+  bottom: 0;
+  display: block;
+  padding: 6px;
+  background: #263d31;
+  color: #f3dea7;
+  font-size: 13px;
+}
+.continent-growth output[hidden] { display: none; }
 .continent-combat-ui {
   position: absolute;
   display: grid;
@@ -101,6 +192,18 @@
 .continent-actions button:disabled { opacity: .66; border-color: #6c7c72; }
 .continent-actions button:active { background: #59654a; }
 #continent-skill { background: linear-gradient(145deg, #695235f5, #302e23fc); }
+.continent-learned-controls {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+}
+#continent-learned-skill {
+  flex-wrap: wrap;
+  background: linear-gradient(145deg, #49415df5, #29273afc);
+}
+#continent-cycle-skill { white-space: nowrap; }
+#continent-learned-skill small { flex: 0 0 100%; font-weight: 400; }
 .continent-actions .continent-reward { grid-column: 1 / -1; background: #cfb277; color: #19271b; }
 .continent-actions .continent-reward:hover { color: #101a12; }
 #continent-equip { flex-direction: column; gap: 2px; }
