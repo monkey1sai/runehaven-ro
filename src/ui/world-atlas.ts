@@ -11,6 +11,55 @@ export interface AtlasRegion {
 
 type AtlasBounds = { minX: number; maxX: number; minZ: number; maxZ: number };
 
+/** North-up, local crop of the same roads and regions as the world atlas. */
+export function createFieldMinimap(canvas: HTMLCanvasElement, bounds: AtlasBounds,
+  regions: AtlasRegion[], sections: number[][][], landmarks: readonly GroundPoint[]) {
+  const sheet = document.createElement('canvas');
+  sheet.width = sheet.height = 1536;
+  const source = sheet.getContext('2d');
+  const context = canvas.getContext('2d');
+  if (!source || !context) return () => {};
+  const project = atlasProjection(bounds, sheet.width, sheet.height);
+  paintAtlas(source, sheet.width, sheet.height, 1, project, regions, sections);
+  const markerScale = project({ x: 1, z: 0 }).x - project({ x: 0, z: 0 }).x;
+  for (const landmark of landmarks) {
+    const { x, y } = project(landmark);
+    source.fillStyle = '#ffcf74';
+    source.strokeStyle = '#463323';
+    source.beginPath();
+    source.arc(x, y, 3, 0, 2 * Math.PI);
+    source.fill();
+    source.stroke();
+  }
+  const width = canvas.width, height = canvas.height;
+  const span = 145 * markerScale;
+  const depth = span * height / width;
+  let lastX = Infinity, lastY = Infinity, lastYaw = Infinity;
+  return (position: GroundPoint, yaw: number) => {
+    const { x, y } = project(position);
+    if (Math.abs(x - lastX) + Math.abs(y - lastY) < 0.25 && Math.abs(yaw - lastYaw) < 0.02) return;
+    lastX = x; lastY = y; lastYaw = yaw;
+    context.fillStyle = '#243e43';
+    context.fillRect(0, 0, width, height);
+    context.drawImage(sheet, x - span / 2, y - depth / 2, span, depth, 0, 0, width, height);
+    context.save();
+    context.translate(width / 2, height / 2);
+    context.rotate(yaw);
+    context.beginPath();
+    context.moveTo(0, -9);
+    context.lineTo(6, 7);
+    context.lineTo(0, 4);
+    context.lineTo(-6, 7);
+    context.closePath();
+    context.fillStyle = '#fff6ce';
+    context.lineWidth = 2.5;
+    context.strokeStyle = '#453422';
+    context.stroke();
+    context.fill();
+    context.restore();
+  };
+}
+
 function containsPoint(polygon: number[][], point: GroundPoint) {
   let inside = false;
   for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {

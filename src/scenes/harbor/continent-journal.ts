@@ -424,6 +424,19 @@ export function installContinentJournal(
       updatePrompt();
     },
     updateMarkers,
+    objective() {
+      if (nearRoadEvent) return nearRoadEvent.title;
+      const active = [contract, ...CONTINENT_CONTRACTS].find(entry => {
+        const stage = journal.stage(entry);
+        return stage === 'accepted' || stage === 'surveyed';
+      });
+      if (active) {
+        if (journal.stage(active) === 'surveyed') return '回報' + active.contact;
+        if (active.requiresWin && wins === 0) return '擊退磨坊野怪並領獎';
+        return '調查' + getSite(active.end).label;
+      }
+      return nearby?.title;
+    },
     onEnemyClaimed: roadside.onEnemyClaimed,
     updateRescueWorker(point: GroundPoint, seconds: number, canTraverse: (from: GroundPoint, to: GroundPoint) => boolean) {
       const progress = roadside.mineRescue();

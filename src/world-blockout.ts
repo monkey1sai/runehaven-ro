@@ -37,7 +37,8 @@ import { blendContinentHorizon } from './scenes/harbor/continent-horizon';
 import { loadContinentWorld } from './scenes/harbor/load-continent-world';
 import { loadContinentFieldArt } from './scenes/harbor/continent-field-art';
 import { HarborMovementClock, MOVE_SPEED, type GroundPoint } from './scenes/harbor/movement';
-import { atlasProjection, paintAtlas, regionAt } from './ui/world-atlas';
+import { atlasProjection, createFieldMinimap, paintAtlas, regionAt } from './ui/world-atlas';
+import { createCombatNumbers } from './ui/continent-combat-numbers';
 import {
   blockoutLength, blockoutStart,
 } from './scenes/harbor/world-blockout-navigation';
@@ -193,10 +194,12 @@ async function start() {
     let groundHeight = 0;
     let controls: ReturnType<typeof bindContinentControls<FieldArmorId>>;
     let reportEnemyClaim: ((id: string) => boolean) | undefined;
+    const hitNumbers = createCombatNumbers(canvas, scope.signal);
     const adventure = createContinentAdventure({
       scene, shadows, player, playerPosition: () => position, heightAt: navigation.heightAt,
       clearPath: navigation.canTraverse, walkTo: point => setDestination(point, true),
       walkFlank: (side, rear) => { followPath = [side, rear]; walkingTo = undefined; },
+      onCombatNumber: hitNumbers.show,
       onMeleeEngaged: opponent => {
         const bearing = Math.atan2(opponent.x - position.x, opponent.z - position.z);
         openingTurn = millOpeningOrbit(cameraYaw, bearing);
@@ -269,6 +272,9 @@ async function start() {
     const [minX, minZ] = surfaceData.origin;
     const bounds = { minX, minZ, maxX: minX + surfaceData.columns * surfaceData.step,
       maxZ: minZ + surfaceData.rows * surfaceData.step };
+    const miniMap = document.querySelector<HTMLCanvasElement>('#continent-minimap-map')!;
+    const questLine = document.querySelector<HTMLElement>('#continent-minimap-objective')!;
+    const drawMinimap = createFieldMinimap(miniMap, bounds, regions, Object.values(layout.sections), layout.landmarks);
     const mapStops = regions.map(region => {
       const landmark = layout.landmarks.find(entry => entry.id === region.anchor);
       if (!landmark) throw new Error('Missing atlas landmark: ' + region.anchor);
@@ -383,6 +389,7 @@ async function start() {
       hiddenFoliage.clear();
       lastProbe = undefined;
       overview = next;
+      if (next) hitNumbers.clear();
       controls.setOverview(next);
       journal.setOverview(next);
       clearKeys();
@@ -390,7 +397,7 @@ async function start() {
       mapControls.hidden = !next;
       walkControls.hidden = next;
       canvas.tabIndex = next ? -1 : 0;
-      mapView.textContent = next ? '回到行走視角' : '世界地圖';
+      document.querySelector<HTMLElement>('#continent-minimap-label')!.textContent = next ? '回到行走視角' : '世界地圖';
       mapView.setAttribute('aria-pressed', String(next));
       if (next) drawMap();
       lastHudUpdate = -Infinity;
@@ -590,6 +597,7 @@ async function start() {
         ecology.update(position);
         port.update(seconds);
         syncCamera();
+        hitNumbers.update(scene.getTransformMatrix(), trail.viewport, viewportRect);
         journal.updateMarkers();
         // Players can already fight in the harbor while the inland kit is deferred.
         if (position.z > 48 && now >= nextFieldLoad) {
@@ -619,6 +627,12 @@ async function start() {
           ? (followPath.length ? '前往 ' : '已抵達 ') + walkingTo
           : followPath.length ? '前往點選的位置'
             : undefined;
+        if (!overview) {
+          drawMinimap(position, player.rotation.y);
+          const objective = destination ?? journal.objective() ?? location;
+          if (questLine.textContent !== objective) questLine.textContent = objective;
+          questLine.hidden = false;
+        }
         const text = overview
           ? `北路約 ${walkMinutes('dock')} 分鐘　·　東路約 ${walkMinutes('mine')} 分鐘`
           : [location, destination, found?.note ?? (hint && (hint.direction + '方 · ' + hint.site.clue))]

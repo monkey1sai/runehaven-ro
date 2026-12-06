@@ -104,6 +104,7 @@ interface AdventureWorld {
   present(state: ContinentHudState): void;
   onEnemyClaimed?(id: string): boolean;
   onMeleeEngaged?(opponent: GroundPoint): void;
+  onCombatNumber?(point: Vector3, amount: number, kind: 'damage' | 'received' | 'heal'): void;
 }
 
 interface EnemyActor {
@@ -549,6 +550,7 @@ export function createContinentAdventure(
         case 'basic-hit':
         case 'player-hit':
         case 'pet-hit':
+          world.onCombatNumber?.(enemy.root.position.add(new Vector3(0, fieldCreatures[enemy.data.species].height + 0.2, 0)), event.amount, 'damage');
           finishingHit = event.type === 'player-hit' ? skillName(event.skillKey) + '命中，造成 ' + event.amount + ' 傷害，' : undefined;
           const state = combat?.read();
           if (!state?.warning && !state?.shellOpen) enemy.model.act('Hit');
@@ -588,6 +590,7 @@ export function createContinentAdventure(
         }
         case 'player-heal':
         case 'player-effect':
+          if (event.type === 'player-heal') world.onCombatNumber?.(player.position.add(new Vector3(0, 1.9, 0)), event.amount, 'heal');
           notice = skillName(event.skillKey) + (event.type === 'player-heal' ? '恢復生命。' : '已生效。');
           break;
         case 'enemy-cancelled':
@@ -600,6 +603,7 @@ export function createContinentAdventure(
           notice = skillName(event.skillKey) + '打斷了目標。';
           break;
         case 'enemy-hit':
+          world.onCombatNumber?.(player.position.add(new Vector3(0, 1.9, 0)), event.amount, 'received');
           clearWarning();
           if (!hero?.playingAction) hero?.act('Hit');
           notice = `受到 ${event.amount} 傷害`;

@@ -1,0 +1,24 @@
+.continent-hit-numbers {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.continent-hit-numbers span { position: absolute; left: 0; top: 0; }
+.continent-hit-numbers b {
+  display: block;
+  color: #fff5d2;
+  font: italic 700 clamp(15px, 2.1vmin, 24px)/1 Georgia, serif;
+  text-shadow: 0 1px 2px #201006, 1px 1px 3px #24180b;
+  animation: continent-impact-rise 720ms ease-out both;
+}
+.continent-hit-numbers .hit-received { color: #ffab8d; }
+.continent-hit-numbers .hit-heal { color: #b7f5a2; }
+@keyframes continent-impact-rise {
+  from { transform: translate(-50%, -35%) scale(1.12); }
+  75% { opacity: 1; }
+  to { transform: translate(-50%, -130%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .continent-hit-numbers b { animation: none; transform: translate(-50%, -75%); }
+}
