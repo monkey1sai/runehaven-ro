@@ -21,15 +21,15 @@ python tools/asset_pipeline/validate_glb_asset.py .local/assassin-trim-candidate
 
 11,955 三角面、2 個 PBR 材質、3 張內嵌 1024×1024 貼圖。GLB 有 `Root_Hero`、`Grip_R`、`Grip_L`、雙主手及左手匕首掛點，保留 `Idle`、`Run`、`Action`、`Hit`。新舊 GLB 的 15 骨休止矩陣、階層、inverse bind 矩陣、四段動畫的時間和採樣資料、蒙皮權重完整吻合。逐幀最低點落在距地約 0–20 mm。[角色逐幀量測](rig-check.json)
 
-## v2 雙匕首出手
+## v3 穿刺與副手接刃
 
-磨坊相機原先難從雙刃位置分辨蓄力、出刀和收勢。這版先壓低重心蓄力，右手順著胸肩轉向斜斬，左肘收在身前隨後接刃。雙腳沿用原動畫的腳踝位置和腳掌朝向。`Action` 的每幀最小離地高度在 −3 至 +3.5 mm，四段動畫的起訖時間與原版相同。`Idle`、`Run`、`Hit` 的逐通道採樣資料，以及網格、材質及骨架的靜態資料都與原版相同。`Action` 中原先固定的部分骨骼旋轉改為逐幀採樣。場內命中時機仍由遊戲戰鬥系統決定。
+大陸手機側視角實打顯示，先前主手刀尖在出刀時偏離目標方向 0.43 m，副手又向外張開。這版下沉蓄力後把右臂送向正前，左肘回收護身。以 Blender 模型座標量測，`Action` 第 15 幀兩套主手的刀尖前伸 0.870／0.879 m，離前向中線 14／19 mm，副手於第 19 幀向前接刃。雙腳沿用原動畫的腳踝位置和腳掌朝向。`Action` 的每幀最小離地高度在 −3 至 +3.5 mm，四段動畫的起訖時間與原版相同。`Idle`、`Run`、`Hit` 的逐通道採樣資料，以及網格、材質及骨架的靜態資料都與原版相同。`Action` 中原先固定的部分骨骼旋轉改為逐幀採樣。遊戲戰鬥系統決定命中時機及射程。
 
-以 `8598f90` 的同路徑母檔作為輸入，從 Git LFS 取回實體並另存到 `.local/assassin-v1.blend`。修正腳本會檢查輸入 SHA-256。原版 GLB SHA-256 為 `41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2`，本版為 `42f22f1bf65a5eb88411e0ecfbec113d19880ee41d7c47a3b4156e561de00381`。在可見 Chrome 中以正式磨坊相機固定取景，兩種主手裝備分別比對 `Action` 的 25%、50%、75%，兩種配裝均使用左手匕首。固定取景供視覺複評，完整實玩另行驗收。
+以 `8598f90` 的同路徑母檔作為輸入，從 Git LFS 取回實體並另存到 `.local/assassin-v1.blend`。修正腳本會檢查輸入 SHA-256。原版 GLB SHA-256 為 `41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2`，本版為 `ff3c129ffce740e2a42b01126e00b6550dbd093ac9c72271753ed52f349c2535`。由獨立實玩以磨坊路線近距離交戰複驗。
 
 ```powershell
 $blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
 & $blender -b --factory-startup --threads 3 --python-exit-code 1 --python tools/asset_pipeline/refine_assassin_action.py -- `
-  .local/assassin-v1.blend .local/assassin-v2
-python tools/asset_pipeline/validate_glb_asset.py .local/assassin-v2/assassin.glb --kind hero --json
+  .local/assassin-v1.blend .local/assassin-v3
+python tools/asset_pipeline/validate_glb_asset.py .local/assassin-v3/assassin.glb --kind hero --json
 ```
