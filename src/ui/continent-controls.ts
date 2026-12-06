@@ -174,6 +174,7 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
   const hud = document.querySelector<HTMLElement>('#continent-hud')!;
   const joystick = document.querySelector<HTMLDivElement>('#continent-joystick')!;
   const playerJob = document.querySelector<HTMLElement>('#continent-player-job')!;
+  const portrait = document.querySelector<HTMLImageElement>('#continent-player-portrait')!;
   const level = document.querySelector<HTMLElement>('#continent-level')!;
   const playerLife = document.querySelector<HTMLElement>('#continent-player-life')!;
   const playerHp = document.querySelector<HTMLProgressElement>('#continent-player-hp')!;
@@ -374,6 +375,10 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
       hud.hidden = mapOpen;
       hud.toggleAttribute('data-combat', !!state.growth?.inCombat);
       hud.toggleAttribute('data-receipt', !!state.showingReceipt);
+      if (hud.dataset.job !== state.job) {
+        hud.dataset.job = state.job;
+        portrait.src = continentPortraits[state.job];
+      }
       playerJob.textContent = HARBOR_CLASSES[state.job].name.zh;
       level.hidden = Boolean(state.growth);
       level.textContent = 'Lv. ' + state.level;
