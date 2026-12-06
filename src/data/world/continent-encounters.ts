@@ -8,11 +8,11 @@ import type { GroundPoint } from '../../scenes/harbor/movement';
 import { MINE_RESCUE } from './continent-roadside';
 
 const harborCreatures = {
-  beetle: { name: '石臼甲蟲', url: beetle, scale: 1.45, height: 1.1, speed: 1.45,
+  beetle: { name: '石臼甲蟲', url: beetle, scale: 1.45, height: 1.1, daggerContactM: 1.35, speed: 1.45,
     wander: { offset: { x: 0.72, z: 0.84 }, speed: 0.55, pause: 3.6, travel: 2.5 } },
-  briarback: { name: '荊背獸', url: briarback, scale: 1, height: 1.75, speed: 2.75,
+  briarback: { name: '荊背獸', url: briarback, scale: 1, height: 1.75, daggerContactM: 1.6, speed: 2.75,
     wander: { offset: { x: -2.75, z: 1.1 }, speed: 0.98, pause: 2.4, travel: 3.4 } },
-  heron: { name: '潮灣鷺', url: heron, scale: 1.2, height: 1.55, speed: 3.1,
+  heron: { name: '潮灣鷺', url: heron, scale: 1.2, height: 1.55, daggerContactM: 1.1, speed: 3.1,
     wander: { offset: { x: 0.8, z: -1.95 }, speed: 0.72, pause: 4.1, travel: 3.2 } },
 } as const;
 export const fieldCreatures = {

@@ -536,6 +536,32 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
   } finally { engine.dispose(); fixedLoot?.mockRestore(); }
 });
 
+it.each([true, false])('steps into dagger contact on open ground and preserves legal attacks on blocked ground (%s)', async reachable => {
+  const engine = new NullEngine();
+  const scene = new Scene(engine);
+  const heron = continentEncounters.find(entry => entry.id === 'valley-ditch-heron')!;
+  let position = { x: heron.x, z: heron.z - 2 };
+  const walkTo = vi.fn((point: GroundPoint) => {
+    if (reachable) position = { ...point };
+    return reachable;
+  });
+  const engaged = vi.fn();
+  const store = createHarborCharacterStore(async visit => visit(undefined).result, CONTINENT_ROSTER_KEY);
+  const game = createContinentAdventure({
+    scene, shadows: {} as ShadowGenerator, player: new TransformNode('Player', scene),
+    playerPosition: () => position, heightAt: () => 0, clearPath: () => true, walkTo,
+    onMeleeEngaged: engaged, present() {},
+  }, store);
+  try {
+    await game.select('assassin');
+    game.attack();
+    game.tick(0.01, false);
+    expect(walkTo).toHaveBeenCalled();
+    expect(Math.hypot(position.x - heron.x, position.z - heron.z)).toBeCloseTo(reachable ? 1.02 : 2);
+    expect(engaged).toHaveBeenCalledOnce();
+  } finally { game.dispose(); await store.close(); scene.dispose(); engine.dispose(); }
+});
+
 it.each([false, true])('releases a blocked attack order (route accepted: %s)', async routeAccepted => {
   const engine = new NullEngine();
   const scene = new Scene(engine);

@@ -143,7 +143,7 @@ export function createContinentAdventure(
   let writable = true;
   let selected: EnemyActor | undefined;
   let combat: ReturnType<typeof createMillCombat> | undefined;
-  let approach: { lastPosition: GroundPoint; lastProgressAt: number; deadline: number } | undefined;
+  let approach: { stopRange: number; lastPosition: GroundPoint; lastProgressAt: number; deadline: number } | undefined;
   let elapsed = 0;
   let scanAt = 0;
   let presentAt = 0;
@@ -649,13 +649,17 @@ export function createContinentAdventure(
     showState();
   }
 
-  function begin() {
+  function begin(useLegalRange = false) {
     if (!selected || !combat || !stats) return;
     const current = combat.read();
     if (current.phase !== 'ready' && current.phase !== 'fighting') return;
     const at = positions(selected);
     const gap = distance(at.player, at.enemy);
-    if (at.lineOfSight && gap <= stats.basicRange) {
+    // A dagger tip reaches 0.88 m in front of the actor. Walk to the body
+    // on an opening attack order when terrain permits; combat range is unchanged.
+    const stepIn = !useLegalRange && current.phase === 'ready' && character?.job === 'assassin';
+    const stopRange = stepIn ? Math.min(stats.basicRange, fieldCreatures[selected.data.species].daggerContactM) : stats.basicRange;
+    if (at.lineOfSight && gap <= stopRange) {
       stopApproach();
       if (current.phase === 'ready') {
         const nonce = crypto.getRandomValues(new Uint32Array(4));
@@ -667,15 +671,17 @@ export function createContinentAdventure(
       }
     } else if (!approach) {
       // Route to the quarry itself when the direct shortcut cuts across an obstacle or water.
-      const stop = Math.max(0, 1 - stats.basicRange * 0.72 / Math.max(gap, 0.01));
+      const standOff = stepIn ? stopRange - 0.08 : stopRange * 0.72;
+      const stop = Math.max(0, 1 - standOff / Math.max(gap, 0.01));
       const near = { x: at.player.x + (at.enemy.x - at.player.x) * stop,
         z: at.player.z + (at.enemy.z - at.player.z) * stop };
       const direct = at.lineOfSight && !blocked(near, at.enemy);
       if ((!direct || world.walkTo(near) === false) && world.walkTo(at.enemy) === false) {
+        if (at.lineOfSight && gap <= stats.basicRange) return begin(true);
         cannotApproach(selected);
         return;
       }
-      approach = { lastPosition: { x: at.player.x, z: at.player.z }, lastProgressAt: elapsed,
+      approach = { stopRange, lastPosition: { x: at.player.x, z: at.player.z }, lastProgressAt: elapsed,
         deadline: elapsed + Math.max(10, gap * 2 / MOVE_SPEED + 5) };
       notice = '接近' + selected.root.name + '。';
     }
@@ -743,13 +749,16 @@ export function createContinentAdventure(
         showState();
       }
       else if (approach) {
-        if (gap <= stats.basicRange && !blocked(here, enemy.root.position)) begin();
+        if (gap <= approach.stopRange && !blocked(here, enemy.root.position)) begin();
         else {
           if (distance(here, approach.lastPosition) >= 0.12) {
             approach.lastPosition = { x: here.x, z: here.z };
             approach.lastProgressAt = elapsed;
           }
-          if (elapsed - approach.lastProgressAt >= approachStallSeconds || elapsed >= approach.deadline) cannotApproach(enemy);
+          if (elapsed - approach.lastProgressAt >= approachStallSeconds || elapsed >= approach.deadline) {
+            if (gap <= stats.basicRange && !blocked(here, enemy.root.position)) begin(true);
+            else cannotApproach(enemy);
+          }
         }
       }
       if (combat?.read().phase === 'fighting') {
