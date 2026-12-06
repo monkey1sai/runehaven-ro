@@ -2,7 +2,7 @@
 
 ## P3／P4 戰鬥體驗與生活職能
 
-本輪從正式入口 `/` 比較磨坊揮斧、短刃命中、首領預警、觸控 HUD 和相機。隔離候選的相機修正改善交戰掉幀，實測中位 59.880 FPS，依既有 ≥60 門檻仍為 **FAIL**。預警中穿刺的已結算受擊在直向觸控模擬可見。實體手機、地下室正常通關及完整遊戲體驗評分待驗。本輪設計交付只採用可重現的驗收方法和設計規格。 [Small Magic 研究](research/small-magic-experience-study.md) · [評分候選](gdd/v1/game-experience-standard.md) · [實玩驗收方法](qa/game-experience/README.md)
+先前的隔離實驗從正式入口 `/` 比較磨坊揮斧、短刃命中、首領預警、觸控 HUD 和相機。候選 `dcb2bef0ddd73cb1690c465c81e481fed33a967b` 在前台交戰累積 120 秒的樣本中減少掉幀，中位仍為 59.880 FPS，依既有 ≥60 門檻記 **FAIL**。候選 `e58f8e3842212d83809ce4663db4b513296cba33` 的 390×844 Chrome 觸控模擬中，已結算穿刺的受擊與地面預警可同時辨認。原始實驗證據保存在內部驗收索引。實體手機、地下室正常通關及完整遊戲體驗評分待驗。 [Small Magic 研究](research/small-magic-experience-study.md) · [評分候選](gdd/v1/game-experience-standard.md) · [實玩驗收方法](qa/game-experience/README.md)
 
 短期優先逐件驗證目前採用的 Tripo／Blender 模型、裝備與動作。完整港外模型套件待正式相機證據及獨立評分，原始加權分嚴格大於 98 才可放行救援；港外切片五職獨立 MCP 實玩至少 95 後才開實作 PR。接著完成五職正常入口的水車地下室、返港領獎、重開及復戰，通過 P3 既有門檻才開始 P4 正式內容。 [模型門檻](art_bible/level1-5-model-gate.md) · [P3 水車地下室](gdd/v1/p3-watermill.md)
 
