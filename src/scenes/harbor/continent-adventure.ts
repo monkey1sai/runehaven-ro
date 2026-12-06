@@ -7,9 +7,9 @@ import type { AbstractMesh } from '@babylonjs/core/Meshes/abstractMesh';
 import { Mesh } from '@babylonjs/core/Meshes/mesh';
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData';
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder';
-import { CreateDisc } from '@babylonjs/core/Meshes/Builders/discBuilder';
 import { CreateSphere } from '@babylonjs/core/Meshes/Builders/sphereBuilder';
 import { CreateTorus } from '@babylonjs/core/Meshes/Builders/torusBuilder';
+import '@babylonjs/core/Rendering/outlineRenderer';
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode';
 import type { Scene } from '@babylonjs/core/scene';
 import { continentEncounters, continentOpponent, continentVictoryReward, fieldCreatures, millPracticeBeetle, mineralBeetleOpenSeconds } from '../../data/world/continent-encounters';
@@ -78,7 +78,7 @@ export interface ContinentHudState {
   maxHp: number;
   xp?: number;
   nextLevelXp?: number;
-  target?: { name: string; hp: number; maxHp: number; effect?: string };
+  target?: { name: string; hp: number; maxHp: number; effect?: string; windup?: string };
   skillLabel: string;
   skillReady?: boolean;
   skillHint?: string;
@@ -169,8 +169,7 @@ export function createContinentAdventure(
   const rearSpot = CreateTorus('Backstab position', { diameter: 0.95, thickness: 0.13, tessellation: 32 }, scene);
   const rearMaterial = markerMaterial('Backstab blue', '#49baff');
   rearSpot.material = rearMaterial;
-  const warningDisc = CreateDisc('Field enemy warning', { radius: 1, tessellation: 28 }, scene);
-  warningDisc.rotation.x = Math.PI / 2;
+  const warningDisc = new Mesh('Field enemy warning', scene);
   const discMaterial = markerMaterial('Incoming attack warning', '#e2512e', 0.45);
   warningDisc.material = discMaterial;
   const frostMaterial = markerMaterial('Frost lunge warning', '#3e38c9', 0.62);
@@ -186,9 +185,43 @@ export function createContinentAdventure(
   }
   let projectile: { start: Vector3; end: Vector3; until: number; duration: number } | undefined;
 
+  let windingMeshes: AbstractMesh[] = [];
+  const windupRim = Color3.FromHexString('#ffc56e');
+  const frostRim = Color3.FromHexString('#acf2ff');
+
   function clearWarning() {
+    for (const mesh of windingMeshes) mesh.renderOutline = false;
+    windingMeshes = [];
     warningDisc.setEnabled(false);
     warningLane.setEnabled(false);
+  }
+
+  function showWarningDisc(center: GroundPoint, radius: number) {
+    // Sample the same walkable surface as the actors, including both sides of a sloping road.
+    const sectors = 32;
+    const rings = Math.ceil(radius / 0.4);
+    const positions = [0, world.heightAt(center) + 0.09, 0];
+    const indices: number[] = [];
+    for (let ring = 1; ring <= rings; ring++) {
+      const reach = radius * ring / rings;
+      const first = 1 + (ring - 1) * sectors;
+      for (let sector = 0; sector < sectors; sector++) {
+        const angle = 2 * Math.PI * sector / sectors;
+        const x = Math.cos(angle) * reach;
+        const z = Math.sin(angle) * reach;
+        positions.push(x, world.heightAt({ x: center.x + x, z: center.z + z }) + 0.09, z);
+        const a = first + sector;
+        const b = first + (sector + 1) % sectors;
+        if (ring === 1) indices.push(0, b, a);
+        else indices.push(a - sectors, b, a, a - sectors, b - sectors, b);
+      }
+    }
+    const data = new VertexData();
+    data.positions = positions;
+    data.indices = indices;
+    data.applyToMesh(warningDisc);
+    warningDisc.position.set(center.x, 0, center.z);
+    warningDisc.setEnabled(true);
   }
 
   function showWarningLane(center: GroundPoint, forward: GroundPoint, length: number, radius: number) {
@@ -369,6 +402,9 @@ export function createContinentAdventure(
         name: selected.root.name + (current?.phase === 'fighting' && current.shellOpen !== undefined
           ? current.shellOpen ? ' · 開殼，趁現在反擊' : ' · 閉殼減傷' : ''),
         hp: current?.enemyHp ?? opponent.enemyMaxHp, maxHp: opponent.enemyMaxHp,
+        windup: current?.phase === 'fighting' && current.warning
+          ? (current.warning.lane ? '霜刺，向側面閃避' : selected.data.species === 'briarback' ? '低頭衝頂，離開橘圈' : '蓄力，離開橘圈')
+          : undefined,
         effect: effect ? (effect.kind === 'dot' ? '腐蝕詛咒' : '根鬚定身') + ' · ' + (Math.ceil(effect.remainingMs / 100) / 10).toFixed(1) + ' 秒' : undefined,
       } : undefined,
       skillLabel: skillName(MILL_ATTACKS[character.job].key),
@@ -524,6 +560,13 @@ export function createContinentAdventure(
           soundEngine.playHitNormal();
           break;
         case 'enemy-warn': {
+          clearWarning();
+          windingMeshes = enemy.model.root.getChildMeshes().filter(mesh => mesh.getTotalVertices() > 0);
+          for (const mesh of windingMeshes) {
+            mesh.outlineColor.copyFrom(event.lane ? frostRim : windupRim);
+            mesh.outlineWidth = 0.035;
+            mesh.renderOutline = true;
+          }
           enemy.model.move(false);
           aim(enemy.root, world.playerPosition());
           const contactSeconds = enemy.data.species === 'mineralBeetle' ? mineralBeetleOpenSeconds : 14 / 30;
@@ -536,9 +579,7 @@ export function createContinentAdventure(
             const mineral = enemy.data.species === 'mineralBeetle';
             discMaterial.emissiveColor = Color3.FromHexString(mineral ? '#f57529' : '#e2512e');
             discMaterial.alpha = mineral ? 0.68 : 0.45;
-            positionAt(warningDisc, event.center, 0.15);
-            warningDisc.scaling.setAll(event.radius);
-            warningDisc.setEnabled(true);
+            showWarningDisc(event.center, event.radius);
             notice = mineral ? enemy.root.name + '蓄力震地。離開橘圈，目標環轉綠後反擊！' :
               enemy.root.name + '準備攻擊。移出橘色區域！';
           }

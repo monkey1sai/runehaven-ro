@@ -86,6 +86,42 @@ it('drapes the exact frost strike footprint continuously along and across a slop
   } finally { game.dispose(); scene.dispose(); engine.dispose(); }
 });
 
+it('keeps the briarback tell on the slope and readable through allied hits until impact', async () => {
+  const engine = new NullEngine();
+  const scene = new Scene(engine);
+  const spawn = continentEncounters.find(entry => entry.species === 'briarback')!;
+  const position = { x: spawn.x, z: spawn.z - 1 };
+  const heightAt = (p: GroundPoint) => 4 + (p.x - spawn.x) * 0.4 + (p.z - spawn.z) * 0.5;
+  const opponent = continentOpponent(spawn);
+  let hud!: ContinentHudState;
+  const store = createHarborCharacterStore(async visit => visit(undefined).result, CONTINENT_ROSTER_KEY);
+  const game = createContinentAdventure({
+    scene, shadows: {} as ShadowGenerator, player: new TransformNode('Player', scene),
+    playerPosition: () => position, heightAt, walkTo: () => {}, present: state => { hud = state; },
+  }, store);
+  try {
+    await game.select('barbarian');
+    game.attack();
+    game.tick(opponent.firstWarningMs / 1000, false);
+    const disc = scene.getMeshByName('Field enemy warning')!;
+    expect(disc.isEnabled()).toBe(true);
+    const positions = disc.getVerticesData('position')!;
+    let reach = 0;
+    for (let i = 0; i < positions.length; i += 3) {
+      const x = positions[i], z = positions[i + 2];
+      expect(positions[i + 1] + disc.position.y).toBeCloseTo(heightAt({ x: x + disc.position.x, z: z + disc.position.z }) + 0.09);
+      reach = Math.max(reach, Math.hypot(x, z));
+    }
+    expect(reach).toBeCloseTo(opponent.warningRadius);
+    game.skill();
+    game.tick(0.6, false);
+    expect(hud.target?.windup).toContain('衝頂');
+    game.tick(opponent.warningMs / 1000 - 0.6 + 0.01, false);
+    expect(disc.isEnabled()).toBe(false);
+    expect(hud.target?.windup).toBeUndefined();
+  } finally { game.dispose(); await store.close(); scene.dispose(); engine.dispose(); }
+});
+
 it('removes the live frost warning when a learned stun cancels the attack', async () => {
   const engine = new NullEngine();
   const scene = new Scene(engine);
@@ -112,11 +148,13 @@ it('removes the live frost warning when a learned stun cancels the attack', asyn
     const lane = scene.getMeshByName('Frost strike lane')!;
     expect(lane.isEnabled()).toBe(true);
     expect(hud.growth!.skills.find(skill => skill.id === 'control')).toMatchObject({ learned: true, selected: true });
+    expect(hud.target?.windup).toContain('向側面閃避');
     expect(hud.growth!.secondaryReady).toBe(true);
     const hp = hud.hp;
     game.castLearnedSkill();
     game.tick(0.2, false);
     expect(lane.isEnabled()).toBe(false);
+    expect(hud.target?.windup).toBeUndefined();
     game.tick(opponent.warningMs / 1000, false);
     expect(hud.hp).toBe(hp);
   } finally { game.dispose(); await store.close(); scene.dispose(); engine.dispose(); }

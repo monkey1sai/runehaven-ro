@@ -58,6 +58,7 @@
 .continent-enemy .continent-bar { accent-color: #dd866a; }
 .continent-enemy .continent-bar::-webkit-progress-value { background: #dd866a; }
 .continent-enemy .continent-bar::-moz-progress-bar { background: #dd866a; }
+#continent-enemy-effect[data-windup] { color: #ffe5a1; font-weight: 650; }
 .continent-xp { height: 4px; accent-color: #e1b769; }
 .continent-xp::-webkit-progress-value { background: #e1b769; }
 .continent-xp::-moz-progress-bar { background: #e1b769; }

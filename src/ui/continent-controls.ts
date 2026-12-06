@@ -387,7 +387,8 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
         enemyName.textContent = state.target.name;
         enemyLife.textContent = state.target.hp + ' / ' + state.target.maxHp;
         meter(enemyHp, state.target.hp, state.target.maxHp);
-        showText(enemyEffect, state.target.effect);
+        enemyEffect.toggleAttribute('data-windup', !!state.target.windup);
+        showText(enemyEffect, [state.target.windup, state.target.effect].filter(Boolean).join(' · '));
       }
       skillLabel.textContent = state.skillLabel;
       skill.disabled = state.skillReady === false;
