@@ -476,7 +476,7 @@ async function start() {
       if (adventure.pick(result?.pickedMesh ?? null)) return;
       if (!result?.pickedPoint) return;
       adventure.cancelApproach();
-      setDestination(result.pickedPoint);
+      if (setDestination(result.pickedPoint)) openingTurn = 0;
       canvas.focus({ preventScroll: true });
     }
     canvas.addEventListener('click', event => {

@@ -32,7 +32,7 @@ export const harborHeroes = {
   barbarian: heroAsset('barbarian', 'barbarian/barbarian-game.blend'),
   paladin: heroAsset('paladin', 'shore-quality/paladin-pauldrons/paladin.blend', 'v2'),
   assassin: heroAsset('assassin', 'tripo-heroes/assassin/assassin.blend', 'v2'),
-  necromancer: heroAsset('necromancer', 'shore-quality/necromancer-tailored-hem/necromancer.blend'),
+  necromancer: heroAsset('necromancer', 'shore-quality/necromancer-coat-fit/necromancer.blend', 'v2'),
   druid: heroAsset('druid', 'shore-quality/druid-silhouette/druid.blend', 'v2'),
 };
 export const harborCreatures = { enemy: creatureAsset('enemy', 'Briarback'), minion: creatureAsset('minion', 'Skeleton_Minion') };
