@@ -274,7 +274,8 @@ async function start() {
       maxZ: minZ + surfaceData.rows * surfaceData.step };
     const miniMap = document.querySelector<HTMLCanvasElement>('#continent-minimap-map')!;
     const questLine = document.querySelector<HTMLElement>('#continent-minimap-objective')!;
-    const drawMinimap = createFieldMinimap(miniMap, bounds, regions, Object.values(layout.sections), layout.landmarks);
+    const drawMinimap = createFieldMinimap(miniMap, bounds, regions, Object.values(layout.sections),
+      layout.landmarks, surfaceData, port.footprints);
     const mapStops = regions.map(region => {
       const landmark = layout.landmarks.find(entry => entry.id === region.anchor);
       if (!landmark) throw new Error('Missing atlas landmark: ' + region.anchor);
