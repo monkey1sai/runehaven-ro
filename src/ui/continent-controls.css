@@ -25,6 +25,7 @@
   position: absolute;
   z-index: 2;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: end;
   gap: 5px;
   inset: 12px var(--hud-end) auto auto;
