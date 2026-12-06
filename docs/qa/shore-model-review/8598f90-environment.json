@@ -1,0 +1,1598 @@
+{
+  "candidateCommit": "8598f90443a8c2451a31af705cf130160eb7da0e",
+  "inventoryCandidateCommit": "6f61961b3fd261813e926d6c6234db14a0fa1858",
+  "captureLimit": "港外環境 Chrome MCP 補拍及五職靜態空手正交疊對。活動仍缺欄者不得放行。",
+  "items": {
+    "barbarian": {
+      "reviewGlb": "public/assets/world/harbor/heroes/barbarian-tripo.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/barbarian/barbarian-game.blend",
+      "glb": "1928db09cf54143c7e53e7fc92c381dee37e66bccc8cae9d14b86b586a5f814b",
+      "editableBlendSha256": "b15bec81c1e83a0d39e2ed2428a4914e0cb6a420d59462dba02511a249bbab47",
+      "reference": "assets_raw/world/harbor/incoming/concepts/barbarian/turnaround.png",
+      "referenceSha256": "03a43edd63287a38622bca14d6b2f88a5938f410943b613072c94474d5d58bac",
+      "scores": {
+        "silhouette": 23,
+        "color": null,
+        "material": null,
+        "camera": 19,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "findings": {
+        "camera": "出手與轉向仍可辨，50% 揮斧和 40% 受擊時右臂重疊身體，斧頭與手勢短暫不清，扣 1。",
+        "source": "母檔、三視與發布 GLB 均核對 Git 版本，規格檢查成功，正式相機實際載入與掛點及四動作一致。",
+        "silhouette": "體肩和服裝重心一致，肩皮與腰胯邊線仍略有偏差。"
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/model-stage-run.ts",
+        "src/data/world/harbor-assets.ts",
+        "public/assets/world/harbor/route-landmarks.glb",
+        "assets_raw/world/harbor/incoming/concepts/barbarian/turnaround.png"
+      ],
+      "capture": "shore-main-5fcd5b2-heroes/captures/barbarian-verified.json",
+      "reviewer": "獨立模型 QA browser_roster_qa + silhouette_review（靜態輪廓）",
+      "approvedReference": true,
+      "completeMcpEvidence": false,
+      "evidence": [
+        {
+          "path": "shore-main-5fcd5b2-heroes/glb-barbarian.json",
+          "sha256": "74efd9fd4b19c1e0c34559f9c25028bf7f7fb03c189f8f1d74bed48fc76707f3"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-verified.json",
+          "sha256": "dec7f15138496ea5de6da64c57ca133a38bd881da1d0bf7c0370ff8df93a2fda"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/console.json",
+          "sha256": "74c7e50dcdd431c283d7f81678cdd9b5da17420d53836994cc2e9d9f65d77294"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/source-locks.json",
+          "sha256": "470c379dfbb9ea6339e769caa20b4b799086fd14969895bf26abd78af2d78b76"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/concept-barbarian.png",
+          "sha256": "29a89838be784913548323e6827f86a4d210c0a51ddde4eaf1bd0c9eeee85768"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/ortho-barbarian.jpg",
+          "sha256": "12c07c75dab230e17da228229fbbefb35a3f14c3c26bbf32e4a8fd45983e6dc0"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/game-barbarian.jpg",
+          "sha256": "1877deec8f36da2a99aa6a7651ba493177e3e95815caf13031adc391c53d530c"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-action-25.png",
+          "sha256": "be91b7976564e7c0fab8f1d76c16f79961b43899e5562e8536807a83c99b631b"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-action-50.png",
+          "sha256": "b9eea71f5b85c9f0b2499d5e798287dfb6dc655c679fb0ecb3bd0a929ec556be"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-action-75.png",
+          "sha256": "670cb90cf051aab53b3a7d24afd08e9969e366a63b9de5cfb8e15b127966c11a"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-alternate-action-50.png",
+          "sha256": "983f27991efa898ba1ac3a52f4601e32481a1e0546fd2c43c3a7eae9ed08ca33"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-alternate-idle.png",
+          "sha256": "945ec6cbcf94dc1eebbeba33f8827b437303a38819447dd6fc44370a42087e1d"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-hit-40.png",
+          "sha256": "8124f282ffcf8fb7f9a8bc64581290226bf2ff46381309d3bc8064c9bb96eddb"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-hit-65.png",
+          "sha256": "8d30af08d3a50756ba0a957e60e24a43ccb24b801be2612d142f7816eba2e729"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-idle-40.png",
+          "sha256": "d03ace2e06e543422e3c7acd0e855f434382d829b5ffa975f54433b1e0df220a"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-idle.png",
+          "sha256": "b4c7e78251c29ebdf18d00fee52ae8130064a154867de0a44c809bfa73e5984c"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-run-launch.png",
+          "sha256": "33b0adac9875e621be87ad6762dd3f686e17ac07b33273197b4475ae950b9af0"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-run-stop.png",
+          "sha256": "052c195f8572c95adb8bff70d393a03e6967ec57e995d19763cf924f1ae52eb2"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-mill-run-turn.png",
+          "sha256": "3d7cb4dac2fd4bcae957ad480acb8030e0b97c627df72436152201ead167518f"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-ortho-idle-back.png",
+          "sha256": "75e3e62370ef4acf76583f5da2164e97f986b2f67d12053a5ff976d3e7a73398"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-ortho-idle-front.png",
+          "sha256": "4ba865fba7f4e246fd3d6a0d6c97447c887e155a11a9809d19c8475e443746c7"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/barbarian-ortho-idle-side.png",
+          "sha256": "949a0f1ac4d40ed411c007fc40e3d7c37fed880dcb1059f5c7f2c311e6add6dd"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/barbarian/overlay.png",
+          "sha256": "02ff05574d5f83fc4008bdd9ceadce21649c12ab77f69cdf1fc019740d79d06e"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/barbarian/comparison.json",
+          "sha256": "5ee0061679a41639c8bd13314681678c48aa4239cc3de7b37640f53a87360f09"
+        }
+      ],
+      "remaining": "照明接近不等於同曝光，色塊與材質待配對。正式遊玩相機已有靜態抽樣；綁定接觸及配件仍缺連續 MCP 與手足特寫。",
+      "silhouetteCaptureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e"
+    },
+    "paladin": {
+      "reviewGlb": "public/assets/world/harbor/heroes/paladin-tripo.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/paladin-pauldrons/paladin.blend",
+      "glb": "dffe650d05a8ce88f215933833518d4d6e5fa4632d7175c74b79bd21ac111fee",
+      "editableBlendSha256": "a999c16b9817b9dce4ba242829b1f3fb67232d64a8b44621bca3470301365499",
+      "reference": "docs/art_bible/hero-paladin-turnaround.png",
+      "referenceSha256": "3fefcd9ace0699088cf928dac16e3265a7d14f77630b8f141ed79c308096e31b",
+      "scores": {
+        "silhouette": 22,
+        "color": null,
+        "material": null,
+        "camera": 18,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "findings": {
+        "camera": "盾牌與長劍易辨，50% 聖擊及 65% 受擊時劍臂貼在銀甲前，難辨右手動勢，扣 2。",
+        "source": "母檔、三視與發布 GLB 均核對 Git 版本，規格檢查成功，正式相機實際載入與掛點及四動作一致。",
+        "silhouette": "頭肩及披風構形清楚，部分肩甲及側面體量仍與概念不同。"
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/model-stage-run.ts",
+        "src/data/world/harbor-assets.ts",
+        "public/assets/world/harbor/route-landmarks.glb",
+        "docs/art_bible/hero-paladin-turnaround.png"
+      ],
+      "capture": "shore-main-5fcd5b2-heroes/captures/paladin-verified.json",
+      "reviewer": "獨立模型 QA browser_roster_qa + silhouette_review（靜態輪廓）",
+      "approvedReference": true,
+      "completeMcpEvidence": false,
+      "evidence": [
+        {
+          "path": "shore-main-5fcd5b2-heroes/glb-paladin.json",
+          "sha256": "0884143e6c61974ee8041b54bb83b03b2ad13deb2efbf9a98bc8b7aa943c1517"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-verified.json",
+          "sha256": "e76873ee1838b832b9628320e8fdf816e5dc49b4419afd5f4db1cf384317895a"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/console.json",
+          "sha256": "74c7e50dcdd431c283d7f81678cdd9b5da17420d53836994cc2e9d9f65d77294"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/source-locks.json",
+          "sha256": "470c379dfbb9ea6339e769caa20b4b799086fd14969895bf26abd78af2d78b76"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/concept-paladin.png",
+          "sha256": "49e595f8310065ee370893ff65ae766939db7d48875860b665f327d4dc680b2b"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/ortho-paladin.jpg",
+          "sha256": "35e002dd8d38eed5d30850c6a4af91ab5aad5bfcb32b8fcfd450c661ef3e5dfe"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/game-paladin.jpg",
+          "sha256": "61c078774116663efaa5857fe35899e8c0ba932bd423c577a0b6653eceb788a7"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-action-25.png",
+          "sha256": "33a53ae1ffa43ee7876d93edf782518d4751aa052389a500f6131d9f595c2011"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-action-50.png",
+          "sha256": "57cffd676451a2e71c40ec256a9d4996ffe030dabf459477d46e5a11e3295518"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-action-75.png",
+          "sha256": "a5a792db68c624b596aa44fd952d6417ed23da3db6671833876c5520f9f1db97"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-alternate-action-50.png",
+          "sha256": "a4692f158c3ac82f804f250122b0c9b88af96170d6d085879ba1c1f9e64a6c69"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-alternate-idle.png",
+          "sha256": "de4303e1cd0ff81073b1b7cdd7a8be1c636de2c22cf6f67707524e4816021032"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-hit-40.png",
+          "sha256": "d6203f3e13c1443163ea6371efba2e440c40922121c54fb15ecebf04958fc549"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-hit-65.png",
+          "sha256": "d4c0129131685380d42add08de5a37df7067c5c1fdae9dd988d6442fbe4882e0"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-idle-40.png",
+          "sha256": "a5f9ff688fb3bc957927270681c50422a61e118be6477e7092e70009d10c66e2"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-idle.png",
+          "sha256": "366cc6c4d7bc469395052beba6d42a4c2089296f3d153fd8516867ae7590694c"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-run-launch.png",
+          "sha256": "cee77b1a4aa51ed6103bc2ba8c8ea2a3a7d4ea07d286cc7a220db09b07ad0799"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-run-stop.png",
+          "sha256": "24b6acb8a022dd9d30a4b58263779109f59b9e07ae0eb134c25918c7b48e5174"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-mill-run-turn.png",
+          "sha256": "a6ffce5153bb235dd041b038b1d181a591985006dc481d24321ae2a99f4635da"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-ortho-idle-back.png",
+          "sha256": "53494f357a11fbaa3753de7d193bceb36efb642399350c700f76cf56ea0a5e56"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-ortho-idle-front.png",
+          "sha256": "08e3d7d8c3e1080a578ea78f3237faab8208d81686db4c67c6fb5929bde330a2"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/paladin-ortho-idle-side.png",
+          "sha256": "ebf2e5ad537ceb2a3829d77689230f517fda84e9457d0f9f135b31dfa8970280"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/paladin/overlay.png",
+          "sha256": "f91af1061c9409320ee61fdb703717386ef2ace749dcd3b3cc0ab19dfc05f695"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/paladin/comparison.json",
+          "sha256": "69d577eef2213228095b530dac480a8783cc337e95103cb8674b9def33a594b8"
+        }
+      ],
+      "remaining": "照明接近不等於同曝光，色塊與材質待配對。正式遊玩相機已有靜態抽樣；綁定接觸及配件仍缺連續 MCP 與手足特寫。",
+      "silhouetteCaptureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e"
+    },
+    "assassin": {
+      "reviewGlb": "public/assets/world/harbor/heroes/assassin-tripo.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.blend",
+      "glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2",
+      "editableBlendSha256": "d315b0c60e25b91354d3d862951b85dd780bd6ea93c49e7ff92e78a5221331d6",
+      "reference": "docs/art_bible/hero-assassin-turnaround.png",
+      "referenceSha256": "819279b2d844c7679064e09c6640ec198fc51e07a6b147c6b05bc3815f500c5a",
+      "scores": {
+        "silhouette": 23,
+        "color": null,
+        "material": null,
+        "camera": 16,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "findings": {
+        "camera": "站位及起跑清楚，但 25–75% 刺擊多在軀幹投影內，雙短刃與普通站姿辨識差，扣 4。",
+        "source": "母檔、三視與發布 GLB 均核對 Git 版本，規格檢查成功，正式相機實際載入與掛點及四動作一致。",
+        "silhouette": "兜帽和纖長輪廓可辨識，束腰與衣襬部分邊線未完全貼合。"
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/model-stage-run.ts",
+        "src/data/world/harbor-assets.ts",
+        "public/assets/world/harbor/route-landmarks.glb",
+        "docs/art_bible/hero-assassin-turnaround.png"
+      ],
+      "capture": "shore-main-5fcd5b2-heroes/captures/assassin-verified.json",
+      "reviewer": "獨立模型 QA browser_roster_qa + silhouette_review（靜態輪廓）",
+      "approvedReference": true,
+      "completeMcpEvidence": false,
+      "evidence": [
+        {
+          "path": "shore-main-5fcd5b2-heroes/glb-assassin.json",
+          "sha256": "8831743fa6e43c561ca81f7393bfc9721f6b7c6b05ceb50ec10193885c2cb910"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-verified.json",
+          "sha256": "dcd7f4f106b7e2d43b4df51dfaf3dd34d49d2925ca0b3ee8744cbf38dbbb12d7"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/console.json",
+          "sha256": "74c7e50dcdd431c283d7f81678cdd9b5da17420d53836994cc2e9d9f65d77294"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/source-locks.json",
+          "sha256": "470c379dfbb9ea6339e769caa20b4b799086fd14969895bf26abd78af2d78b76"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/concept-assassin.png",
+          "sha256": "d8a3786c2b4de55e9a32cb5ecb40b713b42536c1f9e5612a74d4bd444948b535"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/ortho-assassin.jpg",
+          "sha256": "4acd004fd5198418d50e3be07c8f7f34ab406bd942789afc041f8c10c62171d4"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/game-assassin.jpg",
+          "sha256": "38ed858e87ecf6e2bf51542671bd68715ca2ef0ab224891d8b0a0bdaf79b9680"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-action-25.png",
+          "sha256": "b39c9e57f29c031de327f69ea544677c4ad3314438148c1fc37c20c75d1050b0"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-action-50.png",
+          "sha256": "7e5679577ca79afcb6e82facfaf82b1d704b1df11daf46b885d42a26cab6aefd"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-action-75.png",
+          "sha256": "15af9eba0a678ba3bb75e0bb0581d8690970f62ec3de7a3b2d19fc3f4bca39b4"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-alternate-action-50.png",
+          "sha256": "981e764ff04f315bf6667171dcdf6519c2ed25deb1037cedaa3c67d54a77e95e"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-alternate-idle.png",
+          "sha256": "0e7d504abaee3177a0063c26fec971f0981992a88a52488b7517f8528bf9a71f"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-hit-40.png",
+          "sha256": "9f40dbf8253f6d91e2eaab54b87737325b19f6a0a82ddc505b9ad50d9a13b180"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-hit-65.png",
+          "sha256": "5b07c72b6e363080efa6d1ac55e6869e95b84cbb23bee4dabd057a2aedec37fa"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-idle-40.png",
+          "sha256": "e6ad28f1a37fd1aa0acd34ca238989c5d84d477ab0fce30c315e2d0cd86f686c"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-idle.png",
+          "sha256": "a06eccaa57ec18e9f2b9afe9478998e5163441338057f69597aadf8e998209b5"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-run-launch.png",
+          "sha256": "1a93a1738e1b0d327aa956aa9e0aa7d90832eeaf4b41fa07fdd20e85fcae441f"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-run-stop.png",
+          "sha256": "a9d1e049b395913f1939a7e70d6148f05d2919a788fcb693710399b6e35324ad"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-mill-run-turn.png",
+          "sha256": "8e221d542c18a01fec90eece9e25ca0b617197a984de44977d16f5de2dfec042"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-ortho-idle-back.png",
+          "sha256": "ab430b33e683070a608916ed0e0351117c90d805ed6c863ad17a3e521cfcb599"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-ortho-idle-front.png",
+          "sha256": "b8814ffa70d3af1767c62b9217dac0f8aa84e12bf048e6b65364faecb394c9d1"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/assassin-ortho-idle-side.png",
+          "sha256": "621897544a9f69c948370ffd8ee68853c0c684c9c8a7bcf9967cc6c6a1bec65e"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/assassin/overlay.png",
+          "sha256": "e85a74e21e51d6b8a17977c097b4da1f7bac93fe44a8c74eced94840dc4b11c7"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/assassin/comparison.json",
+          "sha256": "aa85bbde1e8a73e90fcb72d73472b131c838d14318d63722261462920e70ab93"
+        }
+      ],
+      "remaining": "照明接近不等於同曝光，色塊與材質待配對。正式遊玩相機已有靜態抽樣；綁定接觸及配件仍缺連續 MCP 與手足特寫。",
+      "silhouetteCaptureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e"
+    },
+    "necromancer": {
+      "reviewGlb": "public/assets/world/harbor/heroes/necromancer-tripo.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/necromancer-tailored-hem/necromancer.blend",
+      "glb": "bf712b57565c7e6ac62b74229367095a1a707b2bfc4c7f46f30d1b28125cd78f",
+      "editableBlendSha256": "08a4338e672e1666775ad32c04b6df01a5f14cbb681825389b4bc38cf0ec806b",
+      "reference": "docs/art_bible/hero-necromancer-turnaround.png",
+      "referenceSha256": "2b0a71b0561525d17b3e72c8ff83296457967c9faa07dfb8f94143e265bc7f93",
+      "scores": {
+        "silhouette": 20,
+        "color": null,
+        "material": null,
+        "camera": 18,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "findings": {
+        "camera": "白髮與紫袍易辨；50% 出手時法杖投影貼近肩臂，受擊兩幀的動勢偏小，扣 2。",
+        "source": "母檔、三視與發布 GLB 均核對 Git 版本，規格檢查成功，正式相機實際載入與掛點及四動作一致。",
+        "silhouette": "白髮與長袍吻合職業語彙，頭肩、袍寬及後側衣襬差距較大。"
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/model-stage-run.ts",
+        "src/data/world/harbor-assets.ts",
+        "public/assets/world/harbor/route-landmarks.glb",
+        "docs/art_bible/hero-necromancer-turnaround.png"
+      ],
+      "capture": "shore-main-5fcd5b2-heroes/captures/necromancer-verified.json",
+      "reviewer": "獨立模型 QA browser_roster_qa + silhouette_review（靜態輪廓）",
+      "approvedReference": true,
+      "completeMcpEvidence": false,
+      "evidence": [
+        {
+          "path": "shore-main-5fcd5b2-heroes/glb-necromancer.json",
+          "sha256": "8247be7a21cfef28e1f9a1705fcea081e84e57dfc6a173138ec1df2d5d922161"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-verified.json",
+          "sha256": "7e700bccda396b5c7e8add361e49faccc64a9a87b11f824b66ff48b0ddb47aed"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/console.json",
+          "sha256": "74c7e50dcdd431c283d7f81678cdd9b5da17420d53836994cc2e9d9f65d77294"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/source-locks.json",
+          "sha256": "470c379dfbb9ea6339e769caa20b4b799086fd14969895bf26abd78af2d78b76"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/concept-necromancer.png",
+          "sha256": "63b74cf86b652d265cec455fac403e58c42c0a1c23b8b24d799c5a9087a5683b"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/ortho-necromancer.jpg",
+          "sha256": "b602261924ba2ba50cfec2ce6ad4c1c543412c29fab4453fb3c1c19715c5b521"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/game-necromancer.jpg",
+          "sha256": "9491b04abd795275e9129e6a96648e3cba2215043831dad90e7aaa0e6390e962"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-action-25.png",
+          "sha256": "c3c1aaaf70b1c9d75ca17b9b048f6701304faaf012e259864a450c8ed203f994"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-action-50.png",
+          "sha256": "bb71a06b5330cb338758c3de3adc3c9b2e78d3e90c00114b9f93bc3bae1596c1"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-action-75.png",
+          "sha256": "a6819d6f942f7a42f30530c4a063c04820f9b354b405f940a9eddf9c717e10ef"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-alternate-action-50.png",
+          "sha256": "6af318cc87f2af4a1d8162275ffef05e57808839bc1734bf09d91a00c12d52c0"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-alternate-idle.png",
+          "sha256": "6cdf02ba98458716730289e50a3d73c025e384bbe374ad2484bd4a00b2093858"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-hit-40.png",
+          "sha256": "06201ab661d5f042d2bd67f76436e0f2cb1c6c67182bf378ef0d4afedbd48be0"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-hit-65.png",
+          "sha256": "8c5b86c6e56cab415986d728902dce05ddde3e031a7f05389a28849eb195c81c"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-idle-40.png",
+          "sha256": "3dc3b8b4a83f1d1bf1b01730d0bc5238b693a8a23adb3d928538fede71e4da0d"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-idle.png",
+          "sha256": "e5f29d68187e14e91621f56ddf1f23fc7f89f7361bcb32b338fb54838d7ef413"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-run-launch.png",
+          "sha256": "e6b1e76662c4bbffccf2d855da5083d815d1959b52961b3494ab6d2f9f1c7662"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-run-stop.png",
+          "sha256": "cc6a0d316e558b62968e3e217ae596642bc1d80b352c899d85f5c89a60c37ffc"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-mill-run-turn.png",
+          "sha256": "00084cb97dfa3eaddcf2d1ebc2332e45d10ce78a45271f9c9b2384865d882df1"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-ortho-idle-back.png",
+          "sha256": "5a562e53ef95818d56934003286d839b9ea7c3b9e126bea1c459cc861d6ad74c"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-ortho-idle-front.png",
+          "sha256": "758a30ac093ddf7580ebfdd3d74a235d05c114e1ce05fb6fef300a3d48badfa3"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/necromancer-ortho-idle-side.png",
+          "sha256": "2dae0dff27cebe2688362338b997f4ad9f39aac22248f1fb7bfa9270343c8a55"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/necromancer/overlay.png",
+          "sha256": "f6fe6b5c6e00a17676b3bfe1d3b2c05b9236ddfee9ac5d327e4c2073efe092e7"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/necromancer/comparison.json",
+          "sha256": "880f279463b90de264908db49d686e77aa2f7c9f34107ab836ca6364d3764955"
+        }
+      ],
+      "remaining": "照明接近不等於同曝光，色塊與材質待配對。正式遊玩相機已有靜態抽樣；綁定接觸及配件仍缺連續 MCP 與手足特寫。",
+      "silhouetteCaptureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e"
+    },
+    "druid": {
+      "reviewGlb": "public/assets/world/harbor/heroes/druid-tripo.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/druid-silhouette/druid.blend",
+      "glb": "19d3b52c83e4e0058ae79182d6520a6ce7454ad4343c220fa95ac129889f81ca",
+      "editableBlendSha256": "73901a53909b8013ab6a5ea39e1ed42e3bd15135a25078d868ce8d5f04bdb5ad",
+      "reference": "docs/art_bible/hero-druid-turnaround.png",
+      "referenceSha256": "a29bcbc479013e07d34ead4ebed31c593b4f7af0565c70baa0a095e3bf6447c1",
+      "scores": {
+        "silhouette": 22,
+        "color": null,
+        "material": null,
+        "camera": 17,
+        "contact": null,
+        "parts": null,
+        "source": 15
+      },
+      "findings": {
+        "camera": "站位清楚；葉肩與黃褐衣在這一遠鏡容易融入岸草，50–75% 出手時短幅杖動勢難辨，扣 3。",
+        "source": "母檔、三視與發布 GLB 均核對 Git 版本，規格檢查成功，正式相機實際載入與掛點及四動作一致。",
+        "silhouette": "葉肩及衣襬可辨識，葉片外緣與側背投影仍有差距。"
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-wardrobe.ts",
+        "src/scenes/harbor/animated-model.ts",
+        "src/scenes/harbor/model-stage-run.ts",
+        "src/data/world/harbor-assets.ts",
+        "public/assets/world/harbor/route-landmarks.glb",
+        "docs/art_bible/hero-druid-turnaround.png"
+      ],
+      "capture": "shore-main-5fcd5b2-heroes/captures/druid-verified.json",
+      "reviewer": "獨立模型 QA browser_roster_qa + silhouette_review（靜態輪廓）",
+      "approvedReference": true,
+      "completeMcpEvidence": false,
+      "evidence": [
+        {
+          "path": "shore-main-5fcd5b2-heroes/glb-druid.json",
+          "sha256": "cb4fc12f84f9e8d1766979c344967e2c625da25036e30a46fba1c5098e4afca3"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-verified.json",
+          "sha256": "76d2c43812dece9f046107c8c3bb2d42b21d4a2f8e2740986b9ab3010562fa0c"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/console.json",
+          "sha256": "74c7e50dcdd431c283d7f81678cdd9b5da17420d53836994cc2e9d9f65d77294"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/source-locks.json",
+          "sha256": "470c379dfbb9ea6339e769caa20b4b799086fd14969895bf26abd78af2d78b76"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/concept-druid.png",
+          "sha256": "3bb37c2e735ffdf693648f4063ee1769c01b25fe00009ae40634594d31147c76"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/ortho-druid.jpg",
+          "sha256": "2bc4a24d5391449555297935e44bcab5ab6a3cfe4d88f60ac6ee8e19fe4616dc"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/game-druid.jpg",
+          "sha256": "cb8678b9013a0bff47f64a8d8b9c39fc7e953583bcfb4589bb5d957a93b7cea9"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-action-25.png",
+          "sha256": "7c0ad84748a8258bcf396256e39653f8d55333231f4031682d87618b8bd078db"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-action-50.png",
+          "sha256": "9dfec23c6f0797ec65b92792fb8030e599c3c53806b10b262a0ed971e5c96072"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-action-75.png",
+          "sha256": "29aff0d8ef909e6832a842e3998a0c31e640b6d4e1cf29bd0895f8cbc44fc5f7"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-alternate-action-50.png",
+          "sha256": "a6aed8ca7149830965a448221d7c2efd8fc4b12e63ec8b27da1c087624c727d2"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-alternate-idle.png",
+          "sha256": "8e4ad6c50ed3655f3b4f4a5145aa2674d8db9c1fa83b33bd5ce27a94c8c41805"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-hit-40.png",
+          "sha256": "5624cccae641b3a3d54104c85949ba8be9f15f95d4ed900aefe39432dea0fc63"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-hit-65.png",
+          "sha256": "a4a365bf174856d32a5ff18986a9709b13cc2fabcd6b5e043e36452b323fcf79"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-idle-40.png",
+          "sha256": "c299635d23cab48233c81f3c43603c41d42006ae199f7b8500688cd769d1a22e"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-idle.png",
+          "sha256": "9085a11472b78502eaaced57d845433e34bfe3b47b718030052d9988255a21e0"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-run-launch.png",
+          "sha256": "44140718739cc49c32f80c850cecd384b610f64a3bd2aec0a7af93afc73cebc1"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-run-stop.png",
+          "sha256": "b6f8fce7a4d38775b122e1337dac982904e14e564b814964bf6925be4ac1fc99"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-mill-run-turn.png",
+          "sha256": "90d2fdba795dbc4d19d9eac2fa2770f0076f853feb512fc62d90b62b752f7e04"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-ortho-idle-back.png",
+          "sha256": "c0fb37f2a6ed8e84e7fd1f732aea0cb853062abdcfe0a82be2aaacb23ca1ef77"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-ortho-idle-front.png",
+          "sha256": "9fa416876366205279b3515d8250a311f050c6ed8c84e4512cc17423ef6e293c"
+        },
+        {
+          "path": "shore-main-5fcd5b2-heroes/captures/druid-ortho-idle-side.png",
+          "sha256": "f7d16605ecc20b4b04d55216ca0f83e0ab39b511b530400419cd25950d1b9715"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/druid/overlay.png",
+          "sha256": "a89cae3f1258965f64d7729eacd18f35d50a07ca4f9d4cd86ec8b73639c322fa"
+        },
+        {
+          "path": "p3-hero-rest-turnarounds/druid/comparison.json",
+          "sha256": "cb7c268552a33e397aa4aeaab423cbb0bc29806b594605ae4ec2fc77ec7f3dd5"
+        }
+      ],
+      "remaining": "照明接近不等於同曝光，色塊與材質待配對。正式遊玩相機已有靜態抽樣；綁定接觸及配件仍缺連續 MCP 與手足特寫。",
+      "silhouetteCaptureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e"
+    },
+    "briarback": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/tripo-briarback/briarback.blend",
+      "glb": "8765d71db0047fdeaa9e3328d437e760eba0344af7a9c67cf162ad072abf39ed",
+      "editableBlendSha256": "36d9e8ebb6ea76a4b8674467b17028ddcfba03e9f5b7cf021a4f70b945f2f026",
+      "scores": {
+        "silhouette": 24,
+        "color": 9,
+        "material": 8,
+        "camera": 19,
+        "contact": 8,
+        "parts": 9,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json"
+      ],
+      "remaining": "雙證據已補足規定動作。新斜角因水輪遮住前蹄，接地8分依舊遊戲與側視採樣保留。",
+      "reviewer": "hero_camera_model_qa",
+      "completeMcpEvidence": true,
+      "evidence": [
+        {
+          "path": "shore-three-creatures-independent/README.md",
+          "sha256": "c2b81af8cb3b73d28070f14eeeee7b36e4e5428123889e1e931691b9007904d3"
+        },
+        {
+          "path": "shore-three-creatures-independent/scoring.json",
+          "sha256": "576b5d0e581dbac855dff0c4af0adb996b1dbb1139cf6a64c0c21c4444a29196"
+        },
+        {
+          "path": "shore-three-creatures-independent/briarback-readback.json",
+          "sha256": "db4328d796f6e0a7a36331cf3fe40382d8864edce3e8dc53cfe8952cb5227421"
+        },
+        {
+          "path": "tripo-briarback/briarback-turnaround.png",
+          "sha256": "d013846558b495942779e8349044fd832ece37600f9f9fa89a63fc24c6593e27"
+        },
+        {
+          "path": "tripo-briarback/briarback-charge.png",
+          "sha256": "5fe372c8dcc5a187f3f5d28284bc6bc4352d4084aa5b40286ea55745d1d79f87"
+        },
+        {
+          "path": "tripo-briarback/mill-charge-2.jpg",
+          "sha256": "9f6115b2818650516e7059743fca6aec1964b2a47f76445c81c403ea6d924793"
+        },
+        {
+          "path": "tripo-briarback/mill-charge-3.jpg",
+          "sha256": "1521bf68345b7833b64290c0808c0651d2e9ae017ed9a54bba42898e9de8c92b"
+        },
+        {
+          "path": "tripo-briarback/mill-charge-4.jpg",
+          "sha256": "04684f20f61e978b79ddc4952c3082f1860662a25b7e761b0194e0589abc7099"
+        },
+        {
+          "path": "candidate-game-5467-review/video-native/frame-64.25.png",
+          "sha256": "2698b022d2b2ed3b8cc15b5c34524a29622f56f8c28758d8799c9abfe9f4d331"
+        },
+        {
+          "path": "candidate-game-5467-review/video-native/frame-65.25.png",
+          "sha256": "52478da0391ed0154feddf8da82c7497e7088e2b852ebc7447c8d95e38977763"
+        },
+        {
+          "path": "candidate-game-5467-review/5471-briarback-dodge-attempt.png",
+          "sha256": "6b61c487324e9866bcf5307b1396bf0143b6bc3dc9606d3d20b7eb2d0d107bef"
+        },
+        {
+          "path": "shore-three-creatures-independent/candidate-game-5471-http-hash.json",
+          "sha256": "94584f8703493e2638a927798d536c9921238275d83d48e6430587d533d37d19"
+        },
+        {
+          "path": "candidate-game-5467-review/video-native/page@8ffcb67140238d0712a6c7d320796385.webm",
+          "sha256": "f2de16e86e80cf2f8f9ca96246e4384bb14aa4d36e4380b16bdd80a4d10f08f3"
+        },
+        {
+          "path": "shore-three-creatures-independent/briarback-anticipation.png",
+          "sha256": "9fbf87b0d77a71c2bacee98cfdd8f5ba3703413216444c8ce779c828d128bddf"
+        },
+        {
+          "path": "shore-three-creatures-independent/briarback-peak.png",
+          "sha256": "ab7bbda8e1bce39eae101fe978d387207086a4164612947d50f34e857653061a"
+        },
+        {
+          "path": "shore-three-creatures-independent/briarback-reset.png",
+          "sha256": "5d9e4e94c6c55e6cf642a3dfe82b3871bed23ba703a93be9c71a2d8a7f5c0737"
+        }
+      ],
+      "captureCommit": "b72209bb64c96da6507a330ad65bafa7e678d511",
+      "pairedGlbs": {
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd"
+      },
+      "approvedReference": true,
+      "referenceFiles": {
+        "assets_raw/world/harbor/incoming/concepts/briarback/turnaround.png": "6f2b7725566dc1b912a224188232a750d3728791c0aae0248bf654f7ef261155"
+      },
+      "capture": "新 b72209b 固定角度三幀讀回同 GLB，保留舊前景蓄力與出傷對照。水輪遮住頭部和前蹄，未將側面局部足落點當作自然命中或閃避全段。 5471 封存程式 d56a812 有同 SHA 的實際蓄力、躲避與傷害。",
+      "supplementCaptureCommit": "d56a812a929ece9c4558deb96872f007e8856db9",
+      "captureScope": "同件實體與可編輯母檔驗雜湊；保留尚未取得的完整操作證據說明。",
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344"
+    },
+    "akui": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/akui.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/akui/akui.blend",
+      "glb": "29e3271b3426a5ececea31f773d508734ae37cab68f9bddb72dd479291e4a412",
+      "editableBlendSha256": "d31348b6d08e55635f749e52c4c2f693b42ef0df469411ab5636bdc3cc945db4",
+      "scores": {
+        "silhouette": 25,
+        "color": 10,
+        "material": 9,
+        "camera": 20,
+        "contact": 10,
+        "parts": 10,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-files.ts"
+      ],
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-rescue/shore-bank-ladder.glb": "bc7549dbd2d380e7d56b696e6f320a55cead5a5d286280144127c0510f692bfc",
+        "assets_raw/world/harbor/pilot/shore-rescue/ferry-lookdev.glb": "04a87c02cefdfc0016f56f67c4688a15671a17bfe6976b297c3a5398ef2f610d",
+        "assets_raw/world/harbor/pilot/shore-rescue/ferry-layout.json": "7b5664587a7e1a72dd4ed543bc68eaeef8a824d94d2123f7ba149efe184be729"
+      },
+      "remaining": "同版本體正側背，連續扶梯與求救均取證；材質有 1 分失分。",
+      "reviewer": "game_boundary_review",
+      "capture": "隔離有頭正式 Babylon 遊玩相機；0–7秒磨刀、約9–23秒扶梯、45–50秒求救。初次正側背 636951b，連續補件 a9c8e98。資產與放置相同；渡口擷取選原有 04a87c02 外觀。版間新增可選植被材質載入與甲蟲弱點，不影響此套磨刀／扶梯／求救。",
+      "evidence": [
+        {
+          "path": "npc-focused-motion-canvas/page@20fcda9e35c8f1602c67c8f1e81a7444.webm",
+          "sha256": "56f5dd7234f560ecd48ce1b552d3007198346c0228cff0cb8da4f5b8bf39e7e3"
+        },
+        {
+          "path": "npc-focused-motion-canvas/akui-hold-canvas.png",
+          "sha256": "9524376af14c5a6be30d2197a1c5a9b5947a04afa240dcf41ad74b6580494c6c"
+        },
+        {
+          "path": "npc-focused-motion-canvas/akui-hold.yml",
+          "sha256": "a85c390af7e37a2303c59a1a55d51bde198284cc9841fc37cbd60deb32e62ddc"
+        },
+        {
+          "path": "npc-focused-motion-canvas/akui-wait-canvas.png",
+          "sha256": "a586cfbd72dfd2ad84d4e057c4d45db045b54e3174072ca3ecf6f0284fa12059"
+        },
+        {
+          "path": "npc-focused-motion-canvas/akui-wait.yml",
+          "sha256": "4132c8ecc5f98186331a45dd562ed3988729a4eefba6adddf7c232627ccf4dea"
+        },
+        {
+          "path": "npc-focused-636951b/akui-front.png",
+          "sha256": "8eb09fb5f723961452f6d6ead8b87ce7a1a342097bed5776f06f4f5ed16f0f52"
+        },
+        {
+          "path": "npc-focused-636951b/akui-front.yml",
+          "sha256": "adf94babc690024eac603aff50d8f848acfb05bd8f267490a42792286771ff3a"
+        },
+        {
+          "path": "npc-focused-636951b/akui-side.png",
+          "sha256": "f2823e31863e951a89ae41f0e4feb11945da1c72b25e03322b21861a750dd8ef"
+        },
+        {
+          "path": "npc-focused-636951b/akui-side.yml",
+          "sha256": "bfde31bfd9e3184b2b31a708244c0e1064bf0b230b224896d60ba16da1b58448"
+        },
+        {
+          "path": "npc-focused-636951b/akui-back.png",
+          "sha256": "d54c79c060e040913240004d230381262bccded8c4c62e4b25056ba69952214b"
+        },
+        {
+          "path": "npc-focused-636951b/akui-back.yml",
+          "sha256": "ba2b732435050859b145366338df9387855f2f9cb2965a8546f767668be28e42"
+        }
+      ],
+      "captureCommit": "a9c8e986de95f770428b405db74f5968f8402ad1",
+      "completeMcpEvidence": true,
+      "approvedReference": true,
+      "orthographicCaptureCommit": "636951b41c120656e16ce63131ce61bc9df1f718",
+      "referenceFiles": {
+        "assets_raw/world/harbor/incoming/concepts/level-1-5/akui-turnaround.png": "9cf8f3dcb4e5525c6a5785f2eaefcd11a53204852f8efe327b15be2d9e2f4aef"
+      },
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344"
+    },
+    "mill-building": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/landmark-modules/watermill.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/landmark-modules/harbor-landmark-modules.blend",
+      "glb": "fe6ae3bc66bc9ec3d51488350a73203a2b180875b288fe90ceca99524bdc1ec2",
+      "remaining": "180° 與 -90° 可辨識山牆、藍瓦、窗框及石基。正門、門前踏石和立面掛燈未得到無遮擋的同視角對照，壁面反差弱。部件欄保留待驗。",
+      "editableBlendSha256": "39575bff30f860de0b2aa07e9ea29a7cf058fe5fa5de30ea57a0bfae7bcc07d6",
+      "scores": {
+        "silhouette": 21,
+        "color": 8,
+        "material": 8,
+        "camera": 16,
+        "contact": 9,
+        "parts": null,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-files.ts"
+      ],
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/landmark-modules/landmark-modules.json": "db7786f9ade026b3e45a0bef7546cf9c5c3c31dc9fb4e56164b111d45dac54a3",
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+        "assets_raw/world/harbor/pilot/landmark-modules/city-gate.glb": "309015b7994f0cd510afdd0a1020337c1af1de9e17bfc9372613e75710d38f7d",
+        "assets_raw/world/harbor/pilot/landmark-modules/ferry-landing.glb": "503cc0407df48e68add8b5e3087be257e695a5036c29ca4ef90ea7ca5b3c3f46",
+        "public/assets/world/harbor/route-land.glb": "50a008d6e649fe6afaa3e6c14e1e4230d27a33b99997626d5950b142548e4a43"
+      },
+      "reviewer": "tripo_rules_review + shore_gate",
+      "capture": "p3-shore-environment-8598f90/mcp-stage-final.json",
+      "evidence": [
+        {
+          "path": "landmark-independent-636951/independent-landmark-review.json",
+          "sha256": "5c76608be038fe705c4ef6791e70ce1c6874d069bfa93edab351244c82c072ee"
+        },
+        {
+          "path": "landmark-independent-636951/original-millWheel-0.png",
+          "sha256": "94d2a00867b3908b4bb4d5d2844566f7c8026c7b2e88bcc6e88706005950b93d"
+        },
+        {
+          "path": "landmark-independent-636951/original-millWheel-1.png",
+          "sha256": "a5db48db9f688a4dea0cc124db4a5b8870aca94a7a4f1dcd1227769a53037fb1"
+        },
+        {
+          "path": "landmark-independent-636951/modules-millWheel-0.png",
+          "sha256": "87308c93c947791d16f1a85332e583297b998ef4ee4d923833763ee8bc487734"
+        },
+        {
+          "path": "landmark-independent-636951/modules-millWheel-1.png",
+          "sha256": "35c92c65007709eaf92f617ede52222415bb5075f31c402cb297a574cc269cdc"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/mcp-stage-final.json",
+          "sha256": "24fe730c4782c531a0ac91796bfd5ebbc4011563bee8d4c069d6455f15547402"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-wheel-0.png",
+          "sha256": "0cbf24f4120bf9ddcf7b0d0f9ff2cb96f4ec2b1cf5dd218d932eb926ce264886"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-wheel-075.png",
+          "sha256": "95429e8e33fad105f8b65c1ccb02d7f6a807d066fa64664a0e3811436d31905d"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-wheel-turn.png",
+          "sha256": "606cb9f87d1a6846e495837737c9d473fce12c903cd61db202220d16756532d3"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-wheel-full-cycle.png",
+          "sha256": "9aa7e8a9a7f3cdf36abfecf5e96a5d9ae8100a4d851fa7ef35b8d984dcf732bd"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-mill-play-rear.png",
+          "sha256": "f6f0744d0c21cd31f68477386b00b25234253a9d272a0d6811e6a928ac20a955"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-mill-play-side.png",
+          "sha256": "e048e935d99b1cb02a7233b1d10ae04d66526f822e05b12250485f608e162e0d"
+        }
+      ],
+      "captureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e",
+      "completeMcpEvidence": false,
+      "approvedReference": true,
+      "captureCommitRange": [
+        "636951b41c120656e16ce63131ce61bc9df1f718",
+        "39d9bfd512d3b43a3799141bc9bbb6e4039b61fa"
+      ],
+      "referenceFiles": {
+        "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-camera-candidate.png": "c40e21da6bebb9734d53e28ff58d40a0f961bb749a0379d6b2fe5dc2ed88b68b"
+      },
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344",
+      "findings": {
+        "environment": "180° 與 -90° 可辨識山牆、藍瓦、窗框及石基。正門、門前踏石和立面掛燈未得到無遮擋的同視角對照，壁面反差弱。部件欄保留待驗。"
+      }
+    },
+    "mill-waterwheel": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/landmark-modules/watermill.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/landmark-modules/harbor-landmark-modules.blend",
+      "glb": "fe6ae3bc66bc9ec3d51488350a73203a2b180875b288fe90ceca99524bdc1ec2",
+      "remaining": "木厚度、葉板外框及輪軸清楚。參照取向近輪側，主要外框相符，實機輪面放射輪輻比參照醒目。自然換視角時 180° 在畫面右緣，-90° 可完整讀到輪廓。葉板及輪輻同步轉動，靜態磨坊不跟轉。",
+      "editableBlendSha256": "39575bff30f860de0b2aa07e9ea29a7cf058fe5fa5de30ea57a0bfae7bcc07d6",
+      "scores": {
+        "silhouette": 22,
+        "color": 9,
+        "material": 9,
+        "camera": 17,
+        "contact": 10,
+        "parts": 10,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-files.ts",
+        "src/scenes/harbor/shore-review-shots.ts"
+      ],
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/landmark-modules/landmark-modules.json": "db7786f9ade026b3e45a0bef7546cf9c5c3c31dc9fb4e56164b111d45dac54a3",
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+        "assets_raw/world/harbor/pilot/landmark-modules/city-gate.glb": "309015b7994f0cd510afdd0a1020337c1af1de9e17bfc9372613e75710d38f7d",
+        "assets_raw/world/harbor/pilot/landmark-modules/ferry-landing.glb": "503cc0407df48e68add8b5e3087be257e695a5036c29ca4ef90ea7ca5b3c3f46",
+        "public/assets/world/harbor/route-land.glb": "50a008d6e649fe6afaa3e6c14e1e4230d27a33b99997626d5950b142548e4a43"
+      },
+      "reviewer": "tripo_rules_review + shore_gate",
+      "capture": "p3-shore-environment-8598f90/mcp-stage-final.json",
+      "evidence": [
+        {
+          "path": "landmark-independent-636951/independent-landmark-review.json",
+          "sha256": "5c76608be038fe705c4ef6791e70ce1c6874d069bfa93edab351244c82c072ee"
+        },
+        {
+          "path": "landmark-independent-636951/original-millWheel-0.png",
+          "sha256": "94d2a00867b3908b4bb4d5d2844566f7c8026c7b2e88bcc6e88706005950b93d"
+        },
+        {
+          "path": "landmark-independent-636951/original-millWheel-1.png",
+          "sha256": "a5db48db9f688a4dea0cc124db4a5b8870aca94a7a4f1dcd1227769a53037fb1"
+        },
+        {
+          "path": "landmark-independent-636951/modules-millWheel-0.png",
+          "sha256": "87308c93c947791d16f1a85332e583297b998ef4ee4d923833763ee8bc487734"
+        },
+        {
+          "path": "landmark-independent-636951/modules-millWheel-1.png",
+          "sha256": "35c92c65007709eaf92f617ede52222415bb5075f31c402cb297a574cc269cdc"
+        },
+        {
+          "path": "waterwheel-independent-b8eb455/independent-waterwheel-review.json",
+          "sha256": "53c060691873d2bfaf43f448b857b7257c59afbd3904639cd80decdb3280b2f2"
+        },
+        {
+          "path": "waterwheel-independent-b8eb455/mcp-readback.txt",
+          "sha256": "622c3471bf07ebaf560b1b25b2b67f7ed9f958a1ad20283e14113170c603dd65"
+        },
+        {
+          "path": "waterwheel-independent-b8eb455/watermill-full-turn.webm",
+          "sha256": "15509998a1aa31953437acdc98a9e2f2648f73b3b8ba5369ac3e766f6a7c2edb"
+        },
+        {
+          "path": "waterwheel-independent-b8eb455/full-cycle-contact-sheet.png",
+          "sha256": "0e86544738d236d1fc3209cc4011be913fc61546ebf2d7962d666b7552ca5bd3"
+        },
+        {
+          "path": "waterwheel-independent-b8eb455/headed-full-wheel.mjs",
+          "sha256": "de976c0830fe0008c8960c50df4449a262a0ddbc3362856d40ee122a9dcda0c6"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/mcp-stage-final.json",
+          "sha256": "24fe730c4782c531a0ac91796bfd5ebbc4011563bee8d4c069d6455f15547402"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-wheel-0.png",
+          "sha256": "0cbf24f4120bf9ddcf7b0d0f9ff2cb96f4ec2b1cf5dd218d932eb926ce264886"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-wheel-075.png",
+          "sha256": "95429e8e33fad105f8b65c1ccb02d7f6a807d066fa64664a0e3811436d31905d"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-wheel-turn.png",
+          "sha256": "606cb9f87d1a6846e495837737c9d473fce12c903cd61db202220d16756532d3"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-wheel-full-cycle.png",
+          "sha256": "9aa7e8a9a7f3cdf36abfecf5e96a5d9ae8100a4d851fa7ef35b8d984dcf732bd"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-mill-play-rear.png",
+          "sha256": "f6f0744d0c21cd31f68477386b00b25234253a9d272a0d6811e6a928ac20a955"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/module-mill-play-side.png",
+          "sha256": "e048e935d99b1cb02a7233b1d10ae04d66526f822e05b12250485f608e162e0d"
+        }
+      ],
+      "captureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e",
+      "completeMcpEvidence": true,
+      "approvedReference": true,
+      "captureCommitRange": [
+        "636951b41c120656e16ce63131ce61bc9df1f718",
+        "39d9bfd512d3b43a3799141bc9bbb6e4039b61fa"
+      ],
+      "referenceFiles": {
+        "assets_raw/world/harbor/incoming/concepts/level-1-5/mill-camera-candidate.png": "c40e21da6bebb9734d53e28ff58d40a0f961bb749a0379d6b2fe5dc2ed88b68b"
+      },
+      "supplementCaptureCommit": "b8eb455da8ede6a7dbb22cdfca735aafa27d66e7",
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344",
+      "findings": {
+        "environment": "木厚度、葉板外框及輪軸清楚。參照取向近輪側，主要外框相符，實機輪面放射輪輻比參照醒目。自然換視角時 180° 在畫面右緣，-90° 可完整讀到輪廓。葉板及輪輻同步轉動，靜態磨坊不跟轉。"
+      }
+    },
+    "sharpening-station": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer-workbench/sharpening-station.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer-workbench/sharpening-station.blend",
+      "glb": "4676fea040781a9276f4807ec0ef6a83ac794d31720fab3d8e82cf1bd3280fe9",
+      "editableBlendSha256": "63f11e762f464339b5aa6c964aba88a5a4be4ebcc6e202445c7374d9ca9b5d69",
+      "scores": {
+        "silhouette": 25,
+        "color": 9,
+        "material": 9,
+        "camera": 20,
+        "contact": 10,
+        "parts": 10,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer-workbench/sharpening-contact-check.json"
+      ],
+      "remaining": "已具本模型七欄與核准三視。正式動態與 31 格接觸資料已核對。",
+      "pairedGlbs": {
+        "assets_raw/world/harbor/pilot/shore-wardrobe-candidates/gate-armorer/gate-armorer.glb": "f02b25cd138b37a6cc68e93d23a34207a819796791c514f080c7f416b01550ba",
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd"
+      },
+      "reviewer": "game_boundary_review",
+      "capture": "隔離正式鏡位 5441 的官方 MCP 讀回實際磨刀台、磨刀匠與原地標全 SHA，12.32 秒錄影包含連續 Sharpen。取證程式的整體 HEAD 未由頁面確認，另存母檔原始提交。",
+      "evidence": [
+        {
+          "path": "workbench-independent-4676fea0/formal-25.png",
+          "sha256": "18bae74e990da8edb6ac6bfbe11fc19d39d286e19275300a6a800455f3f223d2"
+        },
+        {
+          "path": "workbench-independent-4676fea0/back.png",
+          "sha256": "136b6eafdbcb94ab2f505bf3c59f043a012406332b2e2e290f76b29c5a2fd703"
+        },
+        {
+          "path": "workbench-independent-4676fea0/formal.yml",
+          "sha256": "527cebc32e1ad0a0bbd4025360b76a89b58ada5e4c37061bd42154459938c944"
+        },
+        {
+          "path": "workbench-independent-4676fea0/page@04d529f246b82d81540bcae392735340.webm",
+          "sha256": "06c8599718a01eb18ea7d302c29025eef1f05dd882aa9bf8fef13f6af347706b"
+        },
+        {
+          "path": "workbench-independent-4676fea0/sequence.png",
+          "sha256": "e14a2ef748eccf9e08791edbe3fd5c25bf729846e6cf4c9b43e5dee8e00c93e8"
+        }
+      ],
+      "captureCommit": null,
+      "completeMcpEvidence": true,
+      "approvedReference": true,
+      "referenceFiles": {
+        "assets_raw/world/harbor/incoming/concepts/harbor-workbench/turnaround.png": "ca6052b8bb9d4b7d9b1fc1fe5a3983a89a280c9ad281402fe468e21c5a8811bf"
+      },
+      "referenceAcceptedCommit": "80a50ecf84282fa012bd9eda79ff1d0e1560634b",
+      "assetCommit": "1d7c81c7df25fa870ca71bc494d6d9706c023a14",
+      "captureScope": "定位同新版工作台。木灰與石材細密重複感扣色塊及材質各1。",
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344"
+    },
+    "pierce": {
+      "reviewGlb": "public/assets/world/harbor/effects/pierce.glb",
+      "editableBlend": "assets_raw/world/harbor/mill-effects.blend",
+      "glb": "e5429d6bf3e758cdf1f4fe0fd0c7d057621aef57fb764d74e14f60482f307081",
+      "editableBlendSha256": "721811ac4f3173d55b1cd76e7f02e8f1ea067135af0c988b27e870b4fc8ae984",
+      "scores": {
+        "silhouette": 25,
+        "color": 10,
+        "material": 10,
+        "camera": 20,
+        "contact": 5,
+        "parts": null,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-skill.ts",
+        "src/data/world/harbor-mill-effects.ts",
+        "src/scenes/harbor/mill-effects.ts"
+      ],
+      "remaining": "仍待完整出手、進入命中與清除循環。",
+      "pairedGlbs": {
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+        "assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb": "8765d71db0047fdeaa9e3328d437e760eba0344af7a9c67cf162ad072abf39ed",
+        "assets_raw/world/harbor/pilot/tripo-heroes/assassin/assassin.glb": "41949ffe34b6e387978954633f9c91703eb52901874423582a1ebd0003a1e7f2"
+      },
+      "captureCommit": "b72209bb64c96da6507a330ad65bafa7e678d511",
+      "capture": "正式遊玩相機獨立有頭 MCP 拍攝出手與命中影格，保持該案選定的持用者、敵人、主手及原始地標；保持原始事件座標。 核准基準沿用原規範及原正式 GLB；部件全段未驗的五件保留 null。",
+      "reviewer": "slice_gate",
+      "evidence": [
+        {
+          "path": "six-effects-b722-mcp/frames.json",
+          "sha256": "f0a0f14b4b23a0caee58cbc83d4c455904e5d8e4458d431899597b7c040adedc"
+        },
+        {
+          "path": "six-effects-b722-mcp/mcp-readback.json",
+          "sha256": "c73b3a0b35dc18023486a633af8d4e8cf27d7f705fa1ffb6309d9279a4b0b3bb"
+        },
+        {
+          "path": "six-effects-b722-mcp/assassin-launch.png",
+          "sha256": "00c845848424be0291ccee9fd2cbe2776b421a21f82c97ca6129a3d9741a0190"
+        },
+        {
+          "path": "six-effects-b722-mcp/assassin-hit.png",
+          "sha256": "4ef1ceea8c45b2dc932edf1f27988f42e088abd3ab36164477efc145a9f39364"
+        },
+        {
+          "path": "six-effects-b722-mcp/independent-review.json",
+          "sha256": "24a94b812a8e7da8dfe19a9a03d03e28c83d4f4ff81f176dfab0788c3cd46b88"
+        },
+        {
+          "path": "six-effects-b722-mcp/technical-public.json",
+          "sha256": "5533340dc527323690391aebe97f80c99d371d8feaec40faf85737c50c2e9d21"
+        }
+      ],
+      "completeMcpEvidence": false,
+      "releaseEvidenceComplete": false,
+      "scopeOfMcpEvidence": "partial dynamic geometry review; parts full motion not assessed",
+      "approvedReference": true,
+      "referenceFiles": {
+        "docs/art_bible/level1-5-model-gate.md": "331ec7e088476ba0e484e732cfec6f07bc8389746fd925a292520cf9b1b217d0",
+        "docs/art_bible/five-hero-redesign.md": "831f123adbe405b06bf7f029ba55db7ebf1e9eb7a12a8be2de1a1e0166cc2919",
+        "src/data/world/harbor-mill-effects.ts": "2a78e9089a45f2755e5842866a888fdf9f90fb34d32e4fe820f6088f86429916"
+      },
+      "findings": [
+        "右手至事件原點 0.39 / 0.47 m；雙穿刺可見，但左短刃仍下垂，未與雙刃同步。"
+      ],
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344"
+    },
+    "bone-spear": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/bone-spear.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/skill-materials.blend",
+      "glb": "b3b228626ae2b519b3c0d5e606e64dd2622c05b696ee10899bee8330c2a67ffd",
+      "editableBlendSha256": "198a366ed75a6817eb81fc1be8bcfbee92b969d1dfa0e189c216225ac2fa75a5",
+      "scores": {
+        "silhouette": 25,
+        "color": 10,
+        "material": 10,
+        "camera": 20,
+        "contact": 7,
+        "parts": null,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-skill.ts",
+        "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+        "src/data/world/harbor-mill-effects.ts",
+        "src/scenes/harbor/mill-effects.ts"
+      ],
+      "remaining": "仍待完整出手、進入命中與清除循環。",
+      "pairedGlbs": {
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+        "assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb": "8765d71db0047fdeaa9e3328d437e760eba0344af7a9c67cf162ad072abf39ed",
+        "assets_raw/world/harbor/pilot/shore-quality/necromancer-tailored-hem/necromancer.glb": "bf712b57565c7e6ac62b74229367095a1a707b2bfc4c7f46f30d1b28125cd78f"
+      },
+      "captureCommit": "b72209bb64c96da6507a330ad65bafa7e678d511",
+      "capture": "正式遊玩相機獨立有頭 MCP 拍攝出手與命中影格，保持該案選定的持用者、敵人、主手及原始地標；保持原始事件座標。 核准基準沿用原規範及原正式 GLB；部件全段未驗的五件保留 null。",
+      "reviewer": "slice_gate",
+      "evidence": [
+        {
+          "path": "six-effects-b722-mcp/frames.json",
+          "sha256": "f0a0f14b4b23a0caee58cbc83d4c455904e5d8e4458d431899597b7c040adedc"
+        },
+        {
+          "path": "six-effects-b722-mcp/mcp-readback.json",
+          "sha256": "c73b3a0b35dc18023486a633af8d4e8cf27d7f705fa1ffb6309d9279a4b0b3bb"
+        },
+        {
+          "path": "six-effects-b722-mcp/necromancer-launch.png",
+          "sha256": "744ce665311a8ce5cf7972a92459974a487e50e5278ca9e7d092753df63a3e47"
+        },
+        {
+          "path": "six-effects-b722-mcp/necromancer-hit.png",
+          "sha256": "370380d8469a55ecf3942126413049783961d3f25c01dc1e310c796801385622"
+        },
+        {
+          "path": "six-effects-b722-mcp/independent-review.json",
+          "sha256": "24a94b812a8e7da8dfe19a9a03d03e28c83d4f4ff81f176dfab0788c3cd46b88"
+        }
+      ],
+      "completeMcpEvidence": false,
+      "releaseEvidenceComplete": false,
+      "scopeOfMcpEvidence": "partial dynamic geometry review; parts full motion not assessed",
+      "approvedReference": true,
+      "referenceFiles": {
+        "docs/art_bible/level1-5-model-gate.md": "331ec7e088476ba0e484e732cfec6f07bc8389746fd925a292520cf9b1b217d0",
+        "docs/art_bible/five-hero-redesign.md": "831f123adbe405b06bf7f029ba55db7ebf1e9eb7a12a8be2de1a1e0166cc2919",
+        "src/data/world/harbor-mill-effects.ts": "2a78e9089a45f2755e5842866a888fdf9f90fb34d32e4fe820f6088f86429916"
+      },
+      "technicalEvidence": {
+        "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json": "ed1e6d8bceb4020ac5aea3b7eac22add8f8a9581bea13f92c0fdfadbe0a30c11"
+      },
+      "findings": [
+        "出手在腰/前臂附近而杖仍直立；未清楚表現杖端導向。",
+        "投射物已放出不要求持續貼 Grip_R；起點至命中移動與目標尖端對位可確認。"
+      ],
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344"
+    },
+    "wrath": {
+      "reviewGlb": "assets_raw/world/harbor/pilot/shore-quality/wrath-gold-core/wrath.glb",
+      "editableBlend": "assets_raw/world/harbor/pilot/shore-quality/wrath-gold-core/wrath.blend",
+      "glb": "5cc0aebfe2df3a0ad73772a1e43c86e1c0c023fd4643fba0523c7c44de3449a2",
+      "editableBlendSha256": "5034f8778ac619eba1dfb425de66a3835a9064102bda20b03727bf096fe03c22",
+      "scores": {
+        "silhouette": null,
+        "color": 9,
+        "material": 10,
+        "camera": 19,
+        "contact": 6,
+        "parts": null,
+        "source": null
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-skill.ts",
+        "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json",
+        "src/data/world/harbor-mill-effects.ts",
+        "src/scenes/harbor/mill-effects.ts"
+      ],
+      "remaining": "這輪只錄色塊／材質／鏡位／接觸四欄。母檔與新 GLB 已鎖定，尚無獨立輪廓、動態和來源欄確認。",
+      "pairedGlbs": {
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+        "assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb": "8765d71db0047fdeaa9e3328d437e760eba0344af7a9c67cf162ad072abf39ed",
+        "assets_raw/world/harbor/pilot/tripo-heroes/druid/druid.glb": "ea877426d7c8b7efeb8c8ace1bcba54d80a73156dc15f45e276b5cc1dde14abe"
+      },
+      "captureCommit": "92e627f704b6accd65fd6f784dc79a900d051e0b",
+      "capture": "官方 MCP 四張同鏡 A/B。德魯伊 ea877426 的主手一對同荊背獸、原始地標、0°，出手 614 ms 與命中 920 ms。",
+      "reviewer": "slice_gate",
+      "evidence": [
+        {
+          "path": "wrath-gold-independent/independent-review.json",
+          "sha256": "bb9b8647403755e007254f9ca10ee0693f3a1e400876de0a12f43eb694b0603d"
+        },
+        {
+          "path": "wrath-gold-independent/frames.json",
+          "sha256": "44517df87f20f9a258e613bd3fe3c346ca5289b77d66804617926b9422deb7ad"
+        },
+        {
+          "path": "wrath-gold-independent/original-launch.png",
+          "sha256": "d5c786912125c5a3f1e1609a3d6092f270fdf667d2f43ed7183a7a72aab43e9d"
+        },
+        {
+          "path": "wrath-gold-independent/original-hit.png",
+          "sha256": "7fd261f8e0057960627502f822b7e067d554727e56e89a4646b8e63206c29614"
+        },
+        {
+          "path": "wrath-gold-independent/gold-launch.png",
+          "sha256": "6ec3272eb336f8ee5e5faf0c9ed6778a941079c5cb0664dfae8ff005ca332e45"
+        },
+        {
+          "path": "wrath-gold-independent/gold-hit.png",
+          "sha256": "204c5fb4f966e49d650fa8fb870f98ce49025d73e1f1e336ada503742d4576af"
+        }
+      ],
+      "completeMcpEvidence": false,
+      "releaseEvidenceComplete": false,
+      "scopeOfMcpEvidence": "partial dynamic geometry review; parts full motion not assessed",
+      "approvedReference": true,
+      "referenceFiles": {
+        "docs/art_bible/level1-5-model-gate.md": "331ec7e088476ba0e484e732cfec6f07bc8389746fd925a292520cf9b1b217d0",
+        "docs/art_bible/five-hero-redesign.md": "831f123adbe405b06bf7f029ba55db7ebf1e9eb7a12a8be2de1a1e0166cc2919",
+        "src/data/world/harbor-mill-effects.ts": "2a78e9089a45f2755e5842866a888fdf9f90fb34d32e4fe820f6088f86429916"
+      },
+      "technicalEvidence": {
+        "assets_raw/world/harbor/pilot/shore-quality/evidence/validation.json": "ed1e6d8bceb4020ac5aea3b7eac22add8f8a9581bea13f92c0fdfadbe0a30c11"
+      },
+      "findings": [
+        "All four frames same actor ea877426, enemy 8765d71d, landmarks 95e639ef, camera0, launch614ms/hit920ms.",
+        "Warm bright core significantly separates launch from green leaves and adds a discernible impact point against green beast back.",
+        "No visible holes or material artifacts in sampled frames.",
+        "Origin-to-right-hand distance remains .48/.40m; no contact improvement."
+      ],
+      "captureScope": "靜態出手／命中仍用舊場景原始座標與相同角色；後續全段回放未驗。",
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344"
+    },
+    "ground-warning": {
+      "reviewGlb": "public/assets/world/harbor/effects/ground-warning.glb",
+      "editableBlend": "assets_raw/world/harbor/mill-effects.blend",
+      "glb": "def67e4a0791944b6f67b518d007c7171816e7c8ddc6625036d76c32e7a0ecf3",
+      "editableBlendSha256": "721811ac4f3173d55b1cd76e7f02e8f1ea067135af0c988b27e870b4fc8ae984",
+      "scores": {
+        "silhouette": 25,
+        "color": 10,
+        "material": 10,
+        "camera": 20,
+        "contact": 10,
+        "parts": 10,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "src/scenes/harbor/model-stage-skill.ts",
+        "src/data/world/harbor-mill-effects.ts",
+        "src/scenes/harbor/mill-effects.ts"
+      ],
+      "remaining": "靜態模型、出現及清除前的取證完整；技能解除過程仍待驗。",
+      "pairedGlbs": {
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd",
+        "assets_raw/world/harbor/pilot/tripo-briarback/briarback.glb": "8765d71db0047fdeaa9e3328d437e760eba0344af7a9c67cf162ad072abf39ed",
+        "assets_raw/world/harbor/pilot/shore-quality/barbarian-axes/barbarian.glb": "e6d27d2c7ce4e51de1ef0c326fca67c5b7bfddbaf4783ac557acbef69f6c56ab"
+      },
+      "captureCommit": "b72209bb64c96da6507a330ad65bafa7e678d511",
+      "capture": "正式遊玩相機獨立有頭 MCP 拍攝出手與命中影格，保持該案選定的持用者、敵人、主手及原始地標；保持原始事件座標。 核准基準沿用原規範及原正式 GLB；部件全段未驗的五件保留 null。",
+      "reviewer": "slice_gate",
+      "evidence": [
+        {
+          "path": "six-effects-b722-mcp/frames.json",
+          "sha256": "f0a0f14b4b23a0caee58cbc83d4c455904e5d8e4458d431899597b7c040adedc"
+        },
+        {
+          "path": "six-effects-b722-mcp/mcp-readback.json",
+          "sha256": "c73b3a0b35dc18023486a633af8d4e8cf27d7f705fa1ffb6309d9279a4b0b3bb"
+        },
+        {
+          "path": "six-effects-b722-mcp/warning-launch.png",
+          "sha256": "c50975e05566aa7cfb5bd4d92721e93bba5ae9cf854bc97f6675326e66409850"
+        },
+        {
+          "path": "six-effects-b722-mcp/warning-hit.png",
+          "sha256": "e3e21f4ed93d3922802e81387f0d32f8eb69ca9a75e923f42728f7aebc33215e"
+        },
+        {
+          "path": "six-effects-b722-mcp/independent-review.json",
+          "sha256": "24a94b812a8e7da8dfe19a9a03d03e28c83d4f4ff81f176dfab0788c3cd46b88"
+        },
+        {
+          "path": "six-effects-b722-mcp/technical-public.json",
+          "sha256": "5533340dc527323690391aebe97f80c99d371d8feaec40faf85737c50c2e9d21"
+        }
+      ],
+      "completeMcpEvidence": true,
+      "releaseEvidenceComplete": false,
+      "scopeOfMcpEvidence": "static skill geometry, launch and pre-clear",
+      "approvedReference": true,
+      "referenceFiles": {
+        "docs/art_bible/level1-5-model-gate.md": "331ec7e088476ba0e484e732cfec6f07bc8389746fd925a292520cf9b1b217d0",
+        "docs/art_bible/five-hero-redesign.md": "831f123adbe405b06bf7f029ba55db7ebf1e9eb7a12a8be2de1a1e0166cc2919",
+        "src/data/world/harbor-mill-effects.ts": "2a78e9089a45f2755e5842866a888fdf9f90fb34d32e4fe820f6088f86429916"
+      },
+      "findings": [
+        "靜態預警邊界、場域、暗邊、方向箭頭在正式鏡位可辨且接地。",
+        "1100 ms 為解除前影格，仍有圓環；不宣稱解除、傷害或完整生命週期已驗。"
+      ],
+      "carriedFrom": "d7cb16bcd45eed3bd9f9a7d779dda1e55fa06344"
+    },
+    "bridge-deck": {
+      "reviewGlb": "public/assets/world/harbor/route-land.glb",
+      "editableBlend": "assets_raw/world/harbor/route-land.blend",
+      "glb": "50a008d6e649fe6afaa3e6c14e1e4230d27a33b99997626d5950b142548e4a43",
+      "editableBlendSha256": "fe1a9a65cb737074c240ffcb50c35af71926cff4dd57d4781098affeffe4902c",
+      "capture": "p3-shore-environment-8598f90/mcp-stage-final.json",
+      "captureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e",
+      "reviewer": "shore_gate",
+      "referenceFiles": {
+        "docs/qa/harbor-route-20261203/causeway.jpg": "de8fd9afc77ec17c73bd8277f076e9df900284ce2d2ff457e11e9ebb3d5ee299"
+      },
+      "scores": {
+        "silhouette": null,
+        "color": null,
+        "material": 8,
+        "camera": 18,
+        "contact": 9,
+        "parts": null,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "src/scenes/harbor/shore-review-shots.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "docs/qa/harbor-route-20261203/causeway.jpg"
+      ],
+      "pairedGlbs": {
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd"
+      },
+      "approvedReference": false,
+      "completeMcpEvidence": false,
+      "evidence": [
+        {
+          "path": "p3-shore-environment-8598f90/mcp-stage-final.json",
+          "sha256": "24fe730c4782c531a0ac91796bfd5ebbc4011563bee8d4c069d6455f15547402"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/bridge-north.png",
+          "sha256": "1d1b9c1028e8da9e314c5a70fe6780143af52245b8ec2d91094006cbb138398c"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/bridge-south.png",
+          "sha256": "0b0e72672e5901ece9d121db10f9bdf1018d04a2d5df053b97394eb26e2f07ac"
+        }
+      ],
+      "remaining": "橋兩端無可見裂縫且橋面上下界清楚。木板和踏條可辨識，表面出現密集重複紋理。木橋底架、實際踏足高度與碰撞待動態查證。"
+    },
+    "bridge-rail": {
+      "reviewGlb": "public/assets/world/harbor/route-land.glb",
+      "editableBlend": "assets_raw/world/harbor/route-land.blend",
+      "glb": "50a008d6e649fe6afaa3e6c14e1e4230d27a33b99997626d5950b142548e4a43",
+      "editableBlendSha256": "fe1a9a65cb737074c240ffcb50c35af71926cff4dd57d4781098affeffe4902c",
+      "capture": "p3-shore-environment-8598f90/mcp-stage-final.json",
+      "captureCommit": "8598f90443a8c2451a31af705cf130160eb7da0e",
+      "reviewer": "shore_gate",
+      "referenceFiles": {
+        "docs/qa/harbor-route-20261203/rail.jpg": "1094b9f9de682f0a7d0a4506128b6a50c3d8c16774f7a16ef5290d03017edd14"
+      },
+      "scores": {
+        "silhouette": null,
+        "color": null,
+        "material": 8,
+        "camera": 18,
+        "contact": 9,
+        "parts": 9,
+        "source": 15
+      },
+      "programFiles": [
+        "src/scenes/harbor/model-stage.ts",
+        "src/scenes/harbor/scene.ts",
+        "src/scenes/harbor/framing.ts",
+        "src/scenes/harbor/camera-clearance.ts",
+        "src/scenes/harbor/shore-review-shots.ts",
+        "tools/shore-model-stage/index.html",
+        "package-lock.json",
+        "docs/qa/harbor-route-20261203/rail.jpg"
+      ],
+      "pairedGlbs": {
+        "public/assets/world/harbor/route-landmarks.glb": "95e639ef0bf205750a920287783f6bad61a2067b6687835b33dd3deda7f9a2bd"
+      },
+      "approvedReference": false,
+      "completeMcpEvidence": false,
+      "evidence": [
+        {
+          "path": "p3-shore-environment-8598f90/mcp-stage-final.json",
+          "sha256": "24fe730c4782c531a0ac91796bfd5ebbc4011563bee8d4c069d6455f15547402"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/bridge-north.png",
+          "sha256": "1d1b9c1028e8da9e314c5a70fe6780143af52245b8ec2d91094006cbb138398c"
+        },
+        {
+          "path": "p3-shore-environment-8598f90/bridge-south.png",
+          "sha256": "0b0e72672e5901ece9d121db10f9bdf1018d04a2d5df053b97394eb26e2f07ac"
+        }
+      ],
+      "remaining": "站柱、上下橫桿與淺色柱帽可辨識。遠端在畫緣對比較弱。與橋面無可見漂浮；仍需玩家貼邊走動確認遮擋與碰撞。"
+    }
+  },
+  "carriedForwardIds": [
+    "briarback",
+    "akui",
+    "mill-building",
+    "mill-waterwheel",
+    "sharpening-station",
+    "pierce",
+    "bone-spear",
+    "wrath",
+    "ground-warning"
+  ],
+  "historicalStaleReviewCount": 38
+}
