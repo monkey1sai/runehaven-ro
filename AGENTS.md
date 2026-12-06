@@ -98,6 +98,7 @@
 1. **任務追蹤**：任何多階段任務必須先更新 `docs/current_task.md`（Objective / Plan / Context / Handoff Note）。
 2. **設計先行**：在撰寫複雜遊戲邏輯前，必須先在 `docs/gdd/` 確認玩法規則與數值介面，避免程式碼硬編碼 (Hardcode) 魔術數字。
 3. **資料驅動 (Data-Driven)**：角色數值、關卡波次、技能參數、對話文本應統一抽離至 `src/data/` 或 `src/config/`（TypeScript 型別保護或 JSON Schema），方便 `game-designer` 與 `narrative-designer` 直接調整而不破壞核心引擎代碼。
+4. **生活職能**：釣魚、烹飪、農業分別查共用技能庫的 `build-game-fishing`、`build-game-cooking`、`build-game-farming`。策劃把參考狀態機對應到本作時間、資源與取消規則；程式接入同一角色背包與交易，QA 從正常入口驗證。正式 P3 河岸試點排在港外救援與水車地下室放行後，P4 農業接在 P3 生活循環通過之後。分工見[工作室調度規則](.agents/skills/game-studio-orchestrator/SKILL.md)。
 
 ---
 

@@ -1,5 +1,13 @@
 # Runehaven V1.0 製作交接
 
+## P3／P4 戰鬥體驗與生活職能
+
+本輪從正式入口 `/` 比較磨坊揮斧、短刃命中、首領預警、觸控 HUD 和相機。隔離候選的相機修正改善交戰掉幀，實測中位 59.880 FPS，依既有 ≥60 門檻仍為 **FAIL**。預警中穿刺的已結算受擊在直向觸控模擬可見。實體手機、地下室正常通關及完整遊戲體驗評分待驗。本輪設計交付只採用可重現的驗收方法和設計規格。 [Small Magic 研究](research/small-magic-experience-study.md) · [評分候選](gdd/v1/game-experience-standard.md) · [實玩驗收方法](qa/game-experience/README.md)
+
+短期優先逐件驗證目前採用的 Tripo／Blender 模型、裝備與動作。完整港外模型套件待正式相機證據及獨立評分，原始加權分嚴格大於 98 才可放行救援；港外切片五職獨立 MCP 實玩至少 95 後才開實作 PR。接著完成五職正常入口的水車地下室、返港領獎、重開及復戰，通過 P3 既有門檻才開始 P4 正式內容。 [模型門檻](art_bible/level1-5-model-gate.md) · [P3 水車地下室](gdd/v1/p3-watermill.md)
+
+生活職能依 P3 既有放行順序安排河岸釣魚至返營烹飪。完成試點後，P4 再加入作物及區域生活資源。三套上游範例各 3 個測試通過，共用技能庫 PR #74 的 CI 已通過，正式入口的三項生活玩法均為 `NOT_RUN`。 [生活職能](gdd/v1/life-system.md) · [生命週期與交易驗收](qa/life-system/README.md) · [來源研究](research/mengto-game-development-skills.md) · [技能庫 PR](https://github.com/monkey1sai/monkey1sai-ai-skill-library/pull/74)
+
 ## P4 執行順序
 
 [六區、雙路線與普通副本工作表](gdd/v1/p4-world-expansion.md)已列出開工條件、製作職能與實玩案例。眼前優先工作是補齊港外模型證據、完成五職淺灘救援與首座普通副本，再沿舊渡口向森林與礦道擴張。
