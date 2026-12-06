@@ -263,6 +263,8 @@ body:has(dialog[open]) .continent-navigation { visibility: hidden; }
   overflow-wrap: anywhere;
   font-size: 13px;
 }
+.continent-feed { display: grid; justify-items: end; gap: 6px; width: 100%; }
+.continent-feed:not(:has(#continent-notice:not([hidden]), .continent-reward:not([hidden]))) { display: none; }
 .continent-camera-controls {
   display: none;
 }
@@ -305,7 +307,13 @@ body:has(dialog[open]) .continent-navigation { visibility: hidden; }
 }
 .continent-actions button:disabled { border-color: #877650; }
 .continent-actions button:active { background: #59654a; }
-.continent-skill-tile::before { content: var(--rune-icon) / ''; color: var(--rune-light); }
+.continent-skill-tile::before {
+  content: '';
+  flex: none;
+  width: 22px;
+  height: 22px;
+  background: url('./continent-skill-icons.webp') var(--rune-position) / 400% 200% no-repeat;
+}
 #continent-skill { flex-wrap: wrap; background: linear-gradient(145deg, #695235f5, #302e23fc); }
 #continent-primary-hint { flex-basis: 100%; font-variant-numeric: tabular-nums; }
 #continent-practice { max-width: 9em; }
@@ -322,47 +330,39 @@ body:has(dialog[open]) .continent-navigation { visibility: hidden; }
 #continent-cycle-skill { white-space: nowrap; }
 #continent-learned-skill small { flex: 0 0 100%; font-weight: 400; }
 .continent-skill-tile {
-  --rune-light: #ffc375;
+  --rune-position: 0% 0%;
   --rune-core: #a8421e;
   --rune-dark: #472018;
-  --rune-icon: '⚔';
 }
 #continent-skill {
-  --rune-light: #a6f9ff;
+  --rune-position: 33.333% 0%;
   --rune-core: #266e93;
   --rune-dark: #132f4e;
-  --rune-icon: '✷';
 }
 #continent-hud[data-job=barbarian] #continent-skill {
-  --rune-light: #ffc77a;
   --rune-core: #a84e29;
   --rune-dark: #4c1d1b;
-  --rune-icon: '✹';
 }
 #continent-hud[data-job=paladin] #continent-skill {
-  --rune-light: #ffecab;
+  --rune-position: 66.667% 0%;
   --rune-core: #a28436;
   --rune-dark: #433413;
-  --rune-icon: '✧';
 }
-#continent-hud[data-job=assassin] #continent-skill { --rune-icon: '➶'; }
+#continent-hud[data-job=assassin] #continent-skill { --rune-position: 100% 0%; }
 #continent-hud[data-job=necromancer] #continent-skill {
-  --rune-light: #e2caff;
+  --rune-position: 0% 100%;
   --rune-core: #6d499a;
   --rune-dark: #302046;
-  --rune-icon: '✦';
 }
 #continent-hud[data-job=druid] #continent-skill {
-  --rune-light: #b8ffc7;
+  --rune-position: 33.333% 100%;
   --rune-core: #3b8459;
   --rune-dark: #193727;
-  --rune-icon: '❧';
 }
 #continent-learned-skill {
-  --rune-light: #edd0ff;
+  --rune-position: 66.667% 100%;
   --rune-core: #754f91;
   --rune-dark: #312541;
-  --rune-icon: '✺';
 }
 .continent-rewards { display: grid; gap: 5px; width: 100%; }
 .continent-rewards:not(:has(> button:not([hidden]))) { display: none; }
@@ -497,7 +497,7 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
     position: absolute;
     z-index: 2;
     inset: auto 0 var(--touch-bottom);
-    justify-content: center;
+    justify-content: start;
     min-height: 0;
     padding: 0 var(--hud-edge);
     pointer-events: none;
@@ -513,7 +513,11 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
     overflow: hidden;
     white-space: nowrap;
   }
-  .continent-touch-help { pointer-events: auto; }
+  .continent-touch-help {
+    position: relative;
+    margin-inline-start: calc(var(--hud-start) - var(--hud-edge) + var(--stick-size) + 8px);
+    pointer-events: auto;
+  }
   .continent:has(#continent-hud:not([hidden])) .continent-touch-help { display: block; }
   body:has(dialog[open]) .continent-touch-help { visibility: hidden; }
   .continent-touch-help summary {
@@ -534,10 +538,9 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
   .continent-touch-instructions {
     position: absolute;
     bottom: 50px;
-    left: 50%;
-    width: min(242px, calc(100% - 2 * var(--hud-edge)));
+    left: 0;
+    width: min(235px, calc(100vw - var(--stick-size) - 2 * var(--hud-edge) - 15px));
     padding: 8px 12px;
-    transform: translateX(-50%);
     border: 1px solid #b4945b;
     background: #29271df2;
     border-radius: 5px;
@@ -628,18 +631,15 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
     background: linear-gradient(155deg, #f5e2a6, #8b693d 48%, #e0c687 49%, #61472b 76%, #e6d19e);
   }
   .continent-skill-tile::before {
-    display: grid;
-    place-items: center;
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
     z-index: -2;
-    padding-bottom: 13px;
     clip-path: polygon(50% 1%, 99% 50%, 50% 99%, 1% 50%);
     background:
-      radial-gradient(ellipse at 50% 38%, var(--rune-core), var(--rune-dark) 69%),
-      var(--hud-ink);
-    font: 26px/1 "Segoe UI Symbol", sans-serif;
-    text-shadow: 0 1px 2px #100c08, 0 0 8px var(--rune-light);
+      url('./continent-skill-icons.webp') var(--rune-position) / 400% 200% no-repeat,
+      radial-gradient(ellipse at 50% 38%, var(--rune-core), var(--rune-dark) 74%);
   }
   .continent-skill-tile > span { margin-top: 22px; }
   .continent-skill-tile > small {
@@ -675,4 +675,14 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
   .continent-player { --portrait-width: 43px; gap: 1px 7px; padding: 4px 6px; }
   #continent-player-portrait { min-height: 0; }
   .continent-combat-ui { --tile-size: 51px; }
+}
+@media (any-pointer: coarse) and (orientation: landscape) and (min-width: 560px) and (max-height: 430px) {
+  .continent-feed {
+    position: fixed;
+    bottom: var(--touch-bottom);
+    left: 50%;
+    width: min(244px, calc(100vw - 344px));
+    transform: translateX(-50%);
+  }
+  .continent-notice { width: 100%; text-align: center; }
 }
