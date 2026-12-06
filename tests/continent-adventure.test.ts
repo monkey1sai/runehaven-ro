@@ -403,7 +403,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       expect(writes - beforeClaim).toBe(1);
       expect(encounterRolls).toBe(beforeClaimRolls);
       expect(starter.adventure.claimedWins()).toBe(1);
-      expect(starter.state()).toMatchObject({ canEquip: true, equipTarget: HARBOR_CLASSES[job].equipment.alternate.zh });
+      expect(starter.state()).toMatchObject({ canEquip: true, promoteNewWeapon: true, equipTarget: HARBOR_CLASSES[job].equipment.alternate.zh });
       expect(starter.growth()).toMatchObject({ base: { level: 2, xp: 0 }, job: { level: 2, xp: 0 } });
       expect((await starter.saved()).growth).toMatchObject({ baseXp: 100, jobXp: 60 });
       if (job === 'barbarian') {
@@ -462,6 +462,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       expect(starter.state().equipComparison).toMatchObject({ current: primaryStats, replacement: alternateStats });
 
       await starter.adventure.equip();
+      expect(starter.state().promoteNewWeapon).toBe(false);
       equippedComparison = { current: alternateStats, replacement: primaryStats };
       expect(starter.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
       expect(starter.state().equipTarget).toBe(HARBOR_CLASSES[job].equipment.primary.zh);
@@ -501,6 +502,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       win(restored, { started: true });
       await restored.adventure.claim();
       expect(restored.adventure.claimedWins()).toBe(2);
+      expect(restored.state().promoteNewWeapon).toBe(false);
       if (job === 'barbarian') {
         expect(restored.state().notice).not.toContain('首次取得石殼短衣');
         expect(restored.state().fieldGear?.items[0]).toMatchObject({ owned: true, equipped: true, materialCount: 2 });

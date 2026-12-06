@@ -84,6 +84,7 @@ export interface ContinentHudState {
   skillHint?: string;
   notice?: string;
   showingReceipt?: boolean;
+  promoteNewWeapon?: boolean;
   canEquip?: boolean;
   canClaim?: boolean;
   equipped?: string;
@@ -150,7 +151,7 @@ export function createContinentAdventure(
   let presentAt = 0;
   let notice = '過橋後，磨坊小徑有石臼甲蟲。點怪物或按「鎖定」選定目標。';
   let changeId = 0;
-  let receipt: { text: string; until: number } | undefined;
+  let receipt: { text: string; until: number; newWeapon?: boolean } | undefined;
   const companionRoot = new TransformNode('Continent skeleton companion', scene);
   const blocked = (from: GroundPoint, to: GroundPoint) => world.clearPath?.(from, to) === false;
 
@@ -423,6 +424,7 @@ export function createContinentAdventure(
       } : undefined,
       notice,
       showingReceipt: !!receipt && notice === receipt.text,
+      promoteNewWeapon: receipt?.newWeapon === true && notice === receipt.text,
     });
   }
 
@@ -815,6 +817,7 @@ export function createContinentAdventure(
     const newCompanion = job === 'necromancer' && !companion
       ? await loadAnimatedModel(scene, harborCreatures.minion.url, companionRoot, shadows) : undefined;
     if (closed || id !== changeId) { model.dispose(); newCompanion?.dispose(); return; }
+    receipt = undefined;
     resetBattle();
     if (hero) { unregister(hero.root.getChildMeshes()); hero.dispose(); }
     hero = model;
@@ -876,7 +879,7 @@ export function createContinentAdventure(
         notice += ' 首次取得' + item.material + '，可用來製作' + item.name + '。';
       }
       if (defeated.data.id && world.onEnemyClaimed?.(defeated.data.id)) notice += '礦道救援已回報，手札已更新。';
-      receipt = { text: notice, until: elapsed + 7 };
+      receipt = { text: notice, until: elapsed + 7, newWeapon: previous.wins === 0 && saved.wins === 1 };
     } else {
       notice = '存檔尚未完成。請關閉其他試玩分頁後再按「領取戰利品」。';
     }
