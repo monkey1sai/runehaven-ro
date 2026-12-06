@@ -33,3 +33,13 @@ $blender = 'C:/Program Files/Blender Foundation/Blender 5.2/blender.exe'
   .local/assassin-v1.blend .local/assassin-v3
 python tools/asset_pipeline/validate_glb_asset.py .local/assassin-v3/assassin.glb --kind hero --json
 ```
+
+## v4 副手刃鋒
+
+在 v3 的副手鋼刃頂點色上加冷銀色刃緣，兩面靠近斜刃較亮，劍面保留原灰藍明度，從披風和地面陰影前經過時仍可辨認。沿用原有共用武器材質。比對 GLB 確認只有副手鋼刃的 `COLOR_0` 數值改變，握柄、護手、主手、網格輪廓、骨架和四段動畫資料均與 v3 相同。輸出 GLB SHA-256 為 `9c6a40d4eb9f0a1307d930c8cf93cd963d3b876fc82743563f41c554d29e349f`。
+
+```powershell
+& $blender -b --factory-startup --threads 3 --python-exit-code 1 --python tools/asset_pipeline/refine_assassin_offhand_edge.py -- `
+  .local/assassin-v3/assassin.blend .local/assassin-v4
+python tools/asset_pipeline/validate_glb_asset.py .local/assassin-v4/assassin.glb --kind hero --json
+```
