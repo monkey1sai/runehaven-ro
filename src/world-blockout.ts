@@ -18,11 +18,13 @@ import surfaceData from './data/world/continent-surface.json';
 import regionLighting from './data/world/world-blockout-lighting.json';
 import { harborAssets } from './data/world/harbor-assets';
 import { createContinentAdventure } from './scenes/harbor/continent-adventure';
+import { millOpeningOrbit } from './scenes/harbor/framing';
 import { installContinentBuildingArt } from './scenes/harbor/continent-building-art';
 import { loadContinentEcology } from './scenes/harbor/continent-ecology';
 import { dressContinentHilltown } from './scenes/harbor/continent-hilltown';
 import { loadContinentTidalBanks } from './scenes/harbor/continent-tidal-banks';
 import { bindContinentControls, chooseContinentJob } from './ui/continent-controls';
+import type { FieldArmorId } from './data/world/continent-loot';
 import { installContinentJournal } from './scenes/harbor/continent-journal';
 import { continentHeightAt, createContinentSurface } from './scenes/harbor/continent-surface';
 import { createContinentDiscoveries, CONTINENT_DISCOVERIES } from './scenes/harbor/continent-discoveries';
@@ -35,7 +37,8 @@ import { blendContinentHorizon } from './scenes/harbor/continent-horizon';
 import { loadContinentWorld } from './scenes/harbor/load-continent-world';
 import { loadContinentFieldArt } from './scenes/harbor/continent-field-art';
 import { HarborMovementClock, MOVE_SPEED, type GroundPoint } from './scenes/harbor/movement';
-import { atlasProjection, paintAtlas, regionAt } from './ui/world-atlas';
+import { atlasProjection, createFieldMinimap, paintAtlas, regionAt } from './ui/world-atlas';
+import { createCombatNumbers } from './ui/continent-combat-numbers';
 import {
   blockoutLength, blockoutStart,
 } from './scenes/harbor/world-blockout-navigation';
@@ -175,6 +178,11 @@ async function start() {
     let walkingTo: string | undefined;
     let walkingGoal: GroundPoint | undefined;
     let cameraYaw = 0;
+    let openingTurn = 0;
+    let cameraDistance = window.matchMedia('(any-pointer: coarse) and (orientation: landscape) and (max-height: 430px)').matches ? 0.78 : 1;
+    let lastTouchOrbit = -Infinity;
+    let movementStick: number | undefined;
+    let stickYaw = 0;
     let orbitPointer: number | undefined;
     let lastPointerX = 0;
     let lastMoved = -Infinity;
@@ -184,24 +192,45 @@ async function start() {
     let lastHudUpdate = 0;
     let sampledPosition: GroundPoint | undefined;
     let groundHeight = 0;
-    let controls: ReturnType<typeof bindContinentControls>;
+    let controls: ReturnType<typeof bindContinentControls<FieldArmorId>>;
     let reportEnemyClaim: ((id: string) => boolean) | undefined;
+    const hitNumbers = createCombatNumbers(canvas, scope.signal);
     const adventure = createContinentAdventure({
       scene, shadows, player, playerPosition: () => position, heightAt: navigation.heightAt,
-      clearPath: navigation.canTraverse, walkTo: point => setDestination(point),
+      clearPath: navigation.canTraverse, walkTo: point => setDestination(point, true),
       walkFlank: (side, rear) => { followPath = [side, rear]; walkingTo = undefined; },
+      onCombatNumber: hitNumbers.show,
+      onMeleeEngaged: opponent => {
+        const bearing = Math.atan2(opponent.x - position.x, opponent.z - position.z);
+        openingTurn = millOpeningOrbit(cameraYaw, bearing);
+      },
       present: state => controls?.render(state),
       onEnemyClaimed: id => reportEnemyClaim?.(id) ?? false,
     });
     if (scope.signal.aborted) { adventure.dispose(); return; }
-    controls = bindContinentControls(canvas, {
-      orbit: deltaX => { cameraYaw -= deltaX * 0.008; },
+    controls = bindContinentControls<FieldArmorId>(canvas, {
+      orbit: deltaX => {
+        openingTurn = 0;
+        cameraYaw -= deltaX * 0.008;
+        lastTouchOrbit = performance.now();
+      },
+      zoom: factor => {
+        openingTurn = 0;
+        lastTouchOrbit = performance.now();
+        const next = Math.max(0.62, Math.min(1.28, cameraDistance * factor));
+        if (next === cameraDistance) return;
+        cameraDistance = next;
+        boomDistance = Infinity;
+        lastProbe = undefined;
+      },
       tap: interactAt,
       attack: () => adventure.attack(),
       skill: () => adventure.skill(),
       target: () => adventure.target(),
       claim: () => adventure.claim(),
       equip: () => adventure.equip(),
+      equipFieldGear: id => adventure.equipFieldGear(id),
+      craftFieldGear: id => adventure.craftFieldGear(id),
       allocateStat: id => adventure.allocateStat(id),
       learnSkill: id => adventure.learnSkill(id),
       selectSkill: id => adventure.selectSkill(id),
@@ -243,6 +272,10 @@ async function start() {
     const [minX, minZ] = surfaceData.origin;
     const bounds = { minX, minZ, maxX: minX + surfaceData.columns * surfaceData.step,
       maxZ: minZ + surfaceData.rows * surfaceData.step };
+    const miniMap = document.querySelector<HTMLCanvasElement>('#continent-minimap-map')!;
+    const questLine = document.querySelector<HTMLElement>('#continent-minimap-objective')!;
+    const drawMinimap = createFieldMinimap(miniMap, bounds, regions, Object.values(layout.sections),
+      layout.landmarks, surfaceData, port.footprints);
     const mapStops = regions.map(region => {
       const landmark = layout.landmarks.find(entry => entry.id === region.anchor);
       if (!landmark) throw new Error('Missing atlas landmark: ' + region.anchor);
@@ -278,7 +311,8 @@ async function start() {
       player.position.set(position.x, height, position.z);
       const forwardX = Math.sin(cameraYaw);
       const forwardZ = Math.cos(cameraYaw);
-      trail.position.set(position.x - forwardX * 14, height + 8.2, position.z - forwardZ * 14);
+      trail.position.set(position.x - forwardX * 14 * cameraDistance,
+        height + 1.38 + 6.82 * cameraDistance, position.z - forwardZ * 14 * cameraDistance);
       const hill = surface.heightAt(trail.position);
       if (hill != null) trail.position.y = Math.max(trail.position.y, hill + 1.1);
       sun.position.set(position.x - 18, height + 36, position.z - 10);
@@ -346,7 +380,8 @@ async function start() {
         }
         trail.position.y += lift;
       }
-      trail.setTarget(new Vector3(position.x + forwardX * 7.5 * zoom, height + 0.9, position.z + forwardZ * 7.5 * zoom));
+      const lookAhead = 7.5 * zoom * cameraDistance;
+      trail.setTarget(new Vector3(position.x + forwardX * lookAhead, height + 0.9, position.z + forwardZ * lookAhead));
       skyDome.position.copyFrom(trail.position);
     }
 
@@ -355,6 +390,7 @@ async function start() {
       hiddenFoliage.clear();
       lastProbe = undefined;
       overview = next;
+      if (next) hitNumbers.clear();
       controls.setOverview(next);
       journal.setOverview(next);
       clearKeys();
@@ -362,7 +398,7 @@ async function start() {
       mapControls.hidden = !next;
       walkControls.hidden = next;
       canvas.tabIndex = next ? -1 : 0;
-      mapView.textContent = next ? '回到行走視角' : '世界地圖';
+      document.querySelector<HTMLElement>('#continent-minimap-label')!.textContent = next ? '回到行走視角' : '世界地圖';
       mapView.setAttribute('aria-pressed', String(next));
       if (next) drawMap();
       lastHudUpdate = -Infinity;
@@ -424,6 +460,7 @@ async function start() {
 
     function clearKeys() {
       keys.clear();
+      movementStick = undefined;
       movement.reset();
     }
 
@@ -431,9 +468,12 @@ async function start() {
       showOverview(!overview);
       (overview ? mapStops[0].button : canvas).focus({ preventScroll: true });
     }, input);
-    function setDestination(point: GroundPoint) {
-      followPath = navigation.path(position, point);
+    function setDestination(point: GroundPoint, exact = false) {
+      const route = navigation.path(position, point);
+      const end = route.at(-1);
+      followPath = exact && end && Math.hypot(end.x - point.x, end.z - point.z) > 0.05 ? [] : route;
       walkingTo = undefined;
+      return followPath.length > 0;
     }
     function interactAt(clientX: number, clientY: number) {
       if (overview || controls.isMenuOpen() || journal.isOpen()) return;
@@ -444,7 +484,7 @@ async function start() {
       if (adventure.pick(result?.pickedMesh ?? null)) return;
       if (!result?.pickedPoint) return;
       adventure.cancelApproach();
-      setDestination(result.pickedPoint);
+      if (setDestination(result.pickedPoint)) openingTurn = 0;
       canvas.focus({ preventScroll: true });
     }
     canvas.addEventListener('click', event => {
@@ -452,17 +492,22 @@ async function start() {
     }, input);
     canvas.addEventListener('contextmenu', event => event.preventDefault(), input);
     canvas.addEventListener('pointerdown', event => {
-      if (event.button !== 2) return;
+      if (event.pointerType === 'touch' || event.button !== 2 || overview || controls.isMenuOpen()) return;
       orbitPointer = event.pointerId;
+      openingTurn = 0;
+      lastTouchOrbit = performance.now();
       lastPointerX = event.clientX;
       canvas.setPointerCapture(event.pointerId);
     }, input);
     canvas.addEventListener('pointermove', event => {
       if (event.pointerId !== orbitPointer) return;
       cameraYaw -= (event.clientX - lastPointerX) * 0.008;
+      lastTouchOrbit = performance.now();
       lastPointerX = event.clientX;
     }, input);
-    canvas.addEventListener('lostpointercapture', () => { orbitPointer = undefined; }, input);
+    canvas.addEventListener('lostpointercapture', event => {
+      if (event.pointerId === orbitPointer) orbitPointer = undefined;
+    }, input);
     window.addEventListener('keydown', event => {
       if (overview) {
         if (event.key === 'Escape') {
@@ -486,8 +531,17 @@ async function start() {
 
     function walk(seconds: number) {
       const stick = controls.movement();
-      const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA')) + stick.x;
-      const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS')) + stick.z;
+      const id = controls.stickPointer();
+      if (id !== movementStick) {
+        movementStick = id;
+        stickYaw = cameraYaw;
+      } else if (id !== undefined) {
+        // Turn the movement basis smoothly as another finger orbits the camera.
+        const turn = cameraYaw - stickYaw;
+        stickYaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-seconds * 12));
+      }
+      const right = Number(keys.has('KeyD')) - Number(keys.has('KeyA'));
+      const forward = Number(keys.has('KeyW')) - Number(keys.has('KeyS'));
       if (stick.x || stick.z) {
         followPath.length = 0;
         walkingTo = undefined;
@@ -495,8 +549,13 @@ async function start() {
       }
       const sin = Math.sin(cameraYaw);
       const cos = Math.cos(cameraYaw);
-      const direction = { x: right * cos + forward * sin, z: forward * cos - right * sin };
-      const strength = followPath.length ? 1 : Math.min(1, Math.hypot(right, forward));
+      const stickSin = Math.sin(stickYaw);
+      const stickCos = Math.cos(stickYaw);
+      const direction = {
+        x: right * cos + forward * sin + stick.x * stickCos + stick.z * stickSin,
+        z: forward * cos - right * sin + stick.z * stickCos - stick.x * stickSin,
+      };
+      const strength = followPath.length ? 1 : Math.min(1, Math.hypot(direction.x, direction.z));
       const next = navigation.step(position, followPath, direction, seconds * strength);
       if (walkingTo && !followPath.length && walkingGoal &&
           Math.hypot(next.x - walkingGoal.x, next.z - walkingGoal.z) > 0.1) walkingTo = undefined;
@@ -505,7 +564,8 @@ async function start() {
       if (Math.hypot(movedX, movedZ) <= 0.00001) return;
       lastMoved = performance.now();
       player.rotation.y = Math.atan2(movedX, movedZ);
-      if (followPath.length && orbitPointer === undefined && !controls.draggingCamera()) {
+      if (followPath.length && orbitPointer === undefined && !controls.draggingCamera() &&
+          lastMoved - lastTouchOrbit > 1400) {
         const turn = player.rotation.y - cameraYaw;
         cameraYaw += Math.atan2(Math.sin(turn), Math.cos(turn)) * Math.min(1, seconds * 4);
       }
@@ -520,11 +580,25 @@ async function start() {
         movement.advance(now, walk);
         const seconds = Math.min(engine.getDeltaTime(), 150) / 1000;
         adventure.tick(seconds, now - lastMoved < 90);
+        if (openingTurn) {
+          const stick = controls.movement();
+          if (keys.size || stick.x || stick.z || orbitPointer !== undefined ||
+              controls.draggingCamera() || now - lastTouchOrbit < 1400) {
+            openingTurn = 0;
+          } else {
+            // Ease into the existing mill three-quarter framing only once, when melee starts.
+            const step = openingTurn * (1 - Math.exp(-seconds * 5));
+            cameraYaw += step;
+            openingTurn -= step;
+            if (Math.abs(openingTurn) < 0.005) openingTurn = 0;
+          }
+        }
         const worker = journal.updateRescueWorker(position, seconds, navigation.canTraverse);
         roadsideProps.setRescueWorker(worker.point, worker.walking);
         ecology.update(position);
         port.update(seconds);
         syncCamera();
+        hitNumbers.update(scene.getTransformMatrix(), trail.viewport, viewportRect);
         journal.updateMarkers();
         // Players can already fight in the harbor while the inland kit is deferred.
         if (position.z > 48 && now >= nextFieldLoad) {
@@ -554,6 +628,12 @@ async function start() {
           ? (followPath.length ? '前往 ' : '已抵達 ') + walkingTo
           : followPath.length ? '前往點選的位置'
             : undefined;
+        if (!overview) {
+          drawMinimap(position, player.rotation.y);
+          const objective = destination ?? journal.objective() ?? location;
+          if (questLine.textContent !== objective) questLine.textContent = objective;
+          questLine.hidden = false;
+        }
         const text = overview
           ? `北路約 ${walkMinutes('dock')} 分鐘　·　東路約 ${walkMinutes('mine')} 分鐘`
           : [location, destination, found?.note ?? (hint && (hint.direction + '方 · ' + hint.site.clue))]

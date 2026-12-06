@@ -17,6 +17,7 @@ import { HARBOR_CLASSES, HARBOR_JOBS, activeHarborCharacter, createHarborCharact
 import { createContinentNavigation } from '../src/scenes/harbor/continent-navigation';
 import { continentFootprints, continentSolids } from '../src/scenes/harbor/continent-obstacles';
 import { loadContinentPort } from '../src/scenes/harbor/continent-port';
+import { loadContinentShipyard } from '../src/scenes/harbor/continent-shipyard';
 import { continentHeightAt, createContinentSurface } from '../src/scenes/harbor/continent-surface';
 import { millCombatStats } from '../src/scenes/harbor/mill-combat';
 import type { GroundPoint } from '../src/scenes/harbor/movement';
@@ -85,6 +86,42 @@ it('drapes the exact frost strike footprint continuously along and across a slop
   } finally { game.dispose(); scene.dispose(); engine.dispose(); }
 });
 
+it('keeps the briarback tell on the slope and readable through allied hits until impact', async () => {
+  const engine = new NullEngine();
+  const scene = new Scene(engine);
+  const spawn = continentEncounters.find(entry => entry.species === 'briarback')!;
+  const position = { x: spawn.x, z: spawn.z - 1 };
+  const heightAt = (p: GroundPoint) => 4 + (p.x - spawn.x) * 0.4 + (p.z - spawn.z) * 0.5;
+  const opponent = continentOpponent(spawn);
+  let hud!: ContinentHudState;
+  const store = createHarborCharacterStore(async visit => visit(undefined).result, CONTINENT_ROSTER_KEY);
+  const game = createContinentAdventure({
+    scene, shadows: {} as ShadowGenerator, player: new TransformNode('Player', scene),
+    playerPosition: () => position, heightAt, walkTo: () => {}, present: state => { hud = state; },
+  }, store);
+  try {
+    await game.select('barbarian');
+    game.attack();
+    game.tick(opponent.firstWarningMs / 1000, false);
+    const disc = scene.getMeshByName('Field enemy warning')!;
+    expect(disc.isEnabled()).toBe(true);
+    const positions = disc.getVerticesData('position')!;
+    let reach = 0;
+    for (let i = 0; i < positions.length; i += 3) {
+      const x = positions[i], z = positions[i + 2];
+      expect(positions[i + 1] + disc.position.y).toBeCloseTo(heightAt({ x: x + disc.position.x, z: z + disc.position.z }) + 0.09);
+      reach = Math.max(reach, Math.hypot(x, z));
+    }
+    expect(reach).toBeCloseTo(opponent.warningRadius);
+    game.skill();
+    game.tick(0.6, false);
+    expect(hud.target?.windup).toContain('衝頂');
+    game.tick(opponent.warningMs / 1000 - 0.6 + 0.01, false);
+    expect(disc.isEnabled()).toBe(false);
+    expect(hud.target?.windup).toBeUndefined();
+  } finally { game.dispose(); await store.close(); scene.dispose(); engine.dispose(); }
+});
+
 it('removes the live frost warning when a learned stun cancels the attack', async () => {
   const engine = new NullEngine();
   const scene = new Scene(engine);
@@ -111,11 +148,13 @@ it('removes the live frost warning when a learned stun cancels the attack', asyn
     const lane = scene.getMeshByName('Frost strike lane')!;
     expect(lane.isEnabled()).toBe(true);
     expect(hud.growth!.skills.find(skill => skill.id === 'control')).toMatchObject({ learned: true, selected: true });
+    expect(hud.target?.windup).toContain('向側面閃避');
     expect(hud.growth!.secondaryReady).toBe(true);
     const hp = hud.hp;
     game.castLearnedSkill();
     game.tick(0.2, false);
     expect(lane.isEnabled()).toBe(false);
+    expect(hud.target?.windup).toBeUndefined();
     game.tick(opponent.warningMs / 1000, false);
     expect(hud.hp).toBe(hp);
   } finally { game.dispose(); await store.close(); scene.dispose(); engine.dispose(); }
@@ -166,6 +205,14 @@ const jobTwoSkill = {
 } as const;
 
 it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the continent save', async job => {
+  let encounterRolls = 0;
+  const fixedLoot = job === 'barbarian' ? vi.spyOn(crypto, 'getRandomValues').mockImplementation(array => {
+    if (array instanceof Uint32Array) {
+      array.fill(0);
+      array[1] = ++encounterRolls;
+    }
+    return array;
+  }) : undefined;
   vi.stubGlobal('navigator', {
     locks: { async request(name: string, _options: LockOptions, visit: LockGrantedCallback<unknown>) {
       expect(name).toContain(CONTINENT_ROSTER_KEY);
@@ -215,7 +262,9 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       moveTo: (point: GroundPoint) => { position = point; },
       obstructFlanks: (blocked: boolean) => { blockSidePaths = blocked; },
       moveSideways: (metres: number) => { position = { ...position, x: position.x + metres }; },
-      otherTarget: () => scene.getMeshByName('Select 潮灣鷺'),
+      otherTarget: () => scene.meshes.find(mesh =>
+        mesh.name.startsWith('Select ') && mesh.isEnabled() && mesh.parent !== scene.getTransformNodeByName(targetName),
+      ) ?? null,
       showingWarning: () => scene.getMeshByName('Field enemy warning')?.isEnabled(),
       async close() {
         adventure.dispose();
@@ -349,12 +398,32 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
 
       win(starter, { evade: job === 'barbarian' });
       const beforeClaim = writes;
+      const beforeClaimRolls = encounterRolls;
       await Promise.all([starter.adventure.claim(), starter.adventure.claim()]);
       expect(writes - beforeClaim).toBe(1);
+      expect(encounterRolls).toBe(beforeClaimRolls);
       expect(starter.adventure.claimedWins()).toBe(1);
-      expect(starter.state()).toMatchObject({ canEquip: true, equipTarget: HARBOR_CLASSES[job].equipment.alternate.zh });
+      expect(starter.state()).toMatchObject({ canEquip: true, promoteNewWeapon: true, equipTarget: HARBOR_CLASSES[job].equipment.alternate.zh });
       expect(starter.growth()).toMatchObject({ base: { level: 2, xp: 0 }, job: { level: 2, xp: 0 } });
       expect((await starter.saved()).growth).toMatchObject({ baseXp: 100, jobXp: 60 });
+      if (job === 'barbarian') {
+        expect(starter.state().notice).toContain('首次取得石殼短衣');
+        expect(starter.state().notice).toContain('VIT +3');
+        expect(starter.state().showingReceipt).toBe(true);
+        expect(starter.state().fieldGear).toMatchObject({
+          equipped: '未穿戴野外護甲', canChange: true,
+          items: [{ name: '石殼短衣', equipped: false, owned: true, materialCount: 1 }],
+        });
+        const before = starter.state().maxHp;
+        await starter.adventure.equipFieldGear('shell-coat');
+        const after = starter.state().maxHp;
+        expect(after).toBeGreaterThan(before);
+        expect(starter.state().notice).toContain('生命 ' + before + ' → ' + after);
+        expect(starter.state().fieldGear?.equipped).toBe('石殼短衣');
+        expect((await starter.saved()).lastAdventureReward).toMatchObject({
+          fieldLoot: { armorId: 'shell-coat', materials: 1, directDrop: true },
+        });
+      }
 
       // Fresh points and the newly unlocked skill are available, but spending is allowed only out of combat.
       starter.moveTo({ x: first.x, z: first.z - 5 });
@@ -393,6 +462,7 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       expect(starter.state().equipComparison).toMatchObject({ current: primaryStats, replacement: alternateStats });
 
       await starter.adventure.equip();
+      expect(starter.state().promoteNewWeapon).toBe(false);
       equippedComparison = { current: alternateStats, replacement: primaryStats };
       expect(starter.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
       expect(starter.state().equipTarget).toBe(HARBOR_CLASSES[job].equipment.primary.zh);
@@ -404,6 +474,12 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
     const restored = open(rematch, first);
     try {
       await restored.adventure.select(job);
+      if (job === 'barbarian') {
+        const saved = await restored.saved();
+        expect(restored.state().fieldGear?.equipped).toBe('石殼短衣');
+        expect(restored.state().maxHp).toBe(continentStats(saved, saved.growth).maxHp);
+        expect(restored.state().notice).not.toContain('首次取得石殼短衣');
+      }
       expect(restored.state().equipped).toBe(HARBOR_CLASSES[job].equipment.alternate.zh);
       expect(restored.state().equipComparison).toMatchObject(equippedComparison!);
       expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 0 }, job: { level: 2, xp: 0 } });
@@ -426,6 +502,14 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
       win(restored, { started: true });
       await restored.adventure.claim();
       expect(restored.adventure.claimedWins()).toBe(2);
+      expect(restored.state().promoteNewWeapon).toBe(false);
+      if (job === 'barbarian') {
+        expect(restored.state().notice).not.toContain('首次取得石殼短衣');
+        expect(restored.state().fieldGear?.items[0]).toMatchObject({ owned: true, equipped: true, materialCount: 2 });
+        expect((await restored.saved()).lastAdventureReward).toMatchObject({
+          wins: 2, fieldLoot: { armorId: 'shell-coat', materials: 1, directDrop: true },
+        });
+      }
       const reward = continentVictoryReward(rematch);
       expect((await restored.saved()).growth).toMatchObject({ baseXp: 100 + reward.baseXp, jobXp: 60 + reward.jobXp });
       expect(restored.growth()).toMatchObject({ base: { level: 2, xp: 100 }, job: { level: 2, xp: 60 } });
@@ -451,7 +535,61 @@ it.each(HARBOR_JOBS)('%s earns, allocates and uses growth after reopening the co
         win(summoner, { started: true, summon: true });
       } finally { await summoner.close(); }
     }
-  } finally { engine.dispose(); }
+  } finally { engine.dispose(); fixedLoot?.mockRestore(); }
+});
+
+it.each([true, false])('steps into dagger contact on open ground and preserves legal attacks on blocked ground (%s)', async reachable => {
+  const engine = new NullEngine();
+  const scene = new Scene(engine);
+  const heron = continentEncounters.find(entry => entry.id === 'valley-ditch-heron')!;
+  let position = { x: heron.x, z: heron.z - 2 };
+  const walkTo = vi.fn((point: GroundPoint) => {
+    if (reachable) position = { ...point };
+    return reachable;
+  });
+  const engaged = vi.fn();
+  const store = createHarborCharacterStore(async visit => visit(undefined).result, CONTINENT_ROSTER_KEY);
+  const game = createContinentAdventure({
+    scene, shadows: {} as ShadowGenerator, player: new TransformNode('Player', scene),
+    playerPosition: () => position, heightAt: () => 0, clearPath: () => true, walkTo,
+    onMeleeEngaged: engaged, present() {},
+  }, store);
+  try {
+    await game.select('assassin');
+    game.attack();
+    game.tick(0.01, false);
+    expect(walkTo).toHaveBeenCalled();
+    expect(Math.hypot(position.x - heron.x, position.z - heron.z)).toBeCloseTo(reachable ? 1.02 : 2);
+    expect(engaged).toHaveBeenCalledOnce();
+  } finally { game.dispose(); await store.close(); scene.dispose(); engine.dispose(); }
+});
+
+it.each([false, true])('releases a blocked attack order (route accepted: %s)', async routeAccepted => {
+  const engine = new NullEngine();
+  const scene = new Scene(engine);
+  const walkTo = vi.fn(() => routeAccepted);
+  let hud!: ContinentHudState;
+  const game = createContinentAdventure({
+    scene, shadows: {} as ShadowGenerator, player: new TransformNode('Player', scene),
+    playerPosition: () => blockoutStart, heightAt: () => 0, clearPath: () => false,
+    walkTo, present: state => { hud = state; },
+  }, createHarborCharacterStore(async visit => visit(undefined).result, CONTINENT_ROSTER_KEY));
+  try {
+    await game.select('barbarian');
+    game.attack();
+    expect(walkTo).toHaveBeenCalledTimes(1);
+    if (routeAccepted) {
+      expect(hud.notice).toContain('接近石臼甲蟲');
+      game.tick(0.8, false);
+      expect(walkTo).toHaveBeenCalledTimes(1);
+      game.tick(0.8, false);
+      expect(walkTo).toHaveBeenLastCalledWith(blockoutStart);
+    }
+    expect(hud.notice).toContain('無法接近石臼甲蟲');
+    expect(hud.skillReady).toBe(false);
+    game.tick(2, false);
+    expect(walkTo).toHaveBeenCalledTimes(routeAccepted ? 2 : 1);
+  } finally { game.dispose(); scene.dispose(); engine.dispose(); }
 });
 
 it('places every encounter within walking and melee range from the shipped road network', async () => {
@@ -467,7 +605,8 @@ it('places every encounter within walking and melee range from the shipped road 
     root.rotation.y = Math.PI;
     for (const mesh of meshes) if (!mesh.parent) mesh.parent = root;
     const port = await loadContinentPort(scene, meshes, continentHeightAt, load);
-    const surface = createContinentSurface(continentFootprints(continentSolids(meshes), port.footprints));
+    const shipyard = await loadContinentShipyard(scene, meshes, load);
+    const surface = createContinentSurface(continentFootprints([...continentSolids(meshes), ...shipyard.solids], port.footprints));
     const navigation = createContinentNavigation(surface, port.platforms);
     const unreachable = [];
     for (const [index, enemy] of continentEncounters.entries()) {
@@ -496,12 +635,17 @@ it('places every encounter within walking and melee range from the shipped road 
 
     let position = blockoutStart;
     let route: GroundPoint[] = [];
+    const destinations: GroundPoint[] = [];
     let hud!: ContinentHudState;
     const first = continentEncounters[0];
     const adventure = createContinentAdventure({
       scene, player: new TransformNode('Player', scene), shadows: {} as ShadowGenerator,
       playerPosition: () => position, heightAt: navigation.heightAt, clearPath: walkLine,
-      walkTo: target => { route = navigation.path(position, target); }, present: state => { hud = state; },
+      walkTo: target => {
+        destinations.push(target);
+        route = navigation.path(position, target);
+        return route.length > 0;
+      }, present: state => { hud = state; },
     }, createHarborCharacterStore(async visit => visit(undefined).result, CONTINENT_ROSTER_KEY));
     try {
       await adventure.select('barbarian');
@@ -551,6 +695,8 @@ it('places every encounter within walking and melee range from the shipped road 
         adventure.tick(1 / 30, true);
       }
       expect(hud.skillReady).toBe(true);
+      expect(destinations).toHaveLength(2);
+      expect(destinations.at(-1)).toEqual(position);
       expect(Math.hypot(position.x - firstActor.position.x, position.z - firstActor.position.z)).toBeLessThanOrEqual(3);
 
       await adventure.select('necromancer');
@@ -560,6 +706,33 @@ it('places every encounter within walking and melee range from the shipped road 
         adventure.tick(1 / 30, false);
         expect(hud.notice).not.toContain('骷髏攻擊');
       }
+
+      // Leave the outer-bank beetle from melee range and follow the actual atlas route before attacking the Briarback.
+      const quarry = continentEncounters[2];
+      const bank = continentEncounters.find(territory => territory.id === 'outer-bank-beetle')!;
+      const meadow = layout.landmarks.find(landmark => landmark.id === 'meadow')!;
+      position = { x: bank.x - 1.5, z: bank.z };
+      await adventure.select('barbarian');
+      route = navigation.path(position, meadow, true);
+      for (let i = 0; i < 345; i++) {
+        position = navigation.step(position, route, { x: 0, z: 0 }, 1 / 30);
+        adventure.tick(1 / 30, true);
+      }
+      expect(adventure.target()).toBe(true);
+      expect(hud.target).toMatchObject({ name: fieldCreatures.briarback.name, hp: quarry.enemyMaxHp });
+      expect(hud.skillReady).toBe(false);
+      destinations.length = 0;
+      adventure.attack();
+      expect(route).toHaveLength(1);
+      for (let i = 0; i < 180 && !hud.skillReady; i++) {
+        position = navigation.step(position, route, { x: 0, z: 0 }, 1 / 30);
+        adventure.tick(1 / 30, true);
+      }
+      expect(hud.skillReady).toBe(true);
+      expect(destinations).toHaveLength(2);
+      expect(navigation.canTraverse(position, scene.getTransformNodeByName(fieldCreatures.briarback.name)!.position)).toBe(true);
+      adventure.tick(1.1, false);
+      expect(hud.target?.hp).toBeLessThan(quarry.enemyMaxHp);
     } finally { adventure.dispose(); }
   } finally { scene.dispose(); engine.dispose(); }
 }, 60_000);

@@ -77,6 +77,7 @@ export function createContinentNavigation(surface: ContinentSurface, platforms: 
     }
     const firstDeck = platformAt(from);
     if (firstDeck && firstDeck === platformAt(to) && surface.clear(from, to)) return [to];
+    if (!atlas && canTraverse(from, to)) return [to];
     if (!atlas && !(onRoad(from) && onRoad(to))) {
       const fieldPath = surface.path(from, to, clearField);
       if (fieldPath.length) return fieldPath;

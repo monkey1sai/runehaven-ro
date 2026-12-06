@@ -174,7 +174,12 @@ describe('Mill automatic basic attacks', () => {
     expect(initial).toEqual(millCombatStats({ job, ...first, gear: 'primary' }));
     const equipped = millCombatStats({ job, ...first, gear: 'alternate' });
     expect(initial).toMatchObject({ basicRange: range, effectiveAgi: 1, basicIntervalMs: primary });
-    expect(equipped).toEqual({ ...initial, effectiveAgi: 21, basicIntervalMs: alternate });
+    expect(equipped).toEqual({
+      ...initial,
+      attributes: { ...initial.attributes, agi: 21 },
+      effectiveAgi: 21,
+      basicIntervalMs: alternate,
+    });
     expect(initial.basicDamage).toBeLessThan(initial.skillDamage);
 
     const positions = { ...close, player: { x: 0, z: range } };

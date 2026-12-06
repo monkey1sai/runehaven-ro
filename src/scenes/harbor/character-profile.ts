@@ -2,6 +2,7 @@ import type { ClassJob } from '../../systems/classes/profile';
 import { SIX_STAT_KEYS } from '../../config/sixStatPvp';
 import type { RoStatKey } from '../../data/stats/types';
 import { BRIAR_BAND } from '../../data/world/harbor-progression';
+import { FIELD_ARMOR, isFieldArmorId, type FieldArmorId, type FieldInventory, type FieldVictoryLoot } from '../../data/world/continent-loot';
 import {
   awardAdventureExperience, isAdventureGrowth, learnAdventureSkill, normalizeAdventureGrowth,
   spendAdventureStatPoint, type AdventureExperience, type AdventureGrowth,
@@ -60,7 +61,8 @@ export const HARBOR_CHARACTER_NAME_LIMIT = 20;
 const XP_PER_VICTORY = 100;
 const MAX_VICTORIES = Math.floor(Number.MAX_SAFE_INTEGER / XP_PER_VICTORY);
 
-type AdventureRewardReceipt = Readonly<AdventureExperience & { encounterId: string; wins: number }>;
+type AdventureVictoryReward = AdventureExperience & { fieldLoot?: FieldVictoryLoot };
+type AdventureRewardReceipt = Readonly<AdventureVictoryReward & { encounterId: string; wins: number }>;
 
 export interface HarborCharacter {
   readonly id: string;
@@ -73,10 +75,11 @@ export interface HarborCharacter {
   readonly growth?: AdventureGrowth;
   readonly lastAdventureReward?: AdventureRewardReceipt;
   readonly adventureSkill?: string;
+  readonly fieldInventory?: FieldInventory;
 }
 
 export interface HarborRoster {
-  readonly version: 3 | 4;
+  readonly version: 3 | 4 | 5;
   readonly activeId: string | null;
   readonly characters: readonly HarborCharacter[];
 }
@@ -124,10 +127,34 @@ function isEncounterId(value: unknown, expectedWins: number): value is string {
   return value.startsWith(prefix) && /^[a-z0-9-]{1,64}$/i.test(value.slice(prefix.length));
 }
 
-function isAdventureRewardReceipt(value: unknown, wins: number): value is AdventureRewardReceipt {
-  return isObject(value) && Object.keys(value).length === 4 &&
+function isFieldVictoryLoot(value: unknown): value is FieldVictoryLoot {
+  return isObject(value) && Object.keys(value).length === 3 && isFieldArmorId(value.armorId) &&
+    (value.materials === 1 || value.materials === 2) && typeof value.directDrop === 'boolean';
+}
+
+function isFieldInventory(value: unknown): value is FieldInventory {
+  if (!isObject(value) || !isObject(value.items)) return false;
+  const equipped = Object.hasOwn(value, 'equipped');
+  if (Object.keys(value).length !== (equipped ? 2 : 1)) return false;
+  const entries = Object.entries(value.items);
+  if (!entries.length || !entries.every(([id, item]) => isFieldArmorId(id) && isObject(item) &&
+    Object.keys(item).length === 2 && isExperience(item.materials) && typeof item.owned === 'boolean' &&
+    (item.materials > 0 || item.owned))) return false;
+  const armor = equipped && isFieldArmorId(value.equipped) ? value.items[value.equipped] : undefined;
+  return !equipped || (isObject(armor) && armor.owned === true);
+}
+
+function isAdventureRewardReceipt(value: unknown, wins: number, version: number): value is AdventureRewardReceipt {
+  if (!isObject(value)) return false;
+  const hasLoot = version >= 5 && Object.hasOwn(value, 'fieldLoot');
+  return Object.keys(value).length === (hasLoot ? 5 : 4) && (!hasLoot || isFieldVictoryLoot(value.fieldLoot)) &&
     isVictoryCount(value.wins) && value.wins >= 1 && value.wins <= wins &&
     isEncounterId(value.encounterId, value.wins - 1) && isExperience(value.baseXp) && isExperience(value.jobXp);
+}
+
+function sameFieldLoot(actual?: FieldVictoryLoot, requested?: FieldVictoryLoot) {
+  return actual?.armorId === requested?.armorId && actual?.materials === requested?.materials &&
+    actual?.directDrop === requested?.directDrop;
 }
 
 function sameAdventureGrowth(current: AdventureGrowth, expected: AdventureGrowth) {
@@ -137,12 +164,14 @@ function sameAdventureGrowth(current: AdventureGrowth, expected: AdventureGrowth
     expected.learnedSkills.every(skill => current.learnedSkills.includes(skill));
 }
 
-function readCharacter(value: unknown, version: 1 | 2 | 3 | 4): HarborCharacter | null {
+function readCharacter(value: unknown, version: 1 | 2 | 3 | 4 | 5): HarborCharacter | null {
   if (!isObject(value)) return null;
-  const hasGrowth = version === 4 && Object.hasOwn(value, 'growth');
+  const hasGrowth = version >= 4 && Object.hasOwn(value, 'growth');
   const hasReceipt = hasGrowth && Object.hasOwn(value, 'lastAdventureReward');
   const hasSlot = hasGrowth && Object.hasOwn(value, 'adventureSkill');
-  const fieldCount = version === 1 ? 4 : version === 2 ? 6 : 7 + Number(hasGrowth) + Number(hasReceipt) + Number(hasSlot);
+  const hasInventory = version >= 5 && hasGrowth && Object.hasOwn(value, 'fieldInventory');
+  const fieldCount = version === 1 ? 4 : version === 2 ? 6
+    : 7 + Number(hasGrowth) + Number(hasReceipt) + Number(hasSlot) + Number(hasInventory);
   if (Object.keys(value).length !== fieldCount ||
       !isJob(value.job) || value.id !== value.job || typeof value.name !== 'string' ||
       normalizeName(value.name) !== value.name || !isGear(value.gear)) return null;
@@ -159,22 +188,29 @@ function readCharacter(value: unknown, version: 1 | 2 | 3 | 4): HarborCharacter 
   };
   if (!hasGrowth) return character;
   if (!isAdventureGrowth(value.job, value.growth)) return null;
-  const receipt = isAdventureRewardReceipt(value.lastAdventureReward, wins) ? value.lastAdventureReward : undefined;
+  const receipt = isAdventureRewardReceipt(value.lastAdventureReward, wins, version) ? value.lastAdventureReward : undefined;
   const skill = typeof value.adventureSkill === 'string' ? value.adventureSkill : undefined;
   if (hasReceipt && !receipt) return null;
   if (hasSlot && (skill === undefined || !value.growth.learnedSkills.includes(skill))) return null;
+  const fieldInventory = isFieldInventory(value.fieldInventory) ? value.fieldInventory : undefined;
+  if (hasInventory && !fieldInventory) return null;
+  const loot = receipt?.fieldLoot;
+  if (loot && (!fieldInventory?.items[loot.armorId] || (loot.directDrop && !fieldInventory.items[loot.armorId]?.owned))) return null;
   return {
     ...character,
     growth: value.growth,
     ...(hasReceipt && receipt ? { lastAdventureReward: receipt } : {}),
     ...(hasSlot && skill !== undefined ? { adventureSkill: skill } : {}),
+    ...(hasInventory && fieldInventory ? { fieldInventory } : {}),
   };
 }
 
 function readRoster(raw: unknown): HarborRosterResult {
   if (raw === undefined) return result('ok');
   if (!isObject(raw) || typeof raw.version !== 'number' || !Number.isInteger(raw.version)) return result('invalid-save');
-  if (raw.version !== 1 && raw.version !== 2 && raw.version !== 3 && raw.version !== 4) return result('unsupported-version');
+  if (raw.version !== 1 && raw.version !== 2 && raw.version !== 3 && raw.version !== 4 && raw.version !== 5) {
+    return result('unsupported-version');
+  }
   const { activeId, version } = raw;
   if (Object.keys(raw).length !== 3 || !Array.isArray(raw.characters) || raw.characters.length > HARBOR_JOBS.length) {
     return result('invalid-save');
@@ -186,7 +222,7 @@ function readRoster(raw: unknown): HarborRosterResult {
       (characters.length ? !characters.some(character => character.id === activeId) : activeId !== null)) {
     return result('invalid-save');
   }
-  return result('ok', { version: version === 4 ? 4 : 3, activeId: activeId as string | null, characters });
+  return result('ok', { version: version === 4 || version === 5 ? version : 3, activeId: activeId as string | null, characters });
 }
 
 // Keep reads and writes in one native IndexedDB transaction so an opened view cannot write a stale envelope.
@@ -315,7 +351,8 @@ export function createHarborCharacterStore(access?: RosterAccess, key = HARBOR_R
       if (typeof changed === 'string') return result(changed, roster);
       if (changed === active) return result('ok', roster);
       const characters = roster.characters.map(character => character.id === active.id ? changed : character);
-      return result('ok', { ...roster, version: changed.growth ? 4 : roster.version, characters });
+      const version = changed.fieldInventory ? 5 : changed.growth && roster.version === 3 ? 4 : roster.version;
+      return result('ok', { ...roster, version, characters });
     });
   }
 
@@ -372,23 +409,59 @@ export function createHarborCharacterStore(access?: RosterAccess, key = HARBOR_R
         return { ...active, wins: active.wins + 1, ringTier: active.ringTier || 1 };
       });
     },
-    claimAdventureVictory(expectedActiveId: string, expectedWins: number, reward: AdventureExperience, encounterId: string) {
+    claimAdventureVictory(expectedActiveId: string, expectedWins: number, reward: AdventureVictoryReward, encounterId: string) {
       const baseXp = reward?.baseXp;
       const jobXp = reward?.jobXp;
+      const fieldLoot = reward?.fieldLoot && { ...reward.fieldLoot };
       return updateActive(expectedActiveId, active => {
         if (!isVictoryCount(expectedWins) || expectedWins === MAX_VICTORIES || !isEncounterId(encounterId, expectedWins) ||
-            !isExperience(baseXp) || !isExperience(jobXp)) return 'invalid-input';
+            !isExperience(baseXp) || !isExperience(jobXp) || (fieldLoot !== undefined && !isFieldVictoryLoot(fieldLoot))) {
+          return 'invalid-input';
+        }
         const receipt = active.lastAdventureReward;
-        if (receipt?.encounterId === encounterId) return receipt.baseXp === baseXp && receipt.jobXp === jobXp ? active : 'conflict';
+        if (receipt?.encounterId === encounterId) {
+          return receipt.baseXp === baseXp && receipt.jobXp === jobXp && sameFieldLoot(receipt.fieldLoot, fieldLoot)
+            ? active : 'conflict';
+        }
         if (active.wins !== expectedWins) return 'conflict';
 
         const wins = active.wins + 1;
         const growth = active.growth ?? normalizeAdventureGrowth(active.job, undefined);
+        const fieldInventory = active.fieldInventory;
+        const stock = fieldLoot && fieldInventory?.items[fieldLoot.armorId];
         return {
           ...active, wins, ringTier: active.ringTier || 1,
           growth: awardAdventureExperience(growth, { baseXp, jobXp }),
-          lastAdventureReward: { encounterId, wins, baseXp, jobXp },
+          lastAdventureReward: { encounterId, wins, baseXp, jobXp, ...(fieldLoot && { fieldLoot }) },
+          ...(fieldLoot && { fieldInventory: {
+            ...fieldInventory,
+            items: { ...fieldInventory?.items, [fieldLoot.armorId]: {
+              materials: Math.min(Number.MAX_SAFE_INTEGER, (stock?.materials ?? 0) + fieldLoot.materials),
+              owned: fieldLoot.directDrop || stock?.owned === true,
+            } },
+          } }),
         };
+      });
+    },
+    craftFieldGear(expectedActiveId: string, id: FieldArmorId) {
+      return updateActive(expectedActiveId, active => {
+        if (!isFieldArmorId(id) || !active.fieldInventory) return 'invalid-input';
+        const { fieldInventory } = active;
+        const stock = fieldInventory.items[id];
+        if (stock?.owned) return active;
+        const { cost } = FIELD_ARMOR[id];
+        if (!stock || stock.materials < cost) return 'invalid-input';
+        return { ...active, fieldInventory: {
+          ...fieldInventory, items: { ...fieldInventory.items, [id]: { materials: stock.materials - cost, owned: true } },
+        } };
+      });
+    },
+    equipFieldGear(expectedActiveId: string, id: FieldArmorId, expectedEquipped?: FieldArmorId) {
+      return updateActive(expectedActiveId, active => {
+        if (!isFieldArmorId(id) || !active.fieldInventory?.items[id]?.owned) return 'invalid-input';
+        if (active.fieldInventory.equipped === id) return active;
+        if (active.fieldInventory.equipped !== expectedEquipped) return 'conflict';
+        return { ...active, fieldInventory: { ...active.fieldInventory, equipped: id } };
       });
     },
     allocateStat(expectedActiveId: string, stat: RoStatKey, expectedGrowth: AdventureGrowth) {

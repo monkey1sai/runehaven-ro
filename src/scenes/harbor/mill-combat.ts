@@ -1,5 +1,6 @@
 import { MILL_ATTACKS } from '../../data/world/mill-attacks';
 import { BRIAR_BAND, millPrimaryStat } from '../../data/world/harbor-progression';
+import { FIELD_ARMOR } from '../../data/world/continent-loot';
 import type { RoBaseStats } from '../../data/stats/types';
 import { sixTraits } from '../../systems/archStudy/sixStatPolicy';
 import { adventureClassProfile, classAttackIntervalMs, classKit, freezeClassProfile, type ClassSkill } from '../../systems/classes/profile';
@@ -31,6 +32,7 @@ export const MILL_COMBAT = {
 } as const;
 
 export interface MillCombatStats {
+  readonly attributes: Readonly<RoBaseStats>;
   readonly job: HarborJob;
   readonly level: number;
   readonly maxHp: number;
@@ -58,7 +60,7 @@ export interface MillCombatGrowth {
 }
 
 export function millCombatStats(
-  character: Pick<HarborCharacter, 'job' | 'wins' | 'ringTier' | 'ringEquipped'> & Partial<Pick<HarborCharacter, 'gear'>>,
+  character: Pick<HarborCharacter, 'job' | 'wins' | 'ringTier' | 'ringEquipped'> & Partial<Pick<HarborCharacter, 'gear' | 'fieldInventory'>>,
   growth?: MillCombatGrowth,
 ): MillCombatStats {
   const { job, wins, ringTier, ringEquipped, gear = 'primary' } = character;
@@ -67,9 +69,17 @@ export function millCombatStats(
   const primary = millPrimaryStat(job);
   const ringBonus = ringEquipped ? ringTier * BRIAR_BAND.primaryStatPerTier : 0;
   const builtInStats = { str: 1, agi: 1, vit: 5 + (growth ? 1 : level), int: 1, dex: 1, luk: 1, [primary]: 15 + ringBonus };
+  let armorStrength = 0;
   if (growth) {
     for (const stat of Object.keys(builtInStats) as (keyof RoBaseStats)[]) {
       builtInStats[stat] = Math.min(99, builtInStats[stat] + growth.stats[stat] - 1);
+    }
+    const armorId = character.fieldInventory?.equipped;
+    if (armorId) {
+      const { stat, bonus } = FIELD_ARMOR[armorId];
+      const added = Math.min(bonus, 99 - builtInStats[stat]);
+      builtInStats[stat] += added;
+      if (stat === 'str') armorStrength = added;
     }
   }
   const profile = growth ? adventureClassProfile(job, growth.baseLevel, builtInStats) : freezeClassProfile({
@@ -111,8 +121,9 @@ export function millCombatStats(
     basicRange: ranged ? range : basic.range / 1000,
     basicIntervalMs: MILL_COMBAT.basicIntervalMultiplier * interval,
     basicWindupMs: ranged ? MILL_COMBAT.rangedBasicWindupMs : MILL_COMBAT.meleeBasicWindupMs,
-    basicDamage: growth ? Math.round(basicDamage + (growth.stats.str - 1) * 0.5 + (growth.stats.luk - 1) * 0.35) : basicDamage,
+    basicDamage: growth ? Math.round(basicDamage + (growth.stats.str - 1 + armorStrength) * 0.5 + (growth.stats.luk - 1) * 0.35) : basicDamage,
     effectiveAgi,
+    attributes: { ...profile.derived.totalStats, agi: effectiveAgi },
     ...(supportedSkills && {
       skills: supportedSkills,
       adventurePolicy: profile.resourcePolicy,

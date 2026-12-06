@@ -40,10 +40,11 @@ class PaintMesh:
         first = len(self.vertices)
         self.vertices.extend(point for ring in rings for point in ring)
         for level in range(len(rings) - 1):
+            finish = tone if isinstance(tone, str) else tone[level]
             for i in range(count):
                 start = first + level * count
                 end = (i + 1) % count
-                self.face((start + i, start + end, start + count + end, start + count + i), tone)
+                self.face((start + i, start + end, start + count + end, start + count + i), finish)
         if close:
             self.face(tuple(reversed(range(first, first + count))), tone)
             end = first + (len(rings)-1)*count
@@ -222,7 +223,7 @@ def vest(body, rig, vertices, height, clear_shoulder_armor=False, trim_back_edge
                           point+Vector((.031, 0, 0))], .005, "brass")
     return shape
 
-def boot(vertices, height, side):
+def boot(vertices, height, side, sew_cuff=False):
     shape = PaintMesh()
     shaft = []
     base = None
@@ -236,18 +237,35 @@ def boot(vertices, height, side):
         if p >= .075:
             dx += .003 + .003 * sin(p*91)
             dy += .003 * cos(p*104)
+        if sew_cuff and p == .176:
+            # The top sampling band can include loose knee armor. Keep its
+            # forward flare proportional to the height of this shaft segment.
+            previous = shaft[-1]
+            rise = z - previous[0][2]
+            front = max(y - dy, min(point[1] for point in previous) - .65 * rise)
+            back = y + dy
+            y, dy = (front + back) / 2, (back - front) / 2
         shaft.append(shell(x,y,z,dx,dy,12,toe=True))
         if base is None:
             base = x,y,dx,dy
-    shape.loft(shaft, "leather")
+    lip = shaft[-1]
+    if sew_cuff:
+        # Split the tapered upper shaft at the cloth edge. Adjacent finish
+        # bands share vertices and therefore deform with the same skin weights.
+        lower = shaft[-2]
+        fraction = 1 - .037 / (lip[0][2] - lower[0][2])
+        edge = [tuple(Vector(a).lerp(Vector(b), fraction)) for a, b in zip(lower, lip, strict=True)]
+        shape.loft([*shaft[:-1], edge, lip], ["leather"] * (len(shaft) - 1) + ["teal"])
+    else:
+        shape.loft(shaft, "leather")
     x,y,dx,dy = base
     # The master shoe's toe reaches ground level. Keep the outsole below that
     # edge so the original toe does not peek under the black sole mid-stride.
     sole_bottom = min(v.z for v in vertices if v.x*side > .015)-.0025
     shape.loft([shell(x,y,z,dx,dy,12,True) for z in (sole_bottom,.024,height*.032)], "sole", True)
     shape.loft([shell(x,y,z,dx+.002,dy+.002,12,True) for z in (height*.030,height*.034)], "welt")
-    lip = shaft[-1]
-    shape.loft([[(x,y,z+offset) for x,y,z in lip] for offset in (-.037,-.018,-.003)], "teal")
+    if not sew_cuff:
+        shape.loft([[(x,y,z+offset) for x,y,z in lip] for offset in (-.037,-.018,-.003)], "teal")
     cuff_x = sum(v[0] for v in lip) / len(lip)
     cuff_y = sum(v[1] for v in lip) / len(lip)
     inset = [(cuff_x+(x-cuff_x)*.85, cuff_y+(y-cuff_y)*.85, z+.002) for x,y,z in lip]
@@ -348,7 +366,7 @@ def export_selection(path, objects):
                               export_vertex_color="ACTIVE")
 
 
-def build(source, out, clear_shoulder_armor=False, trim_back_edge=False):
+def build(source, out, clear_shoulder_armor=False, trim_back_edge=False, sew_boot_cuff=False):
     assert source.is_file() and not out.exists(), "Use an existing master and a fresh output directory"
     bpy.ops.wm.open_mainfile(filepath=str(source))
     bpy.context.preferences.filepaths.save_version = 0
@@ -367,7 +385,7 @@ def build(source, out, clear_shoulder_armor=False, trim_back_edge=False):
     attach(gear,rig,"vest")
     shoes=[]
     for side, sign in (("L",1),("R",-1)):
-        boot_obj=boot(vertices,height,sign).object("G15_River_Tread_Boot_"+side,mat)
+        boot_obj=boot(vertices,height,sign,sew_boot_cuff).object("G15_River_Tread_Boot_"+side,mat)
         attach(boot_obj, rig, side, body)
         shoes.append(boot_obj)
     out.mkdir(parents=True)
@@ -383,5 +401,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--clear-shoulder-armor", action="store_true", help="Use medial G14 straps for armored shoulders")
     parser.add_argument("--trim-back-edge", action="store_true", help="Taper the upper G14 back rim for the barbarian")
+    parser.add_argument("--sew-boot-cuff", action="store_true", help="Share the G15 cloth edge with the tapered shaft")
     options = parser.parse_args(sys.argv[sys.argv.index("--")+1:])
-    build(options.source.resolve(), options.output.resolve(), options.clear_shoulder_armor, options.trim_back_edge)
+    build(options.source.resolve(), options.output.resolve(), options.clear_shoulder_armor,
+          options.trim_back_edge, options.sew_boot_cuff)

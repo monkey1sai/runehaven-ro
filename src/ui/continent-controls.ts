@@ -3,6 +3,7 @@ import type { RoStatKey } from '../data/stats/types';
 import { HARBOR_CLASSES, HARBOR_JOBS, type HarborJob } from '../scenes/harbor/character-profile';
 import type { ContinentHudState } from '../scenes/harbor/continent-adventure';
 import { continentPortraits } from './continent-portraits';
+import { createContinentTouch } from './continent-touch';
 
 const jobKey = 'runehaven.continent.active-job';
 
@@ -110,8 +111,9 @@ export function chooseContinentJob(signal?: AbortSignal): Promise<HarborJob> {
   });
 }
 
-interface ContinentControlActions {
+interface ContinentControlActions<GearId extends string> {
   orbit(deltaX: number): void;
+  zoom(factor: number): void;
   tap(clientX: number, clientY: number): void;
   attack(): void;
   skill(): void;
@@ -124,6 +126,8 @@ interface ContinentControlActions {
   castLearnedSkill?(): void;
   cycleSkill?(): void;
   practice?(): void;
+  equipFieldGear?(id: GearId): void | Promise<unknown>;
+  craftFieldGear?(id: GearId): void | Promise<unknown>;
 }
 
 interface GrowthTrack { level: number; xp: number; nextXp?: number }
@@ -148,7 +152,15 @@ export interface ContinentGrowthHud {
   }>;
 }
 
-const touchDragThreshold = 8;
+interface FieldGearHud<GearId extends string> {
+  equipped: string;
+  canChange: boolean;
+  items: readonly {
+    id: GearId; name: string; owned: boolean; equipped: boolean; comparison: string;
+    materialName: string; materialCount: number; craftCost: number;
+  }[];
+}
+
 const stickDeadZone = 0.14;
 
 export function continentStickDirection(x: number, y: number, radius: number) {
@@ -158,10 +170,11 @@ export function continentStickDirection(x: number, y: number, radius: number) {
   return { x: x * magnitude / distance, z: -y * magnitude / distance };
 }
 
-export function bindContinentControls(canvas: HTMLCanvasElement, actions: ContinentControlActions, signal?: AbortSignal) {
+export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasElement, actions: ContinentControlActions<GearId>, signal?: AbortSignal) {
   const hud = document.querySelector<HTMLElement>('#continent-hud')!;
   const joystick = document.querySelector<HTMLDivElement>('#continent-joystick')!;
   const playerJob = document.querySelector<HTMLElement>('#continent-player-job')!;
+  const portrait = document.querySelector<HTMLImageElement>('#continent-player-portrait')!;
   const level = document.querySelector<HTMLElement>('#continent-level')!;
   const playerLife = document.querySelector<HTMLElement>('#continent-player-life')!;
   const playerHp = document.querySelector<HTMLProgressElement>('#continent-player-hp')!;
@@ -180,6 +193,9 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
   const practice = document.querySelector<HTMLButtonElement>('#continent-practice')!;
   const target = document.querySelector<HTMLButtonElement>('#continent-target')!;
   const equip = document.querySelector<HTMLButtonElement>('#continent-equip')!;
+  const rewards = equip.parentElement!;
+  const weapons = document.querySelector<HTMLElement>('#continent-weapons')!;
+  const currentWeapon = document.querySelector<HTMLElement>('#continent-weapon-current')!;
   const equipLabel = document.querySelector<HTMLElement>('#continent-equip-label')!;
   const equipInterval = document.querySelector<HTMLElement>('#continent-equip-interval')!;
   const equipAgi = document.querySelector<HTMLElement>('#continent-equip-agi')!;
@@ -195,10 +211,16 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
   let mapOpen = false;
   let stick: { id: number; x: number; y: number; radius: number } | undefined;
   let direction = { x: 0, z: 0 };
-  let touch: { id: number; x: number; y: number; lastX: number; dragged: boolean } | undefined;
+  const touch = createContinentTouch(actions);
   const input = { signal };
   const isMenuOpen = () => Boolean(document.querySelector('dialog[open]'));
   const blocked = () => mapOpen || isMenuOpen();
+  let promoteWeapon = false;
+  function placeWeaponButton() {
+    const destination = promoteWeapon && !growth.dialog.open ? rewards : weapons;
+    if (equip.parentElement !== destination) destination.append(equip);
+  }
+  growth.dialog.addEventListener('toggle', placeWeaponButton, input);
 
   function forgetStick() {
     stick = undefined;
@@ -209,9 +231,10 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
 
   function reset() {
     if (stick && joystick.hasPointerCapture(stick.id)) joystick.releasePointerCapture(stick.id);
-    if (touch && canvas.hasPointerCapture(touch.id)) canvas.releasePointerCapture(touch.id);
+    for (const id of touch.reset()) {
+      if (canvas.hasPointerCapture(id)) canvas.releasePointerCapture(id);
+    }
     forgetStick();
-    touch = undefined;
   }
 
   function moveStick(event: PointerEvent) {
@@ -241,29 +264,19 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
   }
 
   canvas.addEventListener('pointerdown', event => {
-    if (event.pointerType !== 'touch' || touch || blocked()) return;
-    touch = { id: event.pointerId, x: event.clientX, y: event.clientY, lastX: event.clientX, dragged: false };
-    canvas.setPointerCapture(event.pointerId);
+    if (event.pointerType === 'touch' && !blocked() && touch.start(event.pointerId, event.clientX, event.clientY)) {
+      canvas.setPointerCapture(event.pointerId);
+    }
   }, input);
   canvas.addEventListener('pointermove', event => {
-    if (!touch || touch.id !== event.pointerId || blocked()) return;
-    if (!touch.dragged && Math.hypot(event.clientX - touch.x, event.clientY - touch.y) < touchDragThreshold) return;
-    touch.dragged = true;
-    actions.orbit(event.clientX - touch.lastX);
-    touch.lastX = event.clientX;
+    if (!blocked()) touch.move(event.pointerId, event.clientX, event.clientY);
   }, input);
   canvas.addEventListener('pointerup', event => {
-    if (!touch || touch.id !== event.pointerId) return;
-    const gesture = touch;
-    touch = undefined;
-    if (!gesture.dragged && !blocked() &&
-        Math.hypot(event.clientX - gesture.x, event.clientY - gesture.y) < touchDragThreshold) {
-      actions.tap(event.clientX, event.clientY);
-    }
+    touch.finish(event.pointerId, event.clientX, event.clientY, !blocked());
   }, input);
   for (const name of ['pointercancel', 'lostpointercapture'] as const) {
     canvas.addEventListener(name, event => {
-      if (touch?.id === event.pointerId) touch = undefined;
+      touch.finish(event.pointerId, event.clientX, event.clientY, false);
     }, input);
   }
 
@@ -275,30 +288,62 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
     }
   }, { ...input, capture: true });
 
+  function bindButton(button: HTMLButtonElement, activate: (byPointer: boolean) => void) {
+    let pressed: number | undefined;
+    let handled: number | undefined;
+    button.addEventListener('pointerdown', event => {
+      handled = undefined;
+      if (event.pointerType === 'touch' && !event.isPrimary) pressed = event.pointerId;
+    }, input);
+    // Chrome may omit click for a second finger while the first holds the stick.
+    button.addEventListener('pointerup', event => {
+      if (pressed !== event.pointerId) return;
+      pressed = undefined;
+      const rect = button.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right ||
+          event.clientY < rect.top || event.clientY > rect.bottom) return;
+      handled = event.pointerId;
+      activate(true);
+    }, input);
+    for (const name of ['pointercancel', 'lostpointercapture'] as const) {
+      button.addEventListener(name, event => {
+        if (pressed === event.pointerId) pressed = undefined;
+      }, input);
+    }
+    button.addEventListener('click', event => {
+      if (handled !== undefined && handled === (event as PointerEvent).pointerId) return;
+      activate(event.detail > 0);
+    }, input);
+  }
+
   const buttons: [HTMLButtonElement, (() => void) | undefined][] = [
     [attack, actions.attack], [skill, actions.skill], [target, actions.target],
     [learnedSkill, actions.castLearnedSkill], [cycleSkill, actions.cycleSkill], [practice, actions.practice],
+    [document.querySelector<HTMLButtonElement>('#continent-camera-near')!, () => actions.zoom(0.88)],
+    [document.querySelector<HTMLButtonElement>('#continent-camera-far')!, () => actions.zoom(1 / 0.88)],
   ];
   for (const [button, action] of buttons) {
-    button.addEventListener('click', event => {
+    bindButton(button, byPointer => {
       if (blocked() || button.hidden || button.disabled) return;
       action?.();
-      if (event.detail > 0) canvas.focus({ preventScroll: true });
-    }, input);
+      if (byPointer) canvas.focus({ preventScroll: true });
+    });
   }
   for (const [button, action] of [[claim, actions.claim], [equip, actions.equip]] as const) {
-    button.addEventListener('click', async event => {
-      if (blocked() || !action || button.hidden || button.disabled) return;
+    bindButton(button, async byPointer => {
+      const inGrowth = button === equip && growth.dialog.open && weapons.contains(equip);
+      if ((!inGrowth && blocked()) || !action || button.hidden || button.disabled) return;
       button.disabled = true;
       try {
-        await action();
+        if (inGrowth) await growth.perform(action, true);
+        else await action();
       } catch {
         showText(notice, '操作失敗，請重試。');
       } finally {
         button.disabled = false;
-        if (event.detail > 0) canvas.focus({ preventScroll: true });
+        if (byPointer && !inGrowth) canvas.focus({ preventScroll: true });
       }
-    }, input);
+    });
   }
   const shortcuts: Record<string, HTMLButtonElement> = {
     Digit1: attack, Digit2: skill, Digit3: learnedSkill, Digit4: cycleSkill, KeyR: target,
@@ -310,8 +355,9 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
     event.preventDefault();
     button.click();
   }, input);
-  document.querySelector('#continent-jobs')!.addEventListener('click', reset, input);
-  growth.dialog.addEventListener('beforetoggle', reset, input);
+  document.addEventListener('beforetoggle', event => {
+    if (event.target instanceof HTMLDialogElement) reset();
+  }, { ...input, capture: true });
   window.addEventListener('blur', reset, input);
   document.addEventListener('visibilitychange', reset, input);
   signal?.addEventListener('abort', reset, { once: true });
@@ -328,15 +374,22 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
 
   return {
     movement: () => blocked() ? { x: 0, z: 0 } : direction,
-    draggingCamera: () => Boolean(touch?.dragged),
+    draggingCamera: touch.dragging,
+    stickPointer: () => stick?.id,
     isMenuOpen,
     setOverview(open: boolean) {
       mapOpen = open;
       hud.hidden = open;
       if (open) { growth.dialog.close(); reset(); }
     },
-    render(state: ContinentHudState & { growth?: ContinentGrowthHud }) {
+    render(state: ContinentHudState & { growth?: ContinentGrowthHud; fieldGear?: FieldGearHud<GearId> }) {
       hud.hidden = mapOpen;
+      hud.toggleAttribute('data-combat', !!state.growth?.inCombat);
+      hud.toggleAttribute('data-receipt', !!state.showingReceipt);
+      if (hud.dataset.job !== state.job) {
+        hud.dataset.job = state.job;
+        portrait.src = continentPortraits[state.job];
+      }
       playerJob.textContent = HARBOR_CLASSES[state.job].name.zh;
       level.hidden = Boolean(state.growth);
       level.textContent = 'Lv. ' + state.level;
@@ -345,17 +398,20 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
       xp.hidden = Boolean(state.growth) || state.xp === undefined || !(state.nextLevelXp && state.nextLevelXp > 0);
       if (!xp.hidden) meter(xp, state.xp!, state.nextLevelXp!);
       showText(equipment, state.equipped);
+      weapons.hidden = !state.equipped;
+      showText(currentWeapon, state.equipped ? '目前武器 · ' + state.equipped : undefined);
       enemy.hidden = !state.target;
       if (state.target) {
         enemyName.textContent = state.target.name;
         enemyLife.textContent = state.target.hp + ' / ' + state.target.maxHp;
         meter(enemyHp, state.target.hp, state.target.maxHp);
-        showText(enemyEffect, state.target.effect);
+        enemyEffect.toggleAttribute('data-windup', !!state.target.windup);
+        showText(enemyEffect, [state.target.windup, state.target.effect].filter(Boolean).join(' · '));
       }
       skillLabel.textContent = state.skillLabel;
       skill.disabled = state.skillReady === false;
       showText(primaryHint, state.skillHint);
-      growth.render(state.growth);
+      growth.render(state.growth, state.fieldGear, state.notice);
       const selected = state.growth?.skills.find(entry => entry.learned && entry.active && entry.selected);
       learnedControls.hidden = learnedSkill.hidden = !selected || !actions.castLearnedSkill;
       const activeLearned = state.growth?.skills.filter(entry => entry.learned && entry.active).length ?? 0;
@@ -367,6 +423,8 @@ export function bindContinentControls(canvas: HTMLCanvasElement, actions: Contin
       showText(learnedSkillHint, state.growth?.secondaryHint);
       showText(resource, state.growth?.resourceLabel);
       equip.hidden = !(state.canEquip && actions.equip && state.equipTarget && state.equipComparison);
+      promoteWeapon = !!state.promoteNewWeapon && !equip.hidden;
+      placeWeaponButton();
       if (!equip.hidden && state.equipComparison) {
         showText(equipLabel, `換上${state.equipTarget}`);
         const { current, replacement } = state.equipComparison;
@@ -387,13 +445,16 @@ const statNames: Record<RoStatKey, string> = {
   str: '力量 STR', agi: '敏捷 AGI', vit: '體質 VIT', int: '智力 INT', dex: '靈巧 DEX', luk: '幸運 LUK',
 };
 
-function bindContinentGrowth(actions: ContinentControlActions, signal?: AbortSignal) {
+function bindContinentGrowth<GearId extends string>(actions: ContinentControlActions<GearId>, signal?: AbortSignal) {
   const dialog = document.querySelector<HTMLDialogElement>('#continent-growth')!;
   const toggle = document.querySelector<HTMLButtonElement>('#continent-growth-open')!;
   const close = document.querySelector<HTMLButtonElement>('#continent-growth-close')!;
   const meters = document.querySelector<HTMLElement>('#continent-growth-meters')!;
   const statList = document.querySelector<HTMLElement>('#continent-stat-list')!;
   const skillList = document.querySelector<HTMLElement>('#continent-skill-list')!;
+  const fieldGearSection = document.querySelector<HTMLElement>('#continent-field-gear')!;
+  const fieldGearEquipped = document.querySelector<HTMLElement>('#continent-field-gear-equipped')!;
+  const fieldGearList = document.querySelector<HTMLElement>('#continent-field-gear-list')!;
   const statPoints = document.querySelector<HTMLElement>('#continent-stat-points')!;
   const skillPoints = document.querySelector<HTMLElement>('#continent-skill-points')!;
   const notice = document.querySelector<HTMLOutputElement>('#continent-growth-notice')!;
@@ -402,22 +463,30 @@ function bindContinentGrowth(actions: ContinentControlActions, signal?: AbortSig
   ] as const).map(track => ({
     ...track,
     labelNode: document.querySelector<HTMLElement>('#continent-' + track.key + '-label')!,
+    panelLabel: dialog.querySelector<HTMLElement>('#continent-growth-' + track.key)!,
     meter: document.querySelector<HTMLProgressElement>('#continent-' + track.key + '-xp')!,
   }));
   const events = { signal };
   let state: ContinentGrowthHud | undefined;
+  let fieldGear: FieldGearHud<GearId> | undefined;
+  let latestNotice: string | undefined;
+  let actionNotice: string | undefined;
   let pending = false;
   let lastContent = '';
   toggle.addEventListener('click', () => {
-    if (toggle.disabled || toggle.hidden || dialog.open) return;
+    if (toggle.disabled || toggle.hidden || document.querySelector('dialog[open]')) return;
+    dialog.scrollTop = 0;
+    actionNotice = undefined;
     draw();
     dialog.showModal();
   }, events);
   close.addEventListener('click', () => dialog.close(), events);
   signal?.addEventListener('abort', () => dialog.close(), { once: true });
 
-  async function perform(action: () => void | Promise<unknown>) {
-    if (pending || !dialog.open || !state?.canEdit || state.inCombat) return;
+  async function perform(action: () => void | Promise<unknown>, canEdit = state?.canEdit) {
+    if (pending || !dialog.open || !canEdit || state?.inCombat) return;
+    const priorNotice = latestNotice;
+    actionNotice = undefined;
     pending = true;
     draw();
     let failed = false;
@@ -427,25 +496,52 @@ function bindContinentGrowth(actions: ContinentControlActions, signal?: AbortSig
       failed = true;
     } finally {
       pending = false;
+      actionNotice = failed ? '操作失敗，請重試。' : latestNotice !== priorNotice ? latestNotice : undefined;
       draw();
-      if (failed) {
-        notice.textContent = '操作失敗，請重試。';
-        notice.hidden = false;
-      }
     }
   }
 
   function draw() {
     const current = state;
     if (!current) return;
-    const content = JSON.stringify([current, pending]);
+    const content = JSON.stringify([current, fieldGear, actionNotice, pending]);
     if (lastContent === content) return;
     lastContent = content;
     const focused = (document.activeElement as HTMLElement | null)?.dataset.growthAction;
     statPoints.textContent = `素質點 ${current.statPoints}`;
     skillPoints.textContent = `技能點 ${current.skillPoints}`;
-    notice.textContent = current.notice ?? '';
-    notice.hidden = !current.notice;
+    const message = actionNotice ?? current.notice;
+    notice.textContent = message ?? '';
+    notice.hidden = !message;
+    fieldGearSection.hidden = !fieldGear;
+    if (fieldGear) {
+      fieldGearEquipped.textContent = '目前防具 · ' + fieldGear.equipped;
+      fieldGearList.replaceChildren(...fieldGear.items.map(item => {
+        const row = document.createElement('li');
+        const name = document.createElement('strong');
+        name.textContent = item.name;
+        const comparison = document.createElement('p');
+        comparison.textContent = item.comparison;
+        const action = document.createElement('button');
+        action.type = 'button';
+        action.dataset.growthAction = 'field-gear-' + item.id;
+        action.textContent = item.equipped ? '已穿戴' : item.owned ? '穿戴' : '製作';
+        action.setAttribute('aria-label', action.textContent + ' ' + item.name);
+        const handler = item.owned ? actions.equipFieldGear : actions.craftFieldGear;
+        action.disabled = pending || !fieldGear?.canChange || item.equipped || !handler ||
+          (!item.owned && item.materialCount < item.craftCost);
+        action.addEventListener('click', () => {
+          if (handler) void perform(() => handler(item.id), fieldGear?.canChange);
+        });
+        row.append(name, action, comparison);
+        if (!item.owned) {
+          const cost = document.createElement('small');
+          cost.textContent = `${item.materialName} ${item.materialCount}／${item.craftCost}`;
+          row.append(cost);
+        }
+        return row;
+      }));
+    }
     const blocked = pending || !current.canEdit;
     statList.replaceChildren(...current.stats.map(stat => {
       const name = statNames[stat.id];
@@ -498,16 +594,20 @@ function bindContinentGrowth(actions: ContinentControlActions, signal?: AbortSig
 
   return {
     dialog,
-    render(next: ContinentGrowthHud | undefined) {
+    perform,
+    render(next: ContinentGrowthHud | undefined, gear?: FieldGearHud<GearId>, gameNotice?: string) {
       state = next;
+      fieldGear = gear;
+      latestNotice = gameNotice;
       meters.hidden = toggle.hidden = !next;
       toggle.disabled = !!next?.inCombat;
       if ((!next || next.inCombat) && dialog.open) dialog.close();
       if (!next) return;
-      for (const { key, label, labelNode, meter } of tracks) {
+      for (const { key, label, labelNode, panelLabel, meter } of tracks) {
         const { level, xp, nextXp } = next[key];
         const text = label + ' Lv. ' + level + (nextXp === undefined ? ' · 上限' : ` · ${xp}/${nextXp}`);
         if (labelNode.textContent !== text) labelNode.textContent = text;
+        if (panelLabel.textContent !== text) panelLabel.textContent = text;
         meter.hidden = nextXp === undefined;
         if (nextXp !== undefined) {
           if (meter.max !== nextXp) meter.max = nextXp;

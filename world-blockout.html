@@ -9,11 +9,6 @@
     <link rel="stylesheet" href="/src/ui/harbor.css">
     <link rel="stylesheet" href="/src/ui/continent-controls.css">
     <style>
-      #map-view {
-        margin-inline-start: auto; white-space: nowrap;
-        color: #f3eacc; background: #213b35; border: 1px solid #6f846f;
-        border-radius: 4px; padding: 7px 10px; font-size: 12px;
-      }
       #atlas { position: absolute; inset: 0; }
       #atlas-drawing { display: block; width: 100%; height: 100%; }
       #overview-landmarks { position: absolute; inset: 0; pointer-events: none; }
@@ -103,15 +98,23 @@
         <span class="wordmark" lang="en">Runehaven</span>
         <span class="divider" aria-hidden="true"></span>
         <h1 id="place">符文大陸</h1>
-        <div class="continent-ribbon-actions">
-          <button type="button" id="continent-jobs" aria-haspopup="dialog" aria-controls="continent-job-picker" hidden>換職業</button>
-          <button type="button" id="map-view" aria-pressed="false" aria-controls="atlas">世界地圖</button>
-        </div>
       </header>
       <section class="viewport" aria-labelledby="place">
         <canvas id="world" tabindex="0" aria-label="六區三維地圖" aria-describedby="controls"></canvas>
+        <aside class="continent-navigation" aria-label="地圖與目的地">
+          <button type="button" id="map-view" aria-pressed="false" aria-controls="atlas">
+            <canvas id="continent-minimap-map" width="220" height="128" aria-hidden="true"></canvas>
+            <span id="continent-minimap-label">世界地圖</span>
+          </button>
+          <div class="continent-navigation-task">
+            <p id="continent-minimap-objective" hidden></p>
+            <div class="continent-ribbon-actions"></div>
+          </div>
+        </aside>
         <div id="continent-hud" hidden>
+          <div class="continent-status-rail">
           <section class="continent-player" aria-label="角色狀態">
+            <img id="continent-player-portrait" alt="" width="288" height="360">
             <div class="continent-vitals-title"><strong id="continent-player-job"></strong><span id="continent-level"></span></div>
             <span class="continent-life" id="continent-player-life"></span>
             <progress class="continent-bar" aria-label="角色生命" id="continent-player-hp"></progress>
@@ -124,30 +127,40 @@
             </div>
             <span class="continent-life" id="continent-resource" hidden></span>
             <span class="continent-equipment" id="continent-equipment" hidden></span>
-            <button type="button" id="continent-growth-open" aria-haspopup="dialog" aria-controls="continent-growth" hidden>成長</button>
+            <button type="button" id="continent-growth-open" aria-haspopup="dialog" aria-controls="continent-growth" hidden>成長與裝備</button>
           </section>
           <section class="continent-enemy" id="continent-enemy" aria-label="目標狀態" hidden>
             <div class="continent-vitals-title"><strong id="continent-enemy-name"></strong><span id="continent-enemy-life"></span></div>
             <progress class="continent-bar" aria-label="目標生命" id="continent-enemy-hp"></progress>
             <small id="continent-enemy-effect" hidden></small>
           </section>
+          <button type="button" id="continent-jobs" aria-haspopup="dialog" aria-controls="continent-job-picker" hidden>換職業</button>
+          </div>
           <div class="continent-joystick" id="continent-joystick" aria-hidden="true">
             <span></span>
           </div>
           <div class="continent-combat-ui">
+            <div class="continent-feed">
             <output class="continent-notice" id="continent-notice" aria-live="polite" hidden></output>
-            <div class="continent-actions" role="group" aria-label="戰鬥操作">
+            <div class="continent-rewards">
               <button class="continent-reward" type="button" id="continent-claim" hidden>領取戰利品</button>
               <button class="continent-reward" type="button" id="continent-equip" aria-labelledby="continent-equip-label" aria-describedby="continent-equip-interval continent-equip-agi" hidden>
                 <span id="continent-equip-label"></span>
                 <span class="continent-equip-stat" id="continent-equip-interval" hidden></span>
                 <span class="continent-equip-stat" id="continent-equip-agi" hidden></span>
               </button>
-              <button type="button" id="continent-target" aria-keyshortcuts="R"><kbd aria-hidden="true">R</kbd>鎖定</button>
-              <button type="button" id="continent-attack" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd>攻擊</button>
-              <button type="button" id="continent-skill" aria-keyshortcuts="2" aria-labelledby="continent-skill-label" aria-describedby="continent-primary-hint"><kbd aria-hidden="true">2</kbd><span id="continent-skill-label">技能</span><small id="continent-primary-hint" hidden></small></button>
+            </div>
+            </div>
+            <div class="continent-actions" role="group" aria-label="戰鬥操作">
+              <button type="button" class="continent-round-action" id="continent-target" aria-keyshortcuts="R"><kbd aria-hidden="true">R</kbd><span>鎖定</span></button>
+              <div class="continent-camera-controls" role="group" aria-label="鏡頭距離">
+                <button type="button" class="continent-round-action" id="continent-camera-near" aria-label="拉近鏡頭">+</button>
+                <button type="button" class="continent-round-action" id="continent-camera-far" aria-label="拉遠鏡頭">−</button>
+              </div>
+              <button type="button" class="continent-skill-tile" id="continent-attack" aria-keyshortcuts="1"><kbd aria-hidden="true">1</kbd><span>攻擊</span></button>
+              <button type="button" class="continent-skill-tile" id="continent-skill" aria-keyshortcuts="2" aria-labelledby="continent-skill-label" aria-describedby="continent-primary-hint"><kbd aria-hidden="true">2</kbd><span id="continent-skill-label">技能</span><small id="continent-primary-hint" hidden></small></button>
               <div class="continent-learned-controls" id="continent-learned-controls" hidden>
-                <button type="button" id="continent-learned-skill" aria-keyshortcuts="3" aria-labelledby="continent-learned-skill-label" aria-describedby="continent-learned-skill-hint">
+                <button type="button" class="continent-skill-tile" id="continent-learned-skill" aria-keyshortcuts="3" aria-labelledby="continent-learned-skill-label" aria-describedby="continent-learned-skill-hint">
                   <kbd aria-hidden="true">3</kbd><span id="continent-learned-skill-label"></span>
                   <small id="continent-learned-skill-hint" hidden></small>
                 </button>
@@ -169,17 +182,34 @@
         <output id="status" aria-live="polite">正在載入地圖…</output>
         <p id="controls">
           <span class="continent-desktop-guide"><kbd>WASD</kbd> 移動 · 點地前往 · 右鍵拖曳環視</span>
-          <span class="continent-touch-guide">左側搖桿移動 · 點地前往 · 拖曳環視</span>
+          <span class="continent-touch-guide">點地或用搖桿移動 · 單指環視 · 雙指縮放</span>
         </p>
         <p id="atlas-controls" hidden>點地名開始徒步 <span class="continent-desktop-guide">· <kbd>Esc</kbd> 回到路上</span></p>
         <a id="legacy" href="./index.html">回到符文港</a>
+        <details class="continent-touch-help">
+          <summary aria-label="觸控操作說明">?</summary>
+          <div class="continent-touch-instructions">
+            <p>點地或推搖桿移動。單指拖曳環視，雙指縮放。</p>
+            <a href="./index.html">回到符文港</a>
+          </div>
+        </details>
       </footer>
     </main>
     <dialog class="continent-growth" id="continent-growth" aria-labelledby="continent-growth-title">
       <header class="continent-growth-heading">
-        <h2 id="continent-growth-title">角色成長</h2>
+        <h2 id="continent-growth-title">角色成長與裝備</h2>
         <button type="button" id="continent-growth-close" autofocus>返回</button>
       </header>
+      <p><span id="continent-growth-base"></span>　<span id="continent-growth-job"></span></p>
+      <section id="continent-weapons" aria-labelledby="continent-weapons-title" hidden>
+        <h3 id="continent-weapons-title">武器</h3>
+        <p id="continent-weapon-current"></p>
+      </section>
+      <section id="continent-field-gear" aria-labelledby="continent-field-gear-title" hidden>
+        <h3 id="continent-field-gear-title">防具</h3>
+        <p id="continent-field-gear-equipped"></p>
+        <ul class="continent-skill-list" id="continent-field-gear-list"></ul>
+      </section>
       <section aria-labelledby="continent-stat-points">
         <h3 id="continent-stat-points"></h3>
         <div class="continent-stat-list" id="continent-stat-list"></div>
