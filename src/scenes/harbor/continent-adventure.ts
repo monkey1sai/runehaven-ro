@@ -103,6 +103,7 @@ interface AdventureWorld {
   walkFlank?(side: GroundPoint, rear: GroundPoint): void;
   present(state: ContinentHudState): void;
   onEnemyClaimed?(id: string): boolean;
+  onMeleeEngaged?(opponent: GroundPoint): void;
 }
 
 interface EnemyActor {
@@ -661,6 +662,7 @@ export function createContinentAdventure(
         encounterId = character!.wins + ':' + nonce.join('-');
         encounterLoot = fieldVictoryLoot(selected.data, nonce[0]);
         combat.engage();
+        if (gap <= 3) world.onMeleeEngaged?.(at.enemy);
         notice = '已開戰，範圍內會自動普攻。';
       }
     } else if (!approach) {

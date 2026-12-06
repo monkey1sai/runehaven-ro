@@ -18,6 +18,7 @@ import surfaceData from './data/world/continent-surface.json';
 import regionLighting from './data/world/world-blockout-lighting.json';
 import { harborAssets } from './data/world/harbor-assets';
 import { createContinentAdventure } from './scenes/harbor/continent-adventure';
+import { millOpeningOrbit } from './scenes/harbor/framing';
 import { installContinentBuildingArt } from './scenes/harbor/continent-building-art';
 import { loadContinentEcology } from './scenes/harbor/continent-ecology';
 import { dressContinentHilltown } from './scenes/harbor/continent-hilltown';
@@ -176,6 +177,7 @@ async function start() {
     let walkingTo: string | undefined;
     let walkingGoal: GroundPoint | undefined;
     let cameraYaw = 0;
+    let openingTurn = 0;
     let cameraDistance = window.matchMedia('(any-pointer: coarse) and (orientation: landscape) and (max-height: 430px)').matches ? 0.78 : 1;
     let lastTouchOrbit = -Infinity;
     let movementStick: number | undefined;
@@ -195,16 +197,23 @@ async function start() {
       scene, shadows, player, playerPosition: () => position, heightAt: navigation.heightAt,
       clearPath: navigation.canTraverse, walkTo: point => setDestination(point, true),
       walkFlank: (side, rear) => { followPath = [side, rear]; walkingTo = undefined; },
+      onMeleeEngaged: opponent => {
+        const bearing = Math.atan2(opponent.x - position.x, opponent.z - position.z);
+        openingTurn = millOpeningOrbit(cameraYaw, bearing);
+      },
       present: state => controls?.render(state),
       onEnemyClaimed: id => reportEnemyClaim?.(id) ?? false,
     });
     if (scope.signal.aborted) { adventure.dispose(); return; }
     controls = bindContinentControls<FieldArmorId>(canvas, {
       orbit: deltaX => {
+        openingTurn = 0;
         cameraYaw -= deltaX * 0.008;
         lastTouchOrbit = performance.now();
       },
       zoom: factor => {
+        openingTurn = 0;
+        lastTouchOrbit = performance.now();
         const next = Math.max(0.62, Math.min(1.28, cameraDistance * factor));
         if (next === cameraDistance) return;
         cameraDistance = next;
@@ -477,12 +486,15 @@ async function start() {
     canvas.addEventListener('pointerdown', event => {
       if (event.pointerType === 'touch' || event.button !== 2 || overview || controls.isMenuOpen()) return;
       orbitPointer = event.pointerId;
+      openingTurn = 0;
+      lastTouchOrbit = performance.now();
       lastPointerX = event.clientX;
       canvas.setPointerCapture(event.pointerId);
     }, input);
     canvas.addEventListener('pointermove', event => {
       if (event.pointerId !== orbitPointer) return;
       cameraYaw -= (event.clientX - lastPointerX) * 0.008;
+      lastTouchOrbit = performance.now();
       lastPointerX = event.clientX;
     }, input);
     canvas.addEventListener('lostpointercapture', event => {
@@ -560,6 +572,19 @@ async function start() {
         movement.advance(now, walk);
         const seconds = Math.min(engine.getDeltaTime(), 150) / 1000;
         adventure.tick(seconds, now - lastMoved < 90);
+        if (openingTurn) {
+          const stick = controls.movement();
+          if (keys.size || stick.x || stick.z || orbitPointer !== undefined ||
+              controls.draggingCamera() || now - lastTouchOrbit < 1400) {
+            openingTurn = 0;
+          } else {
+            // Ease into the existing mill three-quarter framing only once, when melee starts.
+            const step = openingTurn * (1 - Math.exp(-seconds * 5));
+            cameraYaw += step;
+            openingTurn -= step;
+            if (Math.abs(openingTurn) < 0.005) openingTurn = 0;
+          }
+        }
         const worker = journal.updateRescueWorker(position, seconds, navigation.canTraverse);
         roadsideProps.setRescueWorker(worker.point, worker.walking);
         ecology.update(position);
