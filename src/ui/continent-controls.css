@@ -61,7 +61,15 @@
   background: #242016eb;
   font-size: 12px;
 }
+.continent-navigation-task {
+  display: flex;
+  justify-content: end;
+  align-items: start;
+  gap: 4px;
+  width: min(194px, calc(100vw - 168px));
+}
 #continent-minimap-objective {
+  min-width: 0;
   max-width: 100%;
   padding: 4px 8px;
   border: 1px solid #ab8851;
@@ -73,6 +81,7 @@
 #continent-minimap-objective::before { content: '◆'; margin-right: 5px; color: #edac62; }
 .continent-ribbon-actions { display: contents; }
 .continent-ribbon-actions .continent-journal-toggle {
+  flex: none;
   min-height: 44px;
   border: 1px solid var(--hud-gold);
   background: #2c281df5;
@@ -85,7 +94,7 @@
 }
 #map-view[aria-pressed=true] #continent-minimap-label { position: static; background: none; }
 #map-view[aria-pressed=true] #continent-minimap-map,
-.continent-navigation:has(#map-view[aria-pressed=true]) :is(#continent-minimap-objective, .continent-ribbon-actions) {
+.continent-navigation:has(#map-view[aria-pressed=true]) .continent-navigation-task {
   display: none;
 }
 body:has(dialog[open]) .continent-navigation { visibility: hidden; }
