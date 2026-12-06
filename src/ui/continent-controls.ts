@@ -193,6 +193,9 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
   const practice = document.querySelector<HTMLButtonElement>('#continent-practice')!;
   const target = document.querySelector<HTMLButtonElement>('#continent-target')!;
   const equip = document.querySelector<HTMLButtonElement>('#continent-equip')!;
+  const rewards = equip.parentElement!;
+  const weapons = document.querySelector<HTMLElement>('#continent-weapons')!;
+  const currentWeapon = document.querySelector<HTMLElement>('#continent-weapon-current')!;
   const equipLabel = document.querySelector<HTMLElement>('#continent-equip-label')!;
   const equipInterval = document.querySelector<HTMLElement>('#continent-equip-interval')!;
   const equipAgi = document.querySelector<HTMLElement>('#continent-equip-agi')!;
@@ -212,6 +215,12 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
   const input = { signal };
   const isMenuOpen = () => Boolean(document.querySelector('dialog[open]'));
   const blocked = () => mapOpen || isMenuOpen();
+  let promoteWeapon = false;
+  function placeWeaponButton() {
+    const destination = promoteWeapon && !growth.dialog.open ? rewards : weapons;
+    if (equip.parentElement !== destination) destination.append(equip);
+  }
+  growth.dialog.addEventListener('toggle', placeWeaponButton, input);
 
   function forgetStick() {
     stick = undefined;
@@ -322,15 +331,17 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
   }
   for (const [button, action] of [[claim, actions.claim], [equip, actions.equip]] as const) {
     bindButton(button, async byPointer => {
-      if (blocked() || !action || button.hidden || button.disabled) return;
+      const inGrowth = button === equip && growth.dialog.open && weapons.contains(equip);
+      if ((!inGrowth && blocked()) || !action || button.hidden || button.disabled) return;
       button.disabled = true;
       try {
-        await action();
+        if (inGrowth) await growth.perform(action, true);
+        else await action();
       } catch {
         showText(notice, '操作失敗，請重試。');
       } finally {
         button.disabled = false;
-        if (byPointer) canvas.focus({ preventScroll: true });
+        if (byPointer && !inGrowth) canvas.focus({ preventScroll: true });
       }
     });
   }
@@ -387,6 +398,8 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
       xp.hidden = Boolean(state.growth) || state.xp === undefined || !(state.nextLevelXp && state.nextLevelXp > 0);
       if (!xp.hidden) meter(xp, state.xp!, state.nextLevelXp!);
       showText(equipment, state.equipped);
+      weapons.hidden = !state.equipped;
+      showText(currentWeapon, state.equipped ? '目前武器 · ' + state.equipped : undefined);
       enemy.hidden = !state.target;
       if (state.target) {
         enemyName.textContent = state.target.name;
@@ -410,6 +423,8 @@ export function bindContinentControls<GearId extends string>(canvas: HTMLCanvasE
       showText(learnedSkillHint, state.growth?.secondaryHint);
       showText(resource, state.growth?.resourceLabel);
       equip.hidden = !(state.canEquip && actions.equip && state.equipTarget && state.equipComparison);
+      promoteWeapon = !!state.promoteNewWeapon && !equip.hidden;
+      placeWeaponButton();
       if (!equip.hidden && state.equipComparison) {
         showText(equipLabel, `換上${state.equipTarget}`);
         const { current, replacement } = state.equipComparison;
@@ -579,14 +594,13 @@ function bindContinentGrowth<GearId extends string>(actions: ContinentControlAct
 
   return {
     dialog,
+    perform,
     render(next: ContinentGrowthHud | undefined, gear?: FieldGearHud<GearId>, gameNotice?: string) {
       state = next;
       fieldGear = gear;
       latestNotice = gameNotice;
       meters.hidden = toggle.hidden = !next;
       toggle.disabled = !!next?.inCombat;
-      const toggleLabel = gear ? '成長與裝備' : '成長';
-      if (toggle.textContent !== toggleLabel) toggle.textContent = toggleLabel;
       if ((!next || next.inCombat) && dialog.open) dialog.close();
       if (!next) return;
       for (const { key, label, labelNode, panelLabel, meter } of tracks) {

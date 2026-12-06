@@ -107,6 +107,7 @@
             <span id="continent-minimap-label">世界地圖</span>
           </button>
           <p id="continent-minimap-objective" hidden></p>
+          <div class="continent-ribbon-actions"></div>
         </aside>
         <div id="continent-hud" hidden>
           <div class="continent-status-rail">
@@ -124,7 +125,7 @@
             </div>
             <span class="continent-life" id="continent-resource" hidden></span>
             <span class="continent-equipment" id="continent-equipment" hidden></span>
-            <button type="button" id="continent-growth-open" aria-haspopup="dialog" aria-controls="continent-growth" hidden>成長</button>
+            <button type="button" id="continent-growth-open" aria-haspopup="dialog" aria-controls="continent-growth" hidden>成長與裝備</button>
           </section>
           <section class="continent-enemy" id="continent-enemy" aria-label="目標狀態" hidden>
             <div class="continent-vitals-title"><strong id="continent-enemy-name"></strong><span id="continent-enemy-life"></span></div>
@@ -194,10 +195,14 @@
     </main>
     <dialog class="continent-growth" id="continent-growth" aria-labelledby="continent-growth-title">
       <header class="continent-growth-heading">
-        <h2 id="continent-growth-title">角色成長</h2>
+        <h2 id="continent-growth-title">角色成長與裝備</h2>
         <button type="button" id="continent-growth-close" autofocus>返回</button>
       </header>
       <p><span id="continent-growth-base"></span>　<span id="continent-growth-job"></span></p>
+      <section id="continent-weapons" aria-labelledby="continent-weapons-title" hidden>
+        <h3 id="continent-weapons-title">武器</h3>
+        <p id="continent-weapon-current"></p>
+      </section>
       <section id="continent-field-gear" aria-labelledby="continent-field-gear-title" hidden>
         <h3 id="continent-field-gear-title">防具</h3>
         <p id="continent-field-gear-equipped"></p>

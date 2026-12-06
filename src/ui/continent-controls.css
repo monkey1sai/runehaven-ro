@@ -2,7 +2,6 @@
   --hud-edge: clamp(10px, 2.3vw, 30px);
   --touch-bottom: max(12px, env(safe-area-inset-bottom));
   --hud-gold: #d2b16b;
-  --hud-ink: #161b14;
   --hud-start: max(var(--hud-edge), env(safe-area-inset-left));
   --hud-end: max(var(--hud-edge), env(safe-area-inset-right));
 }
@@ -72,6 +71,13 @@
   font-size: 12px;
 }
 #continent-minimap-objective::before { content: '◆'; margin-right: 5px; color: #edac62; }
+.continent-ribbon-actions { display: contents; }
+.continent-ribbon-actions .continent-journal-toggle {
+  min-height: 44px;
+  border: 1px solid var(--hud-gold);
+  background: #2c281df5;
+  pointer-events: auto;
+}
 #map-view[aria-pressed=true] {
   width: auto;
   align-items: center;
@@ -79,7 +85,7 @@
 }
 #map-view[aria-pressed=true] #continent-minimap-label { position: static; background: none; }
 #map-view[aria-pressed=true] #continent-minimap-map,
-.continent-navigation:has(#map-view[aria-pressed=true]) #continent-minimap-objective {
+.continent-navigation:has(#map-view[aria-pressed=true]) :is(#continent-minimap-objective, .continent-ribbon-actions) {
   display: none;
 }
 body:has(dialog[open]) .continent-navigation { visibility: hidden; }
@@ -176,7 +182,7 @@ body:has(dialog[open]) .continent-navigation { visibility: hidden; }
   touch-action: manipulation;
 }
 #continent-growth-open { pointer-events: auto; }
-#continent-field-gear-equipped { margin-bottom: 6px; font-size: 13px; color: #e2e7d4; }
+#continent-field-gear-equipped, #continent-weapon-current { margin-bottom: 6px; font-size: 13px; color: #e2e7d4; }
 #continent-growth-open:disabled, .continent-growth button:disabled { opacity: .68; }
 .continent-growth {
   inset: 0;
@@ -369,6 +375,7 @@ body:has(dialog[open]) .continent-navigation { visibility: hidden; }
 .continent-rewards .continent-reward { background: linear-gradient(#ead094, #b69759); color: #252016; }
 .continent-rewards .continent-reward:hover { color: #101a12; }
 #continent-equip { flex-direction: column; gap: 2px; }
+#continent-weapons #continent-equip { display: inline-flex; align-items: start; line-height: 1.35; }
 .continent-equip-stat { font-size: 11px; font-variant-numeric: tabular-nums; }
 .continent-joystick {
   position: absolute;
