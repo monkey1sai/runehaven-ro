@@ -10,8 +10,8 @@
   flex-wrap: nowrap;
   padding-inline: max(var(--hud-edge), env(safe-area-inset-left)) max(var(--hud-edge), env(safe-area-inset-right));
 }
-.continent-ribbon-actions { display: flex; gap: 7px; margin-inline-start: auto; }
 #continent-jobs {
+  justify-self: start;
   min-height: 44px;
   padding: 6px 10px;
   white-space: nowrap;
@@ -19,6 +19,7 @@
   background: #282b20;
   border: 1px solid var(--hud-gold);
   border-radius: 5px;
+  pointer-events: auto;
   font-size: 12px;
 }
 .continent-navigation {
@@ -88,6 +89,7 @@ body:has(dialog[open]) .continent-navigation { visibility: hidden; }
   font-size: 12px;
 }
 .continent-touch-guide { display: none; }
+.continent-touch-help { display: none; }
 #continent-hud {
   position: absolute;
   z-index: 1;
@@ -484,14 +486,69 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
 @media (max-width: 359px) {
   .continent { --stick-size: 78px; }
   .continent :is(h1, .divider) { display: none; }
-  .continent-ribbon-actions { gap: 5px; }
   #continent-jobs { padding-inline: 6px; }
   .continent-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .continent-actions button { font-size: 12px; padding-inline: 5px; }
   .continent-job-list button small { font-size: 11px; }
 }
 @media (any-pointer: coarse) {
-  .continent { --stick-size: clamp(76px, 23vw, 116px); }
+  .continent { --stick-size: clamp(76px, 23vw, 116px); grid-template-rows: minmax(0, 1fr); }
+  .continent .controls {
+    position: absolute;
+    z-index: 2;
+    inset: auto 0 var(--touch-bottom);
+    justify-content: center;
+    min-height: 0;
+    padding: 0 var(--hud-edge);
+    pointer-events: none;
+  }
+  .continent :is(.ribbon, #controls, #atlas-controls, #legacy),
+  .continent:has(#continent-hud:not([hidden]), #atlas:not([hidden])) #status {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .continent-touch-help { pointer-events: auto; }
+  .continent:has(#continent-hud:not([hidden])) .continent-touch-help { display: block; }
+  body:has(dialog[open]) .continent-touch-help { visibility: hidden; }
+  .continent-touch-help summary {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    color: #f6eacd;
+    background: #252519ed;
+    border: 1px solid #ba9c67;
+    border-radius: 50%;
+    list-style: none;
+    cursor: pointer;
+    font-weight: 700;
+  }
+  .continent-touch-help summary::-webkit-details-marker { display: none; }
+  .continent-touch-help summary:focus-visible { outline: 2px solid #f0d290; outline-offset: 3px; }
+  .continent-touch-instructions {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    width: min(242px, calc(100% - 2 * var(--hud-edge)));
+    padding: 8px 12px;
+    transform: translateX(-50%);
+    border: 1px solid #b4945b;
+    background: #29271df2;
+    border-radius: 5px;
+    color: #f2e8d1;
+  }
+  .continent-touch-instructions a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #ffdfa0;
+  }
   .continent-status-rail { width: min(167px, calc(54% - var(--hud-edge))); }
   .continent-player { --portrait-width: 52px; padding: 6px; align-items: start; }
   #continent-player-portrait { grid-row: 1 / span 4; min-height: 60px; }
@@ -503,7 +560,6 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
   .continent-vitals-title strong { font-size: 13px; }
   .continent-joystick { display: block; }
   .continent-desktop-guide, .continent-actions kbd { display: none; }
-  .continent-touch-guide { display: inline; }
   .continent-combat-ui {
     --tile-size: clamp(47px, 16vw, 71px);
     width: min(240px, calc(100% - var(--stick-size) - 2 * var(--hud-edge) - 10px));
@@ -619,7 +675,4 @@ body:has(dialog[open]) .continent :is(#continent-hud, .continent-journal-prompt,
   .continent-player { --portrait-width: 43px; gap: 1px 7px; padding: 4px 6px; }
   #continent-player-portrait { min-height: 0; }
   .continent-combat-ui { --tile-size: 51px; }
-  .continent .ribbon { min-height: 44px; }
-  .continent .controls { min-height: 27px; padding-block: 3px; }
-  .continent-touch-guide { display: none; }
 }
