@@ -31,7 +31,7 @@ function creatureAsset(id: string, root: string): HarborAsset {
 export const harborHeroes = {
   barbarian: heroAsset('barbarian', 'barbarian/barbarian-game.blend'),
   paladin: heroAsset('paladin', 'shore-quality/paladin-pauldrons/paladin.blend', 'v2'),
-  assassin: heroAsset('assassin', 'tripo-heroes/assassin/assassin.blend'),
+  assassin: heroAsset('assassin', 'tripo-heroes/assassin/assassin.blend', 'v2'),
   necromancer: heroAsset('necromancer', 'shore-quality/necromancer-tailored-hem/necromancer.blend'),
   druid: heroAsset('druid', 'shore-quality/druid-silhouette/druid.blend', 'v2'),
 };
