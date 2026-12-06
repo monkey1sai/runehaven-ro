@@ -54,5 +54,15 @@ description: >-
 ---
 
 ## 3. 參考資源 (References)
+
+### 生活職能調度
+
+| 任務 | 共用技能庫參考 | 本作交付 |
+|---|---|---|
+| 河岸拋竿、咬鉤、收竿和去留 | `build-game-fishing` | 策劃定魚群、工具與反應窗口；美術校對手、竿、魚線與水面。UI／音效讓玩家在靜音時也能辨認咬鉤 |
+| 魚獲轉料理、取消、食用或保存 | `build-game-cooking` | 主程式以角色同一個背包交易扣料與入庫。美術、UI／音效核對攪拌、蒸氣、完成及取消的可見回饋 |
+| 播種、澆水、生長與部分採收 | `build-game-farming` | 策劃與敘事定核准區域特產、用途與回訪理由；程式以統一模擬時間結算，核對重開後的同一作物與果樹 |
+
+Producer 排定模型、救援、副本、生活試點及 P4 的依賴。QA 在獨立存檔實玩整條循環，核對重送、跨分頁、取消、背包容量與重開，另存正式相機的影片。三份參考技能依個人共用庫的 canonical 版本讀取。遊戲數值及資產由 Runehaven 管理。
 - **7 大角色完整 System Prompts 與契約**：[references/agent_personas.md](./references/agent_personas.md)
 - **GDD 與數值/敘事資料結構範本**：[references/gdd_template.md](./references/gdd_template.md)
